@@ -61,7 +61,7 @@ window.CATALOGO.push(
     ["GE07","Geometria de Posição",["GP07","GP01","TG02"],true],
     ["GE01","Prismas",["GE07","GP09","GP07"],true],
     ["GE02","Pirâmides",["GE01","GE07","GP04"],true],
-    ["GE03","Cilindros",[]],
+    ["GE03","Cilindros",["GE01","GP09","GP10"],true],
     ["GE04","Cones",[]],
     ["GE05","Poliedros",[]],
     ["GE09","Esferas",[]],

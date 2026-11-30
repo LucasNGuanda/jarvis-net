@@ -631,5 +631,37 @@ def _ge02():
     okk("GE02 chefão (e): k³ = 1/2 → k ≈ 0,794", abs(0.5 ** (1 / 3) - 0.794) < 5e-4)
 _ge02()
 
+# ---------- GE03 ----------
+def _ge03():
+    okk = lambda m, c: ok(bool(c), m)
+    def rel(a, b, t=1e-5): return abs(a - b) <= t * max(1, abs(b))
+    for r, h in [(3, 10), (2, 5), (1, 3), (0.5, 4)]:
+        V, F = s3prisma(4000, 2 * r * sin(pi / 4000), h)  # prisma regular inscrito, de 4000 lados
+        okk(f"GE03 cilindro r={r}, h={h} como limite de prismas: V → πr²h, lateral → 2πrh, total → 2πr(h+r)", rel(s3vol(V, F), pi * r * r * h) and rel(sum(s3area(V, f) for f in F[2:]), 2 * pi * r * h) and rel(sum(s3area(V, f) for f in F), 2 * pi * r * (h + r)))
+    okk("GE03 exemplo 1 (r=3, h=10): lateral 60π, total 78π, volume 90π", perto(2 * pi * 3 * 10, 60 * pi) and perto(2 * pi * 3 * 13, 78 * pi) and perto(pi * 9 * 10, 90 * pi))
+    okk("GE03 prisma inscrito de 100 lados cobre 99,9% do círculo", abs((100 / 2) * sin(2 * pi / 100) / pi - 0.9993) < 1e-4)
+    a, b = 30, 20; v1 = pi * (a / (2 * pi)) ** 2 * b; v2 = pi * (b / (2 * pi)) ** 2 * a
+    okk("GE03 folha 30×20: volumes 4500/π e 3000/π, razão 3/2 = a/b", perto(v1, 4500 / pi) and perto(v2, 3000 / pi) and perto(v1 / v2, a / b))
+    for r, d, mw in [(5, 3, 4), (10, 6, 8), (13, 5, 12), (17, 8, 15)]:
+        okk(f"GE03 corda a {d} do centro no círculo de raio {r}: meia corda {mw}", perto(sqrt(r * r - d * d), mw) and perto(hypot(d, mw), r))
+    # tronco de cilindro: altura no ponto (x, y) = média + (h2 − h1)/2 · x/r; integral numérica sobre o disco
+    r, h1, h2 = 3, 4, 10; n = 600; tot = 0.0
+    for i in range(n):
+        for j in range(n):
+            x = -r + (i + 0.5) * 2 * r / n; y = -r + (j + 0.5) * 2 * r / n
+            if x * x + y * y <= r * r: tot += ((h1 + h2) / 2 + (h2 - h1) / 2 * x / r) * (2 * r / n) ** 2
+    okk("GE03 tronco de cilindro r=3, geratrizes 4 e 10: volume 63π (integral numérica)", abs(tot - 63 * pi) < 0.01 * 63 * pi / 10)
+    okk("GE03 tubo R=5, r=3, h=10: 160π; copo r=3, h=20 despejado em r=6: altura 5; cilindro no cubo de aresta 6: 54π", perto(pi * (25 - 9) * 10, 160 * pi) and perto(pi * 9 * 20 / (pi * 36), 5) and perto(pi * 9 * 6, 54 * pi))
+    # lata de menor área com volume fixo V = 2π (r = 1, h = 2 é o equilátero)
+    mn = min((2 * pi * r_ * r_ + 2 * pi * r_ * (2 * pi / (pi * r_ * r_)), r_) for r_ in [i / 1000 for i in range(300, 3000)])
+    okk("GE03 chefão (b): com volume 2π, a menor área total ocorre em r = 1, h = 2 (varredura)", abs(mn[1] - 1) < 2e-3 and perto(mn[0], 6 * pi))
+    # formiga: hélice de meia volta mais desvio; o caminho reto na planificação é o mínimo entre curvas x(t) lineares por partes
+    r, h = 1.6, 3.6; reto = hypot(h, pi * r); pior = min(hypot(pi * r * t, h * s) + hypot(pi * r * (1 - t), h * (1 - s)) for t in [i / 40 for i in range(41)] for s in [j / 40 for j in range(41)])
+    okk("GE03 chefão (d): menor caminho na lateral = √(h² + π²r²), e nenhum caminho de dois trechos é menor", perto(pior, reto) or pior >= reto - 1e-9)
+    okk("GE03 chefão (e): corte a r/2 do eixo tem √3/2 da seção meridiana", perto(2 * sqrt(1 - 0.25) / 2, sqrt(3) / 2))
+    okk("GE03 variações: raio +100% e altura −50% → +100%; +10% e −10% → +8,9%; +20% e −25% → +8%", perto(4 * 0.5 - 1, 1) and perto(1.21 * 0.9 - 1, 0.089) and perto(1.44 * 0.75 - 1, 0.08))
+    okk("GE03 cilindro equilátero r=3: total 54π, volume 54π, lateral 36π", perto(2 * pi * 3 * 9, 54 * pi) and perto(pi * 9 * 6, 54 * pi) and perto(2 * pi * 3 * 6, 36 * pi))
+_ge03()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

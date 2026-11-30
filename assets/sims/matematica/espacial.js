@@ -66,7 +66,7 @@
       limita: (id, p) => { const i = ks.findIndex((k) => k.id === id), k = ks[i], t = trilho(i); let val = k.min + ((Math.max(t.x0, Math.min(t.x1, p[0])) - t.x0) / (t.x1 - t.x0)) * (k.max - k.min); val = Math.round(val / k.passo) * k.passo; v[id] = +Math.max(k.min, Math.min(k.max, val)).toFixed(6); return pos(k, i); },
       cena: (P) => { ks.forEach((k, i) => (P[k.id] = pos(k, i))); const mo = cfg.modelo(v), alto = cfg.alto || 6.8, c = G3.cena(mo.m, Object.assign({ az: v._az, el: cfg.el === undefined ? 20 : cfg.el, esc: cfg.esc || 1, centro: cfg.centro || [5, base + (alto - base) / 2 - 0.2] }, mo.o || {})), x = mo.extra2 || {};
         const segs = c.segs.concat(x.segs || []), txt = (x.txt || []).slice(); ks.forEach((k, i) => { const t = trilho(i); segs.push([[t.x0, t.y], [t.x1, t.y], { cor: "var(--ink3)", larg: 2 }]); txt.push([[(t.x0 + t.x1) / 2, t.y + 0.36], `${k.rot}: ${(k.fmt || ((z) => nt(z)))(v[k.id])}`, { f: 10, cor: "var(--ink2)" }]); });
-        return { pols: c.pols.concat(x.pols || []), segs, pts: c.pts.concat(x.pts || []), txt, angs: c.angs, meds: c.meds, circs: c.circs }; },
+        return { pols: c.pols.concat(x.pols || []), segs, pts: c.pts.concat(x.pts || []), txt, angs: c.angs, meds: c.meds, circs: c.circs.concat(x.circs || []), setores: x.setores || [], arcos: x.arcos || [] }; },
       leitor: () => (cfg.leitor ? cfg.leitor(v) : ""), status: () => (cfg.status ? cfg.status(v) : "") });
     const poe = (o) => { Object.keys(o || {}).forEach((id) => { const k = ks.find((z) => z.id === id || (id === "az" && z.id === "_az")); if (k) v[k.id] = Math.max(k.min, Math.min(k.max, +o[id])); }); pa.redesenha(); };
     return { poe, val: () => Object.assign({}, v), redesenha: pa.redesenha, arrasta: pa.poe, trilho: (id) => trilho(ks.findIndex((k) => k.id === id)) }; };
@@ -133,7 +133,9 @@
     SIM.g3Obliquo._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
   /* prisma reto de base qualquer (pontos 2D no sentido anti-horário) e dois sólidos numa figura só */
   G3.prismaBase = (b, h, nomes) => { const n = b.length, V = b.map((p) => [p[0], p[1], 0]).concat(b.map((p) => [p[0], p[1], h])), F = [Array.from({ length: n }, (_, i) => n - 1 - i), Array.from({ length: n }, (_, i) => n + i)]; for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n + ((i + 1) % n), n + i]); return { V, F, grupos: [0, 1].concat(Array(n).fill(2)), nomes: nomes || [], n, h }; };
-  G3.junta = (a, b) => ({ V: a.V.concat(b.V), F: a.F.concat(b.F.map((f) => f.map((i) => i + a.V.length))), nomes: [] });
+  G3.junta = (a, b) => ({ V: a.V.concat(b.V), F: a.F.concat(b.F.map((f) => f.map((i) => i + a.V.length))), nomes: [], liso: !!(a.liso && b.liso), grupos: a.grupos && b.grupos ? a.grupos.concat(b.grupos.map((g) => g + 100)) : undefined });
+  /* tronco de cilindro: corte inclinado, com a geratriz menor h1 em x = −r e a maior h2 em x = +r */
+  G3.cilTronco = (r, h1, h2) => { const m = G3.cilindro(r, (h1 + h2) / 2); m.V = m.V.map((p, i) => (i >= m.n ? [p[0], p[1], (h1 + h2) / 2 + ((h2 - h1) / 2) * (p[0] / r)] : p)); return m; };
 
   /* ---------- GE02: pirâmides ---------- */
   G3.piramideReg = (n, l, h, o) => G3.piramide(n, G3.raioDe(n, l), h, o);
@@ -161,4 +163,33 @@
       status: (v) => { const e = est(v); return `A pirâmide tem altura 4 e aresta da base 3 (volume ${nt(e.vol, 3)}). O plano laranja, paralelo à base, está a ${nt(e.d)} do vértice e separa uma <b>pirâmide pequena</b> (em cima), semelhante à grande, e um <b>tronco</b> (embaixo). A razão de semelhança é k = ${nt(e.d)} ÷ 4 = ${nt(e.k, 4)}. As <b>áreas</b> ficam multiplicadas por k² = ${nt(e.k * e.k, 4)} e os <b>volumes</b> por k³ = ${nt(e.k ** 3, 4)}. Coloque o corte na metade da altura: a pirâmide pequena fica com só 1/8 do volume, e o tronco com 7/8.`; } });
     function est(v) { v = v || pc.val(); const m = G3.piramideReg(v.n, L, H), c = G3.cortePir(m, v.d), vol = G3.vol(m), vp = G3.vol(c), ab = G3.areaFace(m.V, m.F[0]), ac = G3.areaFace(c.V, c.F[0]); return { d: v.d, n: v.n, k: v.d / H, ab, ac, ra: ac / ab, vol, vp, vt: vol - vp, rv: vp / vol, az: v._az }; }
     SIM.g3CortePir._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE03: cilindros ---------- */
+  G3.cil = (r, h) => ({ ab: Math.PI * r * r, al: 2 * Math.PI * r * h, at: 2 * Math.PI * r * (r + h), vol: Math.PI * r * r * h, mer: 2 * r * h, volta: 2 * Math.PI * r });
+  const kpi = (k, d = 2) => `${Math.abs(k - 1) < 1e-9 ? "" : nt(k, d)}π ≈ ${nt(k * Math.PI, 2)}`;
+  G3.kpi = kpi;
+
+  /* nome: "Cilindro e a sua planificação: raio, altura, áreas e volume" · matéria: Matemática · tema: GE03 */
+  SIM.g3Cilindro = (el, F) => { const S = 0.4, ALTO = 7.4;
+    const pc = G3.palco(el, { az: 25, el: 18, esc: 0.5, alto: ALTO, hmax: 420, knobs: [{ id: "r", rot: "raio", min: 0.5, max: 2, passo: 0.25, val: 1 }, { id: "h", rot: "altura", min: 1, max: 4, passo: 0.5, val: 3 }],
+      modelo: (v) => { const m = G3.move(G3.cilindro(v.r, v.h), [0, 0, -v.h / 2]), yc = 4.75, w = 2 * Math.PI * v.r * S, hs = v.h * S, rs = v.r * S, x0 = 6.7 - w / 2, cx = 6.7;
+        return { m, o: { centro: [2, yc], segs3: [[[0, 0, v.h / 2], [v.r, 0, v.h / 2], { cor: "#4c8dff", larg: 2.4 }], [[v.r, 0, -v.h / 2], [v.r, 0, v.h / 2], { cor: "var(--warn)", larg: 2.8 }]] },
+          extra2: { pols: [{ pts: [[x0, yc - hs / 2], [x0 + w, yc - hs / 2], [x0 + w, yc + hs / 2], [x0, yc + hs / 2]], cor: "var(--warn)", op: 0.22, larg: 1.6 }], circs: [[[cx, yc + hs / 2 + rs], rs, { cor: "#4c8dff", op: 0.22 }], [[cx, yc - hs / 2 - rs], rs, { cor: "#4c8dff", op: 0.22 }]],
+            txt: [[[cx, yc - 0.07], `2πr = ${nt(2 * Math.PI * v.r)}  por  h = ${nt(v.h)}`, { f: 10, cor: "var(--ink)" }], [[cx, ALTO - 0.25], "planificação: 1 retângulo + 2 círculos", { f: 10, cor: "var(--ink2)" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("área da base πr²", kpi(e.r * e.r, 4)) + vis("área lateral 2πrh", kpi(2 * e.r * e.h)) + vis("área total", kpi(2 * e.r * (e.r + e.h), 4)) + vis("volume πr²h", kpi(e.r * e.r * e.h, 4)); },
+      status: (v) => { const e = est(v); return `Corte a lateral do cilindro ao longo de uma <b>geratriz</b> (o segmento laranja) e abra: ela vira um <b>retângulo</b>. Um lado é a altura h = ${nt(e.h)}; o outro é a volta inteira da base, 2πr = ${nt(e.volta)}. Por isso a área lateral é 2πr · h. Somando os dois círculos das bases: área total = 2πr(h + r). O <b>volume</b> é área da base × altura, como no prisma: πr²h. Dobre o raio: a área da base e o volume ficam 4 vezes maiores. Dobre a altura: o volume só dobra.${Math.abs(e.h - 2 * e.r) < 1e-9 ? " Agora h = 2r: é o <b>cilindro equilátero</b>, e a seção pelo eixo é um quadrado." : ""}`; } });
+    function est(v) { v = v || pc.val(); return Object.assign(G3.cil(v.r, v.h), { r: v.r, h: v.h, az: v._az }); }
+    SIM.g3Cilindro._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Cilindro cortado por um plano paralelo ao eixo" · matéria: Matemática · tema: GE03 */
+  SIM.g3CorteCil = (el, F) => { const Rr = 2, H = 3, S = 0.62, ALTO = 7;
+    const pc = G3.palco(el, { az: 35, el: 22, esc: 0.62, alto: ALTO, hmax: 400, knobs: [{ id: "d", rot: "distância do plano ao eixo", min: 0, max: 1.9, passo: 0.1, val: 1.2 }],
+      modelo: (v) => { const m = G3.move(G3.cilindro(Rr, H), [0, 0, -H / 2]), e = est(v), w = e.w / 2, yc = 4.3, C = [7.4, yc];
+        return { m, o: { centro: [2.9, yc], pols3: [{ pts: [[v.d, -w, -H / 2], [v.d, w, -H / 2], [v.d, w, H / 2], [v.d, -w, H / 2]], cor: "var(--warn)", op: 0.4, larg: 2 }], segs3: [[[0, 0, -H / 2], [0, 0, H / 2], { cor: "var(--ink3)", larg: 1.2, trac: true }]] },
+          extra2: { circs: [[C, Rr * S, { cor: "var(--mod)", op: 0.08 }]], segs: [[[C[0] + v.d * S, C[1] - w * S], [C[0] + v.d * S, C[1] + w * S], { cor: "var(--warn)", larg: 3.4 }], [C, [C[0] + v.d * S, C[1]], { cor: "#4c8dff", larg: 2.2 }], [C, [C[0] + v.d * S, C[1] + w * S], { cor: "var(--ink2)", larg: 1.4, trac: true }]],
+            pts: [[C, "O", { pos: [-10, -8], r: 2.6, cor: "var(--ink2)" }]], txt: [[[C[0], ALTO - 0.3], "visto de cima", { f: 10, cor: "var(--ink2)" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("distância ao eixo", nt(e.d)) + vis("largura do corte", nt(e.w, 3)) + vis("altura do corte", nt(H)) + vis("área do corte", nt(e.area, 3)); },
+      status: (v) => { const e = est(v); return `O cilindro tem raio 2 e altura 3. Um plano paralelo ao eixo, a uma distância ${nt(e.d)} dele, corta o cilindro num <b>retângulo</b> (laranja): a altura é a do cilindro, e a largura é uma <b>corda</b> da base. Visto de cima, a corda, a distância ao eixo (azul) e o raio (tracejado) formam um triângulo retângulo: meia corda = √(2² − ${nt(e.d)}²) = ${nt(e.w / 2, 3)}, e a largura é ${nt(e.w, 3)}. Com a distância zero, o plano passa pelo eixo e o corte é a <b>seção meridiana</b>, a maior de todas: 4 por 3. Afastando o plano, o retângulo estreita, até sumir quando a distância chega ao raio.`; } });
+    function est(v) { v = v || pc.val(); const w = 2 * Math.sqrt(Rr * Rr - v.d * v.d); return { d: v.d, w, area: w * H, az: v._az }; }
+    SIM.g3CorteCil._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();
