@@ -69,7 +69,7 @@ window.CATALOGO.push(
     ["GE08","Sólidos de Revolução",["GE03","GE04","GE09"],true],
     ["GA01","Pontos e Coordenadas",["GP07","GP09","FX01"],true],
     ["GA02","Retas",["GA01","FX02","TG02"],true],
-    ["GA03","Cônicas",[]],
+    ["GA03","Cônicas",["GA02","GA01","GP06"],true],
     ["GA04","Lugares Geométricos",[]],
     ["GAAL","Geometria Analítica e Álgebra Linear",[]],
   ] },

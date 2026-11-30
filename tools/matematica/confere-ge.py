@@ -971,5 +971,44 @@ def _ga02():
     okk("GA02 chefão (e): ponto de x + 2y = 10 mais próximo da origem: (2; 4), a 2√5", perto(a2dpr((0, 0), (1, 2, 10)), 2 * sqrt(5)) and perto(hypot(2, 4), 2 * sqrt(5)) and perto(2 + 2 * 4, 10))
 _ga02()
 
+# ---------- GA03 ----------
+def _ga03():
+    okk = lambda m, c: ok(bool(c), m)
+    # circunferência: reduzida ↔ geral em pontos da curva
+    for (a, b), r in [((3, -2), 4), ((2, -3), 5), ((-4, 1), 3), ((1, 2), 5)]:
+        D, E, Fc = -2 * a, -2 * b, a * a + b * b - r * r
+        pts = [(a + r * cos(radians(t)), b + r * sin(radians(t))) for t in range(0, 360, 17)]
+        okk(f"GA03 circunferência de centro ({a}; {b}) e raio {r}: pontos satisfazem a geral x² + y² + {D}x + {E}y + {Fc} = 0; centro e raio voltam por completar quadrados", all(abs(x * x + y * y + D * x + E * y + Fc) < 1e-9 for x, y in pts) and (-D / 2, -E / 2) == (a, b) and perto(sqrt(D * D / 4 + E * E / 4 - Fc), r))
+    okk("GA03 Teorema 1: (x − 3)² + (y + 2)² = 16 ⟺ x² + y² − 6x + 4y − 3 = 0", 9 + 4 - 16 == -3)
+    okk("GA03 Teorema 2: centro (1; 2), raio 5, reta 3x + 4y + 4 = 0: d = 3, corda 8", perto(abs(3 + 8 + 4) / 5, 3) and perto(2 * sqrt(25 - 9), 8))
+    for d, mh, r in [(3, 4, 5), (6, 8, 10), (5, 12, 13), (12, 5, 13)]:
+        # corda medida pelas interseções: centro na origem, reta y = d
+        okk(f"GA03 corda a {d} do centro no raio {r}: {2 * mh}; tangente de um ponto a {r} do centro com raio {d}: {mh}", perto(2 * sqrt(r * r - d * d), 2 * mh) and perto(sqrt(r * r - d * d), mh))
+    # elipse: soma das distâncias em pontos da curva
+    for a, b, c in [(5, 4, 3), (5, 3, 4), (10, 8, 6), (13, 12, 5), (13, 5, 12)]:
+        s = [hypot(a * cos(radians(t)) + c, b * sin(radians(t))) + hypot(a * cos(radians(t)) - c, b * sin(radians(t))) for t in range(0, 360, 7)]
+        okk(f"GA03 elipse a={a}, b={b}: c={c}, soma das distâncias aos focos = {2 * a} em 52 pontos, e = {c / a:.3f}", all(perto(x, 2 * a) for x in s) and perto(sqrt(a * a - b * b), c))
+    okk("GA03 Teorema 3: (5; 0), (0; 4) e (3; 3,2) na elipse x²/25 + y²/16 = 1 com soma 10", all(perto(x * x / 25 + y * y / 16, 1) and perto(hypot(x + 3, y) + hypot(x - 3, y), 10) for x, y in [(5, 0), (0, 4), (3, 3.2)]))
+    # hipérbole: diferença das distâncias e assíntotas
+    for a, b, c in [(3, 4, 5), (4, 3, 5), (6, 8, 10), (5, 12, 13), (12, 5, 13)]:
+        ts = [i / 10 for i in range(-25, 26)]; ok_ = all(perto(abs(hypot(a * cosh_(t) + c, b * sinh_(t)) - hypot(a * cosh_(t) - c, b * sinh_(t))), 2 * a) for t in ts)
+        x = 1e6; okk(f"GA03 hipérbole a={a}, b={b}: c={c}, |diferença| = {2 * a} em 51 pontos; a curva encosta na assíntota y = (b/a)x", ok_ and perto(hypot(a, b), c) and abs(b / a * x - b * sqrt(x * x / (a * a) - 1)) < 1e-3)
+    # parábola
+    for p_ in [1, 2, 3, 5]:
+        okk(f"GA03 parábola y² = {4 * p_}x: distância ao foco = distância à diretriz = x + p em 41 pontos", all(perto(hypot(y * y / (4 * p_) - p_, y), y * y / (4 * p_) + p_) for y in [i / 2 for i in range(-20, 21)]))
+    okk("GA03 Teorema 4: (3; 6) e (12; 12) em y² = 12x, a 6 e a 15 do foco (3; 0)", perto(hypot(0, 6), 6) and perto(hypot(9, 12), 15) and 36 == 12 * 3 and 144 == 12 * 12)
+    # tangentes
+    for x0, y0, r in [(3, 4, 5), (-3, 4, 5), (6, 8, 10), (5, 12, 13)]:
+        # a reta x0·x + y0·y = r² tem um só ponto comum com a circunferência
+        qa = 1 + (x0 / y0) ** 2; qb = -2 * (r * r / y0) * (x0 / y0); qc = (r * r / y0) ** 2 - r * r
+        okk(f"GA03 tangente a x² + y² = {r * r} em ({x0}; {y0}): {x0}x + {y0}y = {r * r}, discriminante zero, coeficiente angular {-x0 / y0:.3f} e linear {r * r / y0:.3f}", abs(qb * qb - 4 * qa * qc) < 1e-6 and perto(-x0 / y0 * (y0 / x0), -1))
+    for m in [1, -1]:
+        okk(f"GA03 chefão (d): y = {m}x + 5 tangente a x²/9 + y²/16 = 1 (discriminante zero)", perto((90 * m) ** 2 - 4 * (16 + 9 * m * m) * 81, 0))
+    okk("GA03 chefão (d): para m = 0,5 e m = 2 a reta não é tangente", abs((90 * 0.5) ** 2 - 4 * (16 + 9 * 0.25) * 81) > 1 and abs((90 * 2) ** 2 - 4 * (16 + 36) * 81) > 1)
+    okk("GA03 exemplo 3: y² = 12x, P(12; 12): distância ao foco 15 = 12 + 3", perto(hypot(12 - 3, 12), 15))
+def cosh_(t): return (2.718281828459045 ** t + 2.718281828459045 ** -t) / 2
+def sinh_(t): return (2.718281828459045 ** t - 2.718281828459045 ** -t) / 2
+_ga03()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
