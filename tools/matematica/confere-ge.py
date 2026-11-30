@@ -773,5 +773,36 @@ def _ge05():
     okk("GE05 centros das faces do cubo de aresta 6: octaedro de volume 36 = 216/6, com arestas 3√2", perto(s3vol(V, F), 36) and all(perto(v3n(v3sub(V[i], V[j])), 3 * sqrt(2)) for i, j in s3arestas(F)))
 _ge05()
 
+# ---------- GE09 ----------
+def _ge09():
+    okk = lambda m, c: ok(bool(c), m)
+    def rel(a, b, t=2e-5): return abs(a - b) <= t * max(1, abs(b))
+    def discos(f, a, b, n=40000): return sum(pi * f(a + (i + 0.5) * (b - a) / n) ** 2 * (b - a) / n for i in range(n))
+    def faixas(f, a, b, n=40000):
+        s = 0.0
+        for i in range(n):
+            z0 = a + i * (b - a) / n; z1 = z0 + (b - a) / n; r0, r1 = f(z0), f(z1); s += pi * (r0 + r1) * hypot(r1 - r0, z1 - z0)
+        return s
+    for Rg in [1, 3, 6]:
+        f = lambda z: sqrt(max(0.0, Rg * Rg - z * z))
+        okk(f"GE09 esfera R={Rg}: volume 4πR³/3 (discos) e área 4πR² (faixas)", rel(discos(f, -Rg, Rg), 4 * pi * Rg ** 3 / 3) and rel(faixas(f, -Rg, Rg), 4 * pi * Rg * Rg, 2e-4))
+    for Rg, h in [(5, 3), (5, 2), (7, 4), (10, 9), (3, 3)]:
+        f = lambda z: sqrt(max(0.0, Rg * Rg - z * z))
+        okk(f"GE09 calota R={Rg}, h={h}: área 2πRh (faixas) e volume πh²(3R − h)/3 (discos)", rel(faixas(f, Rg - h, Rg), 2 * pi * Rg * h, 2e-4) and rel(discos(f, Rg - h, Rg), pi * h * h * (3 * Rg - h) / 3))
+    for Rg, d, r in [(5, 3, 4), (10, 6, 8), (13, 5, 12), (17, 8, 15), (25, 7, 24)]:
+        P = (r, 0, d); okk(f"GE09 seção da esfera R={Rg} a {d} do centro: raio {r}", perto(v3n(P), Rg) and perto(sqrt(Rg * Rg - d * d), r))
+    okk("GE09 fatias iguais: π(R² − d²) = πR² − πd² em 41 alturas, e esfera = cilindro − 2 cones", all(perto(pi * (4 - (i / 10) ** 2), pi * 4 - pi * (i / 10) ** 2) for i in range(-20, 21)) and perto(pi * 4 * 4 - 2 * pi * 4 * 2 / 3, 4 * pi * 8 / 3))
+    Rg, h = 5.0, 2.0  # segmento pelo outro sólido: cilindro de altura h menos tronco de cone de raios R − h e R
+    okk("GE09 chefão (c): cilindro de altura h menos tronco de cone = πh²(3R − h)/3", perto(pi * Rg * Rg * h - pi * h / 3 * (Rg * Rg + Rg * (Rg - h) + (Rg - h) ** 2), pi * h * h * (3 * Rg - h) / 3))
+    okk("GE09 esfera e cilindro circunscrito: razão 2/3 nos volumes e nas áreas totais; lateral do cilindro = área da esfera", perto((4 / 3) / 2, 2 / 3) and perto(4 / 6, 2 / 3) and perto(2 * pi * 1 * 2, 4 * pi))
+    for Rg in [3.0, 5.0, 10.0]:  # anel de altura h = 4: esfera furada, volume por coroas
+        hh = 4.0; a2 = Rg * Rg - hh * hh / 4; n = 40000; v = sum(pi * ((Rg * Rg - z * z) - a2) * (hh / n) for z in [-hh / 2 + (i + 0.5) * hh / n for i in range(n)])
+        okk(f"GE09 chefão (e): esfera de raio {Rg} furada, anel de altura 4: volume π·4³/6 (não depende do raio)", rel(v, pi * 64 / 6))
+    okk("GE09 exemplos: R=3: 36π e 36π; esfera 3 → cilindro de raio 2: altura 9; R=5, d=3: calota 20π", perto(4 * 9, 36) and perto(4 * 27 / 3, 36) and perto(4 * 27 / (3 * 4), 9) and perto(2 * 5 * 2, 20))
+    okk("GE09 esferinhas: (6/2)³ = 27; nível: esfera 3 em cilindro 6 sobe 1; esfera no cubo 6: 36π; cubo 4 na esfera: área 48π e volume 32π√3", perto((6 / 2) ** 3, 27) and perto(4 * 27 / (3 * 36), 1) and perto(4 / 3 * 27, 36) and perto(4 * (2 * sqrt(3)) ** 2, 48) and perto(4 / 3 * (2 * sqrt(3)) ** 3, 32 * sqrt(3)))
+    okk("GE09 semiesfera R=3: total 27π, volume 18π; fuso 60° R=3: 6π; cunha 60° R=3: 6π; paralelo 60° em R=10: raio 5", perto(3 * 9, 27) and perto(2 * 27 / 3, 18) and perto(60 / 360 * 36, 6) and perto(60 / 360 * 36, 6) and perto(10 * cos(radians(60)), 5))
+    okk("GE09 duas seções paralelas em R=5 (raios 3 e 4): distâncias 4 e 3 → 7 ou 1", perto(sqrt(25 - 9) + sqrt(25 - 16), 7) and perto(abs(sqrt(25 - 9) - sqrt(25 - 16)), 1))
+_ge09()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
