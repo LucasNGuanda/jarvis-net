@@ -1053,5 +1053,69 @@ def _ga04():
     okk("GA04 chefão (e): ponto médio da escada de comprimento 2ℓ = 10: sempre a 5 do canto", all(perto(hypot(10 * cos(radians(t)) / 2, 10 * sin(radians(t)) / 2), 5) for t in range(0, 91, 10)))
 _ga04()
 
+# ---------- GAAL ----------
+def _gaal():
+    okk = lambda m, c: ok(bool(c), m)
+    import random; rnd = random.Random(31)
+    def rv(n=3): return tuple(rnd.randint(-5, 5) for _ in range(n))
+    # produto escalar × lei dos cossenos
+    n = 0
+    for _ in range(200):
+        u, v = rv(), rv()
+        if v3n(u) < 1e-9 or v3n(v) < 1e-9: continue
+        lw = v3n(v3sub(u, v)); cs = (v3dot(u, u) + v3dot(v, v) - lw * lw) / (2 * v3n(u) * v3n(v))
+        if not perto(v3dot(u, v), v3n(u) * v3n(v) * cs): okk(f"GAAL produto escalar de {u} e {v}", False)
+        n += 1
+    okk(f"GAAL u·v = |u||v|cos θ, com o ângulo tirado dos três lados (lei dos cossenos), em {n} pares de vetores do espaço", n > 150)
+    okk("GAAL (3; 4)·(4; −3) = 0; (1; 2)·(3; 1) = 5 e ângulo 45°; (1; 2)·(−3; −1): 135°", 12 - 12 == 0 and perto(degrees(acos(5 / sqrt(50))), 45) and perto(degrees(acos(-5 / sqrt(50))), 135))
+    # produto vetorial: perpendicular e área (Heron)
+    n = 0
+    for _ in range(200):
+        u, v = rv(), rv(); c = v3cr(u, v)
+        if v3n(c) < 1e-9: continue
+        la, lb, lc = v3n(u), v3n(v), v3n(v3sub(u, v)); s = (la + lb + lc) / 2; heron = sqrt(max(0.0, s * (s - la) * (s - lb) * (s - lc)))
+        if not (v3dot(c, u) == 0 and v3dot(c, v) == 0 and abs(v3n(c) / 2 - heron) < 1e-6 * (1 + heron) and perto(v3dot(c, c), v3dot(u, u) * v3dot(v, v) - v3dot(u, v) ** 2)): okk(f"GAAL produto vetorial de {u} e {v}", False)
+        n += 1
+    okk(f"GAAL u × v perpendicular a u e a v, |u × v|/2 = área de Heron e |u × v|² = |u|²|v|² − (u·v)², em {n} pares", n > 150)
+    for u, v, nn in [((1, 2, 2), (2, 1, -2), 9), ((3, 0, 4), (0, 2, 0), 10), ((2, 2, 1), (1, -2, 2), 9), ((4, 0, 3), (0, 5, 0), 25), ((2, 1, 2), (1, 2, -2), 9), ((2, 0, 0), (0, 3, 0), 6)]:
+        okk(f"GAAL |{u} × {v}| = {nn}", perto(v3n(v3cr(u, v)), nn))
+    okk("GAAL Teorema 2: (1; 2; 2) × (2; 1; −2) = (−6; 6; −3)", v3cr((1, 2, 2), (2, 1, -2)) == (-6, 6, -3))
+    # produto misto × volume por tetraedros
+    for u, v, w in [((2, 0, 1), (1, 3, 0), (0, 1, 2)), ((1, 2, 0), (0, 1, 3), (2, -1, 1)), ((3, 1, -2), (1, 0, 2), (-1, 2, 1))]:
+        O = (0, 0, 0); P = [O, u, v, w, tuple(a + b for a, b in zip(u, v)), tuple(a + b for a, b in zip(u, w)), tuple(a + b for a, b in zip(v, w)), tuple(a + b + c for a, b, c in zip(u, v, w))]
+        Vv, Ff = s3casco(P); okk(f"GAAL produto misto de {u}, {v}, {w} = volume do paralelepípedo montado por coordenadas ({abs(v3dot(u, v3cr(v, w)))})", perto(s3vol(Vv, Ff), abs(v3dot(u, v3cr(v, w)))))
+    # plano por três pontos e distância
+    A_, u, v = (1, 0, 2), (1, 2, 2), (2, 1, -2); B_ = tuple(a + b for a, b in zip(A_, u)); C_ = tuple(a + b for a, b in zip(A_, v)); nrm = (-2, 2, -1)
+    okk("GAAL exemplo 2: plano por (1; 0; 2), (2; 2; 4), (3; 1; 0): −2x + 2y − z = −4 (os três pontos satisfazem)", len({v3dot(nrm, q) for q in [A_, B_, C_]}) == 1 and v3dot(nrm, A_) == -4)
+    for (a, b, c, nn), P0, t in [((1, 2, 2, 3), (3, 1, 2), 2), ((2, 3, 6, 7), (1, -2, 3), 3), ((2, -1, 2, 3), (0, 4, 1), 1), ((4, 4, 7, 9), (2, 2, -1), 2)]:
+        d = a * P0[0] + b * P0[1] + c * P0[2] - t * nn
+        # menor distância de P0 a pontos do plano, por amostragem em torno do pé
+        H = tuple(P0[i] - (t * nn / (nn * nn)) * (a, b, c)[i] for i in range(3)); e1 = v3cr((a, b, c), (1, 0, 0) if abs(a) < nn else (0, 1, 0)); e2 = v3cr((a, b, c), e1)
+        mn = min(v3n(v3sub(tuple(H[i] + s_ * e1[i] / v3n(e1) + r_ * e2[i] / v3n(e2) for i in range(3)), P0)) for s_ in [-1, -0.3, 0, 0.3, 1] for r_ in [-1, -0.3, 0, 0.3, 1])
+        okk(f"GAAL distância de {P0} ao plano {a}x + {b}y + {c}z = {d}: {t} (o pé está no plano e é o ponto mais próximo)", perto(abs(v3dot((a, b, c), P0) - d) / nn, t) and perto(v3dot((a, b, c), H), d) and perto(mn, t))
+    okk("GAAL Teorema 4: P(3; 1; 2), plano x + 2y + 2z = 3: distância 2, pé (7/3; −1/3; 2/3)", perto(7 / 3 - 2 / 3 + 4 / 3, 3) and perto(v3n(v3sub((7 / 3, -1 / 3, 2 / 3), (3, 1, 2))), 2))
+    okk("GAAL ex. 12: reta por (1; 0; 2) na direção (1; 1; 0) fura x + 2y + 2z = 11 em (3; 2; 2)", 3 + 4 + 4 == 11)
+    for n1, n2, t in [((1, 1, 0), (0, 1, 1), 60), ((1, 0, 1), (1, 1, 0), 60), ((1, 1, 1), (1, -1, 0), 90), ((1, 2, 2), (2, -2, 1), 90), ((1, 0, 0), (1, 1, 0), 45), ((0, 1, 0), (0, 1, 1), 45), ((1, 0, -1), (0, 1, -1), 60), ((2, 1, 2), (1, 2, -2), 90)]:
+        okk(f"GAAL ângulo entre os planos de normais {n1} e {n2}: {t}°", perto(degrees(acos(abs(v3dot(n1, n2)) / (v3n(n1) * v3n(n2)))), t))
+    # matrizes
+    def area2(P): return abs(sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))) / 2
+    n = 0
+    for _ in range(200):
+        a, b, c, d = [rnd.randint(-4, 4) for _ in range(4)]; T = lambda q: (a * q[0] + b * q[1], c * q[0] + d * q[1]); pol = [(0, 0), (2, 0), (2, 1.5), (1, 2.5), (0, 1.5)]
+        if not perto(area2([T(q) for q in pol]), abs(a * d - b * c) * area2(pol)): okk(f"GAAL área pela matriz {(a, b, c, d)}", False)
+        n += 1
+    okk(f"GAAL área da imagem = |det| × área, em {n} matrizes aplicadas a um pentágono", n == 200)
+    okk("GAAL exemplo 3: matriz (2 1; 0 3) leva (2; 0) em (4; 0) e (0; 2) em (2; 6); área 2 vira 12", area2([(0, 0), (4, 0), (2, 6)]) == 12)
+    okk("GAAL Teorema 5: matriz (2 −1; 1 2): quadrado unitário vira (0; 0), (2; 1), (1; 3), (−1; 2), de área 5", area2([(0, 0), (2, 1), (1, 3), (-1, 2)]) == 5)
+    okk("GAAL rotação: comprimentos preservados e determinante 1 em 12 ângulos", all(perto(hypot(3 * cos(radians(t)) - 4 * sin(radians(t)), 3 * sin(radians(t)) + 4 * cos(radians(t))), 5) and perto(cos(radians(t)) ** 2 + sin(radians(t)) ** 2, 1) for t in range(0, 360, 30)))
+    n = 0
+    for _ in range(200):
+        a, b, c, d, e, f, g, h = [rnd.randint(-4, 4) for _ in range(8)]
+        if (a * e + b * g) * (c * f + d * h) - (a * f + b * h) * (c * e + d * g) != (a * d - b * c) * (e * h - f * g): okk("GAAL det(AB)", False)
+        n += 1
+    okk(f"GAAL det(AB) = det A · det B em {n} pares de matrizes inteiras", n == 200)
+    okk("GAAL coplanaridade: w = 2u − v com u = (1; 0; 2), v = (0; 1; 3): w = (2; −1; 1) e produto misto zero", v3dot((2, -1, 1), v3cr((1, 0, 2), (0, 1, 3))) == 0)
+_gaal()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

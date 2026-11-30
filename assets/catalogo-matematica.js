@@ -71,7 +71,7 @@ window.CATALOGO.push(
     ["GA02","Retas",["GA01","FX02","TG02"],true],
     ["GA03","Cônicas",["GA02","GA01","GP06"],true],
     ["GA04","Lugares Geométricos",["GA03","GA02","GP08"],true],
-    ["GAAL","Geometria Analítica e Álgebra Linear",[]],
+    ["GAAL","Geometria Analítica e Álgebra Linear",["GA02","GE07","MD01"],true],
   ] },
   { id:"AL", area:"mat", letra:"AL", cor:"--mC", nome:"Álgebra", desc:"Polinômios, sequências, matrizes, complexos e combinatória.", temas:[
     ["FX01","Intuição e Definições",[],true],
