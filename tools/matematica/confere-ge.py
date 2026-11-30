@@ -1010,5 +1010,48 @@ def cosh_(t): return (2.718281828459045 ** t + 2.718281828459045 ** -t) / 2
 def sinh_(t): return (2.718281828459045 ** t - 2.718281828459045 ** -t) / 2
 _ga03()
 
+# ---------- GA04 ----------
+def _ga04():
+    okk = lambda m, c: ok(bool(c), m)
+    import random; rnd = random.Random(23)
+    def fora(n=60): return [(rnd.uniform(-9, 9), rnd.uniform(-9, 9)) for _ in range(n)]
+    # mediatriz de A(0; 0), B(4; 2): 2x + y = 5
+    A_, B_ = (0, 0), (4, 2)
+    okk("GA04 mediatriz de (0; 0) e (4; 2) é 2x + y = 5: pontos da reta equidistam; pontos fora, não", all(perto(a2dist((t, 5 - 2 * t), A_), a2dist((t, 5 - 2 * t), B_)) for t in [-3, 0, 1.5, 4]) and all(abs(a2dist(q, A_) - a2dist(q, B_)) > 1e-6 for q in fora() if abs(2 * q[0] + q[1] - 5) > 1e-3))
+    # bissetrizes de 3x + 4y = 9 e 4x + 3y = 2
+    r, s = (3, 4, 9), (4, 3, 2)
+    okk("GA04 bissetrizes de 3x + 4y = 9 e 4x + 3y = 2: y = x + 7 e y = −x + 11/7 (pontos equidistantes); perpendiculares", all(perto(a2dpr((t, t + 7), r), a2dpr((t, t + 7), s)) and perto(a2dpr((t, -t + 11 / 7), r), a2dpr((t, -t + 11 / 7), s)) for t in [-4, 0, 2.5]) and all(abs(a2dpr(q, r) - a2dpr(q, s)) > 1e-6 for q in fora() if abs(q[1] - q[0] - 7) > 1e-3 and abs(q[1] + q[0] - 11 / 7) > 1e-3))
+    # ângulo reto: circunferência de diâmetro AB
+    A_, B_ = (-5, 0), (5, 0)
+    def reto(P): return abs((A_[0] - P[0]) * (B_[0] - P[0]) + (A_[1] - P[1]) * (B_[1] - P[1])) < 1e-9
+    okk("GA04 ângulo APB reto ⟺ P em x² + y² = 25 (36 pontos da curva e 60 fora)", all(reto((5 * cos(radians(t)), 5 * sin(radians(t)))) for t in range(5, 360, 10)) and not any(reto(q) for q in fora() if abs(q[0] ** 2 + q[1] ** 2 - 25) > 1e-3))
+    okk("GA04 Teorema 3: P(3; 4): PA² = 80, PB² = 20, soma 100 = AB²", (3 + 5) ** 2 + 16 == 80 and (3 - 5) ** 2 + 16 == 20)
+    for a, rr in [(3, 4), (1, 2), (5, 7)]:
+        k = 2 * (rr * rr + a * a); okk(f"GA04 PA² + PB² = {k} com A(−{a}; 0), B({a}; 0): circunferência de raio {rr}", all(perto((rr * cos(radians(t)) + a) ** 2 + (rr * sin(radians(t))) ** 2 + (rr * cos(radians(t)) - a) ** 2 + (rr * sin(radians(t))) ** 2, k) for t in range(0, 360, 20)))
+    okk("GA04 PA² − PB² = 24 com A(−2; 0), B(2; 0): reta x = 3", all(perto((3 + 2) ** 2 + y * y - ((3 - 2) ** 2 + y * y), 24) for y in [-4, 0, 2.5]))
+    # Apolônio
+    for k, B_, C, rr in [(2, (6, 0), (8, 0), 4), (2, (3, 0), (4, 0), 2), (3, (8, 0), (9, 0), 3), (0.5, (3, 0), (-1, 0), 2)]:
+        pts = [(C[0] + rr * cos(radians(t)), C[1] + rr * sin(radians(t))) for t in range(0, 360, 15)]
+        okk(f"GA04 Apolônio k={k}, A(0; 0), B{B_}: centro {C}, raio {rr}: 24 pontos com PA/PB = k; pontos fora, não", all(perto(hypot(*q) / a2dist(q, B_), k) for q in pts) and all(abs(hypot(*q) / a2dist(q, B_) - k) > 1e-6 for q in fora() if abs(a2dist(q, C) - rr) > 1e-3))
+    okk("GA04 chefão (a): fórmulas gerais do centro k²d/(k² − 1) e do raio kd/|1 − k²| para k = 2, d = 6", perto(4 * 6 / 3, 8) and perto(2 * 6 / 3, 4))
+    # pontos médios
+    Rg, a = 6, 4; okk("GA04 pontos médios de A(4; 0) a Q em x² + y² = 36: circunferência de centro (2; 0) e raio 3", all(perto(a2dist(((Rg * cos(radians(t)) + a) / 2, Rg * sin(radians(t)) / 2), (2, 0)), 3) for t in range(0, 360, 20)))
+    # parábola: ponto (0; p) e eixo x
+    okk("GA04 equidistantes de F(0; 2) e do eixo x: y = (x² + 4)/4; em x = 4, y = 5", all(perto(hypot(x, (x * x + 4) / 4 - 2), (x * x + 4) / 4) for x in [-5, -1, 0, 2, 4]) and perto((16 + 4) / 4, 5))
+    okk("GA04 |x| + |y| = 3: quadrado de vértices (±3; 0), (0; ±3), área 18", perto(a2dist((3, 0), (0, 3)) ** 2, 18))
+    okk("GA04 triângulo PAB de área 12 com AB = 6: altura 4, retas a 8 uma da outra", perto(2 * 12 / 6, 4))
+    # arco capaz de 45°
+    a = 3; C = (0, a); rr = a * sqrt(2)
+    def ang(P): t = abs(degrees(atan2(-P[1], -a - P[0]) - atan2(-P[1], a - P[0]))); return min(t, 360 - t)
+    okk("GA04 arco capaz de 45° sobre AB = 6: centro (0; 3), raio 3√2; pontos do arco superior veem AB sob 45°", all(perto(ang((C[0] + rr * cos(radians(t)), C[1] + rr * sin(radians(t)))), 45) for t in range(-30, 211, 20)))
+    # cordas por A: pontos médios na circunferência de diâmetro OA
+    O, Aq, Rg = (0, 0), (2, 0), 4
+    def medio_corda(t):
+        d = (cos(radians(t)), sin(radians(t))); b_ = 2 * (Aq[0] * d[0] + Aq[1] * d[1]); c_ = Aq[0] ** 2 + Aq[1] ** 2 - Rg * Rg; dl = sqrt(b_ * b_ - 4 * c_); s1_, s2_ = (-b_ + dl) / 2, (-b_ - dl) / 2
+        return ((2 * Aq[0] + (s1_ + s2_) * d[0]) / 2, (2 * Aq[1] + (s1_ + s2_) * d[1]) / 2)
+    okk("GA04 chefão (d): pontos médios das cordas por A(2; 0) na circunferência de raio 4: todos na circunferência de centro (1; 0) e raio 1", all(perto(a2dist(medio_corda(t), (1, 0)), 1) for t in range(0, 180, 9)))
+    okk("GA04 chefão (e): ponto médio da escada de comprimento 2ℓ = 10: sempre a 5 do canto", all(perto(hypot(10 * cos(radians(t)) / 2, 10 * sin(radians(t)) / 2), 5) for t in range(0, 91, 10)))
+_ga04()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
