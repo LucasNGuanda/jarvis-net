@@ -1,0 +1,105 @@
+/* Matemática · módulo GE (Geometria), parte espacial: núcleo SIM.g3 e laboratórios do GE07 (geometria de posição).
+   Usa o núcleo plano (SIM.ge: desenho em escala e palco de arrastar). Tudo é desenhado em PROJEÇÃO PARALELA (ortogonal): segmentos paralelos continuam
+   paralelos e as proporções ao longo de cada direção se mantêm; ângulos e comprimentos aparecem deformados, como em todo desenho de sólido.
+   Arestas escondidas saem tracejadas (decididas pelas faces voltadas para trás). Contas conferidas em Python (tools/matematica/confere-ge.py). */
+(function () {
+  const SIM = (window.SIM = window.SIM || {}), M = SIM.mb, A = SIM.al, G = SIM.ge, { vis } = A, nt = G.nt, RAD = Math.PI / 180, G3 = (SIM.g3 = SIM.g3 || {});
+
+  /* ---------- vetores ---------- */
+  G3.soma = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; G3.sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; G3.esc = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  G3.pint = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; G3.vet = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  G3.norma = (a) => Math.hypot(a[0], a[1], a[2]); G3.dist = (a, b) => G3.norma(G3.sub(a, b)); G3.medio = (a, b) => G3.esc(G3.soma(a, b), 0.5);
+  G3.ang = (u, v) => Math.acos(Math.max(-1, Math.min(1, G3.pint(u, v) / (G3.norma(u) * G3.norma(v))))) / RAD;
+
+  /* ---------- projeção paralela: gira az em torno do eixo vertical (z) e inclina a câmera el para cima ---------- */
+  G3.gira = (P, az) => { const c = Math.cos(az * RAD), s = Math.sin(az * RAD); return [P[0] * c - P[1] * s, P[0] * s + P[1] * c, P[2]]; };
+  G3.proj = (P, az, el) => { const q = G3.gira(P, az), c = Math.cos(el * RAD), s = Math.sin(el * RAD); return [q[0], q[2] * c + q[1] * s, q[1] * c - q[2] * s]; }; /* [x da tela, y da tela, profundidade (maior = mais longe)] */
+  const normalDe = (V, f) => { let n = [0, 0, 0]; for (let i = 0; i < f.length; i++) { const a = V[f[i]], b = V[f[(i + 1) % f.length]]; n = G3.soma(n, [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]); } return n; };
+  G3.normal = normalDe;
+  /* face voltada para a câmera? (normal para fora, pelo sentido dos vértices) */
+  G3.visivel = (V, f, az, el) => { const n = G3.gira(normalDe(V, f), az); return n[1] * Math.cos(el * RAD) - n[2] * Math.sin(el * RAD) < -1e-9; };
+
+  /* ---------- medidas de poliedros fechados (faces orientadas para fora) ---------- */
+  G3.areaFace = (V, f) => G3.norma(normalDe(V, f)) / 2;
+  G3.vol = (m) => { let v = 0; m.F.forEach((f) => { for (let i = 1; i < f.length - 1; i++) v += G3.pint(m.V[f[0]], G3.vet(m.V[f[i]], m.V[f[i + 1]])) / 6; }); return v; };
+  G3.areaTotal = (m) => m.F.reduce((s, f) => s + G3.areaFace(m.V, f), 0);
+  G3.arestas = (m) => { const mapa = {}; m.F.forEach((f, k) => f.forEach((a, i) => { const b = f[(i + 1) % f.length], ch = Math.min(a, b) + "-" + Math.max(a, b); (mapa[ch] = mapa[ch] || { a: Math.min(a, b), b: Math.max(a, b), fs: [] }).fs.push(k); })); return Object.values(mapa); };
+
+  /* ---------- sólidos (base no plano z = 0, centrada na origem) ---------- */
+  const NOM = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  G3.caixa = (a, b, c) => ({ V: [[-a / 2, -b / 2, 0], [a / 2, -b / 2, 0], [a / 2, b / 2, 0], [-a / 2, b / 2, 0], [-a / 2, -b / 2, c], [a / 2, -b / 2, c], [a / 2, b / 2, c], [-a / 2, b / 2, c]], F: [[0, 3, 2, 1], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], nomes: "ABCDEFGH".split(""), a, b, c });
+  G3.prisma = (n, r, h, o = {}) => { const V = [], F = [], ini = o.ini === undefined ? -90 - 180 / n : o.ini; for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { const g = (ini + (360 * i) / n) * RAD; V.push([r * Math.cos(g), r * Math.sin(g), k * h]); }
+    F.push(Array.from({ length: n }, (_, i) => n - 1 - i)); F.push(Array.from({ length: n }, (_, i) => n + i)); for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n + ((i + 1) % n), n + i]);
+    return { V, F, grupos: [0, 1].concat(Array(n).fill(2)), liso: !!o.liso, nomes: o.liso ? [] : NOM.slice(0, n).split("").concat(NOM.slice(0, n).split("").map((x) => x + "'")), n, r, h }; };
+  G3.piramide = (n, r, h, o = {}) => { const V = [], F = [], ini = o.ini === undefined ? -90 - 180 / n : o.ini; for (let i = 0; i < n; i++) { const g = (ini + (360 * i) / n) * RAD; V.push([r * Math.cos(g), r * Math.sin(g), 0]); } V.push([o.dx || 0, o.dy || 0, h]);
+    F.push(Array.from({ length: n }, (_, i) => n - 1 - i)); for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n]);
+    return { V, F, grupos: [0].concat(Array(n).fill(1)), liso: !!o.liso, nomes: o.liso ? [] : NOM.slice(0, n).split("").concat(["V"]), n, r, h }; };
+  G3.tronco = (n, r1, r2, h, o = {}) => { const m = G3.prisma(n, r1, h, o); for (let i = 0; i < n; i++) { const g = Math.atan2(m.V[i][1], m.V[i][0]); m.V[n + i] = [r2 * Math.cos(g), r2 * Math.sin(g), h]; } m.r2 = r2; return m; };
+  G3.cilindro = (r, h) => G3.prisma(60, r, h, { liso: true, ini: 0 }); G3.cone = (r, h) => G3.piramide(60, r, h, { liso: true, ini: 0 });
+
+  /* ---------- cena: transforma um modelo 3D no objeto que o G.fig desenha ----------
+     o = { az, el, esc (fator), centro: [x, y] (onde cai a origem), semNomes, cor, segs3: [[P, Q, est]], pts3: [[P, rót, est]], pols3: [{ pts, cor, op }], angs3: [[A, V, B, est]], meds3: [[P, Q, texto, est]],
+           esferas: [[centro, raio, est]], aneis: [[centro, raio, est]] (círculos horizontais) } */
+  G3.cena = (m, o = {}) => { const az = o.az === undefined ? 25 : o.az, el = o.el === undefined ? 20 : o.el, k = o.esc || 1, c0 = o.centro || [0, 0], P2 = (P) => { const q = G3.proj(P, az, el); return [c0[0] + k * q[0], c0[1] + k * q[1]]; }, cor = o.cor || "var(--mod)";
+    const r = { pols: [], segs: [], pts: [], txt: [], angs: [], meds: [], circs: [] };
+    if (m && m.V) { const vz = m.F.map((f) => G3.visivel(m.V, f, az, el)); m.F.forEach((f, i) => { if (vz[i]) r.pols.push({ pts: f.map((j) => P2(m.V[j])), cor, op: o.opFace === undefined ? 0.1 : o.opFace, larg: 0.01 }); });
+      const escond = [], frente = []; G3.arestas(m).forEach((e) => { const v = e.fs.some((f) => vz[f]); if (m.liso) { const gs = e.fs.map((f) => m.grupos[f]), borda = gs[0] !== gs[1], silhueta = e.fs.length === 2 && vz[e.fs[0]] !== vz[e.fs[1]]; if (!borda && !silhueta) return; } (v ? frente : escond).push([P2(m.V[e.a]), P2(m.V[e.b]), v ? { cor, larg: 1.8 } : { cor, larg: 1.1, trac: true }]); });
+      r.segs = escond.concat(frente); if (!o.semNomes && m.nomes) { const cg = m.V.reduce((s, v) => G3.soma(s, v), [0, 0, 0]).map((x) => x / m.V.length), cg2 = P2(cg); m.nomes.forEach((nm, i) => { if (nm) { const q = P2(m.V[i]); r.pts.push([q, nm, { pos: G.fora(q, cg2, 14), r: 2.2, cor: "var(--ink2)" }]); } }); } }
+    (o.esferas || []).forEach(([C, R, e]) => { r.circs.push([P2(C), k * R, Object.assign({ cor, op: 0.08, larg: 1.8 }, e || {})]); });
+    (o.aneis || []).forEach(([C, R, e]) => { const n = 48, pt = (i) => G3.soma(C, [R * Math.cos((i * 2 * Math.PI) / n), R * Math.sin((i * 2 * Math.PI) / n), 0]); for (let i = 0; i < n; i++) { const a = pt(i), b = pt(i + 1), atras = G3.proj(G3.medio(a, b), az, el)[2] > G3.proj(C, az, el)[2]; r.segs.push([P2(a), P2(b), Object.assign({ cor, larg: atras ? 1 : 1.5, trac: atras }, e || {}, atras ? { larg: 1 } : {})]); } });
+    (o.pols3 || []).forEach((p) => r.pols.push(Object.assign({}, p, { pts: p.pts.map(P2) })));
+    (o.segs3 || []).forEach(([a, b, e]) => r.segs.push([P2(a), P2(b), e || { cor: "var(--warn)", larg: 2 }]));
+    (o.angs3 || []).forEach(([a, v, b, e]) => r.angs.push([P2(a), P2(v), P2(b), e || {}]));
+    (o.meds3 || []).forEach(([a, b, t, e]) => r.meds.push([P2(a), P2(b), t, e || {}]));
+    (o.pts3 || []).forEach(([p, t, e]) => { const q = P2(p); r.pts.push([q, t, Object.assign({ r: 3.5, cor: "var(--warn)", pos: [10, 10] }, e || {})]); });
+    r.P2 = P2; return r; };
+  /* figura estática de tema */
+  G3.fig = (m, o = {}, D) => { const c = G3.cena(m, o), x = o.extra || {}; return G.fig({ pols: c.pols.concat(x.pols || []), segs: c.segs.concat(x.segs || []), pts: c.pts.concat(x.pts || []), txt: (x.txt || []), angs: c.angs.concat(x.angs || []), meds: c.meds.concat(x.meds || []), circs: c.circs, hmax: o.hmax || 250, marg: o.marg === undefined ? 34 : o.marg, vista: o.vista }, D); };
+
+  /* ---------- palco 3D com botões de arrastar em trilhos ----------
+     cfg = { knobs: [{ id, rot, min, max, passo, val, fmt }], modelo: (v) => ({ m, o }), esc, centro, leitor: (v) => html, status: (v) => html, az, el, hmax }
+     Sempre há o botão "girar" (ângulo da vista). Devolve { poe(valores), val() } */
+  G3.palco = (el, cfg) => { const ks = [{ id: "_az", rot: "girar a vista", min: -180, max: 180, passo: 5, val: cfg.az === undefined ? 25 : cfg.az, fmt: (v) => nt(v, 0) + "°" }].concat(cfg.knobs || []), v = {}; ks.forEach((k) => (v[k.id] = k.val));
+    const cols = ks.length > 2 ? 2 : ks.length, larg = cols === 2 ? 3.6 : 5, trilho = (i) => { const col = i % cols, lin = Math.floor(i / cols), x0 = cols === 2 ? 0.9 + col * 4.9 : 2.5; return { x0, x1: x0 + larg, y: 0.4 + 0.8 * (Math.ceil(ks.length / cols) - 1 - lin) }; }, base = 0.4 + 0.8 * Math.ceil(ks.length / cols) + 0.15;
+    const pos = (k, i) => { const t = trilho(i); return [t.x0 + ((v[k.id] - k.min) / (k.max - k.min)) * (t.x1 - t.x0), t.y]; }, pts = {}; ks.forEach((k, i) => (pts[k.id] = pos(k, i)));
+    const pa = G.arrasta(el, { vista: [0, 10, 0, cfg.alto || 6.8], hmax: cfg.hmax || 380, pts, rot: Object.fromEntries(ks.map((k) => [k.id, ""])), ctrls: cfg.ctrls || "",
+      limita: (id, p) => { const i = ks.findIndex((k) => k.id === id), k = ks[i], t = trilho(i); let val = k.min + ((Math.max(t.x0, Math.min(t.x1, p[0])) - t.x0) / (t.x1 - t.x0)) * (k.max - k.min); val = Math.round(val / k.passo) * k.passo; v[id] = +Math.max(k.min, Math.min(k.max, val)).toFixed(6); return pos(k, i); },
+      cena: (P) => { ks.forEach((k, i) => (P[k.id] = pos(k, i))); const mo = cfg.modelo(v), alto = cfg.alto || 6.8, c = G3.cena(mo.m, Object.assign({ az: v._az, el: cfg.el === undefined ? 20 : cfg.el, esc: cfg.esc || 1, centro: cfg.centro || [5, base + (alto - base) / 2 - 0.2] }, mo.o || {})), x = mo.extra2 || {};
+        const segs = c.segs.concat(x.segs || []), txt = (x.txt || []).slice(); ks.forEach((k, i) => { const t = trilho(i); segs.push([[t.x0, t.y], [t.x1, t.y], { cor: "var(--ink3)", larg: 2 }]); txt.push([[(t.x0 + t.x1) / 2, t.y + 0.36], `${k.rot}: ${(k.fmt || ((z) => nt(z)))(v[k.id])}`, { f: 10, cor: "var(--ink2)" }]); });
+        return { pols: c.pols.concat(x.pols || []), segs, pts: c.pts.concat(x.pts || []), txt, angs: c.angs, meds: c.meds, circs: c.circs }; },
+      leitor: () => (cfg.leitor ? cfg.leitor(v) : ""), status: () => (cfg.status ? cfg.status(v) : "") });
+    const poe = (o) => { Object.keys(o || {}).forEach((id) => { const k = ks.find((z) => z.id === id || (id === "az" && z.id === "_az")); if (k) v[k.id] = Math.max(k.min, Math.min(k.max, +o[id])); }); pa.redesenha(); };
+    return { poe, val: () => Object.assign({}, v), redesenha: pa.redesenha, arrasta: pa.poe, trilho: (id) => trilho(ks.findIndex((k) => k.id === id)) }; };
+
+  /* ---------- GE07 ---------- */
+  /* posição relativa de duas retas (cada uma por dois pontos): tipo, ângulo entre as direções (0° a 90°) e distância */
+  G3.posRetas = (P1, Q1, P2, Q2) => { const u = G3.sub(Q1, P1), w = G3.sub(Q2, P2), n = G3.vet(u, w), nn = G3.norma(n), d0 = G3.sub(P2, P1), ang = Math.min(G3.ang(u, w), 180 - G3.ang(u, w));
+    if (nn < 1e-9 * G3.norma(u) * G3.norma(w)) { const dist = G3.norma(G3.vet(d0, u)) / G3.norma(u); return { tipo: dist < 1e-9 ? "coincidentes" : "paralelas", ang: 0, dist }; }
+    const dist = Math.abs(G3.pint(d0, n)) / nn; return { tipo: dist < 1e-9 ? "concorrentes" : "reversas", ang: +ang.toFixed(9), dist }; };
+  /* ângulo entre uma reta (direção d) e um plano (normal n), de 0° a 90°; distância de um ponto a um plano (ponto A, normal n) */
+  G3.angRetaPlano = (d, n) => 90 - Math.min(G3.ang(d, n), 180 - G3.ang(d, n)); G3.distPontoPlano = (P, A0, n) => Math.abs(G3.pint(G3.sub(P, A0), n)) / G3.norma(n);
+  G3.distPontoReta = (P, A0, B0) => G3.norma(G3.vet(G3.sub(P, A0), G3.sub(B0, A0))) / G3.dist(A0, B0);
+  /* retas notáveis de uma caixa ABCDEFGH (ABCD embaixo, EFGH em cima, E sobre A) */
+  G3.RETAS = [["AB", 0, 1], ["BC", 1, 2], ["CD", 2, 3], ["AD", 0, 3], ["EF", 4, 5], ["FG", 5, 6], ["GH", 6, 7], ["EH", 4, 7], ["AE", 0, 4], ["BF", 1, 5], ["CG", 2, 6], ["DH", 3, 7], ["AC", 0, 2], ["BD", 1, 3], ["EG", 4, 6], ["AF", 0, 5], ["BG", 1, 6], ["AH", 0, 7], ["AG", 0, 6], ["BH", 1, 7], ["CE", 2, 4]];
+  G3.retaDe = (m, nome) => { const r = G3.RETAS.find((x) => x[0] === nome); return [m.V[r[1]], m.V[r[2]]]; };
+
+  /* nome: "Duas retas no paralelepípedo: paralelas, concorrentes ou reversas?" · matéria: Matemática · tema: GE07 */
+  SIM.g3Retas = (el, F) => { const m = G3.caixa(4, 3, 2.4), n = G3.RETAS.length;
+    const pc = G3.palco(el, { az: 25, esc: 0.78, knobs: [{ id: "r", rot: "reta r (laranja)", min: 0, max: n - 1, passo: 1, val: 0, fmt: (v) => G3.RETAS[v][0] }, { id: "s", rot: "reta s (azul)", min: 0, max: n - 1, passo: 1, val: 6, fmt: (v) => G3.RETAS[v][0] }],
+      modelo: (v) => { const r = G3.RETAS[v.r], s = G3.RETAS[v.s]; return { m, o: { segs3: [[m.V[r[1]], m.V[r[2]], { cor: "var(--warn)", larg: 4 }], [m.V[s[1]], m.V[s[2]], { cor: "#4c8dff", larg: 4 }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("reta r", e.r) + vis("reta s", e.s) + vis("posição relativa", e.tipo) + vis("ângulo entre elas", G.gr(e.ang)) + vis("distância entre elas", nt(e.dist, 3)); },
+      status: (v) => { const e = est(v); const exp = { coincidentes: "As duas escolhas são a <b>mesma</b> reta.", paralelas: "Elas têm a mesma direção e não têm ponto comum: são <b>paralelas</b>, e existe um plano que contém as duas.", concorrentes: "Elas se cruzam num ponto: são <b>concorrentes</b>, e existe um único plano que contém as duas.", reversas: "Elas não se encontram <b>nem</b> têm a mesma direção: são <b>reversas</b>. Nenhum plano contém as duas ao mesmo tempo. Isso só existe no espaço." }[e.tipo];
+        return `O paralelepípedo tem arestas 4, 3 e 2,4. Arraste os botões para escolher as retas r e s (arestas e diagonais) e gire a vista: duas retas que parecem se cruzar no desenho podem estar em profundidades diferentes. Agora, r = ${e.r} e s = ${e.s}. ${exp} O ângulo entre duas retas, mesmo reversas, é medido levando uma delas paralelamente até cruzar a outra: ${G.gr(e.ang)}. A distância entre elas é o menor segmento que as liga: ${nt(e.dist, 3)}.`; } });
+    function est(v) { v = v || pc.val(); const r = G3.RETAS[v.r], s = G3.RETAS[v.s], q = G3.posRetas(m.V[r[1]], m.V[r[2]], m.V[s[1]], m.V[s[2]]); return Object.assign(q, { r: r[0], s: s[0], az: v._az }); }
+    SIM.g3Retas._ult = { poe: (o) => { const z = {}; if (o.r !== undefined) z.r = typeof o.r === "string" ? G3.RETAS.findIndex((x) => x[0] === o.r) : o.r; if (o.s !== undefined) z.s = typeof o.s === "string" ? G3.RETAS.findIndex((x) => x[0] === o.s) : o.s; if (o.az !== undefined) z._az = o.az; pc.poe(z); }, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho, m }; };
+
+  /* nome: "Reta inclinada sobre um plano: projeção, ângulo e as três perpendiculares" · matéria: Matemática · tema: GE07 */
+  SIM.g3Inclinada = (el, F) => { const L = 3.2, plano = { V: [[-L, -L, 0], [L, -L, 0], [L, L, 0], [-L, L, 0]], F: [[0, 1, 2, 3], [3, 2, 1, 0]], nomes: [] };
+    const pc = G3.palco(el, { az: 30, el: 24, esc: 0.72, knobs: [{ id: "h", rot: "altura de P", min: 0.5, max: 3.5, passo: 0.1, val: 2 }, { id: "d", rot: "afastamento do pé", min: 0.5, max: 3, passo: 0.1, val: 2 }],
+      modelo: (v) => { const A0 = [-1, 0.5, 0], Pp = [A0[0] + v.d, A0[1], 0], P = [Pp[0], Pp[1], v.h], r1 = [A0[0], A0[1] - 2.2, 0], r2 = [A0[0], A0[1] + 2.2, 0];
+        return { m: plano, o: { opFace: 0.12, segs3: [[r1, r2, { cor: "#3dd68c", larg: 2.2 }], [A0, Pp, { cor: "#4c8dff", larg: 2.6 }], [Pp, P, { cor: "var(--ink2)", larg: 1.6, trac: true }], [A0, P, { cor: "var(--warn)", larg: 3 }]], angs3: [[Pp, A0, P, { rot: "θ", r: 26, dr: 16 }], [A0, Pp, P, { reto: true, cor: "var(--ink3)", r: 10 }], [r2, A0, Pp, { reto: true, cor: "var(--ink3)", r: 10 }]], pts3: [[A0, "A", { pos: [-12, -8] }], [P, "P", { pos: [10, 10] }], [Pp, "P'", { pos: [12, -10], cor: "#4c8dff" }], [r2, "r", { pos: [8, 8], cor: "#3dd68c", r: 0.1 }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("PP' (altura)", nt(e.h)) + vis("AP' (projeção)", nt(e.d)) + vis("AP (inclinada)", nt(e.ap, 3)) + vis("ângulo θ com o plano", G.gr(e.teta)) + vis("ângulo entre AP e r", G.gr(e.angR)); },
+      status: (v) => { const e = est(v); return `P' é a <b>projeção ortogonal</b> de P sobre o plano: PP' é perpendicular ao plano. A reta AP é inclinada; a sombra dela no plano é AP' (em azul). O <b>ângulo entre a reta e o plano</b> é o ângulo entre a reta e a sua projeção: θ = ${G.gr(e.teta)}, com tg θ = ${nt(e.h)} ÷ ${nt(e.d)}. Pitágoras no triângulo AP'P dá AP = ${nt(e.ap, 3)}, sempre maior que a projeção. A reta verde r passa por A, está no plano e é perpendicular a AP'. Repare na última leitura: o ângulo entre AP e r é sempre <b>90°</b>, por mais que você mude a altura. É o <b>teorema das três perpendiculares</b>.`; } });
+    function est(v) { v = v || pc.val(); const A0 = [-1, 0.5, 0], P = [A0[0] + v.d, A0[1], v.h], u = G3.sub(P, A0); return { h: v.h, d: v.d, ap: G3.norma(u), teta: G3.angRetaPlano(u, [0, 0, 1]), angR: G3.ang(u, [0, 1, 0]), az: v._az }; }
+    SIM.g3Inclinada._ult = { poe: (o) => { const z = Object.assign({}, o); if (o.az !== undefined) { z._az = o.az; delete z.az; } pc.poe(z); }, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+})();

@@ -58,7 +58,7 @@ window.CATALOGO.push(
     ["GP08","Trigonometria em Triângulos Quaisquer",["TG03","TG02","GP07","GP04"],true],
     ["GP09","Área de Polígonos",["GP05","GP07"],true],
     ["GP10","Área de Círculo",["GP09","GP04"],true],
-    ["GE07","Geometria de Posição",[]],
+    ["GE07","Geometria de Posição",["GP07","GP01","TG02"],true],
     ["GE01","Prismas",[]],
     ["GE02","Pirâmides",[]],
     ["GE03","Cilindros",[]],

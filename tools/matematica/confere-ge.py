@@ -507,5 +507,46 @@ mns_ = lambda a, b: min(a * sin(radians(x / 100)) + b / sin(radians(x / 100)) fo
 ok([round(mns_(a, b), 5) for a, b in ((4, 1), (9, 1), (1, 4), (1, 9), (4, 9), (16, 1), (1, 1), (9, 4))] == [4, 6, 5, 10, 13, 8, 2, 12] and all(abs(max(sin(radians(x / 10)) * sin(radians(S - x / 10)) for x in range(1, S * 10)) - (1 - cos(radians(S))) / 2) < 1e-6 and abs(max(cos(radians(x / 10)) * cos(radians(S - x / 10)) for x in range(1, S * 10)) - (1 + cos(radians(S))) / 2) < 1e-6 and abs(max(sin(radians(x / 10)) + sin(radians(S - x / 10)) for x in range(1, S * 10)) - 2 * sin(radians(S / 2))) < 1e-6 and abs(max(cos(radians(x / 10)) + cos(radians(S - x / 10)) for x in range(1, S * 10)) - 2 * cos(radians(S / 2))) < 1e-6 for S in (60, 90, 100, 120, 140, 150)), "TG11 exemplo 3 e exercícios 12, 13 e 14: mínimo de a·sen x + b/sen x por varredura (com a armadilha: 5, 10 e 13 quando a igualdade das médias é impossível); máximos de soma e produto de senos e cossenos com A + B fixo")
 ok([round(mn_(f), 4) for f in (lambda x: (1 + 1 / sin(x)) * (1 + 1 / cos(x)), lambda x: (1 + tan(x)) * (1 + 1 / tan(x)), lambda x: 1 / sin(x) + 1 / cos(x), lambda x: (sin(x) + cos(x)) * (1 / sin(x) + 1 / cos(x)))] == [round(3 + 2 * sqrt(2), 4), 4, round(2 * sqrt(2), 4), 4] and [max(n for n in range(1, 400) if n * f(radians(g)) < 1) for g in (1, 2, 3, 0.5, 4, 5) for f in (sin, tan)] == [57, 57, 28, 28, 19, 19, 114, 114, 14, 14, 11, 11] and all(sin(radians(x)) + cos(radians(x)) > 1 and tan(radians(x)) + 1 / tan(radians(x)) >= 2 - 1e-12 for x in range(1, 90)), "TG11 exercícios 15 e 16 e chefão (d), (e): mínimos de (1 + 1/sen)(1 + 1/cos) = 3 + 2√2 e dos outros três por varredura; maior n com n·sen g° < 1 e n·tg g° < 1 (57, 28, 19, 114, 14, 11); sen x + cos x > 1 e tg x + cotg x ≥ 2 de 1° a 89°")
 
+# ---------- GE07 ----------
+def _ge07():
+    okk = lambda m, c: ok(bool(c), m)
+    from itertools import combinations
+    sub = lambda a, b: tuple(x - y for x, y in zip(a, b)); dot = lambda a, b: sum(x * y for x, y in zip(a, b))
+    cr = lambda a, b: (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]); nrm = lambda a: sqrt(dot(a, a))
+    def caixa(a, b, c): return dict(A=(0,0,0), B=(a,0,0), C=(a,b,0), D=(0,b,0), E=(0,0,c), F=(a,0,c), G=(a,b,c), H=(0,b,c))
+    V = caixa(1, 1, 1); AR = ["AB","BC","CD","DA","EF","FG","GH","HE","AE","BF","CG","DH"]
+    def tipo(V, r, s):
+        P, Q, R, S = V[r[0]], V[r[1]], V[s[0]], V[s[1]]; u, w, d = sub(Q, P), sub(S, R), sub(R, P); n = cr(u, w)
+        if dot(n, n) < 1e-12: return "par" if nrm(cr(d, u)) > 1e-9 else "coi"
+        return "con" if abs(dot(d, n)) < 1e-9 else "rev"
+    def dist(V, r, s):
+        P, Q, R, S = V[r[0]], V[r[1]], V[s[0]], V[s[1]]; n = cr(sub(Q, P), sub(S, R)); return abs(dot(sub(R, P), n)) / nrm(n)
+    def angr(V, r, s):
+        u, w = sub(V[r[1]], V[r[0]]), sub(V[s[1]], V[s[0]]); return degrees(acos(min(1, abs(dot(u, w)) / (nrm(u) * nrm(w)))))
+    ts = [tipo(V, "AB", e) for e in AR if e != "AB"]
+    okk("GE07 cubo: em relação a AB, 3 arestas paralelas, 4 concorrentes, 4 reversas", (ts.count("par"), ts.count("con"), ts.count("rev")) == (3, 4, 4))
+    okk("GE07 cubo: 24 pares de arestas reversas e 18 de paralelas", sum(tipo(V, r, s) == "rev" for r, s in combinations(AR, 2)) == 24 and sum(tipo(V, r, s) == "par" for r, s in combinations(AR, 2)) == 18)
+    okk("GE07 AB e GH paralelas; AB e CG reversas; AB e EG reversas; AG e BH concorrentes", [tipo(V, "AB", "GH"), tipo(V, "AB", "CG"), tipo(V, "AB", "EG"), tipo(V, "AG", "BH")] == ["par", "rev", "rev", "con"])
+    for a, b, c, d in [(2,3,6,7), (1,2,2,3), (3,4,12,13), (2,6,9,11), (4,4,7,9), (6,6,7,11), (1,4,8,9)]:
+        W = caixa(a, b, c); okk(f"GE07 diagonal de {a}x{b}x{c} = {d}", perto(nrm(sub(W["G"], W["A"])), d))
+    W = caixa(4, 3, 2); okk("GE07 exemplo 1: tg do ângulo entre AB e EG = 3/4", perto(tan(radians(angr(W, "AB", "EG"))), 0.75))
+    W = caixa(3, 4, 12); ag = sub(W["G"], W["A"]); okk("GE07 exemplo 2: AG = 13 e tg do ângulo com a base = 12/5", perto(nrm(ag), 13) and perto(ag[2] / hypot(ag[0], ag[1]), 2.4))
+    # três perpendiculares: P = (d, 0, h), r = eixo y; o ponto de r mais perto de P é a origem
+    for h, d, v in [(4,3,5), (8,6,10), (12,5,13), (15,8,17)]:
+        P = (d, 0, h); mn = min((hypot(d, t / 1000, h), t) for t in range(-3000, 3001)); okk(f"GE07 três perpendiculares {h},{d} → {v} com pé em H", perto(mn[0], v) and mn[1] == 0 and abs(dot(P, (0, 1, 0))) < 1e-12)
+    V = caixa(1, 1, 1)
+    okk("GE07 chute/ângulos no cubo: AC e AF 60°; AF e BG 60°; AB e EG 45°; AB e FG 90°; AC e BG 60°; BD e EG 90°; AH e BG 0°", all(perto(x, y) for x, y in zip([angr(V, "AC", "AF"), angr(V, "AF", "BG"), angr(V, "AB", "EG"), angr(V, "AB", "FG"), angr(V, "AC", "BG"), angr(V, "BD", "EG")], [60, 60, 45, 90, 60, 90])) and angr(V, "AH", "BG") < 1e-4)
+    n = cr(sub(V["D"], V["B"]), sub(V["E"], V["B"])); okk("GE07 distância de A ao plano BDE = √3/3 e AG perpendicular ao plano BDE", perto(abs(dot(sub(V["A"], V["B"]), n)) / nrm(n), sqrt(3) / 3) and nrm(cr(sub(V["G"], V["A"]), n)) < 1e-12)
+    okk("GE07 AG perpendicular a BD, BE e DE", all(abs(dot(sub(V["G"], V["A"]), sub(V[s[1]], V[s[0]]))) < 1e-12 for s in ["BD", "BE", "DE"]))
+    okk("GE07 distância entre AG e BF (e as outras 5 do ex. 13) = √2/2", all(perto(dist(V, r, s), sqrt(2) / 2) for r, s in [("AG","BF"), ("AG","DH"), ("BH","AE"), ("BH","CG"), ("CE","BF"), ("CE","DH")]))
+    okk("GE07 área de BDE = √3/2 (equilátero de lado √2)", perto(nrm(n) / 2, sqrt(3) / 2) and perto(nrm(sub(V["D"], V["B"])), sqrt(2)) and perto(nrm(sub(V["E"], V["D"])), sqrt(2)))
+    okk("GE07 ângulo entre diagonais do cubo: cos = 1/3 (70,53°)", perto(cos(radians(angr(V, "AG", "BH"))), 1 / 3) and abs(angr(V, "AG", "BH") - 70.53) < 0.01)
+    W = caixa(4, 5, 3); n1 = cr(sub(W["C"], W["B"]), sub(W["E"], W["B"])); okk("GE07 diedro do plano BCHE com a base: tg = 3/4, e E, H, B, C coplanares", perto(tan(acos(abs(n1[2]) / nrm(n1))), 0.75) and abs(dot(sub(W["H"], W["B"]), n1)) < 1e-12)
+    okk("GE07 distância de B a AC na base 3x4 = 2,4", perto(nrm(cr(sub((3,0,0), (0,0,0)), sub((3,4,0), (0,0,0)))) / 5, 2.4))
+    Pt, B, C = (0, 0, 4), (3, 0, 0), (3, 6, 0); okk("GE07 ex. 16: PB perpendicular a BC, PB = 5, área de PBC = 15", abs(dot(sub(Pt, B), sub(C, B))) < 1e-12 and perto(nrm(sub(Pt, B)), 5) and perto(nrm(cr(sub(C, B), sub(Pt, B))) / 2, 15))
+    okk("GE07 contagens: 28 retas, 16 não arestas, 4 diagonais do cubo, 12 de faces", (len(list(combinations(V, 2))), 28 - 12, sum(perto(nrm(sub(V[a], V[b])), sqrt(3)) for a, b in combinations(V, 2)), sum(perto(nrm(sub(V[a], V[b])), sqrt(2)) for a, b in combinations(V, 2))) == (28, 16, 4, 12))
+    okk("GE07 projeção: 10·cos 60° = 5; 12·cos 45° = 6√2; 12·cos 30° = 6√3", perto(10 * cos(radians(60)), 5) and perto(12 * cos(radians(45)), 6 * sqrt(2)) and perto(12 * cos(radians(30)), 6 * sqrt(3)))
+_ge07()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
