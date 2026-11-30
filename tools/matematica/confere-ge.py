@@ -548,5 +548,50 @@ def _ge07():
     okk("GE07 projeção: 10·cos 60° = 5; 12·cos 45° = 6√2; 12·cos 30° = 6√3", perto(10 * cos(radians(60)), 5) and perto(12 * cos(radians(45)), 6 * sqrt(2)) and perto(12 * cos(radians(30)), 6 * sqrt(3)))
 _ge07()
 
+# ---------- GE01 ----------
+# ajudantes de sólidos por coordenadas (usados também nos temas seguintes)
+def v3sub(a, b): return tuple(x - y for x, y in zip(a, b))
+def v3dot(a, b): return sum(x * y for x, y in zip(a, b))
+def v3cr(a, b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def v3n(a): return sqrt(v3dot(a, a))
+def s3area(V, f):
+    n = (0, 0, 0)
+    for i in range(1, len(f) - 1): n = tuple(x + y for x, y in zip(n, v3cr(v3sub(V[f[i]], V[f[0]]), v3sub(V[f[i + 1]], V[f[0]]))))
+    return v3n(n) / 2
+def s3vol(V, F):
+    return abs(sum(v3dot(V[f[0]], v3cr(V[f[i]], V[f[i + 1]])) for f in F for i in range(1, len(f) - 1))) / 6
+def s3prisma(n, l, h, dx=0.0, topo=1.0):
+    r = l / (2 * sin(pi / n)); V = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), 0.0) for i in range(n)] + [(topo * r * cos(2 * pi * i / n) + dx, topo * r * sin(2 * pi * i / n), h) for i in range(n)]
+    F = [list(range(n - 1, -1, -1)), list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+    return V, F
+def s3arestas(F): return {tuple(sorted((f[i], f[(i + 1) % len(f)]))) for f in F for i in range(len(f))}
+def _ge01():
+    okk = lambda m, c: ok(bool(c), m)
+    for n, l, h in [(3, 4, 5), (4, 2, 3), (5, 2, 3.2), (6, 2, 5), (6, 4, 6), (8, 2.5, 4)]:
+        V, F = s3prisma(n, l, h); ab = s3area(V, F[0]); al = sum(s3area(V, f) for f in F[2:])
+        okk(f"GE01 prisma regular n={n}, l={l}, h={h}: V = Ab·h, Al = perímetro·h, contagem 2n, 3n, n+2 e V − A + F = 2", perto(s3vol(V, F), ab * h) and perto(al, n * l * h) and (len(V), len(s3arestas(F)), len(F)) == (2 * n, 3 * n, n + 2) and len(V) - len(s3arestas(F)) + len(F) == 2 and perto(ab, n * l * l / (4 * tan(pi / n))))
+    V, F = s3prisma(6, 2, 5); okk("GE01 exemplo 1: hexagonal l=2, h=5: base 6√3, lateral 60, volume 30√3", perto(s3area(V, F[0]), 6 * sqrt(3)) and perto(sum(s3area(V, f) for f in F[2:]), 60) and perto(s3vol(V, F), 30 * sqrt(3)))
+    V, F = s3prisma(3, 4, 5); okk("GE01 triangular l=4, h=5: volume 20√3", perto(s3vol(V, F), 20 * sqrt(3)))
+    for s in [0, 1, 2.5, 4]:
+        V, F = s3prisma(4, 2, 3, dx=s); okk(f"GE01 Cavalieri: prisma oblíquo com deslocamento {s} tem o mesmo volume 12 e aresta √(9+s²)", perto(s3vol(V, F), 12) and perto(v3n(v3sub(V[4], V[0])), hypot(3, s)))
+    for al_, raiz in [(30, 1), (45, sqrt(2)), (60, sqrt(3))]:
+        l, L = 3, 8; V, F = s3prisma(4, l, L * sin(radians(al_)), dx=L * cos(radians(al_))); okk(f"GE01 oblíquo l=3, L=8, {al_}°: volume = 36·{raiz:.3f} e aresta 8", perto(s3vol(V, F), 36 * raiz) and perto(v3n(v3sub(V[4], V[0])), 8))
+    # prisma de base triângulo retângulo 3, 4 e altura 10
+    V = [(0,0,0), (3,0,0), (0,4,0), (0,0,10), (3,0,10), (0,4,10)]; F = [[2,1,0], [3,4,5], [0,1,4,3], [1,2,5,4], [2,0,3,5]]
+    okk("GE01 ex. 8: base 3-4-5, altura 10: área total 132 e volume 60", perto(sum(s3area(V, f) for f in F), 132) and perto(s3vol(V, F), 60))
+    okk("GE01 aquário 40×25 com subida de 3: 3000 cm³; tanque 50×30 com subida de 2: 3000", 40 * 25 * 3 == 3000 and 50 * 30 * 2 == 3000)
+    okk("GE01 dimensões 1:2:3 com área total 88: t = 2, volume 48", perto(2 * (2 * 4 + 2 * 6 + 4 * 6), 88) and 2 * 4 * 6 == 48)
+    V, F = s3prisma(6, 4, 5); okk("GE01 seções do hexagonal l=4, h=5: maior 40 (vértices opostos), menor 20√3", perto(s3area(V, [0, 3, 9, 6]), 40) and perto(s3area(V, [0, 2, 8, 6]), 20 * sqrt(3)))
+    okk("GE01 hexagonal: distância entre faces opostas = l√3 e maior diagonal = √(4l²+h²)", perto(abs(2 * V[0][0] * cos(pi / 6)) , 4 * sqrt(3)) and perto(max(v3n(v3sub(V[i], V[j])) for i in range(12) for j in range(12)), sqrt(4 * 16 + 25)))
+    okk("GE01 faces 6, 8, 12 → volume 24 e diagonal √29 pela fórmula das áreas", perto(sqrt(6 * 8 * 12), 24) and perto(sqrt(6 * 8 / 12 + 6 * 12 / 8 + 8 * 12 / 6), sqrt(4 + 9 + 16)))
+    for n in [3, 4, 5, 6, 8]:
+        V, F = s3prisma(n, 2, 3); d = sum(1 for i in range(2 * n) for j in range(i + 1, 2 * n) if not any(i in f and j in f for f in F)); okk(f"GE01 diagonais do prisma de base com {n} lados: {n * (n - 3)}", d == n * (n - 3))
+    mx = max((a * b * (12 - a - b), a, b) for a in [i / 20 for i in range(1, 240)] for b in [j / 20 for j in range(1, 240)] if a + b < 12)
+    okk("GE01 chefão (b): com a + b + c = 12, o volume máximo é 64, no cubo de aresta 4 (varredura)", perto(mx[0], 64) and (mx[1], mx[2]) == (4, 4))
+    okk("GE01 escala: +10% → volume +33,1%; +50% → área +125%; dobrar → volume ×8", perto(1.1 ** 3, 1.331) and perto(1.5 ** 2, 2.25) and 2 ** 3 == 8)
+    # seção reta: prisma oblíquo de base quadrada 2×2, deslocamento 4, altura 3: S = área da seção perpendicular à aresta, L = 5
+    okk("GE01 chefão (e): seção reta S = volume/L (12/5 = 2,4 = 2 × 2 × 3/5)", perto(12 / 5, 2 * 2 * 3 / 5))
+_ge01()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

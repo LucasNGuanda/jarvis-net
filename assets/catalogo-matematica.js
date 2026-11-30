@@ -59,7 +59,7 @@ window.CATALOGO.push(
     ["GP09","Área de Polígonos",["GP05","GP07"],true],
     ["GP10","Área de Círculo",["GP09","GP04"],true],
     ["GE07","Geometria de Posição",["GP07","GP01","TG02"],true],
-    ["GE01","Prismas",[]],
+    ["GE01","Prismas",["GE07","GP09","GP07"],true],
     ["GE02","Pirâmides",[]],
     ["GE03","Cilindros",[]],
     ["GE04","Cones",[]],

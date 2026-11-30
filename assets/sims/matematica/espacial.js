@@ -102,4 +102,36 @@
       status: (v) => { const e = est(v); return `P' é a <b>projeção ortogonal</b> de P sobre o plano: PP' é perpendicular ao plano. A reta AP é inclinada; a sombra dela no plano é AP' (em azul). O <b>ângulo entre a reta e o plano</b> é o ângulo entre a reta e a sua projeção: θ = ${G.gr(e.teta)}, com tg θ = ${nt(e.h)} ÷ ${nt(e.d)}. Pitágoras no triângulo AP'P dá AP = ${nt(e.ap, 3)}, sempre maior que a projeção. A reta verde r passa por A, está no plano e é perpendicular a AP'. Repare na última leitura: o ângulo entre AP e r é sempre <b>90°</b>, por mais que você mude a altura. É o <b>teorema das três perpendiculares</b>.`; } });
     function est(v) { v = v || pc.val(); const A0 = [-1, 0.5, 0], P = [A0[0] + v.d, A0[1], v.h], u = G3.sub(P, A0); return { h: v.h, d: v.d, ap: G3.norma(u), teta: G3.angRetaPlano(u, [0, 0, 1]), angR: G3.ang(u, [0, 1, 0]), az: v._az }; }
     SIM.g3Inclinada._ult = { poe: (o) => { const z = Object.assign({}, o); if (o.az !== undefined) { z._az = o.az; delete z.az; } pc.poe(z); }, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE01: prismas ---------- */
+  G3.raioDe = (n, l) => l / (2 * Math.sin(Math.PI / n)); /* raio da circunferência circunscrita ao polígono regular de n lados de medida l */
+  G3.areaReg = (n, l) => (n * l * l) / (4 * Math.tan(Math.PI / n));
+  G3.move = (m, d) => Object.assign({}, m, { V: m.V.map((p) => G3.soma(p, d)) });
+  G3.centra = (m) => { const mn = [0, 1, 2].map((i) => Math.min(...m.V.map((p) => p[i]))), mx = [0, 1, 2].map((i) => Math.max(...m.V.map((p) => p[i]))); return G3.move(m, [0, 1, 2].map((i) => -(mn[i] + mx[i]) / 2)); };
+  /* prisma oblíquo: a base de cima escorrega (dx, dy), sem mudar a altura */
+  G3.obliquo = (m, dx, dy) => Object.assign({}, m, { V: m.V.map((p, i) => (i >= m.n ? [p[0] + dx, p[1] + (dy || 0), p[2]] : p)) });
+  G3.prismaReg = (n, l, h, o) => G3.prisma(n, G3.raioDe(n, l), h, o);
+  G3.medidas = (m) => { const fs = m.F.map((f) => G3.areaFace(m.V, f)); return { ab: fs[0], al: fs.slice(2).reduce((s, x) => s + x, 0), at: fs.reduce((s, x) => s + x, 0), vol: G3.vol(m) }; };
+
+  /* nome: "Prisma regular: mude a base e a altura e veja áreas e volume" · matéria: Matemática · tema: GE01 */
+  SIM.g3Prisma = (el, F) => { const NOMES = { 3: "triangular", 4: "quadrangular", 5: "pentagonal", 6: "hexagonal", 7: "heptagonal", 8: "octogonal" };
+    const pc = G3.palco(el, { az: 25, esc: 0.62, alto: 7.6, hmax: 430, knobs: [{ id: "n", rot: "lados da base", min: 3, max: 8, passo: 1, val: 6, fmt: (v) => String(v) }, { id: "l", rot: "aresta da base", min: 1, max: 2.5, passo: 0.5, val: 2 }, { id: "h", rot: "altura", min: 1, max: 4, passo: 0.5, val: 3 }],
+      modelo: (v) => ({ m: G3.centra(G3.prismaReg(v.n, v.l, v.h)), o: {} }),
+      leitor: (v) => { const e = est(v); return vis("vértices, arestas, faces", `${e.V}, ${e.A}, ${e.F}`) + vis("área da base", nt(e.ab, 3)) + vis("área lateral", nt(e.al, 3)) + vis("área total", nt(e.at, 3)) + vis("volume", nt(e.vol, 3)); },
+      status: (v) => { const e = est(v); return `Prisma <b>${NOMES[e.n]}</b> regular: duas bases iguais e paralelas (polígonos regulares de ${e.n} lados) e ${e.n} faces laterais retangulares. Contagem: ${e.n} + ${e.n} = ${e.V} vértices; ${e.n} + ${e.n} + ${e.n} = ${e.A} arestas; ${e.n} + 2 = ${e.F} faces. A <b>área lateral</b> é a soma de ${e.n} retângulos de ${nt(e.l)} por ${nt(e.h)}: perímetro da base × altura = ${nt(e.n * e.l)} × ${nt(e.h)} = ${nt(e.al, 3)}. O <b>volume</b> é área da base × altura = ${nt(e.ab, 3)} × ${nt(e.h)} = ${nt(e.vol, 3)}. Dobre só a altura: o volume dobra. Dobre só a aresta da base: a área da base fica 4 vezes maior, e o volume também.`; } });
+    function est(v) { v = v || pc.val(); const m = G3.prismaReg(v.n, v.l, v.h); return Object.assign(G3.medidas(m), { n: v.n, l: v.l, h: v.h, V: m.V.length, A: G3.arestas(m).length, F: m.F.length, az: v._az }); }
+    SIM.g3Prisma._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Prisma oblíquo: incline e veja o que muda e o que não muda (Cavalieri)" · matéria: Matemática · tema: GE01 */
+  SIM.g3Obliquo = (el, F) => { const L = 2;
+    const pc = G3.palco(el, { az: 20, esc: 0.62, alto: 7.2, hmax: 410, knobs: [{ id: "s", rot: "escorregar a base de cima", min: 0, max: 4, passo: 0.25, val: 2 }, { id: "h", rot: "altura", min: 1, max: 4, passo: 0.5, val: 3 }],
+      modelo: (v) => { const m0 = G3.obliquo(G3.prismaReg(4, L, v.h, { ini: -135 }), v.s, 0), mn = G3.centra(m0), d = G3.sub(mn.V[0], m0.V[0]), T = G3.soma(m0.V[5], d), pe = [T[0], T[1], T[2] - v.h];
+        return { m: mn, o: { segs3: [[T, pe, { cor: "var(--warn)", larg: 2, trac: true }], [mn.V[1], pe, { cor: "var(--ink3)", larg: 1.2, trac: true }], [mn.V[1], T, { cor: "#4c8dff", larg: 3 }]], angs3: v.s > 0.3 ? [[mn.V[1], pe, T, { reto: true, cor: "var(--ink3)", r: 9 }]] : [] } }; },
+      leitor: (v) => { const e = est(v); return vis("área da base", nt(e.ab)) + vis("altura", nt(e.h)) + vis("volume", nt(e.vol, 3)) + vis("aresta lateral", nt(e.aresta, 3)) + vis("área lateral", nt(e.al, 3)); },
+      status: (v) => { const e = est(v); return `A base é um quadrado de lado 2. Escorregue a base de cima: o prisma deixa de ser <b>reto</b> e fica <b>oblíquo</b>. A <b>altura</b> (tracejada, em laranja) é a distância entre os planos das bases, e não muda: ${nt(e.h)}. A <b>aresta lateral</b> (azul) cresce: √(${nt(e.h)}² + ${nt(e.s)}²) = ${nt(e.aresta, 3)}. A área lateral também muda: ${nt(e.al, 3)}. Mas o <b>volume não muda</b>: ${nt(e.vol, 3)} = área da base × altura. É o <b>princípio de Cavalieri</b>: as fatias horizontais do prisma oblíquo são iguais às do prisma reto, só deslocadas, como um baralho empurrado de lado. No volume entra a altura, nunca a aresta inclinada.`; } });
+    function est(v) { v = v || pc.val(); const m = G3.obliquo(G3.prismaReg(4, L, v.h, { ini: -135 }), v.s, 0); return Object.assign(G3.medidas(m), { s: v.s, h: v.h, aresta: G3.dist(m.V[0], m.V[4]), az: v._az }); }
+    SIM.g3Obliquo._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+  /* prisma reto de base qualquer (pontos 2D no sentido anti-horário) e dois sólidos numa figura só */
+  G3.prismaBase = (b, h, nomes) => { const n = b.length, V = b.map((p) => [p[0], p[1], 0]).concat(b.map((p) => [p[0], p[1], h])), F = [Array.from({ length: n }, (_, i) => n - 1 - i), Array.from({ length: n }, (_, i) => n + i)]; for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n + ((i + 1) % n), n + i]); return { V, F, grupos: [0, 1].concat(Array(n).fill(2)), nomes: nomes || [], n, h }; };
+  G3.junta = (a, b) => ({ V: a.V.concat(b.V), F: a.F.concat(b.F.map((f) => f.map((i) => i + a.V.length))), nomes: [] });
 })();
