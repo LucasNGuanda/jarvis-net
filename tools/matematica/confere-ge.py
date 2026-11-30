@@ -663,5 +663,35 @@ def _ge03():
     okk("GE03 cilindro equilátero r=3: total 54π, volume 54π, lateral 36π", perto(2 * pi * 3 * 9, 54 * pi) and perto(pi * 9 * 6, 54 * pi) and perto(2 * pi * 3 * 6, 36 * pi))
 _ge03()
 
+# ---------- GE04 ----------
+def _ge04():
+    okk = lambda m, c: ok(bool(c), m)
+    def rel(a, b, t=1e-5): return abs(a - b) <= t * max(1, abs(b))
+    for r, h in [(3, 4), (6, 8), (5, 12), (1.5, 2), (2, 0.5)]:
+        V, F = s3piramide(4000, 2 * r * sin(pi / 4000), h); g = hypot(r, h)
+        okk(f"GE04 cone r={r}, h={h} como limite de pirâmides: V → πr²h/3, lateral → πrg, total → πr(g+r)", rel(s3vol(V, F), pi * r * r * h / 3) and rel(sum(s3area(V, f) for f in F[1:]), pi * r * g) and rel(sum(s3area(V, f) for f in F), pi * r * (g + r)))
+        okk(f"GE04 setor do cone r={r}, h={h}: ângulo 360·r/g tem arco igual à volta da base e área πrg", perto(radians(360 * r / g) * g, 2 * pi * r) and perto((360 * r / g) / 360 * pi * g * g, pi * r * g))
+    okk("GE04 exemplo 1 (3, 4): g=5, lateral 15π, total 24π, volume 12π, setor 216°", perto(pi * 3 * 5, 15 * pi) and perto(pi * 3 * 8, 24 * pi) and perto(pi * 9 * 4 / 3, 12 * pi) and perto(360 * 3 / 5, 216))
+    okk("GE04 exemplo 2: setor de raio 10 e 216° → r=6, h=8, V=96π", perto(10 * 216 / 360, 6) and perto(sqrt(100 - 36), 8) and perto(36 * 8 / 3, 96))
+    V, F = s3prisma(4000, 2 * 6 * sin(pi / 4000), 4, topo=0.5)
+    okk("GE04 tronco de cone R=6, r=3, h=4: g=5, volume 84π, lateral 45π (por coordenadas e por diferença de cones)", rel(s3vol(V, F), 84 * pi) and rel(sum(s3area(V, f) for f in F[2:]), 45 * pi) and perto(pi * 36 * 8 / 3 - pi * 9 * 4 / 3, 84 * pi) and perto(pi * 6 * 10 - pi * 3 * 5, 45 * pi) and perto(hypot(3, 4), 5))
+    for Rg, r, h in [(6, 3, 4), (7, 2, 12), (5, 1, 3), (9, 4, 12)]:
+        g = hypot(Rg - r, h); H = h * Rg / (Rg - r); Gc = hypot(Rg, H)
+        okk(f"GE04 tronco R={Rg}, r={r}, h={h}: fórmulas = diferença de cones", perto(pi * h / 3 * (Rg * Rg + Rg * r + r * r), pi * Rg * Rg * H / 3 - pi * r * r * (H - h) / 3) and perto(pi * (Rg + r) * g, pi * Rg * Gc - pi * r * (Gc - g)))
+    # rotação do triângulo retângulo
+    def discos(f, a, b, n=20000): return sum(pi * f(a + (i + 0.5) * (b - a) / n) ** 2 * (b - a) / n for i in range(n))
+    okk("GE04 triângulo 3-4 em torno do cateto 3: 16π; em torno do cateto 4: 12π (discos)", rel(discos(lambda x: 4 * (1 - x / 3), 0, 3), 16 * pi) and rel(discos(lambda x: 3 * (1 - x / 4), 0, 4), 12 * pi))
+    for a, b, c in [(3, 4, 5), (15, 20, 25), (6, 8, 10)]:
+        x = a * a / c; hc = a * b / c; v = discos(lambda t: hc * t / x, 0, x) + discos(lambda t: hc * (c - t) / (c - x), x, c)
+        okk(f"GE04 triângulo {a}-{b}-{c} em torno da hipotenusa: volume a²b²π/(3c) (discos)", rel(v, pi * a * a * b * b / (3 * c)))
+    okk("GE04 cone equilátero r=4: total 48π, altura 4√3, lateral 32π; seção equilátera de lado 6: volume 9π√3", perto(pi * 4 * 12, 48 * pi) and perto(sqrt(64 - 16), 4 * sqrt(3)) and perto(pi * 9 * 3 * sqrt(3) / 3, 9 * pi * sqrt(3)))
+    okk("GE04 ex. 16: setor 180° → h = (g/2)√3; 120° → h = (2g/3)√2; 216° → h = 0,8g; 288° → h = 0,6g", perto(sqrt(1 - 0.25), sqrt(3) / 2) and perto(sqrt(1 - 1 / 9), 2 * sqrt(2) / 3) and perto(sqrt(1 - 0.36), 0.8) and perto(sqrt(1 - 0.64), 0.6))
+    # formiga: no setor de 120° e raio 3, a corda entre as pontas do arco; nenhum caminho que passe por um ponto do setor é menor
+    P1 = (3 * cos(radians(30)), 3 * sin(radians(30))); P2 = (3 * cos(radians(150)), 3 * sin(radians(150))); corda = hypot(P1[0] - P2[0], P1[1] - P2[1])
+    outros = min(hypot(P1[0] - q * cos(radians(t)), P1[1] - q * sin(radians(t))) + hypot(P2[0] - q * cos(radians(t)), P2[1] - q * sin(radians(t))) for q in [i / 20 for i in range(0, 61)] for t in range(30, 151, 2))
+    okk("GE04 chefão (c): menor volta no cone r=1, g=3 = corda = 3√3 ≈ 5,196 < 2π", perto(corda, 3 * sqrt(3)) and outros >= corda - 1e-9 and corda < 2 * pi)
+    okk("GE04 taça: metade da altura → 1/8; 2/3 → 8/27; metade do volume em k = 0,794", perto(0.5 ** 3, 0.125) and perto((2 / 3) ** 3, 8 / 27) and abs(0.5 ** (1 / 3) - 0.794) < 5e-4)
+_ge04()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

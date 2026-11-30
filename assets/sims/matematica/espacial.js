@@ -192,4 +192,32 @@
       status: (v) => { const e = est(v); return `O cilindro tem raio 2 e altura 3. Um plano paralelo ao eixo, a uma distância ${nt(e.d)} dele, corta o cilindro num <b>retângulo</b> (laranja): a altura é a do cilindro, e a largura é uma <b>corda</b> da base. Visto de cima, a corda, a distância ao eixo (azul) e o raio (tracejado) formam um triângulo retângulo: meia corda = √(2² − ${nt(e.d)}²) = ${nt(e.w / 2, 3)}, e a largura é ${nt(e.w, 3)}. Com a distância zero, o plano passa pelo eixo e o corte é a <b>seção meridiana</b>, a maior de todas: 4 por 3. Afastando o plano, o retângulo estreita, até sumir quando a distância chega ao raio.`; } });
     function est(v) { v = v || pc.val(); const w = 2 * Math.sqrt(Rr * Rr - v.d * v.d); return { d: v.d, w, area: w * H, az: v._az }; }
     SIM.g3CorteCil._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE04: cones ---------- */
+  /* vira o sólido de cabeça para baixo (espelha z e y: a orientação das faces se mantém) */
+  G3.vira = (m) => Object.assign({}, m, { V: m.V.map((p) => [p[0], -p[1], m.h - p[2]]) });
+  G3.con = (r, h) => { const g = Math.hypot(r, h); return { g, teta: (360 * r) / g, ab: Math.PI * r * r, al: Math.PI * r * g, at: Math.PI * r * (g + r), vol: (Math.PI * r * r * h) / 3 }; };
+  G3.troncoCone = (R, r, h) => { const g = Math.hypot(R - r, h); return { g, al: Math.PI * (R + r) * g, vol: (Math.PI * h * (R * R + R * r + r * r)) / 3 }; };
+
+  /* nome: "Cone e a sua planificação: raio, altura, geratriz e o setor" · matéria: Matemática · tema: GE04 */
+  SIM.g3Cone = (el, F) => { const S = 0.36, ALTO = 7.6;
+    const pc = G3.palco(el, { az: 25, el: 18, esc: 0.55, alto: ALTO, hmax: 430, knobs: [{ id: "r", rot: "raio", min: 0.5, max: 2.5, passo: 0.25, val: 1.5 }, { id: "h", rot: "altura", min: 0.5, max: 4, passo: 0.25, val: 2 }],
+      modelo: (v) => { const e = est(v), m = G3.move(G3.cone(v.r, v.h), [0, 0, -v.h / 2]), yc = 4.8, O = [0, 0, -v.h / 2], ap = [0, 0, v.h / 2], B = [v.r, 0, -v.h / 2], C = [6.1, yc - 0.4], Cb = [8.95, yc];
+        return { m, o: { centro: [2, yc], segs3: [[O, ap, { cor: "var(--warn)", larg: 2.4 }], [O, B, { cor: "#4c8dff", larg: 2.4 }], [ap, B, { cor: "#3dd68c", larg: 3 }]], angs3: [[ap, O, B, { reto: true, cor: "var(--ink3)", r: 8 }]] },
+          extra2: { setores: [[C, e.g * S, 90 - e.teta / 2, 90 + e.teta / 2, { cor: "#3dd68c", op: 0.25, larg: 1.6 }]], circs: [[Cb, v.r * S, { cor: "#4c8dff", op: 0.22 }]],
+            txt: [[[C[0], C[1] + e.g * S * 0.55], `${nt(e.teta, 1)}°`, { f: 11, cor: "var(--ink)", w: 700 }], [[6.9, ALTO - 0.25], "planificação: 1 setor + 1 círculo", { f: 10, cor: "var(--ink2)" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("geratriz g", nt(e.g, 3)) + vis("ângulo do setor", nt(e.teta, 1) + "°") + vis("área lateral πrg", kpi(e.r * e.g, 3)) + vis("área total", kpi(e.r * (e.g + e.r), 3)) + vis("volume πr²h/3", kpi((e.r * e.r * e.h) / 3, 3)); },
+      status: (v) => { const e = est(v); return `O triângulo colorido é retângulo: altura (laranja) ${nt(e.h)}, raio (azul) ${nt(e.r)} e <b>geratriz</b> (verde) g = √(${nt(e.h)}² + ${nt(e.r)}²) = ${nt(e.g, 3)}. Abrindo a lateral do cone, ela vira um <b>setor circular</b> de raio g. O arco do setor é a volta da base, 2πr; por isso o ângulo do setor é 360° · r/g = ${nt(e.teta, 1)}°, e a área lateral é a fração r/g do círculo de raio g: πg² · r/g = πrg. O <b>volume</b> é um terço do cilindro de mesma base e mesma altura: πr²h/3.${Math.abs(e.g - 2 * e.r) < 1e-9 ? " Agora g = 2r: é o <b>cone equilátero</b>, e o setor é um semicírculo." : ""} Achate o cone (altura pequena): o setor quase fecha o círculo. Estique: o setor fica uma fatia fina.`; } });
+    function est(v) { v = v || pc.val(); return Object.assign(G3.con(v.r, v.h), { r: v.r, h: v.h, az: v._az }); }
+    SIM.g3Cone._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Cone cortado por um plano paralelo à base: cone pequeno e tronco" · matéria: Matemática · tema: GE04 */
+  SIM.g3TroncoCone = (el, F) => { const Rr = 2, H = 4;
+    const pc = G3.palco(el, { az: 25, el: 18, esc: 0.72, alto: 7, hmax: 400, knobs: [{ id: "d", rot: "distância do vértice ao corte", min: 0.5, max: 3.5, passo: 0.25, val: 2 }],
+      modelo: (v) => { const e = est(v), m = G3.move(G3.cone(Rr, H), [0, 0, -H / 2]), z = H / 2 - v.d, ap = [0, 0, H / 2];
+        return { m, o: { aneis: [[[0, 0, z], e.r, { cor: "var(--warn)", larg: 2.6 }]], segs3: [[ap, [e.r, 0, z], { cor: "var(--warn)", larg: 2.4 }], [ap, [-e.r, 0, z], { cor: "var(--warn)", larg: 2.4 }], [[0, 0, z], [e.r, 0, z], { cor: "#4c8dff", larg: 2 }], [[0, 0, -H / 2], ap, { cor: "var(--ink3)", larg: 1.2, trac: true }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("razão k = d ÷ h", nt(e.k, 4)) + vis("raio do corte", nt(e.r, 3)) + vis("cone pequeno", kpi(e.vp / Math.PI, 3)) + vis("tronco", kpi(e.vt / Math.PI, 3)) + vis("pequeno ÷ grande", nt(e.rv, 4)); },
+      status: (v) => { const e = est(v); return `O cone tem raio 2 e altura 4 (volume ${kpi(e.vol / Math.PI, 3)}). O plano laranja, paralelo à base, está a ${nt(e.d)} do vértice: em cima fica um <b>cone pequeno</b>, semelhante ao grande; embaixo, um <b>tronco de cone</b>. Razão de semelhança: k = ${nt(e.d)} ÷ 4 = ${nt(e.k, 4)}. O raio do corte é 2k = ${nt(e.r, 3)}; a área do corte é k² vezes a da base; o volume do cone pequeno é k³ = ${nt(e.k ** 3, 4)} do total. O tronco tem raios 2 e ${nt(e.r, 3)}, altura ${nt(H - e.d)} e geratriz ${nt(e.gt, 3)}: volume (πh/3)(R² + Rr + r²) = ${kpi(e.vt / Math.PI, 3)}.`; } });
+    function est(v) { v = v || pc.val(); const k = v.d / H, r = Rr * k, vol = G3.con(Rr, H).vol, vp = G3.con(r, v.d).vol, t = G3.troncoCone(Rr, r, H - v.d); return { d: v.d, k, r, vol, vp, vt: t.vol, vdif: vol - vp, rv: vp / vol, gt: t.g, alt: t.al, az: v._az }; }
+    SIM.g3TroncoCone._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();

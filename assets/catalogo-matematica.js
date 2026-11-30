@@ -62,7 +62,7 @@ window.CATALOGO.push(
     ["GE01","Prismas",["GE07","GP09","GP07"],true],
     ["GE02","Pirâmides",["GE01","GE07","GP04"],true],
     ["GE03","Cilindros",["GE01","GP09","GP10"],true],
-    ["GE04","Cones",[]],
+    ["GE04","Cones",["GE02","GE03","GP09"],true],
     ["GE05","Poliedros",[]],
     ["GE09","Esferas",[]],
     ["GE06","Inscrição de Sólidos",[]],
