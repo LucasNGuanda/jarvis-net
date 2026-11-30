@@ -220,4 +220,53 @@
       status: (v) => { const e = est(v); return `O cone tem raio 2 e altura 4 (volume ${kpi(e.vol / Math.PI, 3)}). O plano laranja, paralelo à base, está a ${nt(e.d)} do vértice: em cima fica um <b>cone pequeno</b>, semelhante ao grande; embaixo, um <b>tronco de cone</b>. Razão de semelhança: k = ${nt(e.d)} ÷ 4 = ${nt(e.k, 4)}. O raio do corte é 2k = ${nt(e.r, 3)}; a área do corte é k² vezes a da base; o volume do cone pequeno é k³ = ${nt(e.k ** 3, 4)} do total. O tronco tem raios 2 e ${nt(e.r, 3)}, altura ${nt(H - e.d)} e geratriz ${nt(e.gt, 3)}: volume (πh/3)(R² + Rr + r²) = ${kpi(e.vt / Math.PI, 3)}.`; } });
     function est(v) { v = v || pc.val(); const k = v.d / H, r = Rr * k, vol = G3.con(Rr, H).vol, vp = G3.con(r, v.d).vol, t = G3.troncoCone(Rr, r, H - v.d); return { d: v.d, k, r, vol, vp, vt: t.vol, vdif: vol - vp, rv: vp / vol, gt: t.g, alt: t.al, az: v._az }; }
     SIM.g3TroncoCone._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE05: poliedros ---------- */
+  /* casco convexo por força bruta (até ~60 pontos): cada plano por 3 pontos que deixa todos os outros de um lado só é uma face */
+  G3.casco = (pts) => { const V = []; pts.forEach((p) => { if (!V.some((q) => G3.dist(p, q) < 1e-7)) V.push(p.slice()); });
+    const n = V.length, c = V.reduce((s, v) => G3.soma(s, v), [0, 0, 0]).map((x) => x / n), F = [], vistas = {};
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) { let nr = G3.vet(G3.sub(V[j], V[i]), G3.sub(V[k], V[i])); const t = G3.norma(nr); if (t < 1e-9) continue; nr = G3.esc(nr, 1 / t); if (G3.pint(nr, G3.sub(c, V[i])) > 0) nr = G3.esc(nr, -1);
+      let fora = false; const no = []; for (let q = 0; q < n; q++) { const d = G3.pint(nr, G3.sub(V[q], V[i])); if (d > 1e-7) { fora = true; break; } if (d > -1e-7) no.push(q); } if (fora) continue;
+      const ch = no.join("-"); if (vistas[ch]) continue; vistas[ch] = 1;
+      /* ordena os vértices da face em torno do centro dela, no sentido anti-horário visto de fora */
+      const cf = no.reduce((s, q) => G3.soma(s, V[q]), [0, 0, 0]).map((x) => x / no.length), e1 = G3.esc(G3.sub(V[no[0]], cf), 1 / G3.dist(V[no[0]], cf)), e2 = G3.vet(nr, e1);
+      F.push(no.map((q) => [q, Math.atan2(G3.pint(G3.sub(V[q], cf), e2), G3.pint(G3.sub(V[q], cf), e1))]).sort((a, b) => a[1] - b[1]).map((x) => x[0])); }
+    return { V, F, nomes: [] }; };
+  const FI = (1 + Math.sqrt(5)) / 2, cic = (a, b, c) => [[a, b, c], [c, a, b], [b, c, a]], sinais = (p) => { let r = [p]; [0, 1, 2].forEach((i) => { if (Math.abs(p[i]) > 1e-12) r = r.concat(r.map((q) => q.map((x, j) => (j === i ? -x : x)))); }); return r; };
+  G3.PLATAO = [
+    { id: "tetraedro", nome: "tetraedro regular", art: "o", face: "triângulos equiláteros", p: 3, q: 3, pts: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]] },
+    { id: "cubo", nome: "cubo (hexaedro regular)", art: "o", face: "quadrados", p: 4, q: 3, pts: sinais([1, 1, 1]) },
+    { id: "octaedro", nome: "octaedro regular", art: "o", face: "triângulos equiláteros", p: 3, q: 4, pts: cic(1, 0, 0).flatMap(sinais) },
+    { id: "dodecaedro", nome: "dodecaedro regular", art: "o", face: "pentágonos regulares", p: 5, q: 3, pts: sinais([1, 1, 1]).concat(cic(0, 1 / FI, FI).flatMap(sinais)) },
+    { id: "icosaedro", nome: "icosaedro regular", art: "o", face: "triângulos equiláteros", p: 3, q: 5, pts: cic(0, 1, FI).flatMap(sinais) },
+  ];
+  /* poliedro de Platão com aresta a (padrão 1), apoiado numa face (a face de baixo fica horizontal) */
+  G3.platao = (id, a = 1) => { const d = G3.PLATAO.find((x) => x.id === id) || G3.PLATAO[id]; let m = G3.casco(d.pts); const ar = G3.arestas(m)[0], k = a / G3.dist(m.V[ar.a], m.V[ar.b]); m.V = m.V.map((p) => G3.esc(p, k)); return G3.deita(m); };
+  /* gira o sólido para a primeira face ficar embaixo, horizontal */
+  G3.deita = (m) => { const nr = G3.normal(m.V, m.F[0]), t = G3.norma(nr), u = G3.esc(nr, 1 / t), alvo = [0, 0, -1], eixo = G3.vet(u, alvo), s = G3.norma(eixo), c = G3.pint(u, alvo); if (s < 1e-9) return m; const k = G3.esc(eixo, 1 / s);
+    const rod = (p) => G3.soma(G3.soma(G3.esc(p, c), G3.esc(G3.vet(k, p), s)), G3.esc(k, G3.pint(k, p) * (1 - c))); return Object.assign({}, m, { V: m.V.map(rod) }); };
+  /* corta todos os cantos: em cada aresta, os pontos a uma fração t de cada ponta (0 = nada; 0,5 = os cortes se encontram) */
+  G3.trunca = (m, t) => { if (t < 1e-9) return m; const pts = []; G3.arestas(m).forEach((e) => { const A0 = m.V[e.a], B0 = m.V[e.b]; pts.push(G3.soma(A0, G3.esc(G3.sub(B0, A0), t)), G3.soma(B0, G3.esc(G3.sub(A0, B0), t))); }); return G3.casco(pts); };
+  const NLADOS = { 3: ["triângulo", "triângulos"], 4: ["quadrilátero", "quadriláteros"], 5: ["pentágono", "pentágonos"], 6: ["hexágono", "hexágonos"], 8: ["octógono", "octógonos"], 10: ["decágono", "decágonos"] };
+  G3.conta = (m) => { const ar = G3.arestas(m), tipos = {}; m.F.forEach((f) => (tipos[f.length] = (tipos[f.length] || 0) + 1)); let soma = 0; m.F.forEach((f) => f.forEach((v, i) => { soma += G3.ang(G3.sub(m.V[f[(i + f.length - 1) % f.length]], m.V[v]), G3.sub(m.V[f[(i + 1) % f.length]], m.V[v])); }));
+    const graus = m.V.map(() => 0); ar.forEach((e) => { graus[e.a]++; graus[e.b]++; }); const ls = ar.map((e) => G3.dist(m.V[e.a], m.V[e.b]));
+    return { V: m.V.length, A: ar.length, F: m.F.length, euler: m.V.length - ar.length + m.F.length, tipos, soma, graus, amin: Math.min(...ls), amax: Math.max(...ls), txt: Object.keys(tipos).map((k) => `${tipos[k]} ${(NLADOS[k] || ["face de " + k + " lados", "faces de " + k + " lados"])[tipos[k] === 1 ? 0 : 1]}`).join(" + ") }; };
+
+  /* nome: "Os cinco poliedros de Platão: vértices, arestas, faces e a relação de Euler" · matéria: Matemática · tema: GE05 */
+  SIM.g3Platao = (el, F) => { const ms = G3.PLATAO.map((d) => G3.centra(G3.platao(d.id, d.id === "dodecaedro" ? 1.5 : d.id === "icosaedro" ? 2.2 : d.id === "cubo" ? 2.8 : 3.4))), cs = ms.map(G3.conta);
+    const pc = G3.palco(el, { az: 20, el: 18, esc: 0.75, alto: 7, hmax: 400, knobs: [{ id: "s", rot: "poliedro", min: 0, max: 4, passo: 1, val: 0, fmt: (v) => G3.PLATAO[v].id }],
+      modelo: (v) => ({ m: ms[v.s], o: { opFace: 0.14 } }),
+      leitor: (v) => { const e = est(v); return vis("vértices V", String(e.V)) + vis("arestas A", String(e.A)) + vis("faces F", String(e.F)) + vis("V − A + F", String(e.euler)) + vis("soma dos ângulos das faces", nt(e.soma, 0) + "°"); },
+      status: (v) => { const e = est(v), d = G3.PLATAO[v.s]; return `Este é ${d.art} <b>${d.nome}</b>: ${e.F} faces, todas ${d.face} iguais, e em cada vértice se encontram ${d.q} delas. Contando as arestas pelas faces: ${e.F} faces × ${d.p} lados = ${e.F * d.p}, e cada aresta foi contada duas vezes: A = ${e.A}. Contando pelos vértices: ${e.V} vértices × ${d.q} arestas = ${e.V * d.q} = 2A. <b>Relação de Euler</b>: V − A + F = ${e.V} − ${e.A} + ${e.F} = ${e.euler}. A soma de todos os ângulos de todas as faces é (V − 2) · 360° = ${(e.V - 2) * 360}°. Só existem estes cinco poliedros regulares convexos: troque com o botão e gire a vista.`; } });
+    function est(v) { v = v || pc.val(); return Object.assign({}, cs[v.s], { s: v.s, id: G3.PLATAO[v.s].id, az: v._az }); }
+    SIM.g3Platao._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Corte os cantos de um poliedro e confira V − A + F" · matéria: Matemática · tema: GE05 */
+  SIM.g3Trunca = (el, F) => { const ms = G3.PLATAO.map((d) => G3.platao(d.id, d.id === "dodecaedro" ? 1.5 : d.id === "icosaedro" ? 2.2 : d.id === "cubo" ? 2.8 : 3.4)), memo = {}, de = (s, t) => { const ch = s + "/" + t.toFixed(3); if (!memo[ch]) { const m = G3.centra(G3.trunca(ms[s], t)); memo[ch] = { m, c: G3.conta(m) }; } return memo[ch]; };
+    const pc = G3.palco(el, { az: 20, el: 18, esc: 0.75, alto: 7.4, hmax: 420, knobs: [{ id: "s", rot: "poliedro", min: 0, max: 4, passo: 1, val: 1, fmt: (v) => G3.PLATAO[v].id }, { id: "t", rot: "tamanho do corte (fração da aresta)", min: 0, max: 0.5, passo: 0.05, val: 0.25 }],
+      modelo: (v) => ({ m: de(v.s, v.t).m, o: { opFace: 0.14 } }),
+      leitor: (v) => { const e = est(v); return vis("vértices V", String(e.V)) + vis("arestas A", String(e.A)) + vis("faces F", String(e.F)) + vis("V − A + F", String(e.euler)) + vis("faces", e.txt); },
+      status: (v) => { const e = est(v), d = G3.PLATAO[v.s], o = de(v.s, 0).c; return `Partimos d${d.art} ${d.nome} (V = ${o.V}, A = ${o.A}, F = ${o.F}) e cortamos todos os cantos, tirando de cada aresta a fração ${nt(v.t)} em cada ponta. ${v.t < 1e-9 ? "Com corte zero, é o poliedro original." : v.t > 0.4999 ? `Com a fração 0,5 os cortes se encontram no meio das arestas: cada aresta antiga vira um único vértice. Ficam V = ${e.V} (= ${o.A}), A = ${e.A} (= 2 · ${o.A}) e F = ${e.F} (= ${o.F} + ${o.V}).` : `Cada canto cortado troca 1 vértice por ${d.q}, cria ${d.q} arestas novas e 1 face nova (um polígono de ${d.q} lados). No total: V = ${o.V} · ${d.q} = ${e.V}; A = ${o.A} + ${o.V} · ${d.q} = ${e.A}; F = ${o.F} + ${o.V} = ${e.F}.`} E a conta de Euler não se mexe: V − A + F = ${e.V} − ${e.A} + ${e.F} = <b>${e.euler}</b>. Faces agora: ${e.txt}.${v.s === 4 && Math.abs(v.t - 0.35) < 0.03 ? " Perto de um terço, o icosaedro cortado fica com 12 pentágonos e 20 hexágonos quase regulares (com a fração 1/3 exata, são regulares)." : ""}`; } });
+    function est(v) { v = v || pc.val(); return Object.assign({}, de(v.s, v.t).c, { s: v.s, t: v.t, id: G3.PLATAO[v.s].id, az: v._az }); }
+    SIM.g3Trunca._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho, de: (s, t) => de(s, t).c }; };
 })();

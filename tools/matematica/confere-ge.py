@@ -693,5 +693,85 @@ def _ge04():
     okk("GE04 taça: metade da altura → 1/8; 2/3 → 8/27; metade do volume em k = 0,794", perto(0.5 ** 3, 0.125) and perto((2 / 3) ** 3, 8 / 27) and abs(0.5 ** (1 / 3) - 0.794) < 5e-4)
 _ge04()
 
+# ---------- GE05 ----------
+def s3casco(pts):
+    """casco convexo por força bruta, refeito à parte do site: devolve (V, faces ordenadas)"""
+    V = []
+    for p_ in pts:
+        if not any(v3n(v3sub(p_, q)) < 1e-7 for q in V): V.append(tuple(p_))
+    n = len(V); c = tuple(sum(v[i] for v in V) / n for i in range(3)); F = []; vistas = set()
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                nr = v3cr(v3sub(V[j], V[i]), v3sub(V[k], V[i])); t = v3n(nr)
+                if t < 1e-9: continue
+                nr = tuple(x / t for x in nr)
+                if v3dot(nr, v3sub(c, V[i])) > 0: nr = tuple(-x for x in nr)
+                no = []; fora = False
+                for q in range(n):
+                    d = v3dot(nr, v3sub(V[q], V[i]))
+                    if d > 1e-7: fora = True; break
+                    if d > -1e-7: no.append(q)
+                if fora or tuple(no) in vistas: continue
+                vistas.add(tuple(no)); cf = tuple(sum(V[q][m] for q in no) / len(no) for m in range(3))
+                e1 = v3sub(V[no[0]], cf); t1 = v3n(e1); e1 = tuple(x / t1 for x in e1); e2 = v3cr(nr, e1)
+                F.append(sorted(no, key=lambda q: atan2(v3dot(v3sub(V[q], cf), e2), v3dot(v3sub(V[q], cf), e1))))
+    return V, F
+def _ge05():
+    okk = lambda m, c: ok(bool(c), m)
+    fi = (1 + sqrt(5)) / 2
+    def sin_(p_):
+        r = [p_]
+        for i in range(3):
+            if abs(p_[i]) > 1e-12: r = r + [tuple(-x if j == i else x for j, x in enumerate(q)) for q in r]
+        return r
+    def cic(a, b, c): return [(a, b, c), (c, a, b), (b, c, a)]
+    PL = {"tetraedro": [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)], "cubo": sin_((1, 1, 1)), "octaedro": [q for p_ in cic(1, 0, 0) for q in sin_(p_)],
+          "dodecaedro": sin_((1, 1, 1)) + [q for p_ in cic(0, 1 / fi, fi) for q in sin_(p_)], "icosaedro": [q for p_ in cic(0, 1, fi) for q in sin_(p_)]}
+    TAB = {"tetraedro": (4, 6, 4, 3, 3), "cubo": (8, 12, 6, 4, 3), "octaedro": (6, 12, 8, 3, 4), "dodecaedro": (20, 30, 12, 5, 3), "icosaedro": (12, 30, 20, 3, 5)}
+    def angs(V, F):
+        s = 0.0
+        for f in F:
+            for i in range(len(f)):
+                a, b = v3sub(V[f[i - 1]], V[f[i]]), v3sub(V[f[(i + 1) % len(f)]], V[f[i]]); s += degrees(acos(max(-1, min(1, v3dot(a, b) / (v3n(a) * v3n(b))))))
+        return s
+    M = {}
+    for nome, pts in PL.items():
+        V, F = s3casco(pts); M[nome] = (V, F); ar = s3arestas(F); t = TAB[nome]; ls = [v3n(v3sub(V[a], V[b])) for a, b in ar]
+        okk(f"GE05 {nome}: V, A, F = {t[0]}, {t[1]}, {t[2]}, Euler 2, arestas iguais, faces de {t[3]} lados, {t[4]} por vértice, soma dos ângulos (V − 2)·360°",
+            (len(V), len(ar), len(F)) == t[:3] and len(V) - len(ar) + len(F) == 2 and max(ls) - min(ls) < 1e-9 and all(len(f) == t[3] for f in F) and all(sum(1 for e in ar if v in e) == t[4] for v in range(len(V))) and perto(angs(V, F), (t[0] - 2) * 360))
+    def esc_(nome):
+        V, F = M[nome]; a, b = next(iter(s3arestas(F))); k = 1 / v3n(v3sub(V[a], V[b])); return [tuple(x * k for x in v) for v in V], F
+    V, F = esc_("tetraedro"); okk("GE05 tetraedro de aresta 1: volume √2/12", perto(s3vol(V, F), sqrt(2) / 12))
+    V, F = esc_("octaedro"); okk("GE05 octaedro de aresta 1: volume √2/3 e área 2√3 (aresta 6: 72√2 e 72√3)", perto(s3vol(V, F), sqrt(2) / 3) and perto(sum(s3area(V, f) for f in F), 2 * sqrt(3)) and perto(216 * sqrt(2) / 3, 72 * sqrt(2)))
+    def trunca(nome, t):
+        V, F = esc_(nome); pts = []
+        for a, b in s3arestas(F):
+            pts.append(tuple(V[a][i] + t * (V[b][i] - V[a][i]) for i in range(3))); pts.append(tuple(V[b][i] + t * (V[a][i] - V[b][i]) for i in range(3)))
+        return s3casco(pts)
+    def tipos(F):
+        d = {}
+        for f in F: d[len(f)] = d.get(len(f), 0) + 1
+        return d
+    for rot, nome, t, esp, tp in [("tetraedro truncado", "tetraedro", 1 / 3, (12, 18, 8), {3: 4, 6: 4}), ("cubo truncado", "cubo", 1 - sqrt(0.5), (24, 36, 14), {3: 8, 8: 6}), ("octaedro truncado", "octaedro", 1 / 3, (24, 36, 14), {4: 6, 6: 8}),
+                                  ("icosaedro truncado", "icosaedro", 1 / 3, (60, 90, 32), {5: 12, 6: 20}), ("cuboctaedro", "cubo", 0.5, (12, 24, 14), {3: 8, 4: 6}), ("icosidodecaedro", "icosaedro", 0.5, (30, 60, 32), {3: 20, 5: 12}),
+                                  ("dodecaedro truncado", "dodecaedro", 1 / (2 + 2 * cos(pi / 5)), (60, 90, 32), {3: 20, 10: 12})]:
+        V, F = trunca(nome, t); ar = s3arestas(F); ls = [v3n(v3sub(V[a], V[b])) for a, b in ar]
+        okk(f"GE05 {rot}: V, A, F = {esp}, faces {tp}, Euler 2 e todas as arestas iguais", (len(V), len(ar), len(F)) == esp and tipos(F) == tp and len(V) - len(ar) + len(F) == 2 and max(ls) / min(ls) < 1 + 1e-6)
+    def diag(V, F): return sum(1 for i in range(len(V)) for j in range(i + 1, len(V)) if not any(i in f and j in f for f in F))
+    okk("GE05 diagonais: cubo 4, octaedro 3, dodecaedro 100, icosaedro 36", [diag(*M[n]) for n in ["cubo", "octaedro", "dodecaedro", "icosaedro"]] == [4, 3, 100, 36])
+    okk("GE05 diagonais pela conta: C(V,2) − A − diagonais das faces", all(len(V_) * (len(V_) - 1) // 2 - len(s3arestas(F_)) - sum(len(f) * (len(f) - 3) // 2 for f in F_) == diag(V_, F_) for V_, F_ in M.values()))
+    V5, F5 = s3prisma(5, 1, 2); V6, F6 = s3prisma(6, 1, 2); okk("GE05 diagonais do prisma pentagonal (10) e do hexagonal (18)", diag(V5, F5) == 10 and diag(V6, F6) == 18)
+    sols = [(p_, q) for p_ in range(3, 40) for q in range(3, 40) if 1 / p_ + 1 / q > 0.5 + 1e-12]
+    okk("GE05 1/p + 1/q > 1/2 com p, q ≥ 3: só (3,3), (3,4), (3,5), (4,3), (5,3); A = 6, 12, 30, 12, 30", sorted(sols) == [(3, 3), (3, 4), (3, 5), (4, 3), (5, 3)] and [round(1 / (1 / p_ + 1 / q - 0.5)) for p_, q in sorted(sols)] == [6, 12, 30, 12, 30])
+    for n in [3, 4, 5, 6]:
+        V, F = s3casco([(cos(2 * pi * i / n), sin(2 * pi * i / n), 0) for i in range(n)] + [(0, 0, 1.1), (0, 0, -1.1)])
+        okk(f"GE05 bipirâmide de base com {n} lados: V = {n + 2}, A = {3 * n}, F = {2 * n} = 2V − 4, só triângulos", (len(V), len(s3arestas(F)), len(F)) == (n + 2, 3 * n, 2 * n) and all(len(f) == 3 for f in F))
+    okk("GE05 pentágonos e hexágonos com 3 por vértice: P = 12 para H = 0, 2, 5, 12, 20, 30", all((60 + 6 * H) // 3 - (60 + 6 * H) // 2 + 12 + H == 2 for H in [0, 2, 5, 12, 20, 30]))
+    okk("GE05 chefão (d): com A = 7, F ≤ 4 e V ≤ 4, mas V + F = 9", 14 // 3 == 4 and 2 + 7 == 9)
+    a = 6.0; C = [(0, 0, 0), (0, 0, a), (a / 2, 0, a / 2), (-a / 2, 0, a / 2), (0, a / 2, a / 2), (0, -a / 2, a / 2)]; V, F = s3casco(C)
+    okk("GE05 centros das faces do cubo de aresta 6: octaedro de volume 36 = 216/6, com arestas 3√2", perto(s3vol(V, F), 36) and all(perto(v3n(v3sub(V[i], V[j])), 3 * sqrt(2)) for i, j in s3arestas(F)))
+_ge05()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
