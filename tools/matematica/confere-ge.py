@@ -593,5 +593,43 @@ def _ge01():
     okk("GE01 chefão (e): seção reta S = volume/L (12/5 = 2,4 = 2 × 2 × 3/5)", perto(12 / 5, 2 * 2 * 3 / 5))
 _ge01()
 
+# ---------- GE02 ----------
+def s3piramide(n, l, h, dx=0.0, dy=0.0):
+    r = l / (2 * sin(pi / n)); V = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), 0.0) for i in range(n)] + [(dx, dy, h)]
+    return V, [list(range(n - 1, -1, -1))] + [[i, (i + 1) % n, n] for i in range(n)]
+def _ge02():
+    okk = lambda m, c: ok(bool(c), m)
+    for n, l, h in [(3, 4, 5), (4, 6, 4), (5, 2, 3), (6, 4, 5), (8, 2, 4)]:
+        for dx in [0, 1.7]:
+            V, F = s3piramide(n, l, h, dx, 0.6 * dx); ab = s3area(V, F[0]); okk(f"GE02 pirâmide n={n}, l={l}, h={h}, vértice deslocado {dx}: V = Ab·h/3", perto(s3vol(V, F), ab * h / 3))
+        V, F = s3piramide(n, l, h); md = tuple((a + b) / 2 for a, b in zip(V[0], V[1])); g = v3n(v3sub(V[n], md)); m_ = v3n(md); ar = v3n(v3sub(V[n], V[0]))
+        okk(f"GE02 pirâmide regular n={n}: g² = h² + m², a² = h² + r², a² = g² + (l/2)², lateral = semiperímetro·g, contagem n+1, 2n, n+1", perto(g, hypot(h, m_)) and perto(ar, hypot(h, v3n(V[0]))) and perto(ar, hypot(g, l / 2)) and perto(sum(s3area(V, f) for f in F[1:]), n * l * g / 2) and (len(V), len(s3arestas(F)), len(F)) == (n + 1, 2 * n, n + 1))
+    V, F = s3piramide(4, 6, 4); okk("GE02 exemplo 1: l=6, h=4: apótema 5, lateral 60, total 96, volume 48; aresta lateral √34", perto(sum(s3area(V, f) for f in F[1:]), 60) and perto(sum(s3area(V, f) for f in F), 96) and perto(s3vol(V, F), 48) and perto(v3n(v3sub(V[4], V[0])), sqrt(34)))
+    # prisma triangular em 3 pirâmides de mesmo volume
+    P = dict(A=(0,0,0), B=(3,0,0), C=(0.8,2.4,0), A1=(0,0,3.2), B1=(3,0,3.2), C1=(0.8,2.4,3.2)); tet = lambda a, b, c, d: abs(v3dot(v3sub(P[b], P[a]), v3cr(v3sub(P[c], P[a]), v3sub(P[d], P[a])))) / 6
+    t = [tet("A1", "A", "B", "C"), tet("A1", "B1", "C1", "C"), tet("A1", "B", "C", "B1")]; vp = (3 * 2.4 / 2) * 3.2
+    okk("GE02 Teorema 3: o prisma triangular se divide em A'ABC, A'B'C'C e A'BCB', de volumes iguais a um terço do prisma", all(perto(x, vp / 3) for x in t) and perto(sum(t), vp))
+    okk("GE02 cubo de aresta 6: pirâmide do centro a uma face = 36 = 216/6; canto ABDE = 36", perto(36 * 3 / 3, 36) and perto(abs(v3dot((6,0,0), v3cr((0,6,0), (0,0,6)))) / 6, 36))
+    # corte paralelo
+    for n, d in [(4, 2), (5, 1), (3, 3)]:
+        V, F = s3piramide(n, 3, 4); k = d / 4; Vc = [tuple(V[n][i] + k * (q[i] - V[n][i]) for i in range(3)) for q in V]
+        B, b = s3area(V, F[0]), s3area(Vc, F[0]); tr = s3vol(V, F) - s3vol(Vc, F)
+        okk(f"GE02 corte a {d} do vértice (n={n}, h=4): áreas com k², volumes com k³, tronco = (h/3)(B + b + √(Bb))", perto(b, B * k * k) and perto(s3vol(Vc, F), s3vol(V, F) * k ** 3) and perto(tr, (4 - d) / 3 * (B + b + sqrt(B * b))))
+    V, F = s3prisma(4, 6, 4, topo=0.5); okk("GE02 tronco de bases 6 e 3 e altura 4: volume 84 (por coordenadas)", perto(s3vol(V, F), 84))
+    okk("GE02 exemplo 2: h=9, B=36, corte a 6: seção 16, volume 108, pequena 32, tronco 76", perto(36 * (6 / 9) ** 2, 16) and perto(36 * 9 / 3, 108) and perto(16 * 6 / 3, 32))
+    # tetraedro regular de aresta 1
+    T = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]; a = v3n(v3sub(T[0], T[1])); FT = [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]
+    vol = abs(v3dot(v3sub(T[1], T[0]), v3cr(v3sub(T[2], T[0]), v3sub(T[3], T[0])))) / 6; S = s3area(T, FT[0]); h = 3 * vol / S
+    n1 = v3cr(v3sub(T[1], T[0]), v3sub(T[2], T[0])); n2 = v3cr(v3sub(T[3], T[0]), v3sub(T[1], T[0]))
+    okk("GE02 tetraedro regular: altura a√6/3, volume a³√2/12, área total a²√3, cosseno do diedro 1/3", perto(h, a * sqrt(6) / 3) and perto(vol, a ** 3 * sqrt(2) / 12) and perto(4 * S, a * a * sqrt(3)) and perto(abs(v3dot(n1, n2)) / (v3n(n1) * v3n(n2)), 1 / 3))
+    def dpl(Pt, f):
+        nn = v3cr(v3sub(T[f[1]], T[f[0]]), v3sub(T[f[2]], T[f[0]])); return abs(v3dot(v3sub(Pt, T[f[0]]), nn)) / v3n(nn)
+    okk("GE02 chefão (d): soma das distâncias de pontos interiores às 4 faces = altura", all(perto(sum(dpl(tuple(sum(w[i] * T[i][j] for i in range(4)) for j in range(3)), f) for f in FT), h) for w in [(0.25, 0.25, 0.25, 0.25), (0.1, 0.2, 0.3, 0.4), (0.7, 0.1, 0.1, 0.1), (0.05, 0.05, 0.45, 0.45)]))
+    V, F = s3piramide(4, 6, 6 * sqrt(2) / 2); okk("GE02 ex. 13: todas as arestas 6: aresta lateral 6 e volume 36√2", perto(v3n(v3sub(V[4], V[0])), 6) and perto(s3vol(V, F), 36 * sqrt(2)))
+    V, F = s3piramide(4, 6, 3 * sqrt(3)); md = tuple((a_ + b_) / 2 for a_, b_ in zip(V[0], V[1])); okk("GE02 ex. 15: face a 60° da base (l=6): tg = h/3 = √3 e volume 36√3", perto(V[4][2] / v3n(md), sqrt(3)) and perto(s3vol(V, F), 36 * sqrt(3)))
+    okk("GE02 tri-retângulo 3, 4, 6: volume 12", perto(abs(v3dot((3,0,0), v3cr((0,4,0), (0,0,6)))) / 6, 12))
+    okk("GE02 chefão (e): k³ = 1/2 → k ≈ 0,794", abs(0.5 ** (1 / 3) - 0.794) < 5e-4)
+_ge02()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

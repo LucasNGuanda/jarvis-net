@@ -134,4 +134,31 @@
   /* prisma reto de base qualquer (pontos 2D no sentido anti-horário) e dois sólidos numa figura só */
   G3.prismaBase = (b, h, nomes) => { const n = b.length, V = b.map((p) => [p[0], p[1], 0]).concat(b.map((p) => [p[0], p[1], h])), F = [Array.from({ length: n }, (_, i) => n - 1 - i), Array.from({ length: n }, (_, i) => n + i)]; for (let i = 0; i < n; i++) F.push([i, (i + 1) % n, n + ((i + 1) % n), n + i]); return { V, F, grupos: [0, 1].concat(Array(n).fill(2)), nomes: nomes || [], n, h }; };
   G3.junta = (a, b) => ({ V: a.V.concat(b.V), F: a.F.concat(b.F.map((f) => f.map((i) => i + a.V.length))), nomes: [] });
+
+  /* ---------- GE02: pirâmides ---------- */
+  G3.piramideReg = (n, l, h, o) => G3.piramide(n, G3.raioDe(n, l), h, o);
+  G3.apot = (n, l) => l / (2 * Math.tan(Math.PI / n)); /* apótema do polígono regular */
+  G3.medPir = (m) => { const fs = m.F.map((f) => G3.areaFace(m.V, f)), n = m.n, O = [0, 0, 0], Md = G3.medio(m.V[0], m.V[1]), ap = m.V[n]; return { ab: fs[0], al: fs.slice(1).reduce((s, x) => s + x, 0), at: fs.reduce((s, x) => s + x, 0), vol: G3.vol(m), m: G3.dist(O, Md), g: G3.dist(ap, Md), aresta: G3.dist(ap, m.V[0]), R: G3.norma(m.V[0]) }; };
+  /* pirâmide menor, cortada por um plano paralelo à base a uma distância d do vértice */
+  G3.cortePir = (m, d) => { const ap = m.V[m.n], k = d / m.h; return Object.assign({}, m, { V: m.V.map((p) => G3.soma(ap, G3.esc(G3.sub(p, ap), k))) }); };
+
+  /* nome: "Pirâmide regular: altura, apótemas, aresta lateral, áreas e volume" · matéria: Matemática · tema: GE02 */
+  SIM.g3Piramide = (el, F) => {
+    const pc = G3.palco(el, { az: 25, esc: 0.8, alto: 7.6, hmax: 430, knobs: [{ id: "n", rot: "lados da base", min: 3, max: 8, passo: 1, val: 4, fmt: (v) => String(v) }, { id: "l", rot: "aresta da base", min: 1, max: 3, passo: 0.5, val: 3 }, { id: "h", rot: "altura", min: 1, max: 4, passo: 0.5, val: 2 }],
+      modelo: (v) => { const m0 = G3.piramideReg(v.n, v.l, v.h), d = [0, 0, -v.h / 2], m = G3.move(m0, d), O = d, ap = m.V[v.n], Md = G3.medio(m.V[0], m.V[1]);
+        return { m, o: { segs3: [[O, ap, { cor: "var(--warn)", larg: 2.4 }], [O, Md, { cor: "#4c8dff", larg: 2.4 }], [ap, Md, { cor: "#3dd68c", larg: 3 }], [O, m.V[1], { cor: "var(--ink3)", larg: 1.2, trac: true }]], angs3: [[ap, O, Md, { reto: true, cor: "var(--ink3)", r: 8 }]], pts3: [[O, "O", { pos: [-10, -8], r: 2.6, cor: "var(--ink2)" }], [Md, "M", { pos: [4, -12], r: 2.6, cor: "#4c8dff" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("apótema da base OM", nt(e.m, 3)) + vis("apótema VM", nt(e.g, 3)) + vis("aresta lateral", nt(e.aresta, 3)) + vis("área lateral", nt(e.al, 3)) + vis("área total", nt(e.at, 3)) + vis("volume", nt(e.vol, 3)); },
+      status: (v) => { const e = est(v); return `Pirâmide regular de base com ${e.n} lados: ${e.n + 1} vértices, ${2 * e.n} arestas, ${e.n + 1} faces. O triângulo colorido VOM é retângulo em O: a <b>altura</b> VO (laranja) = ${nt(e.h)}, o <b>apótema da base</b> OM (azul) = ${nt(e.m, 3)} e o <b>apótema da pirâmide</b> VM (verde), que é a altura de cada face lateral: √(${nt(e.h)}² + ${nt(e.m, 3)}²) = ${nt(e.g, 3)}. Cada face lateral é um triângulo de base ${nt(e.l)} e altura ${nt(e.g, 3)}; são ${e.n}: área lateral ${nt(e.al, 3)}. O <b>volume</b> é um terço do prisma de mesma base e mesma altura: ${nt(e.ab, 3)} × ${nt(e.h)} ÷ 3 = ${nt(e.vol, 3)}.`; } });
+    function est(v) { v = v || pc.val(); const m = G3.piramideReg(v.n, v.l, v.h); return Object.assign(G3.medPir(m), { n: v.n, l: v.l, h: v.h, V: m.V.length, A: G3.arestas(m).length, F: m.F.length, az: v._az }); }
+    SIM.g3Piramide._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Corte paralelo à base: a pirâmide pequena e o tronco" · matéria: Matemática · tema: GE02 */
+  SIM.g3CortePir = (el, F) => { const L = 3, H = 4;
+    const pc = G3.palco(el, { az: 25, esc: 0.72, alto: 7.4, hmax: 420, knobs: [{ id: "d", rot: "distância do vértice ao corte", min: 0.5, max: 3.5, passo: 0.25, val: 2 }, { id: "n", rot: "lados da base", min: 3, max: 6, passo: 1, val: 4, fmt: (v) => String(v) }],
+      modelo: (v) => { const m = G3.move(G3.piramideReg(v.n, L, H), [0, 0, -H / 2]), c = G3.cortePir(Object.assign({}, m, { h: H }), v.d), ap = m.V[v.n];
+        return { m, o: { pols3: [{ pts: c.V.slice(0, v.n), cor: "var(--warn)", op: 0.35, larg: 2 }], segs3: c.V.slice(0, v.n).map((q) => [ap, q, { cor: "var(--warn)", larg: 2.6 }]) } }; },
+      leitor: (v) => { const e = est(v); return vis("razão d ÷ h", nt(e.k, 4)) + vis("área do corte ÷ área da base", nt(e.ra, 4)) + vis("volume da pirâmide pequena", nt(e.vp, 3)) + vis("volume do tronco", nt(e.vt, 3)) + vis("pequena ÷ grande", nt(e.rv, 4)); },
+      status: (v) => { const e = est(v); return `A pirâmide tem altura 4 e aresta da base 3 (volume ${nt(e.vol, 3)}). O plano laranja, paralelo à base, está a ${nt(e.d)} do vértice e separa uma <b>pirâmide pequena</b> (em cima), semelhante à grande, e um <b>tronco</b> (embaixo). A razão de semelhança é k = ${nt(e.d)} ÷ 4 = ${nt(e.k, 4)}. As <b>áreas</b> ficam multiplicadas por k² = ${nt(e.k * e.k, 4)} e os <b>volumes</b> por k³ = ${nt(e.k ** 3, 4)}. Coloque o corte na metade da altura: a pirâmide pequena fica com só 1/8 do volume, e o tronco com 7/8.`; } });
+    function est(v) { v = v || pc.val(); const m = G3.piramideReg(v.n, L, H), c = G3.cortePir(m, v.d), vol = G3.vol(m), vp = G3.vol(c), ab = G3.areaFace(m.V, m.F[0]), ac = G3.areaFace(c.V, c.F[0]); return { d: v.d, n: v.n, k: v.d / H, ab, ac, ra: ac / ab, vol, vp, vt: vol - vp, rv: vp / vol, az: v._az }; }
+    SIM.g3CortePir._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();
