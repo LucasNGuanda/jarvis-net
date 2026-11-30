@@ -804,5 +804,41 @@ def _ge09():
     okk("GE09 duas seções paralelas em R=5 (raios 3 e 4): distâncias 4 e 3 → 7 ou 1", perto(sqrt(25 - 9) + sqrt(25 - 16), 7) and perto(abs(sqrt(25 - 9) - sqrt(25 - 16)), 1))
 _ge09()
 
+# ---------- GE06 ----------
+def _ge06():
+    okk = lambda m, c: ok(bool(c), m)
+    def dplano(P, V, f):
+        n = v3cr(v3sub(V[f[1]], V[f[0]]), v3sub(V[f[2]], V[f[0]])); return abs(v3dot(v3sub(P, V[f[0]]), n)) / v3n(n)
+    def centro(V): return tuple(sum(v[i] for v in V) / len(V) for i in range(3))
+    # cubo de aresta 6
+    V, F = s3casco([(x, y, z) for x in (0, 6) for y in (0, 6) for z in (0, 6)]); C = centro(V)
+    okk("GE06 cubo de aresta 6: centro a 3 das 6 faces e a 3√3 dos 8 vértices; razão dos volumes das esferas 3√3", all(perto(dplano(C, V, f), 3) for f in F) and all(perto(v3n(v3sub(C, v)), 3 * sqrt(3)) for v in V) and perto(sqrt(3) ** 3, 3 * sqrt(3)))
+    for a, b, c in [(2, 3, 6), (3, 4, 12), (1, 4, 8), (2, 4, 5)]:
+        V = [(x, y, z) for x in (0, a) for y in (0, b) for z in (0, c)]; C = centro(V)
+        okk(f"GE06 paralelepípedo {a}x{b}x{c} na esfera: todos os vértices a √(a²+b²+c²)/2 do centro; área π(a²+b²+c²)", all(perto(v3n(v3sub(C, v)), sqrt(a * a + b * b + c * c) / 2) for v in V))
+    # tetraedro regular de aresta 12
+    T = [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]; k = 12 / v3n(v3sub(T[0], T[1])); T = [tuple(x * k for x in v) for v in T]; FT = [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]; C = centro(T)
+    vol = abs(v3dot(v3sub(T[1], T[0]), v3cr(v3sub(T[2], T[0]), v3sub(T[3], T[0])))) / 6; At = sum(s3area(T, f) for f in FT); h = 12 * sqrt(6) / 3
+    okk("GE06 tetraedro regular de aresta 12: inscrita √6 = h/4 = 3V/A, circunscrita 3√6 = 3h/4", all(perto(dplano(C, T, f), sqrt(6)) for f in FT) and all(perto(v3n(v3sub(C, v)), 3 * sqrt(6)) for v in T) and perto(3 * vol / At, sqrt(6)) and perto(h / 4, sqrt(6)))
+    # octaedro regular de aresta 6
+    V, F = s3casco([tuple(x * 6 / sqrt(2) for x in p_) for p_ in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]])
+    okk("GE06 octaedro regular de aresta 6: inscrita √6 (= 6√6/6 = 3V/A), circunscrita 3√2", all(perto(dplano((0, 0, 0), V, f), sqrt(6)) for f in F) and all(perto(v3n(v), 3 * sqrt(2)) for v in V) and perto(3 * s3vol(V, F) / sum(s3area(V, f) for f in F), sqrt(6)))
+    # pirâmide quadrangular regular
+    for mm, h, g in [(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17)]:
+        V, F = s3piramide(4, 2 * mm, h); rho = mm * h / (mm + g); P = (0, 0, rho)
+        okk(f"GE06 pirâmide quadrangular l={2 * mm}, h={h}: o ponto (0, 0, ρ) com ρ = {rho:.4f} dista ρ das 5 faces, e ρ = 3V/A", all(perto(dplano(P, V, f), rho) for f in F) and perto(3 * s3vol(V, F) / sum(s3area(V, f) for f in F), rho))
+    # cone: seção meridiana
+    for r, h in [(3, 4), (6, 8), (5, 12), (8, 6), (12, 5), (4, 8), (4, 2), (3, 9), (12, 18)]:
+        g = hypot(r, h); ri = r * h / (g + r); Rc = (r * r + h * h) / (2 * h); zc = h - Rc
+        dl = abs(h * 0 + r * ri - r * h) / hypot(h, r)
+        okk(f"GE06 cone r={r}, h={h}: inscrita {ri:.4f} tangente à base e à lateral; circunscrita {Rc:.4f} pelo vértice e pela borda", perto(dl, ri) and perto(hypot(r, zc), Rc) and perto(abs(h - zc), Rc) and perto(Rc, g * g / (2 * h)))
+    okk("GE06 cone equilátero com esfera inscrita de raio 2: r = 2√3, h = 6, volume 24π", perto((2 * sqrt(3)) * 6 / (2 * 2 * sqrt(3) + 2 * sqrt(3)), 2) and perto(pi * 12 * 6 / 3, 24 * pi))
+    okk("GE06 cilindro na esfera: r=3, R=5 → h=8; cilindro circunscrito à esfera R=3: volume 54π e área 54π; prisma no cilindro r=5, h=4: 200", perto(2 * sqrt(25 - 9), 8) and perto(pi * 9 * 6, 54 * pi) and perto(2 * pi * 3 * 9, 54 * pi) and perto((5 * sqrt(2)) ** 2 * 4, 200))
+    okk("GE06 cilindro no cone (R=6, H=12, altura 4): raio 4, e o ponto (4, 4) está na geratriz", perto(6 * (12 - 4) / 12, 4) and perto(4 / 6 + 4 / 12, 1))
+    mx = max((pi * (4 - (i / 10000) ** 2 / 4) * (i / 10000), i / 10000) for i in range(1, 40000))
+    okk("GE06 chefão (d): cilindro de volume máximo na esfera de raio 2: h = 2R/√3 ≈ 2,3094, fração 1/√3", abs(mx[1] - 4 / sqrt(3)) < 1e-3 and perto(mx[0] / (32 * pi / 3), 1 / sqrt(3)))
+    okk("GE06 cone na semiesfera R=3: 18π − 9π = 9π", perto(2 / 3 * 27 - 27 / 3, 9))
+_ge06()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

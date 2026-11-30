@@ -297,4 +297,36 @@
       status: (v) => { const e = est(v); return `À esquerda, uma esfera de raio 2. À direita, um cilindro de raio 2 e altura 4 do qual se retiram <b>dois cones</b> (em azul) com vértice no centro e bases nas tampas. Um mesmo plano horizontal, à altura d = ${nt(e.d)}, corta os dois. Na esfera aparece um círculo de raio √(4 − d²): área π(4 − d²) = ${G3.kpi(e.aE / Math.PI, 3)}. No outro sólido, uma <b>coroa</b>: o círculo de raio 2 menos o círculo do cone, que nessa altura tem raio |d| = ${nt(Math.abs(e.d))}: área 4π − πd² = ${G3.kpi(e.aC / Math.PI, 3)}. As duas áreas são <b>iguais em toda altura</b>. Pelo princípio de Cavalieri, os volumes são iguais: esfera = cilindro − 2 cones = 16π − 2 · (8π/3) = 32π/3 = 4π · 2³/3.`; } });
     function est(v) { v = v || pc.val(); const r = Math.sqrt(Rr * Rr - v.d * v.d); return { d: v.d, r, aE: Math.PI * r * r, aC: Math.PI * Rr * Rr - Math.PI * v.d * v.d, az: v._az }; }
     SIM.g3EsferaCav._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE06: inscrição e circunscrição de sólidos ---------- */
+  /* cone de raio r e altura h: geratriz, raio da esfera inscrita, raio da circunscrita e altura do centro da circunscrita acima da base */
+  G3.inscCone = (r, h) => { const g = Math.hypot(r, h), Rc = (g * g) / (2 * h); return { g, ri: (r * h) / (g + r), Rc, zc: h - Rc }; };
+  /* cilindro de altura h inscrito numa esfera de raio R */
+  G3.cilNaEsfera = (R, h) => { const rc = Math.sqrt(Math.max(0, R * R - (h * h) / 4)), vol = Math.PI * rc * rc * h; return { rc, vol, frac: vol / ((4 * Math.PI * R ** 3) / 3) }; };
+
+  /* nome: "Cone com a esfera inscrita e a esfera circunscrita" · matéria: Matemática · tema: GE06 */
+  SIM.g3InscCone = (el, F) => { const S = 0.62, ALTO = 8.2;
+    const pc = G3.palco(el, { az: 25, el: 16, esc: 0.72, alto: ALTO, hmax: 460, knobs: [{ id: "r", rot: "raio do cone", min: 1, max: 2.5, passo: 0.25, val: 1.5 }, { id: "h", rot: "altura do cone", min: 1.5, max: 4, passo: 0.25, val: 2 }],
+      modelo: (v) => { const e = est(v), m = G3.move(G3.cone(v.r, v.h), [0, 0, -v.h / 2]), yc = 5.3, B = [7, yc - (v.h * S) / 2], P = (x, y) => [B[0] + x * S, B[1] + y * S];
+        return { m, o: { centro: [2.1, yc], opFace: 0.05, esferas: [[[0, 0, -v.h / 2 + e.ri], e.ri, { cor: "var(--warn)", op: 0.18 }]], aneis: [[[0, 0, -v.h / 2 + e.ri], e.ri, { cor: "var(--warn)" }]] },
+          extra2: { pols: [{ pts: [P(-v.r, 0), P(v.r, 0), P(0, v.h)], cor: "var(--mod)", op: 0.1, larg: 1.8 }], circs: [[P(0, e.ri), e.ri * S, { cor: "var(--warn)", op: 0.18 }], [P(0, e.zc), e.Rc * S, { cor: "#4c8dff", op: 0.03 }]],
+            segs: [[P(0, e.ri), P(0, 0), { cor: "var(--warn)", larg: 2 }], [P(0, e.zc), P(v.r, 0), { cor: "#4c8dff", larg: 2 }], [P(0, e.zc), P(0, v.h), { cor: "#4c8dff", larg: 2 }]],
+            pts: [[P(0, e.ri), "I", { pos: [-10, 0], r: 3, cor: "var(--warn)" }], [P(0, e.zc), "O", { pos: [-10, 0], r: 3, cor: "#4c8dff" }]], txt: [[[7, ALTO - 0.25], "corte pelo eixo (seção meridiana)", { f: 10, cor: "var(--ink2)" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("geratriz g", nt(e.g, 3)) + vis("raio da esfera inscrita", nt(e.ri, 3)) + vis("raio da esfera circunscrita", nt(e.Rc, 3)) + vis("centro O acima da base", nt(e.zc, 3)); },
+      status: (v) => { const e = est(v); return `Cortando tudo por um plano que contém o eixo, o problema fica <b>plano</b>: o cone vira um triângulo isósceles (base ${nt(2 * e.r)}, altura ${nt(e.h)}, lados ${nt(e.g, 3)}), a <b>esfera inscrita</b> (laranja) vira o círculo inscrito no triângulo, e a <b>esfera circunscrita</b> (azul) vira o círculo que passa pelos três vértices. Raio da inscrita = área ÷ semiperímetro = ${nt(e.r)} · ${nt(e.h)} ÷ (${nt(e.g, 3)} + ${nt(e.r)}) = ${nt(e.ri, 3)}. Raio da circunscrita: g² ÷ (2h) = ${nt(e.Rc, 3)}. ${e.zc < -1e-9 ? "Agora o cone é tão achatado que o centro O da esfera circunscrita ficou <b>abaixo da base</b>, fora do cone." : Math.abs(e.zc) < 1e-9 ? "Agora o centro O está exatamente no centro da base: a altura é igual ao raio." : "O centro O está dentro do cone; achate o cone (altura menor que o raio) e veja o centro sair por baixo."}`; } });
+    function est(v) { v = v || pc.val(); return Object.assign(G3.inscCone(v.r, v.h), { r: v.r, h: v.h, az: v._az }); }
+    SIM.g3InscCone._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Cilindro inscrito numa esfera: qual altura dá o maior volume?" · matéria: Matemática · tema: GE06 */
+  SIM.g3CilEsfera = (el, F) => { const Rr = 2, ALTO = 7.4, HM = (2 * Rr) / Math.sqrt(3);
+    const pc = G3.palco(el, { az: 25, el: 16, esc: 0.62, alto: ALTO, hmax: 420, knobs: [{ id: "h", rot: "altura do cilindro", min: 0.4, max: 3.8, passo: 0.1, val: 2 }],
+      modelo: (v) => { const e = est(v), m = G3.move(G3.cilindro(e.rc, v.h), [0, 0, -v.h / 2]), yc = 4.4, x0 = 5.6, x1 = 9.4, y0 = 2.6, y1 = 6.1, vmax = G3.cilNaEsfera(Rr, HM).vol, PX = (h) => x0 + ((h - 0) / 4) * (x1 - x0), PY = (vv) => y0 + (vv / (vmax * 1.12)) * (y1 - y0), curva = [];
+        for (let i = 0; i < 40; i++) { const a = (4 * i) / 40, b = (4 * (i + 1)) / 40; curva.push([[PX(a), PY(G3.cilNaEsfera(Rr, a).vol)], [PX(b), PY(G3.cilNaEsfera(Rr, b).vol)], { cor: "var(--mod)", larg: 2 }]); }
+        return { m, o: { centro: [2.6, yc], opFace: 0.16, esferas: [[[0, 0, 0], Rr, {}]], aneis: [[[0, 0, 0], Rr, { cor: "var(--mod)" }]], segs3: [[[0, 0, 0], [e.rc, 0, v.h / 2], { cor: "#3dd68c", larg: 2.4 }], [[0, 0, 0], [0, 0, v.h / 2], { cor: "#4c8dff", larg: 2.2 }], [[0, 0, v.h / 2], [e.rc, 0, v.h / 2], { cor: "var(--warn)", larg: 2.2 }]] },
+          extra2: { segs: [[[x0, y0], [x1, y0], { cor: "var(--ink3)", larg: 1.2 }], [[x0, y0], [x0, y1], { cor: "var(--ink3)", larg: 1.2 }]].concat(curva, [[[PX(v.h), y0], [PX(v.h), PY(e.vol)], { cor: "var(--warn)", larg: 1.4, trac: true }]]), pts: [[[PX(v.h), PY(e.vol)], "", { r: 4.5, cor: "var(--warn)" }]],
+            txt: [[[(x0 + x1) / 2, y0 - 0.3], "altura do cilindro (de 0 a 4)", { f: 10, cor: "var(--ink2)" }], [[(x0 + x1) / 2, y1 + 0.25], "volume do cilindro", { f: 10, cor: "var(--ink2)" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("altura h", nt(e.h)) + vis("raio do cilindro", nt(e.rc, 3)) + vis("volume do cilindro", G3.kpi(e.vol / Math.PI, 3)) + vis("fração do volume da esfera", nt(100 * e.frac, 1) + "%"); },
+      status: (v) => { const e = est(v); return `A esfera tem raio 2. Um cilindro está <b>inscrito</b> nela: as duas circunferências das bases ficam na superfície da esfera. O raio da esfera (verde), a meia altura do cilindro (azul) e o raio do cilindro (laranja) formam um triângulo retângulo: raio = √(2² − ${nt(e.h / 2)}²) = ${nt(e.rc, 3)}. Cilindro baixo: raio grande, pouca altura. Cilindro alto: muita altura, raio pequeno. O gráfico mostra o volume em função da altura; o ponto laranja é a posição atual. ${Math.abs(e.h - HM) < 0.06 ? "Você está praticamente no <b>máximo</b>: ele ocorre em h = 2R/√3 ≈ 2,309, e o cilindro ocupa 1/√3 ≈ 57,7% da esfera." : "Procure a altura que leva o ponto ao topo da curva."}`; } });
+    function est(v) { v = v || pc.val(); return Object.assign(G3.cilNaEsfera(Rr, v.h), { h: v.h, R: Rr, hmax: HM, az: v._az }); }
+    SIM.g3CilEsfera._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();
