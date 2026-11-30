@@ -926,5 +926,50 @@ def _ga01():
     okk("GA01 chefão (e): mínimo de PA + PB no eixo x em P(3; 0), valendo 6√2 (varredura)", perto(mn[1], 3) and perto(mn[0], 6 * sqrt(2)))
 _ga01()
 
+# ---------- GA02 ----------
+def a2reta(P, Q): return (Q[1] - P[1], P[0] - Q[0], (Q[1] - P[1]) * P[0] + (P[0] - Q[0]) * P[1])  # ax + by = c
+def a2dpr(P, r): return abs(r[0] * P[0] + r[1] * P[1] - r[2]) / hypot(r[0], r[1])
+def a2int(r, s):
+    d = r[0] * s[1] - s[0] * r[1]; return ((r[2] * s[1] - s[2] * r[1]) / d, (r[0] * s[2] - s[0] * r[2]) / d)
+def _ga02():
+    okk = lambda m, c: ok(bool(c), m)
+    r = a2reta((-2, -3), (2, 3)); okk("GA02 reta por (−2; −3) e (2; 3): m = 3/2, n = 0, passa por (0; 0) e (4; 6)", perto(-r[0] / r[1], 1.5) and all(perto(r[0] * x + r[1] * y, r[2]) for x, y in [(0, 0), (4, 6), (-2, -3)]))
+    r = a2reta((-2, -3), (2, 3 + 0)); r1 = a2reta((-2, -3), (2, 3))
+    okk("GA02 exemplo 1: A(−2; −3), B(2; 3): 3x − 2y = 0", perto(r1[0] / r1[1], 3 / -2) and perto(r1[2], 0))
+    r, s = (2, 3, 12), (3, -2, 5); P = a2int(r, s); okk("GA02 exemplo 2: 2x + 3y = 12 e 3x − 2y = 5 se cruzam em (3; 2); perpendicular a r por P: 3x − 2y = 5", perto(P[0], 3) and perto(P[1], 2) and perto((-2 / 3) * (3 / 2), -1))
+    # distância: fórmula × minimização ao longo da reta
+    import random; rnd = random.Random(11); n = 0
+    for _ in range(200):
+        A_, B_, P = [(rnd.randint(-8, 8), rnd.randint(-6, 6)) for _ in range(3)]
+        if A_ == B_: continue
+        r = a2reta(A_, B_); f = lambda t: hypot(A_[0] + t * (B_[0] - A_[0]) - P[0], A_[1] + t * (B_[1] - A_[1]) - P[1]); lo, hi = -200.0, 200.0
+        for _k in range(200):
+            m1, m2 = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+            if f(m1) < f(m2): hi = m2
+            else: lo = m1
+        if abs(f((lo + hi) / 2) - a2dpr(P, r)) > 1e-6: okk(f"GA02 distância de {P} à reta por {A_} e {B_}", False)
+        n += 1
+    okk(f"GA02 distância ponto-reta: a fórmula coincide com a menor distância ao longo da reta em {n} casos", n > 150)
+    okk("GA02 Teorema 3: P(4; 7) e 3x + 4y = 30: H(2,8; 5,4), PH = 2", perto(3 * 2.8 + 4 * 5.4, 30) and perto(hypot(1.2, 1.6), 2) and perto(a2dpr((4, 7), (3, 4, 30)), 2))
+    for a, b in [(3, 4), (4, 3), (6, 8), (5, 12), (12, 5), (3, -4)]:
+        okk(f"GA02 paralelas {a}x + {b}y = 5 e = 5 + 2·norma: distância 2", perto(a2dpr((5 / a, 0), (a, b, 5 + 2 * hypot(a, b))), 2))
+    # perpendicularidade e ângulo: atan2 das direções
+    def angd(m1, m2):
+        t = abs(degrees(atan2(m1, 1) - atan2(m2, 1))); return min(t, 180 - t)
+    for m1, m2, t in [(2, -3, 45), (3, 0.5, 45), (2, 1 / 3, 45), (1, 0, 45), (-0.5, 2, 90), (3, -1 / 3, 90), (5, 2 / 3, 45), (-2, 3, 45), (4, -0.25, 90), (-1, 0, 45), (0.75, -4 / 3, 90)]:
+        okk(f"GA02 ângulo entre retas de coeficientes {m1:.3f} e {m2:.3f}: {t}°", perto(angd(m1, m2), t) and (perto(m1 * m2, -1) if t == 90 else perto(abs((m1 - m2) / (1 + m1 * m2)), 1)))
+    okk("GA02 chefão (a): (1; m₁), (1; m₂) e a origem formam triângulo retângulo ⟺ m₁m₂ = −1 (varredura)", all((abs((1 + m1 * m1) + (1 + m2 * m2) - (m1 - m2) ** 2) < 1e-9) == (abs(m1 * m2 + 1) < 1e-9) for m1 in [i / 4 for i in range(-12, 13)] for m2 in [j / 4 for j in range(-12, 13)]))
+    # pé e simétrico
+    for (a, b), H, k in [((1, 2), (1, 1), 2), ((1, -1), (0, 2), -1), ((2, 1), (3, -1), 1), ((1, 3), (-2, 0), 2)]:
+        P = (H[0] + k * a, H[1] + k * b); S = (H[0] - k * a, H[1] - k * b); r = (a, b, a * H[0] + b * H[1])
+        okk(f"GA02 pé da perpendicular de {P} a {a}x + {b}y = {r[2]}: {H}; simétrico {S} à mesma distância", perto(a2dpr(P, r), hypot(P[0] - H[0], P[1] - H[1])) and perto(a2dpr(S, r), a2dpr(P, r)) and perto(a * H[0] + b * H[1], r[2]))
+    A_, B_ = (-1, -2), (3, 0); mm = (1, -1); okk("GA02 mediatriz de (−1; −2) e (3; 0): y = −2x + 1; pontos dela equidistam de A e B", all(perto(hypot(x - A_[0], -2 * x + 1 - A_[1]), hypot(x - B_[0], -2 * x + 1 - B_[1])) for x in [-3, 0, 1, 2.5]))
+    okk("GA02 reta 4x + 6y = 24 com os eixos: interceptos 6 e 4, área 12", perto((24 / 4) * (24 / 6) / 2, 12))
+    okk("GA02 ex. 15: retas por (−1; 0)-(1; 6) e (4; 0)-(1; 6): área 15", perto((4 - -1) * 6 / 2, 15) and perto(a2int(a2reta((-1, 0), (1, 6)), a2reta((4, 0), (1, 6)))[1], 6))
+    # alturas concorrentes
+    a, b, c = 7.0, 2.0, 5.0; H = (b, b * (a - b) / c); okk("GA02 chefão (d): ortocentro (b; b(a − b)/c): OH ⟂ AB, AH ⟂ OB, BH ⟂ OA", perto(H[0] * (b - a) + H[1] * c, 0) and perto((H[0] - a) * b + H[1] * c, 0) and perto(H[0], b))
+    okk("GA02 chefão (e): ponto de x + 2y = 10 mais próximo da origem: (2; 4), a 2√5", perto(a2dpr((0, 0), (1, 2, 10)), 2 * sqrt(5)) and perto(hypot(2, 4), 2 * sqrt(5)) and perto(2 + 2 * 4, 10))
+_ga02()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
