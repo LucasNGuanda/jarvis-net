@@ -329,4 +329,38 @@
       status: (v) => { const e = est(v); return `A esfera tem raio 2. Um cilindro está <b>inscrito</b> nela: as duas circunferências das bases ficam na superfície da esfera. O raio da esfera (verde), a meia altura do cilindro (azul) e o raio do cilindro (laranja) formam um triângulo retângulo: raio = √(2² − ${nt(e.h / 2)}²) = ${nt(e.rc, 3)}. Cilindro baixo: raio grande, pouca altura. Cilindro alto: muita altura, raio pequeno. O gráfico mostra o volume em função da altura; o ponto laranja é a posição atual. ${Math.abs(e.h - HM) < 0.06 ? "Você está praticamente no <b>máximo</b>: ele ocorre em h = 2R/√3 ≈ 2,309, e o cilindro ocupa 1/√3 ≈ 57,7% da esfera." : "Procure a altura que leva o ponto ao topo da curva."}`; } });
     function est(v) { v = v || pc.val(); return Object.assign(G3.cilNaEsfera(Rr, v.h), { h: v.h, R: Rr, hmax: HM, az: v._az }); }
     SIM.g3CilEsfera._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- GE08: sólidos de revolução ---------- */
+  /* gira em torno do eixo z o polígono de perfil [[r, z], …] (fechado, no sentido anti-horário com r para a direita e z para cima).
+     o.suave: o perfil é uma curva (só a silhueta é desenhada); senão, cada vértice do perfil vira uma circunferência desenhada */
+  G3.revolve = (perfil, n = 48, o = {}) => { const m = perfil.length, V = [], F = [], grupos = []; for (let j = 0; j < n; j++) { const a = (2 * Math.PI * j) / n; perfil.forEach(([r, z]) => V.push([r * Math.cos(a), r * Math.sin(a), z])); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < m; i++) { const i2 = (i + 1) % m, j2 = (j + 1) % n; if (perfil[i][0] < 1e-9 && perfil[i2][0] < 1e-9) continue; F.push([j * m + i, j2 * m + i, j2 * m + i2, j * m + i2]); grupos.push(o.suave ? 0 : i); }
+    return { V, F, grupos, liso: true, nomes: [] }; };
+  /* área e baricentro de um polígono plano [[x, y], …] (fórmula dos vértices) */
+  G3.baric = (P) => { let a = 0, cx = 0, cy = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length], c = p[0] * q[1] - q[0] * p[1]; a += c; cx += (p[0] + q[0]) * c; cy += (p[1] + q[1]) * c; }); a /= 2; return { area: Math.abs(a), x: cx / (6 * a), y: cy / (6 * a) }; };
+  G3.pappusV = (P) => { const b = G3.baric(P); return 2 * Math.PI * b.x * b.area; };
+  G3.toro = (R, r) => ({ vol: 2 * Math.PI * Math.PI * R * r * r, area: 4 * Math.PI * Math.PI * R * r });
+  G3.circPerfil = (R, r, n = 24) => Array.from({ length: n }, (_, i) => [R + r * Math.cos((2 * Math.PI * i) / n), r * Math.sin((2 * Math.PI * i) / n)]);
+
+  /* nome: "Gire um trapézio em torno de um eixo: volume por partes e pelo baricentro" · matéria: Matemática · tema: GE08 */
+  SIM.g3Revolve = (el, F) => {
+    const perfilDe = (v) => [[v.a, 0], [v.a + v.w1, 0], [v.a + v.w2, v.h], [v.a, v.h]];
+    const pc = G3.palco(el, { az: 20, el: 22, esc: 0.7, alto: 8.6, hmax: 480, knobs: [{ id: "a", rot: "afastamento do eixo", min: 0, max: 1.5, passo: 0.25, val: 0 }, { id: "w1", rot: "largura embaixo", min: 0.5, max: 2.5, passo: 0.25, val: 2 }, { id: "w2", rot: "largura em cima", min: 0, max: 2.5, passo: 0.25, val: 1 }, { id: "h", rot: "altura", min: 1, max: 3, passo: 0.5, val: 2 }],
+      modelo: (v) => { const e = est(v), P = perfilDe(v), dz = -v.h / 2, m = G3.move(G3.revolve(P, 48), [0, 0, dz]), p3 = P.map(([x, z]) => [x, 0, z + dz]);
+        return { m, o: { opFace: 0.06, pols3: [{ pts: p3, cor: "var(--warn)", op: 0.45, larg: 2.2 }], segs3: [[[0, 0, dz - 0.6], [0, 0, dz + v.h + 0.6], { cor: "var(--ink2)", larg: 1.4, trac: true }], [[0, 0, e.b.y + dz], [e.b.x, 0, e.b.y + dz], { cor: "#4c8dff", larg: 2.2 }]], pts3: [[[e.b.x, 0, e.b.y + dz], "G", { r: 4, cor: "#4c8dff", pos: [8, 10] }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("área da figura", nt(e.b.area, 3)) + vis("baricentro ao eixo", nt(e.b.x, 4)) + vis("volume: 2π · distância · área", G3.kpi(e.vol / Math.PI, 3)) + vis("volume por partes", G3.kpi(e.vpartes / Math.PI, 3)); },
+      status: (v) => { const e = est(v), nome = v.w2 < 1e-9 ? "triângulo retângulo" : Math.abs(v.w1 - v.w2) < 1e-9 ? "retângulo" : "trapézio retângulo", sol = v.w2 < 1e-9 ? (v.a < 1e-9 ? "cone" : "cone com um furo cilíndrico") : Math.abs(v.w1 - v.w2) < 1e-9 ? (v.a < 1e-9 ? "cilindro" : "tubo (cilindro oco)") : v.a < 1e-9 ? "tronco de cone" : "tronco de cone com um furo cilíndrico";
+        return `A figura laranja é um <b>${nome}</b>. Girando uma volta em torno do eixo tracejado, ela varre um <b>${sol}</b>. <b>Por partes</b>: ${v.w2 < 1e-9 ? "cone" : Math.abs(v.w1 - v.w2) < 1e-9 ? "cilindro" : "tronco de cone"} de raios ${nt(v.a + v.w1)} e ${nt(v.a + v.w2)} e altura ${nt(v.h)}${v.a > 1e-9 ? `, menos o cilindro do furo (raio ${nt(v.a)})` : ""}: ${G3.kpi(e.vpartes / Math.PI, 3)}. <b>Pelo baricentro</b> (ponto G, o ponto de equilíbrio da figura): ele está a ${nt(e.b.x, 4)} do eixo e percorre uma circunferência de comprimento 2π · ${nt(e.b.x, 4)}; multiplicando pela área ${nt(e.b.area, 3)}: ${G3.kpi(e.vol / Math.PI, 3)}. Os dois resultados coincidem sempre: é o <b>teorema de Pappus-Guldin</b>. Afaste a figura do eixo: a área não muda, mas o volume cresce, porque G dá uma volta maior.`; } });
+    function est(v) { v = v || pc.val(); const P = perfilDe(v), b = G3.baric(P), R1 = v.a + v.w1, R2 = v.a + v.w2; return { a: v.a, w1: v.w1, w2: v.w2, h: v.h, b, vol: 2 * Math.PI * b.x * b.area, vpartes: (Math.PI * v.h * (R1 * R1 + R1 * R2 + R2 * R2)) / 3 - Math.PI * v.a * v.a * v.h, vmalha: G3.vol(G3.revolve(P, 48)), az: v._az }; }
+    SIM.g3Revolve._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* nome: "Toro: um círculo girando em torno de um eixo" · matéria: Matemática · tema: GE08 */
+  SIM.g3Toro = (el, F) => {
+    const pc = G3.palco(el, { az: 20, el: 30, esc: 0.62, alto: 7.4, hmax: 420, knobs: [{ id: "R", rot: "distância do centro do círculo ao eixo", min: 1.5, max: 3, passo: 0.25, val: 2.25 }, { id: "r", rot: "raio do círculo", min: 0.25, max: 1.25, passo: 0.25, val: 0.75 }],
+      modelo: (v) => { const P = G3.circPerfil(v.R, v.r, 24), m = G3.revolve(P, 40, { suave: true });
+        return { m, o: { opFace: 0.07, pols3: [{ pts: P.map(([x, z]) => [x, 0, z]), cor: "var(--warn)", op: 0.5, larg: 2.2 }], aneis: [[[0, 0, 0], v.R, { cor: "#4c8dff", larg: 1.6 }]], segs3: [[[0, 0, -v.r - 0.8], [0, 0, v.r + 0.8], { cor: "var(--ink2)", larg: 1.4, trac: true }], [[0, 0, 0], [v.R, 0, 0], { cor: "#4c8dff", larg: 2.2 }]], pts3: [[[v.R, 0, 0], "", { r: 3.5, cor: "#4c8dff" }]] } }; },
+      leitor: (v) => { const e = est(v); return vis("área do círculo", G3.kpi(e.r * e.r, 4)) + vis("volta do centro", G3.kpi(2 * e.R, 3)) + vis("volume 2π²Rr²", `${nt(2 * e.R * e.r * e.r, 4)}π² ≈ ${nt(e.vol, 2)}`) + vis("área 4π²Rr", `${nt(4 * e.R * e.r, 3)}π² ≈ ${nt(e.area, 2)}`); },
+      status: (v) => { const e = est(v); return `Um círculo de raio r = ${nt(e.r)} (laranja), com o centro a R = ${nt(e.R)} do eixo, gira uma volta e gera um <b>toro</b>, a forma de uma boia ou de uma câmara de pneu. O baricentro do círculo é o centro dele, que percorre a circunferência azul, de comprimento 2πR. <b>Volume</b> = (volta do centro) × (área do círculo) = 2πR · πr² = 2π²Rr². <b>Área</b> da superfície = (volta do centro) × (comprimento da circunferência que gira) = 2πR · 2πr = 4π²Rr. É como se o toro fosse um cilindro de raio r e altura 2πR, dobrado até fechar. Dobre r: o volume fica 4 vezes maior. Dobre R: o volume só dobra.`; } });
+    function est(v) { v = v || pc.val(); return Object.assign(G3.toro(v.R, v.r), { R: v.R, r: v.r, az: v._az }); }
+    SIM.g3Toro._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();

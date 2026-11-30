@@ -66,7 +66,7 @@ window.CATALOGO.push(
     ["GE05","Poliedros",["GE01","GE02","GP06"],true],
     ["GE09","Esferas",["GE03","GE04","GP09"],true],
     ["GE06","Inscrição de Sólidos",["GE09","GE04","GE02"],true],
-    ["GE08","Sólidos de Revolução",[]],
+    ["GE08","Sólidos de Revolução",["GE03","GE04","GE09"],true],
     ["GA01","Pontos e Coordenadas",[]],
     ["GA02","Retas",[]],
     ["GA03","Cônicas",[]],

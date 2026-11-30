@@ -840,5 +840,49 @@ def _ge06():
     okk("GE06 cone na semiesfera R=3: 18π − 9π = 9π", perto(2 / 3 * 27 - 27 / 3, 9))
 _ge06()
 
+# ---------- GE08 ----------
+def _ge08():
+    okk = lambda m, c: ok(bool(c), m)
+    def rel(a, b, t=2e-5): return abs(a - b) <= t * max(1, abs(b))
+    def baric(P):
+        a = cx = 0.0
+        for i in range(len(P)):
+            p_, q = P[i], P[(i + 1) % len(P)]; c = p_[0] * q[1] - q[0] * p_[1]; a += c; cx += (p_[0] + q[0]) * c
+        a /= 2; return abs(a), cx / (6 * a)
+    def arruelas(P, n=20000):
+        """volume do sólido gerado pelo polígono convexo P (pontos (r, z)) girando em torno de r = 0: em cada altura, coroa entre o menor e o maior r"""
+        zs = [p_[1] for p_ in P]; z0, z1 = min(zs), max(zs); v = 0.0
+        for i in range(n):
+            z = z0 + (i + 0.5) * (z1 - z0) / n; xs = []
+            for j in range(len(P)):
+                (x1, y1), (x2, y2) = P[j], P[(j + 1) % len(P)]
+                if (y1 - z) * (y2 - z) < 0: xs.append(x1 + (x2 - x1) * (z - y1) / (y2 - y1))
+            if len(xs) >= 2: v += pi * (max(xs) ** 2 - min(xs) ** 2) * (z1 - z0) / n
+        return v
+    casos = {"retângulo 3×5 no eixo (cilindro 45π)": ([(0, 0), (3, 0), (3, 5), (0, 5)], 45 * pi), "triângulo 3-4 em torno do cateto 4 (cone 12π)": ([(0, 0), (3, 0), (0, 4)], 12 * pi),
+             "trapézio 6, 3, altura 4 (tronco 84π)": ([(0, 0), (6, 0), (3, 4), (0, 4)], 84 * pi), "retângulo 4×5 a 2 do eixo (tubo 160π)": ([(2, 0), (6, 0), (6, 5), (2, 5)], 160 * pi),
+             "triângulo isósceles base 6, altura 4, em torno da base (32π)": ([(0, 0), (4, 3), (0, 6)], 32 * pi), "quadrado de lado 2 pelo vértice (8π√2)": ([(0, 0), (sqrt(2), -sqrt(2)), (2 * sqrt(2), 0), (sqrt(2), sqrt(2))], 8 * pi * sqrt(2)),
+             "triângulo equilátero de lado 2, eixo pelo vértice paralelo ao lado oposto (4π)": ([(0, 0), (sqrt(3), -1), (sqrt(3), 1)], 4 * pi),
+             "hexágono regular de lado 1 em torno de um lado (9π/2)": ([(sqrt(3) / 2 + cos(pi * i / 3 + pi / 6), sin(pi * i / 3 + pi / 6)) for i in range(6)], 9 * pi / 2),
+             "retângulo 4×3 a 1 do eixo (72π)": ([(1, 0), (5, 0), (5, 3), (1, 3)], 72 * pi)}
+    for nome, (P, v) in casos.items():
+        ar, d = baric(P); okk(f"GE08 {nome}: 2π·d·A = arruelas = valor do texto", rel(2 * pi * d * ar, v) and rel(arruelas(P), v, 2e-4))
+    okk("GE08 baricentros: triângulo retângulo 3-4 a 1 do cateto 4; triângulo qualquer a h/3 da base (três formatos)", perto(baric([(0, 0), (3, 0), (0, 4)])[1], 1) and all(perto(baric([(0, 0), (4, t), (0, 6)])[1], 4 / 3) for t in [3, -2, 9]))
+    for Rg, r in [(5, 2), (4, 1), (2, 2), (3, 1.25)]:
+        n = 40000; v = sum(pi * ((Rg + sqrt(max(0.0, r * r - z * z))) ** 2 - (Rg - sqrt(max(0.0, r * r - z * z))) ** 2) * (2 * r / n) for z in [-r + (i + 0.5) * 2 * r / n for i in range(n)])
+        s = sum(2 * pi * (Rg + r * cos((i + 0.5) * 2 * pi / n)) * r * 2 * pi / n for i in range(n))
+        okk(f"GE08 toro R={Rg}, r={r}: volume 2π²Rr² (arruelas) e área 4π²Rr (faixas)", rel(v, 2 * pi * pi * Rg * r * r, 2e-4) and rel(s, 4 * pi * pi * Rg * r))
+    # baricentro do semicírculo e da semicircunferência (raio 1), por integração
+    n = 200000; ar = mom = 0.0
+    for i in range(n):
+        y = -1 + (i + 0.5) * 2 / n; x = sqrt(1 - y * y); ar += x * 2 / n; mom += x * x / 2 * 2 / n
+    arco = sum(cos(-pi / 2 + (i + 0.5) * pi / n) * pi / n for i in range(n)) / pi
+    okk("GE08 baricentro do semicírculo a 4R/(3π) do diâmetro e da semicircunferência a 2R/π (integração)", rel(mom / ar, 4 / (3 * pi), 1e-4) and rel(arco, 2 / pi) and perto(4 / 3 * pi, 2 * pi * (4 / (3 * pi)) * pi / 2) and perto(4 * pi, 2 * pi * (2 / pi) * pi))
+    okk("GE08 superfícies: segmento 5 paralelo a 3 do eixo: 30π; geratriz do cone 3-4-5: 15π; tronco: π(R + r)g = 2π·média·g", perto(2 * 3 * 5, 30) and perto(2 * 1.5 * 5, 15) and perto((6 + 3) * 5, 2 * 4.5 * 5))
+    okk("GE08 exemplo 1 (trapézio 6, 3, 4): V = 84π e lateral 45π; exemplo 2 (retângulo 4×5 a 2): 160π; exemplo 3 (R=5, r=2): 40π² e 40π²", perto(4 * (36 + 18 + 9) / 3, 84) and perto(9 * 5, 45) and perto((36 - 4) * 5, 160) and perto(2 * 5 * 4, 40) and perto(4 * 5 * 2, 40))
+    mx = max(((1 - (i / 10000) ** 2) * (i / 10000), i / 10000) for i in range(1, 10000))  # hipotenusa 1: V ∝ b²a com b² = 1 − a²
+    okk("GE08 chefão (e): hipotenusa 1, o cone de maior volume tem o cateto do eixo a = 1/√3 e b/a = √2", abs(mx[1] - 1 / sqrt(3)) < 2e-4 and perto(sqrt(1 - 1 / 3) / (1 / sqrt(3)), sqrt(2)))
+_ge08()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
