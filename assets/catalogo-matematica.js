@@ -47,7 +47,7 @@ window.CATALOGO.push(
     ["TG08","Inequações Trigonométricas",["TG04","TG03","TG07"],true],
     ["TG09","Funções Trigonométricas",["TG03","TG04","FX01"],true],
     ["TG10","Funções Trigonométricas Inversas",["TG09","TG04","TG05"],true],
-    ["TG11","Desigualdades Trigonométricas",[]],
+    ["TG11","Desigualdades Trigonométricas",["TG08","TG07","TG06","TG01"],true],
     ["GP01","Ângulos e Conceitos Iniciais",["MB05","MB04"],true],
     ["GP02","Semelhança e Teorema de Tales",["GP01","MB04"],true],
     ["GP03","Polígonos",["GP01","MB05"],true],

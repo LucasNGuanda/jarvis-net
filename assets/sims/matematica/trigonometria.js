@@ -389,4 +389,37 @@
     const poe = (o) => { if (o.f) { f = o.f; } if (o.u !== undefined) u = +o.u; u = Math.max(DOM[f][0], Math.min(DOM[f][1], u)); el.querySelectorAll("[data-f]").forEach((b) => b.classList.toggle("on", b.dataset.f === f)); pa.redesenha(); };
     el.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => poe({ f: b.dataset.f }))); poe({});
     SIM.tgEspelho._ult = { poe, est: () => est(), arrasta: pa.poe }; };
+
+  /* ---------- TG11 ---------- */
+  /* as três áreas do sanduíche, com x em radianos e raio 1: triângulo OAP, setor OAP e triângulo OAT */
+  T.sanduiche = (x) => ({ tri: Math.sin(x) / 2, setor: x / 2, triT: Math.tan(x) / 2 });
+  /* triângulo inscrito no ciclo com vértices nos ângulos (graus) a, b, c: ângulos internos, soma dos senos e produto dos cossenos */
+  T.triCiclo = (a, b, c) => { const Pp = [a, b, c].map((g) => [Math.cos(g * RAD), Math.sin(g * RAD)]), t = G.tri(Pp[0], Pp[1], Pp[2]), s = (g) => Math.sin(g * RAD), k = (g) => Math.cos(g * RAD); return { A: t.A, B: t.B, C: t.C, somaSen: s(t.A) + s(t.B) + s(t.C), somaCos: k(t.A) + k(t.B) + k(t.C), prodSen: s(t.A) * s(t.B) * s(t.C), prodCos: k(t.A) * k(t.B) * k(t.C), per: t.p, area: t.area }; };
+
+  /* nome: "sen x < x < tg x: três áreas, uma dentro da outra" · matéria: Matemática · tema: TG11 */
+  SIM.tgSanduiche = (el, F) => { const C = [2.2, 0.9], R = 4.3; let g = 35;
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 6], pts: { P: G.polar(C, R, 35) }, rot: { P: "P" },
+      limita: (k, p) => { const d = G.dir(C, p), dd = d > 270 ? 0 : d; g = Math.max(2, Math.min(48, Math.round(dd * 2) / 2)); return G.polar(C, R, g); },
+      cena: (P) => { P.P = G.polar(C, R, g); const Aa = [C[0] + R, C[1]], Tt = [C[0] + R, C[1] + R * Math.tan(g * RAD)], H = [P.P[0], C[1]];
+        return { pols: [{ pts: [C, Aa, Tt], cor: "#4c8dff", op: 0.16, larg: 1.4 }, { pts: [C, Aa, P.P], cor: "var(--warn)", op: 0.4, larg: 1.4 }], setores: [[C, R, 0, g, { cor: "#3dd68c", op: 0.28 }]], arcos: [[C, R, 0, 90, { cor: "var(--mod)", larg: 1.4 }], [C, R, 0, g, { cor: "#3dd68c", larg: 3.4 }]], segs: [[[C[0] - 0.4, C[1]], [C[0] + R + 0.9, C[1]], { cor: "var(--ink3)", larg: 1.1 }], [[C[0], C[1] - 0.3], [C[0], C[1] + R + 0.4], { cor: "var(--ink3)", larg: 1.1 }], [P.P, H, { cor: "var(--warn)", larg: 3 }], [Aa, Tt, { cor: "#4c8dff", larg: 3 }], [C, Tt, { cor: "var(--ink2)", larg: 1.2 }]],
+          pts: [[C, "O", { pos: [-10, -10], r: 3 }], [Aa, "A", { pos: [4, -14], r: 3 }], [Tt, "T", { pos: [12, 4], r: 3.5, cor: "#4c8dff" }]], txt: [[[H[0] - 0.12, (C[1] + P.P[1]) / 2], "sen x", { f: 10, w: 700, cor: "var(--warn)", a: "end" }], [[Aa[0] + 0.14, (C[1] + Tt[1]) / 2], "tg x", { f: 10, w: 700, cor: "#4c8dff", a: "start" }], [G.polar(C, R - 0.4, g / 2), "x", { f: 12, w: 700, cor: "#3dd68c" }]] }; },
+      posRot: (k, P) => G.fora(P[k], C, 22),
+      leitor: () => { const e = est(); return vis("x (graus e radianos)", `${G.gr(g)} = ${nt(e.x, 4)} rad`) + vis("sen x", nt(e.sen, 4)) + vis("x", nt(e.x, 4)) + vis("tg x", nt(e.tg, 4)) + vis("sen x ÷ x", nt(e.sen / e.x, 4)) + vis("cos x", nt(Math.cos(e.x), 4)); },
+      status: () => { const e = est(); return `O raio é 1 e o ângulo x está em <b>radianos</b>, de modo que o arco AP mede exatamente x. Três figuras, uma dentro da outra: o triângulo OAP (laranja), o setor OAP (verde) e o triângulo OAT (azul). As áreas são sen x ÷ 2 = ${nt(e.tri, 4)}, x ÷ 2 = ${nt(e.setor, 4)} e tg x ÷ 2 = ${nt(e.triT, 4)}. Como cada figura contém a anterior, <b>sen x &lt; x &lt; tg x</b> para todo ângulo agudo. Arraste P para perto de A: as três medidas se aproximam, e a razão sen x ÷ x (agora ${nt(e.sen / e.x, 4)}) fica espremida entre cos x e 1, cada vez mais perto de 1.`; } });
+    function est() { const x = g * RAD, s = T.sanduiche(x); return Object.assign(s, { g, x, sen: Math.sin(x), tg: Math.tan(x) }); }
+    SIM.tgSanduiche._ult = { poe: (o) => { if (o.g !== undefined) g = Math.max(2, Math.min(48, +o.g)); pa.redesenha(); }, est: () => est(), arrasta: pa.poe }; };
+
+  /* nome: "Triângulo inscrito: procure a maior soma dos senos" · matéria: Matemática · tema: TG11 */
+  SIM.tgTriMax = (el, F) => { const C = [4, 3], R = 2.3, MAXS = (3 * r3) / 2;
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 6], pts: { A: G.polar(C, R, 100), B: G.polar(C, R, 200), C: G.polar(C, R, 340) },
+      limita: (k, p) => G.polar(C, R, Math.round(G.dir(C, p))),
+      cena: (P) => { const e = est(P), bx = 7.3, larg = 2.2, fr2 = Math.max(0, Math.min(1, e.somaSen / MAXS));
+        return { circs: [[C, R, { cor: "var(--mod)", op: 0.05 }]], pols: [{ pts: [P.A, P.B, P.C], cor: "var(--warn)", op: 0.18, larg: 2 }, { pts: [[bx, 1.2], [bx + larg, 1.2], [bx + larg, 1.55], [bx, 1.55]], cor: "var(--ink3)", op: 0.1, larg: 1 }, { pts: [[bx, 1.2], [bx + larg * fr2, 1.2], [bx + larg * fr2, 1.55], [bx, 1.55]], cor: e.equi ? "#3dd68c" : "var(--warn)", op: 0.8, larg: 0.5 }],
+          angs: e.area > 0.05 ? [[P.B, P.A, P.C, { rot: G.gr(e.A, 0), r: 18, dr: 15 }], [P.A, P.B, P.C, { rot: G.gr(e.B, 0), r: 18, dr: 15 }], [P.A, P.C, P.B, { rot: G.gr(e.C, 0), r: 18, dr: 15 }]] : [], pts: [[C, "", { r: 2.5 }]],
+          txt: [[[bx + larg / 2, 2.0], "soma dos senos", { f: 10, cor: "var(--ink2)" }], [[bx + larg / 2, 0.85], `${nt(e.somaSen, 3)} de ${nt(MAXS, 3)}`, { f: 12, w: 700, cor: e.equi ? "#3dd68c" : "var(--ink)" }], [[bx + larg / 2, 5.3], e.equi ? "equilátero: máximo!" : "ainda dá para aumentar", { f: 11, w: 700, cor: e.equi ? "#3dd68c" : "var(--ink2)" }]] }; },
+      posRot: (k, P) => G.fora(P[k], C, 22),
+      leitor: (P) => { const e = est(P); return vis("ângulos", `${G.gr(e.A, 0)}, ${G.gr(e.B, 0)}, ${G.gr(e.C, 0)}`) + vis("sen A + sen B + sen C", nt(e.somaSen, 4)) + vis("máximo: 3√3/2", nt(MAXS, 4)) + vis("cos A · cos B · cos C", nt(e.prodCos, 4)) + vis("perímetro (raio 1)", nt(e.per, 4)); },
+      status: (P) => { const e = est(P); return `Arraste os três vértices pela circunferência (raio 1) e tente fazer a soma sen A + sen B + sen C ficar o maior possível. Ela nunca passa de <b>3√3/2 ≈ 2,598</b>, e só chega lá no triângulo <b>equilátero</b> (três ângulos de 60°). Agora: ${nt(e.somaSen, 4)}. Pela lei dos senos, cada lado mede 2 · sen do ângulo oposto, então o perímetro é o dobro dessa soma (${nt(e.per, 4)}): entre todos os triângulos inscritos num círculo, o equilátero tem o maior perímetro. O produto dos cossenos, por sua vez, nunca passa de 1/8 = 0,125 (agora ${nt(e.prodCos, 4)}).`; } });
+    function est(P) { P = P || pa.P; const g = (k) => Math.round(G.dir(C, P[k])), e = T.triCiclo(g("A"), g("B"), g("C")); e.gs = [g("A"), g("B"), g("C")]; e.equi = Math.abs(e.A - 60) < 0.01 && Math.abs(e.B - 60) < 0.01; return e; }
+    SIM.tgTriMax._ult = { poe: (o) => { const z = {}; ["A", "B", "C"].forEach((k, i) => { if (o.gs) z[k] = G.polar(C, R, o.gs[i]); }); pa.poe(z); }, est: () => est() }; };
 })();
