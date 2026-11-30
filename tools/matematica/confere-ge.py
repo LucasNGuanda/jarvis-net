@@ -884,5 +884,47 @@ def _ge08():
     okk("GE08 chefão (e): hipotenusa 1, o cone de maior volume tem o cateto do eixo a = 1/√3 e b/a = √2", abs(mx[1] - 1 / sqrt(3)) < 2e-4 and perto(sqrt(1 - 1 / 3) / (1 / sqrt(3)), sqrt(2)))
 _ge08()
 
+# ---------- GA01 ----------
+def a2det(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+def a2dist(a, b): return hypot(a[0] - b[0], a[1] - b[1])
+def _ga01():
+    okk = lambda m, c: ok(bool(c), m)
+    okk("GA01 A(−2; −1), B(4; 7): distância 10 e ponto médio (1; 3)", perto(a2dist((-2, -1), (4, 7)), 10) and ((-2 + 4) / 2, (-1 + 7) / 2) == (1, 3))
+    okk("GA01 divisão em razão 1:2 de A(−4; −1) a B(5; 5): P(−1; 1), com AP/PB = 1/2 e P no segmento", perto(a2dist((-4, -1), (-1, 1)) / a2dist((-1, 1), (5, 5)), 0.5) and a2det((-4, -1), (-1, 1), (5, 5)) == 0)
+    # área pelo determinante × Heron × Pick em triângulos de vértices inteiros
+    import random; rnd = random.Random(7); n = 0
+    for _ in range(300):
+        a, b, c = [(rnd.randint(-8, 8), rnd.randint(-6, 6)) for _ in range(3)]; D = a2det(a, b, c)
+        if D == 0: continue
+        la, lb, lc = a2dist(b, c), a2dist(a, c), a2dist(a, b); s = (la + lb + lc) / 2; heron = sqrt(max(0.0, s * (s - la) * (s - lb) * (s - lc)))
+        borda = gcd(abs(b[0] - a[0]), abs(b[1] - a[1])) + gcd(abs(c[0] - b[0]), abs(c[1] - b[1])) + gcd(abs(a[0] - c[0]), abs(a[1] - c[1]))
+        def dentro(P): d1, d2, d3 = a2det(a, b, P), a2det(b, c, P), a2det(c, a, P); return (d1 > 0 and d2 > 0 and d3 > 0) or (d1 < 0 and d2 < 0 and d3 < 0)
+        inter = sum(1 for x in range(-8, 9) for y in range(-6, 7) if dentro((x, y)))
+        if not (abs(abs(D) / 2 - heron) < 1e-6 and abs(abs(D) / 2 - (inter + borda / 2 - 1)) < 1e-9): okk(f"GA01 área de {a}, {b}, {c}", False)
+        n += 1
+    okk(f"GA01 área = |D|/2 em {n} triângulos de vértices inteiros: igual à de Heron e à contagem de pontos (interiores + borda/2 − 1)", n > 250)
+    okk("GA01 Teorema 3: A(0; 0), B(5; 1), C(2; 4): retângulo 20 menos 2,5 + 4,5 + 4 = 9 = |18|/2", 20 - (2.5 + 4.5 + 4) == 9 and a2det((0, 0), (5, 1), (2, 4)) == 18)
+    okk("GA01 chute: (1; 1), (3; 5), (6; 11) alinhados", a2det((1, 1), (3, 5), (6, 11)) == 0)
+    # baricentro: encontro das medianas a 2/3
+    a, b, c = (-4, -2), (5, -1), (2, 6); g = ((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3)
+    for v, (p_, q) in [(a, (b, c)), (b, (a, c)), (c, (a, b))]:
+        m = ((p_[0] + q[0]) / 2, (p_[1] + q[1]) / 2); okk(f"GA01 baricentro (1; 1) na mediana que sai de {v}, a 2/3", abs(a2det(v, g, m)) < 1e-9 and perto(a2dist(v, g) / a2dist(v, m), 2 / 3))
+    okk("GA01 exemplo 3: P(1; 0) equidistante de A(−2; 4) e B(5; 3), distância 5", perto(a2dist((1, 0), (-2, 4)), 5) and perto(a2dist((1, 0), (5, 3)), 5))
+    for x0, pa, pb in [(2, (5, 0), (3, 4)), (-1, (3, 4), (4, 3)), (0, (4, 3), (0, 5))]:
+        a, b = (x0 - pa[0], pa[1]), (x0 + pb[0], pb[1]); okk(f"GA01 ponto ({x0}; 0) equidistante de {a} e {b}", perto(a2dist((x0, 0), a), a2dist((x0, 0), b)))
+    okk("GA01 simetrias de (3; −2): eixo x (3; 2), eixo y (−3; −2), origem (−3; 2), y = x (−2; 3)", perto(a2dist((3, -2), (-2, 3)), sqrt(50)) and ((3 + -2) / 2, (-2 + 3) / 2) == (0.5, 0.5))
+    a, b, c = (-3, -2), (3, -1), (5, 3); d = (a[0] + c[0] - b[0], a[1] + c[1] - b[1])
+    okk("GA01 paralelogramo: D = A + C − B = (−1; 2), com AB ∥ DC e AD ∥ BC", d == (-1, 2) and (b[0] - a[0], b[1] - a[1]) == (c[0] - d[0], c[1] - d[1]) and (d[0] - a[0], d[1] - a[1]) == (c[0] - b[0], c[1] - b[1]))
+    q = [(-4, 0), (1, -3), (5, 1), (0, 4)]; sh = abs(sum(q[i][0] * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * q[i][1] for i in range(4))) / 2
+    okk("GA01 quadrilátero (−4; 0), (1; −3), (5; 1), (0; 4): área 32 = soma dos dois triângulos", sh == 32 and abs(a2det(q[0], q[1], q[2])) / 2 + abs(a2det(q[0], q[2], q[3])) / 2 == 32)
+    c0 = (1, 0); ps = [(4, 4), (-3, 3), (1, -5)]; okk("GA01 ex. 16: (1; 0) está a 5 de (4; 4), (−3; 3) e (1; −5)", all(perto(a2dist(c0, z), 5) for z in ps))
+    # Varignon e ponto médio da hipotenusa
+    Q = [(-5, -2), (3, -4), (6, 3), (-1, 5)]; Mm = [((Q[i][0] + Q[(i + 1) % 4][0]) / 2, (Q[i][1] + Q[(i + 1) % 4][1]) / 2) for i in range(4)]
+    okk("GA01 chefão (c): pontos médios de um quadrilátero formam um paralelogramo", perto(Mm[1][0] - Mm[0][0], Mm[2][0] - Mm[3][0]) and perto(Mm[1][1] - Mm[0][1], Mm[2][1] - Mm[3][1]))
+    okk("GA01 chefão (d): ponto médio da hipotenusa de (0; 0), (6; 0), (0; 8) a 5 dos três vértices", all(perto(a2dist((3, 4), z), 5) for z in [(0, 0), (6, 0), (0, 8)]))
+    mn = min((a2dist((t / 1000, 0), (1, 2)) + a2dist((t / 1000, 0), (7, 4)), t / 1000) for t in range(-2000, 10001))
+    okk("GA01 chefão (e): mínimo de PA + PB no eixo x em P(3; 0), valendo 6√2 (varredura)", perto(mn[1], 3) and perto(mn[0], 6 * sqrt(2)))
+_ga01()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)
