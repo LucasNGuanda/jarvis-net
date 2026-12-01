@@ -49,7 +49,7 @@ const BASE = 'file:///home/user/site-fisica/index.html#/';
   await p.goto(BASE + 'matematica-calculo'); await p.waitForTimeout(600);
   const mc = await p.evaluate(() => ({ mods: [...document.querySelectorAll('.modc h3')].map((h) => h.textContent).join('|'), prog: document.querySelector('.cartao .tit').textContent, cont: document.querySelector('.continuar')?.getAttribute('href') }));
   ok(mc.mods === 'Cálculo 1|Cálculo 2|Cálculo 3|Cálculo 4|Funções especiais e integrais|Teoremas|Simulados de Cálculo', 'aba Cálculo da matemática: os 5 módulos na ordem + Cálculo 3 e 4 → ' + mc.mods);
-  ok(/2 de 27 temas feitos · 27 já escritos/.test(mc.prog), 'contador do Cálculo: 2 de 27 feitos (CI07 e TE03), 27 escritos → ' + mc.prog);
+  ok(/2 de 40 temas feitos · 40 já escritos/.test(mc.prog), 'contador do Cálculo: 2 de 40 feitos (CI07 e TE03), 40 escritos → ' + mc.prog);
   ok(mc.cont === '#/matematica/CE03', '"Continuar de onde parei" do Cálculo leva ao último tema aberto (CE03) → ' + mc.cont);
   /* 6. sumário, busca, legenda */
   await p.goto(BASE + 'sumario'); await p.waitForTimeout(400);
