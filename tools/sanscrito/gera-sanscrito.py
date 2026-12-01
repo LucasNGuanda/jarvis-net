@@ -756,12 +756,113 @@ for t in COMP["tipos"]:
             if x["partes"][0] not in formas: erros.append(f"compostos: {x['partes'][0]} não é {x['rel']} de {x['base']} na tabela do dicionário")
             else: x["conf"] = True; cp_conf.append(x["w"])
 CP_NOTAS = {"cp_" + k: v["valor"] for k, v in D.get("compostos", {}).get("frases", {}).items()}
+# ---- numerais (SG14): Wikipedia "Sanskrit nominals" (lista, concordância, tabela de tri e catur, 11 a 19, dezenas, ordinais) + tabelas do dicionário
+_N = D.get("numerais", {}); NUM = {"card": [], "tc": {}, "onze": [], "dezenas": [], "juntos": [], "grandes": [], "ord": [], "ordOutros": [], "comp": [], "centenas": _N.get("centenas", ""), "dic": []}
+def _nl(t): return wp_forma(t.strip().rstrip(".").rstrip("-"))
+for k, l in enumerate(_N.get("um_dez", [])):
+    c = [y.strip() for y in l.strip("|").split("|")]; NUM["card"].append({"n": k + 1, "temas": [sem_acento(x.strip().rstrip("-")) for x in c[0].split(",")], "bruto": c[0], "latim": c[1]})
+if len(NUM["card"]) != 10: erros.append("numerais: a lista de 1 a 10 da Wikipedia não tem 10 linhas")
+CASO_EN = {"Nominative": "nom", "Accusative": "acc", "Instrumental": "ins", "Dative": "dat", "Ablative": "abl", "Genitive": "gen", "Locative": "loc"}
+NUM["tc"] = {"tri": {"m": {}, "n": {}, "f": {}}, "catur": {"m": {}, "n": {}, "f": {}}}
+for l in _N.get("tri_catur", []):
+    c = [y.strip() for y in l.strip().lstrip("|").split("|")]
+    if len(c) != 7 or c[0] not in CASO_EN: erros.append(f"numerais: linha inesperada na tabela de tri e catur: {l}"); continue
+    cid = CASO_EN[c[0]]
+    for nome, (im, ineu, ife) in (("tri", (1, 2, 3)), ("catur", (4, 5, 6))):
+        # célula do masculino vazia = célula mesclada com o neutro na fonte (uma forma só para os dois)
+        NUM["tc"][nome]["m"][cid] = _nl(c[im] or c[ineu]); NUM["tc"][nome]["n"][cid] = _nl(c[ineu]); NUM["tc"][nome]["f"][cid] = _nl(c[ife])
+for k, x in enumerate([y for y in _N.get("onze", "").rstrip(".").split(",") if y.strip()]): NUM["onze"].append({"n": 11 + k, "forma": sem_acento(x.strip()), "bruto": x.strip()})
+for k, x in enumerate([y for y in _N.get("dezenas", "").rstrip(".").split(",") if y.strip()]): NUM["dezenas"].append({"n": 20 + 10 * k, "forma": sem_acento(x.strip().replace("(d)", "")), "bruto": x.strip()})
+for m in re.finditer(r"(\d+) – (\S+?)[,.]", _N.get("juntos", "")): NUM["juntos"].append({"n": int(m.group(1)), "forma": sem_acento(m.group(2)), "bruto": m.group(2)})
+for l in _N.get("grandes", []):
+    c = [y.strip() for y in l.strip("|").split("|")]; NUM["grandes"].append({"n": int(c[0].replace(",", "")), "forma": sem_acento(c[1]), "bruto": c[1]})
+for k, l in enumerate(_N.get("ord", [])):
+    a_, b_ = [y.strip() for y in l.split(",")]; m_ = sem_acento(a_); fs = sem_acento(b_).lstrip("-")
+    if not m_.endswith("as"): erros.append(f"numerais: ordinal inesperado {l}"); continue
+    NUM["ord"].append({"n": k + 1, "m": m_[:-1] + "ḥ", "f": m_[:-2] + fs, "tema": m_[:-1], "bruto": l})
+for m in re.finditer(r"(\d+)\. – (\S+?)(?: \((\S+?)\))?[,.](?= |$)", _N.get("ord_outros", "")): NUM["ordOutros"].append({"n": int(m.group(1)), "forma": wp_forma(m.group(2)), "alt": wp_forma(m.group(3)) if m.group(3) else None})
+NC_PT = {"dvipāda": "de dois pés", "śatamukha": "de cem bocas", "daśakumāracarita": "a história dos dez príncipes"}
+for l in _N.get("comp", []):
+    c = [y.strip() for y in l.strip("|").split("|")]; w = sem_acento(c[0]).rstrip("-"); k = w.replace("-", "")
+    if k not in NC_PT: erros.append(f"numerais: falta a tradução do composto {k}"); continue
+    NUM["comp"].append({"w": w.replace("-", "·"), "junto": k, "partes": w.split("-"), "en": c[1], "pt": NC_PT[k]})
+if [len(NUM[k]) for k in ("onze", "dezenas", "grandes", "ord", "comp")] != [9, 8, 5, 10, 3] or len(NUM["juntos"]) < 6 or len(NUM["ordOutros"]) < 10: erros.append(f"numerais: listas incompletas { {k: len(v) for k, v in NUM.items() if isinstance(v, list)} }")
+# tabelas do dicionário dos numerais que as têm. [página, número, palavra em inglês de uma definição]
+NM_PT = [("एक", 1, "one"), ("द्वि", 2, "two"), ("त्रि", 3, "three"), ("चतुर्", 4, "four"), ("पञ्चन्", 5, "five"), ("षष्", 6, "six"), ("सप्तन्", 7, "seven"), ("अष्टन्", 8, "eight"), ("नवन्", 9, "nine"), ("दशन्", 10, "ten")]
+num_sem = []
+for w, n_, chave in NM_PT:
+    dd = D["declinacoes"].get(w)
+    if not dd: num_sem.append(w); continue
+    if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"numerais: {w}: '{chave}' não está nas definições da fonte"); continue
+    o = {"n": n_, "d": w, "iast": iast(w), "gens": {}, "cols": None}
+    for t in dd["tabelas"]:
+        m = re.match(r"^(Masculine|Feminine|Neuter|Gender-neutral)? ?(numeral|pronominal a-stem|pronominal ā-stem) declension of", t["titulo"])
+        if not m: continue
+        g = GEN.get(m.group(1), "x")
+        if g in o["gens"]: continue
+        marcas = le_notas(t["notas"]); casos = {}
+        for cid in CASO_ID.values():
+            linha = t["casos"].get(cid)
+            if not linha: continue
+            cols = []
+            for col in linha:
+                fs = []
+                for f in col:
+                    d_ = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"]); med_tot += 1
+                    if iast(d_) == lido: med_ok += 1
+                    else: erros.append(f"numerais: {w} {cid}: regra {iast(d_)}, fonte {lido}")
+                    if any(x["iast"] == lido for x in fs): continue
+                    fs.append({"d": d_, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d_, "iast": lido})
+                if fs and not [x for x in fs if not x.get("ved")]:
+                    for x in fs: x.pop("ved", None)
+                cols.append(fs)
+            casos[cid] = cols
+        o["gens"][g] = casos; o["cols"] = o["cols"] or t["colunas"]
+    if o["gens"]: NUM["dic"].append(o)
+    else: num_sem.append(w + " (sem tabela de numeral)")
+# cruzamento: a tabela de tri e catur da Wikipedia contra as tabelas do dicionário
+tc_ok = tc_tot = 0; tc_dif = []
+for nome, pag in (("tri", "त्रि"), ("catur", "चतुर्")):
+    o = [x for x in NUM["dic"] if x["d"] == pag]
+    if not o: continue
+    for g in "mnf":
+        for cid, f in NUM["tc"][nome][g].items():
+            dic = [x["iast"] for x in (o[0]["gens"].get(g, {}).get(cid) or [[]])[-1]]
+            if not dic: continue
+            tc_tot += 1
+            if f in dic: tc_ok += 1
+            else: tc_dif.append(f"{nome} {g} {cid}: Wikipedia {f}, dicionário {'/'.join(dic)}")
+NUM["cruz"] = {"ok": tc_ok, "total": tc_tot, "dif": tc_dif}
+# ---- indeclináveis (SG14): Wikipedia "Sanskrit grammar", seção Indeclinables. As traduções dos rótulos são do site.
+_I = D.get("indeclinaveis", {})
+CL_PT = {"Prepositions": "preposições", "Adverbs": "advérbios", "Particles": "partículas", "Conjunctions": "conjunções", "Interjections": "interjeições", "Miscellaneous": "diversos"}
+PART_PT = {"a-, an-": "em geral o mesmo sentido de negação do \"in-\", \"des-\" e \"a-\", com alguns sentidos a mais", "sma": "usada com o presente de um verbo, dá sentido de passado", "kā-, ku-": "prefixo de sentido negativo, insuficiente ou pejorativo"}
+CONJ_PT = {"atha": "marca o começo de uma obra", "Copulative": "copulativas (somam)", "Disjunctive": "disjuntivas (alternativa)", "Adversative": "adversativas (oposição)", "Conditional": "condicionais", "Causal": "causais", "Interrogative": "interrogativas", "Affirmative and negative": "de afirmação e de negação", "Conjunctions of time": "de tempo", "iti": "marca o fim de uma obra"}
+INT_PT = {"Wonder, grief, regret, etc": "espanto, dor, pesar", "Contempt": "desprezo", "Sorrow, dejection, grief": "tristeza, abatimento, dor", "Joy": "alegria", "Respectfully calling attention": "chamar a atenção com respeito", "Disrespectfully calling attention": "chamar a atenção sem respeito"}
+INDECL = {"classes": [], "part": [], "conj": [], "interj": [], "misc": list(_I.get("misc", []))}
+for c in _I.get("classes", []):
+    if c in CL_PT and not any(x["en"] == c for x in INDECL["classes"]): INDECL["classes"].append({"en": c, "pt": CL_PT[c]})
+for l in _I.get("part", []):
+    a_, b_ = [y.strip() for y in l.split(" – ", 1)]
+    if a_ not in PART_PT: erros.append(f"indeclináveis: falta a tradução da partícula {a_}"); continue
+    INDECL["part"].append({"w": a_, "en": b_, "pt": PART_PT[a_]})
+for l in _I.get("conj", []):
+    a_, b_ = [y.strip() for y in l.split(" – ", 1)]
+    if a_ not in CONJ_PT: erros.append(f"indeclináveis: falta a tradução de {a_}"); continue
+    if a_[0].isupper(): INDECL["conj"].append({"tipo": a_, "pt": CONJ_PT[a_], "palavras": [x.strip() for x in b_.replace(", etc", "").split(",") if x.strip() and x.strip() != "etc"]})
+    else: INDECL["conj"].append({"tipo": None, "pt": CONJ_PT[a_], "en": b_, "palavras": [a_]})
+for l in _I.get("interj", []):
+    a_, b_ = [y.strip() for y in l.split(":", 1)]
+    if a_ not in INT_PT: erros.append(f"indeclináveis: falta a tradução de {a_}"); continue
+    INDECL["interj"].append({"en": a_, "pt": INT_PT[a_], "palavras": [x.strip() for x in b_.replace(" etc", "").split(",") if x.strip() and x.strip() != "etc"]})
+if [len(INDECL[k]) for k in ("classes", "part", "conj", "interj", "misc")] != [6, 3, 10, 6, 10]: erros.append(f"indeclináveis: listas inesperadas { {k: len(v) for k, v in INDECL.items()} }")
+NI_NOTAS = {**{"num_" + k: v["valor"] for k, v in _N.get("frases", {}).items()}, **{"ind_" + k: v["valor"] for k, v in _I.get("frases", {}).items()}}
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
-         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "NUM": NUM, "INDECL": INDECL, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS, **NI_NOTAS},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
@@ -776,6 +877,7 @@ print("Wikipedia (kṛ) contra o dicionário:", {k: f"{v['ok']} de {v['total']}"
 print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", mw_dif[:6])
 print(f"particípios passados: {len(PP)} ({', '.join(x['iast'] + ' < ' + x['raiz']['iast'] for x in PP)}); ainda não baixados: {' '.join(pp_faltam) or 'nenhum'}; sem ligação com a raiz na fonte: {pp_sem}; cruzamentos com a Wikipedia: {len(cz_part)}; frases: {[(x['forma'], x.get('pp')) for x in FR_PART]}")
 print(f"compostos: {sum(len(t['exemplos']) for t in COMP['tipos'])} exemplos em {len(COMP['tipos'])} tipos; pares de acento: {len(COMP['pares'])}; aluk conferido no banco: {cp_conf}")
+print(f"numerais: dicionário {[(x['iast'], list(x['gens']), x['cols']) for x in NUM['dic']]}; sem tabela: {num_sem}; tri e catur, Wikipedia contra o dicionário: {tc_ok} de {tc_tot} {tc_dif[:6]}")
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")

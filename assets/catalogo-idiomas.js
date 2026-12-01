@@ -56,7 +56,7 @@ window.CATALOGO.push(
     ["SG11","Imperativo e optativo",[],true],
     ["SG12","Particípios",[],true],
     ["SG13","Compostos (samāsa): tatpuruṣa, bahuvrīhi, dvandva",[],true],
-    ["SG14","Numerais e indeclináveis",[]],
+    ["SG14","Numerais e indeclináveis",[],true],
     ["SG15","Métrica: o śloka",[]],
   ] },
   { id:"SL", area:"sanleit", letra:"SL", cor:"--mO", nome:"Leitura", desc:"Objetivo: ler a Bhagavad Gita no original.", temas:[

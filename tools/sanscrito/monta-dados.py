@@ -316,6 +316,46 @@ if os.path.exists(arq_nom):
         ("pron_correl", "The demonstrative tat functions as a correlative pronoun"), ("pron_ex", "For a Sanskrit example of a complex sentence using corresponding relative and correlative"), ("pron_indef", "placing one of api, cana, or cit after the interrogative pronoun"),
         ("pron_adj", "Several adjectives in Sanskrit are declined pronominally"), ("pron_anya", "anya ('other'), anyatara ('either')"), ("pron_sarva", "sarva ('every', 'all'), ubhaya ('both')"), ("pron_bhavant", "Technically a noun, bhavant means 'you'"), ("pron_refl", "There are a number of words in Sanskrit that function as reflexive pronouns")):
         casos_wp["frases"][chave] = {"valor": acha(nm, comeco)[:900 if chave.startswith("pron_") else 600], "url": U_NOM}
+# ---- numerais (SG14): Wikipedia (en), "Sanskrit nominals", seção Numerals; indeclináveis: Wikipedia (en), "Sanskrit grammar", seção Indeclinables ----
+numerais = {"frases": {}, "url": U_NOM}
+if os.path.exists(arq_nom):
+    def _lin_depois(comeco, k=1):
+        i0 = next((i for i, l in enumerate(nm) if l.startswith(comeco)), None)
+        return nm[i0 + k] if i0 is not None else ""
+    for chave, comeco in (("conc", "All numbers in Sanskrit can be declined in all the cases"), ("eka", "Éka is declined like a pronominal adjective"), ("comp", "All the numerals may be compounded attributively"), ("um_dez", "The numbers from one to ten, along with cognates")):
+        try: numerais["frases"][chave] = {"valor": acha(nm, comeco)[:600], "url": U_NOM}
+        except Exception: pass
+    i1 = next((i for i, l in enumerate(nm) if l.startswith("| Sanskrit | Latin | Proto-Indo-European")), None)
+    numerais["um_dez"] = [nm[i1 + k] for k in range(1, 11)] if i1 is not None else []
+    i2 = next((i for i, l in enumerate(nm) if l.startswith("| Masculine | Neuter | Feminine | Masculine | Neuter | Feminine")), None)
+    numerais["tri_catur"] = [nm[i2 + k] for k in range(1, 8)] if i2 is not None else []
+    numerais["onze"] = _lin_depois("The numbers from 11 to 19 are:"); numerais["dezenas"] = _lin_depois("The tens from 20 to 90 are:"); numerais["juntos"] = _lin_depois("The joint numbers:"); numerais["centenas"] = _lin_depois("The hundreds are:")
+    numerais["grandes"] = [l for l in nm if re.match(r"^\| [\d,]{4,} \| \S+$", l)]
+    i3 = next((i for i, l in enumerate(nm) if l.startswith("| Compound | Meaning")), None)
+    numerais["comp"] = [l for l in nm[(i3 or 0) + 1:(i3 or 0) + 6] if l.startswith("| ") and i3 is not None]
+    i4 = next((i for i, l in enumerate(nm) if l.startswith("The ordinal numbers from one to ten are:")), None)
+    numerais["ord"] = [nm[i4 + k] for k in range(1, 11)] if i4 is not None else []
+    numerais["ord_outros"] = _lin_depois("Other numbers:")
+U_GR = "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+indecl = {"frases": {}, "url": U_GR}
+arq_gr = os.path.join(P, "html", "wp_Sanskrit_grammar.txt")
+if os.path.exists(arq_gr):
+    gr = [l.strip() for l in open(arq_gr, encoding="utf-8").read().split("\n")]
+    for chave, comeco in (("def", "Words that change no form across cases"), ("prep", "In Sanskrit, a preposition is an indeclinable"), ("adv", "In Sanskrit, adverbs are either inherited"), ("adv2", "The typical way of forming an adverb"), ("part", "Particles are used either as expletives or intensives"), ("misc", "A few nouns have only one inflection")):
+        try: indecl["frases"][chave] = {"valor": acha(gr, comeco)[:600], "url": U_GR}
+        except Exception: pass
+    def _bloco(comeco, padrao, n=14):
+        i0 = next((i for i, l in enumerate(gr) if l.startswith(comeco)), None); out = []
+        if i0 is None: return out
+        for l in gr[i0 + 1:i0 + 1 + n]:
+            if re.match(padrao, l): out.append(l)
+            elif out or l.startswith("[edit]"): break
+        return out
+    indecl["classes"] = _bloco("Indeclinables can be classified as follows:", r"^[A-Z][a-z]+$")
+    indecl["part"] = _bloco("The most common ones are:", r"^\S.* – ")
+    indecl["conj"] = _bloco("The following is an enumeration of the main types", r"^\S.* – ")
+    indecl["interj"] = _bloco("The main ones in Sanskrit expressing", r"^[A-Z].*: ")
+    indecl["misc"] = _bloco("A few nouns have only one inflection", r"^[a-zāīūṛṃḥśṣṇñṅ]+$", 20)
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -339,12 +379,14 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "numerais": numerais, "indeclinaveis": indecl, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
 print("Wikipedia, listas de formas não finitas:", {k: len(v) for k, v in verbos_wp.get("listas", {}).items() if k != "url"})
 print("Wikipedia, compostos:", len(compostos["frases"]), "frases;", {t["id"]: len(t["exemplos"]) for t in compostos["tipos"]}, "; pares de acento:", len(compostos["bv_pares"]))
+print("Wikipedia, numerais:", {k: (len(v) if isinstance(v, (list, dict)) else v[:40]) for k, v in numerais.items() if k != "url"})
+print("Wikipedia, indeclináveis:", {k: len(v) for k, v in indecl.items() if k != "url"})
 print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))

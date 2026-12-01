@@ -3722,6 +3722,155 @@
    "fonte": "Wiktionary (en): अश्व (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/अश्व"
   },
+  "अष्टन्": {
+   "cabeca": [
+    "अ॒ष्ट • (aṣṭá)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Gender-neutral numeral declension of अ॒ष्ट",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "अ॒ष्टौ",
+         "leitura": "aṣṭáu",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्ट",
+         "leitura": "aṣṭá",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "अ॒ष्टौ",
+         "leitura": "aṣṭáu",
+         "marcas": "acc|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्ट",
+         "leitura": "aṣṭá",
+         "marcas": "acc|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्टा",
+         "leitura": "aṣṭā́",
+         "marcas": "acc|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "अ॒ष्टा॒भिः",
+         "leitura": "aṣṭābhíḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्टभिः॑",
+         "leitura": "aṣṭábhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "अ॒ष्टा॒भ्यः",
+         "leitura": "aṣṭābhyáḥ",
+         "marcas": "dat|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्टभ्यः॑",
+         "leitura": "aṣṭábhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "अ॒ष्टा॒भ्यः",
+         "leitura": "aṣṭābhyáḥ",
+         "marcas": "abl|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्टभ्यः॑",
+         "leitura": "aṣṭábhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "अ॒ष्टा॒नाम्",
+         "leitura": "aṣṭānā́m",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "अ॒ष्टा॒सु",
+         "leitura": "aṣṭāsú",
+         "marcas": "loc|p",
+         "nota": null
+        },
+        {
+         "dev": "अ॒ष्टसु॑",
+         "leitura": "aṣṭásu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "अष्टौ॑",
+         "leitura": "áṣṭau",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "अष्ट॑",
+         "leitura": "áṣṭa",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Rigveda 8.2.41."
+    }
+   ],
+   "definicoes": [
+    "eight"
+   ],
+   "fonte": "Wiktionary (en): अष्टन् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/अष्टन्"
+  },
   "अहम्": {
    "cabeca": [
     "अ॒हम् • (ahám)"
@@ -6487,6 +6636,808 @@
    ],
    "fonte": "Wiktionary (en): ऋषि (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/ऋषि"
+  },
+  "एक": {
+   "cabeca": [
+    "एक॑ • (éka) stem, m or f or n",
+    "एक॑ • (éka) stem",
+    "एक॑ • (éka) (Epic Sanskrit, indefinite article)",
+    "एक॑ • (éka) stem, n"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine pronominal a-stem declension of एक॑",
+     "colunas": [
+      "singular",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "एकः॑",
+         "leitura": "ékaḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "nom|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "एक॑म्",
+         "leitura": "ékam",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑न्",
+         "leitura": "ékān",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "एके॑न",
+         "leitura": "ékena",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकैः॑",
+         "leitura": "ékaiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "एके॑भिः",
+         "leitura": "ékebhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "एक॑स्मै",
+         "leitura": "ékasmai",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "एक॑स्मात्",
+         "leitura": "ékasmāt",
+         "marcas": "abl|m|s",
+         "nota": null
+        },
+        {
+         "dev": "एका॑त्",
+         "leitura": "ékāt",
+         "marcas": "abl|m|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "एक॑स्य",
+         "leitura": "ékasya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑षाम्",
+         "leitura": "ékeṣām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "एक॑स्मिन्",
+         "leitura": "ékasmin",
+         "marcas": "loc|m|s",
+         "nota": null
+        },
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "loc|m|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "एके॑षु",
+         "leitura": "ékeṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "एक॑",
+         "leitura": "éka",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "voc|m|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Rare."
+    },
+    {
+     "titulo": "Feminine pronominal ā-stem declension of एका॑",
+     "colunas": [
+      "singular",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकाः॑",
+         "leitura": "ékāḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "एका॑म्",
+         "leitura": "ékām",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकाः॑",
+         "leitura": "ékāḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "एक॑या",
+         "leitura": "ékayā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भिः",
+         "leitura": "ékābhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "एक॑स्यै",
+         "leitura": "ékasyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भ्यः",
+         "leitura": "ékābhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "एक॑स्याः",
+         "leitura": "ékasyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "एक॑स्यै",
+         "leitura": "ékasyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भ्यः",
+         "leitura": "ékābhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "एक॑स्याः",
+         "leitura": "ékasyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "एक॑स्यै",
+         "leitura": "ékasyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "एका॑साम्",
+         "leitura": "ékāsām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "एक॑स्याम्",
+         "leitura": "ékasyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑सु",
+         "leitura": "ékāsu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकाः॑",
+         "leitura": "ékāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter pronominal a-stem declension of एक॑",
+     "colunas": [
+      "singular",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "एक॑म्",
+         "leitura": "ékam",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "एक॑म्",
+         "leitura": "ékam",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "एके॑न",
+         "leitura": "ékena",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकैः॑",
+         "leitura": "ékaiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "एके॑भिः",
+         "leitura": "ékebhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "एक॑स्मै",
+         "leitura": "ékasmai",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "एक॑स्मात्",
+         "leitura": "ékasmāt",
+         "marcas": "abl|n|s",
+         "nota": null
+        },
+        {
+         "dev": "एका॑त्",
+         "leitura": "ékāt",
+         "marcas": "abl|n|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "एक॑स्य",
+         "leitura": "ékasya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑षाम्",
+         "leitura": "ékeṣām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "एक॑स्मिन्",
+         "leitura": "ékasmin",
+         "marcas": "loc|n|s",
+         "nota": null
+        },
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "loc|n|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "एके॑षु",
+         "leitura": "ékeṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "एक॑",
+         "leitura": "éka",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Rare."
+    },
+    {
+     "titulo": "Neuter a-stem declension of एक॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "एक॑म्",
+         "leitura": "ékam",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "एक॑म्",
+         "leitura": "ékam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "acc|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "acc|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "एके॑न",
+         "leitura": "ékena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भ्याम्",
+         "leitura": "ékābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एकैः॑",
+         "leitura": "ékaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "एके॑भिः",
+         "leitura": "ékebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "एका॑य",
+         "leitura": "ékāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भ्याम्",
+         "leitura": "ékābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "एका॑त्",
+         "leitura": "ékāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑भ्याम्",
+         "leitura": "ékābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑भ्यः",
+         "leitura": "ékebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "एक॑स्य",
+         "leitura": "ékasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एक॑योः",
+         "leitura": "ékayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नाम्",
+         "leitura": "ékānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एक॑योः",
+         "leitura": "ékayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑षु",
+         "leitura": "ékeṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "एक॑",
+         "leitura": "éka",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एके॑",
+         "leitura": "éke",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "एका॑नि",
+         "leitura": "ékāni",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "एका॑",
+         "leitura": "ékā",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "one",
+    "(with and without ए॒व (evá)) alone; solitary; single; happening only once; that one only",
+    "the same; one and the same; identical",
+    "one of two or many",
+    "single of its kind; unique; singular; chief; pre-eminent; excellent",
+    "sincere; truthful",
+    "little; small",
+    "(in the plural) some; certain ones",
+    "a; an",
+    "unity",
+    "a unit (at the end of a compound)"
+   ],
+   "fonte": "Wiktionary (en): एक (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/एक"
   },
   "एतद्": {
    "cabeca": [
@@ -14818,6 +15769,285 @@
    "fonte": "Wiktionary (en): गुरु (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/गुरु"
   },
+  "चतुर्": {
+   "cabeca": [
+    "चतुर् • (catúr)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine numeral declension of च॒तुर्",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "च॒त्वारः॑",
+         "leitura": "catvā́raḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "च॒तुरः॑",
+         "leitura": "catúraḥ",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "च॒तुर्भिः॑",
+         "leitura": "catúrbhiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "च॒तुर्भ्यः॑",
+         "leitura": "catúrbhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "च॒तुर्भ्यः॑",
+         "leitura": "catúrbhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "च॒तु॒र्णाम्",
+         "leitura": "caturṇā́m",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "च॒तुर्षु॑",
+         "leitura": "catúrṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "चत्वा॑रः",
+         "leitura": "cátvāraḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    },
+    {
+     "titulo": "Feminine numeral declension of चत॑सृ",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "चत॑स्रः",
+         "leitura": "cátasraḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "चत॑स्रः",
+         "leitura": "cátasraḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "च॒त॒सृभिः॑",
+         "leitura": "catasṛ́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "च॒त॒सृभ्यः॑",
+         "leitura": "catasṛ́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "च॒त॒सृभ्यः॑",
+         "leitura": "catasṛ́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "च॒त॒सृ॒णाम्",
+         "leitura": "catasṛṇā́m",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "च॒त॒सृषु॑",
+         "leitura": "catasṛ́ṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "चत॑स्रः",
+         "leitura": "cátasraḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    },
+    {
+     "titulo": "Neuter numeral declension of च॒तुर्",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "च॒त्वारि॑",
+         "leitura": "catvā́ri",
+         "marcas": "nom|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "च॒त्वारि॑",
+         "leitura": "catvā́ri",
+         "marcas": "acc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "च॒तुर्भिः॑",
+         "leitura": "catúrbhiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "च॒तुर्भ्यः॑",
+         "leitura": "catúrbhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "च॒तुर्भ्यः॑",
+         "leitura": "catúrbhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "च॒तु॒र्णाम्",
+         "leitura": "caturṇā́m",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "च॒तुर्षु॑",
+         "leitura": "catúrṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "चत्वा॑रि",
+         "leitura": "cátvāri",
+         "marcas": "voc|n|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "four"
+   ],
+   "fonte": "Wiktionary (en): चतुर् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/चतुर्"
+  },
   "छाया": {
    "cabeca": [
     "छा॒या • (chāyā́) stem, f"
@@ -18354,6 +19584,345 @@
    ],
    "fonte": "Wiktionary (en): तपस् (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/तपस्"
+  },
+  "त्रि": {
+   "cabeca": [
+    "त्रि • (trí)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine numeral declension of त्रि",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "त्रयः॑",
+         "leitura": "tráyaḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "त्रीन्",
+         "leitura": "trī́n",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "त्रि॒भिः",
+         "leitura": "tribhíḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "त्रि॒भ्यः",
+         "leitura": "tribhyáḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "त्रि॒भ्यः",
+         "leitura": "tribhyáḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "त्र॒या॒णाम्",
+         "leitura": "trayāṇā́m",
+         "marcas": "gen|m|p",
+         "nota": null
+        },
+        {
+         "dev": "त्री॒णाम्",
+         "leitura": "trīṇā́m",
+         "marcas": "gen|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "त्रि॒षु",
+         "leitura": "triṣú",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "त्रयः॑",
+         "leitura": "tráyaḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine numeral declension of ति॒सृ",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "ति॒स्रः",
+         "leitura": "tisráḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "ति॒स्रः",
+         "leitura": "tisráḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "ति॒सृभिः॑",
+         "leitura": "tisṛ́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        },
+        {
+         "dev": "ति॒सृ॒भिः",
+         "leitura": "tisṛbhíḥ",
+         "marcas": "ins|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "ति॒सृभ्यः॑",
+         "leitura": "tisṛ́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        },
+        {
+         "dev": "ति॒सृ॒भ्यः",
+         "leitura": "tisṛbhyáḥ",
+         "marcas": "dat|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "ति॒सृभ्यः॑",
+         "leitura": "tisṛ́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        },
+        {
+         "dev": "ति॒सृ॒भ्यः",
+         "leitura": "tisṛbhyáḥ",
+         "marcas": "abl|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "ति॒सृ॒णाम्",
+         "leitura": "tisṛṇā́m",
+         "marcas": "gen|f|p",
+         "nota": null
+        },
+        {
+         "dev": "ति॒सॄ॒णाम्",
+         "leitura": "tisṝṇā́m",
+         "marcas": "gen|f|p",
+         "nota": "2"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "ति॒सृषु॑",
+         "leitura": "tisṛ́ṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "ति॒सृ॒षु",
+         "leitura": "tisṛṣú",
+         "marcas": "loc|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "तिस्रः॑",
+         "leitura": "tísraḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Later Sanskrit.2Vedic."
+    },
+    {
+     "titulo": "Neuter numeral declension of त्रि",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "त्रीणि॑",
+         "leitura": "trī́ṇi",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "त्री",
+         "leitura": "trī́",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "त्रीणि॑",
+         "leitura": "trī́ṇi",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "त्री",
+         "leitura": "trī́",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "त्रि॒भिः",
+         "leitura": "tribhíḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "त्रि॒भ्यः",
+         "leitura": "tribhyáḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "त्रि॒भ्यः",
+         "leitura": "tribhyáḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "त्र॒या॒णाम्",
+         "leitura": "trayāṇā́m",
+         "marcas": "gen|n|p",
+         "nota": null
+        },
+        {
+         "dev": "त्री॒णाम्",
+         "leitura": "trīṇā́m",
+         "marcas": "gen|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "त्रि॒षु",
+         "leitura": "triṣú",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "त्रीणि॑",
+         "leitura": "trī́ṇi",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "त्री",
+         "leitura": "trī́",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "three"
+   ],
+   "fonte": "Wiktionary (en): त्रि (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/त्रि"
   },
   "त्वम्": {
    "cabeca": [
@@ -22670,6 +24239,1866 @@
    "fonte": "Wiktionary (en): नमस् (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/नमस्"
   },
+  "नवन्": {
+   "cabeca": [
+    "नव॑ • (náva) stem (comparative नवीयस् or नव्यस् or नवतर, superlative नविष्ठ)",
+    "नव॑ • (náva) stem, m",
+    "नव॑ • (náva) stem, n",
+    "नव॑ • (náva)",
+    "नव • (nava) stem, m",
+    "नव • (nava) stem, m"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine a-stem declension of नव॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नवः॑",
+         "leitura": "návaḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑सः",
+         "leitura": "návāsaḥ",
+         "marcas": "nom|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑न्",
+         "leitura": "návān",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवे॑न",
+         "leitura": "návena",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः॑",
+         "leitura": "návaiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नवे॑भिः",
+         "leitura": "návebhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवा॑य",
+         "leitura": "návāya",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवा॑त्",
+         "leitura": "návāt",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नव॑स्य",
+         "leitura": "návasya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नाम्",
+         "leitura": "návānām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑षु",
+         "leitura": "náveṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑सः",
+         "leitura": "návāsaḥ",
+         "marcas": "voc|m|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of नवा॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नवा॑म्",
+         "leitura": "návām",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नव॑या",
+         "leitura": "návayā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भिः",
+         "leitura": "návābhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवा॑यै",
+         "leitura": "návāyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्यः",
+         "leitura": "návābhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवा॑याः",
+         "leitura": "návāyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑यै",
+         "leitura": "návāyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्यः",
+         "leitura": "návābhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नवा॑याः",
+         "leitura": "návāyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑यै",
+         "leitura": "návāyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नाम्",
+         "leitura": "návānām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवा॑याम्",
+         "leitura": "návāyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑सु",
+         "leitura": "návāsu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of नव॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवे॑न",
+         "leitura": "návena",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः॑",
+         "leitura": "návaiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नवे॑भिः",
+         "leitura": "návebhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवा॑य",
+         "leitura": "návāya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवा॑त्",
+         "leitura": "návāt",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नव॑स्य",
+         "leitura": "návasya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नाम्",
+         "leitura": "návānām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑षु",
+         "leitura": "náveṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Masculine a-stem declension of नव॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नवः॑",
+         "leitura": "návaḥ",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "nom|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "nom|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑सः",
+         "leitura": "návāsaḥ",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "acc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "acc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑न्",
+         "leitura": "návān",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवे॑न",
+         "leitura": "návena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः॑",
+         "leitura": "návaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "नवे॑भिः",
+         "leitura": "návebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवा॑य",
+         "leitura": "návāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवा॑त्",
+         "leitura": "návāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नव॑स्य",
+         "leitura": "návasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नाम्",
+         "leitura": "návānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑षु",
+         "leitura": "náveṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ॑",
+         "leitura": "návau",
+         "marcas": "voc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "voc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः॑",
+         "leitura": "návāḥ",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑सः",
+         "leitura": "návāsaḥ",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Neuter a-stem declension of नव॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नव॑म्",
+         "leitura": "návam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "acc|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "acc|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवे॑न",
+         "leitura": "návena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः॑",
+         "leitura": "návaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "नवे॑भिः",
+         "leitura": "návebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवा॑य",
+         "leitura": "návāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवा॑त्",
+         "leitura": "návāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑भ्याम्",
+         "leitura": "návābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑भ्यः",
+         "leitura": "návebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नव॑स्य",
+         "leitura": "návasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नाम्",
+         "leitura": "návānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नव॑योः",
+         "leitura": "návayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑षु",
+         "leitura": "náveṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवे॑",
+         "leitura": "náve",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवा॑नि",
+         "leitura": "návāni",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "नवा॑",
+         "leitura": "návā",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Gender-neutral numeral declension of नव॑",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "न॒वभिः॑",
+         "leitura": "navábhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "न॒वभ्यः॑",
+         "leitura": "navábhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "न॒वभ्यः॑",
+         "leitura": "navábhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "न॒वा॒नाम्",
+         "leitura": "navānā́m",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "न॒वसु॑",
+         "leitura": "navásu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव॑",
+         "leitura": "náva",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    },
+    {
+     "titulo": "Masculine a-stem declension of नव",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नवः",
+         "leitura": "navaḥ",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "nom|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "nom|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः",
+         "leitura": "navāḥ",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "नवासः",
+         "leitura": "navāsaḥ",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नवम्",
+         "leitura": "navam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "acc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "acc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवान्",
+         "leitura": "navān",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवेन",
+         "leitura": "navena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः",
+         "leitura": "navaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "नवेभिः",
+         "leitura": "navebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवाय",
+         "leitura": "navāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेभ्यः",
+         "leitura": "navebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवात्",
+         "leitura": "navāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेभ्यः",
+         "leitura": "navebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नवस्य",
+         "leitura": "navasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवयोः",
+         "leitura": "navayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवानाम्",
+         "leitura": "navānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे",
+         "leitura": "nave",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवयोः",
+         "leitura": "navayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेषु",
+         "leitura": "naveṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव",
+         "leitura": "nava",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "voc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "voc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः",
+         "leitura": "navāḥ",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "नवासः",
+         "leitura": "navāsaḥ",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Masculine a-stem declension of नव",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नवः",
+         "leitura": "navaḥ",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "nom|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "nom|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः",
+         "leitura": "navāḥ",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "नवासः",
+         "leitura": "navāsaḥ",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नवम्",
+         "leitura": "navam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "acc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "acc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवान्",
+         "leitura": "navān",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नवेन",
+         "leitura": "navena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवैः",
+         "leitura": "navaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "नवेभिः",
+         "leitura": "navebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नवाय",
+         "leitura": "navāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेभ्यः",
+         "leitura": "navebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नवात्",
+         "leitura": "navāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवाभ्याम्",
+         "leitura": "navābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेभ्यः",
+         "leitura": "navebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नवस्य",
+         "leitura": "navasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवयोः",
+         "leitura": "navayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवानाम्",
+         "leitura": "navānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नवे",
+         "leitura": "nave",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवयोः",
+         "leitura": "navayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवेषु",
+         "leitura": "naveṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नव",
+         "leitura": "nava",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नवौ",
+         "leitura": "navau",
+         "marcas": "voc|d",
+         "nota": null
+        },
+        {
+         "dev": "नवा",
+         "leitura": "navā",
+         "marcas": "voc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नवाः",
+         "leitura": "navāḥ",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "नवासः",
+         "leitura": "navāsaḥ",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "new, fresh, recent, young, modern",
+    "often in compounds with a substantive",
+    "or with a past participle in the sense of \"newly, just, lately\"",
+    "young monk, novice",
+    "crow",
+    "a red-flowered पुनर्नवा (punar-navā)",
+    "name of a son of उशीनर (uśīnara) and नवा (navā)",
+    "name of a son of विलोमन् (viloman)",
+    "new grain",
+    "nine",
+    "praise, celebration",
+    "sneezing"
+   ],
+   "fonte": "Wiktionary (en): नवन् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/नवन्"
+  },
   "नामन्": {
    "cabeca": [
     "नाम॑न् • (nā́man) stem, n"
@@ -23727,6 +27156,107 @@
    ],
    "fonte": "Wiktionary (en): नीत (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/नीत"
+  },
+  "पञ्चन्": {
+   "cabeca": [
+    "पञ्च॑ • (páñca)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Gender-neutral numeral declension of पञ्च॑",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "पञ्च॑",
+         "leitura": "páñca",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "पञ्च॑",
+         "leitura": "páñca",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "प॒ञ्चभिः॑",
+         "leitura": "pañcábhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "प॒ञ्चभ्यः॑",
+         "leitura": "pañcábhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "प॒ञ्चभ्यः॑",
+         "leitura": "pañcábhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "प॒ञ्चा॒नाम्",
+         "leitura": "pañcānā́m",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "प॒ञ्चसु॑",
+         "leitura": "pañcásu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "पञ्च॑",
+         "leitura": "páñca",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "five"
+   ],
+   "fonte": "Wiktionary (en): पञ्चन् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/पञ्चन्"
   },
   "पितृ": {
    "cabeca": [
@@ -38824,6 +42354,209 @@
    ],
    "fonte": "Wiktionary (en): श्रुत (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/श्रुत"
+  },
+  "षष्": {
+   "cabeca": [
+    "षष् • (ṣáṣ)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Gender-neutral numeral declension of षष्",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "षट्",
+         "leitura": "ṣáṭ",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "षट्",
+         "leitura": "ṣáṭ",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "ष॒ड्भिः",
+         "leitura": "ṣaḍbhíḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "ष॒ड्भ्यः",
+         "leitura": "ṣaḍbhyáḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "ष॒ड्भ्यः",
+         "leitura": "ṣaḍbhyáḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "ष॒ण्णाम्",
+         "leitura": "ṣaṇṇā́m",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "ष॒ट्सु",
+         "leitura": "ṣaṭsú",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "षट्",
+         "leitura": "ṣáṭ",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "six"
+   ],
+   "fonte": "Wiktionary (en): षष् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/षष्"
+  },
+  "सप्तन्": {
+   "cabeca": [
+    "स॒प्त • (saptá)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Gender-neutral numeral declension of स॒प्त",
+     "colunas": [
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "स॒प्त",
+         "leitura": "saptá",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "स॒प्त",
+         "leitura": "saptá",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "स॒प्तभिः॑",
+         "leitura": "saptábhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "स॒प्तभ्यः॑",
+         "leitura": "saptábhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "स॒प्तभ्यः॑",
+         "leitura": "saptábhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "स॒प्ता॒नाम्",
+         "leitura": "saptānā́m",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "स॒प्तसु॑",
+         "leitura": "saptásu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "सप्त॑",
+         "leitura": "sápta",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "seven",
+    "c. 1500–1000 BCE, Ṛgveda, 10.75.1:"
+   ],
+   "fonte": "Wiktionary (en): सप्तन् (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/सप्तन्"
   },
   "सर्व": {
    "cabeca": [
@@ -71511,6 +75244,152 @@
    }
   ],
   "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+ },
+ "numerais": {
+  "frases": {
+   "conc": {
+    "valor": "All numbers in Sanskrit can be declined in all the cases. From one to four, the cardinal numerals agree with the substantive they qualify in number, gender and case; from 5 to 19, in number and case, with only one form for all genders; from 20 onwards in case only.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "eka": {
+    "valor": "Éka is declined like a pronominal adjective, though the dual form does not occur. Dvá appears only in the dual. Trí and catúr are declined as below:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "comp": {
+    "valor": "All the numerals may be compounded attributively in their stem form:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "um_dez": {
+    "valor": "The numbers from one to ten, along with cognates in closely related languages, are:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   }
+  },
+  "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals",
+  "um_dez": [
+   "| éka- | ūn- | *Hoi-no-, *Hoi-k(ʷ)o-",
+   "| dvá- | duo | *d(u)wo-",
+   "| trí- | trēs, tria | *trei-, *tri-",
+   "| catúr- | quattuor | *kʷetwor-, *kʷetur-",
+   "| páñca- | quīnque | *penkʷe",
+   "| ṣáṣ- | sex | *s(w)eḱs",
+   "| saptá-, sápta- | septem | *septm̥",
+   "| aṣṭá-, áṣṭa- | octō | *oḱtō",
+   "| náva- | novem | *newn̥",
+   "| dáśa- | decem | *deḱm̥(t)"
+  ],
+  "tri_catur": [
+   "| Nominative | tráyas | trī́ṇi | tisrás | catvā́ras | catvā́ri | cátasras",
+   "| Accusative | trīn | trī́ṇi | tisrás | catúras | catvā́ri | cátasras",
+   "| Instrumental | | tribhís | tisṛ́bhis | | catúrbhis | catasṛ́bhis",
+   "| Dative | | tribhyás | tisṛ́bhyas | | catúrbhyas | catasṛ́bhyas",
+   "| Ablative | | tribhyás | tisṛ́bhyas | | catúrbhyas | catasṛ́bhyas",
+   "| Genitive | | trayāṇā́m | tisṛṇā́m | | caturṇā́m | catasṛṇā́m",
+   "| Locative | | triṣú | tisṛ́ṣu | | catúrṣu | catasṛ́ṣu"
+  ],
+  "onze": "ékādaśam, dvā́daśam, tráyodaśam, cáturdaśam, páñcadaśam, ṣóḍaśam, saptádaśam, aṣṭā́daśam, návadaśam.",
+  "dezenas": "(d)viṃśatí, triṃśát, catvāriṃśát, pañcāśát, ṣaṣṭí, saptatí, aśītí, navatí.",
+  "juntos": "21 – ékaviṃśati, 22 – dvā́viṃśati, 23 – trayóviṃśati, ..., 26 – ṣáḍviṃśati, ..., but 82 – dvā́śīti, 83 – trayā́śīti, 88 – aṣṭā́śīti.",
+  "centenas": "śatam, dvai śatai, trīṇi śatāni / tri śatam, etc.",
+  "grandes": [
+   "| 1000 | sahásra",
+   "| 10,000 | ayúta",
+   "| 100,000 | lakṣá",
+   "| 1,000,000 | prayúta",
+   "| 10,000,000 | kóṭi"
+  ],
+  "comp": [
+   "| dvi-pāda- | two-footed",
+   "| śata-mukha- | hundred-mouthed",
+   "| daśa-kumāra-carita- | ten-youth-tale, i.e., the story of the ten princes"
+  ],
+  "ord": [
+   "prathamás, -ā́",
+   "dvitī́yas, -ā",
+   "tṛtī́yas, -ā",
+   "caturthás, -ī́",
+   "pañcamás, -ī́",
+   "ṣaṣṭhás, -ī",
+   "saptamás, -ī́",
+   "aṣṭamás, -ī́",
+   "navamás, -ī́",
+   "daśamás, -ī́"
+  ],
+  "ord_outros": "11. – ekādaśás, ... 20. – viṃśatitamás (viṃśás), 30. – triṃśattamás (triṃśás), 40. – catvāriṃśattamás, 50. – pañcāśattamás, 60. – ṣaṣtitamás, 70. – saptatitamás, 80. – aśītitamás, 90. – navatitamás, 100. – śatatamás, 1000. – sahasratamás."
+ },
+ "indeclinaveis": {
+  "frases": {
+   "def": {
+    "valor": "Words that change no form across cases, numbers, genders are classified as indeclinables. Indeclinables may be divided into either simple and compound. The latter is treated under Sanskrit compounds and the term indeclinable usually implies only the former type.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   },
+   "prep": {
+    "valor": "In Sanskrit, a preposition is an indeclinable with an independent meaning that is prefixed to verbs and their derivatives with the result of modifying, intensifying, or in some cases, totally altering the sense of the roots.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   },
+   "adv": {
+    "valor": "In Sanskrit, adverbs are either inherited as set forms from the parent language or may be derived from nouns, pronouns or numeral.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   },
+   "adv2": {
+    "valor": "The typical way of forming an adverb is to simply use the accusative singular neutral form of nouns and adjectives.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   },
+   "part": {
+    "valor": "Particles are used either as expletives or intensives.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   },
+   "misc": {
+    "valor": "A few nouns have only one inflection and thus behave like indeclinables. The most common ones are:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar"
+   }
+  },
+  "url": "https://en.wikipedia.org/wiki/Sanskrit_grammar",
+  "classes": [
+   "Prepositions",
+   "Adverbs",
+   "Particles",
+   "Conjunctions",
+   "Interjections",
+   "Miscellaneous",
+   "Prepositions"
+  ],
+  "part": [
+   "a-, an- – generally the same meaning as English 'un-' and 'a-', but with some extended senses",
+   "sma – when used with the present form of a verb, it conveys the past tense",
+   "kā-, ku- – prefixed to give a negative, inadequate or pejorative connotation."
+  ],
+  "conj": [
+   "atha – marks the beginning of a work",
+   "Copulative – atha, atho, uta, ca, etc",
+   "Disjunctive – vā, vā... vā, etc",
+   "Adversative – athavā, tu, kintu, etc",
+   "Conditional – cet, yadi, yadāpi, net, etc",
+   "Causal – hi, tat, tena, etc",
+   "Interrogative – āho, āha, uta, utāho, kim, etc",
+   "Affirmative and negative – atha kim, ām, addhā, etc",
+   "Conjunctions of time – yāvat-tāvat, yadā-tadā, etc",
+   "iti – marks the end of a work"
+  ],
+  "interj": [
+   "Wonder, grief, regret, etc: ā, aho, ha, etc",
+   "Contempt: kim, dhik, etc",
+   "Sorrow, dejection, grief: hā, hāhā, hanta, etc",
+   "Joy: hanta etc",
+   "Respectfully calling attention: aho, bhoḥ, he, ho, etc",
+   "Disrespectfully calling attention: are, rere, etc"
+  ],
+  "misc": [
+   "anyat",
+   "asti",
+   "nāsti",
+   "saṃvat",
+   "bhūr",
+   "bhuvar",
+   "svāhā",
+   "namas",
+   "svasti",
+   "om"
+  ]
  },
  "casos": {
   "funcoes": [
