@@ -129,7 +129,7 @@ window.CATALOGO.push(
     ["CIII03","Campos vetoriais: gradiente, divergente e rotacional",[],true],
     ["CIII04","Integrais de linha e campos conservativos",[],true],
     ["CIII05","Teorema de Green",[],true],
-    ["CIII06","Superfícies parametrizadas e integrais de superfície",[]],
+    ["CIII06","Superfícies parametrizadas e integrais de superfície",[],true],
     ["CIII07","Teoremas de Gauss e de Stokes em uso",[]],
   ] },
   { id:"MK4", area:"matcalc", letra:"4", cor:"--mK4", nome:"Cálculo 4", desc:"Séries, séries de Fourier, equações diferenciais ordinárias e parciais, transformada de Laplace.", temas:[

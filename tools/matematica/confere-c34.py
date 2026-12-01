@@ -356,4 +356,56 @@ def _ciii05():
     okk("CIII05 chefão (e): fluxo do gradiente de x³y + x² + y² para fora do retângulo [0;2] × [0;1] = integral do laplaciano 6xy + 4 = 14", perto(pol(lambda x, y: -fy(x, y), lambda x, y: fx(x, y), Rt), 14, 1e-6) and perto(dupla(lambda x, y: 6 * x * y + 4, 0, 2, 0, 1), 14, 1e-5))
 _ciii05()
 
+# ---------- CIII06 ----------
+def _ciii06():
+    def cr(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    def sb(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+    def malha(r, u0, u1, v0, v1, f=None, Fc=None, n=160):
+        """superfície como malha de triângulos feita só com pontos: devolve (área ou soma de f·área, fluxo de Fc no sentido de r_u × r_v)"""
+        ar = 0.0; fl = 0.0
+        P = [[r(u0 + (u1 - u0) * i / n, v0 + (v1 - v0) * j / n) for j in range(n + 1)] for i in range(n + 1)]
+        for i in range(n):
+            for j in range(n):
+                for (a, b, c) in ((P[i][j], P[i + 1][j], P[i][j + 1]), (P[i + 1][j + 1], P[i][j + 1], P[i + 1][j])):
+                    w = cr(sb(b, a), sb(c, a)); g = tuple((a[k] + b[k] + c[k]) / 3 for k in range(3))
+                    ar += norma(w) / 2 * (f(*g) if f else 1)
+                    if Fc: F = Fc(*g); fl += (F[0] * w[0] + F[1] * w[1] + F[2] * w[2]) / 2
+        return ar, fl
+    esf = lambda Rg: (lambda u, v: (Rg * sin(u) * cos(v), Rg * sin(u) * sin(v), Rg * cos(u)))
+    cil = lambda Rg: (lambda u, v: (Rg * cos(v), Rg * sin(v), u))
+    T = 3e-3
+    okk("CIII06 Teorema 1: plano z = 2x + 2y: |(1;0;2) × (0;1;2)| = |(−2;−2;1)| = 3, e o quadrado unitário vira área 3", cr((1, 0, 2), (0, 1, 2)) == (-2, -2, 1) and perto(malha(lambda u, v: (u, v, 2 * u + 2 * v), 0, 1, 0, 1, n=20)[0], 3))
+    for a, b, n in [(2, 2, 3), (4, 8, 9), (8, 4, 9), (12, 12, 17), (6, 18, 19)]:
+        okk(f"CIII06 fator do plano z = {a}x + {b}y: {n}; área sobre o retângulo 3 × 2: {6 * n}", a * a + b * b + 1 == n * n and perto(malha(lambda u, v: (u, v, a * u + b * v), 0, 3, 0, 2, n=20)[0], 6 * n))
+    for Rg, h in [(2, 5), (1, 3)]:
+        okk(f"CIII06 ex. 3: lateral do cilindro {Rg} × {h}: {2 * Rg * h}π (malha)", perto(malha(cil(Rg), 0, h, 0, 2 * pi)[0], 2 * Rg * h * pi, T))
+        okk(f"CIII06 ex. 14: massa da casca cilíndrica {Rg} × {h} com densidade z: {Rg * h * h}π", perto(malha(cil(Rg), 0, h, 0, 2 * pi, f=lambda x, y, z: z)[0], Rg * h * h * pi, T))
+        okk(f"CIII06 ex. 15: fluxo de (x; y; 0) para fora da lateral do cilindro {Rg} × {h}: {2 * Rg * Rg * h}π", perto(abs(malha(cil(Rg), 0, h, 0, 2 * pi, Fc=lambda x, y, z: (x, y, 0))[1]), 2 * Rg * Rg * h * pi, T))
+    for Rg in [1, 2, 3]:
+        ar, fl = malha(esf(Rg), 0, pi, 0, 2 * pi, Fc=lambda x, y, z: (x, y, z))
+        okk(f"CIII06 esfera de raio {Rg}: área {4 * Rg * Rg}π e fluxo de (x; y; z) para fora {4 * Rg ** 3}π (malha; r_φ × r_θ aponta para fora)", perto(ar, 4 * Rg * Rg * pi, T) and perto(fl, 4 * Rg ** 3 * pi, T))
+        s, fz = malha(esf(Rg), 0, pi / 2, 0, 2 * pi, f=lambda x, y, z: z, Fc=lambda x, y, z: (0, 0, z))
+        okk(f"CIII06 hemisfério de raio {Rg}: ∬ z dS = {Rg ** 3}π e fluxo de (0; 0; z) = {2 * Rg ** 3 / 3:.4f}π", perto(s, Rg ** 3 * pi, T) and perto(fz, 2 * Rg ** 3 / 3 * pi, T))
+        for fi, k in [(60, 1), (90, 2), (120, 3)]:
+            okk(f"CIII06 ex. 5: calota de raio {Rg} até φ = {fi}°: {k * Rg * Rg}π", perto(malha(esf(Rg), 0, radians(fi), 0, 2 * pi)[0], k * Rg * Rg * pi, T))
+        Fq = lambda x, y, z: tuple(c / (x * x + y * y + z * z) ** 1.5 for c in (x, y, z))
+        okk(f"CIII06 chefão (d): fluxo de r/|r|³ pela esfera de raio {Rg}: 4π", perto(malha(esf(Rg), 0, pi, 0, 2 * pi, Fc=Fq)[1], 4 * pi, T))
+    okk("CIII06 Teorema 2: hemisfério de raio 2: ∬ z dS = 8π; área 8π; altura média 1", perto(malha(esf(2), 0, pi / 2, 0, 2 * pi, f=lambda x, y, z: z)[0], 8 * pi, T) and perto(malha(esf(2), 0, pi / 2, 0, 2 * pi)[0], 8 * pi, T))
+    okk("CIII06 Teorema 3: fluxo de (1; 2; 9) pelo plano z = 2x + 2y sobre o quadrado unitário: 3", perto(malha(lambda u, v: (u, v, 2 * u + 2 * v), 0, 1, 0, 1, Fc=lambda x, y, z: (1, 2, 9), n=20)[1], 3))
+    for a, b, c, L, H in [(1, 2, 9, 2, 3), (3, 3, 4, 4, 1)]:
+        okk(f"CIII06 ex. 9: fluxo de ({a}; {b}; {c}) pelo plano z = 2x + 2y sobre {L} × {H}: {(c - 2 * a - 2 * b) * L * H}", perto(malha(lambda u, v: (u, v, 2 * u + 2 * v), 0, L, 0, H, Fc=lambda x, y, z: (a, b, c), n=20)[1], (c - 2 * a - 2 * b) * L * H))
+    okk("CIII06 chute: fluxo de (0; 0; 1) por um telhado inclinado sobre o retângulo 3 × 2 = 6, a área do terreno; a área do telhado é maior", perto(malha(lambda u, v: (u, v, 0.7 * u + 0.2 * v), 0, 3, 0, 2, Fc=lambda x, y, z: (0, 0, 1), n=20)[1], 6) and malha(lambda u, v: (u, v, 0.7 * u + 0.2 * v), 0, 3, 0, 2, n=20)[0] > 6.5)
+    for h in [1, 3, 5]:
+        okk(f"CIII06 ex. 7: cone z = r até z = {h}: {h * h}√2·π", perto(malha(lambda u, v: (u * cos(v), u * sin(v), u), 0, h, 0, 2 * pi)[0], h * h * sqrt(2) * pi, T))
+    for q in [3, 8, 15]:
+        m = round(sqrt(1 + q))
+        okk(f"CIII06 paraboloide z = r²/2 sobre o disco de raio √{q}: {2 * (m ** 3 - 1)}π/3", m * m == 1 + q and perto(malha(lambda u, v: (u * cos(v), u * sin(v), u * u / 2), 0, sqrt(q), 0, 2 * pi)[0], 2 * (m ** 3 - 1) * pi / 3, T))
+    okk("CIII06 laboratório: paraboloide até u = 2: (2π/3)(5√5 − 1); cone até 2: 4√2·π; plano (u+v)/2 em [−1,5; 1,5]²: 9√1,5", perto(malha(lambda u, v: (u * cos(v), u * sin(v), u * u / 2), 0, 2, 0, 2 * pi)[0], 2 * pi * (5 ** 1.5 - 1) / 3, T) and perto(malha(lambda u, v: (u * cos(v), u * sin(v), u), 0, 2, 0, 2 * pi)[0], 4 * sqrt(2) * pi, T) and perto(malha(lambda u, v: (u, v, (u + v) / 2), -1.5, 1.5, -1.5, 1.5, n=20)[0], 9 * sqrt(1.5)))
+    # chefão (c): faixa da esfera entre dois planos à distância h: 2πRh, onde quer que estejam
+    for Rg, z1, z2 in [(2, 2, 1), (2, 0.5, -0.5), (2, -1, -2), (3, 1.2, 0.2)]:
+        okk(f"CIII06 chefão (c): faixa da esfera de raio {Rg} entre z = {z1} e z = {z2}: 2π·{Rg}·{z1 - z2:.1f}", perto(malha(esf(Rg), acos(z1 / Rg), acos(z2 / Rg), 0, 2 * pi)[0], 2 * pi * Rg * (z1 - z2), T))
+    for a, b in [(3, 1), (2, 0.5)]:
+        okk(f"CIII06 chefão (e): toro a = {a}, b = {b}: 4π²ab", perto(malha(lambda u, v: ((a + b * cos(u)) * cos(v), (a + b * cos(u)) * sin(v), b * sin(u)), 0, 2 * pi, 0, 2 * pi)[0], 4 * pi * pi * a * b, T))
+_ciii06()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
