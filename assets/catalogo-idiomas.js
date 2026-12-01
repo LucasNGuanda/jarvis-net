@@ -62,7 +62,7 @@ window.CATALOGO.push(
   { id:"SL", area:"sanleit", letra:"SL", cor:"--mO", nome:"Leitura", desc:"Objetivo: ler a Bhagavad Gita no original.", temas:[
     ["SL01","Frases simples",[],true],
     ["SL02","Subhāṣitas: versos de sabedoria",[],true],
-    ["SL03","Bhagavad Gita: capítulo 1, versos escolhidos",[]],
+    ["SL03","Bhagavad Gita: capítulo 1, versos escolhidos",[],true],
     ["SL04","Bhagavad Gita: capítulo 2",[]],
     ["SL05","Vocabulário filosófico",[]],
     ["SL06","Como usar um dicionário sânscrito",[]],
