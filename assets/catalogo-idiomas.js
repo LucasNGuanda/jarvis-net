@@ -44,7 +44,7 @@ window.CATALOGO.push(
   ] },
   { id:"SG", area:"san", letra:"SG", cor:"--mSA", nome:"Gramática sânscrita", desc:"Do devanágari ao sandhi, aos oito casos, aos verbos e à métrica do śloka.", temas:[
     ["SG01","Devanágari: escrita e pronúncia",[],true],
-    ["SG02","Sandhi vocálico",[]],
+    ["SG02","Sandhi vocálico",[],true],
     ["SG03","Sandhi consonantal e visarga",[]],
     ["SG04","Os oito casos (vibhakti)",[]],
     ["SG05","Declinação dos temas em -a (masculino e neutro)",[]],

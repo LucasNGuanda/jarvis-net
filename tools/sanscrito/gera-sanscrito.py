@@ -219,8 +219,65 @@ for o in LET:
     if o["tipo"] == "vogal" and o["matra"] != "प" + {v: k for k, v in MAT.items()}.get(o["iast"], "") and o["iast"] != "a": erros.append(f"{o['d']}: sinal de vogal da fonte ({o['matra']}) difere do esperado")
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
+# ---------- sandhi de vogais (SG02): exemplos de Whitney, §126 a §135, e a regra, MEDIDA contra eles ----------
+def whitney(t):
+    """transliteração de Whitney → IAST: ç = ś, āi = ai, āu = au, ṁ e ṅ antes de s = ṃ; sem acentos; sem os apóstrofos de vogal fundida"""
+    t = sem_acento(unicodedata.normalize("NFC", t)).replace("ç", "ś").replace("āi", "ai").replace("āu", "au").replace("ṁ", "ṃ").replace("ṅs", "ṃs")
+    return re.sub(r"[’”‘“`]", "", t)
+VOGS = ["ai", "au", "a", "ā", "i", "ī", "u", "ū", "ṛ", "ṝ", "e", "o"]
+CLASSE = {"a": "A", "ā": "A", "i": "I", "ī": "I", "u": "U", "ū": "U", "ṛ": "R", "ṝ": "R"}
+LONGA = {"A": "ā", "I": "ī", "U": "ū", "R": "ṝ"}
+SEMI = {"I": "y", "U": "v", "R": "r"}
+def fim_vogal(w):
+    for v in VOGS:
+        if w.endswith(v): return v
+    return None
+def ini_vogal(w):
+    for v in VOGS:
+        if w.startswith(v): return v
+    return None
+def sandhi_v(a, b, modo):
+    """a termina em vogal, b começa por vogal. modo: 'palavras', 'composto' (as mesmas regras) ou 'interno'. Devolve (resultado, parágrafo de Whitney, nome) ou None."""
+    f, i = fim_vogal(a), ini_vogal(b)
+    if f is None or i is None: return None
+    A, B = a[:len(a) - len(f)], b[len(i):]
+    cf, ci = CLASSE.get(f), CLASSE.get(i)
+    if cf and cf == ci: return (A + LONGA[cf] + B, "126", "fusão em vogal longa")
+    if cf == "A":
+        if ci == "I": return (A + "e" + B, "127", "guṇa")
+        if ci == "U": return (A + "o" + B, "127", "guṇa")
+        if ci == "R": return (A + "ar" + B, "127", "guṇa")
+        if i in ("e", "ai"): return (A + "ai" + B, "127", "vṛddhi")
+        if i in ("o", "au"): return (A + "au" + B, "127", "vṛddhi")
+    if cf in SEMI: return (A + SEMI[cf] + b, "129", "vogal vira semivogal")
+    if modo == "interno": return (A + {"e": "ay", "o": "av", "ai": "āy", "au": "āv"}[f] + b, "131", "ditongo se abre em vogal + semivogal")
+    if f in ("e", "o") and i == "a": return (a + " '" + B, "135", "o a inicial some")
+    if f == "e": return (A + "a " + b, "133", "o e perde o fim e fica o hiato")
+    if f == "ai": return (A + "ā " + b, "133", "o ai perde o fim e fica o hiato")
+    if f == "au": return (A + "āv" + b, "134b", "o au vira āv")
+    return None
+junta = lambda t: re.sub(r"[\s']", "", t)
+SANDHI = []; sv_ok = sv_tot = 0
+for x in D["sandhi_vogal"]["exemplos"]:
+    pw = x["partes_whitney"]; par = x["par"]
+    m = re.match(r"^(\S+) \+ (\S+)$", pw) or re.match(r"^(\S+?)[-—](\S+)$", pw) or (re.match(r"^(\S+) (\S+)$", pw) if par == 135 else None)
+    if not m:
+        if par == 135: continue   # três palavras: envolve também o visarga (tema SG03)
+        erros.append(f"sandhi: não li as partes de {x['dev']}: {pw}"); continue
+    a, b = whitney(m.group(1)), whitney(m.group(2))
+    modo = "interno" if par == 131 else "palavras" if (" + " in pw or par == 135) else "composto"
+    lido = whitney(x["leitura_whitney"])
+    med_tot += 1
+    if junta(iast(x["dev"])) == junta(lido): med_ok += 1
+    else: med_ruins.append(f"{x['dev']}: regra {iast(x['dev'])}, Whitney {lido}")
+    if fim_vogal(a) is None or ini_vogal(b) is None: continue   # final em ḥ (sáḥ abravīt): visarga, fica para o SG03
+    r = sandhi_v(a, b, modo); sv_tot += 1
+    if r and junta(lido).endswith(junta(r[0])) and r[1] == (str(par) if par != 134 else "134b"): sv_ok += 1
+    else: erros.append(f"regra de sandhi difere de Whitney em {a} + {b} ({modo}): regra {r}, Whitney {lido} (§{par})")
+    SANDHI.append({"par": r[1] if r else str(par), "d": x["dev"], "a": a, "b": b, "modo": modo, "res": r[0] if r else None, "lido": lido, "nome": r[2] if r else None})
+if med_ruins: erros.append("transliterador difere de Whitney: " + "; ".join(med_ruins))
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {k: v["valor"] for k, v in D["frases_fonte"].items()},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
@@ -230,3 +287,4 @@ sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "
 print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
+print(f"regra de sandhi de vogais: {sv_ok} de {sv_tot} exemplos de Whitney reproduzidos")
