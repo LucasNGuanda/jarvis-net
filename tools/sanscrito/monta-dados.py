@@ -270,6 +270,32 @@ if os.path.exists(arq_vb):
         if i0 is None: continue
         linhas = [l for l in vb[i0 + 1:i0 + 8] if re.match(r"^\| (3rd|2nd|1st) \|", l)]
         verbos_wp["modelos"][chave] = {"valor": linhas, "url": U_VB}
+# ---- compostos (SG13): Wikipedia (en), "Sanskrit compound": frases de regra e as tabelas de exemplos de cada tipo ----
+U_CP = "https://en.wikipedia.org/wiki/Sanskrit_compound"
+compostos = {"frases": {}, "tipos": [], "bv_pares": [], "url": U_CP}
+arq_cp = os.path.join(P, "html", "wp_Sanskrit_compound.txt")
+if os.path.exists(arq_cp):
+    cp = [l.strip() for l in open(arq_cp, encoding="utf-8").read().split("\n")]
+    FR_CP = (("intro", "Sanskrit inherits from its parent"), ("intro2", "However, Sanskrit, especially in the later stages"), ("def", "In Sanskrit, as in Proto-Indo-European, a compound is formed by taking the stem-form"), ("rec", "In the later language, this process can be repeated recursively"),
+        ("vigraha", "The process of 'resolving' the compound"), ("classes", "Broadly, compounds can be divided into two classes"), ("endo", "An endocentric compound, usually called determinative"), ("exo", "An exocentric compound refers to something outside"), ("bahu_ex", "'bahu·vrīhi' →"),
+        ("trad", "In traditional Sanskrit grammar, compounds are divided"), ("heranca", "The first two of these, tatpuruṣa and bahuvrīhi"), ("tp", "A tatpuruṣa is an endocentric compound composed of two elements"), ("tp_var", "Based on the grammatical nature of the attributive member"), ("tp_prop", "The first member here is an attributive in an oblique relationship"),
+        ("kd", "In a karmadhāraya-tatpuruṣa compound"), ("dg", "In essence dvigu can refer"), ("nn", "In a nañ-tatpuruṣa compound"), ("up", "These are composed of a second member that occurs only in a compound"), ("al", "In an aluk-tatpuruṣa compound"), ("dv", "These consist of two or more noun stems connected"),
+        ("itar", "The result of itaretara-dvandva"), ("sama", "Words may be organised in a compound to form a metonym"), ("eka", "Some Sanskrit grammarians identify a third kind"), ("amre", "Āmreḍita compounds are used to express"), ("bv", "Bahuvrīhi is an exocentric compound"), ("bv_trad", "A bahuvrīhi compound can often be translated"),
+        ("bv_acento", "The second element could essentially have been a noun"), ("db", "When the first element of a bahuvrīhi is a numeral"), ("av", "Avyayībhāvas ('indeclinable') are adverbial compounds"), ("nota_tp", "↑ The word tatpuruṣa"), ("nota_dvigu", "↑ The word dvi·gu itself"), ("coulson", '↑ "In Vedic, noun compounds are hardly more frequent'), ("nota_bahu", "↑ 'much-riced'"))
+    for chave, comeco in FR_CP:
+        try: compostos["frases"][chave] = {"valor": acha(cp, comeco)[:900], "url": U_CP}
+        except Exception: pass
+    SEC = (("Tatpuruṣa proper", "tp"), ("Karmadhāraya-tatpuruṣa", "kd"), ("Dvigu-tatpuruṣa", "dg"), ("Nañ-tatpuruṣa", "nn"), ("Upapada-tatpuruṣa", "up"), ("Aluk-tatpuruṣa", "al"), ("Itaretara-dvandva", "dv"), ("Samāhāra-dvandva", "sd"), ("Ekaśeṣa-dvandva", "es"), ("Bahuvrīhi (possessive)", "bv"), ("Dvigu-bahuvrīhi", "db"), ("Avyayībhāva (adverbial)", "av"))
+    i0 = next((i for i, l in enumerate(cp) if l.startswith("The following sections give an outline")), 0); atual = None
+    for l in cp[i0:]:
+        if l.startswith("See also"): break
+        sec = [t for nome, t in SEC if l.startswith(nome)]
+        if sec: atual = {"id": sec[0], "titulo": l.replace("[edit]", "").strip(), "exemplos": []}; compostos["tipos"].append(atual); continue
+        if atual and l.startswith("| ") and not re.match(r"^\| (Word|First Element|Compound) ", l):
+            c = [y.strip() for y in l.strip("|").split("|")]
+            if len(c) >= 2: atual["exemplos"].append({"valor": l, "colunas": c})
+        m = re.match(r"^(\S+), '(.+?)' ⇒ (\S+), '(.+?)'$", l)
+        if m: compostos["bv_pares"].append({"valor": l, "de": m.group(1), "de_en": m.group(2), "para": m.group(3), "para_en": m.group(4)})
 # ---- os oito casos: Wikipedia (en), "Sanskrit nominals" (funções, kārakas, terminações básicas) ----
 U_NOM = "https://en.wikipedia.org/wiki/Sanskrit_nominals"
 casos_wp = {"funcoes": [], "karakas": [], "terminacoes": [], "frases": {}}
@@ -313,11 +339,12 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
 print("Wikipedia, listas de formas não finitas:", {k: len(v) for k, v in verbos_wp.get("listas", {}).items() if k != "url"})
+print("Wikipedia, compostos:", len(compostos["frases"]), "frases;", {t["id"]: len(t["exemplos"]) for t in compostos["tipos"]}, "; pares de acento:", len(compostos["bv_pares"]))
 print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))

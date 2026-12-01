@@ -698,12 +698,70 @@ if _bh and NAOFIN["ptpm"]: cz_part.append((NAOFIN["ptpm"][0].rstrip("-"), _bh[0]
 if _kr and len(NAOFIN["ptpm"]) > 1: cz_part.append((NAOFIN["ptpm"][1].rstrip("-"), _kr[0]["part"]["mid"][0]["iast"]))
 for a_, b_ in cz_part:
     if a_ != b_: erros.append(f"particípios: Wikipedia {a_} × dicionário {b_}")
+# ---- compostos (SG13): tabelas de exemplos da Wikipedia "Sanskrit compound". A tradução de cada exemplo para o português é do site (feita do inglês da fonte).
+CP_TIPO = {"tp": ("tatpuruṣa", "tatpuruṣa dependente"), "kd": ("tatpuruṣa", "karmadhāraya (descritivo)"), "dg": ("tatpuruṣa", "dvigu (numeral)"), "nn": ("tatpuruṣa", "nañ-tatpuruṣa (negativo)"), "up": ("tatpuruṣa", "upapada-tatpuruṣa"), "al": ("tatpuruṣa", "aluk-tatpuruṣa"),
+           "dv": ("dvandva", "itaretara-dvandva (enumerativo)"), "sd": ("dvandva", "samāhāra-dvandva (coletivo)"), "es": ("dvandva", "ekaśeṣa-dvandva"), "bv": ("bahuvrīhi", "bahuvrīhi (possessivo)"), "db": ("bahuvrīhi", "dvigu-bahuvrīhi"), "av": ("avyayībhāva", "avyayībhāva (adverbial)")}
+CP_PT = {"jayaprepsu": "que busca a vitória", "devadatta": "dado pelos deuses", "viṣṇubali": "oferenda a Viṣṇu", "svargapatita": "caído do céu", "vyāghrabuddhi": "pensamento de tigre: a ideia de que é um tigre", "yajurveda": "conhecimento do sacrifício", "gṛhajāta": "nascido na casa",
+ "nīlotpala": "lótus azul", "sarvaguṇa": "toda boa qualidade", "priyasakha": "amigo querido", "maharṣi": "grande sábio", "rajatapātra": "taça de prata",
+ "dvirāja": "(a batalha de) dois reis", "tribhuvana": "três mundos: o universo", "triyuga": "três eras", "tridiva": "o céu triplo", "daśāṅgula": "largura de dez dedos", "ṣaḍaha": "tempo de seis dias", "sahasrāhṇya": "jornada de mil dias",
+ "abrāhmaṇa": "não brâmane", "anaśva": "não cavalo: que não é cavalo", "apati": "não senhor: que não é senhor", "avidyā": "não conhecimento: ignorância", "akumāra": "não jovem: velho", "aśraddhā": "descrença",
+ "sayuj": "que se junta", "sukṛt": "que faz bem; boa ação", "kumbhakāra": "fazedor de potes", "svarāj": "que governa a si mesmo: soberano", "manuja": "nascido de Manu: homem", "svayambhū": "que existe por si", "ekaja": "único nascido", "jalada": "que dá água: nuvem", "sarvajña": "que sabe tudo: onisciente",
+ "ojasākṛta": "feito com força", "ātmanepada": "\"palavra para si\": a voz reflexiva", "divaspati": "\"senhor do céu\": um nome de Indra", "yudhiṣṭhira": "\"firme na batalha\": um nome próprio",
+ "mitrāvaruṇau": "Mitra e Varuṇa", "dyāvāpṛthivī": "céu e terra", "vrīhiyavau": "arroz e cevada", "candrādityau": "lua e sol", "devāsurās": "os deuses e os demônios", "hastyaśvās": "elefantes e cavalos", "rogaśokaparītāpabandhanavyasanāni": "doença, dor, aflição, prisão e adversidade",
+ "pāṇipādam": "\"mãos e pés\": os membros", "āhāranidrābhayam": "\"comida, sono e medo\": as vicissitudes da vida", "pitarau": "\"mãe e pai\": os pais", "mṛgāḥ": "\"corças e cervos\": os cervos", "putrāḥ": "\"filhos e filhas\": os filhos",
+ "mayūraroman": "de plumas de pavão", "ugrabāhu": "de ombros fortes", "jīvitavatsa": "que tem filhos vivos", "madhujihva": "de língua de mel: que fala com doçura", "patrahasta": "que tem um vaso na mão", "kharamukha": "de cara de burro",
+ "ekacakra": "de uma roda", "ekapad": "de um pé", "caturaṅga": "de quatro membros", "saptajihva": "de sete línguas", "aṣṭaputra": "que tem oito filhos", "navadvāra": "de nove portas", "śatadant": "de cem dentes", "sahasranāman": "que tem mil nomes",
+ "adhyātmam": "a respeito do si mesmo", "anuratham": "atrás dos carros", "uparājam": "perto do rei", "pratyagni": "em direção ao fogo", "pratiniśam": "toda noite", "yathāśakti": "conforme a capacidade de cada um", "sacakram": "junto com a roda", "antarjalam": "dentro da água"}
+CP_PAR_PT = {"indraśatru": ("matador de Indra", "que tem Indra por matador"), "bṛhadratha": ("um grande carro", "que tem grandes carros"), "sūryatejas": ("o brilho do sol", "que tem o brilho do sol")}
+REL_ID = {"Accusative": "acc", "Instrumental": "ins", "Dative": "dat", "Ablative": "abl", "Genitive": "gen", "Locative": "loc"}
+def cp_limpa(t): return sem_acento(t).replace("ô", "o").replace("â", "ā").replace("-", "·" if "khara-mukha" in sem_acento(t) else "").rstrip("·").strip()
+COMP = {"tipos": [], "pares": []}; cp_usadas = set()
+for t in D.get("compostos", {}).get("tipos", []):
+    if t["id"] not in CP_TIPO: erros.append(f"compostos: tipo desconhecido {t['id']}"); continue
+    o = {"id": t["id"], "fam": CP_TIPO[t["id"]][0], "nome": CP_TIPO[t["id"]][1], "titulo": t["titulo"], "exemplos": []}
+    for e in t["exemplos"]:
+        c = e["colunas"]; bruto = c[0]; base = None; res = None; rel = None
+        if t["id"] == "al":
+            base, bruto = [x.strip() for x in bruto.split("→")]; rel = REL_ID.get(c[2])
+            if not rel: erros.append(f"compostos: relação desconhecida em {e['valor']}")
+        if t["id"] == "tp":
+            rel = REL_ID.get(c[2])
+            if not rel: erros.append(f"compostos: relação desconhecida em {e['valor']}")
+        en = c[1]
+        if t["id"] == "es": res = c[1]; en = c[2]
+        w = cp_limpa(bruto); chave = w.replace("·", "")
+        if chave not in CP_PT: erros.append(f"compostos: falta a tradução de {chave} ({en})"); continue
+        cp_usadas.add(chave)
+        x = {"w": w, "junto": chave, "partes": w.split("·"), "en": en, "pt": CP_PT[chave], "bruto": bruto}
+        if rel: x["rel"] = rel
+        if base: x["base"] = sem_acento(base)
+        if res: x["res"] = res
+        o["exemplos"].append(x)
+    COMP["tipos"].append(o)
+for k in CP_PT:
+    if k not in cp_usadas: erros.append(f"compostos: a tradução de {k} não corresponde a nenhum exemplo da fonte")
+if [t["id"] for t in COMP["tipos"]] != list(CP_TIPO): erros.append(f"compostos: tipos fora da ordem esperada: {[t['id'] for t in COMP['tipos']]}")
+for x in D.get("compostos", {}).get("bv_pares", []):
+    k = cp_limpa(x["de"]).replace("·", "")
+    if k not in CP_PAR_PT: erros.append(f"compostos: falta a tradução do par {k}"); continue
+    COMP["pares"].append({"w": cp_limpa(x["de"]), "bruto": [x["de"], x["para"]], "en": [x["de_en"], x["para_en"]], "pt": list(CP_PAR_PT[k])})
+# conferência com o banco: no aluk-tatpuruṣa, o primeiro membro tem de ser a forma do caso que a fonte diz, quando a palavra de base está no banco
+cp_conf = []
+for t in COMP["tipos"]:
+    if t["id"] != "al": continue
+    for x in t["exemplos"]:
+        L = [d for d in DECL if d["iast"] == x.get("base")]
+        if L:
+            formas = [f["iast"] for col in L[0]["casos"][x["rel"]] for f in col]
+            if x["partes"][0] not in formas: erros.append(f"compostos: {x['partes'][0]} não é {x['rel']} de {x['base']} na tabela do dicionário")
+            else: x["conf"] = True; cp_conf.append(x["w"])
+CP_NOTAS = {"cp_" + k: v["valor"] for k, v in D.get("compostos", {}).get("frases", {}).items()}
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
-         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
@@ -717,6 +775,7 @@ print("outros tempos:", ", ".join(extra_ok), "| páginas ainda não baixadas:", 
 print("Wikipedia (kṛ) contra o dicionário:", {k: f"{v['ok']} de {v['total']}" for k, v in CRUZ_X.items()}, [v["dif"][:4] for v in CRUZ_X.values() if v["dif"]])
 print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", mw_dif[:6])
 print(f"particípios passados: {len(PP)} ({', '.join(x['iast'] + ' < ' + x['raiz']['iast'] for x in PP)}); ainda não baixados: {' '.join(pp_faltam) or 'nenhum'}; sem ligação com a raiz na fonte: {pp_sem}; cruzamentos com a Wikipedia: {len(cz_part)}; frases: {[(x['forma'], x.get('pp')) for x in FR_PART]}")
+print(f"compostos: {sum(len(t['exemplos']) for t in COMP['tipos'])} exemplos em {len(COMP['tipos'])} tipos; pares de acento: {len(COMP['pares'])}; aluk conferido no banco: {cp_conf}")
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")

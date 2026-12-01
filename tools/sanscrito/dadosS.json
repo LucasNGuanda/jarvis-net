@@ -7689,6 +7689,1821 @@
    "fonte": "Wiktionary (en): कन्या (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/कन्या"
   },
+  "कर्तव्य": {
+   "cabeca": [
+    "कर्तव्य • (kártavya or kartavyà) (metrical Vedic kartaviya)",
+    "कर्तव्य • (kartavya) stem, n"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine a-stem declension of क॒र्त॒व्य॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "क॒र्त॒व्यः॑",
+         "leitura": "kartavyàḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्यौ॑",
+         "leitura": "kartavyàu",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्याः॑",
+         "leitura": "kartavyā̀ḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑सः",
+         "leitura": "kartavyā̀saḥ",
+         "marcas": "nom|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑म्",
+         "leitura": "kartavyàm",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्यौ॑",
+         "leitura": "kartavyàu",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑न्",
+         "leitura": "kartavyā̀n",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑न",
+         "leitura": "kartavyèna",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्यैः॑",
+         "leitura": "kartavyàiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्ये॑भिः",
+         "leitura": "kartavyèbhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑य",
+         "leitura": "kartavyā̀ya",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑भ्यः",
+         "leitura": "kartavyèbhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑त्",
+         "leitura": "kartavyā̀t",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑भ्यः",
+         "leitura": "kartavyèbhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑स्य",
+         "leitura": "kartavyàsya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "gen|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑नाम्",
+         "leitura": "kartavyā̀nām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "loc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑षु",
+         "leitura": "kartavyèṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्य",
+         "leitura": "kártavya",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यौ",
+         "leitura": "kártavyau",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्यासः",
+         "leitura": "kártavyāsaḥ",
+         "marcas": "voc|m|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of क॒र्त॒व्या॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्याः॑",
+         "leitura": "kartavyā̀ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑म्",
+         "leitura": "kartavyā̀m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्याः॑",
+         "leitura": "kartavyā̀ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑या",
+         "leitura": "kartavyàyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भिः",
+         "leitura": "kartavyā̀bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑यै",
+         "leitura": "kartavyā̀yai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्यः",
+         "leitura": "kartavyā̀bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑याः",
+         "leitura": "kartavyā̀yāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑यै",
+         "leitura": "kartavyā̀yai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्यः",
+         "leitura": "kartavyā̀bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑याः",
+         "leitura": "kartavyā̀yāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑यै",
+         "leitura": "kartavyā̀yai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "gen|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑नाम्",
+         "leitura": "kartavyā̀nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑याम्",
+         "leitura": "kartavyā̀yām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "loc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑सु",
+         "leitura": "kartavyā̀su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of क॒र्त॒व्य॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑म्",
+         "leitura": "kartavyàm",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑नि",
+         "leitura": "kartavyā̀ni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑म्",
+         "leitura": "kartavyàm",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑नि",
+         "leitura": "kartavyā̀ni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्या॑",
+         "leitura": "kartavyā̀",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑न",
+         "leitura": "kartavyèna",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्यैः॑",
+         "leitura": "kartavyàiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्ये॑भिः",
+         "leitura": "kartavyèbhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑य",
+         "leitura": "kartavyā̀ya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑भ्यः",
+         "leitura": "kartavyèbhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "क॒र्त॒व्या॑त्",
+         "leitura": "kartavyā̀t",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑भ्याम्",
+         "leitura": "kartavyā̀bhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑भ्यः",
+         "leitura": "kartavyèbhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "क॒र्त॒व्य॑स्य",
+         "leitura": "kartavyàsya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "gen|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्या॑नाम्",
+         "leitura": "kartavyā̀nām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑",
+         "leitura": "kartavyè",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्य॑योः",
+         "leitura": "kartavyàyoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        },
+        {
+         "dev": "क॒र्त॒व्योः॑",
+         "leitura": "kartavyòḥ",
+         "marcas": "loc|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "क॒र्त॒व्ये॑षु",
+         "leitura": "kartavyèṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्य",
+         "leitura": "kártavya",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानि",
+         "leitura": "kártavyāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Masculine a-stem declension of कर्त॑व्य",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "कर्त॑व्यः",
+         "leitura": "kártavyaḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यौ",
+         "leitura": "kártavyau",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्यासः",
+         "leitura": "kártavyāsaḥ",
+         "marcas": "nom|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "कर्त॑व्यम्",
+         "leitura": "kártavyam",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यौ",
+         "leitura": "kártavyau",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यान्",
+         "leitura": "kártavyān",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "कर्त॑व्येन",
+         "leitura": "kártavyena",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यैः",
+         "leitura": "kártavyaiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्येभिः",
+         "leitura": "kártavyebhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "कर्त॑व्याय",
+         "leitura": "kártavyāya",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येभ्यः",
+         "leitura": "kártavyebhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "कर्त॑व्यात्",
+         "leitura": "kártavyāt",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येभ्यः",
+         "leitura": "kártavyebhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "कर्त॑व्यस्य",
+         "leitura": "kártavyasya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "gen|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानाम्",
+         "leitura": "kártavyānām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "loc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येषु",
+         "leitura": "kártavyeṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्य",
+         "leitura": "kártavya",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यौ",
+         "leitura": "kártavyau",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्यासः",
+         "leitura": "kártavyāsaḥ",
+         "marcas": "voc|m|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of कर्त॑व्या",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "कर्त॑व्याम्",
+         "leitura": "kártavyām",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "कर्त॑व्यया",
+         "leitura": "kártavyayā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभिः",
+         "leitura": "kártavyābhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "कर्त॑व्यायै",
+         "leitura": "kártavyāyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्यः",
+         "leitura": "kártavyābhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "कर्त॑व्यायाः",
+         "leitura": "kártavyāyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्यायै",
+         "leitura": "kártavyāyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्यः",
+         "leitura": "kártavyābhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "कर्त॑व्यायाः",
+         "leitura": "kártavyāyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्यायै",
+         "leitura": "kártavyāyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "gen|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानाम्",
+         "leitura": "kártavyānām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "कर्त॑व्यायाम्",
+         "leitura": "kártavyāyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "loc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यासु",
+         "leitura": "kártavyāsu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याः",
+         "leitura": "kártavyāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of कर्त॑व्य",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "कर्त॑व्यम्",
+         "leitura": "kártavyam",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानि",
+         "leitura": "kártavyāni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "कर्त॑व्यम्",
+         "leitura": "kártavyam",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानि",
+         "leitura": "kártavyāni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "कर्त॑व्येन",
+         "leitura": "kártavyena",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यैः",
+         "leitura": "kártavyaiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्येभिः",
+         "leitura": "kártavyebhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "कर्त॑व्याय",
+         "leitura": "kártavyāya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येभ्यः",
+         "leitura": "kártavyebhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "कर्त॑व्यात्",
+         "leitura": "kártavyāt",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्याभ्याम्",
+         "leitura": "kártavyābhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येभ्यः",
+         "leitura": "kártavyebhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "कर्त॑व्यस्य",
+         "leitura": "kártavyasya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "gen|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानाम्",
+         "leitura": "kártavyānām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ययोः",
+         "leitura": "kártavyayoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्योः",
+         "leitura": "kártavyoḥ",
+         "marcas": "loc|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्येषु",
+         "leitura": "kártavyeṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्त॑व्य",
+         "leitura": "kártavya",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्ये",
+         "leitura": "kártavye",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्त॑व्यानि",
+         "leitura": "kártavyāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्त॑व्या",
+         "leitura": "kártavyā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Neuter a-stem declension of कर्तव्य",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "कर्तव्यम्",
+         "leitura": "kartavyam",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्ये",
+         "leitura": "kartavye",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्यानि",
+         "leitura": "kartavyāni",
+         "marcas": "nom|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्या",
+         "leitura": "kartavyā",
+         "marcas": "nom|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "कर्तव्यम्",
+         "leitura": "kartavyam",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्ये",
+         "leitura": "kartavye",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्यानि",
+         "leitura": "kartavyāni",
+         "marcas": "acc|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्या",
+         "leitura": "kartavyā",
+         "marcas": "acc|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "कर्तव्येन",
+         "leitura": "kartavyena",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्याभ्याम्",
+         "leitura": "kartavyābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्यैः",
+         "leitura": "kartavyaiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्येभिः",
+         "leitura": "kartavyebhiḥ",
+         "marcas": "ins|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "कर्तव्याय",
+         "leitura": "kartavyāya",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्याभ्याम्",
+         "leitura": "kartavyābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्येभ्यः",
+         "leitura": "kartavyebhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "कर्तव्यात्",
+         "leitura": "kartavyāt",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्याभ्याम्",
+         "leitura": "kartavyābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्येभ्यः",
+         "leitura": "kartavyebhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "कर्तव्यस्य",
+         "leitura": "kartavyasya",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्ययोः",
+         "leitura": "kartavyayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्योः",
+         "leitura": "kartavyoḥ",
+         "marcas": "gen|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्यानाम्",
+         "leitura": "kartavyānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "कर्तव्ये",
+         "leitura": "kartavye",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्ययोः",
+         "leitura": "kartavyayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्योः",
+         "leitura": "kartavyoḥ",
+         "marcas": "loc|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्येषु",
+         "leitura": "kartavyeṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "कर्तव्य",
+         "leitura": "kartavya",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्ये",
+         "leitura": "kartavye",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कर्तव्यानि",
+         "leitura": "kartavyāni",
+         "marcas": "voc|p",
+         "nota": null
+        },
+        {
+         "dev": "कर्तव्या",
+         "leitura": "kartavyā",
+         "marcas": "voc|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "future passive participle of कृ (kṛ); to be made, performed or done, to be accomplished",
+    "c. 1200–800 BCE, Kṛṣṇa-Yajurveda (Taittirīya Saṃhitā), I.5.2.4:",
+    "c. 700 BCE, Śatapatha Brāhmaṇa:",
+    "c. 700–500 BCE, Aitareya Brāhmaṇa:",
+    "c. 200 BCE–200 CE, Manusmṛti:",
+    "any work that should be done; a duty, obligation, task"
+   ],
+   "fonte": "Wiktionary (en): कर्तव्य (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/कर्तव्य"
+  },
   "कर्मन्": {
    "cabeca": [
     "कर्म॑न् • (kárman) stem, n"
@@ -21163,6 +22978,756 @@
    "fonte": "Wiktionary (en): नामन् (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/नामन्"
   },
+  "नीत": {
+   "cabeca": [
+    "नी॒त • (nītá) stem"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine a-stem declension of नी॒त",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नी॒तः",
+         "leitura": "nītáḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तौ",
+         "leitura": "nītáu",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताः",
+         "leitura": "nītā́ḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नी॒तासः॑",
+         "leitura": "nītā́saḥ",
+         "marcas": "nom|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नी॒तम्",
+         "leitura": "nītám",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तौ",
+         "leitura": "nītáu",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तान्",
+         "leitura": "nītā́n",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नी॒तेन॑",
+         "leitura": "nīténa",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तैः",
+         "leitura": "nītáiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नी॒तेभिः॑",
+         "leitura": "nītébhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नी॒ताय॑",
+         "leitura": "nītā́ya",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेभ्यः॑",
+         "leitura": "nītébhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नी॒तात्",
+         "leitura": "nītā́t",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेभ्यः॑",
+         "leitura": "nītébhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नी॒तस्य॑",
+         "leitura": "nītásya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताना॑म्",
+         "leitura": "nītā́nām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेषु॑",
+         "leitura": "nītéṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नीत॑",
+         "leitura": "nī́ta",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नीतौ॑",
+         "leitura": "nī́tau",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "नीता॑",
+         "leitura": "nī́tā",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नीताः॑",
+         "leitura": "nī́tāḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        },
+        {
+         "dev": "नीता॑सः",
+         "leitura": "nī́tāsaḥ",
+         "marcas": "voc|m|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of नी॒ता",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताः",
+         "leitura": "nītā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नी॒ताम्",
+         "leitura": "nītā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताः",
+         "leitura": "nītā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नी॒तया॑",
+         "leitura": "nītáyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभिः॑",
+         "leitura": "nītā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नी॒तायै॑",
+         "leitura": "nītā́yai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्यः॑",
+         "leitura": "nītā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नी॒तायाः॑",
+         "leitura": "nītā́yāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नी॒तायै॑",
+         "leitura": "nītā́yai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्यः॑",
+         "leitura": "nītā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नी॒तायाः॑",
+         "leitura": "nītā́yāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "नी॒तायै॑",
+         "leitura": "nītā́yai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताना॑म्",
+         "leitura": "nītā́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नी॒ताया॑म्",
+         "leitura": "nītā́yām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तासु॑",
+         "leitura": "nītā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नीते॑",
+         "leitura": "nī́te",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नीते॑",
+         "leitura": "nī́te",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नीताः॑",
+         "leitura": "nī́tāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of नी॒त",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "नी॒तम्",
+         "leitura": "nītám",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तानि॑",
+         "leitura": "nītā́ni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "नी॒तम्",
+         "leitura": "nītám",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तानि॑",
+         "leitura": "nītā́ni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नी॒ता",
+         "leitura": "nītā́",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "नी॒तेन॑",
+         "leitura": "nīténa",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तैः",
+         "leitura": "nītáiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नी॒तेभिः॑",
+         "leitura": "nītébhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "नी॒ताय॑",
+         "leitura": "nītā́ya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेभ्यः॑",
+         "leitura": "nītébhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "नी॒तात्",
+         "leitura": "nītā́t",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताभ्या॑म्",
+         "leitura": "nītā́bhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेभ्यः॑",
+         "leitura": "nītébhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "नी॒तस्य॑",
+         "leitura": "nītásya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒ताना॑म्",
+         "leitura": "nītā́nām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "नी॒ते",
+         "leitura": "nīté",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तयोः॑",
+         "leitura": "nītáyoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नी॒तेषु॑",
+         "leitura": "nītéṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "नीत॑",
+         "leitura": "nī́ta",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नीते॑",
+         "leitura": "nī́te",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "नीता॑नि",
+         "leitura": "nī́tāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "नीता॑",
+         "leitura": "nī́tā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "led, guided, brought",
+    "correct",
+    "well behaved, modest",
+    "gained, obtained"
+   ],
+   "fonte": "Wiktionary (en): नीत (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/नीत"
+  },
   "पितृ": {
    "cabeca": [
     "पि॒तृ • (pitṛ́) stem, m"
@@ -32575,6 +35140,753 @@
    ],
    "fonte": "Wiktionary (en): राजन् (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/राजन्"
+  },
+  "लिखित": {
+   "cabeca": [
+    "लिखित • (likhitá)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Masculine a-stem declension of लि॒खि॒त",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "लि॒खि॒तः",
+         "leitura": "likhitáḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तौ",
+         "leitura": "likhitáu",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताः",
+         "leitura": "likhitā́ḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒तासः॑",
+         "leitura": "likhitā́saḥ",
+         "marcas": "nom|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "लि॒खि॒तम्",
+         "leitura": "likhitám",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तौ",
+         "leitura": "likhitáu",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तान्",
+         "leitura": "likhitā́n",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "लि॒खि॒तेन॑",
+         "leitura": "likhiténa",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तैः",
+         "leitura": "likhitáiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒तेभिः॑",
+         "leitura": "likhitébhiḥ",
+         "marcas": "ins|m|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "लि॒खि॒ताय॑",
+         "leitura": "likhitā́ya",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेभ्यः॑",
+         "leitura": "likhitébhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "लि॒खि॒तात्",
+         "leitura": "likhitā́t",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेभ्यः॑",
+         "leitura": "likhitébhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "लि॒खि॒तस्य॑",
+         "leitura": "likhitásya",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताना॑म्",
+         "leitura": "likhitā́nām",
+         "marcas": "gen|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेषु॑",
+         "leitura": "likhitéṣu",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "लिखि॑त",
+         "leitura": "líkhita",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑तौ",
+         "leitura": "líkhitau",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "लिखि॑ता",
+         "leitura": "líkhitā",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑ताः",
+         "leitura": "líkhitāḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        },
+        {
+         "dev": "लिखि॑तासः",
+         "leitura": "líkhitāsaḥ",
+         "marcas": "voc|m|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of लि॒खि॒ता",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताः",
+         "leitura": "likhitā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "लि॒खि॒ताम्",
+         "leitura": "likhitā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताः",
+         "leitura": "likhitā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "लि॒खि॒तया॑",
+         "leitura": "likhitáyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभिः॑",
+         "leitura": "likhitā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "लि॒खि॒तायै॑",
+         "leitura": "likhitā́yai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्यः॑",
+         "leitura": "likhitā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "लि॒खि॒तायाः॑",
+         "leitura": "likhitā́yāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒तायै॑",
+         "leitura": "likhitā́yai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्यः॑",
+         "leitura": "likhitā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "लि॒खि॒तायाः॑",
+         "leitura": "likhitā́yāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒तायै॑",
+         "leitura": "likhitā́yai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताना॑म्",
+         "leitura": "likhitā́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "लि॒खि॒ताया॑म्",
+         "leitura": "likhitā́yām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तासु॑",
+         "leitura": "likhitā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "लिखि॑ते",
+         "leitura": "líkhite",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑ते",
+         "leitura": "líkhite",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑ताः",
+         "leitura": "líkhitāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of लि॒खि॒त",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "लि॒खि॒तम्",
+         "leitura": "likhitám",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तानि॑",
+         "leitura": "likhitā́ni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "लि॒खि॒तम्",
+         "leitura": "likhitám",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तानि॑",
+         "leitura": "likhitā́ni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒ता",
+         "leitura": "likhitā́",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "लि॒खि॒तेन॑",
+         "leitura": "likhiténa",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तैः",
+         "leitura": "likhitáiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "लि॒खि॒तेभिः॑",
+         "leitura": "likhitébhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "लि॒खि॒ताय॑",
+         "leitura": "likhitā́ya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेभ्यः॑",
+         "leitura": "likhitébhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "लि॒खि॒तात्",
+         "leitura": "likhitā́t",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताभ्या॑म्",
+         "leitura": "likhitā́bhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेभ्यः॑",
+         "leitura": "likhitébhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "लि॒खि॒तस्य॑",
+         "leitura": "likhitásya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒ताना॑म्",
+         "leitura": "likhitā́nām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "लि॒खि॒ते",
+         "leitura": "likhité",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तयोः॑",
+         "leitura": "likhitáyoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लि॒खि॒तेषु॑",
+         "leitura": "likhitéṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "लिखि॑त",
+         "leitura": "líkhita",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑ते",
+         "leitura": "líkhite",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "लिखि॑तानि",
+         "leitura": "líkhitāni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "लिखि॑ता",
+         "leitura": "líkhitā",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "past participle of लिखति (likháti); written"
+   ],
+   "fonte": "Wiktionary (en): लिखित (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/लिखित"
   },
   "लोक": {
    "cabeca": [
@@ -67447,6 +70759,758 @@
    ],
    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
   }
+ },
+ "compostos": {
+  "frases": {
+   "intro": {
+    "valor": "Sanskrit inherits from its parent, the Proto-Indo-European language, the capability of forming compound nouns, also widely seen in kindred languages, especially German, Greek, and English.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "intro2": {
+    "valor": "However, Sanskrit, especially in the later stages of the language, significantly expands on this both in terms of the number of elements making up a single compound and the volume of compound usage in the literature, a development which is unique within Indo-European to Sanskrit and closely related languages.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "def": {
+    "valor": "In Sanskrit, as in Proto-Indo-European, a compound is formed by taking the stem-form of the first element (i.e. removing its inflexion) and combining the two elements with a single accented syllable.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "rec": {
+    "valor": "In the later language, this process can be repeated recursively—in theory, ad infinitum, with the freshly made compound becoming the first element of a new one.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "vigraha": {
+    "valor": "The process of 'resolving' the compound, i.e., expounding the meaning using the component words declined as in sentence form is termed vigraha·vākya.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "classes": {
+    "valor": "Broadly, compounds can be divided into two classes: endocentric and exocentric.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "endo": {
+    "valor": "An endocentric compound, usually called determinative, is where the compound is essentially the sum of its parts, the meaning being an extension of one of the parts:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "exo": {
+    "valor": "An exocentric compound refers to something outside the components:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "bahu_ex": {
+    "valor": "'bahu·vrīhi' → lit. 'much-rice', i.e., possessing much rice: an indication of wealth",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "trad": {
+    "valor": "In traditional Sanskrit grammar, compounds are divided into the following main classes:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "heranca": {
+    "valor": "The first two of these, tatpuruṣa and bahuvrīhi, are Indo-European inheritances, the latter two are Indic innovations. Alongside the term bahuvrīhi, tatpuruṣa has also been adopted in mainstream Indo-European linguistics as the technical term denoting this type of compounding.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "tp": {
+    "valor": "A tatpuruṣa is an endocentric compound composed of two elements, wherein the first one, named the attributive, determines the second one.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "tp_var": {
+    "valor": "Based on the grammatical nature of the attributive member, six varieties of tatpuruṣa compounds are identified as seen in the classification above. A further distinction is also made based on whether the attributive is in the nominative or an oblique case.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "tp_prop": {
+    "valor": "The first member here is an attributive in an oblique relationship with the second, and are therefore termed dependent determinatives.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "kd": {
+    "valor": "In a karmadhāraya-tatpuruṣa compound, the first element qualifies the second one adjectively when the latter is a noun. When the second member is an adjective, the qualification is adverbial. Other parts of speech besides adjectives and adverbs may be used to obtain the adjective or adverbial qualification.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "dg": {
+    "valor": "In essence dvigu can refer to several compound types where the first element is a numeral. Dvigu-tatpuruṣa compounds are a special subcategory of karmadhārayas.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "nn": {
+    "valor": "In a nañ-tatpuruṣa compound, the first element is a privative, a negator: a- (before consonant), an- (before vowel) or na-, just like the English un-, Latin-derived in-, non- or Greek-derived a- (before consonant), an- (before vowel) .",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "up": {
+    "valor": "These are composed of a second member that occurs only in a compound and cannot stand on its own. These are either roots or verbal derivatives from them.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "al": {
+    "valor": "In an aluk-tatpuruṣa compound, in contrast to the standard pattern of being in stem form, the first element takes a case form as if in a sentence:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "dv": {
+    "valor": "These consist of two or more noun stems connected with \"and\" (copulative or co-ordinative). There are mainly three kinds of dvandva pair constructions in Sanskrit:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "itar": {
+    "valor": "The result of itaretara-dvandva is an enumerative word, the meaning of which refers to all its constituent members. The resultant compound word is in the dual or plural number and takes the gender of the final member in the compound construction. Examples:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "sama": {
+    "valor": "Words may be organised in a compound to form a metonym, and sometimes the words may comprise all the constituent parts of the whole. The resultant bears a collective sense and is always singular and neutral.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "eka": {
+    "valor": "Some Sanskrit grammarians identify a third kind of dvandva which they call ekaśeṣa-dvandva, where only one stem remains in what is viewed as the compound of multiple words.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "amre": {
+    "valor": "Āmreḍita compounds are used to express repetitiveness; for example, from dív- (day) we obtain divé-dive ('day after day', daily) and from devá- (god) we obtain deváṃ-devam or devó-devas ('deity after deity').",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "bv": {
+    "valor": "Bahuvrīhi is an exocentric compound consisting of a noun preceded by a grammatical modifier which, taken together, functions as a single nominalised adjective.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "bv_trad": {
+    "valor": "A bahuvrīhi compound can often be translated by \"possessing...\" or \"-ed\"; for example, \"possessing much rice\" or \"much-riced\". In English, examples of bahuvrīhi would be \"lowlife\" and \"blockhead\" (they respectively denote 'one whose life is low' and 'one whose head resembles a block'), or the English surname Longbottom ('one who lives in a long \"botham\" [valley]').",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "bv_acento": {
+    "valor": "The second element could essentially have been a noun, which within such a compound, can take on adjective declensions with the compound used adjectivally. Endocentric compounds can thus be transformed into possessives, normally accompanied, and explicitly recognized in the older language, by a change in accentuation:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "db": {
+    "valor": "When the first element of a bahuvrīhi is a numeral, the compound is called dvigu. An English example would be a halfwit ('one who has half of their mind').",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "av": {
+    "valor": "Avyayībhāvas ('indeclinable') are adverbial compounds composed of an indeclinable element (an adverb, etc.) and a noun, together expressing an adverb or another indeclinable (avyaya) element.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "nota_tp": {
+    "valor": "↑ The word tatpuruṣa (a 'that-man', in the sense of 'that person's man', i.e., 'someone's agent') is itself a tatpuruṣa compound.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "nota_dvigu": {
+    "valor": "↑ The word dvi·gu itself is an example of dvigu: lit. 'two-cow', used in the sense of 'worth two cows'.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "coulson": {
+    "valor": "↑ \"In Vedic, noun compounds are hardly more frequent than in Homeric Greek, but their frequency increases throughout the history of the language.. in the later language the occurrence in a single short sentence of several compounds of four or five members is perfectly normal, and in certain styles compounds of twenty or more members are not thought excessive\" - Coulson",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   },
+   "nota_bahu": {
+    "valor": "↑ 'much-riced', i.e., a rich person",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
+   }
+  },
+  "tipos": [
+   {
+    "id": "tp",
+    "titulo": "Tatpuruṣa proper",
+    "exemplos": [
+     {
+      "valor": "| jaya·prepsu | victory-seeking | Accusative",
+      "colunas": [
+       "jaya·prepsu",
+       "victory-seeking",
+       "Accusative"
+      ]
+     },
+     {
+      "valor": "| deva·dattá- | god-given: given by the gods | Instrumental",
+      "colunas": [
+       "deva·dattá-",
+       "god-given: given by the gods",
+       "Instrumental"
+      ]
+     },
+     {
+      "valor": "| viṣṇu·bali | Viṣṇu-offering: offering to Viṣṇu | Dative",
+      "colunas": [
+       "viṣṇu·bali",
+       "Viṣṇu-offering: offering to Viṣṇu",
+       "Dative"
+      ]
+     },
+     {
+      "valor": "| svarga·patitá- | heaven-fallen: fallen from heaven | Ablative",
+      "colunas": [
+       "svarga·patitá-",
+       "heaven-fallen: fallen from heaven",
+       "Ablative"
+      ]
+     },
+     {
+      "valor": "| vyāghra·buddhi | tiger-thought: the thought of it being a tiger | Genitive",
+      "colunas": [
+       "vyāghra·buddhi",
+       "tiger-thought: the thought of it being a tiger",
+       "Genitive"
+      ]
+     },
+     {
+      "valor": "| yajur·veda- | sacrifice-knowledge: the knowledge of sacrifice | Genitive",
+      "colunas": [
+       "yajur·veda-",
+       "sacrifice-knowledge: the knowledge of sacrifice",
+       "Genitive"
+      ]
+     },
+     {
+      "valor": "| gṛha·jāta- | house-born: born in the house | Locative",
+      "colunas": [
+       "gṛha·jāta-",
+       "house-born: born in the house",
+       "Locative"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kd",
+    "titulo": "Karmadhāraya-tatpuruṣa (descriptive)",
+    "exemplos": [
+     {
+      "valor": "| nīlôtpala | blue lotus",
+      "colunas": [
+       "nīlôtpala",
+       "blue lotus"
+      ]
+     },
+     {
+      "valor": "| sarva·guṇa | all good quality",
+      "colunas": [
+       "sarva·guṇa",
+       "all good quality"
+      ]
+     },
+     {
+      "valor": "| priya·sakha | dear friend",
+      "colunas": [
+       "priya·sakha",
+       "dear friend"
+      ]
+     },
+     {
+      "valor": "| maha·rṣí | great-sage",
+      "colunas": [
+       "maha·rṣí",
+       "great-sage"
+      ]
+     },
+     {
+      "valor": "| rajata·pātrá | silver cup",
+      "colunas": [
+       "rajata·pātrá",
+       "silver cup"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dg",
+    "titulo": "Dvigu-tatpuruṣa (numerative)",
+    "exemplos": [
+     {
+      "valor": "| dvi·rājá- | (the battle of) two kings",
+      "colunas": [
+       "dvi·rājá-",
+       "(the battle of) two kings"
+      ]
+     },
+     {
+      "valor": "| tri·bhuvana- | three-world: the universe",
+      "colunas": [
+       "tri·bhuvana-",
+       "three-world: the universe"
+      ]
+     },
+     {
+      "valor": "| tri·yugá- | three ages",
+      "colunas": [
+       "tri·yugá-",
+       "three ages"
+      ]
+     },
+     {
+      "valor": "| tri·divá | the triple heaven",
+      "colunas": [
+       "tri·divá",
+       "the triple heaven"
+      ]
+     },
+     {
+      "valor": "| daśâṅgulá- | ten fingers' breadth",
+      "colunas": [
+       "daśâṅgulá-",
+       "ten fingers' breadth"
+      ]
+     },
+     {
+      "valor": "| ṣaḍ·ahá- | six day's time",
+      "colunas": [
+       "ṣaḍ·ahá-",
+       "six day's time"
+      ]
+     },
+     {
+      "valor": "| sahasrâhṇyá- | thousand days' journey",
+      "colunas": [
+       "sahasrâhṇyá-",
+       "thousand days' journey"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nn",
+    "titulo": "Nañ-tatpuruṣa (negative)",
+    "exemplos": [
+     {
+      "valor": "| á·brāhmaṇa | non-Brahmin",
+      "colunas": [
+       "á·brāhmaṇa",
+       "non-Brahmin"
+      ]
+     },
+     {
+      "valor": "| án·aśva | non-horse: not a horse",
+      "colunas": [
+       "án·aśva",
+       "non-horse: not a horse"
+      ]
+     },
+     {
+      "valor": "| á·pati | non-master: not a master",
+      "colunas": [
+       "á·pati",
+       "non-master: not a master"
+      ]
+     },
+     {
+      "valor": "| á·vidyā | non-knowledge: ignorance",
+      "colunas": [
+       "á·vidyā",
+       "non-knowledge: ignorance"
+      ]
+     },
+     {
+      "valor": "| á·kumāra | unyoung: old",
+      "colunas": [
+       "á·kumāra",
+       "unyoung: old"
+      ]
+     },
+     {
+      "valor": "| á·śraddhā | unbelief, non-creed",
+      "colunas": [
+       "á·śraddhā",
+       "unbelief, non-creed"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "up",
+    "titulo": "Upapada-tatpuruṣa",
+    "exemplos": [
+     {
+      "valor": "| sa·yúj | joining together",
+      "colunas": [
+       "sa·yúj",
+       "joining together"
+      ]
+     },
+     {
+      "valor": "| su·kṛ́t | well-doing, a good deed",
+      "colunas": [
+       "su·kṛ́t",
+       "well-doing, a good deed"
+      ]
+     },
+     {
+      "valor": "| kumbha·kāra- | pot-maker",
+      "colunas": [
+       "kumbha·kāra-",
+       "pot-maker"
+      ]
+     },
+     {
+      "valor": "| sva·rā́j | self-ruling: sovereign",
+      "colunas": [
+       "sva·rā́j",
+       "self-ruling: sovereign"
+      ]
+     },
+     {
+      "valor": "| manu·já | Manu-born, born of Manu, man",
+      "colunas": [
+       "manu·já",
+       "Manu-born, born of Manu, man"
+      ]
+     },
+     {
+      "valor": "| svayam·bhū́ | self-existent",
+      "colunas": [
+       "svayam·bhū́",
+       "self-existent"
+      ]
+     },
+     {
+      "valor": "| eka·já | only-born",
+      "colunas": [
+       "eka·já",
+       "only-born"
+      ]
+     },
+     {
+      "valor": "| jala·dá | water-giving: a cloud",
+      "colunas": [
+       "jala·dá",
+       "water-giving: a cloud"
+      ]
+     },
+     {
+      "valor": "| sarva·jñá | all-knowing: an omniscient person",
+      "colunas": [
+       "sarva·jñá",
+       "all-knowing: an omniscient person"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "al",
+    "titulo": "Aluk-tatpuruṣa",
+    "exemplos": [
+     {
+      "valor": "| ojas → ojasā·kṛtá- | done with might | Instrumental",
+      "colunas": [
+       "ojas → ojasā·kṛtá-",
+       "done with might",
+       "Instrumental"
+      ]
+     },
+     {
+      "valor": "| ātman → ātmane·pada- | 'word for self': the reflexive voice | Dative",
+      "colunas": [
+       "ātman → ātmane·pada-",
+       "'word for self': the reflexive voice",
+       "Dative"
+      ]
+     },
+     {
+      "valor": "| dyaus → divas·pati | 'lord of the sky': a name of Indra | Genitive",
+      "colunas": [
+       "dyaus → divas·pati",
+       "'lord of the sky': a name of Indra",
+       "Genitive"
+      ]
+     },
+     {
+      "valor": "| yudh → yudhi·ṣṭhira- | 'firm in battle': a name | Locative",
+      "colunas": [
+       "yudh → yudhi·ṣṭhira-",
+       "'firm in battle': a name",
+       "Locative"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dv",
+    "titulo": "Itaretara-dvandva",
+    "exemplos": [
+     {
+      "valor": "| mitrā́·váruṇau | Mitra and Varuṇa",
+      "colunas": [
+       "mitrā́·váruṇau",
+       "Mitra and Varuṇa"
+      ]
+     },
+     {
+      "valor": "| dyāvā·pṛthivī | heaven and earth",
+      "colunas": [
+       "dyāvā·pṛthivī",
+       "heaven and earth"
+      ]
+     },
+     {
+      "valor": "| vrīhi·yavaú | rice and barley",
+      "colunas": [
+       "vrīhi·yavaú",
+       "rice and barley"
+      ]
+     },
+     {
+      "valor": "| candrādityau | moon and sun",
+      "colunas": [
+       "candrādityau",
+       "moon and sun"
+      ]
+     },
+     {
+      "valor": "| devāsurā́s | the gods and the demons",
+      "colunas": [
+       "devāsurā́s",
+       "the gods and the demons"
+      ]
+     },
+     {
+      "valor": "| hasty·aśvās | elephants and horses",
+      "colunas": [
+       "hasty·aśvās",
+       "elephants and horses"
+      ]
+     },
+     {
+      "valor": "| roga·śoka·parītāpa·bandhana·vyasanāni | disease, pain, grief, bondage and adversity",
+      "colunas": [
+       "roga·śoka·parītāpa·bandhana·vyasanāni",
+       "disease, pain, grief, bondage and adversity"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sd",
+    "titulo": "Samāhāra-dvandva",
+    "exemplos": [
+     {
+      "valor": "| pāṇi·pādam | 'hands and feet' ⇒ limbs, appendages",
+      "colunas": [
+       "pāṇi·pādam",
+       "'hands and feet' ⇒ limbs, appendages"
+      ]
+     },
+     {
+      "valor": "| āhāra·nidrā·bhayam | 'food, sleep and fear' ⇒ vicissitudes, features of life",
+      "colunas": [
+       "āhāra·nidrā·bhayam",
+       "'food, sleep and fear' ⇒ vicissitudes, features of life"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "es",
+    "titulo": "Ekaśeṣa-dvandva",
+    "exemplos": [
+     {
+      "valor": "| pitarau | mātā + pitā | 'mother and father' ⇒ parents",
+      "colunas": [
+       "pitarau",
+       "mātā + pitā",
+       "'mother and father' ⇒ parents"
+      ]
+     },
+     {
+      "valor": "| mṛgāḥ | mṛgaḥ + mṛgā | 'does and bucks' ⇒ deer",
+      "colunas": [
+       "mṛgāḥ",
+       "mṛgaḥ + mṛgā",
+       "'does and bucks' ⇒ deer"
+      ]
+     },
+     {
+      "valor": "| putrāḥ | putrāḥ + duhitaraḥ | 'sons and daughters' ⇒ children",
+      "colunas": [
+       "putrāḥ",
+       "putrāḥ + duhitaraḥ",
+       "'sons and daughters' ⇒ children"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bv",
+    "titulo": "Bahuvrīhi (possessive)",
+    "exemplos": [
+     {
+      "valor": "| mayū́ra·roman- | peacock-plumed",
+      "colunas": [
+       "mayū́ra·roman-",
+       "peacock-plumed"
+      ]
+     },
+     {
+      "valor": "| ugrá·bāhu- | strong-shouldered",
+      "colunas": [
+       "ugrá·bāhu-",
+       "strong-shouldered"
+      ]
+     },
+     {
+      "valor": "| jīvitá·vatsa- | alive-childed: having living children",
+      "colunas": [
+       "jīvitá·vatsa-",
+       "alive-childed: having living children"
+      ]
+     },
+     {
+      "valor": "| mádhu·jihva- | honeytongue, honey-tongued: talking nicely",
+      "colunas": [
+       "mádhu·jihva-",
+       "honeytongue, honey-tongued: talking nicely"
+      ]
+     },
+     {
+      "valor": "| pátra·hasta- | vessel-handed: holding a vessel in the hand",
+      "colunas": [
+       "pátra·hasta-",
+       "vessel-handed: holding a vessel in the hand"
+      ]
+     },
+     {
+      "valor": "| khara-mukha- | donkey-faced",
+      "colunas": [
+       "khara-mukha-",
+       "donkey-faced"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "db",
+    "titulo": "Dvigu-bahuvrīhi",
+    "exemplos": [
+     {
+      "valor": "| éka·cakra- | one-wheeled",
+      "colunas": [
+       "éka·cakra-",
+       "one-wheeled"
+      ]
+     },
+     {
+      "valor": "| éka·pad | one-footed",
+      "colunas": [
+       "éka·pad",
+       "one-footed"
+      ]
+     },
+     {
+      "valor": "| cátur·aṅga- | four-limbed",
+      "colunas": [
+       "cátur·aṅga-",
+       "four-limbed"
+      ]
+     },
+     {
+      "valor": "| saptá·jihva- | seven-tongued",
+      "colunas": [
+       "saptá·jihva-",
+       "seven-tongued"
+      ]
+     },
+     {
+      "valor": "| aṣṭá·putra- | eight-sonned: having eight sons",
+      "colunas": [
+       "aṣṭá·putra-",
+       "eight-sonned: having eight sons"
+      ]
+     },
+     {
+      "valor": "| náva·dvāra- | nine-doored",
+      "colunas": [
+       "náva·dvāra-",
+       "nine-doored"
+      ]
+     },
+     {
+      "valor": "| śatá·dant | hundred-toothed",
+      "colunas": [
+       "śatá·dant",
+       "hundred-toothed"
+      ]
+     },
+     {
+      "valor": "| sahásra·nāman | thousandname: having a thousand names",
+      "colunas": [
+       "sahásra·nāman",
+       "thousandname: having a thousand names"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "av",
+    "titulo": "Avyayībhāva (adverbial)",
+    "exemplos": [
+     {
+      "valor": "| adhy·ātmam | concerning the self",
+      "colunas": [
+       "adhy·ātmam",
+       "concerning the self"
+      ]
+     },
+     {
+      "valor": "| anu·ratham | behind the chariots",
+      "colunas": [
+       "anu·ratham",
+       "behind the chariots"
+      ]
+     },
+     {
+      "valor": "| upa·rājam | near the king; kingside",
+      "colunas": [
+       "upa·rājam",
+       "near the king; kingside"
+      ]
+     },
+     {
+      "valor": "| praty·agni | towards the fire",
+      "colunas": [
+       "praty·agni",
+       "towards the fire"
+      ]
+     },
+     {
+      "valor": "| prati·niśam | every night",
+      "colunas": [
+       "prati·niśam",
+       "every night"
+      ]
+     },
+     {
+      "valor": "| yathā·śakti | per-strength: according to one's ability",
+      "colunas": [
+       "yathā·śakti",
+       "per-strength: according to one's ability"
+      ]
+     },
+     {
+      "valor": "| sa·cakram | simultaneously with the wheel",
+      "colunas": [
+       "sa·cakram",
+       "simultaneously with the wheel"
+      ]
+     },
+     {
+      "valor": "| antar·jalam | inter-water: within the water",
+      "colunas": [
+       "antar·jalam",
+       "inter-water: within the water"
+      ]
+     }
+    ]
+   }
+  ],
+  "bv_pares": [
+   {
+    "valor": "indra·śatrú-, 'Indra's killer' ⇒ índra·śatru-, 'having Indra as killer'",
+    "de": "indra·śatrú-",
+    "de_en": "Indra's killer",
+    "para": "índra·śatru-",
+    "para_en": "having Indra as killer"
+   },
+   {
+    "valor": "bṛhad·ratha-, 'a great chariot' ⇒ bṛhád·ratha-, 'having great chariots'",
+    "de": "bṛhad·ratha-",
+    "de_en": "a great chariot",
+    "para": "bṛhád·ratha-",
+    "para_en": "having great chariots"
+   },
+   {
+    "valor": "sūrya·tejás-, 'sun's brightness' ⇒ sū́rya·tejas-, 'possessing the brightness of the sun'",
+    "de": "sūrya·tejás-",
+    "de_en": "sun's brightness",
+    "para": "sū́rya·tejas-",
+    "para_en": "possessing the brightness of the sun"
+   }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Sanskrit_compound"
  },
  "casos": {
   "funcoes": [
