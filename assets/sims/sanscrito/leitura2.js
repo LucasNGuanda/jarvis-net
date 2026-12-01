@@ -23,7 +23,7 @@
     const UNI = LIDO.flatMap((x) => x.L.filter((t) => t.sols.length === 1 && t.sols[0].partes.length === 1 && t.sols[0].partes[0].leituras.length === 1).map((t) => ({ v: x.v, t: t.t, o: t.sols[0].partes[0].leituras[0] })));
     const porClasse = (cl) => UNI.filter((u) => u.o.classe === cl), SUB = porClasse("substantivo").concat(porClasse("pronome")), VB = porClasse("verbo"), IND = porClasse("indeclinável").filter((u) => u.o.pt);
     const CORT = LIDO.flatMap((x) => x.L.filter((t) => t.sols.length && t.sols[0].partes.length > 1).map((t) => ({ v: x.v, t: t.t, sols: t.sols })));
-    const figV = (v, k = 0) => cart(v.sa[k] || v.sa[0], curto(v.iast[k] || v.iast[0], 70), { f: 30 }), linha1 = (v) => v.iast.join(" / ");
+    const figV = (v, k = 0) => { const s = v.sa[k] || v.sa[0]; return cart(s, curto(v.iast[k] || v.iast[0], 70), { f: Math.max(16, Math.min(30, Math.floor(1150 / s.length))) }); }, linha1 = (v) => v.iast.join(" / ");
     const cobertura = LIDO.reduce((a, x) => ({ lidos: a.lidos + x.L.filter((t) => t.sols.length).length, total: a.total + x.L.length }), { lidos: 0, total: 0 });
     const seg = (arr, f) => (arr.length ? arr : f);
     const todasCasas = [...new Set(SUB.map((u) => u.o.casa))], lemas = [...new Set(UNI.map((u) => u.o.lema))];
