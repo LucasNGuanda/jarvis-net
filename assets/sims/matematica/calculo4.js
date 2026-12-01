@@ -39,4 +39,35 @@
     el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => poe({ serie: +b.dataset.s })));
     q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value })); q("[data-v=par]").addEventListener("input", (ev) => poe({ par: ev.target.value }));
     SIM.c4Series._ult = { poe, est }; desenha(); };
+
+  /* ---------- CIV02: séries de Fourier ---------- */
+  const PI = Math.PI, per = (x) => { let t = (x + PI) % (2 * PI); if (t < 0) t += 2 * PI; return t - PI; };
+  /* ondas de período 2π: f em (−π; π), coeficientes exatos a0/2, a_n e b_n, e os trechos contínuos (para desenhar sem ligar os saltos) */
+  C4.ONDAS = [
+    { id: "quadrada", tx: "onda quadrada", f: (x) => (per(x) > 0 ? 1 : -1), m: 0, a: () => 0, b: (n) => (n % 2 ? 4 / (n * PI) : 0), cortes: [-PI, 0, PI], ftx: "f(x) = 1 para 0 < x < π e −1 para −π < x < 0" },
+    { id: "serra", tx: "dente de serra", f: (x) => per(x), m: 0, a: () => 0, b: (n) => (2 * (n % 2 ? 1 : -1)) / n, cortes: [-PI, PI], ftx: "f(x) = x para −π < x < π" },
+    { id: "triangular", tx: "onda triangular", f: (x) => Math.abs(per(x)), m: PI / 2, a: (n) => (n % 2 ? -4 / (PI * n * n) : 0), b: () => 0, cortes: [-PI, PI], ftx: "f(x) = |x| para −π < x < π" },
+    { id: "parábola", tx: "arcos de parábola", f: (x) => per(x) ** 2, m: PI ** 2 / 3, a: (n) => (4 * (n % 2 ? -1 : 1)) / (n * n), b: () => 0, cortes: [-PI, PI], ftx: "f(x) = x² para −π < x < π" },
+    { id: "retificada", tx: "seno retificado", f: (x) => Math.abs(Math.sin(x)), m: 2 / PI, a: (n) => (n % 2 ? 0 : -4 / (PI * (n * n - 1))), b: () => 0, cortes: [-PI, PI], ftx: "f(x) = |sen x|" },
+  ];
+  /* soma parcial com N harmônicos */
+  C4.fourier = (o, N) => (x) => { let s = o.m; for (let n = 1; n <= N; n++) s += o.a(n) * Math.cos(n * x) + o.b(n) * Math.sin(n * x); return s; };
+  /* coeficiente numérico (Simpson em cada trecho contínuo): tipo "a" ou "b"; n = 0 em "a" dá a0/2 */
+  C4.coef = (o, tipo, n) => { let s = 0; for (let i = 0; i + 1 < o.cortes.length; i++) { const u = o.cortes[i], v = o.cortes[i + 1], e = 1e-12; s += C4.simpson((x) => o.f(Math.min(v - e, Math.max(u + e, x))) * (tipo === "a" ? Math.cos(n * x) : Math.sin(n * x)), u, v, 2000); } return tipo === "a" && n === 0 ? s / (2 * PI) : s / PI; };
+  C4.simpson = (f, a, b, n = 400) => { if (n % 2) n++; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return (s * h) / 3; };
+
+  /* nome: "Série de Fourier: montar uma onda somando senos e cossenos" · matéria: Matemática · tema: CIV02 */
+  SIM.c4Fourier = (el, F) => { const O = C4.ONDAS; let io = 0, N = 3;
+    const q = C4.monta(el, `<div class="bts">onda: ${C4.bts("o", O.map((o) => o.tx), 0)}</div><div class="bts">${C4.sl("N", "número de harmônicos N", 1, 40, 3, 1)}</div>`);
+    const est = () => { const o = O[io], S = C4.fourier(o, N), M = 4000; let e2 = 0, pico = -1e9; for (let i = 0; i < M; i++) { const x = -PI + ((i + 0.5) * 2 * PI) / M, d = S(x) - o.f(x); e2 += d * d; pico = Math.max(pico, S(x)); } const cs = []; for (let n = 1; n <= 5; n++) cs.push([o.a(n), o.b(n)]); return { onda: o.id, N, media: o.m, coefs: cs, erro: Math.sqrt(e2 / M), pico, S }; };
+    const desenha = () => { const o = O[io], e = est(), fs = []; for (let k = -1; k <= 1; k++) for (let i = 0; i + 1 < o.cortes.length; i++) fs.push({ f: o.f, dom: [o.cortes[i] + 2 * PI * k + 1e-6, o.cortes[i + 1] + 2 * PI * k - 1e-6], cor: "var(--ink3)" });
+      const fx = C4.faixa([o.f(1), o.f(-1), o.f(3.1), o.f(0.01), o.f(-0.01), e.pico]);
+      q("[data-v=N]").value = String(N); q("[data-r=N]").textContent = String(N);
+      q("[data-v=pal]").innerHTML = A.plano({ x: [-9.6, 9.6], y: fx.y, h: 290, px: 2, py: fx.py, fs: fs.concat([{ f: e.S, n: 600 }]) });
+      const ct = (v) => (Math.abs(v) < 5e-10 ? "0" : nt(v, 4));
+      q("[data-v=lt]").innerHTML = vis("valor médio a₀/2", ct(e.media)) + e.coefs.slice(0, 4).map((c, i) => vis(`a${"₁₂₃₄"[i]} e b${"₁₂₃₄"[i]}`, `${ct(c[0])} e ${ct(c[1])}`)).join("") + vis("erro médio (raiz da média dos quadrados)", nt(e.erro, 4));
+      q("[data-v=st]").innerHTML = `Em cinza, a ${o.tx}: ${o.ftx}, repetida com período 2π. Em cor, a soma do valor médio com os ${N} primeiros <b>harmônicos</b>: senos e cossenos de frequências 1, 2, 3, ... vezes a fundamental, cada um com o seu coeficiente. Aumente N: a soma se molda à onda${o.cortes.length > 2 || o.id === "serra" ? ", menos nos <b>saltos</b>: ali ela passa pelo valor médio dos dois lados, e ao lado do salto sobra um pico que não diminui, só fica mais estreito" : ""}. ${o.b(1) === 0 && o.b(2) === 0 ? "Esta onda é <b>par</b> (simétrica em relação ao eixo y): só tem cossenos, todos os b são zero." : "Esta onda é <b>ímpar</b> (simétrica em relação à origem): só tem senos, todos os a são zero."} Os coeficientes ${o.id === "quadrada" || o.id === "serra" ? "caem como 1/n: convergência lenta, por causa dos saltos" : "caem como 1/n²: convergência rápida, porque a onda não tem saltos"}.`; };
+    const poe = (o) => { if (o.onda !== undefined) io = typeof o.onda === "number" ? o.onda : O.findIndex((w) => w.id === o.onda); if (o.N !== undefined) N = Math.max(1, Math.min(40, Math.round(+o.N))); C4.marca(el, "o", io); desenha(); };
+    el.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => poe({ onda: +b.dataset.o }))); q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value }));
+    SIM.c4Fourier._ult = { poe, est }; desenha(); };
 })();

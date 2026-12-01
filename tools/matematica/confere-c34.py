@@ -537,4 +537,45 @@ def _civ01():
     okk("CIV01 chefão (e): a integral de 1/(x ln x) de 2 a X é ln(ln X) − ln(ln 2), que cresce sem limite (X = 10, 10⁴, 10⁸)", all(abs(simpson(lambda u: 1 / u, log(2), log(X), 4000) - (log(log(X)) - log(log(2)))) < 1e-6 for X in (10, 10 ** 4, 10 ** 8)) and log(log(10 ** 8)) > log(log(10 ** 4)) > log(log(10)))
 _civ01()
 
+# ---------- CIV02 ----------
+def _civ02():
+    def integ(g, a=-pi, b=pi, n=4000): return simpson(g, a, b, n)
+    def coef(trechos, trig, k):
+        """(1/π)·∫ f·trig(kx) em (−π; π), por Simpson em cada trecho contínuo [(f, a, b)]"""
+        return sum(integ(lambda x: f(x) * trig(k * x), a, b) for f, a, b in trechos) / pi
+    quad = lambda h: [(lambda x: -h, -pi, 0), (lambda x: h, 0, pi)]
+    okk("CIV02 Teorema 1: ortogonalidade em todos os pares de 1 a 6 (sen·sen, cos·cos: 0 ou π; sen·cos: 0)", all(abs(integ(lambda x: sin(m * x) * sin(n * x)) - (pi if m == n else 0)) < 1e-9 and abs(integ(lambda x: cos(m * x) * cos(n * x)) - (pi if m == n else 0)) < 1e-9 and abs(integ(lambda x: sin(m * x) * cos(n * x))) < 1e-9 for m in range(1, 7) for n in range(1, 7)))
+    f8 = lambda x: 3 + 2 * cos(2 * x) - 5 * sin(3 * x)
+    okk("CIV02 Teorema 2 / ex. 8: de 3 + 2cos 2x − 5sen 3x as integrais pescam b₃ = −5, a₂ = 2, média 3, e zero no resto", abs(integ(lambda x: f8(x) * sin(3 * x)) / pi + 5) < 1e-9 and abs(integ(lambda x: f8(x) * cos(2 * x)) / pi - 2) < 1e-9 and abs(integ(f8) / (2 * pi) - 3) < 1e-9 and all(abs(integ(lambda x: f8(x) * sin(k * x)) / pi) < 1e-9 for k in (1, 2, 4, 5)))
+    for h in [1, 2, 3, 6]:
+        okk(f"CIV02 onda quadrada de altura {h}: b_n = {4 * h}/(nπ) para n ímpar e 0 para n par (n até 9); a_n = 0", all(abs(coef(quad(h), sin, k) - (4 * h / (k * pi) if k % 2 else 0)) < 1e-9 and abs(coef(quad(h), cos, k)) < 1e-9 for k in range(1, 10)))
+    okk("CIV02 Teorema 3: quadrada: b₁ = 1,273; b₃ = 0,424; b₅ = 0,255; triangular: a₁ = −1,273; a₃ = −0,141; a₅ = −0,051", all(abs(4 / (k * pi) - v) < 6e-4 for k, v in [(1, 1.273), (3, 0.424), (5, 0.255)]) and all(abs(-4 / (pi * k * k) - v) < 6e-4 for k, v in [(1, -1.273), (3, -0.141), (5, -0.051)]))
+    for c in [1, 2, 3, 5]:
+        okk(f"CIV02 f = {c}x: b_n = {2 * c}(−1)^(n+1)/n (n até 8), sem cossenos", all(abs(coef([(lambda x: c * x, -pi, pi)], sin, k) - 2 * c * (-1) ** (k + 1) / k) < 1e-9 and abs(coef([(lambda x: c * x, -pi, pi)], cos, k)) < 1e-9 for k in range(1, 9)))
+        okk(f"CIV02 f = {c}x²: média {c}π²/3 e a_n = {4 * c}(−1)^n/n² (n até 8), sem senos", abs(integ(lambda x: c * x * x) / (2 * pi) - c * pi ** 2 / 3) < 1e-9 and all(abs(coef([(lambda x: c * x * x, -pi, pi)], cos, k) - 4 * c * (-1) ** k / k ** 2) < 1e-8 and abs(coef([(lambda x: c * x * x, -pi, pi)], sin, k)) < 1e-9 for k in range(1, 9)))
+        tri = [(lambda x: -c * x, -pi, 0), (lambda x: c * x, 0, pi)]
+        okk(f"CIV02 f = {c}|x|: média {c}π/2, a_n = −{4 * c}/(πn²) para n ímpar e 0 para n par", abs(sum(integ(f, a, b) for f, a, b in tri) / (2 * pi) - c * pi / 2) < 1e-9 and all(abs(coef(tri, cos, k) - (-4 * c / (pi * k * k) if k % 2 else 0)) < 1e-9 for k in range(1, 9)))
+    ret = [(lambda x: -sin(x), -pi, 0), (lambda x: sin(x), 0, pi)]
+    okk("CIV02 seno retificado: média 2/π; a_n = −4/(π(n² − 1)) para n par e 0 para n ímpar", abs(sum(integ(f, a, b) for f, a, b in ret) / (2 * pi) - 2 / pi) < 1e-9 and all(abs(coef(ret, cos, k) - (0 if k % 2 else -4 / (pi * (k * k - 1)))) < 1e-9 for k in range(1, 9)))
+    okk("CIV02 exemplo 2 (passo ii): ∫₀^π x sen(nx) dx = −π cos(nπ)/n; exemplo 3: ∫₀^π x² cos(nx) dx = 2π cos(nπ)/n²; ex. 13: ∫₀^π x cos(nx) dx = (cos(nπ) − 1)/n²", all(abs(integ(lambda x: x * sin(k * x), 0, pi) + pi * cos(k * pi) / k) < 1e-9 and abs(integ(lambda x: x * x * cos(k * x), 0, pi) - 2 * pi * cos(k * pi) / k ** 2) < 1e-9 and abs(integ(lambda x: x * cos(k * x), 0, pi) - (cos(k * pi) - 1) / k ** 2) < 1e-9 for k in range(1, 7)))
+    # somas famosas
+    okk("CIV02 somas: 1 − 1/3 + 1/5 − … = π/4; Σ1/n² = π²/6; ímpares: π²/8; pares: π²/24", abs(sum((-1) ** n / (2 * n + 1) for n in range(10 ** 6)) - pi / 4) < 1e-6 and abs(sum(1 / n ** 2 for n in range(10 ** 6, 0, -1)) - pi ** 2 / 6) < 1.1e-6 and abs(sum(1 / (2 * n + 1) ** 2 for n in range(10 ** 6, -1, -1)) - pi ** 2 / 8) < 1e-6 and abs(pi ** 2 / 8 + pi ** 2 / 24 - pi ** 2 / 6) < 1e-12)
+    # valor da série em pontos: serra em π/2, x² em π, |x| em 0, salto da quadrada
+    def S(m, a, b, N, x): return m + sum(a(k) * cos(k * x) + b(k) * sin(k * x) for k in range(1, N + 1))
+    z = lambda k: 0
+    okk("CIV02 a série do dente de serra em π/2 tende a π/2; a de x² em π tende a π²; a de |x| em 0 tende a 0; a da onda quadrada em 0 vale 0", abs(S(0, z, lambda k: 2 * (-1) ** (k + 1) / k, 20001, pi / 2) - pi / 2) < 1e-3 and abs(S(pi ** 2 / 3, lambda k: 4 * (-1) ** k / k ** 2, z, 20000, pi) - pi ** 2) < 1e-3 and abs(S(pi / 2, lambda k: -4 / (pi * k * k) if k % 2 else 0, z, 20001, 0)) < 1e-3 and S(0, z, lambda k: 4 / (k * pi) if k % 2 else 0, 99, 0) == 0)
+    # Gibbs
+    pico = max(S(0, z, lambda k: 4 / (k * pi) if k % 2 else 0, 199, 0.001 * i) for i in range(1, 60))
+    okk("CIV02 Teorema 3: junto do salto da onda quadrada (salto 2), a soma com 199 harmônicos chega a cerca de 1,18: passa do patamar em cerca de 9% do salto", abs((pico - 1) / 2 - 0.0895) < 0.002)
+    # Parseval
+    okk("CIV02 Teorema 4 / ex. 11: ∫(3 sen x + 4 cos 2x)² = 25π; Parseval para f = x: (1/π)∫x² = 2π²/3 = Σ4/n²", abs(integ(lambda x: (3 * sin(x) + 4 * cos(2 * x)) ** 2) - 25 * pi) < 1e-9 and abs(integ(lambda x: x * x) / pi - 2 * pi ** 2 / 3) < 1e-9 and abs(sum(4 / n ** 2 for n in range(10 ** 6, 0, -1)) - 2 * pi ** 2 / 3) < 5e-6)
+    for M, v in [(1, 0.8106), (3, 0.9006), (5, 0.9331)]:
+        okk(f"CIV02 ex. 15: fração da energia da onda quadrada até n = {M}: {v}; total Σb_n² = 2", abs(sum((4 / (n * pi)) ** 2 for n in range(1, M + 1, 2)) / 2 - v) < 6e-5 and abs(sum((4 / (n * pi)) ** 2 for n in range(1, 2 * 10 ** 6, 2)) - 2) < 1e-6)
+    okk("CIV02 ex. 1: ∫(a sen nx)² = a²π (a = 3, n = 2; a = 6, n = 5)", abs(integ(lambda x: (3 * sin(2 * x)) ** 2) - 9 * pi) < 1e-9 and abs(integ(lambda x: (6 * sin(5 * x)) ** 2) - 36 * pi) < 1e-9)
+    from math import gcd
+    for a, b in [(6, 4), (3, 5), (8, 12), (4, 4)]:
+        T = 2 * pi / gcd(a, b); f = lambda x: sin(a * x) + cos(b * x)
+        okk(f"CIV02 ex. 10: sen({a}x) + cos({b}x) tem período 2π/{gcd(a, b)} e nenhum período 2π/k com k maior (k até 40)", all(abs(f(x + T) - f(x)) < 1e-9 for x in (0.1, 0.7, 2.3)) and not any(all(abs(f(x + 2 * pi / k) - f(x)) < 1e-9 for x in (0.1, 0.7, 2.3, 3.9)) for k in range(gcd(a, b) + 1, 41)))
+_civ02()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
