@@ -176,6 +176,60 @@ for f in sorted(glob.glob(os.path.join(P, "decl", "*.html"))):
                 t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
                 if t: defs.append(t[:220])
     if tabelas: declin[w] = {"tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de declinação)", "url": "https://en.wiktionary.org/wiki/" + w}
+# ---- conjugações: Wiktionary (en), verbete renderizado de cada verbo (pasta verb/), tabelas "inflection-table-sa" da seção Sanskrit.
+# Cada forma traz, na classe, a pessoa, o número, o tempo, a voz e o modo ("3|s|pres|act|ind") e a leitura.
+conj = {}
+for f in sorted(glob.glob(os.path.join(P, "verb", "*.html"))):
+    w = os.path.basename(f)[:-5]; pagina = open(f, encoding="utf-8").read()
+    msec = re.search(r'<h2 id="Sanskrit">.*?(?=<h2 id="|\Z)', pagina, re.S)
+    if not msec: continue
+    sec = msec.group(0); tabelas = []
+    cab = [re.sub(r"\s+", " ", _txt(h)) for h in re.findall(r'<span class="headword-line">(.*?)</p>', sec, re.S)]
+    mtipo = re.search(r'type <abbr title="([^"]+)">(\w+)</abbr>', sec); mraiz = re.search(r'<i>root</i> <b class="Deva" lang="sa">(.*?)</b>', sec, re.S); mcl = re.search(r"<i>class (\d+),", sec)
+    for mt in re.finditer(r'<table class="inflection-table inflection-table-sa">(.*?)</table>(?=(.{0,1500}))', sec, re.S):
+        corpo, depois = mt.group(1), mt.group(2)
+        cap = re.search(r'<caption class="inflection-table-title">(.*?)</caption>', corpo, re.S)
+        if not cap: continue
+        titulo = re.sub(r"\s+", " ", _txt(cap.group(1)))
+        if "declension" in titulo: continue
+        nota = re.search(r'<div class="inflection-table-notes">(.*?)</div>', depois, re.S)
+        formas = []
+        for mf in re.finditer(r'<span class="Deva form-of lang-sa ([^"]*?)-form-of transliteration-(\S+) origin-[^"]*" lang="sa">(.*?)</span>(<sup[^>]*>(\d+)</sup>)?', corpo, re.S):
+            formas.append({"dev": _txt(mf.group(3)), "leitura": _html.unescape(mf.group(2)), "marcas": _html.unescape(mf.group(1)), "nota": mf.group(5)})
+        tabelas.append({"titulo": titulo, "formas": formas, "notas": re.sub(r"\s+", " ", _txt(nota.group(1))) if nota else None})
+    defs = []
+    for ol in re.findall(r"<ol>(.*?)</ol>", sec, re.S):
+        for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", ol, re.S):
+            t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
+            if t: defs.append(t[:220])
+    if tabelas: conj[w] = {"classe": int(mcl.group(1)) if mcl else None, "tipo": {"sigla": mtipo.group(2), "titulo": mtipo.group(1)} if mtipo else None, "raiz": _txt(mraiz.group(1)) if mraiz else None, "cabeca": cab[:3], "tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de conjugação)", "url": "https://en.wiktionary.org/wiki/" + w}
+# ---- verbos: Wikipedia (en), "Sanskrit verbs" (frases de regra, tabela das dez classes, terminações, conjugação-modelo de bhū e de kṛ) ----
+U_VB = "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+verbos_wp = {"frases": {}, "classes": [], "terminacoes": [], "modelos": {}}
+arq_vb = os.path.join(P, "html", "wp_Sanskrit_verbs.txt")
+if os.path.exists(arq_vb):
+    vb = [l.strip() for l in open(arq_vb, encoding="utf-8").read().split("\n")]
+    FR_VB = (("basico", "Verb conjugation in Sanskrit involves the interplay of five"), ("var_num", "| 1 | 3 numbers"), ("var_pes", "| 2 | 3 persons"), ("var_voz", "| 3 | 3 voices"), ("var_modo", "| 4 | 4 moods"), ("var_tempo", "| 5 | 6 tenses"),
+        ("raiz", "The starting point for the morphological analysis of the Sanskrit verb is the root"), ("raizes_n", "There are about 2000 roots enumerated"), ("tema", "Before the final endings"), ("sem_trat", "The personal endings are directly affixed to the root"),
+        ("vogal_tem", "A theme vowel is suffixed before any personal endings"), ("sufixos", "Sanskrit also inherits other suffixes"), ("infixo", "Another treatment also from Proto-Indo-European is inserting an exponent"), ("acento_regra", "The general rule for variable-accent verbs"),
+        ("redup", "The root might be subject to reduplication"), ("aumento", "Roots are prefixed with an á-"), ("voz", "Sanskrit has in the present inherited two sets of personal endings"), ("voz_sentido", "Originally the active voice suggested action carried out for someone else"),
+        ("term_intro", "Conjugational endings in Sanskrit convey person, number, and voice"), ("term_uso", "Primary endings are used with present indicative and future forms"), ("classes", "Based on the treatment they undergo to form the stem"), ("classes_ordem", "No discoverable grammatical principle"),
+        ("sistema_pres", "The present system includes the present tense"), ("tematicas", "All thematic classes have invariant stems"), ("pres_term", "The present indicative takes primary endings"), ("impf", "The imperfect takes the augment and secondary endings"),
+        ("opt_tem", "The present optative takes the suffix -e"), ("imp", "The imperative has its own set of special endings"), ("atem_pres", "The present indicative used the strong stem in the singular"), ("atem_impf", "The imperfect uses the two stems in the same way"),
+        ("atem_opt", "The optative takes the suffix -yā́- in the active"), ("atem_imp", "The imperative uses the strong stem in all of the 1st person forms"), ("atem_imp2", "The 2nd person active may have no ending"), ("partes", "It is difficult to generalize how many principal parts"), ("parasmai", "↑ parasmaipada"), ("atmane", "↑ atmanepada"))
+    for chave, comeco in FR_VB:
+        try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:900], "url": U_VB}
+        except Exception: pass
+    for l in vb:
+        if re.match(r"^\| √[^|]+\| \|", l): verbos_wp["classes"].append({"valor": l, "url": U_VB})
+        if re.match(r"^\| (Primary|Secondary|Perfect|Imperative) \| 3 \|", l) or re.match(r"^\| [12] \| -", l): verbos_wp["terminacoes"].append({"valor": l, "url": U_VB})
+    # as tabelas-modelo: as três linhas (3rd, 2nd, 1st) depois de cada frase de regra
+    for chave, comeco in (("pres_tem", "The present indicative takes primary endings"), ("impf_tem", "The imperfect takes the augment and secondary endings"), ("opt_tem", "The present optative takes the suffix -e"), ("imp_tem", "The imperative has its own set of special endings"),
+                          ("pres_atem", "The alternate forms for class 3"), ("impf_atem", "The imperfect uses the two stems in the same way"), ("opt_atem", "The optative takes the suffix -yā́- in the active"), ("imp_atem", "The 2nd person active may have no ending")):
+        i0 = next((i for i, l in enumerate(vb) if l.startswith(comeco)), None)
+        if i0 is None: continue
+        linhas = [l for l in vb[i0 + 1:i0 + 8] if re.match(r"^\| (3rd|2nd|1st) \|", l)]
+        verbos_wp["modelos"][chave] = {"valor": linhas, "url": U_VB}
 # ---- os oito casos: Wikipedia (en), "Sanskrit nominals" (funções, kārakas, terminações básicas) ----
 U_NOM = "https://en.wikipedia.org/wiki/Sanskrit_nominals"
 casos_wp = {"funcoes": [], "karakas": [], "terminacoes": [], "frases": {}}
@@ -219,9 +273,11 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
+print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
+print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))
 print(len(sandhi_v["exemplos"]), "exemplos de sandhi de vogal; regras:", " ".join(sandhi_v["regras"]))

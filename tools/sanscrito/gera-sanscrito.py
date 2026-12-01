@@ -485,12 +485,90 @@ _wp = D["casos"]["frases"]
 if "pron_encl" not in _wp or "enclitic" not in _wp["pron_encl"]["valor"]: erros.append("pronomes: a frase da Wikipedia sobre as formas enclíticas não foi achada")
 for _k in ("pron_3", "pron_sa", "pron_etad", "pron_idam", "pron_kim", "pron_sarva"):
     if _k not in _wp: erros.append(f"pronomes: falta a frase {_k} da Wikipedia")
+# ---- verbos (SG09 em diante): tabelas de conjugação dos verbetes do Wiktionary. [página (3ª do singular do presente), palavra em inglês que tem de estar numa definição, tradução]
+VB_PT = [
+ ("भवति", "become", "tornar-se, ser"), ("गच्छति", "go", "ir"), ("पश्यति", "see", "ver"), ("वदति", "speak", "falar, dizer"), ("तिष्ठति", "stand", "ficar de pé, permanecer"), ("पिबति", "drink", "beber"), ("नयति", "lead", "conduzir, levar"), ("वसति", "dwell", "morar"),
+ ("भाषते", "speak", "falar"), ("लभते", "obtain", "obter"), ("मन्यते", "think", "pensar, julgar"),
+ ("दीव्यति", "play", "jogar (dados)"), ("तुदति", "strike", "bater, golpear"), ("चोरयति", "steal", "roubar"),
+ ("अत्ति", "eat", "comer"), ("अस्ति", "be", "ser, estar, existir"), ("जुहोति", "sacrifice", "oferecer em sacrifício"), ("ददाति", "give", "dar"), ("सुनोति", "press", "espremer (o soma)"), ("शृणोति", "hear", "ouvir"),
+ ("रुणद्धि", "obstruct", "obstruir, deter"), ("तनोति", "extend", "estender"), ("करोति", "do", "fazer"), ("क्रीणाति", "buy", "comprar"), ("जानाति", "know", "saber, conhecer"),
+]
+TEMPO_M = {("pres", "ind"): "pres", ("pres", "imp"): "imp", ("pres", "opt"): "opt", ("impf", "ind"): "impf"}
+TIPO_OK = {"P": "active", "A": "middle", "U": "both"}
+VERB = []; verbos_faltam = []
+for w, chave, pt in VB_PT:
+    dd = D.get("conjugacoes", {}).get(w)
+    if not dd: verbos_faltam.append(w); continue   # verbete ainda não baixado: fica de fora
+    if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"verbo: {w}: '{chave}' não está nas definições da fonte"); continue
+    if not dd["classe"] or not dd["tipo"] or not dd["raiz"]: erros.append(f"verbo: {w}: falta classe, tipo ou raiz no cabeçalho ({dd['cabeca'][:1]})"); continue
+    if dd["tipo"]["sigla"] not in TIPO_OK: erros.append(f"verbo: {w}: tipo desconhecido {dd['tipo']}"); continue
+    o = {"d": w, "iast": iast(w), "raiz": {"d": dd["raiz"], "iast": iast("".join(ch for ch in dd["raiz"] if ch not in VED))}, "classe": dd["classe"], "tipo": dd["tipo"]["sigla"], "tipoEn": dd["tipo"]["titulo"], "pt": pt, "t": {}, "part": {}}
+    for t in dd["tabelas"]:
+        marcas = le_notas(t["notas"])
+        for f in t["formas"]:
+            m = f["marcas"].split("|"); d = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"]); med_tot += 1
+            if iast(d) == lido: med_ok += 1
+            else: erros.append(f"verbo: {w} {f['marcas']}: regra {iast(d)}, fonte {lido}")
+            if len(m) == 3 and m[2] == "part": o["part"].setdefault(m[1], []).append({"d": d, "iast": lido}); continue
+            if len(m) != 5 or (m[2], m[4]) not in TEMPO_M: continue   # subjuntivo e injuntivo (védicos) ficam de fora
+            if m[3] == "pass":   # da passiva guarda-se só a 3ª do singular do presente (o resto fica na fonte, para não pesar o site)
+                if m[0] == "3" and m[1] == "s" and (m[2], m[4]) == ("pres", "ind") and not f["nota"]: o["pass3"] = {"d": d, "iast": lido}
+                continue
+            if f["nota"] and f["nota"] not in marcas: erros.append(f"verbo: {w} {f['marcas']}: forma com índice {f['nota']} sem nota na tabela")
+            cel = o["t"].setdefault(TEMPO_M[(m[2], m[4])], {}).setdefault(m[3], {}).setdefault(m[0], [[], [], []])["sdp".index(m[1])]
+            cel.append({"d": d, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d, "iast": lido})
+    for tk, vz in o["t"].items():
+        for v, ps in vz.items():
+            for pe in "321":
+                if pe not in ps or any(not c for c in ps[pe]): erros.append(f"verbo: {w}: {tk} {v} pessoa {pe} incompleta")
+                else:
+                    for c in ps[pe]:
+                        if not [x for x in c if not x.get("ved")]:
+                            for x in c: x.pop("ved", None)
+    if "pres" not in o["t"]: erros.append(f"verbo: {w}: sem tabela do presente"); continue
+    voz0 = "mid" if o["tipo"] == "A" else "act"
+    if o["t"]["pres"].get(voz0, {}).get("3", [[{}]])[0][0].get("iast") != o["iast"]: erros.append(f"verbo: {w}: a 3ª do singular da tabela não é a forma de citação")
+    VERB.append(o)
+# a tabela das dez classes da Wikipedia tem de bater com a classe que o dicionário dá aos verbos-modelo
+ORD = {"First": 1, "Second": 2, "Third": 3, "Fourth": 4, "Fifth": 5, "Sixth": 6, "Seventh": 7, "Eighth": 8, "Ninth": 9, "Tenth": 10}
+CLASSES = []
+for x in D.get("verbos", {}).get("classes", []):
+    c = [y.strip() for y in x["valor"].strip("|").split("|")]
+    if len(c) < 6 or c[4] not in ORD: erros.append(f"classes: linha inesperada {x['valor'][:60]}"); continue
+    amostra = sem_acento(c[5].split(" ")[0].replace("·", ""))
+    CLASSES.append({"n": ORD[c[4]], "raiz": sem_acento(c[0].replace("√", "").rstrip("-")), "trat": c[2], "tema": c[3], "amostra": c[5], "obs": c[6] if len(c) > 6 else "", "tematica": ORD[c[4]] in (1, 4, 6, 10)})
+    v = [o for o in VERB if o["iast"] == amostra]
+    if v and v[0]["classe"] != ORD[c[4]]: erros.append(f"classes: {amostra} é classe {ORD[c[4]]} na Wikipedia e {v[0]['classe']} no dicionário")
+if len(CLASSES) != 10 or sorted(c["n"] for c in CLASSES) != list(range(1, 11)): erros.append(f"classes: esperava as dez classes, achei {sorted(c['n'] for c in CLASSES)}")
+CLASSES.sort(key=lambda c: c["n"])
+# a conjugação-modelo de bhū da Wikipedia (bháv·a·ti ...) tem de ser a do dicionário (s final = ḥ antes de pausa)
+def wp_forma(t): return re.sub(r"s$", "ḥ", sem_acento(t.replace("·", "").replace(".", "")))
+MODELO_WP = {}; MODELO_RAW = {}
+for chave, tk in (("pres_tem", "pres"), ("impf_tem", "impf"), ("opt_tem", "opt"), ("imp_tem", "imp")):
+    linhas = D.get("verbos", {}).get("modelos", {}).get(chave, {}).get("valor", [])
+    if len(linhas) != 3: erros.append(f"verbos: modelo {chave} da Wikipedia incompleto"); continue
+    MODELO_WP[tk] = {"act": {}, "mid": {}}
+    for l in linhas:
+        c = [y.strip() for y in l.strip("|").split("|")]; pe = c[0][0]
+        MODELO_WP[tk]["act"][pe] = [wp_forma(x).replace("ē", "e") for x in (c[1], c[2], c[3])]; MODELO_WP[tk]["mid"][pe] = [wp_forma(x).replace("ē", "e") for x in (c[4], c[5], c[6])]
+        MODELO_RAW.setdefault(tk, {"act": {}, "mid": {}}); MODELO_RAW[tk]["act"][pe] = [c[1], c[2], c[3]]; MODELO_RAW[tk]["mid"][pe] = [c[4], c[5], c[6]]
+bh = [o for o in VERB if o["iast"] == "bhavati"]; mw_ok = mw_tot = 0; mw_dif = []
+if bh:
+    for tk, vz in MODELO_WP.items():
+        for v, ps in vz.items():
+            for pe, cols in ps.items():
+                for k, t in enumerate(cols):
+                    mw_tot += 1; dic = [x["iast"] for x in bh[0]["t"][tk][v][pe][k]]
+                    if t in dic: mw_ok += 1
+                    else: mw_dif.append(f"{tk} {v} {pe}{'sdp'[k]}: Wikipedia {t}, dicionário {'/'.join(dic)}")
+VB_NOTAS = {"vb_" + k: v["valor"] for k, v in D.get("verbos", {}).get("frases", {}).items()}
+TERM_WP = [x["valor"] for x in D.get("verbos", {}).get("terminacoes", [])]
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
-         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
@@ -499,6 +577,8 @@ sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "
 print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
+print(f"verbos: {len(VERB)} ({', '.join(x['iast'] + ' ' + str(x['classe']) + x['tipo'] for x in VERB)}); ainda não baixados: {' '.join(verbos_faltam) or 'nenhum'}")
+print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", mw_dif[:6])
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
