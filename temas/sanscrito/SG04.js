@@ -10,7 +10,7 @@
 F.registrar("sanscrito/SG04", {
   retoma: ["SG01", "SG03"],
   html(F) {
-    const R = String.raw, SA = SIM.SA, Z = SIM.sa, CS = SA.CASOS, DL = SA.DECL, esc = F.escolha, dv = Z.dv, NUM = Z.NUM;
+    const R = String.raw, SA = SIM.SA, Z = SIM.sa, CS = SA.CASOS, DL = SA.DECL.filter((x) => x.tema === "a"), LEMAS = DL.map((x) => x.iast), esc = F.escolha, dv = Z.dv, NUM = Z.NUM;
     const pg = (arr, p, i = 0) => (p ? arr[i % arr.length] : esc(arr)), cart = (t, s, o) => Z.cartao(t, s, D, o), ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const deva = Z.lema("deva"), MASC = DL.filter((x) => x.gen === "m"), NEU = DL.filter((x) => x.gen === "n");
     const f1 = (L, c, ni) => Z.forma(L, c, ni)[0], fm = (L, c, ni) => { const f = f1(L, c, ni); return `${dv(f.d)} <b>${f.iast}</b>`; };
@@ -19,7 +19,7 @@ F.registrar("sanscrito/SG04", {
     /* figura: a linha de um caso (ou de vários), com casas escondidas */
     const figLinha = (L, casos, oculta) => Z.casas(casos.flatMap((c) => [0, 1, 2].map((k) => (oculta && oculta.includes(c + k) ? "?" : f1(L, c, k).d))), D, { leit: casos.flatMap((c) => [0, 1, 2].map((k) => `${Z.caso(c).pt.slice(0, 3)}. ${NUM[k][1].slice(0, 4)}.`)) });
     const ig = Z.iguais(deva), nd = Z.distintas(deva), dual = [...new Set(CS.map((c) => f1(deva, c.id, 1).iast))];
-    const M = Z.marcadas();
+    const M = Z.marcadas(LEMAS);
 
     const exemplos = F.exemplo({ titulo: "Casos, passo a passo", casos: [
       { nome: "Achar o caso e o número de uma forma", gerar: (p) => { const L = pg(MASC, p, 0), c = pg(unicas(L), p, 9), f = c.formas[0], C = Z.caso(c.caso), sing = f1(L, c.caso, 0), nom = f1(L, "nom", 0);
@@ -134,8 +134,8 @@ F.registrar("sanscrito/SG04", {
     ].join("");
   },
   montar(F) {
-    let e = document.getElementById("lab-tab"); e.outerHTML = F.lab("A tabela de uma palavra: oito casos, três números", "lab-tab"); SIM.saDeclTabela(document.getElementById("lab-tab"), F);
-    e = document.getElementById("lab-que"); e.outerHTML = F.lab("Que caso é este? Reconheça a forma", "lab-que"); SIM.saQueCaso(document.getElementById("lab-que"), F);
-    e = document.getElementById("lab-ver"); e.outerHTML = F.lab("No verso: que caso é a palavra marcada?", "lab-ver"); SIM.saCasoVerso(document.getElementById("lab-ver"), F);
+    let e = document.getElementById("lab-tab"); e.outerHTML = F.lab("A tabela de uma palavra: oito casos, três números", "lab-tab"); SIM.saDeclTabela(document.getElementById("lab-tab"), F, { lemas: SIM.SA.DECL.filter((x) => x.tema === "a").map((x) => x.iast) });
+    e = document.getElementById("lab-que"); e.outerHTML = F.lab("Que caso é este? Reconheça a forma", "lab-que"); SIM.saQueCaso(document.getElementById("lab-que"), F, { lemas: SIM.SA.DECL.filter((x) => x.tema === "a").map((x) => x.iast) });
+    e = document.getElementById("lab-ver"); e.outerHTML = F.lab("No verso: que caso é a palavra marcada?", "lab-ver"); SIM.saCasoVerso(document.getElementById("lab-ver"), F, { lemas: SIM.SA.DECL.filter((x) => x.tema === "a").map((x) => x.iast) });
   },
 });
