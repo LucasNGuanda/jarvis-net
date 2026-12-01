@@ -66,7 +66,7 @@ window.CATALOGO.push(
     ["SL04","Bhagavad Gita: capítulo 2",[],true],
     ["SL05","Vocabulário filosófico",[],true],
     ["SL06","Como usar um dicionário sânscrito",[],true],
-    ["SL07","Comparar traduções diferentes do mesmo verso",[]],
+    ["SL07","Comparar traduções diferentes do mesmo verso",[],true],
   ] },
 );
 })();
