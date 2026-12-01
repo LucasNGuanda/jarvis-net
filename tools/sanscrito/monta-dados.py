@@ -175,7 +175,8 @@ for f in sorted(glob.glob(os.path.join(P, "decl", "*.html"))):
             for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", ol, re.S):
                 t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
                 if t: defs.append(t[:220])
-    if tabelas: declin[w] = {"tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de declinação)", "url": "https://en.wiktionary.org/wiki/" + w}
+    cabd = [re.sub(r"\s+", " ", _txt(h)) for h in re.findall(r'<span class="headword-line">(.*?)</p>', msec.group(0), re.S)] if msec else []
+    if tabelas: declin[w] = {"cabeca": cabd[:6], "tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de declinação)", "url": "https://en.wiktionary.org/wiki/" + w}
 # ---- conjugações: Wiktionary (en), verbete renderizado de cada verbo (pasta verb/), tabelas "inflection-table-sa" da seção Sanskrit.
 # Cada forma traz, na classe, a pessoa, o número, o tempo, a voz e o modo ("3|s|pres|act|ind") e a leitura.
 conj = {}
@@ -240,6 +241,27 @@ if os.path.exists(arq_vb):
     for chave, comeco in (("aum_ex1", "icch·á·ti ->"), ("aum_ex2", "urṇó·ti ->"), ("aum_ex3", "ṛdh·nó·ti ->"), ("peri_medio", "The medio-passive forms are hardly ever found"), ("pp_part", "| Past participle |"), ("pp_perf", "| Perfect | babhū"), ("pp_aor", "| Aorist | á·bhū"), ("pp_inf", "| Infinitive |"), ("set", "Sanskrit roots may also be classified, independent of their gaṇa")):
         try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:300], "url": U_VB}
         except Exception: pass
+    # particípios e outras formas não finitas (SG12): frases de regra, frases de exemplo com a tradução da fonte e listas de formas
+    FR_PART = (("part_def", "Participles are verbal adjectives"), ("part_vozes", "In Sanskrit, participles exist in all three voices"), ("pp_formacao", "Past participles are formed directly from verbal roots"), ("ppp_sufixo", "In Sanskrit thus the past passive participle is formed by adding"),
+        ("ppp_trad", "The past passive participle can usually be translated"), ("ex_likh", "likh·i·táḥ śabdaḥ"), ("ex_krtam", "kṛ·táṃ kāryam"), ("ppp_trans", "When used with transitive"), ("ex_rak", "rākṣaso rāmeṇa hataḥ"), ("ex_rak_nota", "Note that rākṣasa is the direct object"),
+        ("ppp_intr", "When made from an intransitive"), ("ex_rama", "rāmo vane sthitaḥ"), ("ppa", "The past participle could be extended by adding the possessive suffix"), ("ppa_uso", "Later on this formation"), ("ex_drs", "na mām kaścid"),
+        ("ptp", "Unlike the past participles, the present participle is formed from the present stem"), ("ptp_at", "In theory, the present active participle is the addition of -ant"), ("ptp_ex1", "bháv·anti -> bháv·ant-"), ("ptp_ex2", "kur·v·ánti -> kur·v·ánt-"), ("ptp_fraco", "The weak form is -at-"),
+        ("ptp_fem", "The feminine is formed as -antī́"), ("ptp_med", "This participle is formed by adding -māna- to a thematic stem"), ("futp", "Formed from the future stem just as the present participle"), ("futp_at", "Just as in the present, it can be formed by simply dropping"), ("futp_med", "Similarly, the middle form is obtained by adding -māna-"),
+        ("gdv", "The gerundive is a future passive prescriptive participle"), ("gdv_form", "This is made by affixing -ya-"), ("perfp", "The perfect participle is a past active participle"), ("aorp", "The aorist participle used rarely"), ("inf", "The infinitive originates as the accusative form"),
+        ("ger", "There exists a non-finite form in Sanskrit termed gerund"), ("ger_form", "It is formed using -tvā́ or -ya"), ("ger_t", "The -tvā́ formation is similar"), ("passiva", "The passive is very similar in formation to the dív-class"))
+    for chave, comeco in FR_PART:
+        try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:700], "url": U_VB}
+        except Exception: pass
+    def _depois(comeco, padrao, n=12):
+        i0 = next((i for i, l in enumerate(vb) if l.startswith(comeco)), None); out = []
+        if i0 is None: return out
+        for l in vb[i0 + 1:i0 + 1 + n]:
+            if re.match(padrao, l): out.append(l)
+            elif out: break
+        return out
+    verbos_wp["listas"] = {"gdv": _depois("This is made by affixing -ya-", r"^[^ |]+-$"), "inf": _depois("The infinitive originates as the accusative form", r"^√"), "ger": _depois("The -tvā́ formation is similar", r"^√"),
+        "ppp": _depois("Examples", r"^\| √", 8), "futp_at": _depois("Just as in the present, it can be formed by simply dropping", r"^\S+ -> "), "futp_med": _depois("Similarly, the middle form is obtained", r"^\S+-$"), "ptp_med": _depois("This participle is formed by adding -māna-", r"^\S+-$"),
+        "perfp": _depois("This is formed by adding -vā́ṅs in the active", r"^√"), "tab_ni": _depois("The different possible forms for a couple of representative verbs", r"^\| (Present|Perfect|Future):", 10), "url": U_VB}
     # as tabelas-modelo: as três linhas (3rd, 2nd, 1st) depois de cada frase de regra
     for chave, comeco in (("pres_tem", "The present indicative takes primary endings"), ("impf_tem", "The imperfect takes the augment and secondary endings"), ("opt_tem", "The present optative takes the suffix -e"), ("imp_tem", "The imperative has its own set of special endings"),
                           ("pres_atem", "The alternate forms for class 3"), ("impf_atem", "The imperfect uses the two stems in the same way"), ("opt_atem", "The optative takes the suffix -yā́- in the active"), ("imp_atem", "The 2nd person active may have no ending"),
@@ -295,6 +317,7 @@ saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": 
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
+print("Wikipedia, listas de formas não finitas:", {k: len(v) for k, v in verbos_wp.get("listas", {}).items() if k != "url"})
 print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))

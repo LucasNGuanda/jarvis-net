@@ -544,6 +544,12 @@ for w in EXTRA_PG:
         marcas = le_notas(t["notas"])
         for f in t["formas"]:
             m = f["marcas"].split("|")
+            if len(m) == 3 and m[2] == "part" and m[0] in ("fut", "perf") and m[1] in ("act", "mid") and not f["nota"]:
+                dp = "".join(ch for ch in f["dev"] if ch not in VED); lp = sem_acento(f["leitura"])
+                if iast(dp) != lp: erros.append(f"tempos: {w} particípio: regra {iast(dp)}, fonte {lp}")
+                lst = o.setdefault("partx", {}).setdefault(m[0], {}).setdefault(m[1], [])
+                if not any(x["iast"] == lp for x in lst): lst.append({"d": dp, "iast": lp})
+                continue
             if len(m) != 5 or (m[2], m[4]) not in TEMPO_X or m[3] not in ("act", "mid"): continue
             d = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"]); med_tot += 1
             if iast(d) == lido: med_ok += 1
@@ -624,11 +630,79 @@ ROT_VB = (D.get("conjugacoes", {}).get("भवति", {}).get("tabelas") or [{}
 for _r in ("indicative", "imperative", "optative/potential", "active", "middle"):
     if _r not in ROT_VB: erros.append(f"verbos: a tabela do presente de bhavati não tem o rótulo '{_r}' ({ROT_VB})")
 TERM_WP = [x["valor"] for x in D.get("verbos", {}).get("terminacoes", [])]
+# ---- particípios passados (SG12): verbetes do Wiktionary com a definição "past (passive) participle of <raiz>" e as três tabelas (m, f, n).
+# [página, raiz, palavra em inglês que tem de estar numa definição, tradução]
+PP_PT = [("भूत", "भू", "been", "sido, tornado"), ("कृत", "कृ", "done", "feito"), ("गत", "गम्", "gone", "ido"), ("उक्त", "वच्", "spoken", "dito, falado"), ("दृष्ट", "दृश्", "seen", "visto"), ("श्रुत", "श्रु", "heard", "ouvido"),
+         ("दत्त", "दा", "given", "dado"), ("स्थित", "स्था", "standing", "que está de pé, parado"), ("ज्ञात", "ज्ञा", "known", "conhecido, sabido"), ("हत", "हन्", "killed", "morto, golpeado"), ("लिखित", "लिख्", "written", "escrito"), ("नीत", "नी", "led", "conduzido, levado")]
+PP = []; pp_faltam = []; pp_sem = []
+for w, rz, chave, pt in PP_PT:
+    dd = D["declinacoes"].get(w)
+    if not dd: pp_faltam.append(w); continue
+    defp = [d for d in dd["definicoes"] if re.search(r"past (passive )?participle of " + re.escape(rz) + r"\b", d) or re.search(r"past (passive )?participle of " + re.escape(rz) + r" ", d)]
+    cabp = [c for c in dd.get("cabeca", []) if re.search(r"past (passive )?participle \(root " + re.escape(rz) + r"\)", c)]
+    if not defp and not cabp:
+        # segunda fonte: a Wikipedia liga a forma à raiz na tabela de exemplos de particípio passado, ou numa frase de exemplo com "(from √raiz"
+        _lp = D.get("verbos", {}).get("listas", {}).get("ppp", []); _fr = D.get("verbos", {}).get("frases", {})
+        wp1 = [x for x in _lp if sem_acento(x.replace("·", "")).split("|")[1].strip().strip("√-") == iast(rz) and sem_acento(x.replace("·", "")).split("|")[3].strip().rstrip("-") == iast(w)]
+        wp2 = [v["valor"] for k, v in _fr.items() if k.startswith("ex_") and iast(w) in sem_acento(v["valor"].replace("·", "")) and "from √" + iast(rz) in sem_acento(v["valor"])]
+        if wp1 or wp2: cabp = ["Wikipedia (Sanskrit verbs): " + (wp1 or wp2)[0]]
+    if not defp and not cabp: pp_sem.append(f"{w} ({'; '.join(dd.get('cabeca', [])[:2])})"); continue   # o verbete não liga a palavra à raiz como particípio: fica de fora
+    defp = defp or cabp
+    if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"particípio: {w}: '{chave}' não está nas definições da fonte"); continue
+    o = {"id": iast(w), "d": w, "iast": iast(w), "tipo": "particípio passado", "pt": pt, "raiz": {"d": rz, "iast": iast(rz)}, "def": defp[0], "gens": {}}
+    for g, tit in (("m", "Masculine a-stem"), ("f", "Feminine ā-stem"), ("n", "Neuter a-stem")):
+        tb = [t for t in dd["tabelas"] if t["titulo"].startswith(tit + " declension of")]
+        if not tb: erros.append(f"particípio: {w}: sem tabela '{tit}'"); continue
+        o["gens"][g] = le_tabela(w, tb[0])
+    if len(o["gens"]) == 3: PP.append(o)
+# frases de exemplo da Wikipedia com particípio: [chave da frase, forma do particípio na frase, particípio do banco (ou None), tradução do site]
+FRP_PT = [("ex_likh", "likhitaḥ", "likhita", "a palavra escrita"), ("ex_krtam", "kṛtaṃ", "kṛta", "um ato feito"), ("ex_rak", "hataḥ", "hata", "O rākṣasa (demônio) foi morto por Rāma."), ("ex_rama", "sthitaḥ", "sthita", "Rāma ficou na floresta."), ("ex_drs", "dṛṣṭavān", None, "Ninguém me viu.")]
+FR_PART = []
+_vf = D.get("verbos", {}).get("frases", {})
+for ch, forma, ppid, pt in FRP_PT:
+    if ch not in _vf: erros.append(f"particípios: falta a frase {ch} da Wikipedia"); continue
+    bruto = _vf[ch]["valor"]; m = re.match(r"^(.*?)\s*[–-]\s*'(.*)$", bruto)
+    if not m: erros.append(f"particípios: não consegui separar a frase {ch}: {bruto}"); continue
+    sa = sem_acento(m.group(1).replace("·", "")).strip(); en = re.split(r"'\s*(\(|->)", "'" + m.group(2))[0].strip("' .")
+    en_fim = re.findall(r"'([^']+)'", "'" + m.group(2)); en = en_fim[-1] if ch == "ex_drs" and en_fim else (en_fim[0] if en_fim else en)
+    if forma not in sa.split(" "): erros.append(f"particípios: {forma} não está na frase {sa}"); continue
+    o = {"k": ch, "sa": sa, "en": en, "pt": pt, "forma": forma}
+    if ppid:
+        alvo = [x for x in PP if x["id"] == ppid]
+        if alvo:
+            base = forma.replace("ṃ", "m"); casas = [(g, c, k) for g, cs in alvo[0]["gens"].items() for c, cols in cs.items() for k, col in enumerate(cols) if any(f["iast"] == base for f in col)]
+            if not casas: erros.append(f"particípios: {forma} não está na tabela de {ppid}")
+            o["pp"] = ppid; o["base"] = base
+    FR_PART.append(o)
+def _limpa(t): return sem_acento(t.replace("·", "")).strip()
+_L = D.get("verbos", {}).get("listas", {})
+NAOFIN = {"gdv": [_limpa(x) for x in _L.get("gdv", [])], "inf": [], "ger": [], "ppp": [], "futp": [], "futpm": [_limpa(x) for x in _L.get("futp_med", [])], "ptpm": [_limpa(x) for x in _L.get("ptp_med", [])], "perfp": [], "tab_ni": [[_limpa(y) for y in x.strip("|").split("|")] for x in _L.get("tab_ni", [])]}
+for x in _L.get("inf", []):
+    a, b = x.split(" -> "); NAOFIN["inf"].append({"raiz": _limpa(a).strip("√-"), "forma": _limpa(b)})
+for x in _L.get("ger", []):
+    a, b = x.split(" -> "); t1, t2 = b.split(" and "); NAOFIN["ger"].append({"raiz": _limpa(a).strip("√-"), "tva": _limpa(t1), "ya": _limpa(t2)})
+for x in _L.get("ppp", []):
+    c = [y.strip() for y in x.strip("|").split("|")]; NAOFIN["ppp"].append({"raiz": _limpa(c[0]).strip("√-"), "forma": _limpa(c[2]).rstrip("-"), "en": c[3], "obs": c[4] if len(c) > 4 else ""})
+for x in _L.get("futp_at", []):
+    a, b = x.split(" -> "); NAOFIN["futp"].append({"de": _limpa(a), "forma": _limpa(b)})
+for x in _L.get("perfp", []):
+    a, b = x.split(" -> "); NAOFIN["perfp"].append({"raiz": _limpa(a).strip("√-"), "formas": [_limpa(y) for y in b.split(",")]})
+if len(NAOFIN["gdv"]) != 6 or len(NAOFIN["inf"]) != 3 or len(NAOFIN["ger"]) != 3 or len(NAOFIN["ppp"]) != 5: erros.append(f"formas não finitas: listas da Wikipedia incompletas ({ {k: len(v) for k, v in NAOFIN.items()} })")
+# cruzamentos: os particípios que a Wikipedia dá têm de ser os do dicionário
+cz_part = []
+for x in NAOFIN["ppp"]:
+    alvo = [y for y in PP if y["raiz"]["iast"] == x["raiz"]]
+    if alvo: cz_part.append((x["forma"], alvo[0]["iast"]))
+_bh = [o for o in VERB if o["iast"] == "bhavati"]; _kr = [o for o in VERB if o["iast"] == "karoti"]
+if _bh and NAOFIN["ptpm"]: cz_part.append((NAOFIN["ptpm"][0].rstrip("-"), _bh[0]["part"]["mid"][0]["iast"]))
+if _kr and len(NAOFIN["ptpm"]) > 1: cz_part.append((NAOFIN["ptpm"][1].rstrip("-"), _kr[0]["part"]["mid"][0]["iast"]))
+for a_, b_ in cz_part:
+    if a_ != b_: erros.append(f"particípios: Wikipedia {a_} × dicionário {b_}")
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
@@ -642,6 +716,7 @@ print(f"verbos: {len(VERB)} ({', '.join(x['iast'] + ' ' + str(x['classe']) + x['
 print("outros tempos:", ", ".join(extra_ok), "| páginas ainda não baixadas:", " ".join(extra_faltam) or "nenhuma")
 print("Wikipedia (kṛ) contra o dicionário:", {k: f"{v['ok']} de {v['total']}" for k, v in CRUZ_X.items()}, [v["dif"][:4] for v in CRUZ_X.values() if v["dif"]])
 print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", mw_dif[:6])
+print(f"particípios passados: {len(PP)} ({', '.join(x['iast'] + ' < ' + x['raiz']['iast'] for x in PP)}); ainda não baixados: {' '.join(pp_faltam) or 'nenhum'}; sem ligação com a raiz na fonte: {pp_sem}; cruzamentos com a Wikipedia: {len(cz_part)}; frases: {[(x['forma'], x.get('pp')) for x in FR_PART]}")
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
