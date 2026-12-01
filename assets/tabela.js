@@ -72,7 +72,7 @@
   .tp-c{position:relative;border:1px solid var(--line2);border-radius:5px;background:var(--bg2);color:var(--ink);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;min-width:0;min-height:0;overflow:hidden;font-family:var(--f-text);transition:opacity .22s ease,background-color .25s ease}
   .tp-c:hover,.tp-c:focus-visible{outline:2px solid var(--mod);outline-offset:0;z-index:1}
   .tp-c small{position:absolute;left:3px;top:2px;font-size:9px;color:var(--ink3)}.tp-c b{font-size:15px;font-weight:700}.tp-c i{font-style:normal;font-size:8.5px;color:var(--ink2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-  .tp-c .tp-m{position:absolute;right:2px;top:1px;font-size:9px}.tp-c.sel{outline:2px solid var(--warn);z-index:2}.tp-c.apag{opacity:.16}.tp-c.semd{background:repeating-linear-gradient(45deg,var(--bg2) 0 4px,var(--line) 4px 6px)}
+  .tp-c .tp-m{position:absolute;right:2px;top:1px;font-size:9px}.tp-c.sel{outline:2px solid var(--warn);z-index:2}.tp-c.apag{opacity:.45}.tp-c.apag b{opacity:.85}.tp-c.semd{background:repeating-linear-gradient(45deg,var(--bg2) 0 4px,var(--line) 4px 6px)}
   .tp-c.buraco{border-style:dashed;border-color:var(--warn);opacity:1;background:transparent}.tp-c.buraco b,.tp-c.buraco small{visibility:hidden}.tp-c.buraco i{color:var(--warn);font-size:8px}
   .tp-rod{margin:0;font:12px/1.4 var(--f-text);color:var(--ink3)}.tp-rod b{color:var(--ink2)}
   .tp-ref{border:1px dashed var(--line2);border-radius:5px;display:flex;align-items:center;justify-content:center;font:10px var(--f-text);color:var(--ink3)}
@@ -121,6 +121,19 @@
 
   const mini = () => { let s = ""; for (let z = 1; z <= 118; z++) { const [l, c] = T.pos(z); s += `<rect x="${(c - 1) * 4}" y="${(l - 1) * 2.6 - (l > 8 ? 1.4 : 0)}" width="3.2" height="2" fill="${CORB[T.bloco(z)]}"/>`; } return `<svg viewBox="0 0 72 25" width="64" height="22" aria-hidden="true">${s}</svg>`; };
 
+  /* Se o arquivo de dados não chegou (falha de rede, cópia quebrada guardada pelo navegador), a tabela ficava inteira com "?".
+     Aqui ela pede o arquivo de novo, com endereço novo para o navegador não usar a cópia guardada, e redesenha quando ele chega;
+     se não chegar, diz isso na tela em vez de mostrar "?" sem explicação. Tenta no máximo 3 vezes. */
+  let pedidos = 0, pedindo = false;
+  const temDados = () => !!(window.TABELA_DADOS && TABELA_DADOS.elementos && TABELA_DADOS.elementos.length >= 118);
+  function socorro() { if (temDados() || pedindo || pedidos >= 3 || !raiz) return; pedindo = true; pedidos++;
+    const aviso = (txt) => { let a = q(".tp-semdados"); if (!txt) { if (a) a.remove(); return; } if (!a) { a = document.createElement("p"); a.className = "tp-semdados"; a.style.cssText = "margin:0 0 8px;padding:8px 12px;border:1px solid var(--warn);border-radius:10px;font-size:13px"; q(".tp-esq").insertBefore(a, q(".tp-ctl")); } a.textContent = txt; };
+    aviso("Os dados dos elementos não carregaram. Buscando de novo…");
+    const s = document.createElement("script"); s.src = "assets/tabela-dados.js?v=" + (window.VERSAO || "") + "&r=" + Date.now();
+    s.onload = () => { pedindo = false; if (!temDados()) return aviso("Os dados dos elementos não carregaram. Recarregue a página (Ctrl + F5)."); aviso(""); raiz.querySelectorAll(".tp-c").forEach((c) => { const e = EL(+c.dataset.z); if (e) c.querySelector("b").textContent = e.s; }); controles(); pinta(); };
+    s.onerror = () => { pedindo = false; aviso("Os dados dos elementos não carregaram (sem conexão?). Recarregue a página (Ctrl + F5)."); setTimeout(socorro, 4000); };
+    document.head.appendChild(s); }
+  T._semDados = () => { pedidos = 0; socorro(); };
   function monta() {
     if (raiz) return; const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     raiz = document.createElement("div"); raiz.className = "tp"; raiz.hidden = true;
@@ -215,7 +228,7 @@
     return `<h4 style="font-size:20px">${ano}<span>${antigos + ate.length} elementos conhecidos</span></h4><table>${linha("conhecidos desde a Antiguidade", antigos)}${linha("descobertos até " + ano, ate.length)}${semAno ? linha("sem ano nos dados (fontes discordam)", semAno) : ""}</table><p style="margin:10px 0 2px;color:var(--ink2)">Descobertos nos 25 anos anteriores:</p><table>${novos.map((e) => linha(e.ano + " · " + e.s + " (" + nome(e.z) + ")", e.autor || "sem dado")).join("") || linha("—", "")}</table>${men.length ? `<p class="tp-nota">Lacunas que Mendeleiev deixou na tabela${D().anoMendeleiev ? " (previsões de " + D().anoMendeleiev + ")" : ""}: ${men.map((m) => m.eka + " = " + nome(m.z) + " (" + (EL(m.z) ? EL(m.z).ano : "?") + ")").join("; ")}.</p>` : ""}`; }
 
   /* ---------- ligar, desligar, abrir ---------- */
-  T.abre = (on) => { if (!raiz) return; if (!on) fichaCel(false); else T.avisoCel("tabela", q(".tp-av")); raiz.classList.toggle("tp-aberta", on); q(".tp-barra").setAttribute("aria-expanded", on); q(".tp-barra").title = on ? "Baixar a tabela periódica" : "Abrir a tabela periódica"; if (!on) para(); };
+  T.abre = (on) => { if (!raiz) return; if (on) socorro(); if (!on) fichaCel(false); else T.avisoCel("tabela", q(".tp-av")); raiz.classList.toggle("tp-aberta", on); q(".tp-barra").setAttribute("aria-expanded", on); q(".tp-barra").title = on ? "Baixar a tabela periódica" : "Abrir a tabela periódica"; if (!on) para(); };
   T.liga = (on) => { if (on && !pode()) on = false; if (on) monta(); ligadaAgora = !!on;
     if (raiz) { if (on) { raiz.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { if (ligadaAgora) raiz.classList.add("tp-vis"); })); }
       else { T.abre(false); raiz.classList.remove("tp-vis"); const some = () => { if (!ligadaAgora) raiz.hidden = true; }; if (semMovimento()) some(); else setTimeout(some, 290); } }
