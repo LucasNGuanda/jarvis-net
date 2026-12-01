@@ -127,7 +127,7 @@ window.CATALOGO.push(
     ["CIII01","Curvas no espaço e funções vetoriais",[],true],
     ["CIII02","Mudança de variáveis em integrais múltiplas",[],true],
     ["CIII03","Campos vetoriais: gradiente, divergente e rotacional",[],true],
-    ["CIII04","Integrais de linha e campos conservativos",[]],
+    ["CIII04","Integrais de linha e campos conservativos",[],true],
     ["CIII05","Teorema de Green",[]],
     ["CIII06","Superfícies parametrizadas e integrais de superfície",[]],
     ["CIII07","Teoremas de Gauss e de Stokes em uso",[]],

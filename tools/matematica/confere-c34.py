@@ -216,4 +216,75 @@ def _ciii03():
         okk(f"CIII03 campo {nome}: div {dv} e rot {rt} (derivadas e quadradinho)", perto(dx(P, 0.7, -1.2) + dy(Q, 0.7, -1.2), dv, 1e-6) and perto(dx(Q, 0.7, -1.2) - dy(P, 0.7, -1.2), rt, 1e-6) and perto(fluxo(P, Q, 0.2, 1.2, -1.7, -0.7, 200), dv) and perto(circ(P, Q, 0.2, 1.2, -1.7, -0.7, 200), rt))
 _ciii03()
 
+# ---------- CIII04 ----------
+def _ciii04():
+    # integral de linha como soma de F(ponto médio)·Δr numa poligonal fina; não usa a derivada do caminho
+    def lin(P, Q, r, t0=0.0, t1=1.0, n=4000):
+        s = 0.0; ant = r(t0)
+        for i in range(1, n + 1):
+            q = r(t0 + (t1 - t0) * i / n); xm, ym = (ant[0] + q[0]) / 2, (ant[1] + q[1]) / 2
+            s += P(xm, ym) * (q[0] - ant[0]) + Q(xm, ym) * (q[1] - ant[1]); ant = q
+        return s
+    def esc(f, r, t0=0.0, t1=1.0, n=4000):
+        s = 0.0; ant = r(t0)
+        for i in range(1, n + 1):
+            q = r(t0 + (t1 - t0) * i / n)
+            s += f(*[(a + b) / 2 for a, b in zip(ant, q)]) * norma(tuple(a - b for a, b in zip(q, ant))); ant = q
+        return s
+    seg = lambda A, B: (lambda t: (A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])))
+    def tres(P, Q, A, B):
+        """a mesma integral por três caminhos: reta, em L e por um arco"""
+        d = (B[0] - A[0], B[1] - A[1]); w = (-0.35 * d[1], 0.35 * d[0])
+        return [lin(P, Q, seg(A, B)), lin(P, Q, seg(A, (B[0], A[1]))) + lin(P, Q, seg((B[0], A[1]), B)), lin(P, Q, lambda t: (A[0] + t * d[0] + 4 * t * (1 - t) * w[0], A[1] + t * d[1] + 4 * t * (1 - t) * w[1]))]
+    okk("CIII04 Teorema 1: F = (y; x) de (0;0) a (2;4): pela parábola 8, pela reta 8, e f = xy dá 8", perto(lin(lambda x, y: y, lambda x, y: x, lambda t: (2 * t, 4 * t * t)), 8, 1e-6) and perto(lin(lambda x, y: y, lambda x, y: x, seg((0, 0), (2, 4))), 8))
+    for a, b, c in [(2, 3, 3), (4, 2, 2), (3, 3, 3)]:
+        okk(f"CIII04 exemplo 1: F = ({a}y; {b}x) pela parábola até ({c}; {c * c}): {(a + 2 * b) * c ** 3 / 3:.4f}", perto(lin(lambda x, y: a * y, lambda x, y: b * x, lambda t: (c * t, c * c * t * t)), (a + 2 * b) * c ** 3 / 3, 1e-6))
+    for a, b, A, B in [(2, 3, (2, 2), (3, 4)), (3, 5, (2, 3), (3, 5))]:
+        f = lambda x, y: a * x * x * y + b * y; ws = tres(lambda x, y: 2 * a * x * y, lambda x, y: a * x * x + b, A, B)
+        okk(f"CIII04 exemplo 2: F = ({2 * a}xy; {a}x² + {b}) de {A} a {B}: três caminhos dão f(B) − f(A) = {f(*B) - f(*A)}", all(perto(w, f(*B) - f(*A), 1e-5) for w in ws))
+    for Rg, k in [(3, 2), (4, 5), (2, 3)]:
+        okk(f"CIII04 exemplo 3: arame semicircular de raio {Rg}, densidade {k}y: massa {2 * k * Rg * Rg}", perto(esc(lambda x, y: k * y, lambda t: (Rg * cos(t), Rg * sin(t)), 0, pi), 2 * k * Rg * Rg, 1e-6))
+    okk("CIII04 Teorema 3: (2xy; x² + 3) é o gradiente de x²y + 3y (derivadas por diferenças)", all(perto((lambda f: (f(x + 1e-5, y) - f(x - 1e-5, y)) / 2e-5)(lambda x, y: x * x * y + 3 * y), 2 * x * y, 1e-6) and perto((lambda f: (f(x, y + 1e-5) - f(x, y - 1e-5)) / 2e-5)(lambda x, y: x * x * y + 3 * y), x * x + 3, 1e-6) for x, y in [(1, 2), (-2, 0.5), (3, -1)]))
+    # chute e chefão (d)
+    for nome, P, Q, k in [("(−y; x)", lambda x, y: -y, lambda x, y: x, 1), ("(−y; x)/(x² + y²)", lambda x, y: -y / (x * x + y * y), lambda x, y: x / (x * x + y * y), 1)]:
+        okk(f"CIII04 {nome} de (1;0) a (−1;0): π por cima e −π por baixo", perto(lin(P, Q, lambda t: (cos(t), sin(t)), 0, pi), pi, 1e-6) and perto(lin(P, Q, lambda t: (cos(t), sin(t)), 0, -pi), -pi, 1e-6))
+    # exercícios
+    okk("CIII04 ex. 1: campo constante (3; 2) de (−2;−1) a (3;2): 21", perto(lin(lambda x, y: 3, lambda x, y: 2, seg((-2, -1), (3, 2))), 21))
+    for x0, y0 in [(3, 2), (4, 3)]:
+        okk(f"CIII04 ex. 2: (y; x) da origem a ({x0}; {y0}): {x0 * y0}", perto(lin(lambda x, y: y, lambda x, y: x, seg((0, 0), (x0, y0))), x0 * y0))
+    for a, c in [(3, 2), (9, 3), (6, 1)]:
+        okk(f"CIII04 ex. 3: ({a}y; 0) pela parábola até x = {c}: {a * c ** 3 / 3}", perto(lin(lambda x, y: a * y, lambda x, y: 0, lambda t: (c * t, c * c * t * t)), a * c ** 3 / 3, 1e-6))
+    for A, B in [((1, 1), (3, 2)), ((-2, 1), (4, 3))]:
+        okk(f"CIII04 ex. 4: (x; y) de {A} a {B}: três caminhos dão {(B[0] ** 2 + B[1] ** 2 - A[0] ** 2 - A[1] ** 2) / 2}", all(perto(w, (B[0] ** 2 + B[1] ** 2 - A[0] ** 2 - A[1] ** 2) / 2, 1e-5) for w in tres(lambda x, y: x, lambda x, y: y, A, B)))
+    for Rg, a in [(2, 1), (3, 2)]:
+        okk(f"CIII04 ex. 5: circulação de (−{a}y; {a}x) no raio {Rg}: {2 * a * Rg * Rg}π", perto(lin(lambda x, y: -a * y, lambda x, y: a * x, lambda t: (Rg * cos(t), Rg * sin(t)), 0, 2 * pi), 2 * a * Rg * Rg * pi, 1e-6))
+    # ex. 6: conservativos (três caminhos iguais) e não conservativos (diferentes)
+    for nome, P, Q in [("(2xy; x²)", lambda x, y: 2 * x * y, lambda x, y: x * x), ("(y; x)", lambda x, y: y, lambda x, y: x), ("(2x; 3y²)", lambda x, y: 2 * x, lambda x, y: 3 * y * y), ("(y²; 2xy)", lambda x, y: y * y, lambda x, y: 2 * x * y)]:
+        ws = tres(P, Q, (-1, 0.5), (2, 3)); okk(f"CIII04 ex. 6: {nome} é conservativo (três caminhos iguais)", max(ws) - min(ws) < 1e-5)
+    for nome, P, Q in [("(−y; x)", lambda x, y: -y, lambda x, y: x), ("(y; 0)", lambda x, y: y, lambda x, y: 0), ("(x²; xy)", lambda x, y: x * x, lambda x, y: x * y), ("(y²; x)", lambda x, y: y * y, lambda x, y: x), ("(xy; xy)", lambda x, y: x * y, lambda x, y: x * y), ("(0; x²)", lambda x, y: 0, lambda x, y: x * x)]:
+        ws = tres(P, Q, (-1, 0.5), (2, 3)); okk(f"CIII04 ex. 6: {nome} não é conservativo (caminhos diferentes)", max(ws) - min(ws) > 0.1)
+    for a, b, c, k in [(3, 4, 5, 2), (5, 12, 13, 3)]:
+        okk(f"CIII04 ex. 7: arame da origem a ({a}; {b}), densidade {k}x: {k * a * c / 2}", perto(esc(lambda x, y: k * x, seg((0, 0), (a, b))), k * a * c / 2))
+    okk("CIII04 ex. 8: (2xy; x²) de (1;2) a (3;1): 7", all(perto(w, 7, 1e-5) for w in tres(lambda x, y: 2 * x * y, lambda x, y: x * x, (1, 2), (3, 1))))
+    okk("CIII04 ex. 9: peso (0; −5) de y = 1 a y = 4 por uma trilha ondulada: −15", perto(lin(lambda x, y: 0, lambda x, y: -5, lambda t: (1 + 5 * t, 1 + 3 * t + 0.8 * sin(3 * pi * t))), -15, 1e-6))
+    for Rg in [1, 3, 5]:
+        okk(f"CIII04 ex. 10: integral de y ds na semicircunferência de raio {Rg}: {2 * Rg * Rg}", perto(esc(lambda x, y: y, lambda t: (Rg * cos(t), Rg * sin(t)), 0, pi), 2 * Rg * Rg, 1e-6))
+    for c, x0, y0 in [(3, 2, 2), (5, 3, 1)]:
+        okk(f"CIII04 ex. 11: (y²; 2xy + {c}) da origem a ({x0}; {y0}) por uma curva torta: {x0 * y0 * y0 + c * y0}", perto(lin(lambda x, y: y * y, lambda x, y: 2 * x * y + c, lambda t: (x0 * t + 1.2 * sin(2 * pi * t), y0 * t + 3 * sin(pi * t) * (1 - t)), n=8000), x0 * y0 * y0 + c * y0, 1e-5))
+    for A, B in [((3, 1), (1, 2)), ((4, -2), (-3, 3))]:
+        okk(f"CIII04 ex. 12: (−y; x) pelo segmento de {A} a {B}: {A[0] * B[1] - B[0] * A[1]}", perto(lin(lambda x, y: -y, lambda x, y: x, seg(A, B)), A[0] * B[1] - B[0] * A[1]))
+    for c, d, a, b in [(1, 3, 4, 2), (4, 1, 2, 3)]:
+        T = [(0, 0), (a, 0), (0, b)]
+        okk(f"CIII04 ex. 13: circulação de ({c}y; {d}x) no triângulo de catetos {a} e {b}: {(d - c) * a * b / 2}", perto(sum(lin(lambda x, y: c * y, lambda x, y: d * x, seg(T[i], T[(i + 1) % 3])) for i in range(3)), (d - c) * a * b / 2))
+    ws = tres(lambda x, y: 3 * y * y + x, lambda x, y: 6 * x * y, (-1, 0.5), (2, 3))
+    okk("CIII04 ex. 14: (ky² + x; 6xy) com k = 3 é conservativo (três caminhos iguais) e com k = 2 não é", max(ws) - min(ws) < 1e-5 and (lambda w: max(w) - min(w) > 0.1)(tres(lambda x, y: 2 * y * y + x, lambda x, y: 6 * x * y, (-1, 0.5), (2, 3))))
+    for a, b, c in [(3, 4, 5), (4, 3, 5), (6, 8, 10)]:
+        okk(f"CIII04 ex. 15: hélice ({a}; {b}), densidade z: {2 * b * c}π²", perto(esc(lambda x, y, z: z, lambda t: (a * cos(t), a * sin(t), b * t), 0, 2 * pi), 2 * b * c * pi * pi, 1e-6))
+    # chefão (c): potencial k/r e (e): potencial no espaço
+    fk = lambda x, y: 2 / sqrt(x * x + y * y)
+    okk("CIII04 chefão (c): gradiente de 2/r é −2(x; y)/r³, e a integral numa curva torta de r = 1 a r = 2,6 é 2/2,6 − 2/1", all(perto((fk(x + 1e-5, y) - fk(x - 1e-5, y)) / 2e-5, -2 * x / (x * x + y * y) ** 1.5, 1e-6) for x, y in [(1, 2), (-2, 0.5)]) and perto(lin(lambda x, y: -2 * x / (x * x + y * y) ** 1.5, lambda x, y: -2 * y / (x * x + y * y) ** 1.5, lambda t: ((1 + 1.6 * t) * cos(2.4 * t + 0.3), (1 + 1.6 * t) * sin(2.4 * t + 0.3))), 2 / 2.6 - 2, 1e-6))
+    g = lambda x, y, z: x * x * y + x * z; hh = 1e-5; pt = (1.3, -0.7, 2.1)
+    okk("CIII04 chefão (e): gradiente de x²y + xz é (2xy + z; x²; x)", perto((g(pt[0] + hh, pt[1], pt[2]) - g(pt[0] - hh, pt[1], pt[2])) / (2 * hh), 2 * pt[0] * pt[1] + pt[2], 1e-6) and perto((g(pt[0], pt[1] + hh, pt[2]) - g(pt[0], pt[1] - hh, pt[2])) / (2 * hh), pt[0] ** 2, 1e-6) and perto((g(pt[0], pt[1], pt[2] + hh) - g(pt[0], pt[1], pt[2] - hh)) / (2 * hh), pt[0], 1e-6))
+_ciii04()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))

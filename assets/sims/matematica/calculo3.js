@@ -140,4 +140,34 @@
     el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { ic = +b.dataset.c; el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pa.redesenha(); }));
     function est(P) { P = P || pa.P; const c = C3.FUNCS[ic], g = c.g(P.P[0], P.P[1]), d = [P.Q[0] - P.P[0], P.Q[1] - P.P[1]], n = Math.hypot(d[0], d[1]) || 1, u = [d[0] / n, d[1] / n], mod = Math.hypot(g[0], g[1]), dd = g[0] * u[0] + g[1] * u[1]; return { func: c.id, p: P.P.slice(), q: P.Q.slice(), f: c.f(P.P[0], P.P[1]), grad: g, mod, u, dd, ang: mod < 1e-12 ? 90 : Math.acos(Math.max(-1, Math.min(1, dd / mod))) / RAD }; }
     SIM.c3Gradiente._ult = { poe: (o) => { if (o.func !== undefined) { ic = typeof o.func === "number" ? o.func : C3.FUNCS.findIndex((c) => c.id === o.func); el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.c === ic))); } if (o.p) pa.P.P = o.p.slice(); if (o.q) pa.P.Q = o.q.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
+
+  /* ---------- CIII04: integrais de linha e campos conservativos ---------- */
+  /* campos do laboratório: F e, quando existe, a função potencial (F = gradiente de pot) */
+  C3.CAMPOS_L = [
+    { id: "radial", tx: "F = (x; y)", F: (x, y) => [x, y], pot: (x, y) => (x * x + y * y) / 2, ptx: "f = (x² + y²)/2" },
+    { id: "cruzado", tx: "F = (y; x)", F: (x, y) => [y, x], pot: (x, y) => x * y, ptx: "f = xy" },
+    { id: "peso", tx: "F = (0; −2)", F: () => [0, -2], pot: (x, y) => -2 * y, ptx: "f = −2y" },
+    { id: "giro", tx: "F = (−y; x)", F: (x, y) => [-y, x], pot: null },
+    { id: "cisalhamento", tx: "F = (y; 0)", F: (x, y) => [y, 0], pot: null },
+  ];
+  /* quatro caminhos de A até B, cada um em pedaços r(t), r'(t), com t de 0 a 1 */
+  C3.caminhos = (A, B) => { const d = [B[0] - A[0], B[1] - A[1]], w = [-0.35 * d[1], 0.35 * d[0]]; return [
+    { id: "reta", ps: [{ r: (t) => [A[0] + t * d[0], A[1] + t * d[1]], d: () => d }] },
+    { id: "horizontal, depois vertical", ps: [{ r: (t) => [A[0] + t * d[0], A[1]], d: () => [d[0], 0] }, { r: (t) => [B[0], A[1] + t * d[1]], d: () => [0, d[1]] }] },
+    { id: "vertical, depois horizontal", ps: [{ r: (t) => [A[0], A[1] + t * d[1]], d: () => [0, d[1]] }, { r: (t) => [A[0] + t * d[0], B[1]], d: () => [d[0], 0] }] },
+    { id: "arco", ps: [{ r: (t) => [A[0] + t * d[0] + 4 * t * (1 - t) * w[0], A[1] + t * d[1] + 4 * t * (1 - t) * w[1]], d: (t) => [d[0] + 4 * (1 - 2 * t) * w[0], d[1] + 4 * (1 - 2 * t) * w[1]] }] }]; };
+  C3.trabalho = (Fc, cam, n = 200) => cam.ps.reduce((s, q) => s + C3.linha(Fc, q.r, q.d, 0, 1, n), 0);
+
+  /* nome: "Integral de linha: o trabalho de um campo por quatro caminhos" · matéria: Matemática · tema: CIII04 */
+  SIM.c3Trabalho = (el, F) => { const VIS = [-6, 6, -4.5, 4.5], CORES = ["var(--warn)", "#3dd68c", "#e5484d", "#b07cff"]; let ic = 0, ik = 0;
+    const pa = GA.palco(el, { vista: VIS, passo: 0, pts: { A: [-3, -2], B: [4, 2] }, rot: { A: "A", B: "B" },
+      ctrls: `<div class="ctrls"><div><div class="bts">campo: ${C3.CAMPOS_L.map((c, i) => `<button class="bt peq" aria-pressed="${i === 0}" data-c="${i}">${c.tx}</button>`).join("")}</div><div class="bts">caminho em destaque: ${["reta", "horizontal + vertical", "vertical + horizontal", "arco"].map((c, i) => `<button class="bt peq" aria-pressed="${i === 0}" data-k="${i}">${c}</button>`).join("")}</div></div></div>`,
+      limita: (k, p, P) => { const q = [Math.max(-5, Math.min(5, Math.round(p[0] * 2) / 2)), Math.max(-3.5, Math.min(3.5, Math.round(p[1] * 2) / 2))], o = k === "A" ? P.B : P.A; return Math.hypot(q[0] - o[0], q[1] - o[1]) < 0.9 ? P[k] : q; },
+      cena: (P) => { const c = C3.CAMPOS_L[ic], g = GA.grade(VIS), cs = C3.caminhos(P.A, P.B); let segs = g.segs.concat(C3.setas(c.F, VIS, { passo: 1, fol: 0.5, est: { cor: "#4c8dff", larg: 1.1 } })); cs.forEach((cm, i) => cm.ps.forEach((q) => { segs = segs.concat(GA.curva(q.r, 0, 1, 30, { cor: CORES[i], larg: i === ik ? 3.4 : 1.3, trac: i !== ik })); })); const q = cs[ik].ps[cs[ik].ps.length - 1], m = q.r(0.55), m0 = q.r(0.45); return { segs: segs.concat(GA.seta(m0, m, { cor: CORES[ik], larg: 3.4 }, 0.34).slice(1)), txt: g.txt }; },
+      leitor: (P) => { const e = est(P); return vis("campo", C3.CAMPOS_L[ic].tx) + e.W.map((w, i) => vis(`∫ F·dr pelo caminho ${i + 1} (${e.nomes[i]})`, nt(w, 4))).join("") + vis("f(B) − f(A)", e.pot === null ? "o campo não tem potencial" : nt(e.pot, 4)); },
+      status: (P) => { const e = est(P), c = C3.CAMPOS_L[ic]; return `Quatro caminhos levam de A = (${nt(e.A[0])}; ${nt(e.A[1])}) até B = (${nt(e.B[0])}; ${nt(e.B[1])}). Em cada um, soma-se, pedacinho por pedacinho, a parte do campo que aponta ao longo do caminho, vezes o comprimento do pedacinho: é a integral de linha ∫ F·dr (o <b>trabalho</b>, se F for uma força). ${e.pot !== null ? `Neste campo, os quatro resultados são <b>iguais</b>: ${nt(e.W[0], 4)}. O campo é <b>conservativo</b>: é o gradiente de ${c.ptx}, e a integral vale f(B) − f(A) = ${nt(e.pot, 4)}, por qualquer caminho. Arraste A e B: muda o valor, mas os quatro continuam iguais.` : `Neste campo, os resultados <b>dependem do caminho</b>: ${e.W.map((w) => nt(w, 3)).join("; ")}. O campo <b>não é conservativo</b>: não existe função f da qual ele seja o gradiente (o rotacional dele não é zero). Ir por um caminho e voltar por outro dá uma volta fechada com integral diferente de zero.`}`; } });
+    el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { ic = +b.dataset.c; el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pa.redesenha(); }));
+    el.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => { ik = +b.dataset.k; el.querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pa.redesenha(); }));
+    function est(P) { P = P || pa.P; const c = C3.CAMPOS_L[ic], cs = C3.caminhos(P.A, P.B); return { campo: c.id, cam: ik, A: P.A.slice(), B: P.B.slice(), nomes: cs.map((x) => x.id), W: cs.map((x) => C3.trabalho(c.F, x)), pot: c.pot ? c.pot(P.B[0], P.B[1]) - c.pot(P.A[0], P.A[1]) : null }; }
+    SIM.c3Trabalho._ult = { poe: (o) => { if (o.campo !== undefined) { ic = typeof o.campo === "number" ? o.campo : C3.CAMPOS_L.findIndex((c) => c.id === o.campo); el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.c === ic))); } if (o.cam !== undefined) { ik = o.cam; el.querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.k === ik))); } if (o.A) pa.P.A = o.A.slice(); if (o.B) pa.P.B = o.B.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
 })();
