@@ -78,7 +78,7 @@
     el.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => escolhe(b.dataset.g))); q("[data-v=prox]").addEventListener("click", nova);
     SIM.saMetroGana._ult = { est, nova, escolhe, semente: (n) => { rnd = rng(n); certas = 0; total = 0; nova(); } }; nova(); };
 
-  /* nome: "Escanda o que você escrever" · matéria: Sânscrito · tema: SG15 */
+  /* nome: "Escanda o que você escrever" · matéria: Sânscrito · tema: SG15, SL02 */
   SIM.saMetroLivre = (el, F) => { el.insertAdjacentHTML("beforeend", `<div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0"><input data-v="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="um pāda em letras latinas (IAST)" style="font:600 18px var(--f-text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:min(560px,90%)"></div><div data-v="tec" style="display:flex;justify-content:center"></div><div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); Z.teclado(inp, q("[data-v=tec]"));
     const est = () => { const E = Z.escande(inp.value), m = E.map((x) => x.peso).join(""); return { texto: inp.value, n: E.length, marcas: m, matras: Z.matras(m), sils: E.map((x) => x.sil).join("|") }; };
