@@ -32,7 +32,7 @@
   const base = (el, ctr) => { el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div>${ctr}</div></div><div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`); return (s) => el.querySelector(s); };
   const rng = (n) => { let s = n | 0; return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
-  /* nome: "A tabela de uma palavra: oito casos, três números" · matéria: Sânscrito · tema: SG04, SG05 */
+  /* nome: "A tabela de uma palavra: oito casos, três números" · matéria: Sânscrito · tema: SG04, SG05, SG06 */
   SIM.saDeclTabela = (el, F, op = {}) => { const LS = (op.lemas || S().DECL.map((x) => x.iast)).map(Z.lema).filter(Boolean); let il = 0, caso = "nom", ni = 0, esconde = false; const vistos = new Set();
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">palavra: ${LS.map((L, i) => `<button class="bt peq" data-p="${i}" aria-pressed="${i === 0}">${L.iast}</button>`).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-v="esc" aria-pressed="false">esconder e lembrar</button></div>`);
     const est = () => { const L = LS[il], fs = Z.forma(L, caso, ni); return { lema: L.iast, caso, ni, formas: fs.map((f) => f.iast), vedicas: L.casos[caso][ni].filter((f) => f.ved).map((f) => f.iast), esconde, vistos: vistos.size, iguais: Z.celulas(L).filter((c) => (c.caso !== caso || c.ni !== ni) && c.formas.some((f) => fs.some((g) => g.iast === f.iast))).map((c) => c.caso + c.ni) }; };
@@ -46,7 +46,7 @@
     el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ lema: +b.dataset.p }))); q("[data-v=esc]").addEventListener("click", () => poe({ esconde: !esconde }));
     SIM.saDeclTabela._ult = { poe, est }; vistos.add(caso + ni); desenha(); };
 
-  /* nome: "Que caso é este? Reconheça a forma" · matéria: Sânscrito · tema: SG04 */
+  /* nome: "Que caso é este? Reconheça a forma" · matéria: Sânscrito · tema: SG04, SG06 */
   SIM.saQueCaso = (el, F, op = {}) => { const LS = (op.lemas || S().DECL.map((x) => x.iast)).map(Z.lema).filter(Boolean); let rnd = Math.random, atual = null, selC = null, selN = null, certas = 0, total = 0, feito = false;
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">caso: ${S().CASOS.map((c) => `<button class="bt peq" data-c="${c.id}" aria-pressed="false">${c.pt}</button>`).join("")}</div><div class="bts escolha" style="margin-top:8px">número: ${Z.NUM.map((n, i) => `<button class="bt peq" data-n="${i}" aria-pressed="false">${n[1]}</button>`).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt" data-v="ok">conferir</button><button class="bt peq" data-v="prox">outra forma</button></div>`);
     const nova = () => { const L = LS[Math.floor(rnd() * LS.length)], cs = Z.celulas(L), c = cs[Math.floor(rnd() * cs.length)], f = c.formas[Math.floor(rnd() * c.formas.length)]; atual = { L, f, certos: Z.analisa(f.iast, [L]) }; selC = selN = null; feito = false; desenha(); };

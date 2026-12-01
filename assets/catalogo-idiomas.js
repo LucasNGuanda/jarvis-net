@@ -48,7 +48,7 @@ window.CATALOGO.push(
     ["SG03","Sandhi consonantal e visarga",[],true],
     ["SG04","Os oito casos (vibhakti)",[],true],
     ["SG05","Declinação dos temas em -a (masculino e neutro)",[],true],
-    ["SG06","Declinação dos temas em -ā e -ī (feminino)",[]],
+    ["SG06","Declinação dos temas em -ā e -ī (feminino)",[],true],
     ["SG07","Outros temas nominais",[]],
     ["SG08","Pronomes",[]],
     ["SG09","Verbos: presente e as dez classes",[]],
