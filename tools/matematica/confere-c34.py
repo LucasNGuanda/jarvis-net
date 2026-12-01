@@ -135,4 +135,85 @@ def _ciii02():
         okk(f"CIII02 polares: r = {r}, θ = {g}°: {'y' if q else 'x'} = {v}", abs(r * (sin(radians(g)) if q else cos(radians(g))) - v) < 1e-9)
 _ciii02()
 
+# ---------- CIII03 ----------
+def _ciii03():
+    h = 1e-5
+    def dx(f, x, y): return (f(x + h, y) - f(x - h, y)) / (2 * h)
+    def dy(f, x, y): return (f(x, y + h) - f(x, y - h)) / (2 * h)
+    def fluxo(P, Q, x0, x1, y0, y1, n=2000):
+        s = 0.0
+        for i in range(n):
+            y = y0 + (i + 0.5) * (y1 - y0) / n; x = x0 + (i + 0.5) * (x1 - x0) / n
+            s += (P(x1, y) - P(x0, y)) * (y1 - y0) / n + (Q(x, y1) - Q(x, y0)) * (x1 - x0) / n
+        return s
+    def circ(P, Q, x0, x1, y0, y1, n=2000):
+        s = 0.0
+        for i in range(n):
+            y = y0 + (i + 0.5) * (y1 - y0) / n; x = x0 + (i + 0.5) * (x1 - x0) / n
+            s += (P(x, y0) - P(x, y1)) * (x1 - x0) / n + (Q(x1, y) - Q(x0, y)) * (y1 - y0) / n
+        return s
+    # Teorema 1
+    f = lambda x, y: x * x + y * y
+    def dd(f, x, y, u): return (f(x + h * u[0], y + h * u[1]) - f(x - h * u[0], y - h * u[1])) / (2 * h)
+    okk("CIII03 Teorema 1: f = x² + y² em (1,5; 2): gradiente (3; 4); taxas 3, 4, 5 e 0 nas direções (1;0), (0;1), (0,6;0,8) e (0,8;−0,6)", perto(dx(f, 1.5, 2), 3, 1e-6) and perto(dy(f, 1.5, 2), 4, 1e-6) and perto(dd(f, 1.5, 2, (1, 0)), 3, 1e-6) and perto(dd(f, 1.5, 2, (0, 1)), 4, 1e-6) and perto(dd(f, 1.5, 2, (0.6, 0.8)), 5, 1e-6) and abs(dd(f, 1.5, 2, (0.8, -0.6))) < 1e-6)
+    mx = max(dd(f, 1.5, 2, (cos(radians(g / 10)), sin(radians(g / 10)))) for g in range(3600))
+    okk("CIII03 Teorema 1: varrendo 3600 direções, a maior taxa é 5 = |gradiente|", abs(mx - 5) < 1e-5)
+    # Teoremas 2 e 3 com números
+    okk("CIII03 Teorema 2: F = (3x; 2y) no quadrado [1;2]²: lados 6, −3, 4, −2; fluxo 5 = div", perto(fluxo(lambda x, y: 3 * x, lambda x, y: 2 * y, 1, 2, 1, 2), 5) and 6 - 3 + 4 - 2 == 5)
+    okk("CIII03 Teorema 3: F = (−2y; 3x) no quadrado [1;2]²: contribuições −2, 6, 4, −3; circulação 5 = rot", perto(circ(lambda x, y: -2 * y, lambda x, y: 3 * x, 1, 2, 1, 2), 5) and -2 + 6 + 4 - 3 == 5)
+    okk("CIII03 Teorema 4: f = x²y: rotacional do gradiente (2xy; x²) é zero em 4 pontos", all(abs(dx(lambda x, y: x * x, x, y) - dy(lambda x, y: 2 * x * y, x, y)) < 1e-6 for x, y in [(1, 2), (-2, 3), (0.5, -1), (3, 3)]))
+    # exemplos
+    for a, b, x0, y0, u1, u2 in [(2, 3, 2, 3, 3, 4), (4, 2, 3, 2, 4, 3), (3, 3, 2, 2, 3, 4)]:
+        f = lambda x, y: a * x * x + b * y * y; g = (2 * a * x0, 2 * b * y0)
+        okk(f"CIII03 exemplo 1: f = {a}x² + {b}y² em ({x0}; {y0}): gradiente {g}, derivada na direção ({u1}/5; {u2}/5) = {(g[0] * u1 + g[1] * u2) / 5}", perto(dx(f, x0, y0), g[0], 1e-6) and perto(dy(f, x0, y0), g[1], 1e-6) and perto(dd(f, x0, y0, (u1 / 5, u2 / 5)), (g[0] * u1 + g[1] * u2) / 5, 1e-6))
+    for a, b, x0, y0 in [(2, 3, 2, 3), (4, 2, 3, 2), (3, 4, 2, 2)]:
+        P = lambda x, y: a * x * x * y; Q = lambda x, y: b * x * y * y; e = 0.01
+        okk(f"CIII03 exemplo 2: F = ({a}x²y; {b}xy²) em ({x0}; {y0}): div {2 * (a + b) * x0 * y0}, rot {b * y0 * y0 - a * x0 * x0} (derivadas e fluxo/circulação num quadradinho)", perto(dx(P, x0, y0) + dy(Q, x0, y0), 2 * (a + b) * x0 * y0, 1e-6) and perto(dx(Q, x0, y0) - dy(P, x0, y0), b * y0 * y0 - a * x0 * x0, 1e-6) and abs(fluxo(P, Q, x0 - e, x0 + e, y0 - e, y0 + e, 400) / (4 * e * e) - 2 * (a + b) * x0 * y0) < 1e-3 * 2 * (a + b) * x0 * y0 and abs(circ(P, Q, x0 - e, x0 + e, y0 - e, y0 + e, 400) / (4 * e * e) - (b * y0 * y0 - a * x0 * x0)) < 0.01)
+    # rotacional 3D por diferenças
+    def rot3(F, p):
+        def d(i, j):  # derivada da componente i em relação à variável j
+            a = list(p); b = list(p); a[j] += h; b[j] -= h
+            return (F(*a)[i] - F(*b)[i]) / (2 * h)
+        return (d(2, 1) - d(1, 2), d(0, 2) - d(2, 0), d(1, 0) - d(0, 1))
+    def div3(F, p):
+        s = 0
+        for j in range(3):
+            a = list(p); b = list(p); a[j] += h; b[j] -= h
+            s += (F(*a)[j] - F(*b)[j]) / (2 * h)
+        return s
+    for a, b, c in [(2, 3, 4), (5, 2, 3)]:
+        Fc = lambda x, y, z: (-a * y, b * x, c * z)
+        okk(f"CIII03 exemplo 3: F = (−{a}y; {b}x; {c}z): rot (0; 0; {a + b}), div {c}", all(perto(u, v, 1e-6) for u, v in zip(rot3(Fc, (1.3, -0.7, 2)), (0, 0, a + b))) and perto(div3(Fc, (1.3, -0.7, 2)), c, 1e-6))
+    for a, b, c in [(1, 4, 2), (3, 2, 5)]:
+        Fc = lambda x, y, z: (a * y * z, b * x * z, c * x * y); x, y, z = 1.5, -2, 3
+        okk(f"CIII03 ex. 9: F = ({a}yz; {b}xz; {c}xy): rot = (({c}−{b})x; ({a}−{c})y; ({b}−{a})z)", all(perto(u, v, 1e-5) for u, v in zip(rot3(Fc, (x, y, z)), ((c - b) * x, (a - c) * y, (b - a) * z))))
+        Gc = lambda x, y, z: (a * x * y, b * y * z, c * z * x)
+        okk(f"CIII03 ex. 8: F = ({a}xy; {b}yz; {c}zx): div = {a}y + {b}z + {c}x", perto(div3(Gc, (x, y, z)), a * y + b * z + c * x, 1e-6))
+    # identidades em funções de teste
+    ft = lambda x, y, z: sin(x * y) + x * z * z + exp(y) * z
+    grad = lambda x, y, z: ((ft(x + h, y, z) - ft(x - h, y, z)) / (2 * h), (ft(x, y + h, z) - ft(x, y - h, z)) / (2 * h), (ft(x, y, z + h) - ft(x, y, z - h)) / (2 * h))
+    okk("CIII03 identidade: rot(grad f) = 0 para f = sen(xy) + xz² + e^y·z (diferenças de diferenças)", all(abs(u) < 1e-4 for u in rot3(grad, (0.4, 0.7, -0.3))))
+    Ft = lambda x, y, z: (x * y * z + sin(z), x * x * z - cos(y * z), exp(x) * y + z * z * x)
+    rotF = lambda x, y, z: rot3(Ft, (x, y, z))
+    okk("CIII03 identidade: div(rot F) = 0 para um campo de teste", abs(div3(rotF, (0.4, 0.7, -0.3))) < 1e-4)
+    # campo do chefão
+    P = lambda x, y: -y / (x * x + y * y); Q = lambda x, y: x / (x * x + y * y)
+    okk("CIII03 chefão (c): (−y; x)/(x² + y²) tem rotacional zero em 4 pontos e circulação 2π em circunferências de raio 0,5, 1 e 3", all(abs(dx(Q, x, y) - dy(P, x, y)) < 1e-6 for x, y in [(1, 2), (-2, 0.5), (0.3, -1), (3, 3)]) and all(perto(sum((P(Rg * cos(t), Rg * sin(t)) * (-Rg * sin(t)) + Q(Rg * cos(t), Rg * sin(t)) * (Rg * cos(t))) * 2 * pi / 2000 for t in [(i + 0.5) * 2 * pi / 2000 for i in range(2000)]), 2 * pi) for Rg in [0.5, 1, 3]))
+    lf = lambda x, y: log(sqrt(x * x + y * y)); k = 1e-3
+    okk("CIII03 chefão (d): laplaciano de ln r é zero em 3 pontos (diferenças segundas)", all(abs((lf(x + k, y) + lf(x - k, y) + lf(x, y + k) + lf(x, y - k) - 4 * lf(x, y)) / (k * k)) < 1e-5 for x, y in [(1, 2), (-2, 0.5), (3, 3)]))
+    # exercícios de fluxo e circulação
+    for a, b, c, L in [(3, 2, 1, 2), (4, 1, 3, 4), (1, 1, 2, 2)]:
+        okk(f"CIII03 ex. 13: fluxo de ({a}x + {c}y; {c}x + {b}y) no quadrado de lado {L}: {(a + b) * L * L}", perto(fluxo(lambda x, y: a * x + c * y, lambda x, y: c * x + b * y, -L / 2, L / 2, -L / 2, L / 2), (a + b) * L * L))
+    for a, b, Rg in [(1, 3, 2), (4, 2, 3), (2, 2, 1)]:
+        okk(f"CIII03 ex. 14: circulação de (−{a}y; {b}x) na circunferência de raio {Rg}: {(a + b) * Rg * Rg}π", perto(sum(((-a * Rg * sin(t)) * (-Rg * sin(t)) + (b * Rg * cos(t)) * (Rg * cos(t))) * 2 * pi / 2000 for t in [(i + 0.5) * 2 * pi / 2000 for i in range(2000)]), (a + b) * Rg * Rg * pi))
+    for x0, y0 in [(1, 2), (-3, 1), (2, 3)]:
+        okk(f"CIII03 ex. 15: div de (x² + y²)(x; y) em ({x0}; {y0}): {4 * (x0 * x0 + y0 * y0)}", perto(dx(lambda x, y: (x * x + y * y) * x, x0, y0) + dy(lambda x, y: (x * x + y * y) * y, x0, y0), 4 * (x0 * x0 + y0 * y0), 1e-6))
+    for a, b, c, x0, y0 in [(1, 2, 3, 2, 1), (3, 1, 4, 3, 2)]:
+        pot = lambda x, y: a * x * x + c * x * y + b * y * y
+        okk(f"CIII03 ex. 11: ({2 * a}x + {c}y; {c}x + {2 * b}y) é o gradiente de {a}x² + {c}xy + {b}y²; f({x0}; {y0}) = {pot(x0, y0)}", perto(dx(pot, x0, y0), 2 * a * x0 + c * y0, 1e-6) and perto(dy(pot, x0, y0), c * x0 + 2 * b * y0, 1e-6))
+    okk("CIII03 ex. 10: (kxy + b; ax²) com k = 2a é o gradiente de ax²y + bx (a = 3, b = 2)", perto(dx(lambda x, y: 3 * x * x * y + 2 * x, 1.2, 0.7), 6 * 1.2 * 0.7 + 2, 1e-6) and perto(dy(lambda x, y: 3 * x * x * y + 2 * x, 1.2, 0.7), 3 * 1.44, 1e-6))
+    for nome, P, Q, dv, rt in [("(x; y)", lambda x, y: x, lambda x, y: y, 2, 0), ("(−y; x)", lambda x, y: -y, lambda x, y: x, 0, 2), ("(x; −y)", lambda x, y: x, lambda x, y: -y, 0, 0), ("(x − y; x + y)", lambda x, y: x - y, lambda x, y: x + y, 2, 2), ("(y; 0)", lambda x, y: y, lambda x, y: 0, 0, -1)]:
+        okk(f"CIII03 campo {nome}: div {dv} e rot {rt} (derivadas e quadradinho)", perto(dx(P, 0.7, -1.2) + dy(Q, 0.7, -1.2), dv, 1e-6) and perto(dx(Q, 0.7, -1.2) - dy(P, 0.7, -1.2), rt, 1e-6) and perto(fluxo(P, Q, 0.2, 1.2, -1.7, -0.7, 200), dv) and perto(circ(P, Q, 0.2, 1.2, -1.7, -0.7, 200), rt))
+_ciii03()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))

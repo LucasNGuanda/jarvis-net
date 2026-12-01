@@ -126,7 +126,7 @@ window.CATALOGO.push(
   { id:"MK3", area:"matcalc", letra:"3", cor:"--mK3", nome:"Cálculo 3", desc:"Cálculo vetorial: curvas, mudança de variáveis, campos, integrais de linha e de superfície, Green, Gauss e Stokes.", temas:[
     ["CIII01","Curvas no espaço e funções vetoriais",[],true],
     ["CIII02","Mudança de variáveis em integrais múltiplas",[],true],
-    ["CIII03","Campos vetoriais: gradiente, divergente e rotacional",[]],
+    ["CIII03","Campos vetoriais: gradiente, divergente e rotacional",[],true],
     ["CIII04","Integrais de linha e campos conservativos",[]],
     ["CIII05","Teorema de Green",[]],
     ["CIII06","Superfícies parametrizadas e integrais de superfície",[]],

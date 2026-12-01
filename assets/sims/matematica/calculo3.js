@@ -83,4 +83,61 @@
       status: (v) => { const e = est(v); return `O ponto P é dado por três números: <b>ρ</b> = ${nt(v.ro)} (distância à origem, laranja), <b>φ</b> = ${nt(v.fi, 0)}° (ângulo com o eixo z, arco verde) e <b>θ</b> = ${nt(v.te, 0)}° (ângulo da "sombra" de P no chão com o eixo x, arco azul). A sombra mede ρ sen φ = ${nt(v.ro * Math.sin(v.fi * RAD), 3)}; daí x = ρ sen φ cos θ, y = ρ sen φ sen θ e z = ρ cos φ. A caixinha vermelha tem sempre os mesmos Δρ = 0,5, Δφ = 15° e Δθ = 15°, mas o tamanho dela muda com a posição: as três arestas medem Δρ, ρ·Δφ e ρ sen φ·Δθ. O produto dá o volume aproximado, <b>ρ² sen φ</b> · Δρ Δφ Δθ: é o fator que entra nas integrais triplas em esféricas. Leve P para perto do eixo z (φ pequeno): a caixinha afina. Aumente ρ: ela cresce com o quadrado.`; } });
     function est(v) { v = v || pc.val(); const fi = v.fi * RAD, te = v.te * RAD, vx = (DA * (-(Math.cos(fi + DA) - Math.cos(fi))) * ((v.ro + D0) ** 3 - v.ro ** 3)) / 3; return { ro: v.ro, fi, te, p: C3.esf(v.ro, fi, te), jac: v.ro * v.ro * Math.sin(fi), vcx: vx, aprox: v.ro * v.ro * Math.sin(fi) * D0 * DA * DA, az: v._az }; }
     SIM.c3Esfericas._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- CIII03: campos vetoriais (gradiente, divergente, rotacional) ---------- */
+  /* setas de um campo plano numa grade: comprimento proporcional ao módulo (a maior ocupa k do passo) */
+  C3.setas = (Fc, [x0, x1, y0, y1], o = {}) => { const p = o.passo || 1, f0 = o.fol === undefined ? p / 2 : o.fol, pts = []; let mx = 1e-9; for (let x = Math.ceil((x0 + f0) / p - 1e-9) * p; x <= x1 - f0 + 1e-9; x += p) for (let y = Math.ceil((y0 + f0) / p - 1e-9) * p; y <= y1 - f0 + 1e-9; y += p) { const f = Fc(x, y); if (!f || !Number.isFinite(f[0]) || !Number.isFinite(f[1])) continue; pts.push([x, y, f]); mx = Math.max(mx, Math.hypot(f[0], f[1])); }
+    const s = [], k = ((o.k || 0.9) * p) / mx, est = o.est || { cor: "#4c8dff", larg: 1.4 }; pts.forEach(([x, y, f]) => { const n = Math.hypot(f[0], f[1]) * k; if (n < 0.05) return; s.push(...GA.seta([x - (f[0] * k) / 2, y - (f[1] * k) / 2], [x + (f[0] * k) / 2, y + (f[1] * k) / 2], est, Math.min(0.2, n * 0.4))); }); return s; };
+  /* curva de nível f = c numa janela (quadrados em marcha) */
+  C3.nivel = (f, [x0, x1, y0, y1], c, n = 60, est) => { const s = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, V = []; for (let i = 0; i <= n; i++) { V[i] = []; for (let j = 0; j <= n; j++) V[i][j] = f(x0 + i * hx, y0 + j * hy) - c; }
+    const it = (a, b) => [a.p[0] + ((b.p[0] - a.p[0]) * a.v) / (a.v - b.v), a.p[1] + ((b.p[1] - a.p[1]) * a.v) / (a.v - b.v)];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => ({ p: [x0 + a * hx, y0 + b * hy], v: V[a][b] })), cr = []; for (let k = 0; k < 4; k++) { const a = q[k], b = q[(k + 1) % 4]; if (a.v < 0 !== b.v < 0) cr.push(it(a, b)); } if (cr.length >= 2) s.push([cr[0], cr[1], est]); if (cr.length === 4) s.push([cr[2], cr[3], est]); } return s; };
+  /* campos planos do laboratório: F, divergente e rotacional (componente z) exatos */
+  C3.CAMPOS = [
+    { id: "radial", tx: "F = (x; y)", F: (x, y) => [x, y], div: () => 2, rot: () => 0 },
+    { id: "giro", tx: "F = (−y; x)", F: (x, y) => [-y, x], div: () => 0, rot: () => 2 },
+    { id: "cisalhamento", tx: "F = (y; 0)", F: (x, y) => [y, 0], div: () => 0, rot: () => -1 },
+    { id: "sela", tx: "F = (x; −y)", F: (x, y) => [x, -y], div: () => 0, rot: () => 0 },
+    { id: "fonte variável", tx: "F = (x²/4; y)", F: (x, y) => [(x * x) / 4, y], div: (x) => x / 2 + 1, rot: () => 0 },
+    { id: "giro variável", tx: "F = (0; x²/3)", F: (x, y) => [0, (x * x) / 3], div: () => 0, rot: (x) => (2 * x) / 3 },
+  ];
+  /* fluxo para fora e circulação anti-horária no quadrado de centro c e meio lado h (Simpson em cada lado) */
+  C3.quadrado = (Fc, c, h) => { const I = (g) => C3.simpson(g, -h, h, 40), [a, b] = c;
+    const fluxo = I((s) => Fc(a + h, b + s)[0]) - I((s) => Fc(a - h, b + s)[0]) + I((s) => Fc(a + s, b + h)[1]) - I((s) => Fc(a + s, b - h)[1]);
+    const circ = I((s) => Fc(a + s, b - h)[0]) + I((s) => Fc(a + h, b + s)[1]) - I((s) => Fc(a + s, b + h)[0]) - I((s) => Fc(a - h, b + s)[1]);
+    const z = (v) => (Math.abs(v) < 5e-10 ? 0 : v); return { fluxo: z(fluxo), circ: z(circ), area: 4 * h * h }; };
+
+  /* nome: "Campo vetorial: fluxo e circulação num quadradinho" · matéria: Matemática · tema: CIII03 */
+  SIM.c3Campo = (el, F) => { const VIS = [-6, 6, -4.5, 4.5], H = 0.5; let ic = 0;
+    const pa = GA.palco(el, { vista: VIS, passo: 0, pts: { P: [2, 1] }, rot: { P: "P" },
+      ctrls: `<div class="ctrls"><div><div class="bts">campo: ${C3.CAMPOS.map((c, i) => `<button class="bt peq" aria-pressed="${i === 0}" data-c="${i}">${c.tx}</button>`).join("")}</div></div></div>`,
+      limita: (k, p) => [Math.max(-5, Math.min(5, Math.round(p[0] * 2) / 2)), Math.max(-3.5, Math.min(3.5, Math.round(p[1] * 2) / 2))],
+      cena: (P) => { const c = C3.CAMPOS[ic], [a, b] = P.P, g = GA.grade(VIS); return { pols: [{ pts: [[a - H, b - H], [a + H, b - H], [a + H, b + H], [a - H, b + H]], cor: "var(--warn)", op: 0.25, larg: 2.2 }], segs: g.segs.concat(C3.setas(c.F, VIS, { passo: 1, fol: 0.5 })), txt: g.txt }; },
+      leitor: (P) => { const e = est(P); return vis("campo", C3.CAMPOS[ic].tx) + vis("fluxo para fora do quadradinho", nt(e.fluxo, 4)) + vis("fluxo ÷ área", nt(e.divNum, 4)) + vis("divergente em P", nt(e.div, 4)) + vis("circulação no contorno", nt(e.circ, 4)) + vis("circulação ÷ área", nt(e.rotNum, 4)) + vis("rotacional em P", nt(e.rot, 4)); },
+      status: (P) => { const e = est(P), d = Math.abs(e.div) < 1e-9 ? "o que entra no quadradinho é igual ao que sai: divergente zero" : e.div > 0 ? "sai mais do que entra: o ponto funciona como uma <b>fonte</b> (divergente positivo)" : "entra mais do que sai: o ponto funciona como um <b>sumidouro</b> (divergente negativo)", r = Math.abs(e.rot) < 1e-9 ? "uma rodinha de pás posta em P não giraria: rotacional zero" : e.rot > 0 ? "uma rodinha de pás posta em P giraria no sentido <b>anti-horário</b> (rotacional positivo)" : "uma rodinha de pás posta em P giraria no sentido <b>horário</b> (rotacional negativo)";
+        return `O quadradinho laranja tem centro P = (${nt(e.p[0])}; ${nt(e.p[1])}) e lado 1 (arraste P; troque o campo). <b>Fluxo</b>: somando, ao longo dos quatro lados, a parte do campo que atravessa para fora, dá ${nt(e.fluxo, 4)}; ${d}. <b>Circulação</b>: somando, ao longo do contorno percorrido no sentido anti-horário, a parte do campo que acompanha o caminho, dá ${nt(e.circ, 4)}; ${r}. Dividindo pela área do quadradinho, os dois números coincidem aqui com o divergente e o rotacional calculados pelas derivadas parciais.`; } });
+    el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { ic = +b.dataset.c; el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pa.redesenha(); }));
+    function est(P) { P = P || pa.P; const c = C3.CAMPOS[ic], q = C3.quadrado(c.F, P.P, H); return { campo: c.id, p: P.P.slice(), fluxo: q.fluxo, circ: q.circ, divNum: q.fluxo / q.area, rotNum: q.circ / q.area, div: c.div(P.P[0], P.P[1]), rot: c.rot(P.P[0], P.P[1]) }; }
+    SIM.c3Campo._ult = { poe: (o) => { if (o.campo !== undefined) { ic = typeof o.campo === "number" ? o.campo : C3.CAMPOS.findIndex((c) => c.id === o.campo); el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.c === ic))); } if (o.p) pa.P.P = o.p.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
+
+  /* funções de duas variáveis do laboratório do gradiente: f e gradiente exatos */
+  C3.FUNCS = [
+    { id: "taça", tx: "f = (x² + y²)/4", f: (x, y) => (x * x + y * y) / 4, g: (x, y) => [x / 2, y / 2] },
+    { id: "sela", tx: "f = (x² − y²)/4", f: (x, y) => (x * x - y * y) / 4, g: (x, y) => [x / 2, -y / 2] },
+    { id: "rampa ondulada", tx: "f = x/2 + sen y", f: (x, y) => x / 2 + Math.sin(y), g: (x, y) => [0.5, Math.cos(y)] },
+    { id: "morro", tx: "f = 4e^(−(x² + y²)/8)", f: (x, y) => 4 * Math.exp(-(x * x + y * y) / 8), g: (x, y) => { const e = Math.exp(-(x * x + y * y) / 8); return [-x * e, -y * e]; } },
+  ];
+
+  /* nome: "Gradiente, curvas de nível e derivada direcional" · matéria: Matemática · tema: CIII03 */
+  SIM.c3Gradiente = (el, F) => { const VIS = [-6, 6, -4.5, 4.5]; let ic = 0;
+    const pa = GA.palco(el, { vista: VIS, passo: 0, pts: { P: [2, 1], Q: [3.5, 3] }, rot: { P: "P", Q: "Q" },
+      ctrls: `<div class="ctrls"><div><div class="bts">função: ${C3.FUNCS.map((c, i) => `<button class="bt peq" aria-pressed="${i === 0}" data-c="${i}">${c.tx}</button>`).join("")}</div></div></div>`,
+      limita: (k, p, P) => { const q = [Math.max(-5.5, Math.min(5.5, Math.round(p[0] * 4) / 4)), Math.max(-4, Math.min(4, Math.round(p[1] * 4) / 4))], o = k === "P" ? P.Q : P.P; return Math.hypot(q[0] - o[0], q[1] - o[1]) < 0.4 ? P[k] : q; },
+      cena: (P) => { const c = C3.FUNCS[ic], e = est(P), g = GA.grade(VIS), fino = { cor: "var(--ink2)", larg: 0.9 }; let segs = g.segs.slice(); const f0 = c.f(P.P[0], P.P[1]); for (let k = -8; k <= 8; k++) if (k !== 0) segs = segs.concat(C3.nivel(c.f, VIS, f0 + k * 0.75, 48, fino));
+        segs = segs.concat(C3.nivel(c.f, VIS, f0, 72, { cor: "var(--warn)", larg: 2.6 }), GA.seta(P.P, [P.P[0] + e.grad[0], P.P[1] + e.grad[1]], { cor: "#3dd68c", larg: 3 }, 0.3), GA.seta(P.P, [P.P[0] + 1.5 * e.u[0], P.P[1] + 1.5 * e.u[1]], { cor: "#4c8dff", larg: 2.4 }, 0.26), [[P.P, P.Q, { cor: "#4c8dff", larg: 1, trac: true }]]); return { segs, txt: g.txt }; },
+      leitor: (P) => { const e = est(P); return vis("função", C3.FUNCS[ic].tx) + vis("f(P)", nt(e.f, 4)) + vis("gradiente em P", `(${nt(e.grad[0], 3)}; ${nt(e.grad[1], 3)})`) + vis("módulo do gradiente", nt(e.mod, 4)) + vis("ângulo entre a direção e o gradiente", nt(e.ang, 1) + "°") + vis("derivada direcional", nt(e.dd, 4)); },
+      status: (P) => { const e = est(P); return `A curva laranja é a <b>curva de nível</b> que passa por P: nela a função vale sempre ${nt(e.f, 3)} (as cinzas são níveis vizinhos, de 0,75 em 0,75). A seta verde é o <b>gradiente</b> em P: é perpendicular à curva de nível e aponta para onde a função cresce mais depressa, à taxa de ${nt(e.mod, 3)} por unidade de comprimento. A seta azul é a direção de P para Q (arraste os dois): andando nela, a função varia à taxa de <b>${nt(e.dd, 3)}</b>, que é o gradiente vezes o cosseno do ângulo entre as duas setas (${nt(e.ang, 1)}°). ${Math.abs(e.ang - 90) < 3 ? "Com as setas perpendiculares, você anda ao longo da curva de nível e a função quase não muda." : e.ang < 3 ? "Com as setas alinhadas, a taxa é a maior possível." : e.ang > 177 ? "Em sentido oposto ao gradiente, a função cai o mais depressa possível." : "Gire Q em volta de P e veja a taxa ir do máximo (setas alinhadas) a zero (perpendiculares) e ao mínimo (opostas)."}`; } });
+    el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { ic = +b.dataset.c; el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); pa.redesenha(); }));
+    function est(P) { P = P || pa.P; const c = C3.FUNCS[ic], g = c.g(P.P[0], P.P[1]), d = [P.Q[0] - P.P[0], P.Q[1] - P.P[1]], n = Math.hypot(d[0], d[1]) || 1, u = [d[0] / n, d[1] / n], mod = Math.hypot(g[0], g[1]), dd = g[0] * u[0] + g[1] * u[1]; return { func: c.id, p: P.P.slice(), q: P.Q.slice(), f: c.f(P.P[0], P.P[1]), grad: g, mod, u, dd, ang: mod < 1e-12 ? 90 : Math.acos(Math.max(-1, Math.min(1, dd / mod))) / RAD }; }
+    SIM.c3Gradiente._ult = { poe: (o) => { if (o.func !== undefined) { ic = typeof o.func === "number" ? o.func : C3.FUNCS.findIndex((c) => c.id === o.func); el.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.c === ic))); } if (o.p) pa.P.P = o.p.slice(); if (o.q) pa.P.Q = o.q.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
 })();
