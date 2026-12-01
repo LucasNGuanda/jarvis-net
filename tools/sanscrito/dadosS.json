@@ -1,0 +1,3481 @@
+{
+ "_meta": {
+  "gerado_por": "tools/sanscrito/monta-dados.py",
+  "gerado_em": "2026-12-01",
+  "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu",
+  "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw",
+  "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"
+ },
+ "cabecalhos": {
+  "vogais": "| | | Independent form | IAST | ISO | IPA | As diacritic with प (Barakhadi) | | Independent form | IAST | ISO | IPA | As diacritic with प (Barakhadi)",
+  "consoantes": [
+   "| Phonetics → | | | | | | | | sparśa(Occlusive) | | anunāsika(Nasal) | | antastha(Approximant) | | | | ūṣman/saṃgharṣī(Fricative)",
+   "| Voicing → | | | | aghoṣa | | | | | | | | saghoṣa | | aghoṣa | | saghoṣa",
+   "| Aspiration → | | alpaprāṇa | | mahāprāṇa | | alpaprāṇa | | mahāprāṇa | | | | alpaprāṇa | | | | mahāprāṇa"
+  ],
+  "url": "https://en.wikipedia.org/wiki/Devanagari"
+ },
+ "letras": [
+  {
+   "tipo": "vogal",
+   "dev": "अ",
+   "iast": "a",
+   "ipa_devanagari": "[ɐ]",
+   "com_pa": "प",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | अ | | a | [ɐ] | प | आ | | ā | [aː] | पा",
+   "pronuncia": {
+    "ipa": "ɐ",
+    "iast": "a",
+    "aprox_en": "about",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɐ | अ, प | a | about"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "आ",
+   "iast": "ā",
+   "ipa_devanagari": "[aː]",
+   "com_pa": "पा",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | अ | | a | [ɐ] | प | आ | | ā | [aː] | पा",
+   "pronuncia": {
+    "ipa": "aː",
+    "iast": "ā",
+    "aprox_en": "bra",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| aː | आ, पा | ā | bra"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "इ",
+   "iast": "i",
+   "ipa_devanagari": "[i]",
+   "com_pa": "पि",
+   "lugar_fonte": "tālavya(Palatal)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | इ | | i | [i] | पि | ई | | ī | [iː] | पी",
+   "pronuncia": {
+    "ipa": "i",
+    "iast": "i",
+    "aprox_en": "sit",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| i | इ, पि | i | sit"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ई",
+   "iast": "ī",
+   "ipa_devanagari": "[iː]",
+   "com_pa": "पी",
+   "lugar_fonte": "tālavya(Palatal)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | इ | | i | [i] | पि | ई | | ī | [iː] | पी",
+   "pronuncia": {
+    "ipa": "iː",
+    "iast": "ī",
+    "aprox_en": "feet",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| iː | ई, पी | ī | feet"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "उ",
+   "iast": "u",
+   "ipa_devanagari": "[u]",
+   "com_pa": "पु",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | उ | | u | [u] | पु | ऊ | | ū | [uː] | पू",
+   "pronuncia": {
+    "ipa": "u",
+    "iast": "u",
+    "aprox_en": "full",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| u | उ, पु | u | full"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ऊ",
+   "iast": "ū",
+   "ipa_devanagari": "[uː]",
+   "com_pa": "पू",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | उ | | u | [u] | पु | ऊ | | ū | [uː] | पू",
+   "pronuncia": {
+    "ipa": "uː",
+    "iast": "ū",
+    "aprox_en": "fool",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| uː | ऊ, पू | ū | fool"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ऋ",
+   "iast": "ṛ",
+   "ipa_devanagari": "[r̩]",
+   "com_pa": "पृ",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ऋ | ṛ | r̥ | [r̩] | पृ | ॠ | ṝ | r̥̄ | [r̩ː] | पॄ",
+   "pronuncia": {
+    "ipa": "r̩",
+    "iast": "ṛ",
+    "aprox_en": "Similar to rhotic bird",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| r̩ | ऋ, पृ | ṛ | Similar to rhotic bird"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ॠ",
+   "iast": "ṝ",
+   "ipa_devanagari": "[r̩ː]",
+   "com_pa": "पॄ",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ऋ | ṛ | r̥ | [r̩] | पृ | ॠ | ṝ | r̥̄ | [r̩ː] | पॄ",
+   "pronuncia": {
+    "ipa": "r̩ː",
+    "iast": "ṝ",
+    "aprox_en": "longer ṛ",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| r̩ː | ॠ, पॄ | ṝ | longer ṛ"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ऌ",
+   "iast": "ḷ",
+   "ipa_devanagari": "[l̩]",
+   "com_pa": "पॢ",
+   "lugar_fonte": "dantya(Dental)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | ऌ | ḷ | l̥ | [l̩] | पॢ | ॡ | ḹ | l̥̄ | [l̩ː] | पॣ",
+   "pronuncia": {
+    "ipa": "l̩",
+    "iast": "ḷ",
+    "aprox_en": "bottle",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| l̩ | ऌ, पॢ | ḷ | bottle"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ॡ",
+   "iast": "ḹ",
+   "ipa_devanagari": "[l̩ː]",
+   "com_pa": "पॣ",
+   "lugar_fonte": "dantya(Dental)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | ऌ | ḷ | l̥ | [l̩] | पॢ | ॡ | ḹ | l̥̄ | [l̩ː] | पॣ",
+   "pronuncia": {
+    "ipa": "l̩ː",
+    "iast": "ḹ",
+    "aprox_en": "longer ḷ",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| l̩ː | ॡ, पॣ | ḹ | longer ḷ"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ए",
+   "iast": "e",
+   "ipa_devanagari": "[eː]",
+   "com_pa": "पे",
+   "lugar_fonte": "kaṇṭhatālavya(Palatovelar)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhatālavya(Palatovelar) | ए | e | ē | [eː] | पे | ऐ | | ai | [aːɪ] (in Hindi: [ɛː]) | पै",
+   "pronuncia": {
+    "ipa": "eː",
+    "iast": "e",
+    "aprox_en": "Scottish wait",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| eː | ए, पे | e | Scottish wait"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ऐ",
+   "iast": "ai",
+   "ipa_devanagari": "[aːɪ] (in Hindi: [ɛː])",
+   "com_pa": "पै",
+   "lugar_fonte": "kaṇṭhatālavya(Palatovelar)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhatālavya(Palatovelar) | ए | e | ē | [eː] | पे | ऐ | | ai | [aːɪ] (in Hindi: [ɛː]) | पै",
+   "pronuncia": {
+    "ipa": "ɐi̯",
+    "iast": "ai",
+    "aprox_en": "hi",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɐi̯ | ऐ, पै | ai | hi"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "ओ",
+   "iast": "o",
+   "ipa_devanagari": "[oː]",
+   "com_pa": "पो",
+   "lugar_fonte": "kaṇṭhoṣṭhya(Labiovelar)",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhoṣṭhya(Labiovelar) | ओ | o | ō | [oː] | पो | औ | | au | [aːʊ] (in Hindi: [ɔː]) | पौ",
+   "pronuncia": {
+    "ipa": "oː",
+    "iast": "o",
+    "aprox_en": "story",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| oː | ओ, पो | o | story"
+   }
+  },
+  {
+   "tipo": "vogal",
+   "dev": "औ",
+   "iast": "au",
+   "ipa_devanagari": "[aːʊ] (in Hindi: [ɔː])",
+   "com_pa": "पौ",
+   "lugar_fonte": "kaṇṭhoṣṭhya(Labiovelar)",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhoṣṭhya(Labiovelar) | ओ | o | ō | [oː] | पो | औ | | au | [aːʊ] (in Hindi: [ɔː]) | पौ",
+   "pronuncia": {
+    "ipa": "ɐu̯",
+    "iast": "au",
+    "aprox_en": "Received Pronunciation go",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɐu̯ | औ, पौ | au | Received Pronunciation go"
+   }
+  },
+  {
+   "tipo": "sinal",
+   "dev": "अं / ं",
+   "iast": "ṃ",
+   "ipa_devanagari": "[◌̃]",
+   "com_pa": "पं",
+   "lugar_fonte": "",
+   "duracao": "primeira coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| | अं / ं | | ṃ | [◌̃] | पं | अः / ः | | ḥ | [h] | पः",
+   "pronuncia": null
+  },
+  {
+   "tipo": "sinal",
+   "dev": "अः / ः",
+   "iast": "ḥ",
+   "ipa_devanagari": "[h]",
+   "com_pa": "पः",
+   "lugar_fonte": "",
+   "duracao": "segunda coluna",
+   "fonte": "Wikipedia (en): Devanagari, tabela de vogais",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| | अं / ं | | ṃ | [◌̃] | पं | अः / ः | | ḥ | [h] | पः",
+   "pronuncia": {
+    "ipa": "h",
+    "iast": "ḥ",
+    "aprox_en": "head",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| h | ः | ḥ | head"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "क",
+   "iast": "ka",
+   "ipa_devanagari": "[k]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 0,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "k",
+    "iast": "k",
+    "aprox_en": "skin",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| k | क | k | skin"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ख",
+   "iast": "kha",
+   "ipa_devanagari": "[kʰ]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 1,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "kʰ",
+    "iast": "kh",
+    "aprox_en": "kin",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| kʰ | ख | kh | kin"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ग",
+   "iast": "ga",
+   "ipa_devanagari": "[ɡ]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 2,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "ɡ",
+    "iast": "g",
+    "aprox_en": "again",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɡ | ग | g | again"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "घ",
+   "iast": "gha",
+   "ipa_devanagari": "[ɡʱ]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 3,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "ɡʱ",
+    "iast": "gh",
+    "aprox_en": "loghouse",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɡʱ | घ | gh | loghouse"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ङ",
+   "iast": "ṅa",
+   "ipa_devanagari": "[ŋ]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "anunāsika(Nasal)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 4,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "ŋ",
+    "iast": "ṅ",
+    "aprox_en": "sting",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ŋ | ङ | ṅ | sting"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ह",
+   "iast": "ha",
+   "ipa_devanagari": "[ɦ]",
+   "lugar_fonte": "kaṇṭhya(Velar)",
+   "modo_fonte": "ūṣman/saṃgharṣī(Fricative)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 7,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| kaṇṭhya(Velar) | क | ka[k] | ख | kha[kʰ] | ग | ga[ɡ] | घ | gha[ɡʱ] | ङ | ṅa[ŋ] | | | | | ह | ha[ɦ]",
+   "pronuncia": {
+    "ipa": "ɦ",
+    "iast": "h",
+    "aprox_en": "ahead",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɦ | ह | h | ahead"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "च",
+   "iast": "ca",
+   "ipa_devanagari": "[tʃ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 0,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "tɕ",
+    "iast": "c",
+    "aprox_en": "riches, pronounced more forward, toward the teeth (palatalized)",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| tɕ | च | c | riches, pronounced more forward, toward the teeth (palatalized)"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "छ",
+   "iast": "cha",
+   "ipa_devanagari": "[tʃʰ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 1,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "tɕʰ",
+    "iast": "ch",
+    "aprox_en": "chew",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| tɕʰ | छ | ch | chew"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ज",
+   "iast": "ja",
+   "ipa_devanagari": "[dʒ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 2,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "dʑ",
+    "iast": "j",
+    "aprox_en": "juice, pronounced more forward, toward the teeth (palatalized)",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| dʑ | ज | j | juice, pronounced more forward, toward the teeth (palatalized)"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "झ",
+   "iast": "jha",
+   "ipa_devanagari": "[dʒʱ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 3,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "dʑʱ",
+    "iast": "jh",
+    "aprox_en": "hedgehog",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| dʑʱ | झ | jh | hedgehog"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ञ",
+   "iast": "ña",
+   "ipa_devanagari": "[ɲ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "anunāsika(Nasal)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 4,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "ɲ",
+    "iast": "ñ",
+    "aprox_en": "canyon",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɲ | ञ | ñ | canyon"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "य",
+   "iast": "ya",
+   "ipa_devanagari": "[j]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "antastha(Approximant)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 5,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "j",
+    "iast": "y",
+    "aprox_en": "yak",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| j | य | y | yak"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "श",
+   "iast": "śa",
+   "ipa_devanagari": "[ʃ]",
+   "lugar_fonte": "tālavya(Palatal)",
+   "modo_fonte": "ūṣman/saṃgharṣī(Fricative)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 6,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| tālavya(Palatal) | च | ca[tʃ] | छ | cha[tʃʰ] | ज | ja[dʒ] | झ | jha[dʒʱ] | ञ | ña[ɲ] | य | ya[j] | श | śa[ʃ] | |",
+   "pronuncia": {
+    "ipa": "ɕ",
+    "iast": "ś",
+    "aprox_en": "sheep, pronounced more forward, toward the teeth (palatalized)",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɕ | श | ś | sheep, pronounced more forward, toward the teeth (palatalized)"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ट",
+   "iast": "ṭa",
+   "ipa_devanagari": "[ʈ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 0,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ʈ",
+    "iast": "ṭ",
+    "aprox_en": "stable",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ʈ | ट | ṭ | stable"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ठ",
+   "iast": "ṭha",
+   "ipa_devanagari": "[ʈʰ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 1,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ʈʰ",
+    "iast": "ṭh",
+    "aprox_en": "table",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ʈʰ | ठ | ṭh | table"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ड",
+   "iast": "ḍa",
+   "ipa_devanagari": "[ɖ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 2,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ɖ",
+    "iast": "ḍ",
+    "aprox_en": "American bird",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɖ | ड | ḍ | American bird"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ढ",
+   "iast": "ḍha",
+   "ipa_devanagari": "[ɖʱ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 3,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ɖʱ",
+    "iast": "ḍh",
+    "aprox_en": "American birdhouse",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɖʱ | ढ | ḍh | American birdhouse"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ण",
+   "iast": "ṇa",
+   "ipa_devanagari": "[ɳ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "anunāsika(Nasal)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 4,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ɳ",
+    "iast": "ṇ",
+    "aprox_en": "American burn",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ɳ | ण | ṇ | American burn"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "र",
+   "iast": "ra",
+   "ipa_devanagari": "[r]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "antastha(Approximant)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 5,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "r",
+    "iast": "r",
+    "aprox_en": "Indian roti",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| r | र | r | Indian roti"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ष",
+   "iast": "ṣa",
+   "ipa_devanagari": "[ʂ]",
+   "lugar_fonte": "mūrdhanya(Retroflex)",
+   "modo_fonte": "ūṣman/saṃgharṣī(Fricative)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 6,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| mūrdhanya(Retroflex) | ट | ṭa[ʈ] | ठ | ṭha[ʈʰ] | ड | ḍa[ɖ] | ढ | ḍha[ɖʱ] | ण | ṇa[ɳ] | र | ra[r] | ष | ṣa[ʂ]",
+   "pronuncia": {
+    "ipa": "ʂ",
+    "iast": "ṣ",
+    "aprox_en": "American worship",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ʂ | ष | ṣ | American worship"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "त",
+   "iast": "ta",
+   "ipa_devanagari": "[t̪]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 0,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "t",
+    "iast": "t",
+    "aprox_en": "stable",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| t | त | t | stable"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "थ",
+   "iast": "tha",
+   "ipa_devanagari": "[t̪ʰ]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 1,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "tʰ",
+    "iast": "th",
+    "aprox_en": "table (but dental)",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| tʰ | थ | th | table (but dental)"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "द",
+   "iast": "da",
+   "ipa_devanagari": "[d̪]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 2,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "d",
+    "iast": "d",
+    "aprox_en": "width",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| d | द | d | width"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ध",
+   "iast": "dha",
+   "ipa_devanagari": "[d̪ʱ]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 3,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "dʱ",
+    "iast": "dh",
+    "aprox_en": "redhead (but dental)",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| dʱ | ध | dh | redhead (but dental)"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "न",
+   "iast": "na",
+   "ipa_devanagari": "[n]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "anunāsika(Nasal)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 4,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "n",
+    "iast": "n",
+    "aprox_en": "tenth",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| n | न | n | tenth"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ल",
+   "iast": "la",
+   "ipa_devanagari": "[l]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "antastha(Approximant)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 5,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "l",
+    "iast": "l",
+    "aprox_en": "leaf",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| l | ल | l | leaf"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "स",
+   "iast": "sa",
+   "ipa_devanagari": "[s]",
+   "lugar_fonte": "dantya(Dental)",
+   "modo_fonte": "ūṣman/saṃgharṣī(Fricative)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 6,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| dantya(Dental) | त | ta[t̪] | थ | tha[t̪ʰ] | द | da[d̪] | ध | dha[d̪ʱ] | न | na[n] | ल | la[l] | स | sa[s]",
+   "pronuncia": {
+    "ipa": "s",
+    "iast": "s",
+    "aprox_en": "soup",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| s | स | s | soup"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "प",
+   "iast": "pa",
+   "ipa_devanagari": "[p]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 0,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "p",
+    "iast": "p",
+    "aprox_en": "span",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| p | प | p | span"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "फ",
+   "iast": "pha",
+   "ipa_devanagari": "[pʰ]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "aghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 1,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "pʰ",
+    "iast": "ph",
+    "aprox_en": "pan",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| pʰ | फ | ph | pan"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "ब",
+   "iast": "ba",
+   "ipa_devanagari": "[b]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 2,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "b",
+    "iast": "b",
+    "aprox_en": "about",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| b | ब | b | about"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "भ",
+   "iast": "bha",
+   "ipa_devanagari": "[bʱ]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "sparśa(Occlusive)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "mahāprāṇa",
+   "coluna": 3,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "bʱ",
+    "iast": "bh",
+    "aprox_en": "clubhouse",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| bʱ | भ | bh | clubhouse"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "म",
+   "iast": "ma",
+   "ipa_devanagari": "[m]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "anunāsika(Nasal)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 4,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "m",
+    "iast": "m",
+    "aprox_en": "much",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| m | म | m | much"
+   }
+  },
+  {
+   "tipo": "consoante",
+   "dev": "व",
+   "iast": "va",
+   "ipa_devanagari": "[ʋ]",
+   "lugar_fonte": "oṣṭhya(Labial)",
+   "modo_fonte": "antastha(Approximant)",
+   "voz_fonte": "saghoṣa",
+   "aspiracao_fonte": "alpaprāṇa",
+   "coluna": 5,
+   "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "| oṣṭhya(Labial) | प | pa[p] | फ | pha[pʰ] | ब | ba[b] | भ | bha[bʱ] | म | ma[m] | व | va[ʋ] | |",
+   "pronuncia": {
+    "ipa": "ʋ",
+    "iast": "v",
+    "aprox_en": "between wine and vine",
+    "fonte": "Wikipedia (en): Help:IPA/Sanskrit",
+    "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit",
+    "trecho": "| ʋ | व | v | between wine and vine"
+   }
+  }
+ ],
+ "frases_fonte": {
+  "consoantes_ipa_hindi": {
+   "valor": "The table below shows the consonant letters (in combination with inherent vowel a) and their arrangement. To the right of the Devanāgarī letter it shows the Latin script transliteration using International Alphabet of Sanskrit Transliteration, and the phonetic value (IPA) in Hindi.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "varnamala": {
+   "valor": "The letter order of Devanāgarī, like nearly all Brāhmic scripts, is based on phonetic principles that consider both the manner and place of articulation of the consonants and vowels they represent. This arrangement is usually referred to as the varṇamālā (\"garland of letters\"). The format of Devanāgarī for Sanskrit serves as the prototype for its application, with minor variations or additions, to other languages.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "anusvara_visarga": {
+   "valor": "Arranged with the vowels are two consonantal diacritics, the final nasal anusvāra ं ṃ and the final fricative visarga ः ḥ (called अं aṃ and अः aḥ). Masica (1991:146) notes of the anusvāra in Sanskrit that \"there is some controversy as to whether it represents a homorganic nasal stop ..., a nasalised vowel, a nasalised semivowel, or all these according to context\". The visarga represents post-vocalic voiceless glottal fricative [h], in Sanskrit an allophone of s, or less commonly r, usually in word-final position. Some traditions of recitation append an echo of the vowel after the breath: इः [ihi]. Masica (1991:146) considers the visarga along with letters ङ ṅa and ञ ña for the \"largely predictable\" velar and palatal nasals to be examples of \"phonetic overkill in the system\".",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "virama": {
+   "valor": "The virāma or halanta diacritic ् expresses the absence of a vowel after the consonant, e.g. क्‌ष can represent kṣa.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "l_longo": {
+   "valor": "ḹ is not an actual phoneme of Sanskrit, but rather a graphic convention included among the vowels in order to maintain the symmetry of short–long pairs of letters.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "silabicas": {
+   "valor": "The syllabic consonants ॠ ṝ, ऌ ḷ, and ॡ ḹ are specific to Sanskrit and not included in the varṇamālā of other languages.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "vogal_inerente": {
+   "valor": "A vowel combines with a consonant in their diacritic form. For example, the vowel ऊ (ū) combines with the consonant छ् (ch) to form the syllabic letter छू (chū), with halanta (cancel sign) removed and added vowel sign which is indicated by diacritics. The vowel अ (a) combines with the consonant छ् (ch) to form छ (cha) with halanta removed. But the diacritic series of च, छ, ज, झ (ca, cha, ja, jha, respectively) is without any added vowel sign, as the vowel अ (a) is inherent.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "ipa_chave": {
+   "valor": "| | This is the pronunciation key for IPA transcriptions of Sanskrit on Wikipedia.It provides a set of symbols to represent the pronunciation of Sanskrit in Wikipedia articles, and example words that illustrate the sounds that correspond to them. Integrity must be maintained between the key and the ",
+   "url": "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit"
+  }
+ },
+ "palavras": {
+  "अग्नि": {
+   "entradas": [
+    {
+     "classe": "propn",
+     "cabeca": "{{sa-propn|m|tr=agní}}",
+     "defs": [
+      {
+       "texto": "[[Agni]], [[god]] of [[fire]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.1.1",
+         "passagem": "'''अ॒ग्निम्'''ई॑ळे पु॒रोहि॑तं य॒ज्ञस्य॑ दे॒वमृ॒त्विजं॑ ।<br>होता॑रं रत्न॒धात॑मं ॥",
+         "traducao_en": "I glorify '''Agni''', the high priest of the sacrifice, the divine, the ministrant, who presents the oblation (to the gods), and is the possessor of great wealth.",
+         "trecho": "#* {{RQ|sa||RV|1.1.1|passage='''अ॒ग्निम्'''ई॑ळे पु॒रोहि॑तं य॒ज्ञस्य॑ दे॒वमृ॒त्विजं॑ ।<br>होता॑रं रत्न॒धात॑मं ॥|t=I glorify '''Agni''', the high priest of the sacrifice, the divine, the ministrant, who presents the oblation (to the gods), and is the possessor of great wealth.}}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=agní}}",
+     "defs": [
+      {
+       "texto": "[[fire]], [[sacrificial]] fire (of three kinds, {{m|sa|गार्हपत्य}}, {{m|sa|आहवनीय}}, and {{m|sa|दक्षिण}})",
+       "citacoes": []
+      },
+      {
+       "texto": "the number [[three]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the fire of the stomach, digestive faculty, gastric fluid",
+       "citacoes": []
+      },
+      {
+       "texto": "[[bile]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[gold]]",
+       "citacoes": []
+      },
+      {
+       "texto": "plants of species {{taxfmt|Semecarpus anacardium|species}}, {{taxfmt|Plumbago zeylanica|species}}, {{taxlink|Plumbago indica|species}}, and {{taxlink|Citrus aurantifolia|species}}",
+       "citacoes": []
+      },
+      {
+       "texto": "mystical [[substitute]] for the letter ''r''",
+       "citacoes": []
+      },
+      {
+       "texto": "in the {{m|sa|कातन्त्र}} grammar, name of noun-stems ending in ''i'' and ''u''",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): अग्नि",
+   "url": "https://en.wiktionary.org/wiki/अग्नि"
+  },
+  "अङ्ग": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|head=अङ्ग॑}}",
+     "defs": [
+      {
+       "texto": "a [[limb]] of the [[body]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[limb]], [[member]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[body]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[branch]], [[division]] {{q|e.g. of a [[science]]}}",
+       "citacoes": []
+      },
+      {
+       "texto": "any [[subdivision]], a supplement",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|grammar}} the [[stem]] or [[base]] of a word, but in the strong cases only",
+       "citacoes": []
+      },
+      {
+       "texto": "anything [[inferior]] or [[secondary]], anything immaterial or unessential",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|rhetoric}} an [[illustration]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|drama}} the whole of the [[subordinate]] [[character]]s",
+       "citacoes": []
+      },
+      {
+       "texto": "[[expedient]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): अङ्ग",
+   "url": "https://en.wiktionary.org/wiki/अङ्ग"
+  },
+  "अश्व": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|head=अश्व॑}}",
+     "defs": [
+      {
+       "texto": "[[horse]], [[stallion]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|4.57.1",
+         "passagem": "क्षेत्र॑स्य॒ पति॑ना व॒यं हि॒तेने॑व जयामसि ।<br> गाम्'''अश्वं॑''' पोषयि॒त्न्वा स नो॑ मृळाती॒दृशे॑ ॥",
+         "traducao_en": "With the master of the field, our friend, we triumph; may he bestow upon us cattle, '''horses''', nourishment, for by such gifts he makes us happy",
+         "trecho": "#* {{RQ|sa||RV|4.57.1|passage=क्षेत्र॑स्य॒ पति॑ना व॒यं हि॒तेने॑व जयामसि ।<br> गाम्'''अश्वं॑''' पोषयि॒त्न्वा स नो॑ मृळाती॒दृशे॑ ॥|t=With the master of the field, our friend, we triumph; may he bestow upon us cattle, '''horses''', nourishment, for by such gifts he makes us happy}}"
+        }
+       ]
+      },
+      {
+       "texto": "{{lb|sa|chess}} [[knight]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the number \"[[seven]]\" (that being the number of the horses of the sun)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[Sagittarius]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): अश्व",
+   "url": "https://en.wiktionary.org/wiki/अश्व"
+  },
+  "आत्मन्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=ātmán}}",
+     "defs": [
+      {
+       "texto": "[[breath]] ({{sa-a|RV}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[soul]], [[life]] ({{sa-a|RV}}, {{sa-a|AV}}, etc.)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[self]], [[ego]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[nature]], [[character]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a person as a whole, as opposed to their parts ({{sa-a|VS}}, {{sa-a|ŚBr}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[body]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[mind]], [[understanding]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the world-soul",
+       "citacoes": []
+      },
+      {
+       "texto": "[[effort]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[firmness]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[sun]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[fire]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[son]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|reflexive pronoun}} {{ng|a person in the predicate who is also the subject of the sentence}}",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): आत्मन्",
+   "url": "https://en.wiktionary.org/wiki/आत्मन्"
+  },
+  "इन्द्र": {
+   "entradas": [
+    {
+     "classe": "propn",
+     "cabeca": "{{sa-propn|m|tr=índra}}",
+     "defs": [
+      {
+       "texto": "[[Indra]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|2.12.3",
+         "passagem": "यो ह॒त्वाहि॒मरि॑णात्स॒प्त सिन्धू॒न्यो गा उ॒दाज॑दप॒धा व॒लस्य॑ ।<br> यो अश्म॑नोर॒न्तर॒ग्निं ज॒जान॑ सं॒वृक्स॒मत्सु॒ स ज॑नास॒ '''इन्द्रः॑''' ॥",
+         "traducao_en": "He who slew the Dragon, freed the Seven Rivers [from captivity], and drove the cows [from captivity] forth from the cave of Vala,<br>he who begat fire between two stones, he who overpowers warriors in battle, he, O folks, is '''Indra'''.",
+         "trecho": "#* {{RQ|sa||RV|2.12.3|passage=यो ह॒त्वाहि॒मरि॑णात्स॒प्त सिन्धू॒न्यो गा उ॒दाज॑दप॒धा व॒लस्य॑ ।<br> यो अश्म॑नोर॒न्तर॒ग्निं ज॒जान॑ सं॒वृक्स॒मत्सु॒ स ज॑नास॒ '''इन्द्रः॑''' ॥|t=He who slew the Dragon, freed the Seven Rivers [from captivity], and drove the cows [from captivity] forth from the cave of Vala,<br>he who begat fire between two stones, he who overpowers warriors in battle, he, O folks, is '''Indra'''.}}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=índra}}",
+     "defs": [
+      {
+       "texto": "the [[supreme being]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[prince]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[best]], [[excellent]], the [[first]], the [[chief]] (of any class of objects)",
+       "citacoes": []
+      },
+      {
+       "texto": "the twenty-sixth [[योग#Sanskrit|Yoga]] or division of a circle on the plane of the ecliptic",
+       "citacoes": []
+      },
+      {
+       "texto": "the Yoga star in the twenty-sixth [[nakshatra]], {{w|γ Pegasi}}",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): इन्द्र",
+   "url": "https://en.wiktionary.org/wiki/इन्द्र"
+  },
+  "ईश्वर": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=īśvará}}",
+     "defs": [
+      {
+       "texto": "[[able]] to do, [[capable]] of",
+       "citacoes": [
+        {
+         "referencia": "sa||BhP|11.23.2",
+         "passagem": "बार्हस्पत्य स नास्त्य् अत्र साधुर् वै दुर्जनेरितैः ।<br/> दुरुक्तैर् भिन्नम् आत्मानं यस् समाधातुम् '''ईश्वरः''' ॥",
+         "traducao_en": "O disciple of Bṛhaspati, there is no man in this world '''capable''' of composing his mind after it has been disturbed by the abusive words of a bad person.",
+         "trecho": "#* {{RQ|sa||BhP|11.23.2|passage=बार्हस्पत्य स नास्त्य् अत्र साधुर् वै दुर्जनेरितैः ।<br/> दुरुक्तैर् भिन्नम् आत्मानं यस् समाधातुम् '''ईश्वरः''' ॥|t=O disciple of Bṛhaspati, there is no man in this world '''capable''' of composing his mind after it has been disturbed by the abusive words of a bad person.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[liable]], exposed to",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=īśvará}}",
+     "defs": [
+      {
+       "texto": "[[master]], [[lord]], [[prince]], [[king]] {{q|feminine {{m|sa|ईश्वरी}}}}",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[husband]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[God]], the Supreme Being",
+       "citacoes": []
+      },
+      {
+       "texto": "an [[epithet]] of [[Shiva]]",
+       "citacoes": []
+      },
+      {
+       "texto": "an [[epithet]] of [[Vishnu]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ईश्वर",
+   "url": "https://en.wiktionary.org/wiki/ईश्वर"
+  },
+  "उदक": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|head=उ॒द॒क}}",
+     "defs": [
+      {
+       "texto": "[[water]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|10.166.5",
+         "passagem": "यो॒ग॒क्षे॒मं व॑ आ॒दाया॒हं भू॑यासम् उत्त॒म आ वो॑ मू॒र्धान॑म् अक्रमीम् ।<br>अ॒ध॒स् प॒दान् म॒ उद् व॑दत म॒ण्डूका॑ इ'''वोद॒कान्''' म॒ण्डूका॑ '''उद॒काद्''' इ॑व ॥",
+         "traducao_en": "May I be highest [among you rivals], having gained your secured possessions, my feet have trodden on your heads.<br>Speak to me from beneath my feet, as frogs from '''out the water''' croak; as frogs from '''out the water''' croak.",
+         "trecho": "#* {{RQ|sa||RV|10.166.5|passage=यो॒ग॒क्षे॒मं व॑ आ॒दाया॒हं भू॑यासम् उत्त॒म आ वो॑ मू॒र्धान॑म् अक्रमीम् ।<br>अ॒ध॒स् प॒दान् म॒ उद् व॑दत म॒ण्डूका॑ इ'''वोद॒कान्''' म॒ण्डूका॑ '''उद॒काद्''' इ॑व ॥|t=May I be highest [among you rivals], having gained your secured possessions, my feet have trodden on your heads.<br>Speak to me from beneath my feet, as frogs from '''out the water''' croak; as frogs from '''out the water''' croak.}}"
+        }
+       ]
+      },
+      {
+       "texto": "the [[ceremony]] of [[offering]] water to a [[dead]] person",
+       "citacoes": []
+      },
+      {
+       "texto": "[[ablution]] (as a ceremony)",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[particular]] [[metre]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): उदक",
+   "url": "https://en.wiktionary.org/wiki/उदक"
+  },
+  "ऊर्मि": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|mf|tr=ūrmí}}",
+     "defs": [
+      {
+       "texto": "[[wave]]; [[billow]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|6.17.12",
+         "passagem": "आ क्षोदो॒ महि॑ वृ॒तं न॒दीनां॒ परि॑ष्ठितम् असृज '''ऊ॒र्मिम्''' अ॒पाम् ।<br>तासा॒म् अनु॑ प्र॒वत॑ इन्द्र॒ पन्थां॒ प्रार्द॑यो॒ नीची॑र् अपसः॑ समु॒द्रम् ॥",
+         "traducao_en": "You set free the rushing '''wave''' of waters; the floods' great swell encompassed and obstructed.<br>You directed downward, O Indra, their course along steep slopes, speeding to the ocean.",
+         "trecho": "#* {{RQ|sa||RV|6.17.12|passage=आ क्षोदो॒ महि॑ वृ॒तं न॒दीनां॒ परि॑ष्ठितम् असृज '''ऊ॒र्मिम्''' अ॒पाम् ।<br>तासा॒म् अनु॑ प्र॒वत॑ इन्द्र॒ पन्थां॒ प्रार्द॑यो॒ नीची॑र् अपसः॑ समु॒द्रम् ॥|t=You set free the rushing '''wave''' of waters; the floods' great swell encompassed and obstructed.<br>You directed downward, O Indra, their course along steep slopes, speeding to the ocean.}}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ऊर्मि",
+   "url": "https://en.wiktionary.org/wiki/ऊर्मि"
+  },
+  "ऋषि": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=ṛ́ṣi}}",
+     "defs": [
+      {
+       "texto": "a [[rishi]]: a [[singer]] of sacred hymns, an inspired [[poet]] or [[sage]], any person who alone or with others invokes the deities in rhythmical speech or song of a sacred character",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.31.1",
+         "passagem": "त्वम॑ग्ने प्रथ॒मो अङ्गि॑रा॒ '''ऋषि॑र्'''दे॒वो दे॒वाना॑मभवः शि॒वः सखा॑।<br> तव॑ व्र॒ते क॒वयो॑ विद्म॒नाप॒सोऽजा॑यन्त म॒रुतो॒ भ्राज॑दृष्टयः॥",
+         "traducao_en": "You, Agni, were the first Aṅgiras '''Ṛṣi''', a divinity, you were the auspicious friend of the deities. In your rite the wise, the all-discerning, the bright-weaponed Maruts were engendered.",
+         "trecho": "#* {{RQ|sa||RV|1.31.1|passage=त्वम॑ग्ने प्रथ॒मो अङ्गि॑रा॒ '''ऋषि॑र्'''दे॒वो दे॒वाना॑मभवः शि॒वः सखा॑।<br> तव॑ व्र॒ते क॒वयो॑ विद्म॒नाप॒सोऽजा॑यन्त म॒रुतो॒ भ्राज॑दृष्टयः॥|t=You, Agni, were the first Aṅgiras '''Ṛṣi''', a divinity, you were the auspicious friend of the deities. In your rite the wise, the all-discerning, the bright-weaponed Maruts were engendered.}}"
+        }
+       ]
+      },
+      {
+       "texto": "{{lb|sa|post-Vedic}} [[rishi]]: [[sage]]s from whom a [[gotra]] is derived",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astronomy}} the seven rishis form the constellation [[Ursa Major]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|10.82.2",
+         "passagem": "वि॒श्वक॑र्मा॒ विम॑ना॒ आद्विहा॑या धा॒ता वि॑धा॒ता प॑र॒मोत सं॒दृक्।<br> तेषा॑मि॒ष्टानि॒ समि॒षा म॑दन्ति॒ यत्रा॑ सप्त'''ऋ॒षीन्'''प॒र एक॑मा॒हुः॥",
+         "traducao_en": "Mighty in mind and power is Visvakarman, Maker, Disposer, and most lofty Presence.<br>Their offerings joy in rich juice where they value One, only One, beyond the '''Seven Ṛṣis'''.",
+         "trecho": "#* {{RQ|sa||RV|10.82.2|passage=वि॒श्वक॑र्मा॒ विम॑ना॒ आद्विहा॑या धा॒ता वि॑धा॒ता प॑र॒मोत सं॒दृक्।<br> तेषा॑मि॒ष्टानि॒ समि॒षा म॑दन्ति॒ यत्रा॑ सप्त'''ऋ॒षीन्'''प॒र एक॑मा॒हुः॥|t=Mighty in mind and power is Visvakarman, Maker, Disposer, and most lofty Presence.<br>Their offerings joy in rich juice where they value One, only One, beyond the '''Seven Ṛṣis'''.}}"
+        }
+       ]
+      },
+      {
+       "texto": "a [[saint]] or sanctified [[sage]] in general, an [[ascetic]], [[anchorite]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the seventh of the eight [[degree]]s of Brahmins",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[hymn]] or [[mantra]] composed by a rishi",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[veda]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a symbolical [[expression]] for the number [[seven]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ऋषि",
+   "url": "https://en.wiktionary.org/wiki/ऋषि"
+  },
+  "एक": {
+   "entradas": [
+    {
+     "classe": "num",
+     "cabeca": "{{sa-num|m,f,n|tr=éka}}",
+     "defs": [
+      {
+       "texto": "[[one]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=éka}}",
+     "defs": [
+      {
+       "texto": "(with and without {{m|sa|ए॒व}}) [[alone]]; [[solitary]]; [[single]]; happening only once; that one only",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[same]]; one and the same; [[identical]]",
+       "citacoes": []
+      },
+      {
+       "texto": "one of two or many",
+       "citacoes": []
+      },
+      {
+       "texto": "single of its kind; [[unique]]; [[singular]]; [[chief]]; [[pre-eminent]]; [[excellent]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[sincere]]; [[truthful]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[little]]; [[small]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|in the plural}} [[some]]; [[certain]] ones",
+       "citacoes": []
+      },
+      {
+       "texto": "[[a]]; [[an]]<!--According to Monier-Williams.-->",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=éka}}",
+     "defs": [
+      {
+       "texto": "[[unity]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[unit]] (at the end of a compound)",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): एक",
+   "url": "https://en.wiktionary.org/wiki/एक"
+  },
+  "ऐश्वर्य": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=áiśvarya}}",
+     "defs": [
+      {
+       "texto": "[[supremacy]], [[power]], [[sovereignty]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the state of being a mighty lord",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ऐश्वर्य",
+   "url": "https://en.wiktionary.org/wiki/ऐश्वर्य"
+  },
+  "ओषधि": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|f|tr=óṣadhi}}",
+     "defs": [
+      {
+       "texto": "an [[herb]], [[plant]], [[especially]] a [[medicinal]] herb",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|5.83.5",
+         "passagem": "यस्य॑ व्र॒ते पृ॑थि॒वी नन्न॑मीति॒ यस्य॑ व्र॒ते श॒फव॒ज्जर्भु॑रीति ।<br> यस्य॑ व्र॒त '''ओष॑धीर्'''वि॒श्वरू॑पाः॒ स नः॑ पर्जन्य॒ महि॒ शर्म॑ यच्छ ॥",
+         "traducao_en": "Do you, Parjanya, through whose function the earth is bowed down; through whose function hoofed cattle thrive; through whose function '''plants''' assume all kinds of forms, grant us great felicity.",
+         "trecho": "#* {{RQ|sa||RV|5.83.5|passage=यस्य॑ व्र॒ते पृ॑थि॒वी नन्न॑मीति॒ यस्य॑ व्र॒ते श॒फव॒ज्जर्भु॑रीति ।<br> यस्य॑ व्र॒त '''ओष॑धीर्'''वि॒श्वरू॑पाः॒ स नः॑ पर्जन्य॒ महि॒ शर्म॑ यच्छ ॥|t=Do you, Parjanya, through whose function the earth is bowed down; through whose function hoofed cattle thrive; through whose function '''plants''' assume all kinds of forms, grant us great felicity.}}"
+        }
+       ]
+      },
+      {
+       "texto": "an [[annual]] plant or herb (which [[dies]] after [[becoming]] [[ripe]])",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[remedy]] [[in general]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ओषधि",
+   "url": "https://en.wiktionary.org/wiki/ओषधि"
+  },
+  "औषध": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|head=औ॒ष॒ध}}",
+     "defs": [
+      {
+       "texto": "[[drug]], [[medicine]]",
+       "citacoes": []
+      },
+      {
+       "texto": "herbs used in medicine, medicine in general",
+       "citacoes": []
+      },
+      {
+       "texto": "vessel for storing medicinal herbs",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): औषध",
+   "url": "https://en.wiktionary.org/wiki/औषध"
+  },
+  "कण्ठ": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=kaṇṭhá}}",
+     "defs": [
+      {
+       "texto": "{{lb|sa|anatomy}} [[throat]]; [[neck]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[narrowest]] part of something",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|anatomy}} [[voice box]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[voice]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[guttural]] [[sound]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[immediate]] [[proximity]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): कण्ठ",
+   "url": "https://en.wiktionary.org/wiki/कण्ठ"
+  },
+  "कर्मन्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=kárman}}",
+     "defs": [
+      {
+       "texto": "an [[act]], [[action]], [[performance]], [[business]]; [[work]], [[labour]], [[activity]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.22.19",
+         "passagem": "विष्णोः॒ '''कर्मा॑णि''' पश्यत॒ यतो॑ व्र॒तानि॑ पस्प॒शे ।<br>इन्द्र॑स्य॒ युज्यः॒ सखा॑ ॥",
+         "traducao_en": "Look ye on Viṣṇu's '''works''', through which the Friend of Indra, close-allied,<br>Hath let his holy ways be seen.",
+         "trecho": "#* {{RQ|sa||RV|1.22.19|passage=विष्णोः॒ '''कर्मा॑णि''' पश्यत॒ यतो॑ व्र॒तानि॑ पस्प॒शे ।<br>इन्द्र॑स्य॒ युज्यः॒ सखा॑ ॥|t=Look ye on Viṣṇu's '''works''', through which the Friend of Indra, close-allied,<br>Hath let his holy ways be seen.}}"
+        },
+        {
+         "referencia": "sa||Bhag|Chapter II.47",
+         "passagem": "'''कर्मण्य्''' एवाधिकारस् ते मा फलेषु कदाचन ।<br>मा '''कर्म'''फलहेतुर् भूर् मा ते सङ्गो ऽस्त्व् अकर्मणि ॥",
+         "traducao_en": "[And the Lord said:] \"You only have a right over your '''actions''', and the results of those actions are not in your control. Never consider yourself to be the cause of the results of your '''activities''', nor be attached to inaction\".",
+         "trecho": "#* {{RQ|sa||Bhag|Chapter II.47|passage='''कर्मण्य्''' एवाधिकारस् ते मा फलेषु कदाचन ।<br>मा '''कर्म'''फलहेतुर् भूर् मा ते सङ्गो ऽस्त्व् अकर्मणि ॥|t=[And the Lord said:] \"You only have a right over your '''actions''', and the results of those actions are not in your control. Never consider yourself to be the cause of the results of your '''activities''', nor be attached to inaction\".}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[office]], special [[duty]], [[occupation]], [[obligation]] {{q|usually at the end of a compound, the first member of the compound being either the [[person]] who performs the action or the [[person]] or thing for or towards whom the action is performed or a [[specification]] of the [[action]]}}",
+       "citacoes": []
+      },
+      {
+       "texto": "any [[religious]] [[act]], [[ritual]], or [[rite]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.11.4",
+         "passagem": "पु॒रां भि॒न्दुर्युवा॑ क॒विरमि॑तौजा अजायत ।<br>इन्द्रो॒ विश्व॑स्य॒ '''कर्म॑णो''' ध॒र्ता व॒ज्री पु॑रुष्टु॒तः ॥",
+         "traducao_en": "Destroyer of forts, the young, the wise, of unmeasurable strength, was he born<br>Upholder of each '''sacred rite''', Indra, the Thunderer, much-extolled.",
+         "trecho": "#* {{RQ|sa||RV|1.11.4|passage=पु॒रां भि॒न्दुर्युवा॑ क॒विरमि॑तौजा अजायत ।<br>इन्द्रो॒ विश्व॑स्य॒ '''कर्म॑णो''' ध॒र्ता व॒ज्री पु॑रुष्टु॒तः ॥|t=Destroyer of forts, the young, the wise, of unmeasurable strength, was he born<br>Upholder of each '''sacred rite''', Indra, the Thunderer, much-extolled.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[physicking]], [[medical]] [[attendance]] ({{sa-a|Car}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[action]] consisting in [[motion]], as the third among the seven categories of the [[Nyaya]] philosophy; of these motions there are five, namely {{m|sa|उत्क्षेपण|tr=ut-kṣepaṇa}}, {{m|sa|अवक्षेपण|tr=ava-kṣepaṇa}}, {{m|sa|आकुञ्चन|tr=ā-kuñcana}}, {{m|sa|प्रसारण}}, and {{m|sa|गमन}} ({{sa-a|Bhāshāp}}, {{sa-a|Tarkas}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[calculation]] ({{sa-a|Sūryas}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[product]], [[result]], [[effect]] ({{sa-a|Mn}} xii, 98 {{sa-a|Suśr}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[organ]] of [[sense]] or [[action]] ({{sa-a|ŚBr}} xiv)",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|grammar}} the [[patient]] of a verb ({{sa-a|Pāṇ}} 1-4, 49 ff.)",
+       "citacoes": [
+        {
+         "referencia": "sa|Pāṇini|A|1.3.88",
+         "passagem": "अणौअ'''कर्म'''कात्चित्तवत्कर्तृकात्",
+         "traducao_en": "{{q-q|Subject of}} an '''intransitive''' verb {{q-q|becomes the patient if the verb is made}} causative with a sapient agent.",
+         "trecho": "#* {{RQ|sa|Pāṇini|A|1.3.88|passage=अणौअ'''कर्म'''कात्चित्तवत्कर्तृकात्|tr=aṆau=a-'''karma'''kāt=cittavat-kartṛkāt|t={{q-q|Subject of}} an '''intransitive''' verb {{q-q|becomes the patient if the verb is made}} causative with a sapient agent.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[former]] [[act]] as leading to inevitable results, [[fate]] (as the certain consequence of acts in a previous life); [[karma]] ({{sa-a|Pañcat}}, {{sa-a|Hit}}, {{sa-a|Buddh}})",
+       "citacoes": []
+      },
+      {
+       "texto": "the tenth [[lunar]] [[mansion]] ({{sa-a|VarBṛS}} etc.)",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): कर्मन्",
+   "url": "https://en.wiktionary.org/wiki/कर्मन्"
+  },
+  "कॢप्त": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=kḷptá|r=कॢप्}}",
+     "defs": [
+      {
+       "texto": "[[arranged]], [[prepared]], [[ready]], [[right]], [[perfect]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[formed]], [[framed]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[cut]], [[clipped]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): कॢप्त",
+   "url": "https://en.wiktionary.org/wiki/कॢप्त"
+  },
+  "ख": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n}}",
+     "defs": [
+      {
+       "texto": "[[hole]], [[aperture]], [[cavity]], [[wound]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[vacuity]], [[empty]] [[space]], [[air]], [[ether]], [[sky]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ख",
+   "url": "https://en.wiktionary.org/wiki/ख"
+  },
+  "गुण": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|head=गु॒ण}}",
+     "defs": [
+      {
+       "texto": "[[string]], [[strand]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[sinew]] {{q|of a bow}}",
+       "citacoes": []
+      },
+      {
+       "texto": "[[string]] {{q|of an instrument}}",
+       "citacoes": []
+      },
+      {
+       "texto": "[[time]] {{q|occurrence}}",
+       "citacoes": [
+        {
+         "referencia": "sa||Atharvaveda|10.8.43",
+         "passagem": "त्रिभिर्गुणेभिर्",
+         "traducao_en": "three '''times'''",
+         "trecho": "#* {{RQ|sa||Atharvaveda|10.8.43|passage=त्रिभिर्गुणेभिर्|tr=tribhír '''guṇébhir'''|t=three '''times'''}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[quality]], [[property]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|grammar|ablaut}} [[w:Guṇa#Sanskrit_grammar|full grade]] of [[vowel]]s, ie {{IPAchar|/a/}}, {{IPAchar|/ar/}}, {{IPAchar|/e/}}{{,}} and {{IPAchar|/o/}} {{q|contrasts with zero grade and [[w:Vṛddhi#Vṛddhi_in_Sanskrit|lengthened grade]]/[[vṛddhi]]}}",
+       "citacoes": [
+        {
+         "referencia": "sa|Pāṇini|A|1.1.2",
+         "passagem": "अदेङ् '''गुणः'''",
+         "traducao_en": "eṄ {{q-q|{{orth|e}} and {{orth|o}}}} are '''guna'''.",
+         "trecho": "#* {{RQ|sa|Pāṇini|A|1.1.2|passage=अदेङ् '''गुणः'''|tr=adeṄ '''guṇaḥ'''|t=eṄ {{q-q|{{orth|e}} and {{orth|o}}}} are '''guna'''.|refn=[[s:sa:अष्टाध्यायी/प्रथमः_अध्यायः#भाग_१.१|Sanskrit]]}}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): गुण",
+   "url": "https://en.wiktionary.org/wiki/गुण"
+  },
+  "गुरु": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=gurú|comp=गरी॑यस्,गुरुतर|sup=गरि॑ष्ठ,गुरुतम}}",
+     "defs": [
+      {
+       "texto": "[[heavy]]; [[weighty]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|4.5.6",
+         "passagem": "इ॒दं मे॑ अग्ने॒ किय॑ते पाव॒कामि॑नते '''गु॒रुं''' भा॒रं न मन्म॑।<br> बृ॒हद्द॑धाथ धृष॒ता ग॑भी॒रं य॒ह्वं पृ॒ष्ठं प्रय॑सा स॒प्तधा॑तु॥",
+         "traducao_en": "Purifier, Agni, bestow on me, not neglecting your worship, this acceptable and vast wealth, like a '''heavy''' load on a feeble bearer, together with invigorating food; wealth, secure, abundant, tangible, and consisting of the seven elements.",
+         "trecho": "#* {{RQ|sa||RV|4.5.6|passage=इ॒दं मे॑ अग्ने॒ किय॑ते पाव॒कामि॑नते '''गु॒रुं''' भा॒रं न मन्म॑।<br> बृ॒हद्द॑धाथ धृष॒ता ग॑भी॒रं य॒ह्वं पृ॒ष्ठं प्रय॑सा स॒प्तधा॑तु॥|t=Purifier, Agni, bestow on me, not neglecting your worship, this acceptable and vast wealth, like a '''heavy''' load on a feeble bearer, together with invigorating food; wealth, secure, abundant, tangible, and consisting of the seven elements.}}"
+        }
+       ]
+      },
+      {
+       "texto": "{{lb|sa|of food}} heavy in the [[stomach]]; [[difficult]] to [[digest]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[great]]; [[large]]; [[extended]]; [[long]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|prosody}} long by nature or position (a vowel)",
+       "citacoes": []
+      },
+      {
+       "texto": "high in degree; [[vehement]]; [[violent]]; [[excessive]]; [[difficult]]; [[hard]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[grievous]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[important]]; [[serious]], [[momentous]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[valuable]]; [[highly]] [[prized]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|of speech}} [[haughty]]; [[proud]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[venerable]]; [[respectable]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=gurú}}",
+     "defs": [
+      {
+       "texto": "[[guru]]",
+       "citacoes": []
+      },
+      {
+       "texto": "any venerable or respectable person (father, mother, or any relative older than oneself)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[master]]; [[teacher]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[sage]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): गुरु",
+   "url": "https://en.wiktionary.org/wiki/गुरु"
+  },
+  "घृत": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|head=घृ॒त}}",
+     "defs": [
+      {
+       "texto": "[[sprinkled]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|head=घृ॒त}}",
+     "defs": [
+      {
+       "texto": "[[illumined]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|head=घृ॒त}}",
+     "defs": [
+      {
+       "texto": "[[ghee]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|5.86.6",
+         "passagem": "ए॒वेन्द्रा॒ग्निभ्या॒महा॑वि ह॒व्यं शू॒ष्यं॑ '''घृ॒तं''' न पू॒तमद्रि॑भिः।<br> ता सू॒रिषु॒ श्रवो॑ बृ॒हद्र॒यिं गृ॒णत्सु॑ दिधृत॒मिषं॑ गृ॒णत्सु॑ दिधृतम्॥",
+         "traducao_en": "The strength-bestowing offering thus to Indra-Agni have been paid, as '''butter''', purified by stones. Deal to our princes high renown, deal wealth to those who sing your praise, deal food to those who sing your praise.",
+         "trecho": "#* {{RQ|sa||RV|5.86.6|passage=ए॒वेन्द्रा॒ग्निभ्या॒महा॑वि ह॒व्यं शू॒ष्यं॑ '''घृ॒तं''' न पू॒तमद्रि॑भिः।<br> ता सू॒रिषु॒ श्रवो॑ बृ॒हद्र॒यिं गृ॒णत्सु॑ दिधृत॒मिषं॑ गृ॒णत्सु॑ दिधृतम्॥|t=The strength-bestowing offering thus to Indra-Agni have been paid, as '''butter''', purified by stones. Deal to our princes high renown, deal wealth to those who sing your praise, deal food to those who sing your praise.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[fat]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): घृत",
+   "url": "https://en.wiktionary.org/wiki/घृत"
+  },
+  "चक्र": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n,m|tr=cakrá}}",
+     "defs": [
+      {
+       "texto": "a [[wheel]] {{q|of a chariot or a potter's wheel}}",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|10.10.7",
+         "passagem": "य॒मस्य॑ मा य॒म्यं१॒॑ काम॒ आग॑न्त् समा॒ने योनौ॑ सह॒शेय्या॑य ।<br>जा॒येव॒ पत्ये॑ त॒न्वं॑ रिरिच्यां॒ वि चि॑द् वृहेव॒ रथ्ये॑व '''च॒क्रा''' ॥",
+         "traducao_en": "I, Yami, am possessed by love of Yama, that I may rest on the same couch beside him.<br>I as a wife would yield me to my husband. Like '''wheels''' of a chariot let us speed to meet each other.",
+         "trecho": "#* {{RQ|sa||RV|10.10.7|passage=य॒मस्य॑ मा य॒म्यं१॒॑ काम॒ आग॑न्त् समा॒ने योनौ॑ सह॒शेय्या॑य ।<br>जा॒येव॒ पत्ये॑ त॒न्वं॑ रिरिच्यां॒ वि चि॑द् वृहेव॒ रथ्ये॑व '''च॒क्रा''' ॥|t=I, Yami, am possessed by love of Yama, that I may rest on the same couch beside him.<br>I as a wife would yield me to my husband. Like '''wheels''' of a chariot let us speed to meet each other.}}"
+        }
+       ]
+      },
+      {
+       "texto": "a [[discus]] or sharp circular missile weapon, especially that of [[Vishnu]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|Puranic}} a [[circle]]",
+       "citacoes": []
+      },
+      {
+       "texto": "an astronomical circle, the [[zodiac]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a cycle, cycle of years or of seasons",
+       "citacoes": []
+      },
+      {
+       "texto": "a circle or depression of the body (for mystical or chiromantic purposes; 6 in number, one above the other), the fontenelle or union of the coronal and sagittal sutures",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|prosody}} name of a poetic [[metre]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[troop]], [[multitude]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): चक्र",
+   "url": "https://en.wiktionary.org/wiki/चक्र"
+  },
+  "छाया": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|f|tr=chāyā́}}",
+     "defs": [
+      {
+       "texto": "[[shadow]]; [[shade]]; shady place",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|6.16.38",
+         "passagem": "उप '''च्छायाम्''' इव घृणेर् अगन्म शर्म ते वयम् ।",
+         "traducao_en": "To thee for shelter are we come, as to the '''shade''' from fervent heat",
+         "trecho": "#* {{RQ|sa||RV|6.16.38|passage=उप '''च्छायाम्''' इव घृणेर् अगन्म शर्म ते वयम् ।|t=To thee for shelter are we come, as to the '''shade''' from fervent heat}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[reflection]]",
+       "citacoes": []
+      },
+      {
+       "texto": "shading or blending of [[colours]]; play of [[light]] or colour",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): छाया",
+   "url": "https://en.wiktionary.org/wiki/छाया"
+  },
+  "जल": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=jalá}}",
+     "defs": [
+      {
+       "texto": "[[stupid]], [[unintelligent]], [[dumb]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=jalá}}",
+     "defs": [
+      {
+       "texto": "a stupid [[man]], [[idiot]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=jalá}}",
+     "defs": [
+      {
+       "texto": "[[water]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): जल",
+   "url": "https://en.wiktionary.org/wiki/जल"
+  },
+  "ज्ञान": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n}}",
+     "defs": [
+      {
+       "texto": "[[knowing]], becoming acquainted with, [[knowledge]], (esp.) the higher knowledge (in Buddhism, pure awareness free from conceptual constructs; in Hinduism, true knowledge of the Self's identity with the Ultimate Reality)",
+       "citacoes": []
+      },
+      {
+       "texto": "\"knowledge about anything cognizance\" (compare {{m|sa||ज्ञानतस्}} and {{m|sa|अज्ञान}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[conscience]]",
+       "citacoes": []
+      },
+      {
+       "texto": "= {{m|sa||ज्ञानेन्द्रिय}}",
+       "citacoes": []
+      },
+      {
+       "texto": "engaging in (+ genitive, e.g. {{m|sa|सर्पिस्|सर्पिषस्|t=in sacrifice with clarified butter}})",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a [[shakti]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): ज्ञान",
+   "url": "https://en.wiktionary.org/wiki/ज्ञान"
+  },
+  "झष": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=jhaṣá}}",
+     "defs": [
+      {
+       "texto": "[[fish]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): झष",
+   "url": "https://en.wiktionary.org/wiki/झष"
+  },
+  "टीका": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|f}}",
+     "defs": [
+      {
+       "texto": "a [[commentary]] (esp. on [[another]] commentary), [[gloss]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): टीका",
+   "url": "https://en.wiktionary.org/wiki/टीका"
+  },
+  "डमरु": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m}}",
+     "defs": [
+      {
+       "texto": "{{lb|sa|musical instruments}} a [[sacred]] [[drum]], [[shaped]] like an [[hourglass]], used by the god [[Shiva]] and by [[Buddhist]] [[mendicant]] [[monks]] for a [[musical]] [[accompaniment]] in [[chanting]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[surprise]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): डमरु",
+   "url": "https://en.wiktionary.org/wiki/डमरु"
+  },
+  "तपस्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|r=तप्|tr=tápas}}",
+     "defs": [
+      {
+       "texto": "[[warmth]], [[heat]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[pain]], [[suffering]]",
+       "citacoes": []
+      },
+      {
+       "texto": "religious [[austerity]], bodily mortification, penance, severe meditation, special observance",
+       "citacoes": [
+        {
+         "referencia": "sa||MBh|15.44.30-31",
+         "passagem": "ममापि न तथा राज्ञि राज्ये बुद्धिर्यथा पुरा ।<br>'''तपस्य्'''एवानुरक्तं मे मनः सर्वात्मना तथा ॥<br>शून्येयं च मही सर्वा न मे प्रीतिकरी शुभे ।",
+         "traducao_en": "I too no longer care for kingship as once I did, O queen;<br> it is '''asceticism''' that now completely attracts my mind.<br> This entire earth seems empty now, fair lady, and causes me no pleasure.",
+         "trecho": "#* {{RQ|sa||MBh|15.44.30-31|passage=ममापि न तथा राज्ञि राज्ये बुद्धिर्यथा पुरा ।<br>'''तपस्य्'''एवानुरक्तं मे मनः सर्वात्मना तथा ॥<br>शून्येयं च मही सर्वा न मे प्रीतिकरी शुभे ।|t=I too no longer care for kingship as once I did, O queen;<br> it is '''asceticism''' that now completely attracts my mind.<br> This entire earth seems empty now, fair lady, and causes me no pleasure.}}"
+        }
+       ]
+      },
+      {
+       "texto": "name of a month intervening between winter and spring",
+       "citacoes": []
+      },
+      {
+       "texto": "name of the hot season",
+       "citacoes": []
+      },
+      {
+       "texto": "name of the 9th lunar mansion ({{m|sa|धर्म}})",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a Kalpa period",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): तपस्",
+   "url": "https://en.wiktionary.org/wiki/तपस्"
+  },
+  "दुःख": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=duḥkhá}}",
+     "defs": [
+      {
+       "texto": "[[sorrow]], [[distress]], [[suffering]], [[grief]], [[misery]], [[uneasiness]], [[pain]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=duḥkhá}}",
+     "defs": [
+      {
+       "texto": "[[painful]], [[uncomfortable]], [[uneasy]], [[difficult]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): दुःख",
+   "url": "https://en.wiktionary.org/wiki/दुःख"
+  },
+  "दृढ": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=dṛḍhá}}",
+     "defs": [
+      {
+       "texto": "[[steadfast]], [[firm]], [[rigid]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[strong]], [[adamant]], [[staunch]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[hefty]], [[sinewy]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[resolute]], [[determined]], [[tenacious]], [[persevering]], [[steady]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[confirmed]], [[established]], [[certain]], [[sure]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[hard-and-fast]], [[dyed-in-the-wool]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[difficult]] to be [[bent]] or [[broken]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[whole]], [[complete]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[intense]], [[violent]], [[mighty]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|mathematics}} [[reduced]] to the [[last]] [[term]] or [[smallest]] [[number]] by a [[common divisor]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n}}",
+     "defs": [
+      {
+       "texto": "[[iron]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[stronghold]], [[fortress]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[anything]] [[fixed]], [[firm]], or [[solid]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): दृढ",
+   "url": "https://en.wiktionary.org/wiki/दृढ"
+  },
+  "देव": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|head=दे॒व|sup=दे॒वत॑म}}",
+     "defs": [
+      {
+       "texto": "[[heavenly]], [[divine]], also said of terrestrial things of high excellence",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|head=दे॒व|f=दे॒वी}}",
+     "defs": [
+      {
+       "texto": "[[deity]], [[god]], the gods as the heavenly or shining ones, often reckoned as numbering 33. (Rigvedic, also accented déva according to Panini 3.3.120)",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|10.90.7",
+         "passagem": "तं य॒ज्ञं ब॒र्हिषि॒ प्रौक्ष॒न्पुरु॑षं जा॒तम॑ग्र॒तः ।<br> तेन॑ '''दे॒वा''' अ॑यजन्त सा॒ध्या ऋष॑यश्च॒ ये ॥",
+         "traducao_en": "They immolated as the victim upon the sacred grass Puruṣa, born before creation;<br>with him the '''deities''' who were Sādhyas and those who were Ṛṣis sacrificed.",
+         "trecho": "#* {{RQ|sa||RV|10.90.7|passage=तं य॒ज्ञं ब॒र्हिषि॒ प्रौक्ष॒न्पुरु॑षं जा॒तम॑ग्र॒तः ।<br> तेन॑ '''दे॒वा''' अ॑यजन्त सा॒ध्या ऋष॑यश्च॒ ये ॥|t=They immolated as the victim upon the sacred grass Puruṣa, born before creation;<br>with him the '''deities''' who were Sādhyas and those who were Ṛṣis sacrificed.}}"
+        },
+        {
+         "referencia": "sa||RV|2.13.5",
+         "passagem": "अधा॑कृणोः पृथि॒वीं सं॒दृशे॑ दि॒वे यो धौ॑ती॒नाम॑हिह॒न्नारि॑णक्प॒थः ।<br> तं त्वा॒ स्तोमे॑भिरु॒दभि॒र्न वा॒जिनं॑ '''दे॒वं''' दे॒वा अ॑जन॒न्त्सास्यु॒क्थ्यः॑ ॥",
+         "traducao_en": "You have created earth to look upon the sky: you, slaying Ahi, have set free the river's paths.<br> You, such, a '''god''', the gods have quickened with their praises, even as a steed with waters: meet for praise are you.",
+         "trecho": "#* {{RQ|sa||RV|2.13.5|passage=अधा॑कृणोः पृथि॒वीं सं॒दृशे॑ दि॒वे यो धौ॑ती॒नाम॑हिह॒न्नारि॑णक्प॒थः ।<br> तं त्वा॒ स्तोमे॑भिरु॒दभि॒र्न वा॒जिनं॑ '''दे॒वं''' दे॒वा अ॑जन॒न्त्सास्यु॒क्थ्यः॑ ॥|t=You have created earth to look upon the sky: you, slaying Ahi, have set free the river's paths.<br> You, such, a '''god''', the gods have quickened with their praises, even as a steed with waters: meet for praise are you.}}"
+        }
+       ]
+      },
+      {
+       "texto": "rarely also of evil demons (Atharvaveda, Taittiriya Samhita)",
+       "citacoes": []
+      },
+      {
+       "texto": "name of [[Indra]] as the god of the sky and giver of rain (Epics)",
+       "citacoes": []
+      },
+      {
+       "texto": "the image of a god, an [[idol]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a god on earth or among men, either Brahman, priest or king, prince, as a title of honour, especially in the vocative \"your majesty\" or \"your honour\" (Rigvedic)",
+       "citacoes": []
+      },
+      {
+       "texto": "as a given name, {{dim of|sa|देवदत्त}} (Pāṇini 5.3.83)",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): देव",
+   "url": "https://en.wiktionary.org/wiki/देव"
+  },
+  "धर्म": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=dhárma}}",
+     "defs": [
+      {
+       "texto": "that which is established or firm, steadfast decree, [[statute]], [[ordinance]], [[law]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.165.50",
+         "passagem": "य॒ज्ञेन॑ य॒ज्ञम् अ॑यजन्त दे॒वास् तानि॒ '''धर्मा॑णि''' प्रथ॒मान्य् आ॑सन् ।<br> ते ह॒ नाकं॑ महि॒मानः॑ सचन्त॒ यत्र॒ पूर्वे॑ सा॒ध्याः सन्ति॑ दे॒वाः ॥",
+         "traducao_en": "By means of rite the Gods performed their rite: these were the earliest '''ordinances'''.<br>These Mighty Ones attained the height of heaven, there where the Sadhyas, Gods of old, are dwelling.",
+         "trecho": "#* {{RQ|sa||RV|1.165.50|passage=य॒ज्ञेन॑ य॒ज्ञम् अ॑यजन्त दे॒वास् तानि॒ '''धर्मा॑णि''' प्रथ॒मान्य् आ॑सन् ।<br> ते ह॒ नाकं॑ महि॒मानः॑ सचन्त॒ यत्र॒ पूर्वे॑ सा॒ध्याः सन्ति॑ दे॒वाः ॥|t=By means of rite the Gods performed their rite: these were the earliest '''ordinances'''.<br>These Mighty Ones attained the height of heaven, there where the Sadhyas, Gods of old, are dwelling.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[morality]], [[virtue]], [[righteousness]], moral code, good deed",
+       "citacoes": [
+        {
+         "referencia": "sa||Bhag|IV.8",
+         "passagem": "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।<br>'''धर्म'''संस्थापनार्थाय संभवामि युगे युगे॥",
+         "traducao_en": "[And the Lord said:] To save the pious and destroy evil, and to reestablish '''virtue''', I appear eon after eon.",
+         "trecho": "#* {{RQ|sa||Bhag|IV.8|passage=परित्राणाय साधूनां विनाशाय च दुष्कृताम्।<br>'''धर्म'''संस्थापनार्थाय संभवामि युगे युगे॥|t=[And the Lord said:] To save the pious and destroy evil, and to reestablish '''virtue''', I appear eon after eon.}}"
+        },
+        {
+         "referencia": "sa||Mn|8.15",
+         "passagem": "'''धर्म''' एव हतो हन्ति '''धर्मो''' रक्षति रक्षितः ।<br>तस्माद् '''धर्मो''' न हन्तव्यो मा नो '''धर्मो''' हतो ऽवधीत् ॥",
+         "traducao_en": "'''Virtue''' that has been violated [in turn] destroys [the individual]; '''virtue''' that has been protected [in turn] protects [the individual].<br>Therefore, '''virtue''' is not to be violated, lest the violated '''virtue''' destroy us.",
+         "trecho": "#* {{RQ|sa||Mn|8.15|passage='''धर्म''' एव हतो हन्ति '''धर्मो''' रक्षति रक्षितः ।<br>तस्माद् '''धर्मो''' न हन्तव्यो मा नो '''धर्मो''' हतो ऽवधीत् ॥|t='''Virtue''' that has been violated [in turn] destroys [the individual]; '''virtue''' that has been protected [in turn] protects [the individual].<br>Therefore, '''virtue''' is not to be violated, lest the violated '''virtue''' destroy us.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[usage]], [[practice]], customary observance or prescribed conduct, [[duty]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[right]], [[justice]] (often as a synonym of punishment)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[religion]], religious merit",
+       "citacoes": []
+      },
+      {
+       "texto": "[[Law]] or [[Justice]] personified",
+       "citacoes": []
+      },
+      {
+       "texto": "the law or doctrine of Buddhism",
+       "citacoes": []
+      },
+      {
+       "texto": "the ethical precepts of Buddhism",
+       "citacoes": []
+      },
+      {
+       "texto": "the law of Northern Buddhism",
+       "citacoes": []
+      },
+      {
+       "texto": "[[nature]], [[character]], peculiar condition or essential quality, property, mark, peculiarity",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): धर्म",
+   "url": "https://en.wiktionary.org/wiki/धर्म"
+  },
+  "नमस्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=námas}}",
+     "defs": [
+      {
+       "texto": "[[bow]], [[obeisance]], [[homage]], [[adoration]]; [[greeting]], [[salutation]] {{+obj|sa|dat}}",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|1.27.13",
+         "passagem": "'''नमो॑''' म॒हद्भ्यो॒ '''नमो॑''' अर्भ॒केभ्यो॒ '''नमो॒''' युव॑भ्यो॒ '''नम॑''' आशि॒नेभ्यः॑ ।<br/> यजा॑म दे॒वान्यदि॑ श॒क्नवा॑म॒ मा ज्याय॑सः॒ शंस॒मा वृ॑क्षि देवाः ॥",
+         "traducao_en": "'''Homage''' to the mighty and '''homage''' to the lesser [gods]; '''homage''' to the younger and '''homage''' to the elder [gods]!<br/> Let us, if we have power, pay the gods worship: no better prayer than this, you gods, acknowledge.",
+         "trecho": "#* {{RQ|sa||RV|1.27.13|passage='''नमो॑''' म॒हद्भ्यो॒ '''नमो॑''' अर्भ॒केभ्यो॒ '''नमो॒''' युव॑भ्यो॒ '''नम॑''' आशि॒नेभ्यः॑ ।<br/> यजा॑म दे॒वान्यदि॑ श॒क्नवा॑म॒ मा ज्याय॑सः॒ शंस॒मा वृ॑क्षि देवाः ॥|t='''Homage''' to the mighty and '''homage''' to the lesser [gods]; '''homage''' to the younger and '''homage''' to the elder [gods]!<br/> Let us, if we have power, pay the gods worship: no better prayer than this, you gods, acknowledge.}}"
+        },
+        {
+         "referencia": "sa||RV|5.73.10",
+         "passagem": "इ॒मा ब्रह्मा॑णि॒ वर्ध॑ना॒श्विभ्यां॑ सन्तु॒ शंत॑मा ।<br/> या तक्षा॑म॒ रथाँ॑ इ॒वावो॑चाम बृ॒हन्'''नमः॑''' ॥",
+         "traducao_en": "Most pleasing to the Aśvins be these prayers which magnify their might,<br/> Which we have fashioned, even as chariots high '''homage''' have we spoken forth.",
+         "trecho": "#* {{RQ|sa||RV|5.73.10|passage=इ॒मा ब्रह्मा॑णि॒ वर्ध॑ना॒श्विभ्यां॑ सन्तु॒ शंत॑मा ।<br/> या तक्षा॑म॒ रथाँ॑ इ॒वावो॑चाम बृ॒हन्'''नमः॑''' ॥|t=Most pleasing to the Aśvins be these prayers which magnify their might,<br/> Which we have fashioned, even as chariots high '''homage''' have we spoken forth.}}"
+        },
+        {
+         "referencia": "sa||MBh|14.8.31.1",
+         "passagem": "एवं कृत्वा '''नमस्'''तस्मै महादेवाय रंहसे ।",
+         "traducao_en": "Having done thus, I [give] '''homage''' to the great god, Shiva.",
+         "trecho": "#* {{RQ|sa||MBh|14.8.31.1|passage=एवं कृत्वा '''नमस्'''तस्मै महादेवाय रंहसे ।|t=Having done thus, I [give] '''homage''' to the great god, Shiva.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[food]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[thunderbolt]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[gift]], [[present]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): नमस्",
+   "url": "https://en.wiktionary.org/wiki/नमस्"
+  },
+  "पञ्च": {
+   "entradas": [
+    {
+     "classe": "num",
+     "cabeca": "{{head|sa|numeral|head=पञ्च॑}}",
+     "defs": [
+      {
+       "texto": "[[five]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): पञ्च",
+   "url": "https://en.wiktionary.org/wiki/पञ्च"
+  },
+  "पुत्र": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=putrá}}",
+     "defs": [
+      {
+       "texto": "a [[son]], [[child]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|8.18.5",
+         "passagem": "ते हि '''पु॒त्रासो॒''' अदि॑तेर्वि॒दुर्द्वेषां॑सि॒ योत॑वे।<br> अं॒होश्चि॑दुरु॒चक्र॑योऽने॒हसः॑॥",
+         "traducao_en": "For well these '''Sons''' of Aditi know to keep enmities aloof,<br>Unrivalled, giving ample room, they save from woe.",
+         "trecho": "#* {{RQ|sa||RV|8.18.5|passage=ते हि '''पु॒त्रासो॒''' अदि॑तेर्वि॒दुर्द्वेषां॑सि॒ योत॑वे।<br> अं॒होश्चि॑दुरु॒चक्र॑योऽने॒हसः॑॥|t=For well these '''Sons''' of Aditi know to keep enmities aloof,<br>Unrivalled, giving ample room, they save from woe.}}"
+        }
+       ]
+      },
+      {
+       "texto": "a species of small venomous animal",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astrology}} name of the fifth house",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): पुत्र",
+   "url": "https://en.wiktionary.org/wiki/पुत्र"
+  },
+  "फल": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=phála}}<ref name=\"MW\">{{R:MW|716|col=2}}</ref>",
+     "defs": [
+      {
+       "texto": "[[fruit]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[kernel]] or seed of a fruit",
+       "citacoes": []
+      },
+      {
+       "texto": "[[profit]], [[gain]], [[reward]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|figuratively}} [[result]], [[yield]], [[consequence]], [[effect]], [[retribution]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[benefit]], [[enjoyment]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|rhetoric}} the issue or end of an action",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|mathematics}} [[result]] of a [[calculation]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|mathematics|geometry}} area or superficial contents of a figure",
+       "citacoes": []
+      },
+      {
+       "texto": "corrective equation",
+       "citacoes": []
+      },
+      {
+       "texto": "[[menstrual]] discharge, [[menses]], [[periods]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[gift]], [[donation]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[gameboard]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[blade]] {{q|of fan, etc.}}",
+       "citacoes": []
+      },
+      {
+       "texto": "a point or spot on a die",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m}}<ref name=\"MW\"/>",
+     "defs": [
+      {
+       "texto": "{{c|sa|Dogbane family plants}} [[coral swirl]] ({{taxlink|Wrightia antidysenterica|species}})",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): फल",
+   "url": "https://en.wiktionary.org/wiki/फल"
+  },
+  "बल": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|head=बल॑}}",
+     "defs": [
+      {
+       "texto": "[[power]], [[strength]], [[might]], [[vigour]], [[force]], [[validity]]",
+       "citacoes": []
+      },
+      {
+       "texto": "force or power of articulation",
+       "citacoes": []
+      },
+      {
+       "texto": "force considered as a sixth organ of action",
+       "citacoes": []
+      },
+      {
+       "texto": "force personified as one of the {{m|sa|विश्वेदेवाः}}",
+       "citacoes": []
+      },
+      {
+       "texto": "power of, expertness in (+locative)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[stoutness]], [[bulkiness]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|in the plural}} military force, troops, an army",
+       "citacoes": []
+      },
+      {
+       "texto": "[[shape]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[body]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[penis]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[gum]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[blood]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "young [[shoot]] ({{sa-a|L}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[bone]] ({{sa-a|L}})",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|head=बल॑}}",
+     "defs": [
+      {
+       "texto": "[[crow]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{taxlink|Crateva adansonii|species}}, ( <= {{taxlink|Crataeva roxburghii|species}})",
+       "citacoes": []
+      },
+      {
+       "texto": "half-ripe [[barley]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a demon conquered by [[Indra]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of an elder brother of [[Krishna]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a son of [[Varuna]] and brother of [[Sura]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of an attendant on {{m|sa|स्कन्द}}",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a son of {{m|sa|अङ्गिरस्}}",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a son of {{m|sa|परिक्षित्}}",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a son of {{m|sa|परिजात्र}}",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a son of [[Krishna]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a lexicographer (also written {{m|sa|वल}})",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a horse of the Moon",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj}}",
+     "defs": [
+      {
+       "texto": "[[strong]], [[robust]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|head=ब॒ल}}",
+     "defs": [
+      {
+       "texto": "[[cavern]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): बल",
+   "url": "https://en.wiktionary.org/wiki/बल"
+  },
+  "भक्ति": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|f|tr=bhaktí}}",
+     "defs": [
+      {
+       "texto": "[[distribution]], [[partition]], [[separation]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[division]], [[portion]], [[share]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[row]], [[series]], [[succession]], [[order]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[attachment]], [[devotion]], [[fondness]] for, devotion to; [[bhakti]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{qualifier|with locative, genitive or at the end of a compound}} [[trust]], [[homage]], [[worship]], [[piety]], [[faith]] or [[love]] or [[devotion]] (as a religious principle or means of salvation, together with {{m|sa|कर्मन्|t=works}}, and {{m|sa|ज्ञान|t=spiritual knowledge}})",
+       "citacoes": []
+      },
+      {
+       "texto": "{{qualifier|at the end of a compound}} [[assumption]] of the form of",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): भक्ति",
+   "url": "https://en.wiktionary.org/wiki/भक्ति"
+  },
+  "मनस्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=mánas}}",
+     "defs": [
+      {
+       "texto": "[[mind]] (in its widest sense as applied to all the mental powers), [[intellect]], [[intelligence]], [[understanding]], [[perception]], [[sense]], [[conscience]], [[will]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|5.61.6-7",
+         "passagem": "उ॒त त्वा॒ स्त्री शशी॑यसी पुं॒सो भ॑वति॒ वस्य॑सी ।<br>अदे॑वत्रादरा॒धसः॑ ॥<br>वि या जा॒नाति॒ जसु॑रिं॒ वि तृष्य॑न्तं॒ वि का॒मिन॑म् ।<br>दे॒व॒त्रा कृ॑णु॒ते '''मनः॑''' ॥",
+         "traducao_en": "Yea, many a woman is more firm and better than the man who turns away from Gods, and does not worship.<br>She who discerns the weak and worn and the man who thirsts and is in want<br>She sets her '''mind''' upon the Gods.",
+         "trecho": "#* {{RQ|sa||RV|5.61.6-7|passage=उ॒त त्वा॒ स्त्री शशी॑यसी पुं॒सो भ॑वति॒ वस्य॑सी ।<br>अदे॑वत्रादरा॒धसः॑ ॥<br>वि या जा॒नाति॒ जसु॑रिं॒ वि तृष्य॑न्तं॒ वि का॒मिन॑म् ।<br>दे॒व॒त्रा कृ॑णु॒ते '''मनः॑''' ॥|t=Yea, many a woman is more firm and better than the man who turns away from Gods, and does not worship.<br>She who discerns the weak and worn and the man who thirsts and is in want<br>She sets her '''mind''' upon the Gods.}}"
+        }
+       ]
+      },
+      {
+       "texto": "the [[spirit]] or spiritual principle, the [[breath]] or living soul which escapes from the body at death",
+       "citacoes": []
+      },
+      {
+       "texto": "[[thought]], [[imagination]], [[excogitation]], [[invention]], [[reflection]], [[opinion]], [[intention]], [[inclination]], [[affection]], [[desire]], [[mood]], [[temper]], [[spirit]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of the 26th [[kalpa]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): मनस्",
+   "url": "https://en.wiktionary.org/wiki/मनस्"
+  },
+  "योग": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=yóga}}",
+     "defs": [
+      {
+       "texto": "[[yoga]], a group of [[mental]] and [[physical]] practises",
+       "citacoes": []
+      },
+      {
+       "texto": "the act of [[yoking]], [[joining]], [[attaching]], [[harnessing]], putting to (of horses)",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|10.39.12",
+         "passagem": "आ तेन॑ यातं॒ मन॑सो॒ जवी॑यसा॒ रथं॒ यं वा॑मृ॒भव॑श्च॒क्रुर॑श्विना।<br> यस्य॒ '''योगे॑''' दुहि॒ता जाय॑ते दि॒व उ॒भे अह॑नी सु॒दिने॑ वि॒वस्व॑तः॥",
+         "traducao_en": "Come on that chariot which the Rbhus made for you, the chariot [[Aśvins]], that is speedier than thought, at '''harnessing''' whereof heaven's daughter springs to birth and from Vivasvat come auspicious night and day.",
+         "trecho": "#* {{RQ|sa||RV|10.39.12|passage=आ तेन॑ यातं॒ मन॑सो॒ जवी॑यसा॒ रथं॒ यं वा॑मृ॒भव॑श्च॒क्रुर॑श्विना।<br> यस्य॒ '''योगे॑''' दुहि॒ता जाय॑ते दि॒व उ॒भे अह॑नी सु॒दिने॑ वि॒वस्व॑तः॥|t=Come on that chariot which the Rbhus made for you, the chariot [[Aśvins]], that is speedier than thought, at '''harnessing''' whereof heaven's daughter springs to birth and from Vivasvat come auspicious night and day.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[yoke]], [[team]], [[vehicle]], [[conveyance]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[employment]], [[use]], [[application]], [[performance]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[equipping]] or [[arraying]] (of an army)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[fixing]] (of an arrow on the bow-string)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[putting on]] (of armour)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[remedy]], [[cure]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[means]], [[expedient]], [[device]], [[way]], [[manner]], [[method]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[supernatural]] [[means]], [[charm]], [[incantation]], magical [[art]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[trick]], [[stratagem]], [[fraud]], [[deceit]] (compare yoga-nanda)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[undertaking]], [[business]], [[work]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[acquisition]], [[gain]], [[profit]], [[wealth]], [[property]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[occasion]], [[opportunity]]",
+       "citacoes": []
+      },
+      {
+       "texto": "any [[junction]], [[union]], [[combination]], [[contact]] with (+instrumental with or without {{m|sa|सह|tr=sahá}}, or compound)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[mixing]] of various materials, [[mixture]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[partaking]] of, [[possessing]] (instrumental or compound)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[connection]], [[relation]] ({{m|sa||योगात्|tr=yógāt}}, {{m|sa||योगेन|tr=yógena}} and {{m|sa||योगतस्|tr=yógatas}} at the end of a compound: in consequence of, on account of, by reason of, according to, through)",
+       "citacoes": []
+      },
+      {
+       "texto": "putting together, [[arrangement]], [[disposition]], regular [[succession]]",
+       "citacoes": []
+      },
+      {
+       "texto": "fitting together, [[fitness]], [[propriety]], [[suitability]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[exertion]], [[endeavour]], [[zeal]], [[diligence]], [[industry]], [[care]], [[attention]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[yoga]]: [[application]] or [[concentration]] of the thoughts, abstract [[contemplation]], [[meditation]], (especially) [[self]]-[[concentration]], abstract meditation and mental abstraction practised as a system",
+       "citacoes": []
+      },
+      {
+       "texto": "any simple [[act]] or [[rite]] conducive to yoga or abstract meditation",
+       "citacoes": []
+      },
+      {
+       "texto": "[[Yoga]] personified (as the son of [[Dharma]] and [[Kriya]])",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[follower]] of the yoga system",
+       "citacoes": []
+      },
+      {
+       "texto": "(in samkhya) the [[union]] of soul with matter (one of the 10 {{m|sa||मूलिकअर्था|tr=mūlikaarthā}}s or radical facts)",
+       "citacoes": []
+      },
+      {
+       "texto": "(with {{m|sa|पाशुपत}}s) the union of the individual soul with the universal soul",
+       "citacoes": []
+      },
+      {
+       "texto": "(with {{m|sa||पाञ्चरात्र}}s) [[devotion]], [[pious]] [[seeking]] after God",
+       "citacoes": []
+      },
+      {
+       "texto": "(with {{m|sa|जैन}}s) [[contact]] or [[mixing]] with the outer world",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astronomy}} [[conjunction]], lucky [[conjuncture]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astronomy}} a [[constellation]], [[asterism]] (these, with the moon, are called {{m|sa||चान्द्रयोगाः|tr=cāndrayogāḥ}} and are 13 in number; without the moon they are called {{m|sa||खयोगाः|tr=khayogāḥ}}, or {{m|sa||नाभसयोगाः|tr=nābhasayogāḥ}})",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astronomy}} the leading or principal [[star]] of a lunar asterism",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|astronomy}} name of a variable [[division]] of [[time]] (during which the joint motion in longitude of the sun and moon amounts to 13 degrees 20 minutes; there are 27 such yogas beginning with {{m|sa|विष्कम्भ}} and ending with {{m|sa||वैधृति}})",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|arithmetic}} [[addition]], [[sum]], [[total]]",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|grammar}} the [[connection]] of words together, [[syntactical]] [[dependence]] of a word, [[construction]] (at the end of a compound = dependent on, ruled by)",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|grammar}} a combined or concentrated grammatical [[rule]] or [[aphorism]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[connection]] of a word with its root, [[original]] or [[etymological]] [[meaning]] (as opposed to {{m|sa||रूढि}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[violator]] of confidence, [[spy]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of a scholiast or commentator on the {{m|sa||परमार्थसार}}",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): योग",
+   "url": "https://en.wiktionary.org/wiki/योग"
+  },
+  "रथ": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=rátha}}",
+     "defs": [
+      {
+       "texto": "[[chariot]], [[car]], especially a two-wheeled war-chariot (lighter and swifter than the {{m|sa|अनस्}}), any [[vehicle]] or [[equipage]] or [[carriage]] (applied also to the vehicles of the gods), [[waggon]], [[cart]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|8.20.12",
+         "passagem": "त उ॒ग्रासो॒ वृष॑ण उ॒ग्रबा॑हवो॒ नकि॑ष्ट॒नूषु॑ येतिरे।<br> स्थि॒रा धन्वा॒न्यायु॑धा॒ '''रथे॑षु॒''' वोऽनी॑के॒ष्वधि॒ श्रियः॑॥",
+         "traducao_en": "Fierce, vigorous, strong-armed, they need not exert (the energy of their) people; bows and arrows are ready in your '''chariots'''; the glory (of conquest) over (hostile) armies is yours.",
+         "trecho": "#* {{RQ|sa||RV|8.20.12|passage=त उ॒ग्रासो॒ वृष॑ण उ॒ग्रबा॑हवो॒ नकि॑ष्ट॒नूषु॑ येतिरे।<br> स्थि॒रा धन्वा॒न्यायु॑धा॒ '''रथे॑षु॒''' वोऽनी॑के॒ष्वधि॒ श्रियः॑॥|t=Fierce, vigorous, strong-armed, they need not exert (the energy of their) people; bows and arrows are ready in your '''chariots'''; the glory (of conquest) over (hostile) armies is yours.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[warrior]], [[hero]], [[champion]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m}}",
+     "defs": [
+      {
+       "texto": "[[pleasure]], [[joy]], [[delight]] (compare {{m|sa|मनोरथ|tr=manoratha}})",
+       "citacoes": []
+      },
+      {
+       "texto": "[[affection]], [[love]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): रथ",
+   "url": "https://en.wiktionary.org/wiki/रथ"
+  },
+  "राजन्": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=rā́jan|f=राज्ञी}}",
+     "defs": [
+      {
+       "texto": "a [[king]], [[sovereign]], [[prince]], [[chief]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|6.36.4",
+         "passagem": "स रा॒यस्खामुप॑ सृजा गृणा॒नः पु॑रुश्च॒न्द्रस्य॒ त्वमि॑न्द्र॒ वस्वः॑ ।<br> पति॑र्बभू॒थास॑मो॒ जना॑ना॒मेको॒ विश्व॑स्य॒ भुव॑नस्य॒ '''राजा॑''' ॥",
+         "traducao_en": "Lauded by us, let flow the spring, O Indra, of excellent and shining riches.<br>For thou art Lord of men, without an equal: of all the world thou art the only '''King'''.",
+         "trecho": "#* {{RQ|sa||RV|6.36.4|passage=स रा॒यस्खामुप॑ सृजा गृणा॒नः पु॑रुश्च॒न्द्रस्य॒ त्वमि॑न्द्र॒ वस्वः॑ ।<br> पति॑र्बभू॒थास॑मो॒ जना॑ना॒मेको॒ विश्व॑स्य॒ भुव॑नस्य॒ '''राजा॑''' ॥|t=Lauded by us, let flow the spring, O Indra, of excellent and shining riches.<br>For thou art Lord of men, without an equal: of all the world thou art the only '''King'''.}}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): राजन्",
+   "url": "https://en.wiktionary.org/wiki/राजन्"
+  },
+  "लोक": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=loká}}",
+     "defs": [
+      {
+       "texto": "[[free]] or [[open]] [[space]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|6.47.8.1",
+         "passagem": "उ॒रुं नो॑ '''लो॒कम्'''अनु॑ नेषि वि॒द्वान्त्स्व॑र्व॒ज्ज्योति॒रभ॑यं स्व॒स्ति ।",
+         "traducao_en": "Lead us to ample '''wide space''', O thou who knowest, to happiness, security, and sunlight.",
+         "trecho": "#* {{RQ|sa||RV|6.47.8.1|passage=उ॒रुं नो॑ '''लो॒कम्'''अनु॑ नेषि वि॒द्वान्त्स्व॑र्व॒ज्ज्योति॒रभ॑यं स्व॒स्ति ।|t=Lead us to ample '''wide space''', O thou who knowest, to happiness, security, and sunlight.|subst=वि॒द्वान्त्स्व॑र्व॒ज्ज्योति॒रभ॑यं//वि॒द्वान्त्स्व`र्व॒ज्ज्योति॒रभ॑यं}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[world]], [[realm]]; the [[earth]] or world of [[human being]]s",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[inhabitants]] of the world, [[mankind]], [[folk]], [[people]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[men]] (as opposed to [[women]])",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[company]], [[community]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[ordinary]] [[life]], [[worldly]] [[affair]]s, [[common]] [[practice]] or [[usage]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): लोक",
+   "url": "https://en.wiktionary.org/wiki/लोक"
+  },
+  "वेद": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=véda}}",
+     "defs": [
+      {
+       "texto": "[[knowledge]], true or sacred knowledge or lore, knowledge of ritual",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|8.19.5",
+         "passagem": "यः स॒मिधा॒ य आहु॑ती॒ यो '''वेदे॑न''' द॒दाश॒ मर्तो॑ अ॒ग्नये॑।<br> यो नम॑सा स्वध्व॒रः॥",
+         "traducao_en": "The mortal who hath ministered to Agni with '''oblation, fuel, ritual lore''',<br>And reverence, skilled in sacrifice.",
+         "trecho": "#* {{RQ|sa||RV|8.19.5|passage=यः स॒मिधा॒ य आहु॑ती॒ यो '''वेदे॑न''' द॒दाश॒ मर्तो॑ अ॒ग्नये॑।<br> यो नम॑सा स्वध्व॒रः॥|t=The mortal who hath ministered to Agni with '''oblation, fuel, ritual lore''',<br>And reverence, skilled in sacrifice.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[Veda]]",
+       "citacoes": []
+      },
+      {
+       "texto": "name of the number \"four\"",
+       "citacoes": []
+      },
+      {
+       "texto": "[[feeling]], perception",
+       "citacoes": []
+      },
+      {
+       "texto": "= {{m|sa|वृत्त}} (v.l. {{m|sa|वित्त}})",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=veda}}",
+     "defs": [
+      {
+       "texto": "[[finding]], [[obtaining]], [[acquisition]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "verb",
+     "cabeca": "{{sa-verb|विद्||P|perfect|tr=véda}}",
+     "defs": [
+      {
+       "texto": "{{inflection of|sa|विद्||perfect}}: to [[know]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=vedá}}",
+     "defs": [
+      {
+       "texto": "a [[tuft]] or [[bunch]] of strong grass ({{m|sa|कुश}} or {{m|sa|मुञ्ज}}) made into a broom (and used for sweeping, making up the sacrificial fire etc., in rites)",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "propn",
+     "cabeca": "{{sa-propn|m}}",
+     "defs": [
+      {
+       "texto": "{{ng|Name of a pupil of {{m|sa|आयोद}}.}}",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): वेद",
+   "url": "https://en.wiktionary.org/wiki/वेद"
+  },
+  "शान्ति": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|f|tr=śā́nti}}",
+     "defs": [
+      {
+       "texto": "[[cessation]], [[abatement]], [[extinction]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[tranquillity]], [[peace]], [[rest]], [[quietness]], [[calmness]], [[absence]] of [[passion]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[pause]], [[breach]], [[interruption]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[welfare]], [[prosperity]], [[good]] [[fortune]], [[ease]], [[comfort]], [[happiness]], [[bliss]]",
+       "citacoes": []
+      },
+      {
+       "texto": "\"[[eternal]] [[rest]]\" [[end]] or [[death]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): शान्ति",
+   "url": "https://en.wiktionary.org/wiki/शान्ति"
+  },
+  "षष्": {
+   "entradas": [
+    {
+     "classe": "num",
+     "cabeca": "{{head|sa|numeral|tr=ṣáṣ}}",
+     "defs": [
+      {
+       "texto": "{{cln|sa|cardinal numbers}} [[six]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): षष्",
+   "url": "https://en.wiktionary.org/wiki/षष्"
+  },
+  "संस्कृत": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=saṃskṛtá,sáṃskṛta}}",
+     "defs": [
+      {
+       "texto": "put together; [[constructed]]; [[well]] or completely [[formed]]; [[perfected]]",
+       "citacoes": []
+      },
+      {
+       "texto": "made ready; [[prepared]]; [[completed]]; [[finished]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[dressed]]; [[cooked]] (as food)",
+       "citacoes": []
+      },
+      {
+       "texto": "[[purified]]; [[consecrated]]; [[sanctified]]; [[hallowed]]; [[initiated]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[refined]]; [[adorned]]; [[ornamented]]; [[polished]]; highly [[elaborated]] {{q|especially applied to highly wrought speech, such as the Sanskrit language, as opposed to the vernaculars}}",
+       "citacoes": [
+        {
+         "referencia": "sa||R|5.30.17",
+         "passagem": "अहं त्व् अतितनुश् चैव वानरश् च विशेषतः ।<br/> वाचं चोदाहरिष्यामि मानुषीम् इह '''संस्कृताम्''' ॥",
+         "traducao_en": "I am quite small and especially, I am a monkey;<br/>And nonetheless, I will speak the '''perfected''' speech of the humans here.",
+         "trecho": "#* {{RQ|sa||R|5.30.17|passage=अहं त्व् अतितनुश् चैव वानरश् च विशेषतः ।<br/> वाचं चोदाहरिष्यामि मानुषीम् इह '''संस्कृताम्''' ॥|t=I am quite small and especially, I am a monkey;<br/>And nonetheless, I will speak the '''perfected''' speech of the humans here.}}"
+        }
+       ]
+      },
+      {
+       "texto": "{{lb|sa|Buddhism}} [[conditioned]]; brought about by [[condition]]s",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=saṃskṛtá}}",
+     "defs": [
+      {
+       "texto": "a [[man]] of one of the three classes who has been sanctified by the purificatory rites",
+       "citacoes": []
+      },
+      {
+       "texto": "[[learned]] [[man]]",
+       "citacoes": []
+      },
+      {
+       "texto": "a [[word]] formed according to accurate rules, a [[regular]] [[derivation]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=saṃskṛtá}}",
+     "defs": [
+      {
+       "texto": "making ready, [[preparation]] or a [[prepared]] [[place]], [[sacrifice]]",
+       "citacoes": []
+      },
+      {
+       "texto": "sacred [[usage]] or [[custom]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[Sanskrit]] language (compare above)",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|Buddhism}} [[conditioned]] [[phenomenon]]; the conditioned",
+       "citacoes": [
+        {
+         "referencia": "sa|Nāgārjuna|Mmk|25.5",
+         "passagem": "भावश् च यदि निर्वाणं निर्वाणं '''संस्कृतं''' भवेत्।<br>नसंस्कृतो हि विद्यते भावः क्व चन कश् चन॥",
+         "traducao_en": "If nirvana were an entity, it would then have been '''a conditioned phenomenon''',<br>Because nowhere and by no means is there an entity not conditioned.",
+         "trecho": "#* {{RQ|sa|Nāgārjuna|Mmk|25.5|passage=भावश् च यदि निर्वाणं निर्वाणं '''संस्कृतं''' भवेत्।<br>नसंस्कृतो हि विद्यते भावः क्व चन कश् चन॥|t=If nirvana were an entity, it would then have been '''a conditioned phenomenon''',<br>Because nowhere and by no means is there an entity not conditioned.}}"
+        },
+        {
+         "referencia": "sa||Vajracch|32",
+         "passagem": "तारका तिमिरं दीपो मायावश्याय बुद्बुदः।<br>सुपिनं विद्युद् अभ्रं च एवं द्रष्टव्य '''संस्कृतम्'''॥",
+         "traducao_en": "A shooting star, a shading of light, a lamp, an illusion, a hoarfrost, a bubble,<br>A dream, a lightning, a cloud — as such shall '''the conditioned existence''' be seen.",
+         "trecho": "#* {{RQ|sa||Vajracch|32|passage=तारका तिमिरं दीपो मायावश्याय बुद्बुदः।<br>सुपिनं विद्युद् अभ्रं च एवं द्रष्टव्य '''संस्कृतम्'''॥|t=A shooting star, a shading of light, a lamp, an illusion, a hoarfrost, a bubble,<br>A dream, a lightning, a cloud — as such shall '''the conditioned existence''' be seen.}}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): संस्कृत",
+   "url": "https://en.wiktionary.org/wiki/संस्कृत"
+  },
+  "सत्य": {
+   "entradas": [
+    {
+     "classe": "adj",
+     "cabeca": "{{sa-adj|tr=satyá}}",
+     "defs": [
+      {
+       "texto": "[[true]], [[real]], [[actual]], [[genuine]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|6.22.1",
+         "passagem": "य एक इद्धव्यश्चर्षणीनामिन्द्रं तं गीर्भिरभ्यर्च आभिः।<br>यः पत्यते वृषभो वृष्ण्यावान्'''सत्यः''' सत्वा पुरुमायः सहस्वान्॥",
+         "traducao_en": "WITH these my hymns I glorify that Indra who is alone to be invoked by mortals,<br>The Lord, the Mighty One, of manly vigour, victorious, Hero, '''true''', and full of wisdom.",
+         "trecho": "#* {{RQ|sa||RV|6.22.1|passage=य एक इद्धव्यश्चर्षणीनामिन्द्रं तं गीर्भिरभ्यर्च आभिः।<br>यः पत्यते वृषभो वृष्ण्यावान्'''सत्यः''' सत्वा पुरुमायः सहस्वान्॥|t=WITH these my hymns I glorify that Indra who is alone to be invoked by mortals,<br>The Lord, the Mighty One, of manly vigour, victorious, Hero, '''true''', and full of wisdom.}}"
+        }
+       ]
+      },
+      {
+       "texto": "[[sincere]], [[honest]], [[truthful]], [[faithful]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[pure]], [[virtuous]], [[good]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[successful]], [[effectual]], [[valid]]",
+       "citacoes": []
+      }
+     ]
+    },
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|n|tr=satyá}}",
+     "defs": [
+      {
+       "texto": "[[truth]]",
+       "citacoes": []
+      },
+      {
+       "texto": "[[reality]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): सत्य",
+   "url": "https://en.wiktionary.org/wiki/सत्य"
+  },
+  "हस्त": {
+   "entradas": [
+    {
+     "classe": "noun",
+     "cabeca": "{{sa-noun|m|tr=hásta}}",
+     "defs": [
+      {
+       "texto": "the [[hand]]",
+       "citacoes": [
+        {
+         "referencia": "sa||RV|2.33.7",
+         "passagem": "क्व१॒॑ स्य ते॑ रुद्र मृळ॒याकु॒र् '''हस्तो॒''' यो अस्ति॑ भेष॒जो जला॑षः ।<br>अ॒प॒भ॒र्ता रप॑सो॒ दैव्य॑स्या॒भी नु मा॑ वृषभ चक्षमीथाः ॥",
+         "traducao_en": "Where is that gracious '''hand''' of yours, O Rudra, that gives health and brings comfort,<br>O remover of the woe that Gods have sent us? O Strong One, look on me with compassion.",
+         "trecho": "#* {{RQ|sa||RV|2.33.7|passage=क्व१॒॑ स्य ते॑ रुद्र मृळ॒याकु॒र् '''हस्तो॒''' यो अस्ति॑ भेष॒जो जला॑षः ।<br>अ॒प॒भ॒र्ता रप॑सो॒ दैव्य॑स्या॒भी नु मा॑ वृषभ चक्षमीथाः ॥|t=Where is that gracious '''hand''' of yours, O Rudra, that gives health and brings comfort,<br>O remover of the woe that Gods have sent us? O Strong One, look on me with compassion.}}"
+        },
+        {
+         "referencia": "sa||MBh|Adi Parva.165.46",
+         "passagem": "'''हस्ते''' गृहीत्वा तद् रक्षो दूरम् अन्यत्र नीतवान् ।<br>पुच्छे गृहीत्वा तुण्डेन गरुडः पन्नगं यथा ॥",
+         "traducao_en": "Grabbing the demon '''in [his] hand''', [Bhima] dragged him over a great distance<br>Like an eagle [drags] a serpent, having grabbed it by the tail with its beak.",
+         "trecho": "#* {{RQ|sa||MBh|Adi Parva.165.46|passage='''हस्ते''' गृहीत्वा तद् रक्षो दूरम् अन्यत्र नीतवान् ।<br>पुच्छे गृहीत्वा तुण्डेन गरुडः पन्नगं यथा ॥|t=Grabbing the demon '''in [his] hand''', [Bhima] dragged him over a great distance<br>Like an eagle [drags] a serpent, having grabbed it by the tail with its beak.}}"
+        }
+       ]
+      },
+      {
+       "texto": "an elephant's [[trunk]]",
+       "citacoes": []
+      },
+      {
+       "texto": "the [[forearm]] (a measure of length from the elbow to the tip of the middle finger)",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|constellation}} the 11th (13th) [[lunar]] [[asterism]] (represented by a hand and containing five stars, identified by some with part of the constellation [[Corvus]])",
+       "citacoes": []
+      },
+      {
+       "texto": "{{lb|sa|prosody}} an [[anapest]]",
+       "citacoes": []
+      }
+     ]
+    }
+   ],
+   "fonte": "Wiktionary (en): हस्त",
+   "url": "https://en.wiktionary.org/wiki/हस्त"
+  }
+ }
+}
