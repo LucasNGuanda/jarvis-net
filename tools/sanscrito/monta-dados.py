@@ -383,6 +383,80 @@ if os.path.exists(arq_pr) and os.path.getsize(arq_pr) > 5000:
     metrica["ganas"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\S+-gaṇa: \S+ = [LH]-[LH]-[LH]$", l)]
     metrica["metros"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\| (Gayatri|Ushnih|Anushtubh|Brihati|Pankti|Tristubh|Jagati) \| \d+ syllables", l)]
     metrica["pes"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\| [◡–] [◡–]( [◡–])? \| ", l)]
+# ---- Bhagavad Gita (Leitura): texto sânscrito do Wikisource em sânscrito (um capítulo por página, versos em <poem> com o número ॥१-१॥) e a tradução
+# inglesa de Annie Besant (4ª edição, 1922, domínio público), do Wikisource em inglês, página a página do fac-símile ----
+DIG = {ord(a_): b_ for a_, b_ in zip("०१२३४५६७८९", "0123456789")}
+gita = {"capitulos": {}, "besant": {}, "fontes": {"sa": "https://sa.wikisource.org/wiki/भगवद्गीता", "besant": "https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)"}}
+for cap, arq in (("1", "sa1.txt"), ("2", "sa2.txt")):
+    fg = os.path.join(P, "gita", arq)
+    if not os.path.exists(fg): continue
+    tg = open(fg, encoding="utf-8").read(); versos = []; fala = None
+    for bloco in re.findall(r"<poem>(.*?)</poem>", tg, re.S):
+        linhas = []
+        for l in bloco.split("\n"):
+            l = l.strip()
+            if not l: continue
+            mf = re.match(r"^'''(.+?)'''$", l)
+            if mf:
+                if "उवाच" in mf.group(1): fala = mf.group(1).strip()
+                continue
+            linhas.append(l)
+            mn = re.search(r"॥\s*([०-९]+)\s*[-–.]\s*([०-९]+)\s*॥", l)
+            if mn:
+                c_, n_ = mn.group(1).translate(DIG), mn.group(2).translate(DIG)
+                if c_ == cap:
+                    texto = [re.sub(r"\s*॥.*?॥\s*$", "", x).replace("।", "").strip() for x in linhas]
+                    versos.append({"n": int(n_), "linhas": [x for x in texto if x], "fala": fala, "bruto": " / ".join(linhas)}); fala = None
+                linhas = []
+    gita["capitulos"][cap] = {"versos": versos, "url": "https://sa.wikisource.org/wiki/भगवद्गीता/" + ("अर्जुनविषादयोगः" if cap == "1" else "साङ्ख्ययोगः")}
+# Besant: junta as páginas do fac-símile, na ordem, e separa por verso pelo número entre parênteses no fim de cada um: "…Sanjaya? (1)"
+pags = sorted(glob.glob(os.path.join(P, "gita", "bp*.txt")), key=lambda x: int(re.search(r"bp(\d+)", x).group(1)))
+if pags:
+    bruto = []
+    for f in pags:
+        t = open(f, encoding="utf-8").read(); t = re.sub(r"<noinclude>.*?</noinclude>", "", t, flags=re.S)
+        bruto.append((int(re.search(r"bp(\d+)", f).group(1)), t))
+    def _limpa_b(t):
+        t = re.sub(r"<ref[^>]*>.*?</ref>", "", t, flags=re.S); t = re.sub(r"<ref[^>]*/>", "", t)
+        t = re.sub(r"\{\{hws\|([^|}]*)\|[^}]*\}\}", r"\1", t); t = re.sub(r"\{\{hwe\|[^|}]*\|([^}]*)\}\}", r"\1", t)
+        for _ in range(4): t = re.sub(r"\{\{(?:sc|smaller|larger|sp|uc|lang\|sa)\|([^{}]*)\}\}", r"\1", t)
+        t = re.sub(r"\{\{[^{}]*\}\}", " ", t); t = re.sub(r"\{\{[^{}]*\}\}", " ", t); t = re.sub(r"<[^>]+>", " ", t); t = t.replace("''", "")
+        return re.sub(r"\s+", " ", t).strip()
+    gita["besant"]["discursos"] = {}
+    for cap in ("1", "2"):
+        fb = os.path.join(P, "gita", "besant" + cap + ".txt")
+        if not os.path.exists(fb): continue
+        mr = re.search(r"from=(\d+) to=(\d+)", open(fb, encoding="utf-8").read())
+        if not mr: continue
+        ini, fim = int(mr.group(1)), int(mr.group(2)); pgs = [t for n_, t in bruto if ini <= n_ <= fim]
+        if len(pgs) != fim - ini + 1: gita["besant"]["discursos"][cap] = {"incompleto": [ini, fim, len(pgs)]}; continue
+        tudo = "\n".join(pgs); versos = []; pos = 0; fala = None
+        for mm in re.finditer(r"\{\{float right\|\{\{larger\|\((\d+)\)\}\}\}\}", tudo):
+            trecho = tudo[pos:mm.start()]; pos = mm.end()
+            sa = re.findall(r"\{\{lang block\|sa\|(.*?)\}\}", trecho, re.S); trad = re.sub(r"\{\{lang block\|sa\|.*?\}\}", " ", trecho, flags=re.S)
+            mfala = re.findall(r"\{\{c\|([^{}]*? said:?)\}\}", trad); trad = re.sub(r"\{\{c\|[^{}]*\}\}", " ", trad)
+            sa_l = [re.sub(r"\s*॥.*?॥\s*$", "", x).replace("।", "").strip() for x in " ".join(sa).split("\n") if x.strip()] if sa else []
+            versos.append({"n": int(mm.group(1)), "en": _limpa_b(trad), "fala": mfala[-1].strip() if mfala else None, "sa": [x for x in sa_l if x], "trecho": trecho.strip()[:1200]})
+        gita["besant"]["discursos"][cap] = {"versos": versos, "paginas": [ini, fim], "url": "https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th)/Discourse_" + cap}
+# ---- indeclináveis do dicionário (Leitura): Wiktionary (en), verbete renderizado (pasta ind/): classe (o título da seção) e definições ----
+indic = {}
+POS_OK = ("Particle", "Adverb", "Conjunction", "Preposition", "Postposition", "Interjection", "Pronoun", "Determiner", "Prefix", "Noun", "Adjective", "Verb", "Numeral")
+for f in sorted(glob.glob(os.path.join(P, "ind", "*.html"))):
+    w = os.path.basename(f)[:-5]; pagina = open(f, encoding="utf-8").read()
+    msec = re.search(r'<h2 id="Sanskrit">.*?(?=<h2 id="|\Z)', pagina, re.S)
+    if not msec: continue
+    sec = msec.group(0); entradas = []
+    partes = re.split(r'<h[345] id="([A-Za-z_0-9]+)"', sec)
+    for k in range(1, len(partes) - 1, 2):
+        pos = re.sub(r"_\d+$", "", partes[k])
+        if pos not in POS_OK: continue
+        mol = re.search(r"<ol>(.*?)</ol>", partes[k + 1], re.S); defs = []
+        if mol:
+            for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", mol.group(1), re.S):
+                t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
+                if t: defs.append(t[:200])
+        if defs: entradas.append({"pos": pos, "defs": defs[:8]})
+    if entradas: indic[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -404,9 +478,36 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
             cab = corpo.split("|passage=")[0]
             if pas and tr: atual["defs"][-1]["citacoes"].append({"referencia": cab, "passagem": pas.group(1).strip(), "traducao_en": tr.group(1).strip(), "trecho": l.strip()[:1500]})
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
+
+# ---- aba Leitura: ordem das letras (tabela bārākhaḍī da Wikipedia), subhāṣitas (Wikipedia) e a tradução de Edwin Arnold (Wikisource)
+_dh = open(os.path.join(P, "html", "wp_Devanagari.html"), encoding="utf-8").read()
+_i = _dh.find("Barakhadi table</caption>"); _j = _dh.rfind("<table", 0, _i); _tb = _dh[_j:_dh.find("</table>", _j)]
+_rows = re.findall(r"<tr.*?</tr>", _tb, re.S)
+def _cells(r): return [_html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.S)]
+_fr = [l for l in dev if "each in alphabetical order" in l]
+ordem = {"vogais": [c for c in _cells(_rows[0]) if c], "consoantes": [_cells(r)[0].rstrip("-") for r in _rows[1:] if _cells(r) and _cells(r)[0]], "frase": _fr[0].strip() if _fr else "", "fonte": "Wikipedia (en): Devanagari, tabela Barakhadi", "url": U_DEV + "#Barakhadi"}
+if len(ordem["consoantes"]) < 33 or not ordem["frase"]: erros.append("ordem das letras: tabela ou frase não achada")
+leit = {"subh": [], "arnold": {}}
+_pl = os.path.join(P, "leit")
+if os.path.exists(os.path.join(_pl, "subh.txt")):
+    _s = open(os.path.join(_pl, "subh.txt"), encoding="utf-8").read()
+    for m in re.finditer(r"\{\{Verse translation\|italicsoff=y\|\n(.*?)\n\|(?:attr1=([^|]*)\|)?\n(.*?)\}\}", _s, re.S):
+        sa = [l.strip() for l in m.group(1).split("\n") if l.strip()]; en = re.sub(r"<ref.*?(</ref>|/>)", "", m.group(3), flags=re.S)
+        ante = _s[:m.start()].rstrip().split("\n")[-1]
+        leit["subh"].append({"sa": sa, "en": [l.strip() for l in en.split("\n") if l.strip()], "obra": (m.group(2) or "").strip(), "antes": re.sub("'{2,3}", "", ante).strip(), "trecho": m.group(0)[:1200], "fonte": "Wikipedia (en): Subhashita", "url": "https://en.wikipedia.org/wiki/Subhashita"})
+    _def = re.search("A '{3}subhashita'{3}.*", _s); leit["subh_def"] = re.sub(r"<ref.*?(</ref>|/>)", "", _def.group(0)) if _def else ""
+    leit["subh_frases"] = [re.sub(r"<ref.*?(</ref>|/>)", "", l).strip() for l in _s.split("\n") if l.startswith("Subhashitas in Sanskrit are short") or l.startswith("Subhashitas are structured") or l.startswith("The authors of most Subhashita")]
+for _c in ("1", "2"):
+    _f = os.path.join(_pl, f"arnold{_c}.txt")
+    if os.path.exists(_f):
+        _a = open(_f, encoding="utf-8").read()
+        if "Wikimedia Error" in _a: continue
+        _a = re.sub(r"\{\{.*?\}\}", "", _a, flags=re.S); _a = re.sub(r"</?br ?/?>|<[^>]+>", "", _a); _a = re.sub("'{2,3}", "", _a)
+        leit["arnold"][_c] = {"texto": _a.strip(), "fonte": "Edwin Arnold, The Song Celestial (1885), Wikisource em inglês", "url": "https://en.wikisource.org/wiki/The_Bhagavad_Gita_(Arnold_translation)/Chapter_" + _c}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "numerais": numerais, "indeclinaveis": indecl, "metrica": metrica, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "numerais": numerais, "indeclinaveis": indecl, "metrica": metrica, "gita": gita, "indic": indic, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+saida["ordem"] = ordem; saida["leitura"] = leit
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
@@ -415,6 +516,8 @@ print("Wikipedia, compostos:", len(compostos["frases"]), "frases;", {t["id"]: le
 print("Wikipedia, numerais:", {k: (len(v) if isinstance(v, (list, dict)) else v[:40]) for k, v in numerais.items() if k != "url"})
 print("Wikipedia, indeclináveis:", {k: len(v) for k, v in indecl.items() if k != "url"})
 print("Wikipedia, métrica:", {k: len(v) for k, v in metrica.items()})
+print("Gita:", {c: len(v["versos"]) for c, v in gita["capitulos"].items()}, "versos; tradução de Besant:", {c: (len(v["versos"]) if "versos" in v else v) for c, v in gita["besant"].get("discursos", {}).items()})
+print("indeclináveis do dicionário:", len(indic), "; ".join(w + " " + "/".join(e["pos"] for e in d["entradas"]) for w, d in indic.items()))
 print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))

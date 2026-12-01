@@ -401,7 +401,26 @@ def le_notas(t):
 GEN = {"Masculine": "m", "Feminine": "f", "Neuter": "n"}
 VED = "॒॑᳚"
 DECL = []
-for w, tit, chave, pt in DC_PT:
+# Palavras só da aba Leitura: mesmo formato e mesmas conferências, mas num banco À PARTE (DECL2), para não mexer nas contas medidas dos temas SG04 a SG07.
+DC2_PT = [
+ ("इन्द्रिय", "Neuter a-stem", "power", "poder; faculdade dos sentidos"), ("काम", "Masculine a-stem", "desire", "desejo"), ("कुल", "Neuter a-stem", "family", "família"), ("ज्ञान", "Neuter a-stem", "knowledge", "conhecimento"),
+ ("दुःख", "Neuter a-stem", "sorrow", "dor, sofrimento"), ("देह", "Masculine a-stem", "body", "corpo"), ("नर", "Masculine a-stem", "man", "homem, pessoa"), ("पाप", "Neuter a-stem", "evil", "mau; o mal"),
+ ("पार्थ", "Masculine a-stem", "Arjuna", "Pārtha (Arjuna, filho de Pṛthā)"), ("पुरुष", "Masculine a-stem", "man", "homem, pessoa"), ("प्रज्ञा", "Feminine ā-stem", "wisdom", "sabedoria"), ("बुद्धि", "Feminine i-stem", "intelligence", "inteligência, entendimento"),
+ ("भारत", "Masculine a-stem", "descended", "Bhārata (descendente de Bharata)"), ("मृत्यु", "Masculine u-stem", "death", "morte"), ("मोह", "Masculine a-stem", "bewilderment", "confusão, perplexidade"), ("युद्ध", "Neuter a-stem", "battle", "batalha, guerra"),
+ ("राज्य", "Neuter a-stem", "kingdom", "reino"), ("शरीर", "Neuter a-stem", "body", "corpo"), ("शोक", "Masculine a-stem", "sorrow", "tristeza, aflição"), ("सुख", "Neuter a-stem", "pleasant", "agradável, confortável, feliz"), ("स्वर्ग", "Masculine a-stem", "heaven", "céu, paraíso"),
+ ("अर्जुन", "Masculine a-stem", "Arjuna", "Arjuna (nome próprio)"), ("अर्थ", "Masculine a-stem", "aim", "objetivo, sentido; proveito"), ("आचार्य", "Masculine a-stem", "teacher", "mestre"), ("कर्तृ", "Masculine ṛ-stem", "doer", "aquele que faz, agente"),
+ ("कार्य", "Neuter a-stem", "done", "o que deve ser feito; ato"), ("कृष्ण", "Masculine a-stem", "Krishna", "Kṛṣṇa (nome próprio); negro, escuro"), ("केशव", "Masculine a-stem", "Krishna", "Keśava (epíteto de Viṣṇu e de Kṛṣṇa)"), ("क्रोध", "Masculine a-stem", "anger", "ira"),
+ ("गात्र", "Neuter a-stem", "limb", "membro (do corpo)"), ("चाप", "Masculine a-stem", "bow", "arco"), ("चित्त", "Neuter a-stem", "thinking", "pensamento, mente"), ("जन्मन्", "Neuter an-stem", "birth", "nascimento"), ("त्वच्", "Feminine root-stem", "skin", "pele"),
+ ("दोष", "Masculine a-stem", "fault", "falta, defeito"), ("धन", "Neuter a-stem", "prize", "prêmio (de uma disputa)"), ("धीर", "Masculine a-stem", "wise", "sábio; firme"), ("नित्य", "Masculine a-stem", "eternal", "eterno, constante"), ("निशा", "Feminine ā-stem", "night", "noite"),
+ ("पण्डित", "Masculine a-stem", "learned", "instruído, sábio"), ("पाण्डव", "Masculine a-stem", "Pandava", "Pāṇḍava (filho de Pāṇḍu)"), ("पावक", "Masculine a-stem", "fire", "puro, brilhante; fogo"), ("प्राण", "Masculine a-stem", "breath", "sopro, respiração, vida"),
+ ("बन्धु", "Masculine u-stem", "kinsman", "parente; laço"), ("ब्रह्मन्", "Neuter an-stem", "Brahman", "Brahman"), ("भय", "Neuter a-stem", "fear", "medo"), ("भाव", "Masculine a-stem", "being", "o tornar-se, o ser; estado"), ("मारुत", "Masculine a-stem", "wind", "relativo ao vento; vento"),
+ ("मार्ग", "Masculine a-stem", "path", "caminho"), ("मित्र", "Masculine a-stem", "friend", "amigo"), ("मुख", "Neuter a-stem", "mouth", "boca; rosto"), ("मुनि", "Masculine i-stem", "sage", "sábio (asceta)"), ("राक्षस", "Masculine a-stem", "demon", "demônio (rākṣasa)"),
+ ("राम", "Masculine a-stem", "Rāma", "Rāma (nome próprio)"), ("रूप", "Neuter a-stem", "form", "forma, aparência"), ("वन", "Neuter a-stem", "forest", "floresta"), ("विषय", "Masculine a-stem", "matter", "assunto; esfera"), ("शत्रु", "Masculine u-stem", "enemy", "inimigo"),
+ ("शब्द", "Masculine a-stem", "word", "som; palavra"), ("शर", "Masculine a-stem", "arrow", "flecha"), ("शस्त्र", "Neuter a-stem", "sword", "arma cortante (faca, espada)"), ("सङ्ग", "Masculine a-stem", "contact", "contato, apego"), ("समत्व", "Neuter a-stem", "equanimity", "igualdade; equanimidade"),
+ ("सिद्धि", "Feminine i-stem", "success", "êxito, realização"), ("हेतु", "Masculine u-stem", "motive", "motivo, causa"),
+]
+dc2_faltam = [w for w, *_ in DC2_PT if w not in D["declinacoes"]]
+for w, tit, chave, pt in DC_PT + DC2_PT:
     dd = D["declinacoes"].get(w)
     if not dd: avisos_decl = True; continue   # verbete ainda não baixado: fica de fora (o tema só usa o que está aqui)
     tb = [t for t in dd["tabelas"] if t["titulo"].startswith(tit + " declension of")]
@@ -430,7 +449,8 @@ for w, tit, chave, pt in DC_PT:
             cols.append(fs)
         casos[cid] = cols
     m = re.match(r"^(Masculine|Feminine|Neuter) (.+?)-stem", tit)
-    DECL.append({"d": w, "iast": iast(w), "gen": GEN[m.group(1)], "tema": m.group(2), "pt": pt, "casos": casos})
+    DECL.append({"d": w, "iast": iast(w), "gen": GEN[m.group(1)], "tema": m.group(2), "pt": pt, "def": "; ".join(dd["definicoes"][:4])[:280], "casos": casos})
+_d2 = {w for w, *_ in DC2_PT}; DECL2 = [x for x in DECL if x["d"] in _d2]; DECL = [x for x in DECL if x["d"] not in _d2]
 # ---- pronomes (SG08): tabelas dos verbetes do Wiktionary. [página, nome (IAST), tipo, palavra em inglês que tem de estar numa definição ou no título da tabela, tradução, {gênero: começo do título}]
 PR_PT = [
  ("अहम्", "aham", "pessoal", "I", "eu", {"x": "First-person pronoun"}), ("त्वम्", "tvam", "pessoal", "Second-person", "tu, você", {"x": "Second-person pronoun"}),
@@ -496,7 +516,10 @@ VB_PT = [
 TEMPO_M = {("pres", "ind"): "pres", ("pres", "imp"): "imp", ("pres", "opt"): "opt", ("impf", "ind"): "impf"}
 TIPO_OK = {"P": "active", "A": "middle", "U": "both"}
 VERB = []; verbos_faltam = []
-for w, chave, pt in VB_PT:
+# Verbos só da aba Leitura (banco à parte, VERB2: não entram nas medidas dos temas SG09 a SG12)
+VB2_PT = [("अर्हति", "deserve", "merecer; dever"), ("आप्नोति", "obtain", "alcançar, obter"), ("इच्छति", "desire", "desejar"), ("चरति", "move", "mover-se, andar"), ("चिन्तयति", "think", "pensar"), ("जायते", "born", "nascer"), ("जीवति", "live", "viver"),
+ ("त्यजति", "abandon", "abandonar, deixar"), ("पतति", "fall", "cair; voar"), ("ब्रवीति", "say", "dizer"), ("युध्यते", "fight", "lutar"), ("वक्ति", "say", "dizer"), ("विन्दति", "find", "achar, obter"), ("शोचति", "grieve", "afligir-se; brilhar"), ("स्मरति", "remember", "lembrar"), ("हन्ति", "kill", "golpear, matar"), ("हरति", "take", "levar, tomar")]
+for w, chave, pt in VB_PT + VB2_PT:
     dd = D.get("conjugacoes", {}).get(w)
     if not dd: verbos_faltam.append(w); continue   # verbete ainda não baixado: fica de fora
     if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"verbo: {w}: '{chave}' não está nas definições da fonte"); continue
@@ -530,6 +553,7 @@ for w, chave, pt in VB_PT:
     voz0 = "mid" if o["tipo"] == "A" else "act"
     if o["t"]["pres"].get(voz0, {}).get("3", [[{}]])[0][0].get("iast") != o["iast"]: erros.append(f"verbo: {w}: a 3ª do singular da tabela não é a forma de citação")
     VERB.append(o)
+_v2 = {w for w, *_ in VB2_PT}; VERB2 = [x for x in VERB if x["d"] in _v2]; VERB = [x for x in VERB if x["d"] not in _v2]; verbos_faltam = [w for w in verbos_faltam if w not in _v2]
 # ---- outros tempos (SG10): páginas do futuro, do perfeito e do aoristo de cada raiz; as tabelas entram no verbo do banco que tem a MESMA raiz no cabeçalho
 EXTRA_PG = ["भविष्यति", "गमिष्यति", "पास्यति", "वत्स्यति", "करिष्यति", "ज्ञास्यति", "श्रोष्यति", "लप्स्यते", "बभूव", "चकार", "जगाम", "आस", "अभूत्", "अकार्षीत्", "अगमत्"]
 TEMPO_X = {("fut", "ind"): "fut", ("cond", "ind"): "cond", ("perf", "ind"): "perf", ("aor", "ind"): "aor"}
@@ -920,14 +944,128 @@ for x in _M.get("metros", []):
     METRO["metros"].append({"nome": c[0], "total": int(m.group(1)), "est": est, "estEn": c[1], "grade": c[2]})
 if len(METRO["metros"]) != 7: erros.append("métrica: esperava 7 metros na tabela da fonte")
 MT_NOTAS = {"mt_" + k: v["valor"] for k, v in _M.get("frases", {}).items()}
+# ---- indeclináveis do dicionário (Leitura). [página, classe em inglês que o verbete tem de trazer, palavras em inglês (uma delas tem de estar numa definição dessa classe), classe em português, tradução]
+IND_PT = [("न", "Particle|Adverb", "not|no", "partícula de negação", "não"), ("एव", "Adverb|Particle", "indeed|only|just|exactly|truly", "partícula de ênfase", "mesmo, só, de fato"), ("अपि", "Adverb|Particle|Conjunction", "also|even|too", "partícula", "também, até"),
+ ("इव", "Adverb|Particle|Conjunction|Postposition", "like|as", "partícula de comparação", "como"), ("च", "Conjunction|Particle", "and", "conjunção", "e"), ("तु", "Conjunction|Particle|Adverb", "but", "conjunção", "mas"), ("हि", "Conjunction|Particle|Adverb", "for|because|indeed|surely", "partícula", "pois, de fato"),
+ ("वा", "Conjunction|Particle", "or", "conjunção", "ou"), ("इति", "Adverb|Particle|Conjunction", "thus|so", "partícula", "assim"), ("अथ", "Adverb|Particle|Conjunction", "now|then", "partícula", "então, agora"), ("यदि", "Conjunction|Adverb|Particle", "if", "conjunção", "se"),
+ ("तथा", "Adverb|Conjunction|Particle", "so|thus|also", "advérbio", "assim, do mesmo modo"), ("यथा", "Adverb|Conjunction|Particle", "as|like", "advérbio", "como, assim como"), ("तदा", "Adverb", "then", "advérbio", "então"), ("यदा", "Adverb|Conjunction", "when", "advérbio", "quando"),
+ ("अत्र", "Adverb", "here", "advérbio", "aqui"), ("तत्र", "Adverb", "there", "advérbio", "lá, ali"), ("एवम्", "Adverb|Particle", "thus|so", "advérbio", "assim"), ("मा", "Particle|Adverb", "not|don't|lest", "partícula de proibição", "não (em proibições)"),
+ ("सह", "Adverb|Preposition|Postposition|Particle", "with|together", "advérbio", "com, junto"), ("पुनर्", "Adverb", "again", "advérbio", "de novo"), ("इह", "Adverb", "here", "advérbio", "aqui"), ("कथम्", "Adverb", "how", "advérbio", "como?"),
+ ("ततस्", "Adverb", "then|thence|from that", "advérbio", "então, dali"), ("अतस्", "Adverb", "hence|from this|therefore", "advérbio", "daí, por isso"), ("यतस्", "Adverb|Conjunction", "whence|from which|because", "advérbio", "de onde, porque"),
+ ("नु", "Particle|Adverb", "now|indeed|surely", "partícula", "agora, então"), ("खलु", "Particle|Adverb", "indeed|verily|certainly", "partícula", "de fato"), ("सदा", "Adverb", "always", "advérbio", "sempre"), ("कदाचन", "Adverb", "ever|some time|sometimes|never", "advérbio", "alguma vez"),
+ ("तावत्", "Adverb|Adjective|Determiner", "so much|so long|so many", "advérbio", "tanto, por tanto tempo"), ("यावत्", "Adverb|Adjective|Determiner|Conjunction", "as much|as long|as many|until", "advérbio", "quanto, enquanto"), ("चेद्", "Conjunction|Particle", "if", "conjunção", "se")]
+IND = []; ind_faltam = []; ind_sem = []
+for w, poss, chaves, cl, pt in IND_PT:
+    dd = D.get("indic", {}).get(w)
+    if not dd: ind_faltam.append(w); continue
+    ents = [e for e in dd["entradas"] if e["pos"] in poss.split("|")]; achou = None
+    for e in ents:
+        for d in e["defs"]:
+            for ch in chaves.split("|"):
+                if re.search(r"\b" + re.escape(ch) + r"\b", d) and not achou: achou = (e["pos"], ch, d)
+    if not achou: ind_sem.append(f"{w} ({[(e['pos'], e['defs'][:2]) for e in dd['entradas']]})"); continue
+    IND.append({"d": w, "iast": iast(w), "classe": cl, "pt": pt, "posEn": achou[0], "def": achou[2][:140]})
+# ---- Bhagavad Gita (Leitura): texto do Wikisource em sânscrito; tradução inglesa de Annie Besant (1922); cruzamento do texto sânscrito das duas fontes.
+# A tradução para o português (GT_PT) é do site, feita da de Besant, e só existe para os versos escolhidos.
+GT_PT = {
+ "1.1": "No campo sagrado, no campo de Kuru, reunidos e ávidos de batalha, que fizeram, ó Sañjaya, os meus e os Pāṇḍavas?",
+ "1.2": "Tendo visto disposto em ordem o exército dos Pāṇḍavas, o príncipe Duryodhana aproximou-se de seu mestre e disse estas palavras:",
+ "1.21": "E disse esta palavra a Hṛṣīkeśa, ó senhor da terra: no meio, entre os dois exércitos, para o meu carro, ó Acyuta,",
+ "1.28": "Tomado de profunda compaixão, assim falou, com tristeza: vendo estes meus parentes, ó Kṛṣṇa, dispostos, ávidos de lutar,",
+ "1.29": "meus membros fraquejam e minha boca seca, meu corpo treme e meus pelos se arrepiam,",
+ "1.30": "Gāṇḍīva escorrega da minha mão e minha pele arde toda; não consigo ficar de pé, minha mente rodopia,",
+ "1.31": "e vejo presságios adversos, ó Keśava. E não prevejo vantagem nenhuma em matar parentes na batalha.",
+ "1.32": "Pois não desejo a vitória, ó Kṛṣṇa, nem o reino, nem os prazeres; que é o reino para nós, ó Govinda, que é o gozo, ou mesmo a vida?",
+ "1.47": "Tendo assim falado no campo de batalha, Arjuna deixou-se cair no assento do carro, largando o arco e a flecha, a mente vencida pela dor.",
+ "2.3": "Não cedas à impotência, ó Pārtha! Ela não te convém. Sacode esse desânimo mesquinho! Levanta-te, Parantapa!",
+ "2.11": "Tu te afliges por aqueles por quem não se deve afligir, e no entanto dizes palavras de sabedoria. Os sábios não se afligem nem pelos vivos nem pelos mortos.",
+ "2.12": "Em tempo algum, em verdade, eu deixei de existir, nem tu, nem estes príncipes dos homens; e, em verdade, nenhum de nós deixará jamais de existir daqui em diante.",
+ "2.13": "Assim como o que habita o corpo passa, no corpo, pela infância, pela juventude e pela velhice, assim também passa a outro corpo; o firme não se aflige com isso.",
+ "2.19": "Aquele que o considera matador e aquele que pensa que ele é morto, ambos são ignorantes. Ele não mata nem é morto.",
+ "2.20": "Ele não nasce nem morre; nem, tendo existido, deixa mais de existir; não nascido, perpétuo, eterno e antigo, ele não é morto quando o corpo é morto.",
+ "2.22": "Assim como um homem, largando as roupas gastas, toma outras novas, assim o que habita o corpo, largando os corpos gastos, entra em outros que são novos.",
+ "2.23": "As armas não o cortam, o fogo não o queima, as águas não o molham, o vento não o seca.",
+ "2.30": "Este que habita o corpo de cada um é sempre invulnerável, ó Bhārata; por isso não deves afligir-te por criatura alguma.",
+ "2.33": "Mas se não travares esta guerra justa, então, lançando fora o teu próprio dever e a tua honra, incorrerás em pecado.",
+ "2.37": "Morto, alcançarás o céu; vitorioso, desfrutarás a terra; por isso levanta-te, ó filho de Kuntī, decidido a lutar.",
+ "2.38": "Tomando por iguais o prazer e a dor, o ganho e a perda, a vitória e a derrota, prepara-te para a batalha; assim não incorrerás em pecado.",
+ "2.47": "Teu assunto é só com a ação, nunca com os frutos dela; que o fruto da ação não seja o teu motivo, nem te apegues à inação.",
+ "2.48": "Realiza a ação, ó Dhanañjaya, permanecendo em união com o divino, renunciando aos apegos e igual no êxito e no fracasso: o equilíbrio é chamado yoga.",
+ "2.69": "Aquilo que é noite para todos os seres é, para o homem disciplinado, o tempo da vigília; quando os outros seres estão acordados, então é noite para o sábio que vê.",
+}
+GT_FALA = {"धृतराष्ट्र उवाच": "Dhṛtarāṣṭra disse", "सञ्जय उवाच": "Sañjaya disse", "संजय उवाच": "Sañjaya disse", "अर्जुन उवाच": "Arjuna disse", "श्रीभगवानुवाच": "O Senhor Bem-aventurado disse", "श्री भगवानुवाच": "O Senhor Bem-aventurado disse"}
+GT_FALA_EN = {"Dhritarâshtra said:": "Dhṛtarāṣṭra disse", "Sanjaya said:": "Sañjaya disse", "Arjuna said:": "Arjuna disse", "The Blessed Lord said:": "O Senhor Bem-aventurado disse"}
+def g_norm(t):
+    t = iast("".join(ch for ch in t if ch not in VED)).replace("'", "").replace(" ", "").replace("-", "")
+    t = re.sub(r"[ṅñṇnm](?=[kgcjṭḍtdpbmśṣsyrlvh])", "ṃ", t.replace(":", "ḥ"))
+    return t
+GITA = {"caps": {}, "cruz": {}, "fontes": D.get("gita", {}).get("fontes", {})}
+_G = D.get("gita", {})
+for cap, cd in _G.get("capitulos", {}).items():
+    bes = {v["n"]: v for v in _G.get("besant", {}).get("discursos", {}).get(cap, {}).get("versos", [])}
+    vs = []; iguais = dif = semcomp = 0; difs = []
+    for v in cd["versos"]:
+        linhas = [l for l in v["linhas"] if not re.match(r"^(ॐ|श्रीपरमात्मने नमः|अथ श्रीमद्भगवद्गीता)$", l)]
+        ia = [iast("".join(ch for ch in l if ch not in VED)) for l in linhas]; b = bes.get(v["n"])
+        o = {"n": v["n"], "sa": linhas, "iast": ia}
+        if v.get("fala"):
+            o["fala"] = v["fala"]
+            if v["fala"] in GT_FALA: o["falaPt"] = GT_FALA[v["fala"]]
+        if b:
+            en_ = b["en"]; bsa = b["sa"]
+            if "}}" in en_:   # verso que abre uma fala: a página de Besant traz antes o molde da fala (e às vezes o próprio texto sânscrito)
+                antes_, en_ = en_.rsplit("}}", 1); bsa = [x.strip() for x in re.sub(r"॥[^॥]*॥", "", antes_).split("।") if re.search(r"[\u0900-\u097f]", x)]
+            elif bsa and bsa[0].startswith("{{"): bsa = []
+            en_ = re.sub(r"([a-z])- ([a-z])", r"\1\2", re.sub(r"\s+", " ", en_)).strip()
+            o["en"] = en_
+            if b.get("fala"):
+                o["falaEn"] = b["fala"]
+                if "falaPt" not in o and b["fala"] in GT_FALA_EN: o["falaPt"] = GT_FALA_EN[b["fala"]]   # o Wikisource sânscrito escreve "श्रीभगवानुवाच" junto, e o coletor não o pega: vale a marca de Besant
+            if bsa and len(bsa) != len(linhas): bsa = []   # a página de Besant cortou o texto no meio (verso que abre fala): sem comparação
+            if bsa:
+                if g_norm("".join(bsa)) == g_norm("".join(linhas)): iguais += 1
+                else: dif += 1; difs.append(v["n"]); o["besantSa"] = [iast(x) for x in bsa]
+            else: semcomp += 1
+        k = cap + "." + str(v["n"])
+        if k in GT_PT:
+            if not b: erros.append(f"Gita: {k} tem tradução do site mas não tem a de Besant")
+            o["pt"] = GT_PT[k]
+        vs.append(o)
+    GITA["caps"][cap] = {"versos": vs, "url": cd["url"], "urlEn": _G.get("besant", {}).get("discursos", {}).get(cap, {}).get("url")}
+    GITA["cruz"][cap] = {"iguais": iguais, "dif": dif, "difs": difs, "semComp": semcomp, "semBesant": len([v for v in vs if "en" not in v])}
+
+# ---- Leitura: ordem das letras, subhāṣitas e os trechos de Arnold (o corte dos trechos de Arnold é do site: ele não numera os versos)
+_O = D.get("ordem", {}); GITA["ordem"] = {"vogais": [v for v in _O.get("vogais", []) if v not in ("am̐",)], "cons": [c for c in _O.get("consoantes", []) if c != "ḻ"], "frase": _O.get("frase", ""), "url": _O.get("url", "")}
+SB_PT = ["Nesta terra há três joias: a água, o alimento e o subhāṣita. Mas o tolo chama de joia pedaços de pedra.",
+         "Pela benevolência a árvore dá fruto; pela benevolência o rio corre com água; pela benevolência a vaca dá leite; pela benevolência há um espírito no corpo humano."]
+_L = D.get("leitura", {}); GITA["subh"] = []
+for i_, s_ in enumerate(_L.get("subh", [])):
+    sa_ = [re.sub(r"[।॥]", "", l).strip() for l in s_["sa"]]; en_ = " ".join(l.split("<ref")[0].strip() for l in s_["en"])
+    if i_ >= len(SB_PT): erros.append("subhāṣita sem tradução do site"); continue
+    GITA["subh"].append({"ref": "Subhāṣita " + str(i_ + 1), "sa": sa_, "iast": [iast(l) for l in sa_], "en": en_, "pt": SB_PT[i_], "obra": s_["obra"] or s_["antes"].split(",")[0], "antes": s_["antes"], "url": s_["url"]})
+GITA["subhNotas"] = {"def": re.sub(r"\{\{langx\|sa\|([^|}]*)[^}]*\}\}", r"\1", _L.get("subh_def", "")).replace("''", ""), "frases": [f.replace("''", "") for f in _L.get("subh_frases", [])]}
+AR_PT = {"1.1": ("Dhritirashtra. Ranged thus for battle on the sacred plain", "What wrought my people, and the Pandavas?"), "2.11": ("Thou grievest where no grief should be!", "Mourn not for those that live, nor those that die."),
+         "2.12": ("Nor I, nor thou, nor any one of these,", "For ever and for ever afterwards."), "2.20": ("Never the spirit was born;", "seems!"), "2.22": ("Nay, but as when one layeth", "A residence afresh."),
+         "2.23": ("I say to thee weapons reach not the Life;", "Nor dry winds wither it."), "2.47": ("But thou, want not! ask not!", "And live in action!")}
+GITA["arnold"] = {}
+for k_, (a_, b_) in AR_PT.items():
+    c_ = k_.split(".")[0]; tx_ = re.sub(r"\[\[[^|\]]*\|([^\]]*)\]\]", r"\1", _L.get("arnold", {}).get(c_, {}).get("texto", ""))
+    i_ = tx_.find(a_); j_ = tx_.find(b_, i_) if i_ >= 0 else -1
+    if i_ < 0 or j_ < 0 or j_ - i_ > 700: erros.append(f"Arnold {k_}: trecho não achado na fonte"); continue
+    GITA["arnold"][k_] = {"en": [l.strip() for l in tx_[i_:j_ + len(b_)].split("\n") if l.strip()], "url": _L["arnold"][c_]["url"], "fonte": _L["arnold"][c_]["fonte"]}
+for k in GT_PT:
+    c_, n_ = k.split(".")
+    if not any(v["n"] == int(n_) for v in GITA["caps"].get(c_, {}).get("versos", [])): erros.append(f"Gita: a tradução do site de {k} não corresponde a verso da fonte")
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "NUM": NUM, "INDECL": INDECL, "METRO": METRO, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"CASOS": CASOS, "DECL": DECL, "DECL2": DECL2, "VERB2": VERB2, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "NUM": NUM, "INDECL": INDECL, "IND": IND, "METRO": METRO, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS, **NI_NOTAS, **MT_NOTAS},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
+jsg = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO.\n   Bhagavad Gita, capítulos 1 e 2. Texto sânscrito: Wikisource em sânscrito. Tradução inglesa: Annie Besant, 4ª edição, 1922 (domínio público), Wikisource em inglês.\n   A leitura em letras latinas é do transliterador do site. A tradução para o português, onde existe, é do site, feita da de Besant. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.GITA = " + json.dumps(GITA, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
+open(os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "gita.js"), "w", encoding="utf-8").write(jsg)
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
 open(dest, "w", encoding="utf-8").write(js)
 sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "frase" not in o and "fraseDe" not in o]
@@ -942,6 +1080,10 @@ print(f"particípios passados: {len(PP)} ({', '.join(x['iast'] + ' < ' + x['raiz
 print(f"compostos: {sum(len(t['exemplos']) for t in COMP['tipos'])} exemplos em {len(COMP['tipos'])} tipos; pares de acento: {len(COMP['pares'])}; aluk conferido no banco: {cp_conf}")
 print(f"numerais: dicionário {[(x['iast'], list(x['gens']), x['cols']) for x in NUM['dic']]}; sem tabela: {num_sem}; tri e catur, Wikipedia contra o dicionário: {tc_ok} de {tc_tot} {tc_dif[:6]}")
 print(f"métrica: {len(METRO['versos'])} versos com escansão da fonte; escansor contra a fonte: {mt_ok} de {mt_tot} sílabas {mt_dif[:6]}; gaṇas {len(METRO['ganas'])}; metros {len(METRO['metros'])}; versos da Gita no banco: {METRO['gita']}")
+print(f"indeclináveis do dicionário: {len(IND)} ({' '.join(x['iast'] for x in IND)}); não baixados: {' '.join(ind_faltam) or 'nenhum'}; sem definição que sirva: {ind_sem[:4]}")
+print("verbos só da Leitura (VERB2):", len(VERB2), " ".join(x["iast"] for x in VERB2))
+print("banco só da Leitura (DECL2):", len(DECL2), "palavras:", " ".join(x["iast"] for x in DECL2), "| não baixadas:", " ".join(dc2_faltam) or "nenhuma")
+print("Gita:", {c: len(v["versos"]) for c, v in GITA["caps"].items()}, "versos; texto das duas fontes:", GITA["cruz"], "; traduções do site:", len(GT_PT))
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
