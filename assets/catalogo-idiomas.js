@@ -54,7 +54,7 @@ window.CATALOGO.push(
     ["SG09","Verbos: presente e as dez classes",[],true],
     ["SG10","Passado e futuro",[],true],
     ["SG11","Imperativo e optativo",[],true],
-    ["SG12","Particípios",[]],
+    ["SG12","Particípios",[],true],
     ["SG13","Compostos (samāsa): tatpuruṣa, bahuvrīhi, dvandva",[]],
     ["SG14","Numerais e indeclináveis",[]],
     ["SG15","Métrica: o śloka",[]],
