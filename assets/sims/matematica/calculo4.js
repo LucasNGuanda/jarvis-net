@@ -70,4 +70,30 @@
     const poe = (o) => { if (o.onda !== undefined) io = typeof o.onda === "number" ? o.onda : O.findIndex((w) => w.id === o.onda); if (o.N !== undefined) N = Math.max(1, Math.min(40, Math.round(+o.N))); C4.marca(el, "o", io); desenha(); };
     el.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => poe({ onda: +b.dataset.o }))); q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value }));
     SIM.c4Fourier._ult = { poe, est }; desenha(); };
+
+  /* ---------- CIV03: EDO lineares de 2ª ordem e ressonância ---------- */
+  /* y'' + 2g·y' + w0²·y = F0·cos(w·t), com y(0) = y0 e y'(0) = v0: solução exata (homogênea nos três casos + particular; ressonância pura à parte) */
+  C4.oscilador = ({ g, w0, F0, w, y0 = 1, v0 = 0 }) => { const d = g * g - w0 * w0, den = (w0 * w0 - w * w) ** 2 + (2 * g * w) ** 2, pura = F0 !== 0 && den < 1e-12;
+    /* particular: A·cos(wt) + B·sen(wt), ou (F0/(2w0))·t·sen(w0·t) na ressonância sem atrito */
+    const Ac = pura || F0 === 0 ? 0 : (F0 * (w0 * w0 - w * w)) / den, Bs = pura || F0 === 0 ? 0 : (F0 * 2 * g * w) / den;
+    const yp = (t) => (pura ? (F0 / (2 * w0)) * t * Math.sin(w0 * t) : Ac * Math.cos(w * t) + Bs * Math.sin(w * t)), a0 = y0 - yp(0), b0 = v0 - (pura ? 0 : Bs * w);
+    let yh, tipo, raizes;
+    if (d > 1e-12) { const s = Math.sqrt(d), r1 = -g + s, r2 = -g - s, c1 = (b0 - r2 * a0) / (r1 - r2), c2 = a0 - c1; yh = (t) => c1 * Math.exp(r1 * t) + c2 * Math.exp(r2 * t); tipo = "superamortecido"; raizes = [r1, r2]; }
+    else if (d > -1e-12) { yh = (t) => (a0 + (b0 + g * a0) * t) * Math.exp(-g * t); tipo = "criticamente amortecido"; raizes = [-g, -g]; }
+    else { const wd = Math.sqrt(-d); yh = (t) => Math.exp(-g * t) * (a0 * Math.cos(wd * t) + ((b0 + g * a0) / wd) * Math.sin(wd * t)); tipo = g === 0 ? "sem amortecimento" : "subamortecido"; raizes = [-g, wd]; }
+    return { y: (t) => yh(t) + yp(t), yp, tipo, raizes, complexas: d < -1e-12, amp: pura ? Infinity : F0 === 0 ? 0 : F0 / Math.sqrt(den), fase: pura || F0 === 0 ? 0 : Math.atan2(2 * g * w, w0 * w0 - w * w), pura }; };
+
+  /* nome: "Oscilador amortecido e forçado: os três regimes e a ressonância" · matéria: Matemática · tema: CIV03 */
+  SIM.c4Oscilador = (el, F) => { let g = 0.2, w0 = 2, F0 = 0, w = 2;
+    const q = C4.monta(el, `<div class="bts">${C4.sl("g", "amortecimento γ", 0, 3, 0.2, 0.1)}${C4.sl("w0", "frequência natural ω₀", 1, 4, 2, 0.25)}</div><div class="bts">${C4.sl("F0", "força F₀", 0, 3, 0, 0.25)}${C4.sl("w", "frequência da força ω", 0.25, 6, 2, 0.25)}</div>`);
+    const est = () => { const o = C4.oscilador({ g, w0, F0, w }); return Object.assign({ g, w0, F0, w }, o); };
+    const desenha = () => { const e = est(), T = 40, vs = []; for (let i = 0; i <= 800; i++) vs.push(e.y((T * i) / 800)); const fx = C4.faixa(vs, { max: 14, min: -14 }), env = e.complexas && F0 === 0 && g > 0;
+      [["g", g], ["w0", w0], ["F0", F0], ["w", w]].forEach(([n, v]) => { q(`[data-v=${n}]`).value = String(v); q(`[data-r=${n}]`).textContent = nt(v, 2); });
+      q("[data-v=pal]").innerHTML = A.plano({ x: [0, T], y: fx.y, h: 290, px: 5, py: fx.py, fs: (env ? [{ f: (t) => Math.exp(-g * t), cor: "var(--ink3)" }, { f: (t) => -Math.exp(-g * t), cor: "var(--ink3)" }] : []).concat(F0 > 0 && !e.pura ? [{ f: e.yp, cor: "var(--ok)" }] : [], [{ f: (t) => Math.max(fx.y[0], Math.min(fx.y[1], e.y(t))), n: 900 }]) });
+      q("[data-v=lt]").innerHTML = vis("equação", `y″ + ${nt(2 * g, 2)}y′ + ${nt(w0 * w0, 4)}y = ${F0 === 0 ? "0" : nt(F0, 2) + " cos(" + nt(w, 2) + "t)"}`) + vis("regime", e.tipo) + vis("raízes da característica", e.complexas ? `${nt(e.raizes[0], 3)} ± ${nt(e.raizes[1], 3)}i` : `${nt(e.raizes[0], 3)} e ${nt(e.raizes[1], 3)}`) + (F0 > 0 ? vis("amplitude que sobra no fim", e.pura ? "cresce sem limite" : nt(e.amp, 4)) : "");
+      q("[data-v=st]").innerHTML = `Solução de y″ + 2γy′ + ω₀²y = F₀ cos(ωt), com y(0) = 1 e y′(0) = 0. ${F0 === 0 ? `Sem força, o destino depende de γ contra ω₀: ${g === 0 ? "sem amortecimento, a oscilação nunca morre" : e.complexas ? "γ < ω₀, <b>subamortecido</b>: oscila dentro de um envelope e^(−γt) (cinza) que encolhe" : e.tipo === "criticamente amortecido" ? "γ = ω₀, <b>amortecimento crítico</b>: volta ao zero o mais depressa possível, sem oscilar" : "γ > ω₀, <b>superamortecido</b>: volta ao zero sem oscilar, mais devagar que no caso crítico"}. Ligue a força para ver a resposta forçada.` : e.pura ? "Força na frequência natural e <b>sem amortecimento</b>: é a <b>ressonância</b> pura. A solução é (F₀/2ω₀)·t·sen(ω₀t), e a amplitude cresce sem limite, proporcional ao tempo." : `Com a força ligada, a solução é a soma de uma parte <b>transitória</b> (a da equação sem força, que ${g === 0 ? "aqui não morre, porque não há amortecimento" : "morre com o tempo"}) com uma parte <b>permanente</b> (verde), que oscila na frequência da força com amplitude ${nt(e.amp, 4)}. Leve ω para perto de ω₀ = ${nt(w0, 2)} e diminua γ: a amplitude dispara. É a <b>ressonância</b>.`}`; };
+    const lim = { g: [0, 3, 0.1], w0: [1, 4, 0.25], F0: [0, 3, 0.25], w: [0.25, 6, 0.25] }, aj = (n, v) => { const [lo, hi, st] = lim[n]; return +Math.max(lo, Math.min(hi, Math.round(+v / st) * st)).toFixed(4); };
+    const poe = (o) => { if (o.g !== undefined) g = aj("g", o.g); if (o.w0 !== undefined) w0 = aj("w0", o.w0); if (o.F0 !== undefined) F0 = aj("F0", o.F0); if (o.w !== undefined) w = aj("w", o.w); desenha(); };
+    ["g", "w0", "F0", "w"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    SIM.c4Oscilador._ult = { poe, est }; desenha(); };
 })();

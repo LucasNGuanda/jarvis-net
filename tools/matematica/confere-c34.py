@@ -578,4 +578,68 @@ def _civ02():
         okk(f"CIV02 ex. 10: sen({a}x) + cos({b}x) tem período 2π/{gcd(a, b)} e nenhum período 2π/k com k maior (k até 40)", all(abs(f(x + T) - f(x)) < 1e-9 for x in (0.1, 0.7, 2.3)) and not any(all(abs(f(x + 2 * pi / k) - f(x)) < 1e-9 for x in (0.1, 0.7, 2.3, 3.9)) for k in range(gcd(a, b) + 1, 41)))
 _civ02()
 
+# ---------- CIV03 ----------
+def _civ03():
+    def rk(f, y0, v0, T, h=0.001):
+        """RK4 de y'' = f(t, y, y'); devolve y(T)"""
+        y, v, t = y0, v0, 0.0
+        for _ in range(round(T / h)):
+            k1y, k1v = v, f(t, y, v); k2y, k2v = v + h / 2 * k1v, f(t + h / 2, y + h / 2 * k1y, v + h / 2 * k1v)
+            k3y, k3v = v + h / 2 * k2v, f(t + h / 2, y + h / 2 * k2y, v + h / 2 * k2v); k4y, k4v = v + h * k3v, f(t + h, y + h * k3y, v + h * k3v)
+            y += h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y); v += h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); t += h
+        return y
+    def res(y, b, c, rhs, ts=(0.3, 0.9, 1.7), h=1e-4):
+        """maior resíduo de y'' + b y' + c y − rhs(t), com derivadas por diferenças"""
+        return max(abs((y(t + h) - 2 * y(t) + y(t - h)) / h ** 2 + b * (y(t + h) - y(t - h)) / (2 * h) + c * y(t) - rhs(t)) / (1 + abs(y(t))) for t in ts)
+    d1 = lambda y, t=0.0, h=1e-6: (y(t + h) - y(t - h)) / (2 * h)
+    z = lambda t: 0
+    okk("CIV03 Teorema 1: e^(2t) e e^(3t) resolvem y'' − 5y' + 6y = 0", res(lambda t: exp(2 * t), -5, 6, z) < 1e-5 and res(lambda t: exp(3 * t), -5, 6, z) < 1e-5)
+    okk("CIV03 Teorema 2: y'' + 2γy' + 9y = 0: γ = 1 dá −1 ± √8 i; γ = 3 dá raiz dupla −3; γ = 5 dá −1 e −9", res(lambda t: exp(-t) * cos(sqrt(8) * t), 2, 9, z) < 1e-5 and res(lambda t: t * exp(-3 * t), 6, 9, z) < 1e-5 and res(lambda t: exp(-t), 10, 9, z) < 1e-5 and res(lambda t: exp(-9 * t), 10, 9, z) < 1e-4)
+    okk("CIV03 Teorema 3: 2e^(5t) resolve y'' − 5y' + 6y = 12e^(5t)", res(lambda t: 2 * exp(5 * t), -5, 6, lambda t: 12 * exp(5 * t), ts=(0.1, 0.3, 0.5)) < 1e-4)
+    okk("CIV03 Teorema 4: 2cos 2t resolve y'' + 9y = 10cos 2t; com cos 2,9t a amplitude é 16,9; (10/6)·t·sen 3t resolve com cos 3t", res(lambda t: 2 * cos(2 * t), 0, 9, lambda t: 10 * cos(2 * t)) < 1e-5 and abs(10 / (9 - 2.9 ** 2) - 16.9) < 0.06 and res(lambda t: 10 / 6 * t * sin(3 * t), 0, 9, lambda t: 10 * cos(3 * t)) < 1e-5)
+    okk("CIV03 chute: (t/2)·sen t resolve y'' + y = cos t com y(0) = y'(0) = 0, e a integração numérica dá o mesmo em t = 20", res(lambda t: t / 2 * sin(t), 0, 1, cos) < 1e-5 and abs(rk(lambda t, y, v: cos(t) - y, 0, 0, 20) - 10 * sin(20)) < 1e-6)
+    for r1, r2, y0, v0 in [(3, 2, 2, 5), (5, 3, 4, 9), (2, 1, 3, 4), (2, -1, 5, 1), (1, -2, 2, 7)]:
+        k1 = (v0 - r2 * y0) / (r1 - r2); k2 = y0 - k1; y = lambda t: k1 * exp(r1 * t) + k2 * exp(r2 * t)
+        okk(f"CIV03 exemplo 1 / ex. 3: raízes {r1} e {r2}, y(0) = {y0}, y'(0) = {v0}: C₁ = {k1:.4f}; resolve a equação, vale nas condições iniciais e coincide com a integração numérica em t = 0,5", res(y, -(r1 + r2), r1 * r2, z, ts=(0.1, 0.3, 0.5)) < 1e-4 and perto(y(0), y0) and perto(d1(y), v0, 1e-5) and perto(rk(lambda t, yy, v: (r1 + r2) * v - r1 * r2 * yy, y0, v0, 0.5), y(0.5), 1e-6))
+    for a, w, y0 in [(2, 3, 2), (3, 4, 5), (4, 3, 3)]:
+        y = lambda t: y0 * exp(-a * t) * cos(w * t)
+        okk(f"CIV03 exemplo 2 / ex. 5: y = {y0}e^(−{a}t)cos {w}t resolve y'' + {2 * a}y' + {a * a + w * w}y = 0 com y(0) = {y0}, y'(0) = −{a * y0}", res(y, 2 * a, a * a + w * w, z) < 1e-4 and perto(d1(y), -a * y0, 1e-5) and perto(rk(lambda t, yy, v: -2 * a * v - (a * a + w * w) * yy, y0, -a * y0, 1), y(1), 1e-6))
+    for r1, r2, s, k in [(2, 3, 5, 12), (2, 4, 6, 16), (3, 4, 5, 6)]:
+        A_ = k / ((s - r1) * (s - r2))
+        okk(f"CIV03 exemplo 3: {A_:.4f}·e^({s}t) resolve y'' − {r1 + r2}y' + {r1 * r2}y = {k}e^({s}t)", res(lambda t: A_ * exp(s * t), -(r1 + r2), r1 * r2, lambda t: k * exp(s * t), ts=(0.1, 0.2, 0.4)) < 1e-4)
+    for r, y0, v0 in [(2, 1, 5), (-3, 4, -3), (1, 2, 9)]:
+        k2 = v0 - r * y0; y = lambda t: (y0 + k2 * t) * exp(r * t)
+        okk(f"CIV03 ex. 4: raiz dupla {r}, y(0) = {y0}, y'(0) = {v0}: C₂ = {k2}", res(y, -2 * r, r * r, z, ts=(0.1, 0.3, 0.5)) < 1e-4 and perto(d1(y), v0, 1e-5))
+    okk("CIV03 ex. 6: cos(nt) resolve y'' + n²y = 0 e tem período 2π/n (n = 1 a 6)", all(res(lambda t: cos(n * t), 0, n * n, z) < 1e-4 and perto(cos(n * (0.37 + 2 * pi / n)), cos(n * 0.37)) for n in range(1, 7)))
+    okk("CIV03 ex. 7: com b = 2m, t·e^(−mt) resolve y'' + by' + m²y = 0 (m = 1 a 7)", all(res(lambda t: t * exp(-m * t), 2 * m, m * m, z) < 1e-4 for m in range(1, 8)))
+    okk("CIV03 ex. 8: y'' + 3y' + 2y = 10: a constante 5 resolve, e a integração a partir de y(0) = 0 chega a 5 em t = 30", res(lambda t: 5, 3, 2, lambda t: 10) < 1e-9 and abs(rk(lambda t, y, v: 10 - 3 * v - 2 * y, 0, 0, 30, 0.002) - 5) < 1e-6)
+    for a, b, s, k in [(1, 2, 2, 16), (5, 6, 3, 60)]:
+        okk(f"CIV03 ex. 9: A = {k / (s * s + a * s + b):.4f} em y'' + {a}y' + {b}y = {k}e^({s}t)", res(lambda t: k / (s * s + a * s + b) * exp(s * t), a, b, lambda t: k * exp(s * t), ts=(0.1, 0.2, 0.3)) < 1e-4)
+    for w0, w, F0 in [(3, 2, 10), (2, 5, -42), (4, 1, 30)]:
+        okk(f"CIV03 ex. 10: A = {F0 / (w0 * w0 - w * w):.4f} em y'' + {w0 * w0}y = {F0}cos({w}t)", res(lambda t: F0 / (w0 * w0 - w * w) * cos(w * t), 0, w0 * w0, lambda t: F0 * cos(w * t)) < 1e-4)
+    for a, b, c, F0 in [(3, 4, 5, 10), (5, 12, 13, 26), (8, 6, 10, 30)]:
+        w = 2; w02 = 4 + a; g = b / 4
+        # amplitude permanente medida na integração numérica, depois de o transitório morrer
+        ys = []; y, v, t, h = 0.0, 0.0, 0.0, 0.001
+        f = lambda t, y, v: F0 * cos(w * t) - 2 * g * v - w02 * y
+        for i in range(60000):
+            k1y, k1v = v, f(t, y, v); k2y, k2v = v + h / 2 * k1v, f(t + h / 2, y + h / 2 * k1y, v + h / 2 * k1v); k3y, k3v = v + h / 2 * k2v, f(t + h / 2, y + h / 2 * k2y, v + h / 2 * k2v); k4y, k4v = v + h * k3v, f(t + h, y + h * k3y, v + h * k3v)
+            y += h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y); v += h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); t += h
+            if i > 50000: ys.append(abs(y))
+        okk(f"CIV03 ex. 11: y'' + {2 * g}y' + {w02}y = {F0}cos 2t: amplitude permanente {F0 / c} (fórmula e máximo medido na integração numérica)", perto(F0 / sqrt((w02 - 4) ** 2 + (2 * g * 2) ** 2), F0 / c) and abs(max(ys) - F0 / c) < 1e-3 * F0 / c)
+    for w0, F0 in [(2, 8), (3, 6)]:
+        y = lambda t: F0 / (2 * w0) * t * sin(w0 * t)
+        okk(f"CIV03 ex. 12 / chefão (d): (F₀/2ω₀)·t·sen ω₀t resolve y'' + {w0 * w0}y = {F0}cos({w0}t) com repouso inicial; integração numérica igual em t = 10", res(y, 0, w0 * w0, lambda t: F0 * cos(w0 * t)) < 1e-4 and perto(y(0), 0) and abs(d1(y)) < 1e-5 and abs(rk(lambda t, yy, v: F0 * cos(w0 * t) - w0 * w0 * yy, 0, 0, 10) - y(10)) < 1e-6)
+    okk("CIV03 ex. 13: e^(−γt) cai à metade em ln 2/γ", all(perto(exp(-g * log(2) / g), 0.5) for g in (0.1, 0.25, 0.5, 2)))
+    for r1, r2, k in [(2, 1, 3), (5, 2, 9), (1, -1, 4)]:
+        A_ = k / (r1 - r2)
+        okk(f"CIV03 ex. 14: {A_:.4f}·t·e^({r1}t) resolve y'' − {r1 + r2}y' + {r1 * r2}y = {k}e^({r1}t)", res(lambda t: A_ * t * exp(r1 * t), -(r1 + r2), r1 * r2, lambda t: k * exp(r1 * t), ts=(0.1, 0.3, 0.5)) < 1e-4)
+    for w02, g, wr in [(17, 2, 3), (11, 1, 3), (18, 1, 4), (6, 1, 2), (33, 2, 5), (24, 2, 4)]:
+        amp = lambda w: 1 / sqrt((w02 - w * w) ** 2 + (2 * g * w) ** 2); wm = max(range(1, 8001), key=lambda i: amp(i / 1000)) / 1000
+        okk(f"CIV03 ex. 15 / chefão (e): com ω₀² = {w02} e γ = {g}, a amplitude é máxima em ω = {wr} (varredura de 0,001 em 0,001) e vale 1/(2γ√(ω₀² − γ²))", abs(wm - wr) < 1.5e-3 and perto(amp(wr), 1 / (2 * g * sqrt(w02 - g * g))))
+    # chefão (c): amplitude e fase da solução permanente, por substituição
+    g, w0, F0, w = 0.7, 2.3, 1.9, 1.6; D = (w0 * w0 - w * w) ** 2 + (2 * g * w) ** 2; A_ = F0 * (w0 * w0 - w * w) / D; B_ = 2 * g * w * F0 / D
+    okk("CIV03 chefão (c): A cos ωt + B sen ωt com as fórmulas deduzidas resolve a equação forçada, e A² + B² = F₀²/D", res(lambda t: A_ * cos(w * t) + B_ * sin(w * t), 2 * g, w0 * w0, lambda t: F0 * cos(w * t)) < 1e-5 and perto(A_ * A_ + B_ * B_, F0 * F0 / D))
+_civ03()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
