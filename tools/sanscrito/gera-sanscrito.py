@@ -17,7 +17,7 @@ erros = []
 VOG = {"अ": "a", "आ": "ā", "इ": "i", "ई": "ī", "उ": "u", "ऊ": "ū", "ऋ": "ṛ", "ॠ": "ṝ", "ऌ": "ḷ", "ॡ": "ḹ", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au"}
 MAT = {"ा": "ā", "ि": "i", "ी": "ī", "ु": "u", "ू": "ū", "ृ": "ṛ", "ॄ": "ṝ", "ॢ": "ḷ", "ॣ": "ḹ", "े": "e", "ै": "ai", "ो": "o", "ौ": "au"}
 CON = {"क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "ṅ", "च": "c", "छ": "ch", "ज": "j", "झ": "jh", "ञ": "ñ", "ट": "ṭ", "ठ": "ṭh", "ड": "ḍ", "ढ": "ḍh", "ण": "ṇ",
-       "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "ś", "ष": "ṣ", "स": "s", "ह": "h", "ळ": "ḻ"}
+       "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "ś", "ष": "ṣ", "स": "s", "ह": "h", "ळ": "ḷ"}  # ळ (védico): as duas fontes escrevem ḷ (Wikipedia: "ळ ḷa"; apêndice do Wiktionary: rā́ḷ), igual à vogal ऌ
 OUT = {"ं": "ṃ", "ः": "ḥ", "ँ": "m̐", "ऽ": "'", "।": "|", "॥": "||"}
 ACENTOS = "॒॑᳚‌‍"
 def iast(s):
@@ -217,8 +217,6 @@ for i in range(5):
     if linha and not (linha[1]["iast"] == linha[0]["iast"][:-1] + "ha" and linha[3]["iast"] == linha[2]["iast"][:-1] + "ha"): erros.append(f"linha {LINHAS[i]}: aspiradas não batem com as não aspiradas")
 for o in LET:
     if o["tipo"] == "vogal" and o["matra"] != "प" + {v: k for k, v in MAT.items()}.get(o["iast"], "") and o["iast"] != "a": erros.append(f"{o['d']}: sinal de vogal da fonte ({o['matra']}) difere do esperado")
-if erros:
-    print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 # ---------- sandhi de vogais (SG02): exemplos de Whitney, §126 a §135, e a regra, MEDIDA contra eles ----------
 def whitney(t):
     """transliteração de Whitney → IAST: ç = ś, āi = ai, āu = au, ṁ e ṅ antes de s = ṃ; sem acentos; sem os apóstrofos de vogal fundida"""
@@ -276,8 +274,95 @@ for x in D["sandhi_vogal"]["exemplos"]:
     else: erros.append(f"regra de sandhi difere de Whitney em {a} + {b} ({modo}): regra {r}, Whitney {lido} (§{par})")
     SANDHI.append({"par": r[1] if r else str(par), "d": x["dev"], "a": a, "b": b, "modo": modo, "res": r[0] if r else None, "lido": lido, "nome": r[2] if r else None})
 if med_ruins: erros.append("transliterador difere de Whitney: " + "; ".join(med_ruins))
+# ---------- sandhi de consoantes finais (SG03): as tabelas do apêndice do Wiktionary, lidas e conferidas ----------
+# universo dos sons seguintes: pausa, as 11 vogais e as consoantes (leitura sem o a)
+CONS_ = [o for o in LET if o["tipo"] == "consoante"]
+c_ = lambda o: o["iast"][:-1]
+VOG_S = ["a", "ā", "i", "ī", "u", "ū", "ṛ", "e", "ai", "o", "au"]
+CLS = {"vowels": VOG_S, "voiced consonants": [c_(o) for o in CONS_ if o["voz"] == "sonora"], "voiceless consonants": [c_(o) for o in CONS_ if o["voz"] == "surda"],
+       "consonants": [c_(o) for o in CONS_], "nasals": [c_(o) for o in CONS_ if o["col"] == 4], "sibilants": [c_(o) for o in CONS_ if o["col"] == 6],
+       # "labials" = as mudas e a nasal dos lábios: Whitney, §213 a ("unchanged only before a vowel or a labial mute")
+       "labials": [c_(o) for o in CONS_ if o["linha"] == 4 and o["col"] <= 4],
+       "velar and labial stops": [c_(o) for o in CONS_ if o["linha"] in (0, 4) and o["col"] < 4], "pause": ["pausa"]}
+CLS_PT = {"vowels": "vogal", "voiced consonants": "consoante sonora", "voiceless consonants": "consoante surda", "consonants": "consoante", "nasals": "nasal", "sibilants": "sibilante", "labials": "labial (p, ph, b, bh, m)", "velar and labial stops": "muda gutural ou labial", "pause": "pausa"}
+EXC_PT = {"vowels": "menos a", "voiced consonants": None, "consonants": "menos as sibilantes"}
+NOTA_PT = {"(Vedic, see text)": "védico", "(Vedic)": "védico", "(Rigvedic)": "no Rigveda", "(in Vedic often combined with a following vowel)": "no védico, muitas vezes combinado com a vogal seguinte"}
+def le_contexto(ctx):
+    """lê o contexto da fonte ("Before ...") e devolve (sons, descrição em português, mudanças na palavra seguinte)"""
+    t = ctx; muda = {}; sons = []; pt = []
+    m = re.search(r"\s*\(with अ \(a\) disappearing\)", t)
+    if m: muda["a"] = "'"; t = t.replace(m.group(0), "")
+    for m in re.finditer(r",? (?:with |and )?(\S+) \((ś|h)\),? \(?becoming \S+ \((\w+)\)\)?", t): muda[m.group(2)] = m.group(3)
+    t = re.sub(r", with \S+ \(h\) becoming \S+ \(\w+\)", "", t); t = re.sub(r" \(becoming \S+ \(\w+\)\)", "", t)
+    t = t.replace("Before ", "")
+    exc = {}
+    for m in re.finditer(r"(vowels|voiced consonants|consonants) \(except ([^()]*(?:\([^()]*\))?[^()]*)\)", t):
+        alvo = m.group(2); exc[m.group(1)] = re.findall(r"\((\w+)\)", alvo) or CLS[alvo]
+    t = re.sub(r" \(except [^()]*(?:\([^()]*\))?[^()]*\)", "", t)
+    for tok in [x.strip().replace("velar_e_labial", "velar and labial stops") for x in re.split(r",| and ", t.replace("velar and labial stops", "velar_e_labial")) if x.strip()]:
+        e = re.match(r"^\S+ \((\w+)\)$", tok)
+        if e: sons.append(e.group(1)); pt.append(e.group(1)); continue
+        if tok not in CLS: erros.append(f"sandhi: contexto que não sei ler: {tok!r} em {ctx!r}"); continue
+        fora = exc.get(tok, [])
+        sons += [x for x in CLS[tok] if x not in fora]
+        pt.append(CLS_PT[tok] + (f" (menos {', '.join(fora) if len(fora) < 4 else ('as nasais' if fora == CLS['nasals'] else 'as sibilantes')})" if fora else ""))
+    return sons, " · ".join(pt), muda
+TABC = []; cobertura = []
+UNIV = ["pausa"] + VOG_S + [c_(o) for o in CONS_]
+for T in D["sandhi_consoante"]["tabelas"]:
+    base = T["base"]; bl = sem_acento(T["base_leitura"])
+    med_tot += 1
+    if iast(base) == bl: med_ok += 1
+    else: erros.append(f"sandhi: {base}: regra {iast(base)}, fonte {bl}")
+    linhas = []; visto = {}
+    for Lh in T["linhas"]:
+        if Lh["contexto"] == "Elsewhere": sons, pt, muda = None, "nos outros casos", {}
+        else: sons, pt, muda = le_contexto(Lh["contexto"])
+        formas = []
+        for f in Lh["formas"]:
+            med_tot += 1
+            if iast(f["dev"]) == sem_acento(f["leitura"]): med_ok += 1
+            else: erros.append(f"sandhi: {f['dev']}: regra {iast(f['dev'])}, fonte {f['leitura']}")
+            if f["nota"] and f["nota"] not in NOTA_PT: erros.append(f"sandhi: nota sem tradução: {f['nota']}")
+            formas.append({"d": f["dev"], "iast": iast(f["dev"]), "nota": NOTA_PT.get(f["nota"]) if f["nota"] else None})
+        if not formas: erros.append(f"sandhi: linha sem forma em {base}: {Lh['contexto']}")
+        linhas.append({"sons": sons, "pt": pt, "formas": formas, "muda": muda, "en": Lh["contexto"]})
+    usados = [x for l in linhas if l["sons"] is not None for x in l["sons"]]
+    for l in linhas:
+        if l["sons"] is None: l["sons"] = [x for x in UNIV if x not in usados]
+    todos = [x for l in linhas for x in l["sons"]]
+    rep = sorted({x for x in todos if todos.count(x) > 1}); falta = [x for x in UNIV if x not in todos]
+    if rep: erros.append(f"sandhi: em {base}, som em mais de uma linha: {rep}")
+    cobertura.append((bl, falta))
+    # o pedaço final que muda: o que sobra da base depois do maior começo comum a todas as formas
+    todas = [bl] + [f["iast"] for l in linhas for f in l["formas"]]
+    k = 0
+    while all(len(x) > k for x in todas) and len({x[k] for x in todas}) == 1: k += 1
+    TABC.append({"id": bl, "sec": T["secao"].replace("Words on ", ""), "desc": T["descricao"], "base": {"d": base, "iast": bl}, "raiz": bl[:k], "fim": bl[k:], "linhas": linhas, "falta": falta})
+REGRA_SR = D["sandhi_consoante"]["regra_s_r"]["valor"]
+# conferência cruzada com outra fonte: os exemplos de Whitney com -aḥ + a (§135) têm de sair da tabela de -as do apêndice
+def aplica_final(palavra, som):
+    """forma de uma palavra antes de um som, pela tabela cujo final ela tem (o final mais comprido primeiro)"""
+    for T in sorted(TABC, key=lambda t: -len(t["fim"])):
+        if T["id"] in ("sas",): continue
+        if palavra.endswith(T["fim"]):
+            for l in T["linhas"]:
+                if som in l["sons"]: return palavra[:len(palavra) - len(T["fim"])] + l["formas"][0]["iast"][len(T["raiz"]):], l["muda"], T["id"]
+    return None
+cz_ok = cz_tot = 0
+for x in D["sandhi_vogal"]["exemplos"]:
+    if x["par"] != 135: continue
+    ws = whitney(x["partes_whitney"]).split(" ")
+    if len(ws) < 2 or not ws[-2].endswith("ḥ"): continue
+    a, b = ws[-2][:-1] + "s", ws[-1]; lido = whitney(x["leitura_whitney"]).split(" ")
+    r = aplica_final(a, b[0]); cz_tot += 1
+    if r and r[0] == lido[-2] and r[1].get("a") == "'" and lido[-1] == b[1:]: cz_ok += 1
+    else: erros.append(f"sandhi: Whitney §135 {a} + {b} dá {lido[-2:]}, a tabela do apêndice dá {r}")
+# só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
+if erros:
+    print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {k: v["valor"] for k, v in D["frases_fonte"].items()},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
@@ -287,4 +372,6 @@ sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "
 print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
+print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
+for bl, falta in cobertura: print("   ", bl, "| sem linha para:", " ".join(falta) or "nada")
 print(f"regra de sandhi de vogais: {sv_ok} de {sv_tot} exemplos de Whitney reproduzidos")

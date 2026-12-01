@@ -82,6 +82,7 @@ frases_fonte = {
     "danda": acha(dev, "The end of a sentence or half-verse may be marked")[:330],
     "avagraha": acha(dev, "The avagraha (")[:330],
     "acento_vedico": acha(dev, "The pitch accent of Vedic Sanskrit is written"),
+    "whitney_213_m_final": " ".join(l.strip() for l in open(os.path.join(P, "html", "ws_Whitney3.txt"), encoding="utf-8").read().split("\n") if re.match(r"^(213\. Final|a\. It remains unchanged only before a vowel or a labial mute|c\. Before a mute of any other class than labial|e\. Before r, a sibilant, or h, it becomes anus)", l.strip())),
     "ipa_chave": acha(ipa, "| | This is the pronunciation key for IPA transcriptions of Sanskrit")[:300],
 }
 # ---- conjuntos: os exemplos que a fonte escreve (devanágari seguido da leitura), tirados das frases de regra ----
@@ -119,6 +120,27 @@ if os.path.exists(arq_wh):
         for peda in t.split(";"):
             e = re.match(r"^\s*([\u0900-\u097F][\u0900-\u097F ]*) ([^()]+?) \(([^()]+)\)\.?$", peda.strip())
             if e: sandhi_v["exemplos"].append({"par": par, "dev": e.group(1).strip(), "leitura_whitney": e.group(2).strip(), "partes_whitney": e.group(3).strip(), "fonte": "Whitney, Sanskrit Grammar, §" + str(par), "url": U_WH, "trecho": t[:300]})
+# ---- sandhi de consoantes finais: Wiktionary (en), Appendix:Sanskrit sandhi (tabelas "Sandhi forms of ...") ----
+U_AP = "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+sandhi_c = {"tabelas": [], "regra_s_r": None, "notas": []}
+arq_ap = os.path.join(P, "html", "wk_sandhi.txt")
+if os.path.exists(arq_ap):
+    ap = [l.rstrip() for l in open(arq_ap, encoding="utf-8").read().split("\n")]
+    secao = desc = None; atual = None
+    for l in ap:
+        t = l.strip()
+        if t.startswith("Words on ") or t.startswith("Rules for final"): secao = t; continue
+        if t.startswith("Final स् (s) and र् (r) become:"): sandhi_c["regra_s_r"] = {"valor": t, "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Rules for final s and r", "url": U_AP}; continue
+        if t.startswith("For ") and t.endswith(":"): desc = t; continue
+        if t.startswith("^ "): sandhi_c["notas"].append({"valor": t, "url": U_AP}); continue
+        c = cel(l)
+        if len(c) >= 3 and c[1] == "" and c[2].startswith("Sandhi forms of "):
+            m = re.match(r"Sandhi forms of (\S+) \((\S+)\)", c[2])
+            atual = {"secao": secao, "descricao": desc, "base": m.group(1), "base_leitura": m.group(2), "linhas": [], "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, " + str(secao), "url": U_AP}; sandhi_c["tabelas"].append(atual); continue
+        if atual is not None and len(c) >= 3 and (c[1].startswith("Before") or c[1] == "Elsewhere"):
+            formas = [{"dev": d, "leitura": tr, "nota": (nota or "").strip() or None} for d, tr, nota in re.findall(r"([\u0900-\u097F]+) \(([^()]+)\)((?: \([^()]*\))?)", c[2])]
+            atual["linhas"].append({"contexto": c[1], "formas_literal": c[2], "formas": formas, "trecho": t})
+        elif atual is not None and not t.startswith("|"): atual = None if t and not t.startswith("For ") else atual
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -142,9 +164,10 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
+print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))
 print(len(sandhi_v["exemplos"]), "exemplos de sandhi de vogal; regras:", " ".join(sandhi_v["regras"]))
 for x in sandhi_v["exemplos"]: print("  §", x["par"], x["dev"], "|", x["leitura_whitney"], "|", x["partes_whitney"])
 print(len(letras), "letras;", len(palavras), "palavras;", sum(len(d["citacoes"]) for p in palavras.values() for e in p["entradas"] for d in e["defs"]), "citações")

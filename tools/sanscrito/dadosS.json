@@ -1579,6 +1579,1405 @@
    }
   ]
  },
+ "sandhi_consoante": {
+  "tabelas": [
+   {
+    "secao": "Words on -as",
+    "descricao": "For nominative singular of इन्द्र (índra):",
+    "base": "इन्द्रस्",
+    "base_leitura": "índras",
+    "linhas": [
+     {
+      "contexto": "Before pause",
+      "formas_literal": "इन्द्रः (índraḥ)",
+      "formas": [
+       {
+        "dev": "इन्द्रः",
+        "leitura": "índraḥ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause | इन्द्रः (índraḥ)"
+     },
+     {
+      "contexto": "Before क् (k), ख् (kh), प् (p) and फ् (ph)",
+      "formas_literal": "इन्द्रः (índraḥ), इन्द्रस् (índras) (Vedic, see text)",
+      "formas": [
+       {
+        "dev": "इन्द्रः",
+        "leitura": "índraḥ",
+        "nota": null
+       },
+       {
+        "dev": "इन्द्रस्",
+        "leitura": "índras",
+        "nota": "(Vedic, see text)"
+       }
+      ],
+      "trecho": "| Before क् (k), ख् (kh), प् (p) and फ् (ph) | इन्द्रः (índraḥ), इन्द्रस् (índras) (Vedic, see text)"
+     },
+     {
+      "contexto": "Before voiced consonants and अ (a)(with अ (a) disappearing)",
+      "formas_literal": "इन्द्रो (índro)",
+      "formas": [
+       {
+        "dev": "इन्द्रो",
+        "leitura": "índro",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before voiced consonants and अ (a)(with अ (a) disappearing) | इन्द्रो (índro)"
+     },
+     {
+      "contexto": "Before vowels (except अ (a))",
+      "formas_literal": "इन्द्र (índra)",
+      "formas": [
+       {
+        "dev": "इन्द्र",
+        "leitura": "índra",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels (except अ (a)) | इन्द्र (índra)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "इन्द्रश् (índraś)",
+      "formas": [
+       {
+        "dev": "इन्द्रश्",
+        "leitura": "índraś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | इन्द्रश् (índraś)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "इन्द्रष् (índraṣ)",
+      "formas": [
+       {
+        "dev": "इन्द्रष्",
+        "leitura": "índraṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | इन्द्रष् (índraṣ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "इन्द्रस् (índras)",
+      "formas": [
+       {
+        "dev": "इन्द्रस्",
+        "leitura": "índras",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | इन्द्रस् (índras)"
+     },
+     {
+      "contexto": "Before श् (ś)",
+      "formas_literal": "इन्द्रः (índraḥ), इन्द्रश् (índraś)",
+      "formas": [
+       {
+        "dev": "इन्द्रः",
+        "leitura": "índraḥ",
+        "nota": null
+       },
+       {
+        "dev": "इन्द्रश्",
+        "leitura": "índraś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before श् (ś) | इन्द्रः (índraḥ), इन्द्रश् (índraś)"
+     },
+     {
+      "contexto": "Before ष् (ṣ)",
+      "formas_literal": "इन्द्रः (índraḥ), इन्द्रष् (índraṣ)",
+      "formas": [
+       {
+        "dev": "इन्द्रः",
+        "leitura": "índraḥ",
+        "nota": null
+       },
+       {
+        "dev": "इन्द्रष्",
+        "leitura": "índraṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) | इन्द्रः (índraḥ), इन्द्रष् (índraṣ)"
+     },
+     {
+      "contexto": "Before स् (s)",
+      "formas_literal": "इन्द्रः (índraḥ), इन्द्रस् (índras)",
+      "formas": [
+       {
+        "dev": "इन्द्रः",
+        "leitura": "índraḥ",
+        "nota": null
+       },
+       {
+        "dev": "इन्द्रस्",
+        "leitura": "índras",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before स् (s) | इन्द्रः (índraḥ), इन्द्रस् (índras)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -as",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -as",
+    "descricao": "For the exceptional case of the nominative masculine singular of स (sá, “that, he”):",
+    "base": "सस्",
+    "base_leitura": "sás",
+    "linhas": [
+     {
+      "contexto": "Before pause",
+      "formas_literal": "सः (sáḥ)",
+      "formas": [
+       {
+        "dev": "सः",
+        "leitura": "sáḥ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause | सः (sáḥ)"
+     },
+     {
+      "contexto": "Before consonants and vowels (except अ (a))",
+      "formas_literal": "स (sá) (in Vedic often combined with a following vowel)",
+      "formas": [
+       {
+        "dev": "स",
+        "leitura": "sá",
+        "nota": "(in Vedic often combined with a following vowel)"
+       }
+      ],
+      "trecho": "| Before consonants and vowels (except अ (a)) | स (sá) (in Vedic often combined with a following vowel)"
+     },
+     {
+      "contexto": "Before अ (a) (with अ (a) disappearing)",
+      "formas_literal": "सो (só)",
+      "formas": [
+       {
+        "dev": "सो",
+        "leitura": "só",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before अ (a) (with अ (a) disappearing) | सो (só)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -as",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -ās",
+    "descricao": "For nominative singular of उषस् (uṣás):",
+    "base": "उषास्",
+    "base_leitura": "uṣā́s",
+    "linhas": [
+     {
+      "contexto": "Before pause",
+      "formas_literal": "उषाः (uṣā́ḥ)",
+      "formas": [
+       {
+        "dev": "उषाः",
+        "leitura": "uṣā́ḥ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause | उषाः (uṣā́ḥ)"
+     },
+     {
+      "contexto": "Before क् (k), ख् (kh), प् (p) and फ् (ph)",
+      "formas_literal": "उषाः (uṣā́ḥ), उषास् (uṣā́s) (Vedic, see text)",
+      "formas": [
+       {
+        "dev": "उषाः",
+        "leitura": "uṣā́ḥ",
+        "nota": null
+       },
+       {
+        "dev": "उषास्",
+        "leitura": "uṣā́s",
+        "nota": "(Vedic, see text)"
+       }
+      ],
+      "trecho": "| Before क् (k), ख् (kh), प् (p) and फ् (ph) | उषाः (uṣā́ḥ), उषास् (uṣā́s) (Vedic, see text)"
+     },
+     {
+      "contexto": "Before vowels and voiced consonants",
+      "formas_literal": "उषा (uṣā́)",
+      "formas": [
+       {
+        "dev": "उषा",
+        "leitura": "uṣā́",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels and voiced consonants | उषा (uṣā́)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "उषाश् (uṣā́ś)",
+      "formas": [
+       {
+        "dev": "उषाश्",
+        "leitura": "uṣā́ś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | उषाश् (uṣā́ś)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "उषाष् (uṣā́ṣ)",
+      "formas": [
+       {
+        "dev": "उषाष्",
+        "leitura": "uṣā́ṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | उषाष् (uṣā́ṣ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "उषास् (uṣā́s)",
+      "formas": [
+       {
+        "dev": "उषास्",
+        "leitura": "uṣā́s",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | उषास् (uṣā́s)"
+     },
+     {
+      "contexto": "Before श् (ś)",
+      "formas_literal": "उषाः (uṣā́ḥ), उषाश् (uṣā́ś)",
+      "formas": [
+       {
+        "dev": "उषाः",
+        "leitura": "uṣā́ḥ",
+        "nota": null
+       },
+       {
+        "dev": "उषाश्",
+        "leitura": "uṣā́ś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before श् (ś) | उषाः (uṣā́ḥ), उषाश् (uṣā́ś)"
+     },
+     {
+      "contexto": "Before ष् (ṣ)",
+      "formas_literal": "उषाः (uṣā́ḥ), उषाष् (uṣā́ṣ)",
+      "formas": [
+       {
+        "dev": "उषाः",
+        "leitura": "uṣā́ḥ",
+        "nota": null
+       },
+       {
+        "dev": "उषाष्",
+        "leitura": "uṣā́ṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) | उषाः (uṣā́ḥ), उषाष् (uṣā́ṣ)"
+     },
+     {
+      "contexto": "Before स् (s)",
+      "formas_literal": "उषाः (uṣā́ḥ), उषास् (uṣā́s)",
+      "formas": [
+       {
+        "dev": "उषाः",
+        "leitura": "uṣā́ḥ",
+        "nota": null
+       },
+       {
+        "dev": "उषास्",
+        "leitura": "uṣā́s",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before स् (s) | उषाः (uṣā́ḥ), उषास् (uṣā́s)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -ās",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -s or -r (except -as/-ās)",
+    "descricao": "For nominative singular of अग्नि (agní):",
+    "base": "अग्निस्",
+    "base_leitura": "agnís",
+    "linhas": [
+     {
+      "contexto": "Before pause",
+      "formas_literal": "अग्निः (agníḥ)",
+      "formas": [
+       {
+        "dev": "अग्निः",
+        "leitura": "agníḥ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause | अग्निः (agníḥ)"
+     },
+     {
+      "contexto": "Before क् (k), ख् (kh), प् (p) and फ् (ph)",
+      "formas_literal": "अग्निः (agníḥ), अग्निष् (agníṣ) (Vedic, see text)",
+      "formas": [
+       {
+        "dev": "अग्निः",
+        "leitura": "agníḥ",
+        "nota": null
+       },
+       {
+        "dev": "अग्निष्",
+        "leitura": "agníṣ",
+        "nota": "(Vedic, see text)"
+       }
+      ],
+      "trecho": "| Before क् (k), ख् (kh), प् (p) and फ् (ph) | अग्निः (agníḥ), अग्निष् (agníṣ) (Vedic, see text)"
+     },
+     {
+      "contexto": "Before vowels and voiced consonants (except र् (r))",
+      "formas_literal": "अग्निर् (agnír)",
+      "formas": [
+       {
+        "dev": "अग्निर्",
+        "leitura": "agnír",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels and voiced consonants (except र् (r)) | अग्निर् (agnír)"
+     },
+     {
+      "contexto": "Before र् (r)",
+      "formas_literal": "अग्नी (agnī́)",
+      "formas": [
+       {
+        "dev": "अग्नी",
+        "leitura": "agnī́",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before र् (r) | अग्नी (agnī́)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "अग्निश् (agníś)",
+      "formas": [
+       {
+        "dev": "अग्निश्",
+        "leitura": "agníś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | अग्निश् (agníś)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "अग्निष् (agníṣ)",
+      "formas": [
+       {
+        "dev": "अग्निष्",
+        "leitura": "agníṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | अग्निष् (agníṣ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "अग्निस् (agnís), अग्निष् (agníṣ) (Vedic)",
+      "formas": [
+       {
+        "dev": "अग्निस्",
+        "leitura": "agnís",
+        "nota": null
+       },
+       {
+        "dev": "अग्निष्",
+        "leitura": "agníṣ",
+        "nota": "(Vedic)"
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | अग्निस् (agnís), अग्निष् (agníṣ) (Vedic)"
+     },
+     {
+      "contexto": "Before श् (ś)",
+      "formas_literal": "अग्निः (agníḥ), अग्निश् (agníś)",
+      "formas": [
+       {
+        "dev": "अग्निः",
+        "leitura": "agníḥ",
+        "nota": null
+       },
+       {
+        "dev": "अग्निश्",
+        "leitura": "agníś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before श् (ś) | अग्निः (agníḥ), अग्निश् (agníś)"
+     },
+     {
+      "contexto": "Before ष् (ṣ)",
+      "formas_literal": "अग्निः (agníḥ), अग्निष् (agníṣ)",
+      "formas": [
+       {
+        "dev": "अग्निः",
+        "leitura": "agníḥ",
+        "nota": null
+       },
+       {
+        "dev": "अग्निष्",
+        "leitura": "agníṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) | अग्निः (agníḥ), अग्निष् (agníṣ)"
+     },
+     {
+      "contexto": "Before स् (s)",
+      "formas_literal": "अग्निः (agníḥ), अग्निस् (agnís)",
+      "formas": [
+       {
+        "dev": "अग्निः",
+        "leitura": "agníḥ",
+        "nota": null
+       },
+       {
+        "dev": "अग्निस्",
+        "leitura": "agnís",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before स् (s) | अग्निः (agníḥ), अग्निस् (agnís)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -s or -r (except -as/-ās)",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -s or -r (except -as/-ās)",
+    "descricao": "For अन्तर् (antár):",
+    "base": "अन्तर्",
+    "base_leitura": "antár",
+    "linhas": [
+     {
+      "contexto": "Before pause",
+      "formas_literal": "अन्तः (antáḥ)",
+      "formas": [
+       {
+        "dev": "अन्तः",
+        "leitura": "antáḥ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause | अन्तः (antáḥ)"
+     },
+     {
+      "contexto": "Before क् (k), ख् (kh), प् (p) and फ् (ph)",
+      "formas_literal": "अन्तः (antáḥ), अन्तस् (antás) (Vedic, see text)",
+      "formas": [
+       {
+        "dev": "अन्तः",
+        "leitura": "antáḥ",
+        "nota": null
+       },
+       {
+        "dev": "अन्तस्",
+        "leitura": "antás",
+        "nota": "(Vedic, see text)"
+       }
+      ],
+      "trecho": "| Before क् (k), ख् (kh), प् (p) and फ् (ph) | अन्तः (antáḥ), अन्तस् (antás) (Vedic, see text)"
+     },
+     {
+      "contexto": "Before vowels and voiced consonants (except र् (r))",
+      "formas_literal": "अन्तर् (antár)",
+      "formas": [
+       {
+        "dev": "अन्तर्",
+        "leitura": "antár",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels and voiced consonants (except र् (r)) | अन्तर् (antár)"
+     },
+     {
+      "contexto": "Before र् (r)",
+      "formas_literal": "अन्ता (antā́)",
+      "formas": [
+       {
+        "dev": "अन्ता",
+        "leitura": "antā́",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before र् (r) | अन्ता (antā́)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "अन्तश् (antáś)",
+      "formas": [
+       {
+        "dev": "अन्तश्",
+        "leitura": "antáś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | अन्तश् (antáś)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "अन्तष् (antáṣ)",
+      "formas": [
+       {
+        "dev": "अन्तष्",
+        "leitura": "antáṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | अन्तष् (antáṣ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "अन्तस् (antás)",
+      "formas": [
+       {
+        "dev": "अन्तस्",
+        "leitura": "antás",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | अन्तस् (antás)"
+     },
+     {
+      "contexto": "Before श् (ś)",
+      "formas_literal": "अन्तः (antáḥ), अन्तश् (antáś)",
+      "formas": [
+       {
+        "dev": "अन्तः",
+        "leitura": "antáḥ",
+        "nota": null
+       },
+       {
+        "dev": "अन्तश्",
+        "leitura": "antáś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before श् (ś) | अन्तः (antáḥ), अन्तश् (antáś)"
+     },
+     {
+      "contexto": "Before ष् (ṣ)",
+      "formas_literal": "अन्तः (antáḥ), अन्तष् (antáṣ)",
+      "formas": [
+       {
+        "dev": "अन्तः",
+        "leitura": "antáḥ",
+        "nota": null
+       },
+       {
+        "dev": "अन्तष्",
+        "leitura": "antáṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) | अन्तः (antáḥ), अन्तष् (antáṣ)"
+     },
+     {
+      "contexto": "Before स् (s)",
+      "formas_literal": "अन्तः (antáḥ), अन्तस् (antás)",
+      "formas": [
+       {
+        "dev": "अन्तः",
+        "leitura": "antáḥ",
+        "nota": null
+       },
+       {
+        "dev": "अन्तस्",
+        "leitura": "antás",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before स् (s) | अन्तः (antáḥ), अन्तस् (antás)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -s or -r (except -as/-ās)",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -m",
+    "descricao": "For accusative singular of देव (devá):",
+    "base": "देवम्",
+    "base_leitura": "devám",
+    "linhas": [
+     {
+      "contexto": "Before pause, vowels and labials",
+      "formas_literal": "देवम् (devám)",
+      "formas": [
+       {
+        "dev": "देवम्",
+        "leitura": "devám",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause, vowels and labials | देवम् (devám)"
+     },
+     {
+      "contexto": "Elsewhere",
+      "formas_literal": "देवं (deváṃ)",
+      "formas": [
+       {
+        "dev": "देवं",
+        "leitura": "deváṃ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Elsewhere | देवं (deváṃ)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -m",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -an, -in",
+    "descricao": "For third person plural imperfect of अस्ति (ásti):",
+    "base": "आसन्",
+    "base_leitura": "ā́san",
+    "linhas": [
+     {
+      "contexto": "Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h)",
+      "formas_literal": "आसन् (ā́san)",
+      "formas": [
+       {
+        "dev": "आसन्",
+        "leitura": "ā́san",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h) | आसन् (ā́san)"
+     },
+     {
+      "contexto": "Before vowels",
+      "formas_literal": "आसन्न् (ā́sann)",
+      "formas": [
+       {
+        "dev": "आसन्न्",
+        "leitura": "ā́sann",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels | आसन्न् (ā́sann)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "आसंश् (ā́saṃś)",
+      "formas": [
+       {
+        "dev": "आसंश्",
+        "leitura": "ā́saṃś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | आसंश् (ā́saṃś)"
+     },
+     {
+      "contexto": "Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch))",
+      "formas_literal": "आसञ् (ā́sañ)",
+      "formas": [
+       {
+        "dev": "आसञ्",
+        "leitura": "ā́sañ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch)) | आसञ् (ā́sañ)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "आसंष् (ā́saṃṣ)",
+      "formas": [
+       {
+        "dev": "आसंष्",
+        "leitura": "ā́saṃṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | आसंष् (ā́saṃṣ)"
+     },
+     {
+      "contexto": "Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ)",
+      "formas_literal": "आसण् (ā́saṇ)",
+      "formas": [
+       {
+        "dev": "आसण्",
+        "leitura": "ā́saṇ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ) | आसण् (ā́saṇ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "आसंस् (ā́saṃs)",
+      "formas": [
+       {
+        "dev": "आसंस्",
+        "leitura": "ā́saṃs",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | आसंस् (ā́saṃs)"
+     },
+     {
+      "contexto": "Before ल् (l)",
+      "formas_literal": "आसंल् (ā́saṃl)",
+      "formas": [
+       {
+        "dev": "आसंल्",
+        "leitura": "ā́saṃl",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ल् (l) | आसंल् (ā́saṃl)"
+     },
+     {
+      "contexto": "Before ष् (ṣ) and स् (s)",
+      "formas_literal": "आसन् (ā́san), आसन्त् (ā́sant)",
+      "formas": [
+       {
+        "dev": "आसन्",
+        "leitura": "ā́san",
+        "nota": null
+       },
+       {
+        "dev": "आसन्त्",
+        "leitura": "ā́sant",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) and स् (s) | आसन् (ā́san), आसन्त् (ā́sant)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -an, -in",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -ān",
+    "descricao": "For nominative singular of भवत् (bhávat, “your honor”):",
+    "base": "भवान्",
+    "base_leitura": "bhávān",
+    "linhas": [
+     {
+      "contexto": "Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h)",
+      "formas_literal": "भवान् (bhávān)",
+      "formas": [
+       {
+        "dev": "भवान्",
+        "leitura": "bhávān",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h) | भवान् (bhávān)"
+     },
+     {
+      "contexto": "Before vowels",
+      "formas_literal": "भवान् (bhávān), भवाँ (bhávām̐) (Vedic)",
+      "formas": [
+       {
+        "dev": "भवान्",
+        "leitura": "bhávān",
+        "nota": null
+       },
+       {
+        "dev": "भवाँ",
+        "leitura": "bhávām̐",
+        "nota": "(Vedic)"
+       }
+      ],
+      "trecho": "| Before vowels | भवान् (bhávān), भवाँ (bhávām̐) (Vedic)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "भवांश् (bhávāṃś)",
+      "formas": [
+       {
+        "dev": "भवांश्",
+        "leitura": "bhávāṃś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | भवांश् (bhávāṃś)"
+     },
+     {
+      "contexto": "Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch))",
+      "formas_literal": "भवाञ् (bhávāñ)",
+      "formas": [
+       {
+        "dev": "भवाञ्",
+        "leitura": "bhávāñ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch)) | भवाञ् (bhávāñ)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "भवांष् (bhávāṃṣ)",
+      "formas": [
+       {
+        "dev": "भवांष्",
+        "leitura": "bhávāṃṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | भवांष् (bhávāṃṣ)"
+     },
+     {
+      "contexto": "Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ)",
+      "formas_literal": "भवाण् (bhávāṇ)",
+      "formas": [
+       {
+        "dev": "भवाण्",
+        "leitura": "bhávāṇ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ) | भवाण् (bhávāṇ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "भवांस् (bhávāṃs)",
+      "formas": [
+       {
+        "dev": "भवांस्",
+        "leitura": "bhávāṃs",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | भवांस् (bhávāṃs)"
+     },
+     {
+      "contexto": "Before ल् (l)",
+      "formas_literal": "भवांल् (bhávāṃl)",
+      "formas": [
+       {
+        "dev": "भवांल्",
+        "leitura": "bhávāṃl",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ल् (l) | भवांल् (bhávāṃl)"
+     },
+     {
+      "contexto": "Before ष् (ṣ) and स् (s)",
+      "formas_literal": "भवान् (bhávān), भवान्त् (bhávānt)",
+      "formas": [
+       {
+        "dev": "भवान्",
+        "leitura": "bhávān",
+        "nota": null
+       },
+       {
+        "dev": "भवान्त्",
+        "leitura": "bhávānt",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) and स् (s) | भवान् (bhávān), भवान्त् (bhávānt)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -ān",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -īn, -ūn, -ṝn",
+    "descricao": "For accusative masculine plural of त्रि (trí):",
+    "base": "त्रीन्",
+    "base_leitura": "trī́n",
+    "linhas": [
+     {
+      "contexto": "Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h)",
+      "formas_literal": "त्रीन् (trī́n)",
+      "formas": [
+       {
+        "dev": "त्रीन्",
+        "leitura": "trī́n",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause, velar and labial stops,द् (d), ध् (dh), न् (n), म् (m), य् (y), र् (r), व् (v) and ह् (h) | त्रीन् (trī́n)"
+     },
+     {
+      "contexto": "Before vowels",
+      "formas_literal": "त्रीन् (trī́n), त्रीँर् (trī́m̐r) (Vedic)",
+      "formas": [
+       {
+        "dev": "त्रीन्",
+        "leitura": "trī́n",
+        "nota": null
+       },
+       {
+        "dev": "त्रीँर्",
+        "leitura": "trī́m̐r",
+        "nota": "(Vedic)"
+       }
+      ],
+      "trecho": "| Before vowels | त्रीन् (trī́n), त्रीँर् (trī́m̐r) (Vedic)"
+     },
+     {
+      "contexto": "Before च् (c) and छ् (ch)",
+      "formas_literal": "त्रींश् (trī́ṃś)",
+      "formas": [
+       {
+        "dev": "त्रींश्",
+        "leitura": "trī́ṃś",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c) and छ् (ch) | त्रींश् (trī́ṃś)"
+     },
+     {
+      "contexto": "Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch))",
+      "formas_literal": "त्रीञ् (trī́ñ)",
+      "formas": [
+       {
+        "dev": "त्रीञ्",
+        "leitura": "trī́ñ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ज् (j), झ् (jh), and श् (ś) (becoming छ् (ch)) | त्रीञ् (trī́ñ)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "त्रींष् (trī́ṃṣ)",
+      "formas": [
+       {
+        "dev": "त्रींष्",
+        "leitura": "trī́ṃṣ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | त्रींष् (trī́ṃṣ)"
+     },
+     {
+      "contexto": "Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ)",
+      "formas_literal": "त्रीण् (trī́ṇ)",
+      "formas": [
+       {
+        "dev": "त्रीण्",
+        "leitura": "trī́ṇ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ड् (ḍ), ढ् (ḍh) and ण् (ṇ) | त्रीण् (trī́ṇ)"
+     },
+     {
+      "contexto": "Before त् (t) and थ् (th)",
+      "formas_literal": "त्रींस् (trī́ṃs)",
+      "formas": [
+       {
+        "dev": "त्रींस्",
+        "leitura": "trī́ṃs",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before त् (t) and थ् (th) | त्रींस् (trī́ṃs)"
+     },
+     {
+      "contexto": "Before ल् (l)",
+      "formas_literal": "त्रींल् (trī́ṃl)",
+      "formas": [
+       {
+        "dev": "त्रींल्",
+        "leitura": "trī́ṃl",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ल् (l) | त्रींल् (trī́ṃl)"
+     },
+     {
+      "contexto": "Before ष् (ṣ) and स् (s)",
+      "formas_literal": "त्रीन् (trī́n), त्रीन्त् (trī́nt)",
+      "formas": [
+       {
+        "dev": "त्रीन्",
+        "leitura": "trī́n",
+        "nota": null
+       },
+       {
+        "dev": "त्रीन्त्",
+        "leitura": "trī́nt",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ष् (ṣ) and स् (s) | त्रीन् (trī́n), त्रीन्त् (trī́nt)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -īn, -ūn, -ṝn",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -t",
+    "descricao": "For nominative singular of पद् (pád, “foot”):",
+    "base": "पात्",
+    "base_leitura": "pā́t",
+    "linhas": [
+     {
+      "contexto": "Before pause, क् (k), ख् (kh), त् (t), थ् (th), प् (p), फ् (ph), ष् (ṣ) and स् (s)",
+      "formas_literal": "पात् (pā́t)",
+      "formas": [
+       {
+        "dev": "पात्",
+        "leitura": "pā́t",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause, क् (k), ख् (kh), त् (t), थ् (th), प् (p), फ् (ph), ष् (ṣ) and स् (s) | पात् (pā́t)"
+     },
+     {
+      "contexto": "Before vowels, ग् (g), घ् (gh), द् (d), ध् (dh), ब् (b), भ् (bh), य् (y), र् (r), व् (v), and ह् (h) (becoming ध् (dh))",
+      "formas_literal": "पाद् (pā́d)",
+      "formas": [
+       {
+        "dev": "पाद्",
+        "leitura": "pā́d",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels, ग् (g), घ् (gh), द् (d), ध् (dh), ब् (b), भ् (bh), य् (y), र् (r), व् (v), and ह् (h) (becoming ध् (dh)) | पाद् (pā́d)"
+     },
+     {
+      "contexto": "Before nasals",
+      "formas_literal": "पान् (pā́n)",
+      "formas": [
+       {
+        "dev": "पान्",
+        "leitura": "pā́n",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before nasals | पान् (pā́n)"
+     },
+     {
+      "contexto": "Before च् (c), छ् (ch), and श् (ś) (becoming छ् (ch))",
+      "formas_literal": "पाच् (pā́c)",
+      "formas": [
+       {
+        "dev": "पाच्",
+        "leitura": "pā́c",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before च् (c), छ् (ch), and श् (ś) (becoming छ् (ch)) | पाच् (pā́c)"
+     },
+     {
+      "contexto": "Before ज् (j) and झ् (jh)",
+      "formas_literal": "पाज् (pā́j)",
+      "formas": [
+       {
+        "dev": "पाज्",
+        "leitura": "pā́j",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ज् (j) and झ् (jh) | पाज् (pā́j)"
+     },
+     {
+      "contexto": "Before ट् (ṭ) and ठ् (ṭh)",
+      "formas_literal": "पाट् (pā́ṭ)",
+      "formas": [
+       {
+        "dev": "पाट्",
+        "leitura": "pā́ṭ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ट् (ṭ) and ठ् (ṭh) | पाट् (pā́ṭ)"
+     },
+     {
+      "contexto": "Before ड् (ḍ) and ढ् (ḍh)",
+      "formas_literal": "पाड् (pā́ḍ)",
+      "formas": [
+       {
+        "dev": "पाड्",
+        "leitura": "pā́ḍ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ड् (ḍ) and ढ् (ḍh) | पाड् (pā́ḍ)"
+     },
+     {
+      "contexto": "Before ल् (l)",
+      "formas_literal": "पाल् (pā́l)",
+      "formas": [
+       {
+        "dev": "पाल्",
+        "leitura": "pā́l",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before ल् (l) | पाल् (pā́l)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -t",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -k, -ṭ and -p",
+    "descricao": "For nominative singular of वाच् (vā́c, “voice”):",
+    "base": "वाक्",
+    "base_leitura": "vā́k",
+    "linhas": [
+     {
+      "contexto": "Before pause and voiceless consonants",
+      "formas_literal": "वाक् (vā́k)",
+      "formas": [
+       {
+        "dev": "वाक्",
+        "leitura": "vā́k",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause and voiceless consonants | वाक् (vā́k)"
+     },
+     {
+      "contexto": "Before vowels and voiced consonants (except nasals), with ह् (h) becoming घ् (gh)",
+      "formas_literal": "वाग् (vā́g)",
+      "formas": [
+       {
+        "dev": "वाग्",
+        "leitura": "vā́g",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels and voiced consonants (except nasals), with ह् (h) becoming घ् (gh) | वाग् (vā́g)"
+     },
+     {
+      "contexto": "Before nasals",
+      "formas_literal": "वाङ् (vā́ṅ)",
+      "formas": [
+       {
+        "dev": "वाङ्",
+        "leitura": "vā́ṅ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before nasals | वाङ् (vā́ṅ)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -k, -ṭ and -p",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -k, -ṭ and -p",
+    "descricao": "For nominative singular of राज् (rā́j):",
+    "base": "राट्",
+    "base_leitura": "rā́ṭ",
+    "linhas": [
+     {
+      "contexto": "Before pause and voiceless consonants",
+      "formas_literal": "राट् (rā́ṭ)",
+      "formas": [
+       {
+        "dev": "राट्",
+        "leitura": "rā́ṭ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause and voiceless consonants | राट् (rā́ṭ)"
+     },
+     {
+      "contexto": "Before vowels",
+      "formas_literal": "राड् (rā́ḍ), राळ् (rā́ḷ) (Rigvedic)",
+      "formas": [
+       {
+        "dev": "राड्",
+        "leitura": "rā́ḍ",
+        "nota": null
+       },
+       {
+        "dev": "राळ्",
+        "leitura": "rā́ḷ",
+        "nota": "(Rigvedic)"
+       }
+      ],
+      "trecho": "| Before vowels | राड् (rā́ḍ), राळ् (rā́ḷ) (Rigvedic)"
+     },
+     {
+      "contexto": "Before voiced consonants (except nasals), with ह् (h) becoming ढ् (ḍh)",
+      "formas_literal": "राड् (rā́ḍ)",
+      "formas": [
+       {
+        "dev": "राड्",
+        "leitura": "rā́ḍ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before voiced consonants (except nasals), with ह् (h) becoming ढ् (ḍh) | राड् (rā́ḍ)"
+     },
+     {
+      "contexto": "Before nasals",
+      "formas_literal": "राण् (rā́ṇ)",
+      "formas": [
+       {
+        "dev": "राण्",
+        "leitura": "rā́ṇ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before nasals | राण् (rā́ṇ)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -k, -ṭ and -p",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -k, -ṭ and -p",
+    "descricao": "For nominative singular of अनुष्टुभ् (anuṣṭúbh):",
+    "base": "अनुष्टुप्",
+    "base_leitura": "anuṣṭúp",
+    "linhas": [
+     {
+      "contexto": "Before pause and voiceless consonants",
+      "formas_literal": "अनुष्टुप् (anuṣṭúp)",
+      "formas": [
+       {
+        "dev": "अनुष्टुप्",
+        "leitura": "anuṣṭúp",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause and voiceless consonants | अनुष्टुप् (anuṣṭúp)"
+     },
+     {
+      "contexto": "Before vowels and voiced consonants (except nasals), with ह् (h) becoming भ् (bh)",
+      "formas_literal": "अनुष्टुब् (anuṣṭúb)",
+      "formas": [
+       {
+        "dev": "अनुष्टुब्",
+        "leitura": "anuṣṭúb",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels and voiced consonants (except nasals), with ह् (h) becoming भ् (bh) | अनुष्टुब् (anuṣṭúb)"
+     },
+     {
+      "contexto": "Before nasals",
+      "formas_literal": "अनुष्टुम् (anuṣṭúm)",
+      "formas": [
+       {
+        "dev": "अनुष्टुम्",
+        "leitura": "anuṣṭúm",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before nasals | अनुष्टुम् (anuṣṭúm)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -k, -ṭ and -p",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "secao": "Words on -ṅ",
+    "descricao": "For the nominative masculine singular of प्रत्यञ्च् (pratyáñc, “turned towards”):",
+    "base": "प्रत्यङ्",
+    "base_leitura": "pratyáṅ",
+    "linhas": [
+     {
+      "contexto": "Before pause and consonants (except sibilants)",
+      "formas_literal": "प्रत्यङ् (pratyáṅ)",
+      "formas": [
+       {
+        "dev": "प्रत्यङ्",
+        "leitura": "pratyáṅ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before pause and consonants (except sibilants) | प्रत्यङ् (pratyáṅ)"
+     },
+     {
+      "contexto": "Before vowels",
+      "formas_literal": "प्रत्यङ्ङ् (pratyáṅṅ)",
+      "formas": [
+       {
+        "dev": "प्रत्यङ्ङ्",
+        "leitura": "pratyáṅṅ",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before vowels | प्रत्यङ्ङ् (pratyáṅṅ)"
+     },
+     {
+      "contexto": "Before sibilants",
+      "formas_literal": "प्रत्यङ् (pratyáṅ), प्रत्यङ्क् (pratyáṅk)",
+      "formas": [
+       {
+        "dev": "प्रत्यङ्",
+        "leitura": "pratyáṅ",
+        "nota": null
+       },
+       {
+        "dev": "प्रत्यङ्क्",
+        "leitura": "pratyáṅk",
+        "nota": null
+       }
+      ],
+      "trecho": "| Before sibilants | प्रत्यङ् (pratyáṅ), प्रत्यङ्क् (pratyáṅk)"
+     }
+    ],
+    "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Words on -ṅ",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   }
+  ],
+  "regra_s_r": {
+   "valor": "Final स् (s) and र् (r) become: - visarga ः (ḥ) before a pause - श् (ś) before voiceless palatal consonants च् (c) and छ् (ch) - ष् (ṣ) before voiceless retroflex consonants ट् (ṭ) and ठ् (ṭh) - स् (s) before voiceless dental consonants त् (t) and थ् (th); in Vedic Sanskrit, this can become ष् (ṣ) when not preceded by अ (a) or आ (ā), especially before pronouns: अग्निष् ट्वा (agníṣ ṭvā) from अग्निस् (agnís) + त्वा (tvā); before त्स् (ts), the conversion can optionally be to visarga. Before sibilants, -स् (-s) and -र् (-r) either become visarga, or are converted to the following sibilant. Optionally, they can be dropped before sibilant + voiceless stop. Before क् (k), ख् (kh), प् (p) and फ् (ph), the conversion is generally to visarga. However, there are several exceptions where the result is स् (s) (after अ (a) or आ (ā)) or ष् (ṣ) (elsewhere), very often in compounds, but in Vedic also in case of: 1) a preposition before a verbal form; 2) a genitive before a governing noun, e.g. दिवस् पुत्रः (divás putráḥ); 3) an ablative before परि (pári); 4) some other cases like द्यौष् पिता (dyáuṣ pitā́) in Rigveda IV,1,10. Before voiced sounds (this includes voiced consonants and vowels), there are specific rules for -अस् (-as) and for -आस् (-ās). The general rule is that final स् (s)/र् (r) become र् (r), e.g. अग्निर् अर्हन् (agnír árhan), except before र् (r), when they are omitted and a short vowel is lengthened: पुना रमते (punā ramate) from पुनर् (punar) + रमते (ramate). In the case of final -अस् (-as), this becomes -ओ (-o) before a voiced consonant or before अ (a) (with this अ (a) disappearing, marked by avagraha), or becomes -अ (-a) before any other vowel. Final -आस् (-ās) becomes -आ (-ā) before any voiced sound. The nominative masculine pronouns सस् (sás) (from स (sá)), एषस् (eṣás) and (Vedic) स्यस् (syás) form a specific exception: they lose their -स् (-s) before any consonant.",
+   "fonte": "Wiktionary (en): Appendix:Sanskrit sandhi, Rules for final s and r",
+   "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+  },
+  "notas": [
+   {
+    "valor": "^ The historical reason why long आ (ā) + इ (i) / उ (u) / ऋ (ṛ) doesn't result in resp. ऐ (ai) / औ (au) / आर् (ār) is probably that the laryngeal in for example *-aHi- disappeared without lengthening the *a, as it did when the word on *-aH was not combined.",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "valor": "^ Original final ओ (o) is rare; the only case where it is not uncombinable is the vocative singular of nouns on -u.",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "valor": "^ For the relevant rules for the Vedic accent, see Whitney, §135 a.",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "valor": "^ In theoretical description, they are converted to jihvāmūlīya ᳵ [x] before voiceless velar consonants क् (k) and ख् (kh), and to upadhmānīya ᳶ [ɸ] before voiceless labial consonants प् (p) and फ् (ph).",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "valor": "^ Whitney, §188 b.",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   },
+   {
+    "valor": "^ Whitney, §171 c.",
+    "url": "https://en.wiktionary.org/wiki/Appendix:Sanskrit_sandhi"
+   }
+  ]
+ },
  "frases_fonte": {
   "consoantes_ipa_hindi": {
    "valor": "The table below shows the consonant letters (in combination with inherent vowel a) and their arrangement. To the right of the Devanāgarī letter it shows the Latin script transliteration using International Alphabet of Sanskrit Transliteration, and the phonetic value (IPA) in Hindi.",
@@ -1642,6 +3041,10 @@
   },
   "acento_vedico": {
    "valor": "The pitch accent of Vedic Sanskrit is written with various symbols depending on shakha. In the Rigveda, anudātta is written with a bar below the line (◌॒), svarita with a stroke above the line (◌॑) while udātta is unmarked.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "whitney_213_m_final": {
+   "valor": "213. Final म् m in external combination is a servile sound, being assimilated to any following consonant. Thus: a. It remains unchanged only before a vowel or a labial mute. c. Before a mute of any other class than labial, it becomes the nasal of that class. e. Before r, a sibilant, or h, it becomes anusvāra (see 71).",
    "url": "https://en.wikipedia.org/wiki/Devanagari"
   },
   "ipa_chave": {
