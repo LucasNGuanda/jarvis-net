@@ -196,7 +196,11 @@ for f in sorted(glob.glob(os.path.join(P, "verb", "*.html"))):
         formas = []
         for mf in re.finditer(r'<span class="Deva form-of lang-sa ([^"]*?)-form-of transliteration-(\S+) origin-[^"]*" lang="sa">(.*?)</span>(<sup[^>]*>(\d+)</sup>)?', corpo, re.S):
             formas.append({"dev": _txt(mf.group(3)), "leitura": _html.unescape(mf.group(2)), "marcas": _html.unescape(mf.group(1)), "nota": mf.group(5)})
-        tabelas.append({"titulo": titulo, "formas": formas, "notas": re.sub(r"\s+", " ", _txt(nota.group(1))) if nota else None})
+        rot = []
+        for x in re.findall(r"<th[^>]*>(.*?)</th>", corpo, re.S):
+            x = re.sub(r"\s+", " ", _txt(x))
+            if x and x not in rot: rot.append(x)
+        tabelas.append({"titulo": titulo, "formas": formas, "rotulos": rot, "notas": re.sub(r"\s+", " ", _txt(nota.group(1))) if nota else None})
     defs = []
     for ol in re.findall(r"<ol>(.*?)</ol>", sec, re.S):
         for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", ol, re.S):
@@ -216,7 +220,7 @@ if os.path.exists(arq_vb):
         ("term_intro", "Conjugational endings in Sanskrit convey person, number, and voice"), ("term_uso", "Primary endings are used with present indicative and future forms"), ("classes", "Based on the treatment they undergo to form the stem"), ("classes_ordem", "No discoverable grammatical principle"),
         ("sistema_pres", "The present system includes the present tense"), ("tematicas", "All thematic classes have invariant stems"), ("pres_term", "The present indicative takes primary endings"), ("impf", "The imperfect takes the augment and secondary endings"),
         ("opt_tem", "The present optative takes the suffix -e"), ("imp", "The imperative has its own set of special endings"), ("atem_pres", "The present indicative used the strong stem in the singular"), ("atem_impf", "The imperfect uses the two stems in the same way"),
-        ("atem_opt", "The optative takes the suffix -yā́- in the active"), ("atem_imp", "The imperative uses the strong stem in all of the 1st person forms"), ("atem_imp2", "The 2nd person active may have no ending"), ("partes", "It is difficult to generalize how many principal parts"), ("parasmai", "↑ parasmaipada"), ("atmane", "↑ atmanepada"))
+        ("atem_opt", "The optative takes the suffix -yā́- in the active"), ("atem_imp", "The imperative uses the strong stem in all of the 1st person forms"), ("atem_imp2", "The 2nd person active may have no ending"), ("partes", "It is difficult to generalize how many principal parts"), ("parasmai", "↑ parasmaipada"), ("atmane", "↑ atmanepada"), ("aor_inj", "The aorist system includes aorist proper"), ("perdas", "Some of the features of the verbal system, however, have been lost"))
     for chave, comeco in FR_VB:
         try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:900], "url": U_VB}
         except Exception: pass

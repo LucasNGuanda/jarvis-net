@@ -29315,6 +29315,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -29428,6 +29444,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -30095,6 +30122,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Epic.3Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -30220,6 +30263,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "1Rigvedic.In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -31164,6 +31218,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Epic Sanskrit.2Rigvedic.3Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -31331,6 +31402,18 @@
        "marcas": "1|p|impf|pass|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -31957,6 +32040,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -32070,6 +32169,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -32977,6 +33087,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -33145,6 +33272,18 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
    ],
@@ -33162,6 +33301,290 @@
    ],
    "fonte": "Wiktionary (en): गच्छति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/गच्छति"
+  },
+  "गमिष्यति": {
+   "classe": null,
+   "tipo": null,
+   "raiz": "गम्",
+   "cabeca": [
+    "गमिष्यति • (gamiṣyati) third-singular indicative (future, root गम्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: ग॒मि॒ष्यति॑ (gamiṣyáti), ग॒मि॒ष्यते॑ (gamiṣyáte)",
+     "formas": [
+      {
+       "dev": "ग॒मि॒ष्यति॑",
+       "leitura": "gamiṣyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यतः॑",
+       "leitura": "gamiṣyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यन्ति॑",
+       "leitura": "gamiṣyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यते॑",
+       "leitura": "gamiṣyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्येते॑",
+       "leitura": "gamiṣyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यन्ते॑",
+       "leitura": "gamiṣyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यसि॑",
+       "leitura": "gamiṣyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यथः॑",
+       "leitura": "gamiṣyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यथ॑",
+       "leitura": "gamiṣyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यसे॑",
+       "leitura": "gamiṣyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्येथे॑",
+       "leitura": "gamiṣyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यध्वे॑",
+       "leitura": "gamiṣyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यामि॑",
+       "leitura": "gamiṣyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यावः॑",
+       "leitura": "gamiṣyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यामः॑",
+       "leitura": "gamiṣyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्याम॑सि",
+       "leitura": "gamiṣyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ग॒मि॒ष्ये",
+       "leitura": "gamiṣyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्याव॑हे",
+       "leitura": "gamiṣyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्याम॑हे",
+       "leitura": "gamiṣyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यत्",
+       "leitura": "gamiṣyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मि॒ष्यमा॑ण",
+       "leitura": "gamiṣyámāṇa",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Conditional: अग॑मिष्यत् (ágamiṣyat), अग॑मिष्यत (ágamiṣyata)",
+     "formas": [
+      {
+       "dev": "अग॑मिष्यत्",
+       "leitura": "ágamiṣyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यताम्",
+       "leitura": "ágamiṣyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यन्",
+       "leitura": "ágamiṣyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यत",
+       "leitura": "ágamiṣyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्येताम्",
+       "leitura": "ágamiṣyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यन्त",
+       "leitura": "ágamiṣyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यः",
+       "leitura": "ágamiṣyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यतम्",
+       "leitura": "ágamiṣyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यत",
+       "leitura": "ágamiṣyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यथाः",
+       "leitura": "ágamiṣyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्येथाम्",
+       "leitura": "ágamiṣyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यध्वम्",
+       "leitura": "ágamiṣyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यम्",
+       "leitura": "ágamiṣyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्याव",
+       "leitura": "ágamiṣyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्याम",
+       "leitura": "ágamiṣyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्ये",
+       "leitura": "ágamiṣye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यावहि",
+       "leitura": "ágamiṣyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मिष्यामहि",
+       "leitura": "ágamiṣyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of गम् (gam)"
+   ],
+   "fonte": "Wiktionary (en): गमिष्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/गमिष्यति"
   },
   "चोरयति": {
    "classe": 10,
@@ -33219,6 +33642,13 @@
        "marcas": "gerv",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "infinitive",
+      "gerund",
+      "past passive participle",
+      "past active participle",
+      "gerundive"
      ],
      "notas": null
     },
@@ -34114,6 +34544,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Later Sanskrit.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -34282,6 +34729,18 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     },
     {
@@ -34414,6 +34873,18 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
      "notas": "1Vedic."
     },
     {
@@ -34527,6 +34998,17 @@
        "marcas": "1|p|cond|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": null
     },
@@ -34654,6 +35136,17 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "1Vedic.The middle forms of the periphrastic future rarely occur."
     },
     {
@@ -34773,6 +35266,17 @@
        "marcas": "1|p|prec|mid|opt",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "optative/potential",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "1Vedic.2Uncertain.In Later Sanskrit, the precative active is very rare, and the precative middle virtually unknown."
     },
@@ -34953,6 +35457,18 @@
        "marcas": "peri|perf|mid|part",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
      ],
      "notas": null
     }
@@ -35586,6 +36102,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -35699,6 +36231,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -36339,6 +36882,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.2Rigvedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -36452,6 +37011,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -37152,6 +37722,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.2Rigvedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -37289,6 +37875,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -38209,6 +38806,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -38376,6 +38990,18 @@
        "marcas": "1|p|impf|pass|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -39002,6 +39628,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -39115,6 +39757,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -40065,6 +40718,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.2Rigvedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -40244,6 +40914,18 @@
        "marcas": "1|p|impf|pass|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "1Vedic.In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -40870,6 +41552,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -40984,6 +41682,17 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
    ],
@@ -41004,6 +41713,300 @@
    ],
    "fonte": "Wiktionary (en): दीव्यति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/दीव्यति"
+  },
+  "द्रक्ष्यति": {
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "दृश्",
+   "cabeca": [
+    "द्र॒क्ष्यति॑ • (drakṣyáti) third-singular indicative (type P, future, root दृश्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: द्र॒क्ष्यति॑ (drakṣyáti), द्र॒क्ष्यते॑ (drakṣyáte)",
+     "formas": [
+      {
+       "dev": "द्र॒क्ष्यति॑",
+       "leitura": "drakṣyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यतः॑",
+       "leitura": "drakṣyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यन्ति॑",
+       "leitura": "drakṣyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यते॑",
+       "leitura": "drakṣyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्येते॑",
+       "leitura": "drakṣyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यन्ते॑",
+       "leitura": "drakṣyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यसि॑",
+       "leitura": "drakṣyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यथः॑",
+       "leitura": "drakṣyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यथ॑",
+       "leitura": "drakṣyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यसे॑",
+       "leitura": "drakṣyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्येथे॑",
+       "leitura": "drakṣyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यध्वे॑",
+       "leitura": "drakṣyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यामि॑",
+       "leitura": "drakṣyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यावः॑",
+       "leitura": "drakṣyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यामः॑",
+       "leitura": "drakṣyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्याम॑सि",
+       "leitura": "drakṣyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "2"
+      },
+      {
+       "dev": "द्र॒क्ष्ये",
+       "leitura": "drakṣyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्याव॑हे",
+       "leitura": "drakṣyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्याम॑हे",
+       "leitura": "drakṣyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द्रक्ष्येत",
+       "leitura": "drakṣyeta",
+       "marcas": "3|s|fut|mid|opt",
+       "nota": "1"
+      },
+      {
+       "dev": "द्र॒क्ष्यत्",
+       "leitura": "drakṣyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "द्र॒क्ष्यमा॑ण",
+       "leitura": "drakṣyámāṇa",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "optative/potential",
+      "participles"
+     ],
+     "notas": "1Epic.2Vedic."
+    },
+    {
+     "titulo": "Conditional: अद्र॑क्ष्यत् (ádrakṣyat), अद्र॑क्ष्यत (ádrakṣyata)",
+     "formas": [
+      {
+       "dev": "अद्र॑क्ष्यत्",
+       "leitura": "ádrakṣyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यताम्",
+       "leitura": "ádrakṣyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यन्",
+       "leitura": "ádrakṣyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यत",
+       "leitura": "ádrakṣyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्येताम्",
+       "leitura": "ádrakṣyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यन्त",
+       "leitura": "ádrakṣyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यः",
+       "leitura": "ádrakṣyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यतम्",
+       "leitura": "ádrakṣyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यत",
+       "leitura": "ádrakṣyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यथाः",
+       "leitura": "ádrakṣyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्येथाम्",
+       "leitura": "ádrakṣyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यध्वम्",
+       "leitura": "ádrakṣyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यम्",
+       "leitura": "ádrakṣyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्याव",
+       "leitura": "ádrakṣyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्याम",
+       "leitura": "ádrakṣyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्ये",
+       "leitura": "ádrakṣye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यावहि",
+       "leitura": "ádrakṣyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अद्र॑क्ष्यामहि",
+       "leitura": "ádrakṣyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of दृश् (dṛś, “to see”)"
+   ],
+   "fonte": "Wiktionary (en): द्रक्ष्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/द्रक्ष्यति"
   },
   "नयति": {
    "classe": 1,
@@ -41608,6 +42611,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -41721,6 +42740,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -42335,6 +43365,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -42448,6 +43494,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -43363,6 +44420,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -43531,6 +44605,18 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     },
     {
@@ -43662,6 +44748,18 @@
        "marcas": "fut|mid|part",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
      ],
      "notas": "1Vedic."
     }
@@ -44584,6 +45682,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -44752,6 +45867,18 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
    ],
@@ -44765,6 +45892,300 @@
    ],
    "fonte": "Wiktionary (en): भवति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/भवति"
+  },
+  "भविष्यति": {
+   "classe": 1,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "भू",
+   "cabeca": [
+    "भ॒वि॒ष्यति॑ • (bhaviṣyáti) third-singular indicative (class 1, type P, future, root भू)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: भ॒वि॒ष्यति॑ (bhaviṣyáti), भ॒वि॒ष्यते॑ (bhaviṣyáte)",
+     "formas": [
+      {
+       "dev": "भ॒वि॒ष्यति॑",
+       "leitura": "bhaviṣyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यतः॑",
+       "leitura": "bhaviṣyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यन्ति॑",
+       "leitura": "bhaviṣyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यते॑",
+       "leitura": "bhaviṣyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्येते॑",
+       "leitura": "bhaviṣyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यन्ते॑",
+       "leitura": "bhaviṣyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यसि॑",
+       "leitura": "bhaviṣyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यथः॑",
+       "leitura": "bhaviṣyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यथ॑",
+       "leitura": "bhaviṣyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यसे॑",
+       "leitura": "bhaviṣyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्येथे॑",
+       "leitura": "bhaviṣyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यध्वे॑",
+       "leitura": "bhaviṣyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यामि॑",
+       "leitura": "bhaviṣyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यावः॑",
+       "leitura": "bhaviṣyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यामः॑",
+       "leitura": "bhaviṣyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्याम॑सि",
+       "leitura": "bhaviṣyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "2"
+      },
+      {
+       "dev": "भ॒वि॒ष्ये",
+       "leitura": "bhaviṣyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्याव॑हे",
+       "leitura": "bhaviṣyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्याम॑हे",
+       "leitura": "bhaviṣyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "भविष्यध्वम्",
+       "leitura": "bhaviṣyadhvam",
+       "marcas": "2|p|fut|mid|imp",
+       "nota": "1"
+      },
+      {
+       "dev": "भ॒वि॒ष्यत्",
+       "leitura": "bhaviṣyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "भ॒वि॒ष्यमा॑ण",
+       "leitura": "bhaviṣyámāṇa",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "participles"
+     ],
+     "notas": "1Uncertain.2Vedic."
+    },
+    {
+     "titulo": "Conditional: अभ॑विष्यत् (ábhaviṣyat), अभ॑विष्यत (ábhaviṣyata)",
+     "formas": [
+      {
+       "dev": "अभ॑विष्यत्",
+       "leitura": "ábhaviṣyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यताम्",
+       "leitura": "ábhaviṣyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यन्",
+       "leitura": "ábhaviṣyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यत",
+       "leitura": "ábhaviṣyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्येताम्",
+       "leitura": "ábhaviṣyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यन्त",
+       "leitura": "ábhaviṣyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यः",
+       "leitura": "ábhaviṣyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यतम्",
+       "leitura": "ábhaviṣyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यत",
+       "leitura": "ábhaviṣyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यथाः",
+       "leitura": "ábhaviṣyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्येथाम्",
+       "leitura": "ábhaviṣyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यध्वम्",
+       "leitura": "ábhaviṣyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यम्",
+       "leitura": "ábhaviṣyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्याव",
+       "leitura": "ábhaviṣyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्याम",
+       "leitura": "ábhaviṣyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्ये",
+       "leitura": "ábhaviṣye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यावहि",
+       "leitura": "ábhaviṣyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभ॑विष्यामहि",
+       "leitura": "ábhaviṣyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future active third-person singular of भू (bhū)"
+   ],
+   "fonte": "Wiktionary (en): भविष्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/भविष्यति"
   },
   "भाषते": {
    "classe": 1,
@@ -45075,6 +46496,21 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -45134,6 +46570,16 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -45454,6 +46900,21 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -45513,6 +46974,16 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -46150,6 +47621,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -46263,6 +47750,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -46582,6 +48080,21 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -46641,6 +48154,16 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -47567,6 +49090,23 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "passive",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Rigvedic.2Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -47680,6 +49220,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     },
@@ -47812,6 +49363,18 @@
        "marcas": "fut|mid|part",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
      ],
      "notas": "1Vedic."
     }
@@ -48434,6 +49997,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -48547,6 +50126,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -48875,6 +50465,21 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -48934,6 +50539,16 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -49658,6 +51273,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.2Rigvedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -49795,6 +51426,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -50498,6 +52140,22 @@
        "nota": null
       }
      ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "optative/potential",
+      "injunctive",
+      "subjunctive",
+      "participles"
+     ],
      "notas": "1Vedic.2Rigvedic.The subjunctive is only used in Vedic Sanskrit."
     },
     {
@@ -50635,6 +52293,17 @@
        "marcas": "1|p|impf|mid|ind",
        "nota": null
       }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
      ],
      "notas": "In Epic Sanskrit, the imperfect can occur without augment."
     }
@@ -50791,6 +52460,14 @@
    },
    "atmane": {
     "valor": "↑ atmanepada, lit. 'word for self'",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_inj": {
+    "valor": "The aorist system includes aorist proper (with past indicative meaning, e.g. abhūḥ 'you were') and some of the forms of the ancient injunctive (used almost exclusively with mā in prohibitions, e.g. mā bhūḥ 'don't be'). The principal distinction of the two is the presence/absence of an augment – á- prefixed to the stem.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "perdas": {
+    "valor": "Some of the features of the verbal system, however, have been lost in the classical language, compared to the older Vedic Sanskrit, and in other cases, distinctions that have existed between different tenses have been blurred in the later language. Classical Sanskrit thus does not have the subjunctive or the injunctive mood, has dropped a variety of infinitive forms, and the distinctions in meaning between the imperfect, perfect and aorist forms are barely maintained and ultimately lost.",
     "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
    }
   },

@@ -39,7 +39,7 @@
   const lista = (op) => (op.verbos || S().VERB.map((x) => x.iast)).map(Z.verbo).filter(Boolean);
   const btsTempo = (ts) => (ts.length > 1 ? `<div class="bts escolha" style="margin-top:8px">tempo ou modo: ${ts.map((t) => `<button class="bt peq" data-t="${t}">${Z.TEMPO[t]}</button>`).join("")}</div>` : "");
 
-  /* nome: "A tabela de um verbo: três pessoas, três números" · matéria: Sânscrito · tema: SG09 */
+  /* nome: "A tabela de um verbo: três pessoas, três números" · matéria: Sânscrito · tema: SG09, SG11 */
   SIM.saVerbTabela = (el, F, op = {}) => { const LS = lista(op), TS = op.tempos || ["pres"]; let iv = 0, t = TS[0], voz = Z.vozes(LS[0])[0], pe = "3", ni = 0, esconde = false; const vistos = new Set();
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">verbo: ${LS.map((V, i) => `<button class="bt peq" data-p="${i}">${V.iast}</button>`).join("")}</div>${btsTempo(TS)}<div class="bts escolha" style="margin-top:8px">voz: ${["act", "mid"].map((x) => `<button class="bt peq" data-z="${x}">${Z.VOZ[x]}</button>`).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-v="esc" aria-pressed="false">esconder e lembrar</button></div>`);
     const est = () => { const V = LS[iv], fs = Z.vf(V, t, voz, pe, ni); return { verbo: V.iast, t, voz, pe, ni, formas: fs.map((f) => f.iast), variantes: V.t[t][voz][pe][ni].filter((f) => f.ved).map((f) => f.iast), natural: Z.vozes(V).includes(voz), esconde, iguais: Z.verbAnalisa(fs[0].iast, [V], [t], [voz]).filter((a) => !(a.pe === pe && a.ni === ni)).map((a) => a.pe + a.ni) }; };
@@ -55,7 +55,7 @@
     el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ verbo: +b.dataset.p }))); el.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => poe({ t: b.dataset.t }))); el.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => poe({ voz: b.dataset.z }))); q("[data-v=esc]").addEventListener("click", () => poe({ esconde: !esconde }));
     SIM.saVerbTabela._ult = { poe, est }; vistos.add(pe + ni); desenha(); };
 
-  /* nome: "Tema + terminação: monte a forma do verbo" · matéria: Sânscrito · tema: SG09 */
+  /* nome: "Tema + terminação: monte a forma do verbo" · matéria: Sânscrito · tema: SG09, SG11 */
   SIM.saVerbMonta = (el, F, op = {}) => { const LS = lista(op).filter(Z.tematico), TS = op.tempos || ["pres"]; let iv = Math.max(0, LS.findIndex((V) => V.iast === (op.inicio || "gacchati"))), t = TS[0], pe = "1", ni = 0;
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">verbo: ${LS.map((V, i) => `<button class="bt peq" data-p="${i}">${V.iast}</button>`).join("")}</div>${btsTempo(TS)}<div class="bts escolha" style="margin-top:8px">pessoa: ${Z.PES.map((p) => `<button class="bt peq" data-e="${p}">${Z.PESN[p]}</button>`).join("")}</div><div class="bts escolha" style="margin-top:8px">número: ${Z.NUM.map((n, i) => `<button class="bt peq" data-n="${i}">${n[1]}</button>`).join("")}</div>`);
     const est = () => { const V = LS[iv], voz = Z.vozes(V)[0], res = Z.conjRegra(V, t, voz, pe, ni), dic = Z.vf(V, t, voz, pe, ni).map((f) => f.iast), pl = Z.placarConj(TS, { verbos: LS.map((x) => x.iast) }); return { verbo: V.iast, t, voz, pe, ni, tema: Z.temaPres(V), term: Z.termModelo(t, voz, pe, ni), res, dic, bate: dic.includes(res), placar: pl.ok + "/" + pl.n, modelo: S().MODELO_WP[t][voz][pe][ni] }; };
@@ -69,7 +69,7 @@
     el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ verbo: +b.dataset.p }))); el.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => poe({ t: b.dataset.t }))); el.querySelectorAll("[data-e]").forEach((b) => b.addEventListener("click", () => poe({ pe: b.dataset.e }))); el.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => poe({ ni: +b.dataset.n })));
     SIM.saVerbMonta._ult = { poe, est }; desenha(); };
 
-  /* nome: "Que pessoa e que número? Reconheça a forma" · matéria: Sânscrito · tema: SG09 */
+  /* nome: "Que pessoa e que número? Reconheça a forma" · matéria: Sânscrito · tema: SG09, SG11 */
   SIM.saVerbQue = (el, F, op = {}) => { const LS = lista(op), TS = op.tempos || ["pres"]; let rnd = Math.random, atual = null, selP = null, selN = null, certas = 0, total = 0, feito = false;
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">pessoa: ${Z.PES.map((p) => `<button class="bt peq" data-e="${p}" aria-pressed="false">${Z.PESN[p]}</button>`).join("")}</div><div class="bts escolha" style="margin-top:8px">número: ${Z.NUM.map((n, i) => `<button class="bt peq" data-n="${i}" aria-pressed="false">${n[1]}</button>`).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt" data-v="ok">conferir</button><button class="bt peq" data-v="prox">outra forma</button></div>`);
     const nova = () => { const V = LS[Math.floor(rnd() * LS.length)], cs = Z.verbCelulas(V, TS), c = cs[Math.floor(rnd() * cs.length)], f = c.formas[Math.floor(rnd() * c.formas.length)]; atual = { V, c, f, certos: Z.verbAnalisa(f.iast, [V], TS, Z.vozes(V)) }; selP = selN = null; feito = false; desenha(); };
@@ -82,7 +82,7 @@
     el.querySelectorAll("[data-e]").forEach((b) => b.addEventListener("click", () => { if (!feito) { selP = b.dataset.e; desenha(); } })); el.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => { if (!feito) { selN = +b.dataset.n; desenha(); } })); q("[data-v=ok]").addEventListener("click", confere); q("[data-v=prox]").addEventListener("click", nova);
     SIM.saVerbQue._ult = { est, nova, confere, poe: (o) => { if (o.pe !== undefined) selP = String(o.pe); if (o.ni !== undefined) selN = o.ni; desenha(); }, semente: (n) => { rnd = rng(n); certas = 0; total = 0; nova(); } }; nova(); };
 
-  /* nome: "Escreva a forma do verbo" · matéria: Sânscrito · tema: SG09 */
+  /* nome: "Escreva a forma do verbo" · matéria: Sânscrito · tema: SG09, SG11 */
   SIM.saVerbEscreve = (el, F, op = {}) => { const LS = lista(op), TS = op.tempos || ["pres"]; let rnd = Math.random, at = null, certas = 0, total = 0, feito = false;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0"><input data-v="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a forma, em letras latinas" style="font:600 20px var(--f-text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:280px"><button class="bt" data-v="ok">conferir</button><button class="bt peq" data-v="prox">outra</button></div><div data-v="tec" style="display:flex;justify-content:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); Z.teclado(inp, q("[data-v=tec]"));
@@ -94,7 +94,7 @@
     q("[data-v=ok]").addEventListener("click", confere); q("[data-v=prox]").addEventListener("click", nova); inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") confere(); });
     SIM.saVerbEscreve._ult = { est, nova, confere, poe: (o) => { if (o.verbo !== undefined) { const V = Z.verbo(o.verbo); at = monta(V, o.t || TS[0], o.voz || Z.vozes(V)[0], String(o.pe || "3"), o.ni || 0); feito = false; inp.value = ""; } if (o.texto !== undefined) inp.value = o.texto; desenha(); }, semente: (n) => { rnd = rng(n); certas = 0; total = 0; nova(); } }; nova(); };
 
-  /* nome: "Sujeito e verbo: quem faz a ação?" · matéria: Sânscrito · tema: SG09 */
+  /* nome: "Sujeito e verbo: quem faz a ação?" · matéria: Sânscrito · tema: SG09, SG11 */
   SIM.saVerbSujeito = (el, F, op = {}) => { const LS = lista(op), TS = op.tempos || ["pres"]; let rnd = Math.random, at = null, certas = 0, total = 0, feito = false, esc = -1;
     const q = base(el, `<div class="bts"><button class="bt peq" data-v="prox">outro par</button></div>`);
     const emb = (a) => a.map((v) => [rnd(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);

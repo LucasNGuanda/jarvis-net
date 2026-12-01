@@ -53,7 +53,7 @@ window.CATALOGO.push(
     ["SG08","Pronomes",[],true],
     ["SG09","Verbos: presente e as dez classes",[],true],
     ["SG10","Passado e futuro",[]],
-    ["SG11","Imperativo e optativo",[]],
+    ["SG11","Imperativo e optativo",[],true],
     ["SG12","Particípios",[]],
     ["SG13","Compostos (samāsa): tatpuruṣa, bahuvrīhi, dvandva",[]],
     ["SG14","Numerais e indeclináveis",[]],
