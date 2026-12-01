@@ -63,7 +63,7 @@
   const descr = (o) => `${o.classe === "tema" ? "tema de" : o.classe} <i>${o.lema}</i>${o.pt ? ` (${o.pt})` : ""}: ${o.casa}`;
   Z.descrLeitura = descr;
 
-  /* nome: "O leitor: um verso, palavra por palavra" · matéria: Sânscrito · tema: SL01, SL02, SL03 */
+  /* nome: "O leitor: um verso, palavra por palavra" · matéria: Sânscrito · tema: SL01, SL02, SL03, SL04 */
   SIM.saLeitorVerso = (el, F, op = {}) => { const VS = op.versos || []; let iv = 0, it = -1;
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">verso: ${VS.map((v, i) => `<button class="bt peq" data-p="${i}">${v.ref}</button>`).join("")}</div>`);
     const flat = (v) => Z.leVerso(v.iast).flat();
