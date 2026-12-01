@@ -68,4 +68,71 @@ def _ciii01():
     okk("CIII01 chefão (b): o comprimento de (t; t²), t de 0 a 2, é o mesmo com t = u² (u de 0 a √2)", perto(poligonal(lambda t: (t, t * t), 0, 2), poligonal(lambda u: (u * u, u ** 4), 0, sqrt(2)), 1e-6))
 _ciii01()
 
+# ---------- CIII02 ----------
+def _ciii02():
+    # grade cartesiana de ponto médio: a região é dada só pela desigualdade
+    def cart(f, cond, L, n=500):
+        h = 2 * L / n; s = 0.0
+        for i in range(n):
+            x = -L + (i + 0.5) * h
+            for j in range(n):
+                y = -L + (j + 0.5) * h
+                if cond(x, y): s += f(x, y)
+        return s * h * h
+    def cart3(f, cond, L, n=90):
+        h = 2 * L / n; s = 0.0
+        for i in range(n):
+            x = -L + (i + 0.5) * h
+            for j in range(n):
+                y = -L + (j + 0.5) * h
+                for k in range(n):
+                    z = -L + (k + 0.5) * h
+                    if cond(x, y, z): s += f(x, y, z)
+        return s * h ** 3
+    okk("CIII02 Teorema 1: células de abertura 0,5 rad: de 3 a 4 mede 1,75 = 3,5·1·0,5; de 1 a 2 mede 0,75 = 1,5·1·0,5", perto(0.5 * 16 / 2 - 0.5 * 9 / 2, 1.75) and perto(3.5 * 0.5, 1.75) and perto(0.5 * 4 / 2 - 0.5 / 2, 0.75) and perto(1.5 * 0.5, 0.75))
+    for Rg in [1, 2, 3, 4]:
+        okk(f"CIII02 integral de x² + y² no disco de raio {Rg}: {Rg ** 4 / 2}π (grade cartesiana)", abs(cart(lambda x, y: x * x + y * y, lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - Rg ** 4 / 2 * pi) < 0.01 * Rg ** 4 / 2 * pi)
+        okk(f"CIII02 integral de (x² + y²)² no disco de raio {Rg}: {Rg ** 6 / 3:.4f}π", abs(cart(lambda x, y: (x * x + y * y) ** 2, lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - Rg ** 6 / 3 * pi) < 0.012 * Rg ** 6 / 3 * pi)
+    for Rg in [3, 6, 9]:
+        okk(f"CIII02 integral de √(x² + y²) no disco de raio {Rg}: {2 * Rg ** 3 // 3}π", abs(cart(lambda x, y: sqrt(x * x + y * y), lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - 2 * Rg ** 3 / 3 * pi) < 0.01 * 2 * Rg ** 3 / 3 * pi)
+        okk(f"CIII02 integral de y no semidisco de raio {Rg}: {2 * Rg ** 3 // 3}; baricentro em 4R/(3π)", abs(cart(lambda x, y: y, lambda x, y: x * x + y * y <= Rg * Rg and y >= 0, Rg + 0.1) - 2 * Rg ** 3 / 3) < 0.01 * 2 * Rg ** 3 / 3 and perto((2 * Rg ** 3 / 3) / (pi * Rg * Rg / 2), 4 * Rg / (3 * pi)))
+    for r1, r2 in [(1, 4), (2, 3), (1, 2), (3, 7)]:
+        okk(f"CIII02 integral de 1/√(x² + y²) na coroa de {r1} a {r2}: {2 * (r2 - r1)}π", abs(cart(lambda x, y: 1 / sqrt(x * x + y * y), lambda x, y: r1 * r1 <= x * x + y * y <= r2 * r2, r2 + 0.1) - 2 * (r2 - r1) * pi) < 0.01 * 2 * (r2 - r1) * pi)
+    for r1, r2, n0, d0 in [(1, 3, 1, 2), (0, 2, 1, 3), (2, 5, 2, 3), (1, 4, 1, 4), (0, 3, 1, 1)]:
+        ang = n0 / d0 * pi; k = n0 / d0 * (r2 * r2 - r1 * r1) / 2
+        def dentro(x, y):
+            t = atan2(y, x)
+            if t < 0: t += 2 * pi
+            return r1 * r1 <= x * x + y * y <= r2 * r2 and t <= ang
+        okk(f"CIII02 área do setor de coroa de {r1} a {r2}, abertura {n0}π/{d0}: {k:.4f}π", abs(cart(lambda x, y: 1, dentro, r2 + 0.1) - k * pi) < 0.012 * k * pi)
+    for a, b in [(3, 2), (4, 3), (5, 2), (4, 1), (7, 6)]:
+        okk(f"CIII02 área da elipse de semieixos {a} e {b}: {a * b}π", abs(cart(lambda x, y: 1, lambda x, y: x * x / (a * a) + y * y / (b * b) <= 1, max(a, b) + 0.1) - a * b * pi) < 0.01 * a * b * pi)
+    # jacobiano linear: área da imagem do quadrado unitário (fórmula dos cadarços)
+    def cad(ps): return abs(sum(ps[i][0] * ps[(i + 1) % len(ps)][1] - ps[(i + 1) % len(ps)][0] * ps[i][1] for i in range(len(ps)))) / 2
+    for a, b, c, d in [(2, 1, 1, 3), (3, -2, 2, 4), (-3, 2, 4, 2), (2, 0, -3, 4), (4, 3, 2, -2)]:
+        im = [(a * u + b * v, c * u + d * v) for u, v in [(0, 0), (1, 0), (1, 1), (0, 1)]]
+        okk(f"CIII02 jacobiano de x = {a}u + {b}v, y = {c}u + {d}v: |{a * d - b * c}| = área da imagem do quadrado unitário", perto(cad(im), abs(a * d - b * c)))
+    okk("CIII02 Teorema 2: o quadrado unitário vai em (0;0), (2;1), (3;4), (1;3), de área 5", [(2 * u + v, u + 3 * v) for u, v in [(0, 0), (1, 0), (1, 1), (0, 1)]] == [(0, 0), (2, 1), (3, 4), (1, 3)] and perto(cad([(0, 0), (2, 1), (3, 4), (1, 3)]), 5))
+    # jacobiano das polares por diferenças finitas
+    for r, t in [(1, 0.3), (2.5, 1.2), (4, 5)]:
+        h = 1e-6; xr = (cos(t) * (r + h) - cos(t) * (r - h)) / (2 * h); yr = (sin(t) * (r + h) - sin(t) * (r - h)) / (2 * h); xt = r * (cos(t + h) - cos(t - h)) / (2 * h); yt = r * (sin(t + h) - sin(t - h)) / (2 * h)
+        okk(f"CIII02 jacobiano das polares em r = {r}, θ = {t}: {r} (derivadas por diferenças)", perto(xr * yt - xt * yr, r, 1e-6))
+    for Rg in [1, 2, 3]:
+        okk(f"CIII02 volume sob z = {Rg * Rg} − x² − y²: {Rg ** 4 / 2}π (grade)", abs(cart(lambda x, y: Rg * Rg - x * x - y * y, lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - Rg ** 4 / 2 * pi) < 0.01 * Rg ** 4 / 2 * pi)
+        okk(f"CIII02 volume da esfera de raio {Rg}: {4 * Rg ** 3 / 3:.4f}π (grade 3D) e massa com densidade ρ: {Rg ** 4}π", abs(cart3(lambda x, y, z: 1, lambda x, y, z: x * x + y * y + z * z <= Rg * Rg, Rg + 0.05) - 4 * Rg ** 3 / 3 * pi) < 0.02 * 4 * Rg ** 3 / 3 * pi and abs(cart3(lambda x, y, z: sqrt(x * x + y * y + z * z), lambda x, y, z: x * x + y * y + z * z <= Rg * Rg, Rg + 0.05) - Rg ** 4 * pi) < 0.02 * Rg ** 4 * pi)
+    for fg, fat in [(60, 1 / 3), (90, 2 / 3), (120, 1)]:
+        Rg = 3; c0 = cos(radians(fg))
+        okk(f"CIII02 bola de raio 3 dentro do cone φ ≤ {fg}°: {fat * 27:.0f}π (grade 3D, condição z ≥ ρ cos φ0)", abs(cart3(lambda x, y, z: 1, lambda x, y, z: x * x + y * y + z * z <= 9 and z >= c0 * sqrt(x * x + y * y + z * z), 3.05) - fat * 27 * pi) < 0.02 * fat * 27 * pi)
+    for Rg, h in [(2, 3), (1, 5), (3, 2)]:
+        okk(f"CIII02 integral de x² + y² no cilindro de raio {Rg} e altura {h}: {h * Rg ** 4 / 2}π", abs(h * cart(lambda x, y: x * x + y * y, lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - h * Rg ** 4 / 2 * pi) < 0.01 * h * Rg ** 4 / 2 * pi)
+    for Rg in [0.5, 1, 1.5, 2]:
+        okk(f"CIII02 integral de e^(−x²−y²) no disco de raio {Rg}: π(1 − e^(−{Rg * Rg})) = {pi * (1 - exp(-Rg * Rg)):.4f}", abs(cart(lambda x, y: exp(-x * x - y * y), lambda x, y: x * x + y * y <= Rg * Rg, Rg + 0.1) - pi * (1 - exp(-Rg * Rg))) < 0.01)
+    okk("CIII02 Teorema 4: integral de e^(−x²) de −8 a 8 = √π (Simpson)", perto(simpson(lambda x: exp(-x * x), -8, 8, 4000), sqrt(pi), 1e-9))
+    okk("CIII02 chefão (e): elipsoide de semieixos 3, 2, 1: 4π·6/3 = 8π (grade 3D)", abs(cart3(lambda x, y, z: 1, lambda x, y, z: x * x / 9 + y * y / 4 + z * z <= 1, 3.05, 120) - 8 * pi) < 0.02 * 8 * pi)
+    for ro, fi, v in [(4, 60, 2), (6, 120, -3), (10, 60, 5), (2, 180, -2), (8, 90, 0), (5, 0, 5)]:
+        okk(f"CIII02 esféricas: ρ = {ro}, φ = {fi}°: z = {v}", abs(ro * cos(radians(fi)) - v) < 1e-9)
+    for r, g, q, v in [(4, 60, 0, 2), (6, 30, 1, 3), (2, 90, 1, 2), (8, 120, 0, -4), (6, 150, 1, 3), (4, 180, 0, -4), (10, 210, 1, -5), (2, 300, 0, 1), (8, 240, 0, -4), (6, 270, 1, -6)]:
+        okk(f"CIII02 polares: r = {r}, θ = {g}°: {'y' if q else 'x'} = {v}", abs(r * (sin(radians(g)) if q else cos(radians(g))) - v) < 1e-9)
+_ciii02()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
