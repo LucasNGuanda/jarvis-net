@@ -51,7 +51,7 @@ window.CATALOGO.push(
     ["SG06","Declinação dos temas em -ā e -ī (feminino)",[],true],
     ["SG07","Outros temas nominais",[],true],
     ["SG08","Pronomes",[],true],
-    ["SG09","Verbos: presente e as dez classes",[]],
+    ["SG09","Verbos: presente e as dez classes",[],true],
     ["SG10","Passado e futuro",[]],
     ["SG11","Imperativo e optativo",[]],
     ["SG12","Particípios",[]],
