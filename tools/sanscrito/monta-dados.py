@@ -83,6 +83,8 @@ frases_fonte = {
     "avagraha": acha(dev, "The avagraha (")[:330],
     "acento_vedico": acha(dev, "The pitch accent of Vedic Sanskrit is written"),
     "whitney_213_m_final": " ".join(l.strip() for l in open(os.path.join(P, "html", "ws_Whitney3.txt"), encoding="utf-8").read().split("\n") if re.match(r"^(213\. Final|a\. It remains unchanged only before a vowel or a labial mute|c\. Before a mute of any other class than labial|e\. Before r, a sibilant, or h, it becomes anus)", l.strip())),
+    "whitney_180_s": acha([l.strip().lstrip("\u200b").strip() for l in open(os.path.join(P, "html", "ws_Whitney3.txt"), encoding="utf-8").read().split("\n")], "180. The dental sibilant"),
+    "whitney_189_n": acha([l.strip().lstrip("\u200b").strip() for l in open(os.path.join(P, "html", "ws_Whitney3.txt"), encoding="utf-8").read().split("\n")], "189. The dental nasal"),
     "ipa_chave": acha(ipa, "| | This is the pronunciation key for IPA transcriptions of Sanskrit")[:300],
 }
 # ---- conjuntos: os exemplos que a fonte escreve (devanágari seguido da leitura), tirados das frases de regra ----

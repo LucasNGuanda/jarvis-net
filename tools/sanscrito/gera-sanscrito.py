@@ -377,8 +377,27 @@ for x in D["casos"]["funcoes"]:
 DC_PT = [
  ("देव", "Masculine a-stem", "god", "deus"), ("धर्म", "Masculine a-stem", "law", "lei, dever, virtude (dharma)"), ("पुत्र", "Masculine a-stem", "son", "filho"), ("लोक", "Masculine a-stem", "world", "mundo"),
  ("योग", "Masculine a-stem", "yoga", "junção, atrelagem (ioga)"), ("वेद", "Masculine a-stem", "knowledge", "conhecimento sagrado (Veda)"), ("हस्त", "Masculine a-stem", "hand", "mão"), ("रथ", "Masculine a-stem", "chariot", "carro de guerra"),
+ ("अश्व", "Masculine a-stem", "horse", "cavalo"), ("गुण", "Masculine a-stem", "string", "fio, cordão"),
  ("फल", "Neuter a-stem", "fruit", "fruto"), ("जल", "Neuter a-stem", "water", "água"), ("बल", "Neuter a-stem", "strength", "força"),
+ ("सेना", "Feminine ā-stem", "army", "exército"), ("कन्या", "Feminine ā-stem", "maiden", "moça"), ("छाया", "Feminine ā-stem", "shadow", "sombra"), ("टीका", "Feminine ā-stem", "commentary", "comentário (de um texto)"),
+ ("नदी", "Feminine ī-stem", "river", "rio"), ("देवी", "Feminine ī-stem", "goddess", "deusa"),
+ ("अग्नि", "Masculine i-stem", "fire", "fogo (e o deus Agni)"), ("ऋषि", "Masculine i-stem", "sage", "sábio vidente (rishi)"),
+ ("मति", "Feminine i-stem", "thought", "pensamento, intenção"), ("भक्ति", "Feminine i-stem", "partition", "partilha"), ("शान्ति", "Feminine i-stem", "peace", "paz"), ("ओषधि", "Feminine i-stem", "herb", "erva, planta medicinal"),
+ ("वारि", "Neuter i-stem", "water", "água"),
+ ("गुरु", "Masculine u-stem", "heavy", "pesado (como substantivo: mestre)"), ("धेनु", "Feminine u-stem", "cow", "vaca"), ("मधु", "Neuter u-stem", "honey", "mel"),
+ ("पितृ", "Masculine ṛ-stem", "father", "pai"), ("मातृ", "Feminine ṛ-stem", "mother", "mãe"),
+ ("राजन्", "Masculine an-stem", "king", "rei"), ("आत्मन्", "Masculine an-stem", "soul", "alma, o si mesmo"), ("कर्मन्", "Neuter an-stem", "action", "ação, ato (karma)"), ("नामन्", "Neuter an-stem", "name", "nome"),
+ ("मनस्", "Neuter as-stem", "mind", "mente"), ("तपस्", "Neuter as-stem", "heat", "calor; ascese"), ("नमस्", "Neuter as-stem", "homage", "reverência, saudação"),
+ ("वाच्", "Feminine root-stem", "speech", "fala, voz"), ("भगवत्", "Masculine vat-stem", "venerable", "venerável, afortunado"),
 ]
+# marcas de variante das tabelas do dicionário (o índice ao lado da forma) → rótulo em português
+MARCA_PT = {"Vedic": "védico", "Brāhmaṇas": "nos Brāhmaṇas", "Rigvedic": "no Rigveda", "Rare": "raro", "Epic": "épico", "Taittiriya Samhita": "na Taittirīya Saṃhitā"}
+def le_notas(t):
+    out = {}
+    for m in re.finditer(r"(\d)([^0-9]+)", t or ""):
+        chave = m.group(2).strip().rstrip(".").split(".")[0].strip()
+        out[m.group(1)] = MARCA_PT.get(chave, "variante")
+    return out
 GEN = {"Masculine": "m", "Feminine": "f", "Neuter": "n"}
 VED = "॒॑᳚"
 DECL = []
@@ -390,7 +409,7 @@ for w, tit, chave, pt in DC_PT:
     if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"declinação: {w}: '{chave}' não está nas definições da fonte")
     t = tb[0]
     if t["colunas"] != ["singular", "dual", "plural"]: erros.append(f"declinação: {w}: colunas inesperadas {t['colunas']}")
-    if t["notas"] and not re.match(r"^1Vedic\.?$", t["notas"]): erros.append(f"declinação: {w}: nota que não sei ler: {t['notas']}")
+    marcas = le_notas(t["notas"])
     casos = {}
     for cid in CASO_ID.values():
         linha = t["casos"].get(cid)
@@ -403,8 +422,11 @@ for w, tit, chave, pt in DC_PT:
                 med_tot += 1
                 if iast(d) == lido: med_ok += 1
                 else: erros.append(f"declinação: {w} {cid}: regra {iast(d)}, fonte {lido}")
-                fs.append({"d": d, "iast": lido, "ved": f["nota"] == "1"} if f["nota"] else {"d": d, "iast": lido})
-            if not [x for x in fs if not x.get("ved")]: erros.append(f"declinação: {w} {cid}: só há forma védica")
+                if f["nota"] and f["nota"] not in marcas: erros.append(f"declinação: {w} {cid}: forma com índice {f['nota']} sem nota na tabela")
+                fs.append({"d": d, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d, "iast": lido})
+            if not [x for x in fs if not x.get("ved")]:
+                # casa em que o dicionário só dá formas marcadas: ficam todas como comuns, com a nota
+                for x in fs: x.pop("ved", None)
             cols.append(fs)
         casos[cid] = cols
     m = re.match(r"^(Masculine|Feminine|Neuter) (.+?)-stem", tit)
