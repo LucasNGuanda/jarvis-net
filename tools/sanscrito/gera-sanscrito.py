@@ -857,12 +857,75 @@ for l in _I.get("interj", []):
     INDECL["interj"].append({"en": a_, "pt": INT_PT[a_], "palavras": [x.strip() for x in b_.replace(" etc", "").split(",") if x.strip() and x.strip() != "etc"]})
 if [len(INDECL[k]) for k in ("classes", "part", "conj", "interj", "misc")] != [6, 3, 10, 6, 10]: erros.append(f"indeclináveis: listas inesperadas { {k: len(v) for k, v in INDECL.items()} }")
 NI_NOTAS = {**{"num_" + k: v["valor"] for k, v in _N.get("frases", {}).items()}, **{"ind_" + k: v["valor"] for k, v in _I.get("frases", {}).items()}}
+# ---- métrica (SG15): Wikipedia "Shloka" e "Sanskrit prosody". O escansor (regra da fonte: leve só se a vogal é breve e vem no máximo uma consoante antes
+# da vogal seguinte; anusvāra e visarga pesam; vogal longa pesa) é MEDIDO contra a escansão que a fonte marca nos dois versos de exemplo.
+_M = D.get("metrica", {})
+MV_LONGAS = ["ai", "au", "ā", "ī", "ū", "ṝ", "e", "o"]; MV_BREVES = ["a", "i", "u", "ṛ", "ḷ"]; MC2 = ["kh", "gh", "ch", "jh", "ṭh", "ḍh", "th", "dh", "ph", "bh"]
+def m_sons(t):
+    t = sem_acento(t).lower(); out = []; i = 0
+    while i < len(t):
+        x = next((v for v in MV_LONGAS + MC2 if t.startswith(v, i)), None) or t[i]; i += len(x)
+        if x.isalpha(): out.append(x)
+    return out
+def m_vogal(x): return x in MV_LONGAS or x in MV_BREVES
+def m_escande(texto, seguinte=""):
+    s = m_sons(texto); n0 = len(s); s2 = s + m_sons(seguinte); out = []
+    for i in range(n0):
+        if not m_vogal(s[i]): continue
+        j = i + 1; cons = []
+        while j < len(s2) and not m_vogal(s2[j]): cons.append(s2[j]); j += 1
+        tem_prox = j < len(s2)
+        if s[i] in MV_LONGAS: out.append("H")
+        elif cons and cons[0] in ("ṃ", "ḥ"): out.append("H")
+        elif tem_prox and len(cons) >= 2: out.append("H")
+        else: out.append("L")
+    return out
+def m_padas(linha):
+    """parte uma linha de 16 sílabas em dois pādas de 8, sem cortar no meio de uma palavra escrita (o corte cai num espaço ou num hífen)"""
+    limpo = re.sub(r"[/|]+", "", linha).strip(); peds = re.split(r"(?<=[ -])", limpo); a = ""
+    for k, ped in enumerate(peds):
+        if len(m_escande(a + ped)) > 8: break
+        a += ped
+        if len(m_escande(a)) == 8: return [a.strip(), "".join(peds[k + 1:]).strip()]
+    return [limpo]
+VS_PT = {"Bhagavad Gita I.1": "(Dhṛtarāṣṭra disse:) No lugar da retidão, em Kurukṣetra, reunidos e desejosos de batalha, os meus filhos e os filhos de Pāṇḍu, que fizeram eles, Sañjaya?",
+         "Bāṇabhaṭṭa, Harṣacarita (abertura)": "Louvor a Śambhu, embelezado pela lua que, como um leque de cauda de iaque, toca a sua cabeça elevada; ele que é como o pilar de fundação de uma cidade que é o universo."}
+METRO = {"versos": [], "ganas": [], "metros": [], "gita": [k for k, v in FRASES.items() if "Bhagavad" in (v.get("ref") or "")] if isinstance(FRASES, dict) else []}
+mt_ok = mt_tot = 0; mt_dif = []
+for v in _M.get("versos", []):
+    padas = []
+    for l in v["texto"]:
+        l2 = sem_acento(l)
+        padas += m_padas(l2) if len(m_escande(l2)) > 8 else [re.sub(r"[/|]+", "", l2).strip()]
+    marcas = [("H" if ch == "–" else "L") for l in v["marcas"] for ch in l if ch in "–u"]
+    if len(padas) != 4 or len(marcas) != 32: erros.append(f"métrica: {v['ref']}: esperava 4 pādas e 32 marcas, achei {len(padas)} e {len(marcas)}"); continue
+    if v["ref"] not in VS_PT: erros.append(f"métrica: falta a tradução de {v['ref']}"); continue
+    for k in range(4):
+        esc = m_escande(padas[k], padas[k + 1] if k % 2 == 0 else "")
+        if len(esc) != 8: erros.append(f"métrica: {v['ref']}: o pāda {k + 1} ({padas[k]}) tem {len(esc)} sílabas pelo escansor")
+        for i_, (a_, b_) in enumerate(zip(esc, marcas[8 * k:8 * k + 8])):
+            mt_tot += 1
+            if a_ == b_: mt_ok += 1
+            else: mt_dif.append(f"{v['ref']} pāda {k + 1}, sílaba {i_ + 1}: escansor {a_}, fonte {b_}")
+    METRO["versos"].append({"ref": v["ref"], "padas": padas, "marcas": ["".join(marcas[8 * k:8 * k + 8]) for k in range(4)], "en": " ".join(x.strip('"') for x in v["en"]), "pt": VS_PT[v["ref"]]})
+METRO["medida"] = {"ok": mt_ok, "total": mt_tot, "dif": mt_dif}
+for x in _M.get("ganas", []):
+    m = re.match(r"^(\S+)-gaṇa: (\S+) = ([LH])-([LH])-([LH])$", x["valor"]); sil = m.group(2).split("-")
+    if "".join(m_escande(" ".join(s_ + "k" if False else s_ for s_ in sil) + " ka")[:3]) != m.group(3) + m.group(4) + m.group(5): erros.append(f"métrica: o gaṇa {m.group(1)} não escande como a fonte diz")
+    METRO["ganas"].append({"nome": m.group(1), "sil": sil, "padrao": m.group(3) + m.group(4) + m.group(5)})
+if len(METRO["ganas"]) != 8 or len(set(g["padrao"] for g in METRO["ganas"])) != 8: erros.append("métrica: esperava os 8 gaṇas, todos diferentes")
+for x in _M.get("metros", []):
+    c = [y.strip() for y in x["valor"].strip("|").split("|")]; m = re.match(r"^(\d+) syllables;(.*)$", c[1])
+    est = m.group(2).replace("syllables", "sílabas").replace("verses", "versos").replace("verse", "verso").replace(" of ", " de ").replace(";", "; ")
+    METRO["metros"].append({"nome": c[0], "total": int(m.group(1)), "est": est, "estEn": c[1], "grade": c[2]})
+if len(METRO["metros"]) != 7: erros.append("métrica: esperava 7 metros na tabela da fonte")
+MT_NOTAS = {"mt_" + k: v["valor"] for k, v in _M.get("frases", {}).items()}
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "NUM": NUM, "INDECL": INDECL, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
-         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS, **NI_NOTAS},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "PP": PP, "COMP": COMP, "NUM": NUM, "INDECL": INDECL, "METRO": METRO, "FR_PART": FR_PART, "NAOFIN": NAOFIN, "PART_CRUZ": len(cz_part), "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC, **CP_NOTAS, **NI_NOTAS, **MT_NOTAS},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
@@ -878,6 +941,7 @@ print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", 
 print(f"particípios passados: {len(PP)} ({', '.join(x['iast'] + ' < ' + x['raiz']['iast'] for x in PP)}); ainda não baixados: {' '.join(pp_faltam) or 'nenhum'}; sem ligação com a raiz na fonte: {pp_sem}; cruzamentos com a Wikipedia: {len(cz_part)}; frases: {[(x['forma'], x.get('pp')) for x in FR_PART]}")
 print(f"compostos: {sum(len(t['exemplos']) for t in COMP['tipos'])} exemplos em {len(COMP['tipos'])} tipos; pares de acento: {len(COMP['pares'])}; aluk conferido no banco: {cp_conf}")
 print(f"numerais: dicionário {[(x['iast'], list(x['gens']), x['cols']) for x in NUM['dic']]}; sem tabela: {num_sem}; tri e catur, Wikipedia contra o dicionário: {tc_ok} de {tc_tot} {tc_dif[:6]}")
+print(f"métrica: {len(METRO['versos'])} versos com escansão da fonte; escansor contra a fonte: {mt_ok} de {mt_tot} sílabas {mt_dif[:6]}; gaṇas {len(METRO['ganas'])}; metros {len(METRO['metros'])}; versos da Gita no banco: {METRO['gita']}")
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")

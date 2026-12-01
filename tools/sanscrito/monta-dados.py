@@ -356,6 +356,33 @@ if os.path.exists(arq_gr):
     indecl["conj"] = _bloco("The following is an enumeration of the main types", r"^\S.* – ")
     indecl["interj"] = _bloco("The main ones in Sanskrit expressing", r"^[A-Z].*: ")
     indecl["misc"] = _bloco("A few nouns have only one inflection", r"^[a-zāīūṛṃḥśṣṇñṅ]+$", 20)
+# ---- métrica (SG15): Wikipedia (en), "Shloka" (o verso, as duas regras fixas, dois versos com a escansão) e "Sanskrit prosody" (sílaba leve e pesada, gaṇas, metros) ----
+U_SH = "https://en.wikipedia.org/wiki/Shloka"; U_PR = "https://en.wikipedia.org/wiki/Sanskrit_prosody"
+metrica = {"frases": {}, "versos": [], "ganas": [], "metros": [], "pes": []}
+arq_sh = os.path.join(P, "html", "wp_Shloka.txt"); arq_pr = os.path.join(P, "html", "wp_Sanskrit_prosody.txt")
+if os.path.exists(arq_sh):
+    sh = [l.strip() for l in open(arq_sh, encoding="utf-8").read().split("\n")]
+    for chave, comeco in (("def", "Shloka or śloka (Sanskrit"), ("forma", "In its usual form it consists of four pādas"), ("uso", "The śloka is the basis for Indian epic poetry"), ("vedico", "The anuṣṭubh is found in Vedic texts"), ("valmiki", "The traditional view is that this form of verse"), ("pathya", "Each 16-syllable hemistich"),
+                          ("regras", "Two rules that always apply are"), ("regra1", "1. In both pādas"), ("regra2", "2. In the second pāda"), ("freq", "The pathyā and vipulā half-verses are arranged"), ("iambo", "Noteworthy is the avoidance of an iambic cadence"), ("recita", "When a śloka is recited"), ("ex1", "A typical śloka is the following"), ("ex2", "From the period of high classical Sanskrit literature")):
+        try: metrica["frases"][chave] = {"valor": acha(sh, comeco)[:900], "url": U_SH}
+        except Exception: pass
+    def _verso(comeco, nt_, nm_, ne_):
+        i0 = next((i for i, l in enumerate(sh) if l.startswith(comeco)), None)
+        if i0 is None: return None
+        return {"texto": sh[i0 + 1:i0 + 1 + nt_], "marcas": sh[i0 + 1 + nt_:i0 + 1 + nt_ + nm_], "en": sh[i0 + 1 + nt_ + nm_:i0 + 1 + nt_ + nm_ + ne_], "url": U_SH}
+    for ref, comeco, a_, b_, c_ in (("Bhagavad Gita I.1", "A typical śloka is the following", 4, 4, 4), ("Bāṇabhaṭṭa, Harṣacarita (abertura)", "From the period of high classical Sanskrit literature", 2, 2, 2)):
+        v = _verso(comeco, a_, b_, c_)
+        if v: v["ref"] = ref; metrica["versos"].append(v)
+if os.path.exists(arq_pr) and os.path.getsize(arq_pr) > 5000:
+    pr = [l.strip() for l in open(arq_pr, encoding="utf-8").read().split("\n")]
+    for chave, comeco in (("tipos", "The metres found in classical Sanskrit poetry are classified"), ("silabico", "Syllabic verse (akṣaravṛtta"), ("silquant", "Syllabo-quantitative verse"), ("quant", "Quantitative verse (mātrāvṛtta"), ("pada", "Most of Sanskrit poetry is composed in verses of four lines"), ("laghu", "A syllable is laghu only if its vowel is hrasva"),
+                          ("anusvara", "A syllable with an anusvara"), ("guru", "All other syllables are guru"), ("breves", "The hrasva vowels are the short monophthongs"), ("longas", "All other vowels are dirgha"), ("final", "Gangadasa Pandita states"), ("matra", "For measurement by mātrā"), ("excecoes", "The Indian prosody treatises crafted exceptions"),
+                          ("estrofe", "A stanza (śloka) is defined in Sanskrit prosody"), ("gana", "Gaṇa (Sanskrit, \"group\") is the technical term"), ("pingala", "Pingala's method described any metre"), ("mnemonico", "The word yamātārājabhānasalagāḥ"), ("lagā", "The mnemonic also encodes"), ("grego", "Sanskrit prosody shares similarities with Greek and Latin prosody"), ("sete", "The seven major ancient Sanskrit metres are")):
+        try: metrica["frases"][chave] = {"valor": acha(pr, comeco)[:900], "url": U_PR}
+        except Exception: pass
+    metrica["ganas"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\S+-gaṇa: \S+ = [LH]-[LH]-[LH]$", l)]
+    metrica["metros"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\| (Gayatri|Ushnih|Anushtubh|Brihati|Pankti|Tristubh|Jagati) \| \d+ syllables", l)]
+    metrica["pes"] = [{"valor": l, "url": U_PR} for l in pr if re.match(r"^\| [◡–] [◡–]( [◡–])? \| ", l)]
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -379,7 +406,7 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "numerais": numerais, "indeclinaveis": indecl, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "conjugacoes": conj, "verbos": verbos_wp, "compostos": compostos, "numerais": numerais, "indeclinaveis": indecl, "metrica": metrica, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(conj), "verbos com conjugação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(":")[0] for t in d["tabelas"]) + "] " + (d["cabeca"][0] if d["cabeca"] else "?") for w, d in conj.items()))
@@ -387,6 +414,7 @@ print("Wikipedia, listas de formas não finitas:", {k: len(v) for k, v in verbos
 print("Wikipedia, compostos:", len(compostos["frases"]), "frases;", {t["id"]: len(t["exemplos"]) for t in compostos["tipos"]}, "; pares de acento:", len(compostos["bv_pares"]))
 print("Wikipedia, numerais:", {k: (len(v) if isinstance(v, (list, dict)) else v[:40]) for k, v in numerais.items() if k != "url"})
 print("Wikipedia, indeclináveis:", {k: len(v) for k, v in indecl.items() if k != "url"})
+print("Wikipedia, métrica:", {k: len(v) for k, v in metrica.items()})
 print("Wikipedia, verbos:", len(verbos_wp["frases"]), "frases,", len(verbos_wp["classes"]), "classes,", len(verbos_wp["terminacoes"]), "linhas de terminações,", {k: len(v["valor"]) for k, v in verbos_wp["modelos"].items()})
 print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))
