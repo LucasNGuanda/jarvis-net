@@ -64,7 +64,7 @@ window.CATALOGO.push(
     ["SL02","Subhāṣitas: versos de sabedoria",[],true],
     ["SL03","Bhagavad Gita: capítulo 1, versos escolhidos",[],true],
     ["SL04","Bhagavad Gita: capítulo 2",[],true],
-    ["SL05","Vocabulário filosófico",[]],
+    ["SL05","Vocabulário filosófico",[],true],
     ["SL06","Como usar um dicionário sânscrito",[]],
     ["SL07","Comparar traduções diferentes do mesmo verso",[]],
   ] },
