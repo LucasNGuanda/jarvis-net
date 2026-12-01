@@ -61,6 +61,13 @@ for w, p in D["palavras"].items():
             med_tot += 1
             if unicodedata.normalize('NFC', iast(w)) == sem_acento(t.strip()): med_ok += 1
             else: med_ruins.append(f"{w}: regra {iast(w)}, fonte {t}")
+CONJ = []
+for c in D["conjuntos"]:
+    med_tot += 1
+    if iast(c["dev"]) == c["leitura_fonte"]: med_ok += 1
+    else: med_ruins.append(f"{c['dev']}: regra {iast(c['dev'])}, fonte {c['leitura_fonte']}")
+    partes = [x for x in re.split("(?<=\u094d)", c["dev"]) if x]
+    CONJ.append({"d": c["dev"], "iast": c["leitura_fonte"], "partes": partes, "regra": {"conj_meia_forma": "meia", "conj_ra": "ra", "conj_embaixo": "embaixo", "conj_ksa_jna": "especial"}[c["regra"]]})
 # uma leitura da fonte pode ser de variante acentuada do mesmo verbete; qualquer diferença é listada e reprova
 if med_ruins: erros.append("transliterador difere da fonte: " + "; ".join(med_ruins))
 
@@ -212,7 +219,8 @@ for o in LET:
     if o["tipo"] == "vogal" and o["matra"] != "प" + {v: k for k, v in MAT.items()}.get(o["iast"], "") and o["iast"] != "a": erros.append(f"{o['d']}: sinal de vogal da fonte ({o['matra']}) difere do esperado")
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
-saida = {"LETRAS": LET, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+PALS = [o["pal"] for o in LET if "pal" in o]
+saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {k: v["valor"] for k, v in D["frases_fonte"].items()},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"

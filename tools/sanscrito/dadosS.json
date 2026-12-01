@@ -1056,6 +1056,176 @@
    }
   }
  ],
+ "conjuntos": [
+  {
+   "dev": "त्व",
+   "leitura_fonte": "tva",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "s half-pronounced), they lose that stroke. e.g. त्‌व t-va → त्व tva, ण्‌ढ ṇ-ḍha → ण्ढ ṇ"
+  },
+  {
+   "dev": "ण्ढ",
+   "leitura_fonte": "ṇḍha",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "ey lose that stroke. e.g. त्‌व t-va → त्व tva, ण्‌ढ ṇ-ḍha → ण्ढ ṇḍha, स्‌थ s-tha → स्थ s"
+  },
+  {
+   "dev": "स्थ",
+   "leitura_fonte": "stha",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "g. त्‌व t-va → त्व tva, ण्‌ढ ṇ-ḍha → ण्ढ ṇḍha, स्‌थ s-tha → स्थ stha. In Unicode, as in "
+  },
+  {
+   "dev": "श्व",
+   "leitura_fonte": "śva",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "second members to be shifted down and reduced in size. Thus श्व śva, श्न śna, श्च śca, "
+  },
+  {
+   "dev": "श्न",
+   "leitura_fonte": "śna",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "mbers to be shifted down and reduced in size. Thus श्व śva, श्न śna, श्च śca, श्ल śla, "
+  },
+  {
+   "dev": "श्च",
+   "leitura_fonte": "śca",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "be shifted down and reduced in size. Thus श्व śva, श्न śna, श्च śca, श्ल śla, श्र śra, "
+  },
+  {
+   "dev": "श्ल",
+   "leitura_fonte": "śla",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "d down and reduced in size. Thus श्व śva, श्न śna, श्च śca, श्ल śla, श्र śra, and शृ śṛ"
+  },
+  {
+   "dev": "श्र",
+   "leitura_fonte": "śra",
+   "regra": "conj_meia_forma",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "d reduced in size. Thus श्व śva, श्न śna, श्च śca, श्ल śla, श्र śra, and शृ śṛi."
+  },
+  {
+   "dev": "र्व",
+   "leitura_fonte": "rva",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "rd dash above the final character or its ā- diacritic. e.g. र्व rva, र्वा rvā, र्स्प rs"
+  },
+  {
+   "dev": "र्वा",
+   "leitura_fonte": "rvā",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "bove the final character or its ā- diacritic. e.g. र्व rva, र्वा rvā, र्स्प rspa, र्स्पा"
+  },
+  {
+   "dev": "र्स्प",
+   "leitura_fonte": "rspa",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "inal character or its ā- diacritic. e.g. र्व rva, र्वा rvā, र्स्प rspa, र्स्पा rspā. In Ma"
+  },
+  {
+   "dev": "र्स्पा",
+   "leitura_fonte": "rspā",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "er or its ā- diacritic. e.g. र्व rva, र्वा rvā, र्स्प rspa, र्स्पा rspā. In Marathi and Nep"
+  },
+  {
+   "dev": "ट्र",
+   "leitura_fonte": "ṭra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": " lines together below the character pointed downwards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra,"
+  },
+  {
+   "dev": "ठ्र",
+   "leitura_fonte": "ṭhra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "gether below the character pointed downwards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra, ढ्र ḍhra,"
+  },
+  {
+   "dev": "ड्र",
+   "leitura_fonte": "ḍra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "ow the character pointed downwards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra, ढ्र ḍhra, ड़्र ṛra"
+  },
+  {
+   "dev": "ढ्र",
+   "leitura_fonte": "ḍhra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "aracter pointed downwards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra, ढ्र ḍhra, ड़्र ṛra, छ्र chra"
+  },
+  {
+   "dev": "छ्र",
+   "leitura_fonte": "chra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "wards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra, ढ्र ḍhra, ड़्र ṛra, छ्र chra. Elsewhere, as a fi"
+  },
+  {
+   "dev": "त्र",
+   "leitura_fonte": "tra",
+   "regra": "conj_ra",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "g. क्र ग्र भ्र ब्र. त ta is shifted up to make the conjunct त्र tra."
+  },
+  {
+   "dev": "क्ष",
+   "leitura_fonte": "kṣa",
+   "partes": [
+    "क्",
+    "ष"
+   ],
+   "regra": "conj_ksa_jna",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "The conjuncts for kṣa and jña are not clearly derived from the letters making up their components. The conjunct for kṣa is क्ष (क् + ष) and for jña it is ज्ञ (ज् + ञ)."
+  },
+  {
+   "dev": "ज्ञ",
+   "leitura_fonte": "jña",
+   "partes": [
+    "ज्",
+    "ञ"
+   ],
+   "regra": "conj_ksa_jna",
+   "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants",
+   "url": "https://en.wikipedia.org/wiki/Devanagari",
+   "trecho": "The conjuncts for kṣa and jña are not clearly derived from the letters making up their components. The conjunct for kṣa is क्ष (क् + ष) and for jña it is ज्ञ (ज् + ञ)."
+  }
+ ],
  "frases_fonte": {
   "consoantes_ipa_hindi": {
    "valor": "The table below shows the consonant letters (in combination with inherent vowel a) and their arrangement. To the right of the Devanāgarī letter it shows the Latin script transliteration using International Alphabet of Sanskrit Transliteration, and the phonetic value (IPA) in Hindi.",
@@ -1083,6 +1253,42 @@
   },
   "vogal_inerente": {
    "valor": "A vowel combines with a consonant in their diacritic form. For example, the vowel ऊ (ū) combines with the consonant छ् (ch) to form the syllabic letter छू (chū), with halanta (cancel sign) removed and added vowel sign which is indicated by diacritics. The vowel अ (a) combines with the consonant छ् (ch) to form छ (cha) with halanta removed. But the diacritic series of च, छ, ज, झ (ca, cha, ja, jha, respectively) is without any added vowel sign, as the vowel अ (a) is inherent.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "abugida": {
+   "valor": "Devanagari (/ˌdeɪvəˈnɑːɡəri/ DAY-və-NAH-gə-ree; in script: देवनागरी, IAST: Devanāgarī, Sanskrit pronunciation: [deːʋɐnaːɡɐriː]) is an Indic script used in the Indian subcontinent. Also simply called Nāgarī (Sanskrit: नागरी, Nāgarī), it is a left-to-right abugida (a type of segmental writing system), based on the ancient Brāhmī script. It is one of the official scripts of India and Nepal. It was developed and in regular use by the 8th century CE. It had achieved its modern form by 1000 CE. The Devanāgarī script, com",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "shirorekha": {
+   "valor": "The orthography of this script reflects the pronunciation of the language. Unlike the Latin alphabet, the script has no concept of letter case, meaning the script is a unicameral alphabet. It is written from left to right, has a strong preference for symmetrical, rounded shapes within squared outlines, and is recognisable by a horizontal line, known as a शिरोरेखा śirorekhā, that runs along the top of full letters. In",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "conj_meia_forma": {
+   "valor": "24 out of the 36 consonants contain a vertical right stroke (य ya, न na, ग ga etc.). As first or middle fragments/members of a cluster (when letters are to be written as half-pronounced), they lose that stroke. e.g. त्‌व t-va → त्व tva, ण्‌ढ ṇ-ḍha → ण्ढ ṇḍha, स्‌थ s-tha → स्थ stha. In Unicode, as in Hindi, these consonants without their vertical stems are called \"half forms\". श śa appears as a different, simple ribbon-shaped fragment preceding व va, न na, च ca, ल la, and र ra, causing these second members to be shifted down and reduced in size. Thus श्व śva, श्न śna, श्च śca, श्ल śla, श्र śra, and शृ śṛi.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "conj_ra": {
+   "valor": "र ra as a first member takes the form of a curved upward dash above the final character or its ā- diacritic. e.g. र्व rva, र्वा rvā, र्स्प rspa, र्स्पा rspā. In Marathi and Nepali, र ra as a first member of a conjunct also takes on an eyelash form when in front of glides and semivowels. e.g. र्‍य rya, र्‍व rva. As a final member with ट ṭa, ठ ṭha, ड ḍa, ढ ḍha, ड़ ṛa, छ cha, it is two lines together below the character pointed downwards. Thus ट्र ṭra, ठ्र ṭhra, ड्र ḍra, ढ्र ḍhra, ड़्र ṛra, छ्र chra. Elsewhere, as a final member, it is a diagonal stroke extending leftwards and down. e.g. क्र ग्र भ्र ब्र. त ta is shifted up to make the conjunct त्र tra.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "conj_embaixo": {
+   "valor": "As first members, remaining characters lacking vertical strokes such as द da and ह ha may have their second member, reduced in size and lacking its horizontal stroke, placed underneath. क ka, छ cha, and फ pha shorten their right hooks and join them directly to the following member.",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "conj_ksa_jna": {
+   "valor": "The conjuncts for kṣa and jña are not clearly derived from the letters making up their components. The conjunct for kṣa is क्ष (क् + ष) and for jña it is ज्ञ (ज् + ञ).",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "danda": {
+   "valor": "The end of a sentence or half-verse may be marked with the \"।\" symbol (called a daṇḍa, meaning \"bar\", or called a pūrṇa virām, meaning \"full stop/pause\"). The end of a full verse may be marked with a double daṇḍa, a \"॥\" symbol. A comma (called an alpa virām, meaning \"short stop/pause\") is used to denote a natural pause in speech",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "avagraha": {
+   "valor": "The avagraha (ऽ अऽ) (usually transliterated with an apostrophe) is a Sanskrit punctuation mark for the elision of a vowel in sandhi: एकोऽयम् eko'yam ( ← एकस् ekas + अयम् ayam) (\"this one\"). An original long vowel lost to coalescence is sometimes marked with a double avagraha: सदाऽऽत्मा sadā'tmā ( ← सदा sadā + आत्मा ātmā) \"always",
+   "url": "https://en.wikipedia.org/wiki/Devanagari"
+  },
+  "acento_vedico": {
+   "valor": "The pitch accent of Vedic Sanskrit is written with various symbols depending on shakha. In the Rigveda, anudātta is written with a bar below the line (◌॒), svarita with a stroke above the line (◌॑) while udātta is unmarked.",
    "url": "https://en.wikipedia.org/wiki/Devanagari"
   },
   "ipa_chave": {

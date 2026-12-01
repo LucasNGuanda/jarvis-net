@@ -73,8 +73,34 @@ frases_fonte = {
     "l_longo": acha(dev, "ḹ is not an actual phoneme of Sanskrit"),
     "silabicas": acha(dev, "The syllabic consonants ॠ ṝ, ऌ ḷ, and ॡ ḹ are specific to Sanskrit"),
     "vogal_inerente": acha(dev, "A vowel combines with a consonant in their diacritic form.")[:600],
+    "abugida": acha(dev, "Devanagari (/")[:520],
+    "shirorekha": acha(dev, "The orthography of this script reflects the pronunciation")[:420],
+    "conj_meia_forma": acha(dev, "24 out of the 36 consonants contain a vertical right stroke"),
+    "conj_ra": acha(dev, "र ra as a first member takes the form"),
+    "conj_embaixo": acha(dev, "As first members, remaining characters lacking vertical strokes"),
+    "conj_ksa_jna": acha(dev, "The conjuncts for kṣa and jña are not clearly derived"),
+    "danda": acha(dev, "The end of a sentence or half-verse may be marked")[:330],
+    "avagraha": acha(dev, "The avagraha (")[:330],
+    "acento_vedico": acha(dev, "The pitch accent of Vedic Sanskrit is written"),
     "ipa_chave": acha(ipa, "| | This is the pronunciation key for IPA transcriptions of Sanskrit")[:300],
 }
+# ---- conjuntos: os exemplos que a fonte escreve (devanágari seguido da leitura), tirados das frases de regra ----
+conjuntos = []
+vistos = set()
+for chave in ("conj_meia_forma", "conj_ra", "conj_embaixo"):
+    l = frases_fonte[chave]
+    # devanágari seguido da leitura; ficam de fora: formas com ZWJ/ZWNJ (grafias "abertas" e as do marata), com nukta (híndi) e leituras cortadas por hífen
+    for m in re.finditer(r"([\u0900-\u097F\u200c\u200d]+) ([a-zāīūṛṝḷṅñṭḍṇśṣ]+)(?![a-zāīūṛṝḷṅñṭḍṇśṣ-])", l):
+        d, t = m.group(1), m.group(2)
+        if "\u094d" not in d or "\u200c" in d or "\u200d" in d or "\u093c" in d or d in vistos: continue
+        vistos.add(d)
+        conjuntos.append({"dev": d, "leitura_fonte": t, "regra": chave, "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants", "url": U_DEV, "trecho": l[max(0, m.start() - 60):m.end() + 20]})
+l = frases_fonte["conj_ksa_jna"]
+m = re.search(r"The conjunct for (kṣa) is (\S+) \((\S+) \+ (\S+)\) and for jña it is (\S+) \((\S+) \+ (\S+)\)", l)
+if not m: sys.exit("frase de kṣa e jña mudou")
+m2 = re.search(r"conjuncts for kṣa and (jña)", l)
+conjuntos.append({"dev": m.group(2), "leitura_fonte": m.group(1), "partes": [m.group(3), m.group(4)], "regra": "conj_ksa_jna", "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants", "url": U_DEV, "trecho": l})
+conjuntos.append({"dev": m.group(5), "leitura_fonte": m2.group(1), "partes": [m.group(6), m.group(7)], "regra": "conj_ksa_jna", "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants", "url": U_DEV, "trecho": l})
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -98,7 +124,8 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
 print(len(letras), "letras;", len(palavras), "palavras;", sum(len(d["citacoes"]) for p in palavras.values() for e in p["entradas"] for d in e["defs"]), "citações")
 for L in letras: print(L["dev"], L["iast"], L["ipa_devanagari"], L["lugar_fonte"], L.get("coluna", ""), (L["pronuncia"] or {}).get("ipa"), "|", (L["pronuncia"] or {}).get("aprox_en"))
