@@ -141,6 +141,54 @@ if os.path.exists(arq_ap):
             formas = [{"dev": d, "leitura": tr, "nota": (nota or "").strip() or None} for d, tr, nota in re.findall(r"([\u0900-\u097F]+) \(([^()]+)\)((?: \([^()]*\))?)", c[2])]
             atual["linhas"].append({"contexto": c[1], "formas_literal": c[2], "formas": formas, "trecho": t})
         elif atual is not None and not t.startswith("|"): atual = None if t and not t.startswith("For ") else atual
+# ---- declinações: Wiktionary (en), verbete renderizado de cada palavra (pasta decl/), tabelas "inflection-table-sa" ----
+import html as _html
+declin = {}
+def _txt(h): return _html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
+for f in sorted(glob.glob(os.path.join(P, "decl", "*.html"))):
+    w = os.path.basename(f)[:-5]; pagina = open(f, encoding="utf-8").read()
+    tabelas = []
+    for mt in re.finditer(r'<table class="inflection-table inflection-table-sa">(.*?)</table>(.{0,1500})', pagina, re.S):
+        corpo, depois = mt.group(1), mt.group(2)
+        cap = re.search(r'<caption class="inflection-table-title">(.*?)</caption>', corpo, re.S)
+        if not cap: continue
+        titulo = re.sub(r"\s+", " ", _txt(cap.group(1)))
+        if "declension" not in titulo: continue   # as tabelas de conjugação ficam para os temas dos verbos
+        nota = re.search(r'<div class="inflection-table-notes">(.*?)</div>', depois, re.S)
+        casos = {}
+        for mr in re.finditer(r'<tr data-case="(\w+)">(.*?)</tr>', corpo, re.S):
+            cols = re.findall(r"<td[^>]*>(.*?)</td>", mr.group(2), re.S); linha = []
+            for c in cols:
+                formas = []
+                for mf in re.finditer(r'<span class="Deva form-of lang-sa ([^"]*?)-form-of transliteration-(\S+) origin-[^"]*" lang="sa">(.*?)</span>(<sup[^>]*>(\d+)</sup>)?', c, re.S):
+                    formas.append({"dev": _txt(mf.group(3)), "leitura": _html.unescape(mf.group(2)), "marcas": _html.unescape(mf.group(1)), "nota": mf.group(5)})
+                linha.append(formas)
+            casos[mr.group(1)] = linha
+        cab = [_txt(x) for x in re.findall(r'<th class="outer">(.*?)</th>', corpo, re.S)]
+        tabelas.append({"titulo": titulo, "colunas": [c for c in cab if c], "casos": casos, "notas": re.sub(r"\s+", " ", _txt(nota.group(1))) if nota else None})
+    # definições da seção Sanskrit da página renderizada (para a tradução das palavras que não têm verbete cru baixado)
+    msec = re.search(r'<h2 id="Sanskrit">.*?(?=<h2 id="|\Z)', pagina, re.S); defs = []
+    if msec:
+        for ol in re.findall(r"<ol>(.*?)</ol>", msec.group(0), re.S):
+            for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", ol, re.S):
+                t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
+                if t: defs.append(t[:220])
+    if tabelas: declin[w] = {"tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de declinação)", "url": "https://en.wiktionary.org/wiki/" + w}
+# ---- os oito casos: Wikipedia (en), "Sanskrit nominals" (funções, kārakas, terminações básicas) ----
+U_NOM = "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+casos_wp = {"funcoes": [], "karakas": [], "terminacoes": [], "frases": {}}
+arq_nom = os.path.join(P, "html", "wp_Sanskrit_nominals.txt")
+if os.path.exists(arq_nom):
+    nm = [l.strip() for l in open(arq_nom, encoding="utf-8").read().split("\n")]
+    for l in nm:
+        m = re.match(r"^(nominative|accusative|instrumental|dative|ablative|genitive|locative|vocative): (.+)$", l)
+        if m: casos_wp["funcoes"].append({"caso": m.group(1), "valor": m.group(2), "fonte": "Wikipedia (en): Sanskrit nominals, Cases", "url": U_NOM, "trecho": l})
+        m = re.match(r"^(Kartā|Karman|Karaṇa|Sampradāna|Apādāna|Adhikaraṇa) ?:? (.+)$", l)
+        if m: casos_wp["karakas"].append({"nome": m.group(1), "valor": m.group(2), "fonte": "Wikipedia (en): Sanskrit nominals, The kāraka classification", "url": U_NOM, "trecho": l})
+    i0 = next(i for i, l in enumerate(nm) if l.startswith("| Masc./Fem | Neu. | Masc./Fem | Neu. | Masc./Fem | Neu."))
+    casos_wp["terminacoes"] = [{"valor": nm[i0 + k], "url": U_NOM} for k in range(-1, 9)]
+    for chave, comeco in (("basico", "Declension of a noun in Sanskrit involves the interplay"), ("variaveis_num", "| 1 | 3 numbers"), ("variaveis_gen", "| 2 | 3 genders"), ("variaveis_casos", "| 3 | 8 cases"), ("karaka_intro", "In the ancient literature, Pāṇini identified six classes as kārakas"), ("karaka_fora", "Pāṇini did not identify the genitive"), ("terminacoes_intro", "The basic scheme of suffixation is given in the table below"), ("terminacoes_sandhi", "However, according to the gender and the final consonant or vowel"), ("a_stems", "The vast majority of nouns in Sanskrit belong to this class"), ("neutros", "Neuters only differ from the masculine in the nominative, accusative and vocative")):
+        casos_wp["frases"][chave] = {"valor": acha(nm, comeco)[:600], "url": U_NOM}
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -164,9 +212,10 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "sandhi_consoante": sandhi_c, "declinacoes": declin, "casos": casos_wp, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
+print(len(declin), "palavras com declinação:", "; ".join(w + " [" + " / ".join(t["titulo"].split(" declension")[0] for t in d["tabelas"]) + "]" for w, d in declin.items()))
 print(len(sandhi_c["tabelas"]), "tabelas de sandhi de consoante:", "; ".join(t["base_leitura"] + " " + str(len(t["linhas"])) for t in sandhi_c["tabelas"]), "| regra s/r:", bool(sandhi_c["regra_s_r"]), "| notas:", len(sandhi_c["notas"]))
 print(len(sandhi_v["exemplos"]), "exemplos de sandhi de vogal; regras:", " ".join(sandhi_v["regras"]))
 for x in sandhi_v["exemplos"]: print("  §", x["par"], x["dev"], "|", x["leitura_whitney"], "|", x["partes_whitney"])

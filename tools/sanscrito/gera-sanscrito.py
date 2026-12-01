@@ -358,11 +358,62 @@ for x in D["sandhi_vogal"]["exemplos"]:
     r = aplica_final(a, b[0]); cz_tot += 1
     if r and r[0] == lido[-2] and r[1].get("a") == "'" and lido[-1] == b[1:]: cz_ok += 1
     else: erros.append(f"sandhi: Whitney §135 {a} + {b} dá {lido[-2:]}, a tabela do apêndice dá {r}")
+# ---------- os oito casos e as declinações (SG04 em diante) ----------
+CASO_ID = {"nominative": "nom", "accusative": "acc", "instrumental": "ins", "dative": "dat", "ablative": "abl", "genitive": "gen", "locative": "loc", "vocative": "voc"}
+# tradução minha de cada frase de função da fonte (a frase em inglês fica guardada ao lado, e a tela mostra as duas)
+CASO_PT = {"nom": ("nominativo", "marca o sujeito do verbo"), "acc": ("acusativo", "usado para o objeto direto de um verbo transitivo"), "ins": ("instrumental", "marca o meio pelo qual o sujeito realiza a ação, física ou abstratamente"),
+           "dat": ("dativo", "usado para indicar o objeto indireto de um verbo transitivo"), "abl": ("ablativo", "usado para expressar movimento para longe de algo"), "gen": ("genitivo", "marca um substantivo como modificador de outro substantivo"),
+           "loc": ("locativo", "corresponde vagamente às preposições \"em\", \"sobre\", \"junto a\""), "voc": ("vocativo", "usado para a palavra que identifica a quem se fala")}
+KAR = {"Kartā": "nom", "Karman": "acc", "Karaṇa": "ins", "Sampradāna": "dat", "Apādāna": "abl", "Adhikaraṇa": "loc"}
+KAR_CHAVE = {"nom": "nominative", "acc": "accusative", "ins": "instrumental", "dat": "dative", "abl": "ablative", "loc": "locative"}
+CASOS = []
+ordem = [x["caso"] for x in D["casos"]["funcoes"]]
+if ordem != list(CASO_ID): erros.append(f"casos: a ordem da fonte mudou: {ordem}")
+for x in D["casos"]["funcoes"]:
+    cid = CASO_ID[x["caso"]]; kar = [k for k in D["casos"]["karakas"] if KAR.get(k["nome"]) == cid]
+    if kar and KAR_CHAVE[cid] not in kar[0]["valor"]: erros.append(f"casos: o kāraka {kar[0]['nome']} não fala de {KAR_CHAVE[cid]} na fonte")
+    CASOS.append({"id": cid, "pt": CASO_PT[cid][0], "en": x["caso"], "func": CASO_PT[cid][1], "funcEn": x["valor"], "karaka": kar[0]["nome"].lower() if kar else None})
+# palavras com declinação: [palavra, começo do título da tabela na fonte, palavra em inglês que tem de estar numa definição, tradução]
+DC_PT = [
+ ("देव", "Masculine a-stem", "god", "deus"), ("धर्म", "Masculine a-stem", "law", "lei, dever, virtude (dharma)"), ("पुत्र", "Masculine a-stem", "son", "filho"), ("लोक", "Masculine a-stem", "world", "mundo"),
+ ("योग", "Masculine a-stem", "yoga", "junção, atrelagem (ioga)"), ("वेद", "Masculine a-stem", "knowledge", "conhecimento sagrado (Veda)"), ("हस्त", "Masculine a-stem", "hand", "mão"), ("रथ", "Masculine a-stem", "chariot", "carro de guerra"),
+ ("फल", "Neuter a-stem", "fruit", "fruto"), ("जल", "Neuter a-stem", "water", "água"), ("बल", "Neuter a-stem", "strength", "força"),
+]
+GEN = {"Masculine": "m", "Feminine": "f", "Neuter": "n"}
+VED = "॒॑᳚"
+DECL = []
+for w, tit, chave, pt in DC_PT:
+    dd = D["declinacoes"].get(w)
+    if not dd: avisos_decl = True; continue   # verbete ainda não baixado: fica de fora (o tema só usa o que está aqui)
+    tb = [t for t in dd["tabelas"] if t["titulo"].startswith(tit + " declension of")]
+    if not tb: erros.append(f"declinação: {w} não tem tabela '{tit}'"); continue
+    if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"]): erros.append(f"declinação: {w}: '{chave}' não está nas definições da fonte")
+    t = tb[0]
+    if t["colunas"] != ["singular", "dual", "plural"]: erros.append(f"declinação: {w}: colunas inesperadas {t['colunas']}")
+    if t["notas"] and not re.match(r"^1Vedic\.?$", t["notas"]): erros.append(f"declinação: {w}: nota que não sei ler: {t['notas']}")
+    casos = {}
+    for cid in CASO_ID.values():
+        linha = t["casos"].get(cid)
+        if not linha or len(linha) != 3: erros.append(f"declinação: {w}: caso {cid} incompleto"); continue
+        cols = []
+        for col in linha:
+            fs = []
+            for f in col:
+                d = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"])
+                med_tot += 1
+                if iast(d) == lido: med_ok += 1
+                else: erros.append(f"declinação: {w} {cid}: regra {iast(d)}, fonte {lido}")
+                fs.append({"d": d, "iast": lido, "ved": f["nota"] == "1"} if f["nota"] else {"d": d, "iast": lido})
+            if not [x for x in fs if not x.get("ved")]: erros.append(f"declinação: {w} {cid}: só há forma védica")
+            cols.append(fs)
+        casos[cid] = cols
+    m = re.match(r"^(Masculine|Feminine|Neuter) (.+?)-stem", tit)
+    DECL.append({"d": w, "iast": iast(w), "gen": GEN[m.group(1)], "tema": m.group(2), "pt": pt, "casos": casos})
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"CASOS": CASOS, "DECL": DECL, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {k: v["valor"] for k, v in D["frases_fonte"].items()},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
@@ -372,6 +423,7 @@ sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "
 print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
+print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
 for bl, falta in cobertura: print("   ", bl, "| sem linha para:", " ".join(falta) or "nada")
 print(f"regra de sandhi de vogais: {sv_ok} de {sv_tot} exemplos de Whitney reproduzidos")
