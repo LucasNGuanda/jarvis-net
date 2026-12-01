@@ -28700,7 +28700,1034 @@
   }
  },
  "conjugacoes": {
+  "अकार्षीत्": {
+   "cab_txt": "type P, aorist, root कृ",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "कृ",
+   "cabeca": [
+    "अका॑र्षीत् • (ákārṣīt) third-singular indicative (type P, aorist, root कृ)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Aorist: अका॑र्षीत् (ákārṣīt) or अकाः॑ (ákāḥ), अकृ॑ष्ट (ákṛṣṭa)",
+     "formas": [
+      {
+       "dev": "अका॑र्षीत्",
+       "leitura": "ákārṣīt",
+       "marcas": "3|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकाः॑",
+       "leitura": "ákāḥ",
+       "marcas": "3|s|aor|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "अका॑र्ष्टाम्",
+       "leitura": "ákārṣṭām",
+       "marcas": "3|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्षुः",
+       "leitura": "ákārṣuḥ",
+       "marcas": "3|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑ष्ट",
+       "leitura": "ákṛṣṭa",
+       "marcas": "3|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑षाताम्",
+       "leitura": "ákṛṣātām",
+       "marcas": "3|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑षत",
+       "leitura": "ákṛṣata",
+       "marcas": "3|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्षीः",
+       "leitura": "ákārṣīḥ",
+       "marcas": "2|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकाः॑",
+       "leitura": "ákāḥ",
+       "marcas": "2|s|aor|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "अका॑र्ष्टम्",
+       "leitura": "ákārṣṭam",
+       "marcas": "2|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्ष्ट",
+       "leitura": "ákārṣṭa",
+       "marcas": "2|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑ष्ठाः",
+       "leitura": "ákṛṣṭhāḥ",
+       "marcas": "2|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑षाथाम्",
+       "leitura": "ákṛṣāthām",
+       "marcas": "2|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑ढ्वम्",
+       "leitura": "ákṛḍhvam",
+       "marcas": "2|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्षम्",
+       "leitura": "ákārṣam",
+       "marcas": "1|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्ष्व",
+       "leitura": "ákārṣva",
+       "marcas": "1|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अका॑र्ष्म",
+       "leitura": "ákārṣma",
+       "marcas": "1|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑षि",
+       "leitura": "ákṛṣi",
+       "marcas": "1|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑ष्वहि",
+       "leitura": "ákṛṣvahi",
+       "marcas": "1|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अकृ॑ष्महि",
+       "leitura": "ákṛṣmahi",
+       "marcas": "1|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "कार्षी॑त्",
+       "leitura": "kā́rṣīt",
+       "marcas": "3|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "काः",
+       "leitura": "kā́ḥ",
+       "marcas": "3|s|aor|act|inj",
+       "nota": "1"
+      },
+      {
+       "dev": "कार्ष्टा॑म्",
+       "leitura": "kā́rṣṭām",
+       "marcas": "3|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्षुः॑",
+       "leitura": "kā́rṣuḥ",
+       "marcas": "3|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृष्ट॑",
+       "leitura": "kṛ́ṣṭa",
+       "marcas": "3|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृषा॑ताम्",
+       "leitura": "kṛ́ṣātām",
+       "marcas": "3|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृष॑त",
+       "leitura": "kṛ́ṣata",
+       "marcas": "3|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्षीः॑",
+       "leitura": "kā́rṣīḥ",
+       "marcas": "2|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "काः",
+       "leitura": "kā́ḥ",
+       "marcas": "2|s|aor|act|inj",
+       "nota": "1"
+      },
+      {
+       "dev": "कार्ष्ट॑म्",
+       "leitura": "kā́rṣṭam",
+       "marcas": "2|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्ष्ट॑",
+       "leitura": "kā́rṣṭa",
+       "marcas": "2|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृष्ठाः॑",
+       "leitura": "kṛ́ṣṭhāḥ",
+       "marcas": "2|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृषा॑थाम्",
+       "leitura": "kṛ́ṣāthām",
+       "marcas": "2|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृढ्व॑म्",
+       "leitura": "kṛ́ḍhvam",
+       "marcas": "2|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्ष॑म्",
+       "leitura": "kā́rṣam",
+       "marcas": "1|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्ष्व॑",
+       "leitura": "kā́rṣva",
+       "marcas": "1|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कार्ष्म॑",
+       "leitura": "kā́rṣma",
+       "marcas": "1|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृषि॑",
+       "leitura": "kṛ́ṣi",
+       "marcas": "1|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृष्व॑हि",
+       "leitura": "kṛ́ṣvahi",
+       "marcas": "1|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कृष्म॑हि",
+       "leitura": "kṛ́ṣmahi",
+       "marcas": "1|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑त्",
+       "leitura": "kárṣat",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑ति",
+       "leitura": "kárṣati",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑तः",
+       "leitura": "kárṣataḥ",
+       "marcas": "3|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑न्",
+       "leitura": "kárṣan",
+       "marcas": "3|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्षः॑",
+       "leitura": "kárṣaḥ",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑सि",
+       "leitura": "kárṣasi",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑थः",
+       "leitura": "kárṣathaḥ",
+       "marcas": "2|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्ष॑थ",
+       "leitura": "kárṣatha",
+       "marcas": "2|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्षा॑णि",
+       "leitura": "kárṣāṇi",
+       "marcas": "1|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्षा॑व",
+       "leitura": "kárṣāva",
+       "marcas": "1|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कर्षा॑म",
+       "leitura": "kárṣāma",
+       "marcas": "1|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒ष्ट",
+       "leitura": "kṛṣīṣṭá",
+       "marcas": "3|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒यास्ता॑म्",
+       "leitura": "kṛṣīyā́stām",
+       "marcas": "3|d|aor|mid|opt",
+       "nota": "2"
+      },
+      {
+       "dev": "कृ॒षी॒रन्",
+       "leitura": "kṛṣīrán",
+       "marcas": "3|p|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒ष्ठाः",
+       "leitura": "kṛṣīṣṭhā́ḥ",
+       "marcas": "2|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒यास्था॑म्",
+       "leitura": "kṛṣīyā́sthām",
+       "marcas": "2|d|aor|mid|opt",
+       "nota": "2"
+      },
+      {
+       "dev": "कृ॒षी॒ढ्वम्",
+       "leitura": "kṛṣīḍhvám",
+       "marcas": "2|p|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒य",
+       "leitura": "kṛṣīyá",
+       "marcas": "1|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒वहि॑",
+       "leitura": "kṛṣīváhi",
+       "marcas": "1|d|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "कृ॒षी॒महि॑",
+       "leitura": "kṛṣīmáhi",
+       "marcas": "1|p|aor|mid|opt",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "injunctive",
+      "subjunctive",
+      "optative/potential"
+     ],
+     "notas": "1Vedic.2Uncertain.The subjunctive, the optative (other than the precative), the imperative and the participles of the aorist are only used in Vedic Sanskrit."
+    }
+   ],
+   "definicoes": [
+    "aorist of कृ (kṛ, “to do, make”)"
+   ],
+   "fonte": "Wiktionary (en): अकार्षीत् (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/अकार्षीत्"
+  },
+  "अगमत्": {
+   "cab_txt": "aorist, root गम्",
+   "classe": null,
+   "tipo": null,
+   "raiz": "गम्",
+   "cabeca": [
+    "अग॑मत् • (ágamat) third-singular indicative (aorist, root गम्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Aorist: अग॑मत् (ágamat), अग॑मत (ágamata)",
+     "formas": [
+      {
+       "dev": "अग॑मत्",
+       "leitura": "ágamat",
+       "marcas": "3|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मताम्",
+       "leitura": "ágamatām",
+       "marcas": "3|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मन्",
+       "leitura": "ágaman",
+       "marcas": "3|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मत",
+       "leitura": "ágamata",
+       "marcas": "3|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मेताम्",
+       "leitura": "ágametām",
+       "marcas": "3|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मन्त",
+       "leitura": "ágamanta",
+       "marcas": "3|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मः",
+       "leitura": "ágamaḥ",
+       "marcas": "2|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मतम्",
+       "leitura": "ágamatam",
+       "marcas": "2|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मत",
+       "leitura": "ágamata",
+       "marcas": "2|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मथाः",
+       "leitura": "ágamathāḥ",
+       "marcas": "2|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मेथाम्",
+       "leitura": "ágamethām",
+       "marcas": "2|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मध्वम्",
+       "leitura": "ágamadhvam",
+       "marcas": "2|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मम्",
+       "leitura": "ágamam",
+       "marcas": "1|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑माव",
+       "leitura": "ágamāva",
+       "marcas": "1|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑माम",
+       "leitura": "ágamāma",
+       "marcas": "1|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मे",
+       "leitura": "ágame",
+       "marcas": "1|s|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मावहि",
+       "leitura": "ágamāvahi",
+       "marcas": "1|d|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अग॑मामहि",
+       "leitura": "ágamāmahi",
+       "marcas": "1|p|aor|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत्",
+       "leitura": "gamát",
+       "marcas": "3|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मता॑म्",
+       "leitura": "gamátām",
+       "marcas": "3|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मन्",
+       "leitura": "gamán",
+       "marcas": "3|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत॑",
+       "leitura": "gamáta",
+       "marcas": "3|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेता॑म्",
+       "leitura": "gamétām",
+       "marcas": "3|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मन्त॑",
+       "leitura": "gamánta",
+       "marcas": "3|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मः",
+       "leitura": "gamáḥ",
+       "marcas": "2|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत॑म्",
+       "leitura": "gamátam",
+       "marcas": "2|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत॑",
+       "leitura": "gamáta",
+       "marcas": "2|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मथाः॑",
+       "leitura": "gamáthāḥ",
+       "marcas": "2|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेथा॑म्",
+       "leitura": "gaméthām",
+       "marcas": "2|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मध्व॑म्",
+       "leitura": "gamádhvam",
+       "marcas": "2|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मम्",
+       "leitura": "gamám",
+       "marcas": "1|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑",
+       "leitura": "gamā́va",
+       "marcas": "1|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑",
+       "leitura": "gamā́ma",
+       "marcas": "1|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मे",
+       "leitura": "gamé",
+       "marcas": "1|s|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑हि",
+       "leitura": "gamā́vahi",
+       "marcas": "1|d|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑हि",
+       "leitura": "gamā́mahi",
+       "marcas": "1|p|aor|mid|inj",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मात्",
+       "leitura": "gamā́t",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माति॑",
+       "leitura": "gamā́ti",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मातः॑",
+       "leitura": "gamā́taḥ",
+       "marcas": "3|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मान्",
+       "leitura": "gamā́n",
+       "marcas": "3|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माते॑",
+       "leitura": "gamā́te",
+       "marcas": "3|s|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मातै॑",
+       "leitura": "gamā́tai",
+       "marcas": "3|s|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मैते॑",
+       "leitura": "gamáite",
+       "marcas": "3|d|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मन्त॑",
+       "leitura": "gamánta",
+       "marcas": "3|p|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माः",
+       "leitura": "gamā́ḥ",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मासि॑",
+       "leitura": "gamā́si",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माथः॑",
+       "leitura": "gamā́thaḥ",
+       "marcas": "2|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माथ॑",
+       "leitura": "gamā́tha",
+       "marcas": "2|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मासे॑",
+       "leitura": "gamā́se",
+       "marcas": "2|s|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मासै॑",
+       "leitura": "gamā́sai",
+       "marcas": "2|s|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मैथे॑",
+       "leitura": "gamáithe",
+       "marcas": "2|d|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माध्वे॑",
+       "leitura": "gamā́dhve",
+       "marcas": "2|p|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माध्वै॑",
+       "leitura": "gamā́dhvai",
+       "marcas": "2|p|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मानि॑",
+       "leitura": "gamā́ni",
+       "marcas": "1|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑",
+       "leitura": "gamā́va",
+       "marcas": "1|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑",
+       "leitura": "gamā́ma",
+       "marcas": "1|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मै",
+       "leitura": "gamái",
+       "marcas": "1|s|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑है",
+       "leitura": "gamā́vahai",
+       "marcas": "1|d|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑हे",
+       "leitura": "gamā́mahe",
+       "marcas": "1|p|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑है",
+       "leitura": "gamā́mahai",
+       "marcas": "1|p|aor|mid|sub",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेत्",
+       "leitura": "gamét",
+       "marcas": "3|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेता॑म्",
+       "leitura": "gamétām",
+       "marcas": "3|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेयुः॑",
+       "leitura": "gaméyuḥ",
+       "marcas": "3|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेत॑",
+       "leitura": "gaméta",
+       "marcas": "3|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेया॑ताम्",
+       "leitura": "gaméyātām",
+       "marcas": "3|d|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेर॑न्",
+       "leitura": "gaméran",
+       "marcas": "3|p|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेः",
+       "leitura": "gaméḥ",
+       "marcas": "2|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेत॑म्",
+       "leitura": "gamétam",
+       "marcas": "2|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेत॑",
+       "leitura": "gaméta",
+       "marcas": "2|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेथाः॑",
+       "leitura": "gaméthāḥ",
+       "marcas": "2|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेया॑थाम्",
+       "leitura": "gaméyāthām",
+       "marcas": "2|d|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेध्व॑म्",
+       "leitura": "gamédhvam",
+       "marcas": "2|p|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेय॑म्",
+       "leitura": "gaméyam",
+       "marcas": "1|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेव॑",
+       "leitura": "gaméva",
+       "marcas": "1|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेम॑",
+       "leitura": "gaméma",
+       "marcas": "1|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेय॑",
+       "leitura": "gaméya",
+       "marcas": "1|s|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेव॑हि",
+       "leitura": "gamévahi",
+       "marcas": "1|d|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेम॑हि",
+       "leitura": "gamémahi",
+       "marcas": "1|p|aor|mid|opt",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मतु॑",
+       "leitura": "gamátu",
+       "marcas": "3|s|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मता॑म्",
+       "leitura": "gamátām",
+       "marcas": "3|d|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मन्तु॑",
+       "leitura": "gamántu",
+       "marcas": "3|p|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मता॑म्",
+       "leitura": "gamátām",
+       "marcas": "3|s|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेता॑म्",
+       "leitura": "gamétām",
+       "marcas": "3|d|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मन्ता॑म्",
+       "leitura": "gamántām",
+       "marcas": "3|p|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒म",
+       "leitura": "gamá",
+       "marcas": "2|s|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत॑म्",
+       "leitura": "gamátam",
+       "marcas": "2|d|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत॑",
+       "leitura": "gamáta",
+       "marcas": "2|p|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मस्व॑",
+       "leitura": "gamásva",
+       "marcas": "2|s|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मेथा॑म्",
+       "leitura": "gaméthām",
+       "marcas": "2|d|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मध्व॑म्",
+       "leitura": "gamádhvam",
+       "marcas": "2|p|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मानि॑",
+       "leitura": "gamā́ni",
+       "marcas": "1|s|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑",
+       "leitura": "gamā́va",
+       "marcas": "1|d|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑",
+       "leitura": "gamā́ma",
+       "marcas": "1|p|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मै",
+       "leitura": "gamái",
+       "marcas": "1|s|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माव॑है",
+       "leitura": "gamā́vahai",
+       "marcas": "1|d|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒माम॑है",
+       "leitura": "gamā́mahai",
+       "marcas": "1|p|aor|mid|imp",
+       "nota": null
+      },
+      {
+       "dev": "ग॒मत्",
+       "leitura": "gamát",
+       "marcas": "aor|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ग॒ममा॑न",
+       "leitura": "gamámāna",
+       "marcas": "aor|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "injunctive",
+      "subjunctive",
+      "optative/potential",
+      "imperative",
+      "participles"
+     ],
+     "notas": "The subjunctive, the optative (other than the precative), the imperative and the participles of the aorist are only used in Vedic Sanskrit."
+    }
+   ],
+   "definicoes": [
+    "aorist or imperfect of गम् (gam)",
+    "c. 1500–1000 BCE, Ṛgveda, 1.1.5[1]:"
+   ],
+   "fonte": "Wiktionary (en): अगमत् (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/अगमत्"
+  },
   "अत्ति": {
+   "cab_txt": "class 2, type P, root अद्",
    "classe": 2,
    "tipo": {
     "sigla": "P",
@@ -29465,7 +30492,334 @@
    "fonte": "Wiktionary (en): अत्ति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/अत्ति"
   },
+  "अभूत्": {
+   "cab_txt": "aorist, root भू",
+   "classe": null,
+   "tipo": null,
+   "raiz": "भू",
+   "cabeca": [
+    "अभू॑त् • (ábhūt) third-singular indicative (aorist, root भू)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Aorist: अभू॑त् (ábhūt)",
+     "formas": [
+      {
+       "dev": "अभू॑त्",
+       "leitura": "ábhūt",
+       "marcas": "3|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑ताम्",
+       "leitura": "ábhūtām",
+       "marcas": "3|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑वन्",
+       "leitura": "ábhūvan",
+       "marcas": "3|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभूः॑",
+       "leitura": "ábhūḥ",
+       "marcas": "2|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑तम्",
+       "leitura": "ábhūtam",
+       "marcas": "2|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑त",
+       "leitura": "ábhūta",
+       "marcas": "2|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑वम्",
+       "leitura": "ábhūvam",
+       "marcas": "1|s|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभु॑वम्",
+       "leitura": "ábhuvam",
+       "marcas": "1|s|aor|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "अभू॑व",
+       "leitura": "ábhūva",
+       "marcas": "1|d|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अभू॑म",
+       "leitura": "ábhūma",
+       "marcas": "1|p|aor|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "भूत्",
+       "leitura": "bhū́t",
+       "marcas": "3|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूता॑म्",
+       "leitura": "bhū́tām",
+       "marcas": "3|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भु॒वन्",
+       "leitura": "bhuván",
+       "marcas": "3|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूः",
+       "leitura": "bhū́ḥ",
+       "marcas": "2|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूत॑म्",
+       "leitura": "bhū́tam",
+       "marcas": "2|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूत॑",
+       "leitura": "bhū́ta",
+       "marcas": "2|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूव॑म्",
+       "leitura": "bhū́vam",
+       "marcas": "1|s|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑म्",
+       "leitura": "bhúvam",
+       "marcas": "1|s|aor|act|inj",
+       "nota": "1"
+      },
+      {
+       "dev": "भूव॑",
+       "leitura": "bhū́va",
+       "marcas": "1|d|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भूम॑",
+       "leitura": "bhū́ma",
+       "marcas": "1|p|aor|act|inj",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑त्",
+       "leitura": "bhúvat",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑ति",
+       "leitura": "bhúvati",
+       "marcas": "3|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑तः",
+       "leitura": "bhúvataḥ",
+       "marcas": "3|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑न्",
+       "leitura": "bhúvan",
+       "marcas": "3|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑न्ति",
+       "leitura": "bhúvanti",
+       "marcas": "3|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुवः॑",
+       "leitura": "bhúvaḥ",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑सि",
+       "leitura": "bhúvasi",
+       "marcas": "2|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑थः",
+       "leitura": "bhúvathaḥ",
+       "marcas": "2|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुव॑थ",
+       "leitura": "bhúvatha",
+       "marcas": "2|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुवा॑नि",
+       "leitura": "bhúvāni",
+       "marcas": "1|s|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुवा॑व",
+       "leitura": "bhúvāva",
+       "marcas": "1|d|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भुवा॑म",
+       "leitura": "bhúvāma",
+       "marcas": "1|p|aor|act|sub",
+       "nota": null
+      },
+      {
+       "dev": "भू॒यात्",
+       "leitura": "bhūyā́t",
+       "marcas": "3|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒याता॑म्",
+       "leitura": "bhūyā́tām",
+       "marcas": "3|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒युः",
+       "leitura": "bhūyúḥ",
+       "marcas": "3|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒याः",
+       "leitura": "bhūyā́ḥ",
+       "marcas": "2|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒यात॑म्",
+       "leitura": "bhūyā́tam",
+       "marcas": "2|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒यात॑",
+       "leitura": "bhūyā́ta",
+       "marcas": "2|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒याम्",
+       "leitura": "bhūyā́m",
+       "marcas": "1|s|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒याव॑",
+       "leitura": "bhūyā́va",
+       "marcas": "1|d|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भू॒याम॑",
+       "leitura": "bhūyā́ma",
+       "marcas": "1|p|aor|act|opt",
+       "nota": null
+      },
+      {
+       "dev": "भूतु॑",
+       "leitura": "bhū́tu",
+       "marcas": "3|s|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "भू॒ताम्",
+       "leitura": "bhūtā́m",
+       "marcas": "3|d|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "भु॒वन्तु॑",
+       "leitura": "bhuvántu",
+       "marcas": "3|p|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "बो॒धि",
+       "leitura": "bodhí",
+       "marcas": "2|s|aor|act|imp",
+       "nota": "2"
+      },
+      {
+       "dev": "भू॒तम्",
+       "leitura": "bhūtám",
+       "marcas": "2|d|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "भू॒त",
+       "leitura": "bhūtá",
+       "marcas": "2|p|aor|act|imp",
+       "nota": null
+      },
+      {
+       "dev": "भु॒वत्",
+       "leitura": "bhuvát",
+       "marcas": "aor|act|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "injunctive",
+      "subjunctive",
+      "optative/potential",
+      "imperative",
+      "participles"
+     ],
+     "notas": "1Rigvedic.2Vedic.The subjunctive, the optative (other than the precative), the imperative and the participles of the aorist are only used in Vedic Sanskrit."
+    }
+   ],
+   "definicoes": [
+    "aorist of भू (bhū, “to be, become”)"
+   ],
+   "fonte": "Wiktionary (en): अभूत् (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/अभूत्"
+  },
   "अस्ति": {
+   "cab_txt": "class 2, type P, root अस्",
    "classe": 2,
    "tipo": {
     "sigla": "P",
@@ -30297,7 +31651,706 @@
    "fonte": "Wiktionary (en): अस्ति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/अस्ति"
   },
+  "आस": {
+   "cab_txt": "type P, perfect, root अस्",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "अस्",
+   "cabeca": [
+    "आस॑ • (ā́sa) third-singular indicative (type P, perfect, root अस्)",
+    "आस॑ • (ā́sa) stem, m",
+    "आस • (āsa) stem, n"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: आस॑ (ā́sa)",
+     "formas": [
+      {
+       "dev": "आस॑",
+       "leitura": "ā́sa",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सतुः॑",
+       "leitura": "āsátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सुः",
+       "leitura": "āsúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आसि॑थ",
+       "leitura": "ā́sitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सथुः॑",
+       "leitura": "āsáthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒स",
+       "leitura": "āsá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आस॑",
+       "leitura": "ā́sa",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒व",
+       "leitura": "āsivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒म",
+       "leitura": "āsimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": null
+    },
+    {
+     "titulo": "Perfect: आस॑ (ā́sa), आ॒से (āsé)",
+     "formas": [
+      {
+       "dev": "आस॑",
+       "leitura": "ā́sa",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सतुः॑",
+       "leitura": "āsátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सुः",
+       "leitura": "āsúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒से",
+       "leitura": "āsé",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒साते॑",
+       "leitura": "āsā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒रे",
+       "leitura": "āsiré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आसि॑थ",
+       "leitura": "ā́sitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सथुः॑",
+       "leitura": "āsáthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒स",
+       "leitura": "āsá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒षे",
+       "leitura": "āsiṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒साथे॑",
+       "leitura": "āsā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒ध्वे",
+       "leitura": "āsidhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आस॑",
+       "leitura": "ā́sa",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒व",
+       "leitura": "āsivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒म",
+       "leitura": "āsimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒से",
+       "leitura": "āsé",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒वहे॑",
+       "leitura": "āsiváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒महे॑",
+       "leitura": "āsimáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सि॒वांस्",
+       "leitura": "āsivā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "आ॒सा॒न",
+       "leitura": "āsāná",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "perfect of अस् (as, “to be”): to have been",
+    "ashes",
+    "dust",
+    "seat",
+    "perfect of अस् (as, “to throw”)"
+   ],
+   "fonte": "Wiktionary (en): आस (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/आस"
+  },
+  "उवाच": {
+   "cab_txt": "type P, perfect, root वच्",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "वच्",
+   "cabeca": [
+    "उ॒वाच॑ • (uvā́ca) third-singular indicative (type P, perfect, root वच्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: उ॒वाच॑ (uvā́ca), ऊ॒चे (ūcé)",
+     "formas": [
+      {
+       "dev": "उ॒वाच॑",
+       "leitura": "uvā́ca",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चतुः॑",
+       "leitura": "ūcátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चुः",
+       "leitura": "ūcúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चे",
+       "leitura": "ūcé",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चाते॑",
+       "leitura": "ūcā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒रे",
+       "leitura": "ūciré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "उ॒वक्थ॑",
+       "leitura": "uváktha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "उ॒वचि॑थ",
+       "leitura": "uvácitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ऊ॒चथुः॑",
+       "leitura": "ūcáthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒च",
+       "leitura": "ūcá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒षे",
+       "leitura": "ūciṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चाथे॑",
+       "leitura": "ūcā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒ध्वे",
+       "leitura": "ūcidhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "उ॒वच॑",
+       "leitura": "uváca",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "उ॒वाच॑",
+       "leitura": "uvā́ca",
+       "marcas": "1|s|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ऊ॒चि॒व",
+       "leitura": "ūcivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒म",
+       "leitura": "ūcimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चे",
+       "leitura": "ūcé",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒वहे॑",
+       "leitura": "ūciváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒महे॑",
+       "leitura": "ūcimáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चि॒वांस्",
+       "leitura": "ūcivā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ऊ॒चा॒न",
+       "leitura": "ūcāná",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Later Sanskrit."
+    }
+   ],
+   "definicoes": [
+    "perfect of वच् (vac, “to say, speak”)"
+   ],
+   "fonte": "Wiktionary (en): उवाच (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/उवाच"
+  },
+  "करिष्यति": {
+   "cab_txt": "type P, future, root कृ",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "कृ",
+   "cabeca": [
+    "क॒रि॒ष्यति॑ • (kariṣyáti) third-singular indicative (type P, future, root कृ)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: क॒रि॒ष्यति॑ (kariṣyáti), क॒रि॒ष्यते॑ (kariṣyáte)",
+     "formas": [
+      {
+       "dev": "क॒रि॒ष्यति॑",
+       "leitura": "kariṣyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यतः॑",
+       "leitura": "kariṣyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यन्ति॑",
+       "leitura": "kariṣyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यते॑",
+       "leitura": "kariṣyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्येते॑",
+       "leitura": "kariṣyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यन्ते॑",
+       "leitura": "kariṣyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यसि॑",
+       "leitura": "kariṣyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यथः॑",
+       "leitura": "kariṣyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यथ॑",
+       "leitura": "kariṣyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यसे॑",
+       "leitura": "kariṣyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्येथे॑",
+       "leitura": "kariṣyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यध्वे॑",
+       "leitura": "kariṣyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यामि॑",
+       "leitura": "kariṣyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यावः॑",
+       "leitura": "kariṣyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यामः॑",
+       "leitura": "kariṣyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्याम॑सि",
+       "leitura": "kariṣyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "क॒रि॒ष्ये",
+       "leitura": "kariṣyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्याव॑हे",
+       "leitura": "kariṣyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्याम॑हे",
+       "leitura": "kariṣyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्याः",
+       "leitura": "kariṣyā́ḥ",
+       "marcas": "2|s|fut|act|sub",
+       "nota": "2"
+      },
+      {
+       "dev": "क॒रि॒ष्यत्",
+       "leitura": "kariṣyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "क॒रि॒ष्यमा॑ण",
+       "leitura": "kariṣyámāṇa",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "subjunctive",
+      "participles"
+     ],
+     "notas": "1Vedic.2Rigvedic."
+    },
+    {
+     "titulo": "Conditional: अक॑रिष्यत् (ákariṣyat), अक॑रिष्यत (ákariṣyata)",
+     "formas": [
+      {
+       "dev": "अक॑रिष्यत्",
+       "leitura": "ákariṣyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यताम्",
+       "leitura": "ákariṣyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यन्",
+       "leitura": "ákariṣyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यत",
+       "leitura": "ákariṣyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्येताम्",
+       "leitura": "ákariṣyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यन्त",
+       "leitura": "ákariṣyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यः",
+       "leitura": "ákariṣyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यतम्",
+       "leitura": "ákariṣyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यत",
+       "leitura": "ákariṣyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यथाः",
+       "leitura": "ákariṣyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्येथाम्",
+       "leitura": "ákariṣyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यध्वम्",
+       "leitura": "ákariṣyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यम्",
+       "leitura": "ákariṣyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्याव",
+       "leitura": "ákariṣyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्याम",
+       "leitura": "ákariṣyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्ये",
+       "leitura": "ákariṣye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यावहि",
+       "leitura": "ákariṣyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अक॑रिष्यामहि",
+       "leitura": "ákariṣyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of कृ (kṛ)"
+   ],
+   "fonte": "Wiktionary (en): करिष्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/करिष्यति"
+  },
   "करोति": {
+   "cab_txt": "class 8, type P, present, root कृ",
    "classe": 8,
    "tipo": {
     "sigla": "P",
@@ -31426,6 +33479,7 @@
    "url": "https://en.wiktionary.org/wiki/करोति"
   },
   "क्रीणाति": {
+   "cab_txt": "class 9, type P, root क्री",
    "classe": 9,
    "tipo": {
     "sigla": "P",
@@ -32191,6 +34245,7 @@
    "url": "https://en.wiktionary.org/wiki/क्रीणाति"
   },
   "गच्छति": {
+   "cab_txt": "class 1, type P, present, root गम्",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -33303,6 +35358,7 @@
    "url": "https://en.wiktionary.org/wiki/गच्छति"
   },
   "गमिष्यति": {
+   "cab_txt": "future, root गम्",
    "classe": null,
    "tipo": null,
    "raiz": "गम्",
@@ -33586,7 +35642,181 @@
    "fonte": "Wiktionary (en): गमिष्यति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/गमिष्यति"
   },
+  "चकार": {
+   "cab_txt": "type P, perfect, root कृ",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "कृ",
+   "cabeca": [
+    "च॒कार॑ • (cakā́ra) third-singular indicative (type P, perfect, root कृ)",
+    "चकार • (cakāra) stem, m"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: च॒कार॑ (cakā́ra), च॒क्रे (cakré)",
+     "formas": [
+      {
+       "dev": "च॒कार॑",
+       "leitura": "cakā́ra",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रतुः॑",
+       "leitura": "cakrátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रुः",
+       "leitura": "cakrúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रे",
+       "leitura": "cakré",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्राते॑",
+       "leitura": "cakrā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रि॒रे",
+       "leitura": "cakriré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कर्थ॑",
+       "leitura": "cakártha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रथुः॑",
+       "leitura": "cakráthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्र",
+       "leitura": "cakrá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒षे",
+       "leitura": "cakṛṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्राथे॑",
+       "leitura": "cakrā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒ध्वे",
+       "leitura": "cakṛdhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कर॑",
+       "leitura": "cakára",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कार॑",
+       "leitura": "cakā́ra",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒व",
+       "leitura": "cakṛvá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒म",
+       "leitura": "cakṛmá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रे",
+       "leitura": "cakré",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒वहे॑",
+       "leitura": "cakṛváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒कृ॒महे॑",
+       "leitura": "cakṛmáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रि॒याः",
+       "leitura": "cakriyā́ḥ",
+       "marcas": "2|s|perf|act|opt",
+       "nota": "1"
+      },
+      {
+       "dev": "च॒कृ॒वांस्",
+       "leitura": "cakṛvā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "च॒क्रा॒ण",
+       "leitura": "cakrāṇá",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "optative/potential",
+      "participles"
+     ],
+     "notas": "1Vedic.The subjunctive, optative and imperative of the perfect are only used in Vedic Sanskrit, and are rare outside the Rigveda. Only the attested forms are shown."
+    }
+   ],
+   "definicoes": [
+    "perfect of कृ (kṛ)",
+    "the name of the Devanagari letter च (ca)",
+    "the sound of the च letter, /t͡ɕɐ/"
+   ],
+   "fonte": "Wiktionary (en): चकार (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/चकार"
+  },
   "चोरयति": {
+   "cab_txt": "class 10, type P, present, root चुर्",
    "classe": 10,
    "tipo": {
     "sigla": "P",
@@ -35481,7 +37711,208 @@
    "fonte": "Wiktionary (en): चोरयति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/चोरयति"
   },
+  "जगाम": {
+   "cab_txt": "type P, perfect, root गम्",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "गम्",
+   "cabeca": [
+    "ज॒गाम॑ • (jagā́ma) third-singular indicative (type P, perfect, root गम्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: ज॒गाम॑ (jagā́ma), ज॒ग्मे (jagmé)",
+     "formas": [
+      {
+       "dev": "ज॒गाम॑",
+       "leitura": "jagā́ma",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मतुः॑",
+       "leitura": "jagmátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मुः",
+       "leitura": "jagmúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मे",
+       "leitura": "jagmé",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्माते॑",
+       "leitura": "jagmā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒रे",
+       "leitura": "jagmiré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒गन्थ॑",
+       "leitura": "jagántha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒गमि॑थ",
+       "leitura": "jagámitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ज॒ग्मथुः॑",
+       "leitura": "jagmáthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्म",
+       "leitura": "jagmá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒षे",
+       "leitura": "jagmiṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्माथे॑",
+       "leitura": "jagmā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒ध्वे",
+       "leitura": "jagmidhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒गम॑",
+       "leitura": "jagáma",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒गाम॑",
+       "leitura": "jagā́ma",
+       "marcas": "1|s|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ज॒ग्मि॒व",
+       "leitura": "jagmivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒म",
+       "leitura": "jagmimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग॒न्म",
+       "leitura": "jaganmá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": "2"
+      },
+      {
+       "dev": "ज॒ग्मे",
+       "leitura": "jagmé",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒वहे॑",
+       "leitura": "jagmiváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग्मि॒महे॑",
+       "leitura": "jagmimáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग॒म्यात्",
+       "leitura": "jagamyā́t",
+       "marcas": "3|s|perf|act|opt",
+       "nota": "2"
+      },
+      {
+       "dev": "ज॒ग्म्यात॑म्",
+       "leitura": "jagmyā́tam",
+       "marcas": "2|d|perf|act|opt",
+       "nota": "2"
+      },
+      {
+       "dev": "ज॒ग॒म्याम्",
+       "leitura": "jagamyā́m",
+       "marcas": "1|s|perf|act|opt",
+       "nota": "2"
+      },
+      {
+       "dev": "ज॒ग्मि॒वांस्",
+       "leitura": "jagmivā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ज॒ग॒न्वांस्",
+       "leitura": "jaganvā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": "2"
+      },
+      {
+       "dev": "ज॒ग्मा॒न",
+       "leitura": "jagmāná",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "optative/potential",
+      "participles"
+     ],
+     "notas": "1Later Sanskrit.2Vedic.The subjunctive, optative and imperative of the perfect are only used in Vedic Sanskrit, and are rare outside the Rigveda. Only the attested forms are shown."
+    }
+   ],
+   "definicoes": [
+    "perfect of गम् (gam, “to go”)"
+   ],
+   "fonte": "Wiktionary (en): जगाम (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/जगाम"
+  },
   "जानाति": {
+   "cab_txt": "class 9, type P, present, root ज्ञा",
    "classe": 9,
    "tipo": {
     "sigla": "P",
@@ -36256,6 +38687,7 @@
    "url": "https://en.wiktionary.org/wiki/जानाति"
   },
   "जुहोति": {
+   "cab_txt": "class 3, type P, present, root हु",
    "classe": 3,
    "tipo": {
     "sigla": "P",
@@ -37035,7 +39467,168 @@
    "fonte": "Wiktionary (en): जुहोति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/जुहोति"
   },
+  "ज्ञास्यति": {
+   "cab_txt": "future, root ज्ञा",
+   "classe": null,
+   "tipo": null,
+   "raiz": "ज्ञा",
+   "cabeca": [
+    "ज्ञास्यति • (jñāsyati) third-singular indicative (future, root ज्ञा)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: ज्ञास्यति (jñāsyati), ज्ञास्यते (jñāsyate)",
+     "formas": [
+      {
+       "dev": "ज्ञास्यति",
+       "leitura": "jñāsyati",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यतः",
+       "leitura": "jñāsyataḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यन्ति",
+       "leitura": "jñāsyanti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यते",
+       "leitura": "jñāsyate",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्येते",
+       "leitura": "jñāsyete",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यन्ते",
+       "leitura": "jñāsyante",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यसि",
+       "leitura": "jñāsyasi",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यथः",
+       "leitura": "jñāsyathaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यथ",
+       "leitura": "jñāsyatha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यसे",
+       "leitura": "jñāsyase",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्येथे",
+       "leitura": "jñāsyethe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यध्वे",
+       "leitura": "jñāsyadhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यामि",
+       "leitura": "jñāsyāmi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यावः",
+       "leitura": "jñāsyāvaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यामः",
+       "leitura": "jñāsyāmaḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यामसि",
+       "leitura": "jñāsyāmasi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ज्ञास्ये",
+       "leitura": "jñāsye",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यावहे",
+       "leitura": "jñāsyāvahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यामहे",
+       "leitura": "jñāsyāmahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यत्",
+       "leitura": "jñāsyat",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ज्ञास्यमान",
+       "leitura": "jñāsyamāna",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Vedic."
+    }
+   ],
+   "definicoes": [
+    "third-person singular future active indicative of ज्ञा (√jñā)"
+   ],
+   "fonte": "Wiktionary (en): ज्ञास्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/ज्ञास्यति"
+  },
   "तनोति": {
+   "cab_txt": "class 8, type P, root तन्",
    "classe": 8,
    "tipo": {
     "sigla": "P",
@@ -37910,6 +40503,7 @@
    "url": "https://en.wiktionary.org/wiki/तनोति"
   },
   "तिष्ठति": {
+   "cab_txt": "class 1, type P, root स्था",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -39026,6 +41620,7 @@
    "url": "https://en.wiktionary.org/wiki/तिष्ठति"
   },
   "तुदति": {
+   "cab_txt": "class 6, type P, root तुद्",
    "classe": 6,
    "tipo": {
     "sigla": "P",
@@ -39779,7 +42374,232 @@
    "fonte": "Wiktionary (en): तुदति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/तुदति"
   },
+  "ददर्श": {
+   "cab_txt": "type P, perfect, root दृश्",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "दृश्",
+   "cabeca": [
+    "द॒दर्श॑ • (dadárśa) third-singular indicative (type P, perfect, root दृश्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: द॒दर्श॑ (dadárśa), द॒दृ॒शे (dadṛśé)",
+     "formas": [
+      {
+       "dev": "द॒दर्श॑",
+       "leitura": "dadárśa",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शतुः॑",
+       "leitura": "dadṛśátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शुः",
+       "leitura": "dadṛśúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शे",
+       "leitura": "dadṛśé",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शाते॑",
+       "leitura": "dadṛśā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शि॒रे",
+       "leitura": "dadṛśiré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श्रे",
+       "leitura": "dadṛśré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "ददृश्रिरे",
+       "leitura": "dadṛśrire",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": "4"
+      },
+      {
+       "dev": "द॒दर्शि॑थ",
+       "leitura": "dadárśitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शथुः॑",
+       "leitura": "dadṛśáthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श",
+       "leitura": "dadṛśá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शि॒षे",
+       "leitura": "dadṛśiṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒क्षे",
+       "leitura": "dadṛkṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒शाथे॑",
+       "leitura": "dadṛśā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शि॒ध्वे",
+       "leitura": "dadṛśidhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒ड्ढ्वे",
+       "leitura": "dadṛḍḍhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दर्श॑",
+       "leitura": "dadárśa",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शि॒व",
+       "leitura": "dadṛśivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श्व",
+       "leitura": "dadṛśvá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒शि॒म",
+       "leitura": "dadṛśimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श्म",
+       "leitura": "dadṛśmá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒शे",
+       "leitura": "dadṛśé",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒शि॒वहे॑",
+       "leitura": "dadṛśiváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श्वहे॑",
+       "leitura": "dadṛśváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒शि॒महे॑",
+       "leitura": "dadṛśimáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "द॒दृ॒श्महे॑",
+       "leitura": "dadṛśmáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒श्राम्",
+       "leitura": "dadṛśrā́m",
+       "marcas": "3|p|perf|mid|imp",
+       "nota": "1"
+      },
+      {
+       "dev": "द॒दृ॒श्वांस्",
+       "leitura": "dadṛśvā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "दर्शिवांस्",
+       "leitura": "darśivāṃs",
+       "marcas": "perf|act|part",
+       "nota": "2"
+      },
+      {
+       "dev": "ददृशिवांस्",
+       "leitura": "dadṛśivāṃs",
+       "marcas": "perf|act|part",
+       "nota": "3"
+      },
+      {
+       "dev": "द॒दृ॒शा॒न",
+       "leitura": "dadṛśāná",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "imperative",
+      "participles"
+     ],
+     "notas": "1Vedic.2Later Sanskrit.3Kaṭha Upaniṣad.4Taittirīya Brāhmaṇa.The subjunctive, optative and imperative of the perfect are only used in Vedic Sanskrit, and are rare outside the Rigveda. Only the attested forms are shown."
+    }
+   ],
+   "definicoes": [
+    "perfect of दृश् (dṛś, “to see”)"
+   ],
+   "fonte": "Wiktionary (en): ददर्श (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/ददर्श"
+  },
   "ददाति": {
+   "cab_txt": "class 3, type P, root दा",
    "classe": 3,
    "tipo": {
     "sigla": "P",
@@ -40950,6 +43770,7 @@
    "url": "https://en.wiktionary.org/wiki/ददाति"
   },
   "दीव्यति": {
+   "cab_txt": "class 4, type P, root दिव्",
    "classe": 4,
    "tipo": {
     "sigla": "P",
@@ -41715,6 +44536,7 @@
    "url": "https://en.wiktionary.org/wiki/दीव्यति"
   },
   "द्रक्ष्यति": {
+   "cab_txt": "type P, future, root दृश्",
    "classe": null,
    "tipo": {
     "sigla": "P",
@@ -42009,6 +44831,7 @@
    "url": "https://en.wiktionary.org/wiki/द्रक्ष्यति"
   },
   "नयति": {
+   "cab_txt": "class 1, type P, root नी",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -42763,6 +45586,7 @@
    "url": "https://en.wiktionary.org/wiki/नयति"
   },
   "पश्यति": {
+   "cab_txt": "class 4, type P, present, root पश्",
    "classe": 4,
    "tipo": {
     "sigla": "P",
@@ -43523,7 +46347,296 @@
    "fonte": "Wiktionary (en): पश्यति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/पश्यति"
   },
+  "पास्यति": {
+   "cab_txt": "type P, future, root पा",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "पा",
+   "cabeca": [
+    "पा॒स्यति॑ • (pāsyáti) third-singular indicative (type P, future, root पा)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: पा॒स्यति॑ (pāsyáti), पा॒स्यते॑ (pāsyáte)",
+     "formas": [
+      {
+       "dev": "पा॒स्यति॑",
+       "leitura": "pāsyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यतः॑",
+       "leitura": "pāsyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यन्ति॑",
+       "leitura": "pāsyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यते॑",
+       "leitura": "pāsyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्येते॑",
+       "leitura": "pāsyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यन्ते॑",
+       "leitura": "pāsyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यसि॑",
+       "leitura": "pāsyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यथः॑",
+       "leitura": "pāsyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यथ॑",
+       "leitura": "pāsyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यसे॑",
+       "leitura": "pāsyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्येथे॑",
+       "leitura": "pāsyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यध्वे॑",
+       "leitura": "pāsyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यामि॑",
+       "leitura": "pāsyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यावः॑",
+       "leitura": "pāsyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यामः॑",
+       "leitura": "pāsyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्याम॑सि",
+       "leitura": "pāsyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "पा॒स्ये",
+       "leitura": "pāsyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्याव॑हे",
+       "leitura": "pāsyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्याम॑हे",
+       "leitura": "pāsyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यत्",
+       "leitura": "pāsyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "पा॒स्यमा॑न",
+       "leitura": "pāsyámāna",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Conditional: अपा॑स्यत् (ápāsyat), अपा॑स्यत (ápāsyata)",
+     "formas": [
+      {
+       "dev": "अपा॑स्यत्",
+       "leitura": "ápāsyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यताम्",
+       "leitura": "ápāsyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यन्",
+       "leitura": "ápāsyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यत",
+       "leitura": "ápāsyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्येताम्",
+       "leitura": "ápāsyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यन्त",
+       "leitura": "ápāsyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यः",
+       "leitura": "ápāsyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यतम्",
+       "leitura": "ápāsyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यत",
+       "leitura": "ápāsyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यथाः",
+       "leitura": "ápāsyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्येथाम्",
+       "leitura": "ápāsyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यध्वम्",
+       "leitura": "ápāsyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यम्",
+       "leitura": "ápāsyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्याव",
+       "leitura": "ápāsyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्याम",
+       "leitura": "ápāsyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्ये",
+       "leitura": "ápāsye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यावहि",
+       "leitura": "ápāsyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अपा॑स्यामहि",
+       "leitura": "ápāsyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of पा (pā, “to drink”)"
+   ],
+   "fonte": "Wiktionary (en): पास्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/पास्यति"
+  },
   "पिबति": {
+   "cab_txt": "class 1, type P, root पा",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -44777,7 +47890,191 @@
    "fonte": "Wiktionary (en): पिबति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/पिबति"
   },
+  "बभूव": {
+   "cab_txt": "type P, perfect, root भू",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "भू",
+   "cabeca": [
+    "ब॒भूव॑ • (babhū́va) third-singular indicative (type P, perfect, root भू)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Perfect: ब॒भूव॑ (babhū́va), ब॒भू॒वे (babhūvé)",
+     "formas": [
+      {
+       "dev": "ब॒भूव॑",
+       "leitura": "babhū́va",
+       "marcas": "3|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वतुः॑",
+       "leitura": "babhūvátuḥ",
+       "marcas": "3|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वुः",
+       "leitura": "babhūvúḥ",
+       "marcas": "3|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वे",
+       "leitura": "babhūvé",
+       "marcas": "3|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वाते॑",
+       "leitura": "babhūvā́te",
+       "marcas": "3|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒रे",
+       "leitura": "babhūviré",
+       "marcas": "3|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भूथ॑",
+       "leitura": "babhū́tha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भूवि॑थ",
+       "leitura": "babhū́vitha",
+       "marcas": "2|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वथुः॑",
+       "leitura": "babhūváthuḥ",
+       "marcas": "2|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒व",
+       "leitura": "babhūvá",
+       "marcas": "2|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒षे",
+       "leitura": "babhūviṣé",
+       "marcas": "2|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वाथे॑",
+       "leitura": "babhūvā́the",
+       "marcas": "2|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒ध्वे",
+       "leitura": "babhūvidhvé",
+       "marcas": "2|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भूव॑",
+       "leitura": "babhū́va",
+       "marcas": "1|s|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒व",
+       "leitura": "babhūvivá",
+       "marcas": "1|d|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒म",
+       "leitura": "babhūvimá",
+       "marcas": "1|p|perf|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वे",
+       "leitura": "babhūvé",
+       "marcas": "1|s|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒वहे॑",
+       "leitura": "babhūviváhe",
+       "marcas": "1|d|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वि॒महे॑",
+       "leitura": "babhūvimáhe",
+       "marcas": "1|p|perf|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒यात्",
+       "leitura": "babhūyā́t",
+       "marcas": "3|s|perf|act|opt",
+       "nota": "1"
+      },
+      {
+       "dev": "ब॒भू॒याः",
+       "leitura": "babhūyā́ḥ",
+       "marcas": "2|s|perf|act|opt",
+       "nota": "1"
+      },
+      {
+       "dev": "ब॒भूतु॑",
+       "leitura": "babhū́tu",
+       "marcas": "3|s|perf|act|imp",
+       "nota": "1"
+      },
+      {
+       "dev": "ब॒भू॒वांस्",
+       "leitura": "babhūvā́ṃs",
+       "marcas": "perf|act|part",
+       "nota": null
+      },
+      {
+       "dev": "ब॒भू॒वा॒न",
+       "leitura": "babhūvāná",
+       "marcas": "perf|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "optative/potential",
+      "imperative",
+      "participles"
+     ],
+     "notas": "1Vedic.The subjunctive, optative and imperative of the perfect are only used in Vedic Sanskrit, and are rare outside the Rigveda. Only the attested forms are shown."
+    }
+   ],
+   "definicoes": [
+    "perfect of भू (bhū)"
+   ],
+   "fonte": "Wiktionary (en): बभूव (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/बभूव"
+  },
   "भवति": {
+   "cab_txt": "class 1, type P, root भू",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -45894,6 +49191,7 @@
    "url": "https://en.wiktionary.org/wiki/भवति"
   },
   "भविष्यति": {
+   "cab_txt": "class 1, type P, future, root भू",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -46188,6 +49486,7 @@
    "url": "https://en.wiktionary.org/wiki/भविष्यति"
   },
   "भाषते": {
+   "cab_txt": "class 1, type A, present, root भाष्",
    "classe": 1,
    "tipo": {
     "sigla": "A",
@@ -46592,6 +49891,7 @@
    "url": "https://en.wiktionary.org/wiki/भाषते"
   },
   "मन्यते": {
+   "cab_txt": "class 4, type A, root मन्",
    "classe": 4,
    "tipo": {
     "sigla": "A",
@@ -47007,6 +50307,7 @@
    "url": "https://en.wiktionary.org/wiki/मन्यते"
   },
   "रुणद्धि": {
+   "cab_txt": "class 7, type P, root रुध्",
    "classe": 7,
    "tipo": {
     "sigla": "P",
@@ -47772,6 +51073,7 @@
    "url": "https://en.wiktionary.org/wiki/रुणद्धि"
   },
   "लभते": {
+   "cab_txt": "class 1, type A, root लभ्",
    "classe": 1,
    "tipo": {
     "sigla": "A",
@@ -48187,7 +51489,296 @@
    "fonte": "Wiktionary (en): लभते (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/लभते"
   },
+  "वत्स्यति": {
+   "cab_txt": "type P, future, root वस्",
+   "classe": null,
+   "tipo": {
+    "sigla": "P",
+    "titulo": "active"
+   },
+   "raiz": "वस्",
+   "cabeca": [
+    "व॒त्स्यति॑ • (vatsyáti) third-singular indicative (type P, future, root वस्)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: व॒त्स्यति॑ (vatsyáti), व॒त्स्यते॑ (vatsyáte)",
+     "formas": [
+      {
+       "dev": "व॒त्स्यति॑",
+       "leitura": "vatsyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यतः॑",
+       "leitura": "vatsyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यन्ति॑",
+       "leitura": "vatsyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यते॑",
+       "leitura": "vatsyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्येते॑",
+       "leitura": "vatsyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यन्ते॑",
+       "leitura": "vatsyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यसि॑",
+       "leitura": "vatsyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यथः॑",
+       "leitura": "vatsyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यथ॑",
+       "leitura": "vatsyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यसे॑",
+       "leitura": "vatsyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्येथे॑",
+       "leitura": "vatsyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यध्वे॑",
+       "leitura": "vatsyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यामि॑",
+       "leitura": "vatsyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यावः॑",
+       "leitura": "vatsyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यामः॑",
+       "leitura": "vatsyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्याम॑सि",
+       "leitura": "vatsyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "व॒त्स्ये",
+       "leitura": "vatsyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्याव॑हे",
+       "leitura": "vatsyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्याम॑हे",
+       "leitura": "vatsyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यत्",
+       "leitura": "vatsyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "व॒त्स्यमा॑न",
+       "leitura": "vatsyámāna",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Conditional: अव॑त्स्यत् (ávatsyat), अव॑त्स्यत (ávatsyata)",
+     "formas": [
+      {
+       "dev": "अव॑त्स्यत्",
+       "leitura": "ávatsyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यताम्",
+       "leitura": "ávatsyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यन्",
+       "leitura": "ávatsyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यत",
+       "leitura": "ávatsyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्येताम्",
+       "leitura": "ávatsyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यन्त",
+       "leitura": "ávatsyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यः",
+       "leitura": "ávatsyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यतम्",
+       "leitura": "ávatsyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यत",
+       "leitura": "ávatsyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यथाः",
+       "leitura": "ávatsyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्येथाम्",
+       "leitura": "ávatsyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यध्वम्",
+       "leitura": "ávatsyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यम्",
+       "leitura": "ávatsyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्याव",
+       "leitura": "ávatsyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्याम",
+       "leitura": "ávatsyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्ये",
+       "leitura": "ávatsye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यावहि",
+       "leitura": "ávatsyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अव॑त्स्यामहि",
+       "leitura": "ávatsyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of वस् (vas, “to dwell”)"
+   ],
+   "fonte": "Wiktionary (en): वत्स्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/वत्स्यति"
+  },
   "वदति": {
+   "cab_txt": "class 1, type P, root वद्",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -49387,6 +52978,7 @@
    "url": "https://en.wiktionary.org/wiki/वदति"
   },
   "वसति": {
+   "cab_txt": "class 1, type P, present, root वस्",
    "classe": 1,
    "tipo": {
     "sigla": "P",
@@ -50157,6 +53749,7 @@
    "url": "https://en.wiktionary.org/wiki/वसति"
   },
   "विद्यते": {
+   "cab_txt": "type A, passive, root विद्",
    "classe": null,
    "tipo": {
     "sigla": "A",
@@ -50563,6 +54156,7 @@
    "url": "https://en.wiktionary.org/wiki/विद्यते"
   },
   "शृणोति": {
+   "cab_txt": "class 5, type P, root श्रु",
    "classe": 5,
    "tipo": {
     "sigla": "P",
@@ -51447,7 +55041,293 @@
    "fonte": "Wiktionary (en): शृणोति (tabela de conjugação)",
    "url": "https://en.wiktionary.org/wiki/शृणोति"
   },
+  "श्रोष्यति": {
+   "cab_txt": "future, root श्रु",
+   "classe": null,
+   "tipo": null,
+   "raiz": "श्रु",
+   "cabeca": [
+    "श्रो॒ष्यति॑ • (śroṣyáti) third-singular indicative (future, root श्रु)"
+   ],
+   "tabelas": [
+    {
+     "titulo": "Future: श्रो॒ष्यति॑ (śroṣyáti), श्रो॒ष्यते॑ (śroṣyáte)",
+     "formas": [
+      {
+       "dev": "श्रो॒ष्यति॑",
+       "leitura": "śroṣyáti",
+       "marcas": "3|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यतः॑",
+       "leitura": "śroṣyátaḥ",
+       "marcas": "3|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यन्ति॑",
+       "leitura": "śroṣyánti",
+       "marcas": "3|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यते॑",
+       "leitura": "śroṣyáte",
+       "marcas": "3|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्येते॑",
+       "leitura": "śroṣyéte",
+       "marcas": "3|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यन्ते॑",
+       "leitura": "śroṣyánte",
+       "marcas": "3|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यसि॑",
+       "leitura": "śroṣyási",
+       "marcas": "2|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यथः॑",
+       "leitura": "śroṣyáthaḥ",
+       "marcas": "2|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यथ॑",
+       "leitura": "śroṣyátha",
+       "marcas": "2|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यसे॑",
+       "leitura": "śroṣyáse",
+       "marcas": "2|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्येथे॑",
+       "leitura": "śroṣyéthe",
+       "marcas": "2|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यध्वे॑",
+       "leitura": "śroṣyádhve",
+       "marcas": "2|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यामि॑",
+       "leitura": "śroṣyā́mi",
+       "marcas": "1|s|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यावः॑",
+       "leitura": "śroṣyā́vaḥ",
+       "marcas": "1|d|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यामः॑",
+       "leitura": "śroṣyā́maḥ",
+       "marcas": "1|p|fut|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्याम॑सि",
+       "leitura": "śroṣyā́masi",
+       "marcas": "1|p|fut|act|ind",
+       "nota": "1"
+      },
+      {
+       "dev": "श्रो॒ष्ये",
+       "leitura": "śroṣyé",
+       "marcas": "1|s|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्याव॑हे",
+       "leitura": "śroṣyā́vahe",
+       "marcas": "1|d|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्याम॑हे",
+       "leitura": "śroṣyā́mahe",
+       "marcas": "1|p|fut|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यत्",
+       "leitura": "śroṣyát",
+       "marcas": "fut|act|part",
+       "nota": null
+      },
+      {
+       "dev": "श्रो॒ष्यमा॑ण",
+       "leitura": "śroṣyámāṇa",
+       "marcas": "fut|mid|part",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person",
+      "participles"
+     ],
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Conditional: अश्रो॑ष्यत् (áśroṣyat), अश्रो॑ष्यत (áśroṣyata)",
+     "formas": [
+      {
+       "dev": "अश्रो॑ष्यत्",
+       "leitura": "áśroṣyat",
+       "marcas": "3|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यताम्",
+       "leitura": "áśroṣyatām",
+       "marcas": "3|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यन्",
+       "leitura": "áśroṣyan",
+       "marcas": "3|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यत",
+       "leitura": "áśroṣyata",
+       "marcas": "3|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्येताम्",
+       "leitura": "áśroṣyetām",
+       "marcas": "3|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यन्त",
+       "leitura": "áśroṣyanta",
+       "marcas": "3|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यः",
+       "leitura": "áśroṣyaḥ",
+       "marcas": "2|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यतम्",
+       "leitura": "áśroṣyatam",
+       "marcas": "2|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यत",
+       "leitura": "áśroṣyata",
+       "marcas": "2|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यथाः",
+       "leitura": "áśroṣyathāḥ",
+       "marcas": "2|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्येथाम्",
+       "leitura": "áśroṣyethām",
+       "marcas": "2|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यध्वम्",
+       "leitura": "áśroṣyadhvam",
+       "marcas": "2|p|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यम्",
+       "leitura": "áśroṣyam",
+       "marcas": "1|s|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्याव",
+       "leitura": "áśroṣyāva",
+       "marcas": "1|d|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्याम",
+       "leitura": "áśroṣyāma",
+       "marcas": "1|p|cond|act|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्ये",
+       "leitura": "áśroṣye",
+       "marcas": "1|s|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यावहि",
+       "leitura": "áśroṣyāvahi",
+       "marcas": "1|d|cond|mid|ind",
+       "nota": null
+      },
+      {
+       "dev": "अश्रो॑ष्यामहि",
+       "leitura": "áśroṣyāmahi",
+       "marcas": "1|p|cond|mid|ind",
+       "nota": null
+      }
+     ],
+     "rotulos": [
+      "active",
+      "middle",
+      "singular",
+      "dual",
+      "plural",
+      "indicative",
+      "3rd person",
+      "2nd person",
+      "1st person"
+     ],
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "future of श्रु (śru)"
+   ],
+   "fonte": "Wiktionary (en): श्रोष्यति (tabela de conjugação)",
+   "url": "https://en.wiktionary.org/wiki/श्रोष्यति"
+  },
   "सुनोति": {
+   "cab_txt": "class 5, type P, root सु",
    "classe": 5,
    "tipo": {
     "sigla": "P",
@@ -52466,8 +56346,84 @@
     "valor": "The aorist system includes aorist proper (with past indicative meaning, e.g. abhūḥ 'you were') and some of the forms of the ancient injunctive (used almost exclusively with mā in prohibitions, e.g. mā bhūḥ 'don't be'). The principal distinction of the two is the presence/absence of an augment – á- prefixed to the stem.",
     "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
    },
+   "perf": {
+    "valor": "The perfect system includes only the perfect (with past indicative meaning). The stem is formed with reduplication; the reduplicated vowel is usually a, but u or i for verbs containing them.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "perf_forte": {
+    "valor": "This system also produces separate \"strong\" and \"weak\" forms of the verb — the strong guṇa form is used with the singular active, and the weak zero-grade form with the rest. In some verbs, the 3rd and optionally 1st person are further strengthened until the root syllable becomes heavy.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_tipos": {
+    "valor": "The aorist system stem actually has three different formations: the simple aorist, the reduplicating aorist (semantically related to the causative verb), and the sibilant aorist.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_raiz": {
+    "valor": "This aorist is formed by directly adding the athematic secondary endings to the root. Originally this type also had different strong and weak stems for the singular and plural, but verbs that both allow this distinction and utilize this type of aorist are exceptionally rare.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_a": {
+    "valor": "This class is formed with a thematized zero-grade root, and takes regular thematic endings.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_s": {
+    "valor": "This is the most productive aorist class for regular aniṭ verbs, made by suffixing s to the root. All active voice forms use the vṛddhi grade, and middle forms use the weakest grade that produces a heavy root syllable; √kṛ- and some verbs in ā may irregularly use zero grade in place of the latter.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_is": {
+    "valor": "This aorist form contains the suffix -iṣ- and is the productive form of regular seṭ verbs. The strong active stem is usually strengthened until the root syllable is heavy, and the weak middle stem usually assumes the guṇa grade. Some verbs in a followed by a single consonant, such as grah-, do not take additional strengthening in the active.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "fut": {
+    "valor": "The simple future stem is formed with the suffix -sya- or -iṣya- and the guṇa grade of the root.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "fut_peri": {
+    "valor": "The periphrastic future is formed by first deriving the agentive noun from the root using -tṛ, and attaching forms of the verb as- 'to be' as auxiliary, in the first and second persons. In the third person, the masculine form of the agentive noun stands in for all actors, masculine, feminine or neuter.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "cond": {
+    "valor": "There is also a conditional, formed from the future stem as the imperfect is formed from a thematic present stem. Rarely used in Classical Sanskrit, the conditional refers to hypothetical actions.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
    "perdas": {
     "valor": "Some of the features of the verbal system, however, have been lost in the classical language, compared to the older Vedic Sanskrit, and in other cases, distinctions that have existed between different tenses have been blurred in the later language. Classical Sanskrit thus does not have the subjunctive or the injunctive mood, has dropped a variety of infinitive forms, and the distinctions in meaning between the imperfect, perfect and aorist forms are barely maintained and ultimately lost.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aum_ex1": {
+    "valor": "icch·á·ti -> aí·cch·a·t",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aum_ex2": {
+    "valor": "urṇó·ti -> aú·rṇo·t",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aum_ex3": {
+    "valor": "ṛdh·nó·ti -> ā́r·dh·no·t",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "peri_medio": {
+    "valor": "The medio-passive forms are hardly ever found in the literature.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "pp_part": {
+    "valor": "| Past participle | bhū·tá | kṛ·tá",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "pp_perf": {
+    "valor": "| Perfect | babhū́·va | cakā́r·a",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "pp_aor": {
+    "valor": "| Aorist | á·bhū·t | á·kār·ṣ·īt",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "pp_inf": {
+    "valor": "| Infinitive | bháv·i·tum | kár·tum",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "set": {
+    "valor": "Sanskrit roots may also be classified, independent of their gaṇa, into three groups, depending on whether they take the vowel i before certain tense markers. Since the term used for this vowel by Sanskrit grammarians is iṭ, these two groups are called seṭ (with iṭ), veṭ (optional iṭ), and aniṭ (with",
     "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
    }
   },
@@ -52627,8 +56583,120 @@
      "| 1st | kar·áv·āni | kar·áv·āva | kar·áv·āma | kar·áv·ai | kar·áv·āvahai | kar·áv·āmahai"
     ],
     "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "perf_kr": {
+    "valor": [
+     "| 3rd | cakā́r·a | cakr·atús | cakr·ús | cakr·é | cakr·ā́te | cakri·ré",
+     "| 2nd | cakár·tha | cakr·áthus | cakr·á | cakṛ·sé | cakr·ā́the | cakṛ·dhvé",
+     "| 1st | cakā́r·a | cakṛ·vá | cakṛ·má | cakr·é | cakṛ·váhe | cakṛ·máhe"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "aor_gam": {
+    "valor": [
+     "| 3rd | á·gam·at | á·gam·atām | á·gam·an | á·dā·t | á·dā·tām | á·d·us",
+     "| 2nd | á·gam·as | á·gam·atam | á·gam·ata | á·dā·s | á·dā·tam | á·dā·ta",
+     "| 1st | á·gam·am | á·gam·āva | á·gam·āma | á·dā·m | á·dā·va | á·dā·ma"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "fut_kr": {
+    "valor": [
+     "| 3rd | kar·iṣyá·ti | kar·iṣyá·tas | kar·iṣy·ánti | kar·iṣyá·te | kar·iṣy·éte | kar·iṣy·ánte",
+     "| 2nd | kar·iṣyá·si | kar·iṣyá·thas | kar·iṣyá·tha | kar·iṣyá·se | kar·iṣy·éthe | kar·iṣyá·dhve",
+     "| 1st | kar·iṣyā́·mi | kar·iṣyā́·vas | kar·iṣyā́·mas | kar·iṣy·é | kar·iṣyā́·vahe | kar·iṣyā́·mahe"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "fut_peri_da": {
+    "valor": [
+     "| 3rd | dā·tā́ | dā·tā́rau | dā·tā́ras",
+     "| 2nd | dā·tā́·si | dā·tā́·sthas | dā·tā́·stha",
+     "| 1st | dā·tā́·smi | dā·tā́·svas | dā·tā́·smas"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   "cond_kr": {
+    "valor": [
+     "| 3rd | á·kar·iṣya·t | á·kar·iṣya·tām | á·kar·iṣya·n | á·kar·iṣya·ta | á·kar·iṣy·etām | á·kar·iṣy·anta",
+     "| 2nd | á·kar·iṣya·s | á·kar·iṣya·tam | á·kar·iṣya·ta | á·kar·iṣya·thās | á·kar·iṣy·ethām | á·kar·iṣya·dhvam",
+     "| 1st | á·kar·iṣya·m | á·kar·iṣyā·va | á·kar·iṣyā·ma | á·kar·iṣy·e | á·kar·iṣyā·vahi | á·kar·iṣyā·mahi"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
    }
-  }
+  },
+  "redup": [
+   {
+    "raiz": "√budh-",
+    "redup": "bu·budh-",
+    "obs": "standard",
+    "valor": "| √budh- | bu·budh- | standard",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√śru-",
+    "redup": "śu·śru-",
+    "obs": "standard",
+    "valor": "| √śru- | śu·śru-",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√dhā-",
+    "redup": "da·dhā-",
+    "obs": "aspirate → non-aspirate",
+    "valor": "| √dhā- | da·dhā- | aspirate → non-aspirate",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√kṛ-",
+    "redup": "ca-kṛ",
+    "obs": "guttural → palatal",
+    "valor": "| √kṛ- | ca-kṛ | guttural → palatal",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√khid-",
+    "redup": "ci·khid-",
+    "obs": "guttural → palatal",
+    "valor": "| √khid- | ci·khid-",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√grabh-",
+    "redup": "ja·grabh-",
+    "obs": "guttural → palatal",
+    "valor": "| √grabh- | ja·grabh-",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√hṛ-",
+    "redup": "ja·hṛ-",
+    "obs": "guttural → palatal",
+    "valor": "| √hṛ- | ja·hṛ-",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√stṛ-",
+    "redup": "ta·stṛ-",
+    "obs": "second consonant in a cluster",
+    "valor": "| √stṛ- | ta·stṛ- | second consonant in a cluster",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√sthā-",
+    "redup": "ta·sthā-",
+    "obs": "second consonant in a cluster",
+    "valor": "| √sthā- | ta·sthā-",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   },
+   {
+    "raiz": "√skand-",
+    "redup": "ca·skand-",
+    "obs": "a combination of above rules",
+    "valor": "| √skand- | ca·skand- | a combination of above rules",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_verbs"
+   }
+  ]
  },
  "casos": {
   "funcoes": [

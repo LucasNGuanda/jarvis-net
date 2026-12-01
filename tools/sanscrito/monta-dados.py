@@ -206,7 +206,7 @@ for f in sorted(glob.glob(os.path.join(P, "verb", "*.html"))):
         for li in re.findall(r"<li>(.*?)(?=<li>|\Z)", ol, re.S):
             t = re.sub(r"\s+", " ", _txt(re.split(r"<dl>|<ul>|<ol>", li)[0]))
             if t: defs.append(t[:220])
-    if tabelas: conj[w] = {"classe": int(mcl.group(1)) if mcl else None, "tipo": {"sigla": mtipo.group(2), "titulo": mtipo.group(1)} if mtipo else None, "raiz": _txt(mraiz.group(1)) if mraiz else None, "cabeca": cab[:3], "tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de conjugação)", "url": "https://en.wiktionary.org/wiki/" + w}
+    if tabelas: conj[w] = {"cab_txt": re.sub(r"\s+", " ", _txt(re.search(r"third-singular indicative</span> \((.*?)\)</span>", sec, re.S).group(1))) if re.search(r"third-singular indicative</span> \((.*?)\)</span>", sec, re.S) else None, "classe": int(mcl.group(1)) if mcl else None, "tipo": {"sigla": mtipo.group(2), "titulo": mtipo.group(1)} if mtipo else None, "raiz": _txt(mraiz.group(1)) if mraiz else None, "cabeca": cab[:3], "tabelas": tabelas, "definicoes": defs[:14], "fonte": "Wiktionary (en): " + w + " (tabela de conjugação)", "url": "https://en.wiktionary.org/wiki/" + w}
 # ---- verbos: Wikipedia (en), "Sanskrit verbs" (frases de regra, tabela das dez classes, terminações, conjugação-modelo de bhū e de kṛ) ----
 U_VB = "https://en.wikipedia.org/wiki/Sanskrit_verbs"
 verbos_wp = {"frases": {}, "classes": [], "terminacoes": [], "modelos": {}}
@@ -220,16 +220,30 @@ if os.path.exists(arq_vb):
         ("term_intro", "Conjugational endings in Sanskrit convey person, number, and voice"), ("term_uso", "Primary endings are used with present indicative and future forms"), ("classes", "Based on the treatment they undergo to form the stem"), ("classes_ordem", "No discoverable grammatical principle"),
         ("sistema_pres", "The present system includes the present tense"), ("tematicas", "All thematic classes have invariant stems"), ("pres_term", "The present indicative takes primary endings"), ("impf", "The imperfect takes the augment and secondary endings"),
         ("opt_tem", "The present optative takes the suffix -e"), ("imp", "The imperative has its own set of special endings"), ("atem_pres", "The present indicative used the strong stem in the singular"), ("atem_impf", "The imperfect uses the two stems in the same way"),
-        ("atem_opt", "The optative takes the suffix -yā́- in the active"), ("atem_imp", "The imperative uses the strong stem in all of the 1st person forms"), ("atem_imp2", "The 2nd person active may have no ending"), ("partes", "It is difficult to generalize how many principal parts"), ("parasmai", "↑ parasmaipada"), ("atmane", "↑ atmanepada"), ("aor_inj", "The aorist system includes aorist proper"), ("perdas", "Some of the features of the verbal system, however, have been lost"))
+        ("atem_opt", "The optative takes the suffix -yā́- in the active"), ("atem_imp", "The imperative uses the strong stem in all of the 1st person forms"), ("atem_imp2", "The 2nd person active may have no ending"), ("partes", "It is difficult to generalize how many principal parts"), ("parasmai", "↑ parasmaipada"), ("atmane", "↑ atmanepada"), ("aor_inj", "The aorist system includes aorist proper"), ("perf", "The perfect system includes only the perfect"), ("perf_forte", "This system also produces separate"), ("aor_tipos", "The aorist system stem actually has three different formations"), ("aor_raiz", "This aorist is formed by directly adding the athematic secondary endings"),
+        ("aor_a", "This class is formed with a thematized zero-grade root"), ("aor_s", "This is the most productive aorist class for regular aniṭ verbs"), ("aor_is", "This aorist form contains the suffix -iṣ-"), ("fut", "The simple future stem is formed with the suffix"), ("fut_peri", "The periphrastic future is formed by first deriving"), ("cond", "There is also a conditional, formed from the future stem"), ("perdas", "Some of the features of the verbal system, however, have been lost"))
     for chave, comeco in FR_VB:
         try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:900], "url": U_VB}
         except Exception: pass
     for l in vb:
         if re.match(r"^\| √[^|]+\| \|", l): verbos_wp["classes"].append({"valor": l, "url": U_VB})
         if re.match(r"^\| (Primary|Secondary|Perfect|Imperative) \| 3 \|", l) or re.match(r"^\| [12] \| -", l): verbos_wp["terminacoes"].append({"valor": l, "url": U_VB})
+    # padrões de reduplicação: as linhas "| √budh- | bu·budh- | standard" da tabela "Reduplication patterns"
+    i_r = next((i for i, l in enumerate(vb) if l.startswith("Reduplication patterns")), None)
+    if i_r is not None:
+        obs = ""; verbos_wp["redup"] = []
+        for l in vb[i_r + 2:i_r + 14]:
+            c = [y.strip() for y in l.strip("|").split("|")]
+            if not l.startswith("| √") or len(c) < 2: break
+            if len(c) > 2 and c[2]: obs = c[2]
+            verbos_wp["redup"].append({"raiz": c[0], "redup": c[1], "obs": obs, "valor": l, "url": U_VB})
+    for chave, comeco in (("aum_ex1", "icch·á·ti ->"), ("aum_ex2", "urṇó·ti ->"), ("aum_ex3", "ṛdh·nó·ti ->"), ("peri_medio", "The medio-passive forms are hardly ever found"), ("pp_part", "| Past participle |"), ("pp_perf", "| Perfect | babhū"), ("pp_aor", "| Aorist | á·bhū"), ("pp_inf", "| Infinitive |"), ("set", "Sanskrit roots may also be classified, independent of their gaṇa")):
+        try: verbos_wp["frases"][chave] = {"valor": acha(vb, comeco)[:300], "url": U_VB}
+        except Exception: pass
     # as tabelas-modelo: as três linhas (3rd, 2nd, 1st) depois de cada frase de regra
     for chave, comeco in (("pres_tem", "The present indicative takes primary endings"), ("impf_tem", "The imperfect takes the augment and secondary endings"), ("opt_tem", "The present optative takes the suffix -e"), ("imp_tem", "The imperative has its own set of special endings"),
-                          ("pres_atem", "The alternate forms for class 3"), ("impf_atem", "The imperfect uses the two stems in the same way"), ("opt_atem", "The optative takes the suffix -yā́- in the active"), ("imp_atem", "The 2nd person active may have no ending")):
+                          ("pres_atem", "The alternate forms for class 3"), ("impf_atem", "The imperfect uses the two stems in the same way"), ("opt_atem", "The optative takes the suffix -yā́- in the active"), ("imp_atem", "The 2nd person active may have no ending"),
+                          ("perf_kr", "Most verbs ending in consonants behave as seṭ in the perfect"), ("aor_gam", "From √gam- and √dā-"), ("fut_kr", "The simple future stem is formed with the suffix"), ("fut_peri_da", "The periphrastic future is formed by first deriving"), ("cond_kr", "There is also a conditional, formed from the future stem")):
         i0 = next((i for i, l in enumerate(vb) if l.startswith(comeco)), None)
         if i0 is None: continue
         linhas = [l for l in vb[i0 + 1:i0 + 8] if re.match(r"^\| (3rd|2nd|1st) \|", l)]

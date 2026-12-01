@@ -516,6 +516,7 @@ for w, chave, pt in VB_PT:
                 continue
             if f["nota"] and f["nota"] not in marcas: erros.append(f"verbo: {w} {f['marcas']}: forma com índice {f['nota']} sem nota na tabela")
             cel = o["t"].setdefault(TEMPO_M[(m[2], m[4])], {}).setdefault(m[3], {}).setdefault(m[0], [[], [], []])["sdp".index(m[1])]
+            if any(x["iast"] == lido for x in cel): continue   # forma repetida na mesma casa da tabela da fonte: entra uma vez
             cel.append({"d": d, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d, "iast": lido})
     for tk, vz in o["t"].items():
         for v, ps in vz.items():
@@ -529,6 +530,54 @@ for w, chave, pt in VB_PT:
     voz0 = "mid" if o["tipo"] == "A" else "act"
     if o["t"]["pres"].get(voz0, {}).get("3", [[{}]])[0][0].get("iast") != o["iast"]: erros.append(f"verbo: {w}: a 3ª do singular da tabela não é a forma de citação")
     VERB.append(o)
+# ---- outros tempos (SG10): páginas do futuro, do perfeito e do aoristo de cada raiz; as tabelas entram no verbo do banco que tem a MESMA raiz no cabeçalho
+EXTRA_PG = ["भविष्यति", "गमिष्यति", "पास्यति", "वत्स्यति", "करिष्यति", "ज्ञास्यति", "श्रोष्यति", "लप्स्यते", "बभूव", "चकार", "जगाम", "आस", "अभूत्", "अकार्षीत्", "अगमत्"]
+TEMPO_X = {("fut", "ind"): "fut", ("cond", "ind"): "cond", ("perf", "ind"): "perf", ("aor", "ind"): "aor"}
+extra_faltam = []; extra_ok = []
+for w in EXTRA_PG:
+    dd = D.get("conjugacoes", {}).get(w)
+    if not dd: extra_faltam.append(w); continue
+    rz = "".join(ch for ch in (dd["raiz"] or "") if ch not in VED); alvo = [o for o in VERB if o["raiz"]["d"] == rz]
+    if len(alvo) != 1: erros.append(f"tempos: {w}: a raiz do cabeçalho ({dd['raiz']}) não é a de um verbo do banco"); continue
+    o = alvo[0]; novos = {}
+    for t in dd["tabelas"]:
+        marcas = le_notas(t["notas"])
+        for f in t["formas"]:
+            m = f["marcas"].split("|")
+            if len(m) != 5 or (m[2], m[4]) not in TEMPO_X or m[3] not in ("act", "mid"): continue
+            d = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"]); med_tot += 1
+            if iast(d) == lido: med_ok += 1
+            else: erros.append(f"tempos: {w} {f['marcas']}: regra {iast(d)}, fonte {lido}")
+            if f["nota"] and f["nota"] not in marcas: erros.append(f"tempos: {w} {f['marcas']}: forma com índice {f['nota']} sem nota na tabela")
+            cel = novos.setdefault(TEMPO_X[(m[2], m[4])], {}).setdefault(m[3], {}).setdefault(m[0], [[], [], []])["sdp".index(m[1])]
+            if any(x["iast"] == lido for x in cel): continue   # a mesma forma em duas tabelas da página (आस tem duas): entra uma vez
+            cel.append({"d": d, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d, "iast": lido})
+    for tk, vz in novos.items():
+        for v in list(vz):
+            ps = vz[v]
+            if any(pe not in ps or any(not c for c in ps[pe]) for pe in "321"): del vz[v]; continue   # voz incompleta na fonte: fica de fora
+            for pe in "321":
+                for c in ps[pe]:
+                    if not [x for x in c if not x.get("ved")]:
+                        for x in c: x.pop("ved", None)
+        if not vz: continue
+        if tk in o["t"]: erros.append(f"tempos: {w}: {o['iast']} já tinha o tempo {tk}"); continue
+        o["t"][tk] = vz; o.setdefault("cit", {})[tk] = {"d": w, "iast": iast(w)}; extra_ok.append(f"{o['iast']}:{tk}({'+'.join(vz)})")
+    if not novos: erros.append(f"tempos: {w}: nenhuma tabela aproveitada")
+# o futuro e o condicional de kṛ da Wikipedia têm de ser os do dicionário
+def cruza_wp(chave, verbo, tk):
+    linhas = D.get("verbos", {}).get("modelos", {}).get(chave, {}).get("valor", []); v = [o for o in VERB if o["iast"] == verbo]; okc = tot = 0; dif = []; mod = {"act": {}, "mid": {}}
+    if len(linhas) != 3 or not v or tk not in v[0]["t"]: return {"ok": 0, "total": 0, "dif": ["sem dados"]}, None
+    for l in linhas:
+        c = [y.strip() for y in l.strip("|").split("|")]; pe = c[0][0]
+        for vz, cols in (("act", c[1:4]), ("mid", c[4:7])):
+            mod[vz][pe] = [wp_forma(x) for x in cols]
+            for k, t in enumerate(cols):
+                if vz not in v[0]["t"][tk]: continue
+                tot += 1; dic = [x["iast"] for x in v[0]["t"][tk][vz][pe][k]]
+                if wp_forma(t) in dic: okc += 1
+                else: dif.append(f"{tk} {vz} {pe}{'sdp'[k]}: Wikipedia {wp_forma(t)}, dicionário {'/'.join(dic)}")
+    return {"ok": okc, "total": tot, "dif": dif}, mod
 # a tabela das dez classes da Wikipedia tem de bater com a classe que o dicionário dá aos verbos-modelo
 ORD = {"First": 1, "Second": 2, "Third": 3, "Fourth": 4, "Fifth": 5, "Sixth": 6, "Seventh": 7, "Eighth": 8, "Ninth": 9, "Tenth": 10}
 CLASSES = []
@@ -561,6 +610,14 @@ if bh:
                     mw_tot += 1; dic = [x["iast"] for x in bh[0]["t"][tk][v][pe][k]]
                     if t in dic: mw_ok += 1
                     else: mw_dif.append(f"{tk} {v} {pe}{'sdp'[k]}: Wikipedia {t}, dicionário {'/'.join(dic)}")
+CRUZ_X = {}; MODELO_X = {}
+for _ch, _vb, _tk in (("fut_kr", "karoti", "fut"), ("cond_kr", "karoti", "cond"), ("perf_kr", "karoti", "perf")):
+    CRUZ_X[_tk], MODELO_X[_tk] = cruza_wp(_ch, _vb, _tk)
+WP_TAB = {k: v["valor"] for k, v in D.get("verbos", {}).get("modelos", {}).items()}
+REDUP = [{"raiz": x["raiz"], "redup": x["redup"], "obs": x["obs"]} for x in D.get("verbos", {}).get("redup", [])]
+_impf = [t for t in D.get("conjugacoes", {}).get("भवति", {}).get("tabelas", []) if t["titulo"].startswith("Imperfect")]
+if _impf and _impf[0]["notas"]: VB_NOTAS_DIC = {"vb_dic_impf": _impf[0]["notas"]}
+else: VB_NOTAS_DIC = {}
 VB_NOTAS = {"vb_" + k: v["valor"] for k, v in D.get("verbos", {}).get("frases", {}).items()}
 # os rótulos da tabela "Present" do dicionário (o site cita "optative/potential")
 ROT_VB = (D.get("conjugacoes", {}).get("भवति", {}).get("tabelas") or [{}])[0].get("rotulos", [])
@@ -571,8 +628,8 @@ TERM_WP = [x["valor"] for x in D.get("verbos", {}).get("terminacoes", [])]
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
-         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "VERB": VERB, "CLASSES": CLASSES, "MODELO_WP": MODELO_WP, "MODELO_RAW": MODELO_RAW, "MODELO_WP_CRUZ": {"ok": mw_ok, "total": mw_tot, "dif": mw_dif}, "TERM_WP": TERM_WP, "ROT_VB": ROT_VB, "CRUZ_X": CRUZ_X, "MODELO_X": MODELO_X, "REDUP": REDUP, "WP_TAB": {k: WP_TAB[k] for k in ("perf_kr", "aor_gam", "fut_kr", "fut_peri_da", "cond_kr") if k in WP_TAB}, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}, **VB_NOTAS, **VB_NOTAS_DIC},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
 dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
@@ -582,6 +639,8 @@ print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, 
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
 print(f"verbos: {len(VERB)} ({', '.join(x['iast'] + ' ' + str(x['classe']) + x['tipo'] for x in VERB)}); ainda não baixados: {' '.join(verbos_faltam) or 'nenhum'}")
+print("outros tempos:", ", ".join(extra_ok), "| páginas ainda não baixadas:", " ".join(extra_faltam) or "nenhuma")
+print("Wikipedia (kṛ) contra o dicionário:", {k: f"{v['ok']} de {v['total']}" for k, v in CRUZ_X.items()}, [v["dif"][:4] for v in CRUZ_X.values() if v["dif"]])
 print(f"modelo de bhū da Wikipedia contra o dicionário: {mw_ok} de {mw_tot}", mw_dif[:6])
 print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
