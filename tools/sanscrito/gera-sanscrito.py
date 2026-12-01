@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Gera assets/sims/sanscrito/dados.js (SIM.SA) a partir de tools/sanscrito/dadosS.json.
+
+Regra: nada de memória. Letra, transliteração (IAST), pronúncia (IPA), som aproximado, lugar e modo de articulação, sinal de vogal,
+classe e gênero das palavras e as frases vêm do JSON (Wikipedia e Wiktionary em inglês, com trecho). O que é escrito à mão aqui é só:
+  (1) os nomes em português das classes da tabela (tradução dos rótulos da fonte, que ficam guardados ao lado);
+  (2) a escolha da palavra de exemplo de cada letra e a tradução dela (cada tradução exige uma palavra em inglês que tem de estar na definição da fonte);
+  (3) a escolha da frase e a tradução dela para o português, que é MINHA, feita a partir da tradução inglesa da fonte (a tela diz isso);
+  (4) o transliterador devanágari → IAST, que é uma regra e por isso é MEDIDO: tem de reproduzir todas as transliterações que a fonte traz.
+Com qualquer erro, não grava. Uso: python3 tools/sanscrito/gera-sanscrito.py"""
+import json, os, re, sys, unicodedata
+R = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(R, "dadosS.json"), encoding="utf-8"))
+erros = []
+
+# ---------- (4) transliterador devanágari → IAST ----------
+VOG = {"अ": "a", "आ": "ā", "इ": "i", "ई": "ī", "उ": "u", "ऊ": "ū", "ऋ": "ṛ", "ॠ": "ṝ", "ऌ": "ḷ", "ॡ": "ḹ", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au"}
+MAT = {"ा": "ā", "ि": "i", "ी": "ī", "ु": "u", "ू": "ū", "ृ": "ṛ", "ॄ": "ṝ", "ॢ": "ḷ", "ॣ": "ḹ", "े": "e", "ै": "ai", "ो": "o", "ौ": "au"}
+CON = {"क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "ṅ", "च": "c", "छ": "ch", "ज": "j", "झ": "jh", "ञ": "ñ", "ट": "ṭ", "ठ": "ṭh", "ड": "ḍ", "ढ": "ḍh", "ण": "ṇ",
+       "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "ś", "ष": "ṣ", "स": "s", "ह": "h", "ळ": "ḻ"}
+OUT = {"ं": "ṃ", "ः": "ḥ", "ँ": "m̐", "ऽ": "'", "।": "|", "॥": "||"}
+ACENTOS = "॒॑᳚‌‍"
+def iast(s):
+    s = "".join(ch for ch in s if ch not in ACENTOS)
+    out = []; i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch in CON:
+            out.append(CON[ch]); nx = s[i + 1] if i + 1 < len(s) else ""
+            if nx == "्": i += 2; continue
+            if nx in MAT: out.append(MAT[nx]); i += 2; continue
+            out.append("a"); i += 1; continue
+        if ch in VOG: out.append(VOG[ch])
+        elif ch in OUT: out.append(OUT[ch])
+        elif "०" <= ch <= "९": pass
+        else: out.append(ch)
+        i += 1
+    return "".join(out)
+def sem_acento(t):
+    """tira o acento tônico védico (agudo ou grave) da leitura da fonte; o agudo de ś faz parte da letra e fica"""
+    out, base = "", ""
+    for c in unicodedata.normalize("NFD", t):
+        if not unicodedata.combining(c): base = c
+        if c in "\u0301\u0300" and base not in "sS": continue
+        out += c
+    return unicodedata.normalize("NFC", out)
+
+# medida do transliterador: letras da tabela e todo "tr=" dos verbetes
+med_ok, med_tot, med_ruins = 0, 0, []
+for L in D["letras"]:
+    d = L["dev"].split("/")[0].strip()
+    if L["tipo"] == "sinal": continue
+    med_tot += 1
+    if iast(d) == L["iast"]: med_ok += 1
+    else: med_ruins.append(f"{d}: regra {iast(d)}, fonte {L['iast']}")
+for w, p in D["palavras"].items():
+    for e in p["entradas"]:
+        m = re.search(r"\btr=([^|}]+)", e["cabeca"])
+        if not m: continue
+        for t in m.group(1).split(","):
+            med_tot += 1
+            if unicodedata.normalize('NFC', iast(w)) == sem_acento(t.strip()): med_ok += 1
+            else: med_ruins.append(f"{w}: regra {iast(w)}, fonte {t}")
+# uma leitura da fonte pode ser de variante acentuada do mesmo verbete; qualquer diferença é listada e reprova
+if med_ruins: erros.append("transliterador difere da fonte: " + "; ".join(med_ruins))
+
+# ---------- (1) nomes em português dos rótulos da fonte ----------
+LUGAR = {"kaṇṭhya(Velar)": ("gutural", "kaṇṭhya", "velar"), "tālavya(Palatal)": ("palatal", "tālavya", "palatal"), "mūrdhanya(Retroflex)": ("cerebral", "mūrdhanya", "retroflexa"),
+         "dantya(Dental)": ("dental", "dantya", "dental"), "oṣṭhya(Labial)": ("labial", "oṣṭhya", "labial"),
+         "kaṇṭhatālavya(Palatovelar)": ("palatal", "kaṇṭhatālavya", "gutural e palatal ao mesmo tempo"), "kaṇṭhoṣṭhya(Labiovelar)": ("labial", "kaṇṭhoṣṭhya", "gutural e labial ao mesmo tempo")}
+MODO = {"sparśa(Occlusive)": ("muda (oclusiva)", "sparśa"), "anunāsika(Nasal)": ("nasal", "anunāsika"), "antastha(Approximant)": ("semivogal", "antastha"), "ūṣman/saṃgharṣī(Fricative)": ("sibilante ou aspirada (fricativa)", "ūṣman")}
+VOZ = {"aghoṣa": "surda", "saghoṣa": "sonora"}
+ASP = {"alpaprāṇa": "não aspirada", "mahāprāṇa": "aspirada"}
+LINHAS = ["gutural", "palatal", "cerebral", "dental", "labial"]
+LONGAS = {"आ", "ई", "ऊ", "ॠ", "ॡ"}
+
+# ---------- (2) palavra de exemplo de cada letra: [letra, palavra, classe no verbete, palavra em inglês da definição, tradução, referência da frase ou None] ----------
+PAL = [
+ ("अ", "अश्व", "noun", "horse", "cavalo", "RV|4.57.1"), ("आ", "आत्मन्", "noun", "breath", "sopro vital; o si mesmo", None), ("इ", "इन्द्र", "propn", "Indra", "Indra (o deus)", None),
+ ("ई", "ईश्वर", "adj", "capable", "capaz (como substantivo: senhor)", "BhP|11.23.2"), ("उ", "उदक", "noun", "water", "água", "RV|10.166.5"), ("ऊ", "ऊर्मि", "noun", "wave", "onda", "RV|6.17.12"),
+ ("ऋ", "ऋषि", "noun", "sage", "sábio vidente (rishi)", "RV|1.31.1"), ("ऌ", "कॢप्त", "adj", "arranged", "arrumado, preparado", None),
+ ("ए", "एक", "num", "one", "um", None), ("ऐ", "ऐश्वर्य", "noun", "sovereignty", "soberania, poder", None), ("ओ", "ओषधि", "noun", "herb", "erva, planta medicinal", "RV|5.83.5"), ("औ", "औषध", "noun", "medicine", "remédio", None),
+ ("अं / ं", "संस्कृत", "adj", "perfected", "bem formado, aperfeiçoado (é a palavra \"sânscrito\")", "R|5.30.17"), ("अः / ः", "दुःख", "noun", "sorrow", "sofrimento, dor", None),
+ ("क", "कर्मन्", "noun", "action", "ação, ato (karma)", "Bhag|Chapter II.47"), ("ख", "ख", "noun", "cavity", "buraco, cavidade", None), ("ग", "गुरु", "adj", "heavy", "pesado (como substantivo: mestre, guru)", "RV|4.5.6"),
+ ("घ", "घृत", "noun", "ghee", "manteiga clarificada (ghee)", "RV|5.86.6"), ("ङ", "अङ्ग", "noun", "limb", "membro do corpo", None),
+ ("च", "चक्र", "noun", "wheel", "roda", "RV|10.10.7"), ("छ", "छाया", "noun", "shade", "sombra", "RV|6.16.38"), ("ज", "जल", "noun", "water", "água", None), ("झ", "झष", "noun", "fish", "peixe", None), ("ञ", "ज्ञान", "noun", "knowledge", "conhecimento", None),
+ ("ट", "टीका", "noun", "commentary", "comentário (de um texto)", None), ("ठ", "कण्ठ", "noun", "throat", "garganta", None), ("ड", "डमरु", "noun", "drum", "tambor ritual", None), ("ढ", "दृढ", "adj", "firm", "firme", None), ("ण", "गुण", "noun", "strand", "fio, cordão (e, daí, qualidade)", None),
+ ("त", "तपस्", "noun", "heat", "calor; ascese", "MBh|15.44.30-31"), ("थ", "रथ", "noun", "chariot", "carro de guerra", "RV|8.20.12"), ("द", "देव", "noun", "god", "deus", "RV|10.90.7"), ("ध", "धर्म", "noun", "law", "lei, dever, virtude (dharma)", "Bhag|IV.8"), ("न", "नमस्", "noun", "homage", "reverência, saudação", "RV|1.27.13"),
+ ("प", "पुत्र", "noun", "son", "filho", "RV|8.18.5"), ("फ", "फल", "noun", "fruit", "fruto", None), ("ब", "बल", "noun", "strength", "força", None), ("भ", "भक्ति", "noun", "partition", "partilha (e, daí, devoção)", None), ("म", "मनस्", "noun", "mind", "mente", "RV|5.61.6-7"),
+ ("य", "योग", "noun", "yoga", "junção, atrelagem (ioga)", "RV|10.39.12"), ("र", "राजन्", "noun", "king", "rei", "RV|6.36.4"), ("ल", "लोक", "noun", "space", "espaço aberto, mundo", "RV|6.47.8.1"), ("व", "वेद", "noun", "knowledge", "conhecimento sagrado (Veda)", "RV|8.19.5"),
+ ("श", "शान्ति", "noun", "cessation", "cessação, paz", None), ("ष", "षष्", "num", "six", "seis", None), ("स", "सत्य", "adj", "true", "verdadeiro", "RV|6.22.1"), ("ह", "हस्त", "noun", "hand", "mão", "RV|2.33.7"),
+]
+# ---------- (3) tradução das frases para o português (minha, a partir da tradução inglesa da fonte) ----------
+FR_PT = {
+ "RV|4.57.1": "Com o senhor do campo, nosso amigo, nós vencemos; que ele nos dê gado, <b>cavalos</b> e sustento, pois com tais dádivas ele nos faz felizes.",
+ "BhP|11.23.2": "Ó discípulo de Bṛhaspati, não há homem neste mundo <b>capaz</b> de recompor a sua mente depois de ela ter sido perturbada pelas palavras ofensivas de uma pessoa má.",
+ "RV|10.166.5": "Que eu seja o mais alto [entre vocês, rivais], tendo tomado os seus bens seguros; meus pés pisaram as suas cabeças. Falem comigo de debaixo dos meus pés, como rãs coaxam <b>de dentro da água</b>; como rãs coaxam <b>de dentro da água</b>.",
+ "RV|6.17.12": "Libertaste a <b>onda</b> impetuosa das águas, a grande cheia dos rios, que estava cercada e detida. Dirigiste para baixo, ó Indra, o curso delas pelas encostas, correndo para o oceano.",
+ "RV|1.31.1": "Tu, Agni, foste o primeiro <b>rishi</b> Aṅgiras, uma divindade; foste o amigo auspicioso dos deuses. No teu rito nasceram os Maruts, sábios, que tudo discernem, de armas brilhantes.",
+ "RV|5.83.5": "Tu, Parjanya, por cuja função a terra se curva, por cuja função o gado de casco prospera, por cuja função as <b>plantas</b> tomam todas as formas, concede-nos grande felicidade.",
+ "R|5.30.17": "Sou bem pequeno e, acima de tudo, sou um macaco; e, mesmo assim, falarei aqui a fala <b>aperfeiçoada</b> dos humanos.",
+ "Bhag|Chapter II.47": "[E o Senhor disse:] \"Só tens direito sobre as tuas <b>ações</b>, e os resultados dessas ações não estão sob o teu controle. Nunca te consideres a causa dos resultados das tuas <b>atividades</b>, nem te apegues à inação\".",
+ "RV|4.5.6": "Purificador, Agni, concede a mim, que não descuido do teu culto, esta riqueza vasta e bem-vinda, como uma carga <b>pesada</b> a um carregador fraco, junto com alimento revigorante; riqueza segura, abundante, tangível, feita dos sete elementos.",
+ "RV|5.86.6": "Assim foi paga a Indra e Agni a oferenda que dá força, como <b>manteiga</b> purificada pelas pedras. Deem aos nossos príncipes alto renome, deem riqueza aos que cantam o seu louvor, deem alimento aos que cantam o seu louvor.",
+ "RV|10.10.7": "Eu, Yamī, estou tomada de amor por Yama, para repousar no mesmo leito ao lado dele. Como esposa eu me entregaria ao meu marido. Como <b>rodas</b> de um carro, corramos ao encontro um do outro.",
+ "RV|6.16.38": "A ti viemos em busca de abrigo, como à <b>sombra</b> contra o calor ardente.",
+ "MBh|15.44.30-31": "Também eu já não me importo com a realeza como antes, ó rainha; é a <b>ascese</b> que agora atrai por inteiro a minha mente. Esta terra toda parece vazia agora, bela senhora, e não me dá prazer.",
+ "RV|8.20.12": "Ferozes, vigorosos, de braços fortes, eles não precisam empenhar (a energia de) sua gente; arcos e flechas estão prontos nos seus <b>carros</b>; a glória (da conquista) sobre os exércitos (hostis) é de vocês.",
+ "RV|10.90.7": "Imolaram como vítima, sobre a relva sagrada, Puruṣa, nascido antes da criação; com ele sacrificaram as <b>divindades</b> que eram Sādhyas e os que eram rishis.",
+ "Bhag|IV.8": "[E o Senhor disse:] Para salvar os piedosos e destruir o mal, e para restabelecer a <b>virtude</b>, eu apareço era após era.",
+ "RV|1.27.13": "<b>Reverência</b> aos poderosos e <b>reverência</b> aos menores [deuses]; <b>reverência</b> aos mais jovens e <b>reverência</b> aos mais velhos [deuses]! Prestemos culto aos deuses, se tivermos poder: não reconheçam, ó deuses, prece melhor do que esta.",
+ "RV|8.18.5": "Pois bem sabem estes <b>filhos</b> de Aditi manter longe as inimizades; sem rival, dando amplo espaço, eles salvam da aflição.",
+ "RV|5.61.6-7": "Sim, muita mulher é mais firme e melhor do que o homem que se afasta dos deuses e não presta culto. Aquela que distingue o fraco e cansado e o homem que tem sede e passa necessidade põe a sua <b>mente</b> nos deuses.",
+ "RV|10.39.12": "Venham nesse carro que os Ṛbhus fizeram para vocês, o carro, Aśvins, mais veloz que o pensamento, em cuja <b>atrelagem</b> a filha do céu nasce e de Vivasvat vêm a noite e o dia auspiciosos.",
+ "RV|6.36.4": "Louvado por nós, faz correr a fonte, ó Indra, de riquezas excelentes e brilhantes. Pois tu és senhor dos homens, sem igual: de todo o mundo tu és o único <b>rei</b>.",
+ "RV|6.47.8.1": "Conduze-nos ao <b>espaço amplo</b>, ó tu que sabes, à felicidade, à segurança e à luz do sol.",
+ "RV|8.19.5": "O mortal que serviu a Agni com <b>oblação, lenha, saber ritual</b> e reverência, hábil no sacrifício.",
+ "RV|6.22.1": "Com estes meus hinos glorifico aquele Indra, o único a ser invocado pelos mortais; o Senhor, o Poderoso, de vigor viril, vitorioso, herói, <b>verdadeiro</b> e cheio de sabedoria.",
+ "RV|2.33.7": "Onde está aquela tua <b>mão</b> benigna, ó Rudra, que dá saúde e traz conforto, ó tu que removes a aflição que os deuses nos mandaram? Ó Forte, olha para mim com compaixão.",
+}
+OBRAS = {"RV": "Rigveda", "Bhag": "Bhagavad Gita", "MBh": "Mahabharata", "R": "Ramayana", "BhP": "Bhagavata Purana"}
+
+def limpa_wiki(t):
+    t = re.sub(r"\{\{(?:lb|c|cln|q|sa-a|\+obj|taxlink)\|[^}]*\}\}\s*", "", t)
+    t = re.sub(r"\{\{m\|sa\|([^|}]*)[^}]*\}\}", r"\1", t)
+    t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip()
+def negrito(t):
+    partes = t.split("'''"); out = ""
+    for i, x in enumerate(partes): out += ("<b>" if i % 2 else "") + x + ("</b>" if i % 2 else "")
+    return out
+def linhas(t):
+    return [negrito(re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", x).strip()) for x in re.split(r"<br\s*/?>", t) if x.strip()]
+
+usadas = {}
+LET = []
+porletra = {p[0]: p for p in PAL}
+for L in D["letras"]:
+    dv = L["dev"]; glifo = dv.split("/")[0].strip(); sinal = dv.split("/")[-1].strip() if "/" in dv else None
+    o = {"d": glifo, "iast": L["iast"], "tipo": L["tipo"], "ipaDev": L["ipa_devanagari"]}
+    if sinal: o["sinal"] = sinal
+    pr = L.get("pronuncia")
+    if pr:
+        if pr["iast"] != (L["iast"][:-1] if L["tipo"] == "consoante" else L["iast"]): erros.append(f"{glifo}: IAST da tabela de pronúncia ({pr['iast']}) difere do da tabela de letras ({L['iast']})")
+        o["ipa"] = pr["ipa"]; o["aprox"] = pr["aprox_en"]
+    else: o["ipa"] = None; o["aprox"] = None
+    if L["tipo"] == "vogal":
+        lg = LUGAR.get(L["lugar_fonte"])
+        if not lg: erros.append(f"{glifo}: lugar desconhecido {L['lugar_fonte']!r}"); continue
+        o.update({"linha": LINHAS.index(lg[0]), "lugar": lg[0], "lugarSa": lg[1], "lugarObs": lg[2], "matra": L["com_pa"], "longa": glifo in LONGAS or L["iast"] in ("e", "ai", "o", "au"),
+                  "col": {"primeira coluna": 0, "segunda coluna": 1}[L["duracao"]]})
+        if lg[1] in ("kaṇṭhatālavya", "kaṇṭhoṣṭhya"): o["col"] = 2 + {"primeira coluna": 0, "segunda coluna": 1}[L["duracao"]]; o["composta"] = True
+        if (glifo in LONGAS) != (L["duracao"] == "segunda coluna") and "composta" not in o: erros.append(f"{glifo}: breve/longa não bate com a coluna da fonte")
+    elif L["tipo"] == "consoante":
+        lg, md = LUGAR.get(L["lugar_fonte"]), MODO.get(L["modo_fonte"])
+        if not lg or not md: erros.append(f"{glifo}: rótulo desconhecido"); continue
+        o.update({"linha": LINHAS.index(lg[0]), "lugar": lg[0], "lugarSa": lg[1], "lugarObs": lg[2], "modo": md[0], "modoSa": md[1], "voz": VOZ[L["voz_fonte"]], "vozSa": L["voz_fonte"], "asp": ASP[L["aspiracao_fonte"]], "aspSa": L["aspiracao_fonte"], "col": L["coluna"]})
+    else:
+        o.update({"linha": None, "col": 0 if "ṃ" in L["iast"] else 1})
+    # palavra de exemplo
+    pp = porletra.get(dv)
+    if pp:
+        _, w, classe, chave, pt, ref = pp
+        ver = D["palavras"].get(w)
+        if not ver: erros.append(f"{glifo}: palavra {w} sem verbete baixado"); continue
+        como_sinal = False
+        if sinal:
+            if sinal not in w: erros.append(f"{glifo}: a palavra {w} não tem o sinal {sinal}")
+        elif glifo not in w:
+            # vogal que só aparece depois de consoante, na forma de sinal (a fonte dá o sinal na coluna "com प")
+            if L["tipo"] == "vogal" and L["com_pa"][1:] and L["com_pa"][1:] in w: como_sinal = True
+            else: erros.append(f"{glifo}: a palavra {w} não tem a letra")
+        ent = [e for e in ver["entradas"] if (classe is None or e["classe"] == classe) and any(re.search(r"\b" + re.escape(chave) + r"\b", limpa_wiki(d["texto"])) for d in e["defs"])]
+        if classe is None and not ent:
+            bruto = open(os.path.join(R, "dadosS.json"), encoding="utf-8").read()
+            erros.append(f"{glifo}: {w} sem entrada com cabeçalho; ver verbete")
+        if not ent and classe is not None: erros.append(f"{glifo}: {w} não tem entrada {classe} com '{chave}' na definição"); continue
+        if ent:
+            e = ent[0]; df = next(d for d in e["defs"] if re.search(r"\b" + re.escape(chave) + r"\b", limpa_wiki(d["texto"])))
+            gen = re.search(r"\{\{sa-\w+\|([mfn,]+)[|}]", e["cabeca"]); trf = re.search(r"\btr=([^|}]+)", e["cabeca"])
+            o["pal"] = {"d": w, "iast": iast(w), "classe": {"noun": "substantivo", "adj": "adjetivo", "num": "numeral", "propn": "nome próprio"}[e["classe"]], "gen": gen.group(1) if gen else None, "pt": pt, "en": limpa_wiki(df["texto"])[:160], "acento": trf.group(1).split(",")[0] if trf else None, "url": ver["url"]}
+            if como_sinal: o["pal"]["comoSinal"] = True
+            if ref:
+                cit = [c for en in ver["entradas"] for d in en["defs"] for c in d["citacoes"] if ref in c["referencia"]]
+                if not cit: erros.append(f"{glifo}: {w} sem citação {ref}")
+                elif ref not in FR_PT: erros.append(f"{glifo}: falta a tradução da frase {ref}")
+                else:
+                    c = cit[0]; obra, lugar = ref.split("|", 1)
+                    if "'''" not in c["passagem"]: erros.append(f"{glifo}: a frase {ref} não marca a palavra")
+                    o["frase"] = {"ref": f"{OBRAS[obra]} {lugar.replace('Chapter ', '')}", "sa": linhas(c["passagem"]), "iast": [negrito(iast(re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', x)).strip()) for x in re.split(r"<br\s*/?>", c["passagem"]) if x.strip()], "en": " ".join(linhas(c["traducao_en"])), "pt": FR_PT[ref]}
+                    usadas[ref] = o["frase"]
+    LET.append(o)
+# frase em que a letra aparece, para as letras cuja palavra não tem frase na fonte (a tela diz que é outra frase, não a da palavra)
+for o in LET:
+    if "frase" in o: continue
+    alvo = o.get("sinal") or o["d"]
+    for ref, f in usadas.items():
+        texto = "".join(re.sub(r"</?b>", "", x) for x in f["sa"])
+        # vogal independente e consoante: o próprio caractere tem de estar na frase
+        if alvo in texto: o["fraseDe"] = ref; break
+FRASES = {ref: f for ref, f in usadas.items()}
+# conferências de forma
+if len(LET) != 49: erros.append(f"esperava 49 letras, vieram {len(LET)}")
+cons = [o for o in LET if o["tipo"] == "consoante"]
+if len(cons) != 33: erros.append(f"esperava 33 consoantes, vieram {len(cons)}")
+for i in range(5):
+    linha = sorted([o for o in cons if o["linha"] == i and o["col"] < 5], key=lambda x: x["col"])
+    if [o["col"] for o in linha] != [0, 1, 2, 3, 4]: erros.append(f"linha {LINHAS[i]}: as cinco mudas e nasal não estão completas")
+    # aspirada = a não aspirada + h, na leitura da fonte
+    if linha and not (linha[1]["iast"] == linha[0]["iast"][:-1] + "ha" and linha[3]["iast"] == linha[2]["iast"][:-1] + "ha"): erros.append(f"linha {LINHAS[i]}: aspiradas não batem com as não aspiradas")
+for o in LET:
+    if o["tipo"] == "vogal" and o["matra"] != "प" + {v: k for k, v in MAT.items()}.get(o["iast"], "") and o["iast"] != "a": erros.append(f"{o['d']}: sinal de vogal da fonte ({o['matra']}) difere do esperado")
+if erros:
+    print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
+saida = {"LETRAS": LET, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+         "NOTAS": {k: v["valor"] for k, v in D["frases_fonte"].items()},
+         "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
+js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
+dest = os.path.join(R, "..", "..", "assets", "sims", "sanscrito", "dados.js")
+open(dest, "w", encoding="utf-8").write(js)
+sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "frase" not in o and "fraseDe" not in o]
+print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
+print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
+print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")

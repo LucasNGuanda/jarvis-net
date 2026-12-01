@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Monta tools/sanscrito/dadosS.json a partir das páginas baixadas (pasta dada como argumento).
+Uso: python3 tools/sanscrito/monta-dados.py <pasta>   (a pasta tem html/wp_*.txt, texto extraído das páginas com as células separadas por | e repetidas conforme o colspan, e wikt/<palavra>.txt, wikitexto cru)
+Regra: todo "valor" é fatia literal do texto da página; "trecho" é a linha de onde saiu. Nada é escrito de memória aqui.
+Páginas: Wikipedia (en) "Devanagari" e "Help:IPA/Sanskrit"; Wiktionary (en), um verbete por palavra (action=raw)."""
+import json, os, re, sys, glob, datetime
+P = sys.argv[1]
+R = os.path.dirname(os.path.abspath(__file__))
+dev = open(os.path.join(P, "html", "wp_Devanagari.txt"), encoding="utf-8").read().split("\n")
+ipa = open(os.path.join(P, "html", "wp_Help_IPA_Sanskrit.txt"), encoding="utf-8").read().split("\n")
+U_DEV, U_IPA = "https://en.wikipedia.org/wiki/Devanagari", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit"
+def cel(l): return [c.strip() for c in l.split("|")]
+def acha(linhas, comeco):
+    r = [l for l in linhas if l.strip().startswith(comeco)]
+    if len(r) != 1: sys.exit(f"linha não encontrada (ou repetida {len(r)}x): {comeco}")
+    return r[0].strip()
+erros = []
+letras = []
+# ---- vogais: tabela "The vowels and their arrangement are" ----
+i0 = next(i for i, l in enumerate(dev) if l.startswith("The vowels and their arrangement are"))
+cab_v = dev[i0 + 1].strip()
+for l in dev[i0 + 2:i0 + 10]:
+    c = cel(l)[1:]
+    lugar = c[0]
+    resto = [x for x in c[1:] if x]
+    # cada metade: forma independente, IAST, [ISO], IPA, com प.  A coluna ISO só aparece quando difere do IAST.
+    idx = [k for k, x in enumerate(resto) if re.match(r"^\[", x)]
+    if len(idx) != 2: erros.append("vogais: linha sem dois IPA: " + l); continue
+    metades = [resto[:idx[0] + 2], resto[idx[0] + 2:idx[1] + 2]]
+    for k, m in enumerate(metades):
+        letras.append({"tipo": "vogal" if lugar else "sinal", "dev": m[0], "iast": m[1], "ipa_devanagari": m[-2], "com_pa": m[-1], "lugar_fonte": lugar, "duracao": ["primeira coluna", "segunda coluna"][k],
+                       "fonte": "Wikipedia (en): Devanagari, tabela de vogais", "url": U_DEV, "trecho": l.strip()})
+# ---- consoantes ----
+j0 = next(i for i, l in enumerate(dev) if l.strip().startswith("| Phonetics →"))
+cab_c = [dev[j0 + k].strip() for k in range(3)]
+COLS = [("sparśa(Occlusive)", "aghoṣa", "alpaprāṇa"), ("sparśa(Occlusive)", "aghoṣa", "mahāprāṇa"), ("sparśa(Occlusive)", "saghoṣa", "alpaprāṇa"), ("sparśa(Occlusive)", "saghoṣa", "mahāprāṇa"), ("anunāsika(Nasal)", "saghoṣa", "alpaprāṇa"), ("antastha(Approximant)", "saghoṣa", "alpaprāṇa"), ("ūṣman/saṃgharṣī(Fricative)", "aghoṣa", "mahāprāṇa"), ("ūṣman/saṃgharṣī(Fricative)", "saghoṣa", "mahāprāṇa")]
+for t in ("sparśa(Occlusive)", "anunāsika(Nasal)", "antastha(Approximant)", "ūṣman/saṃgharṣī(Fricative)"):
+    if t not in cab_c[0]: erros.append("cabeçalho das consoantes sem " + t)
+cheio = lambda l: [x for x in cel(l)[2:] if x]
+# voz: surda (2 colunas), sonora (4), surda (1), sonora (1); aspiração: 2 + 2 + 2 + 2 células e depois 4 + 4 (larguras conferidas pelas células repetidas)
+if cab_c[1].count("|") != 17 or cab_c[2].count("|") != 17 or cel(cab_c[1])[2:].index("aghoṣa") != 3 or cel(cab_c[1])[2:].index("saghoṣa") != 11: erros.append("larguras do cabeçalho mudaram: " + cab_c[1])
+if cheio(cab_c[1]) != ["aghoṣa", "saghoṣa", "aghoṣa", "saghoṣa"] or cheio(cab_c[2]) != ["alpaprāṇa", "mahāprāṇa", "alpaprāṇa", "mahāprāṇa", "alpaprāṇa", "mahāprāṇa"]: erros.append("cabeçalho de voz/aspiração diferente do esperado: " + " // ".join(cab_c))
+for l in dev[j0 + 3:j0 + 8]:
+    c = cel(l)[1:]
+    lugar = c[0]; pares = c[1:]
+    # pares (letra, "iast[ipa]") nas 5 primeiras colunas; depois semivogal, sibilante surda, ह: uma célula vazia marca coluna sem letra
+    col = 0; k = 0
+    while k < len(pares) and col < 8:
+        if pares[k] == "":  # célula vazia: duas células (letra e leitura) valem uma coluna; o texto extraído repete a célula conforme o colspan
+            if k + 1 < len(pares) and pares[k + 1] == "": col += 1; k += 2
+            else: k += 1
+            continue
+        m = re.match(r"^(\S+?)\[(.+)\]$", pares[k + 1]) if k + 1 < len(pares) else None
+        if not m: erros.append(f"consoantes: célula estranha em {lugar}: {pares[k:k+2]}"); break
+        letras.append({"tipo": "consoante", "dev": pares[k], "iast": m.group(1), "ipa_devanagari": "[" + m.group(2) + "]", "lugar_fonte": lugar, "modo_fonte": COLS[col][0], "voz_fonte": COLS[col][1], "aspiracao_fonte": COLS[col][2], "coluna": col,
+                       "fonte": "Wikipedia (en): Devanagari, tabela de consoantes (o IPA dessa tabela é o do híndi, como a página diz)", "url": U_DEV, "trecho": l.strip()})
+        col += 1; k += 2
+# ---- pronúncia do sânscrito: Help:IPA/Sanskrit ----
+pron = {}
+for l in ipa:
+    c = cel(l)
+    if len(c) >= 5 and c[1] and c[2] and c[3] and c[4] and c[1] not in ("IPA",):
+        nag = c[2].split(",")[0].strip()
+        pron[nag] = {"ipa": c[1], "iast": c[3], "aprox_en": c[4], "fonte": "Wikipedia (en): Help:IPA/Sanskrit", "url": U_IPA, "trecho": l.strip()}
+for L in letras:
+    p = pron.get(L["dev"].split("/")[-1].strip()) or pron.get(L["dev"])
+    L["pronuncia"] = p
+frases_fonte = {
+    "consoantes_ipa_hindi": acha(dev, "The table below shows the consonant letters"),
+    "varnamala": acha(dev, "The letter order of Devanāgarī"),
+    "anusvara_visarga": acha(dev, "Arranged with the vowels are two consonantal diacritics")[:900],
+    "virama": acha(dev, "The virāma or halanta diacritic"),
+    "l_longo": acha(dev, "ḹ is not an actual phoneme of Sanskrit"),
+    "silabicas": acha(dev, "The syllabic consonants ॠ ṝ, ऌ ḷ, and ॡ ḹ are specific to Sanskrit"),
+    "vogal_inerente": acha(dev, "A vowel combines with a consonant in their diacritic form.")[:600],
+    "ipa_chave": acha(ipa, "| | This is the pronunciation key for IPA transcriptions of Sanskrit")[:300],
+}
+# ---- palavras: Wiktionary ----
+palavras = {}
+for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
+    w = os.path.basename(f)[:-4]; s = open(f, encoding="utf-8").read()
+    m = re.search(r"==Sanskrit==\n(.*?)(?=\n==[^=]|\Z)", s, re.S)
+    if not m: continue
+    entradas = []; atual = None
+    for l in m.group(1).split("\n"):
+        h = re.match(r"\{\{(?:sa-(noun|adj|num|adv|pron|propn|particle|verb)|head\|sa\|(numeral))\b([^}]*)\}\}", l)
+        if h: atual = {"classe": h.group(1) or "num", "cabeca": l.strip(), "defs": []}; entradas.append(atual); continue
+        if re.match(r"=+[^=]+=+\s*$", l) and re.match(r"===+\s*(Etymology|Pronunciation|Alternative|Descendants|References|Declension|Conjugation|Related|Derived|See also|Further)", l): 
+            if re.match(r"===\s*Etymology", l): atual = None
+            continue
+        if atual is None: continue
+        if re.match(r"#[^*:#]", l): atual["defs"].append({"texto": l[1:].strip(), "citacoes": []})
+        q = re.match(r"#+\*:? *\{\{(RQ|quote|quote-book|quote-text)\|(.*)\}\}\s*$", l)
+        if q and atual["defs"]:
+            corpo = q.group(2); pas = re.search(r"passage=(.*?)(?=\|t=|\|translation=|\|tr=|$)", corpo); tr = re.search(r"\|(?:t|translation)=(.*?)(?=\|[a-z]+=|$)", corpo)
+            cab = corpo.split("|passage=")[0]
+            if pas and tr: atual["defs"][-1]["citacoes"].append({"referencia": cab, "passagem": pas.group(1).strip(), "traducao_en": tr.group(1).strip(), "trecho": l.strip()[:1500]})
+    palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
+if erros: print("\n".join(erros)); sys.exit(1)
+saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(len(letras), "letras;", len(palavras), "palavras;", sum(len(d["citacoes"]) for p in palavras.values() for e in p["entradas"] for d in e["defs"]), "citações")
+for L in letras: print(L["dev"], L["iast"], L["ipa_devanagari"], L["lugar_fonte"], L.get("coluna", ""), (L["pronuncia"] or {}).get("ipa"), "|", (L["pronuncia"] or {}).get("aprox_en"))
