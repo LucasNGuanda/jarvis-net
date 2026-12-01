@@ -96,4 +96,40 @@
     const poe = (o) => { if (o.g !== undefined) g = aj("g", o.g); if (o.w0 !== undefined) w0 = aj("w0", o.w0); if (o.F0 !== undefined) F0 = aj("F0", o.F0); if (o.w !== undefined) w = aj("w", o.w); desenha(); };
     ["g", "w0", "F0", "w"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
     SIM.c4Oscilador._ult = { poe, est }; desenha(); };
+
+  /* ---------- CIV04: sistemas de EDO e plano de fases ---------- */
+  const GA4 = SIM.ga, C34 = SIM.c3;
+  /* sistema x' = ax + by, y' = cx + dy: traço, determinante, autovalores e tipo do equilíbrio na origem */
+  C4.classifica = ([[a, b], [c, d]]) => { const tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det; let tipo, av;
+    if (disc >= 0) { const s = Math.sqrt(disc); av = [[(tr + s) / 2, 0], [(tr - s) / 2, 0]]; } else av = [[tr / 2, Math.sqrt(-disc) / 2], [tr / 2, -Math.sqrt(-disc) / 2]];
+    if (Math.abs(det) < 1e-12) tipo = "degenerado (determinante zero)"; else if (det < 0) tipo = "sela"; else if (disc >= 0) tipo = tr < 0 ? "nó estável" : "nó instável"; else if (Math.abs(tr) < 1e-12) tipo = "centro"; else tipo = tr < 0 ? "espiral estável" : "espiral instável";
+    return { tr, det, disc, av, tipo, estavel: det > 0 && tr < 0 }; };
+  /* autovetor (direção) de um autovalor real */
+  C4.autovetor = ([[a, b], [c, d]], l) => { const v = Math.abs(b) > 1e-12 ? [b, l - a] : Math.abs(c) > 1e-12 ? [l - d, c] : Math.abs(a - l) < 1e-12 ? [1, 0] : [0, 1], n = Math.hypot(v[0], v[1]); return [v[0] / n, v[1] / n]; };
+  /* órbita por Runge-Kutta de 4ª ordem, de t = 0 a T (T negativo anda para trás); para quando sai da janela R */
+  C4.orbita = (M, p, T, n = 400, R = 40) => { const f = ([x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y], h = T / n, ps = [p.slice()]; let q = p.slice();
+    for (let i = 0; i < n; i++) { const k1 = f(q), k2 = f([q[0] + (h / 2) * k1[0], q[1] + (h / 2) * k1[1]]), k3 = f([q[0] + (h / 2) * k2[0], q[1] + (h / 2) * k2[1]]), k4 = f([q[0] + h * k3[0], q[1] + h * k3[1]]); q = [q[0] + (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), q[1] + (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])]; ps.push(q); if (Math.hypot(q[0], q[1]) > R) break; } return ps; };
+  C4.SISTEMAS = [
+    { id: "nó estável", M: [[-2, 1], [1, -2]] }, { id: "nó instável", M: [[2, 1], [1, 2]] }, { id: "sela", M: [[1, 2], [2, 1]] },
+    { id: "espiral estável", M: [[-0.5, -2], [2, -0.5]] }, { id: "centro", M: [[0, -2], [0.5, 0]] }, { id: "espiral instável", M: [[0.25, -1.5], [1.5, 0.25]] },
+  ];
+  /* segmentos de um retrato de fases: campo, autodireções reais e órbitas pelos pontos dados (para a frente e para trás) */
+  C4.retrato = (M, vista, pts, o = {}) => { const k = C4.classifica(M), lin = (ps, est) => ps.slice(1).map((q, i) => [ps[i], q, est]); let segs = C34.setas((x, y) => { const f = [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y], n = Math.hypot(f[0], f[1]) || 1; return [f[0] / n, f[1] / n]; }, vista, { passo: o.passo || 1, fol: 0.5, k: 0.55, est: { cor: "#4c8dff", larg: 1 } });
+    if (k.disc >= 0 && Math.abs(k.det) > 1e-12) k.av.forEach(([l], i) => { const v = C4.autovetor(M, l), L = Math.min(Math.abs(v[0]) > 1e-9 ? Math.min(-vista[0], vista[1]) / Math.abs(v[0]) : 1e9, Math.abs(v[1]) > 1e-9 ? Math.min(-vista[2], vista[3]) / Math.abs(v[1]) : 1e9); segs.push([[-L * v[0], -L * v[1]], [L * v[0], L * v[1]], { cor: l < 0 ? "#3dd68c" : "#e5484d", larg: 1.6, trac: true }]); });
+    const dentro = (q) => q[0] >= vista[0] && q[0] <= vista[1] && q[1] >= vista[2] && q[1] <= vista[3]; (pts || []).forEach((p) => { segs = segs.concat(lin(C4.orbita(M, p, o.T || 8), { cor: "var(--warn)", larg: 2.4 }), lin(C4.orbita(M, p, -(o.T || 8)), { cor: "var(--warn)", larg: 1.2 }).filter((sg) => dentro(sg[0]) && dentro(sg[1]))); }); return segs.filter((sg) => dentro(sg[0]) && dentro(sg[1])); };
+
+  /* nome: "Plano de fases: o destino de um sistema linear" · matéria: Matemática · tema: CIV04 */
+  SIM.c4Fases = (el, F) => { const S = C4.SISTEMAS, VIS = [-6, 6, -4.5, 4.5]; let is = 0;
+    const mt = (M) => `x′ = ${C4.lin2(M[0])}, y′ = ${C4.lin2(M[1])}`;
+    const pa = GA4.palco(el, { vista: VIS, passo: 0, pts: { P: [3, 2] }, rot: { P: "P" },
+      ctrls: `<div class="ctrls"><div><div class="bts">sistema: ${C4.bts("s", S.map((s) => s.id), 0)}</div></div></div>`,
+      limita: (k, p) => { const q = [Math.max(-5.5, Math.min(5.5, Math.round(p[0] * 4) / 4)), Math.max(-4, Math.min(4, Math.round(p[1] * 4) / 4))]; return Math.hypot(q[0], q[1]) < 0.2 ? [0.25, 0] : q; },
+      cena: (P) => { const g = GA4.grade(VIS); return { segs: g.segs.concat(C4.retrato(S[is].M, VIS, [P.P], { T: 10 })), txt: g.txt }; },
+      leitor: (P) => { const e = est(P), f = (v) => (v[1] === 0 ? nt(v[0], 3) : `${nt(v[0], 3)} ${v[1] < 0 ? "−" : "+"} ${nt(Math.abs(v[1]), 3)}i`); return vis("sistema", mt(S[is].M)) + vis("traço", nt(e.tr, 3)) + vis("determinante", nt(e.det, 3)) + vis("autovalores", `${f(e.av[0])} e ${f(e.av[1])}`) + vis("tipo do equilíbrio", e.tipo) + vis("distância de P(t) à origem em t = 2", nt(e.d2, 3)); },
+      status: (P) => { const e = est(P); return `O ponto P = (${nt(e.p[0])}; ${nt(e.p[1])}) é o estado inicial (arraste). A curva laranja grossa é o caminho que o estado percorre para a frente no tempo; a fina, de onde ele veio. As setinhas azuis dão a direção do movimento em cada ponto. ${e.disc >= 0 ? `Os autovalores são reais: as retas tracejadas são as <b>autodireções</b>, em que o estado anda em linha reta (verde: aproxima-se da origem; vermelha: afasta-se). ${e.tipo === "sela" ? "Um autovalor de cada sinal: quase toda órbita chega perto da origem pela direção verde e escapa pela vermelha. É uma <b>sela</b>, instável." : e.estavel ? "Os dois negativos: toda órbita termina na origem. <b>Nó estável</b>." : "Os dois positivos: toda órbita foge da origem. <b>Nó instável</b>."}` : `Os autovalores são complexos: as órbitas giram em torno da origem. ${e.tipo === "centro" ? "A parte real é zero: voltam ao ponto de partida, em curvas fechadas. <b>Centro</b>." : e.estavel ? "A parte real é negativa: espiralam para dentro. <b>Espiral estável</b>." : "A parte real é positiva: espiralam para fora. <b>Espiral instável</b>."}`} O tipo sai só do traço e do determinante da matriz.`; } });
+    el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => { is = +b.dataset.s; C4.marca(el, "s", is); pa.redesenha(); }));
+    function est(P) { P = P || pa.P; const k = C4.classifica(S[is].M), o = C4.orbita(S[is].M, P.P, 2, 400, 1e9), f = o[o.length - 1]; return Object.assign({ sistema: S[is].id, p: P.P.slice(), fim2: f, d2: Math.hypot(f[0], f[1]) }, k); }
+    SIM.c4Fases._ult = { poe: (o) => { if (o.sistema !== undefined) { is = typeof o.sistema === "number" ? o.sistema : S.findIndex((s) => s.id === o.sistema); C4.marca(el, "s", is); } if (o.p) pa.P.P = o.p.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
+  /* escrita de ax + by sem "1x" e sem "+ −" */
+  C4.lin2 = ([a, b]) => { const t = (k, v, pri) => (k === 0 ? "" : `${k < 0 ? (pri ? "−" : " − ") : pri ? "" : " + "}${Math.abs(k) === 1 ? "" : nt(Math.abs(k), 2)}${v}`), s = t(a, "x", true), u = t(b, "y", s === ""); return s + u || "0"; };
 })();

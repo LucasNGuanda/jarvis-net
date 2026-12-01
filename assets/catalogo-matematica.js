@@ -136,7 +136,7 @@ window.CATALOGO.push(
     ["CIV01","Convergência de séries: os critérios",[],true],
     ["CIV02","Séries de Fourier",[],true],
     ["CIV03","EDO lineares de 2ª ordem e ressonância",[],true],
-    ["CIV04","Sistemas de EDO e plano de fases",[]],
+    ["CIV04","Sistemas de EDO e plano de fases",[],true],
     ["CIV05","Transformada de Laplace",[]],
     ["CIV06","Equações diferenciais parciais: calor e onda",[]],
   ] },

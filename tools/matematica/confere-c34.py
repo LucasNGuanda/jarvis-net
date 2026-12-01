@@ -642,4 +642,75 @@ def _civ03():
     okk("CIV03 chefão (c): A cos ωt + B sen ωt com as fórmulas deduzidas resolve a equação forçada, e A² + B² = F₀²/D", res(lambda t: A_ * cos(w * t) + B_ * sin(w * t), 2 * g, w0 * w0, lambda t: F0 * cos(w * t)) < 1e-5 and perto(A_ * A_ + B_ * B_, F0 * F0 / D))
 _civ03()
 
+# ---------- CIV04 ----------
+def _civ04():
+    def rk2(M, p, T, n=4000):
+        f = lambda x, y: (M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y); h = T / n; x, y = p
+        for _ in range(n):
+            k1 = f(x, y); k2 = f(x + h / 2 * k1[0], y + h / 2 * k1[1]); k3 = f(x + h / 2 * k2[0], y + h / 2 * k2[1]); k4 = f(x + h * k3[0], y + h * k3[1])
+            x += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); y += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        return x, y
+    def tipo(M):
+        T = M[0][0] + M[1][1]; D = M[0][0] * M[1][1] - M[0][1] * M[1][0]; d = T * T - 4 * D
+        if D < 0: return "sela"
+        if d >= 0: return "nó estável" if T < 0 else "nó instável"
+        return "centro" if T == 0 else ("espiral estável" if T < 0 else "espiral instável")
+    def comporta(M):
+        """pelo que as órbitas fazem: distâncias à origem em t = 20 a partir de 4 pontos; e se a órbita gira (o ângulo polar dá a volta)"""
+        ds = []
+        for p in [(1, 0.3), (-0.4, 1), (0.7, -0.9), (-1, -0.2)]:
+            x, y = rk2(M, p, 20); ds.append(hypot(x, y) / hypot(*p))
+        return ("some" if max(ds) < 1e-2 else "foge" if min(ds) > 1e2 else "mistura" if max(ds) > 1e2 else "fica")
+    sim2 = lambda l1, l2: [[(l1 + l2) / 2, (l1 - l2) / 2], [(l1 - l2) / 2, (l1 + l2) / 2]]
+    okk("CIV04 chute: em x' = −y, y' = x, a órbita de (1; 0) é (cos t; sen t): em t = 2 e t = 7 a integração confere e x² + y² = 1", all(perto(rk2([[0, -1], [1, 0]], (1, 0), T)[0], cos(T), 1e-8) and perto(rk2([[0, -1], [1, 0]], (1, 0), T)[1], sin(T), 1e-8) for T in (2, 7)))
+    okk("CIV04 Teorema 1: em x' = x + 2y, y' = 2x + y: (1; 1) tem velocidade (3; 3) e (1; −1) tem velocidade (−1; 1); e^(3t)(1; 1) e e^(−t)(1; −1) conferem com a integração", (1 + 2, 2 + 1) == (3, 3) and (1 - 2, 2 - 1) == (-1, 1) and perto(rk2([[1, 2], [2, 1]], (1, 1), 1)[0], exp(3), 1e-7) and perto(rk2([[1, 2], [2, 1]], (1, -1), 1)[0], exp(-1), 1e-8))
+    for M, T, D, t in [([[1, 2], [2, 1]], 2, -3, "sela"), ([[-2, 1], [1, -2]], -4, 3, "nó estável"), ([[-1, -2], [2, -1]], -2, 5, "espiral estável")]:
+        okk(f"CIV04 Teorema 2: {M}: T = {T}, D = {D}: {t}", M[0][0] + M[1][1] == T and M[0][0] * M[1][1] - M[0][1] * M[1][0] == D and tipo(M) == t)
+    # classificação contra o comportamento, em todas as matrizes usadas no tema e no laboratório
+    casos = [[[1, 2], [2, 1]], [[-2, 1], [1, -2]], [[2, 1], [1, 2]], [[-1, -2], [2, -1]], [[1, -3], [3, 1]], [[0, -2], [2, 0]], [[-3, 1], [2, -4]], [[2, 4], [1, -1]], [[-2, -5], [2, -4]], [[2, -5], [4, -2]], [[3, 4], [2, -5]], [[-3, 2], [-2, -4]], [[2, 3], [-3, 4]], [[-0.5, -2], [2, -0.5]], [[0, -2], [0.5, 0]], [[0.25, -1.5], [1.5, 0.25]], [[0, 1], [-5, -2]], [[0, 1], [-13, -4]]]
+    esperado = {"sela": "foge", "nó estável": "some", "espiral estável": "some", "nó instável": "foge", "espiral instável": "foge", "centro": "fica"}
+    for M in casos:
+        extra = True
+        if tipo(M) == "sela":  # numa sela, pontos quaisquer fogem; só os da direção estável (autovalor negativo) caem na origem
+            T_ = M[0][0] + M[1][1]; D_ = M[0][0] * M[1][1] - M[0][1] * M[1][0]; l = (T_ - sqrt(T_ * T_ - 4 * D_)) / 2; v = (M[0][1], l - M[0][0]); x, y = rk2(M, v, 2)
+            extra = l < 0 and perto(hypot(x, y) / hypot(*v), exp(2 * l), 1e-5)
+        okk(f"CIV04 {M}: pelo traço e determinante é {tipo(M)}; as órbitas integradas até t = 20: {comporta(M)}" + (" (e, na direção estável, cai na origem)" if tipo(M) == "sela" else ""), comporta(M) == esperado[tipo(M)] and extra)
+    for l1, l2, x0, y0 in [(3, -3, 4, 2), (4, 2, 5, 3), (-2, -4, 6, 2), (5, -3, 7, 3), (1, -3, 5, 1), (-1, -5, 9, -5)]:
+        M = sim2(l1, l2); k1, k2 = (x0 + y0) / 2, (x0 - y0) / 2; T = 0.4; x, y = rk2(M, (x0, y0), T)
+        okk(f"CIV04 exemplo 1 / ex. 3 e 12: autovalores {l1} e {l2} em {M}; com ({x0}; {y0}), C₁ = {k1}, C₂ = {k2}; a solução confere com a integração em t = 0,4", M[0][0] + M[1][1] == l1 + l2 and perto(M[0][0] * M[1][1] - M[0][1] * M[1][0], l1 * l2) and perto(M[0][0] + M[0][1], l1) and perto(M[0][0] - M[0][1], l2) and perto(x, k1 * exp(l1 * T) + k2 * exp(l2 * T), 1e-7) and perto(y, k1 * exp(l1 * T) - k2 * exp(l2 * T), 1e-7))
+    for b, c in [(2, 5), (4, 5), (2, 10), (6, 10), (4, 13), (3, 2)]:
+        M = [[0, 1], [-c, -b]]
+        okk(f"CIV04 exemplo 3 / ex. 8: y'' + {b}y' + {c}y = 0 como sistema: traço −{b}, determinante {c}", M[0][0] + M[1][1] == -b and M[0][0] * M[1][1] - M[0][1] * M[1][0] == c)
+    okk("CIV04 exemplo 3: y'' + 2y' + 5y = 0 com y(0) = 1, y'(0) = 0: o sistema integrado dá a solução e^(−t)(cos 2t + 0,5 sen 2t) em t = 1,5", perto(rk2([[0, 1], [-5, -2]], (1, 0), 1.5)[0], exp(-1.5) * (cos(3) + 0.5 * sin(3)), 1e-7))
+    # ex. 5: autovetor (1; k)
+    for a, b, c, d in [(1, 2, 3, 2), (2, 1, 1, 2), (-1, 3, 3, -1), (0, 2, 2, 3)]:
+        l = (a + d + sqrt((a - d) ** 2 + 4 * b * c)) / 2; k = (l - a) / b
+        okk(f"CIV04 ex. 5: [[{a}, {b}], [{c}, {d}]]: λ = {l}, autovetor (1; {k:.4f}): A·v = λ·v", perto(a + b * k, l) and perto(c + d * k, l * k))
+    for a, w in [(-1, 2), (1, 3), (0, 4), (-4, 5)]:
+        M = [[a, -w], [w, a]]; x, y = rk2(M, (1, 0), 0.7)
+        okk(f"CIV04 ex. 6 e 7: [[{a}, −{w}], [{w}, {a}]]: autovalores {a} ± {w}i; a órbita de (1; 0) é e^({a}t)(cos {w}t; sen {w}t)", perto(x, exp(a * 0.7) * cos(w * 0.7), 1e-7) and perto(y, exp(a * 0.7) * sin(w * 0.7), 1e-7))
+    okk("CIV04 ex. 9: x' = −x: x(1) = 5/e; x' = −2x, x(0) = 9: x(0,5) = 9/e", perto(rk2([[-1, 0], [0, -2]], (5, 3), 1)[0], 5 / e, 1e-8) and perto(rk2([[-2, 0], [0, -1]], (9, 3), 0.5)[0], 9 / e, 1e-8))
+    for l1, l2, xe, ye in [(-1, -3, 2, 1), (3, 1, -3, 2), (2, -2, 1, -1)]:
+        M = sim2(l1, l2); e1 = -(M[0][0] * xe + M[0][1] * ye); e2 = -(M[1][0] * xe + M[1][1] * ye)
+        okk(f"CIV04 ex. 10: com as constantes {e1} e {e2}, o equilíbrio é ({xe}; {ye})", perto(M[0][0] * xe + M[0][1] * ye + e1, 0) and perto(M[1][0] * xe + M[1][1] * ye + e2, 0))
+    okk("CIV04 ex. 11: [[k, d], [d, k]] tem autovalores k + d e k − d (d = 2: k = −2 dá 0 e −4; k = −3 dá nó estável; k = 0 dá sela)", tipo([[-3, 2], [2, -3]]) == "nó estável" and tipo([[0, 2], [2, 0]]) == "sela" and perto((-2 + 2) * (-2 - 2), (-2) * (-2) - 4))
+    for b, c, w in [(1, 4, 2), (2, 8, 4), (3, 3, 3), (4, 1, 2), (2, 2, 2)]:
+        M = [[0, -b], [c, 0]]; x, y = rk2(M, (2, 0), 2 * pi / w)
+        okk(f"CIV04 ex. 13 / chefão (c): x' = −{b}y, y' = {c}x: volta a (2; 0) depois de 2π/{w}, e {c}x² + {b}y² se conserva", abs(x - 2) < 1e-6 and abs(y) < 1e-6 and all(perto(c * q[0] ** 2 + b * q[1] ** 2, 4 * c, 1e-7) for q in (rk2(M, (2, 0), 0.3), rk2(M, (2, 0), 1.1))))
+    # ex. 14 e chefão (d), (e): sistema não linear x' = x(a − y), y' = y(x − b)
+    def rkn(a, b, p, T, n=20000):
+        f = lambda x, y: (x * (a - y), y * (x - b)); h = T / n; x, y = p; Hs = []
+        for i in range(n):
+            k1 = f(x, y); k2 = f(x + h / 2 * k1[0], y + h / 2 * k1[1]); k3 = f(x + h / 2 * k2[0], y + h / 2 * k2[1]); k4 = f(x + h * k3[0], y + h * k3[1])
+            x += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); y += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+            if i % 500 == 0: Hs.append(x - b * log(x) + y - a * log(y))
+        return x, y, Hs
+    for a, b in [(2, 3), (1, 1), (4, 2)]:
+        hh = 1e-6; f = lambda x, y: x * (a - y); g = lambda x, y: y * (x - b)
+        J = [[(f(b + hh, a) - f(b - hh, a)) / (2 * hh), (f(b, a + hh) - f(b, a - hh)) / (2 * hh)], [(g(b + hh, a) - g(b - hh, a)) / (2 * hh), (g(b, a + hh) - g(b, a - hh)) / (2 * hh)]]
+        x, y, Hs = rkn(a, b, (b * 1.3, a * 0.8), 12)
+        okk(f"CIV04 ex. 14 / chefão (d), (e): a = {a}, b = {b}: o jacobiano em ({b}; {a}) é [[0, −{b}], [{a}, 0]] (det {a * b}, traço 0); em (0; 0) os autovalores são {a} e −{b}; H = x − b ln x + y − a ln y fica constante numa órbita integrada até t = 12", all(abs(u - v) < 1e-5 for u, v in zip(J[0] + J[1], [0, -b, a, 0])) and max(Hs) - min(Hs) < 1e-8 and perto(f(1e-6, 0) / 1e-6, a) and perto(g(0, 1e-6) / 1e-6, -b))
+    okk("CIV04 ex. 15: na espiral de parte real −a, a distância à origem cai à metade em ln 2/a (a = 1, 2, 0,25)", all(perto(hypot(*rk2([[-a, -3], [3, -a]], (2.5, 0), log(2) / a)), 1.25, 1e-7) for a in (1, 2, 0.25)))
+_civ04()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
