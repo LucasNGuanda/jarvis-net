@@ -287,4 +287,73 @@ def _ciii04():
     okk("CIII04 chefão (e): gradiente de x²y + xz é (2xy + z; x²; x)", perto((g(pt[0] + hh, pt[1], pt[2]) - g(pt[0] - hh, pt[1], pt[2])) / (2 * hh), 2 * pt[0] * pt[1] + pt[2], 1e-6) and perto((g(pt[0], pt[1] + hh, pt[2]) - g(pt[0], pt[1] - hh, pt[2])) / (2 * hh), pt[0] ** 2, 1e-6) and perto((g(pt[0], pt[1], pt[2] + hh) - g(pt[0], pt[1], pt[2] - hh)) / (2 * hh), pt[0], 1e-6))
 _ciii04()
 
+# ---------- CIII05 ----------
+def _ciii05():
+    def lin(P, Q, r, t0=0.0, t1=1.0, n=4000):
+        s = 0.0; ant = r(t0)
+        for i in range(1, n + 1):
+            q = r(t0 + (t1 - t0) * i / n); xm, ym = (ant[0] + q[0]) / 2, (ant[1] + q[1]) / 2
+            s += P(xm, ym) * (q[0] - ant[0]) + Q(xm, ym) * (q[1] - ant[1]); ant = q
+        return s
+    seg = lambda A, B: (lambda t: (A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])))
+    def pol(P, Q, ps): return sum(lin(P, Q, seg(ps[i], ps[(i + 1) % len(ps)]), n=1500) for i in range(len(ps)))
+    def cad(ps): return sum(ps[i][0] * ps[(i + 1) % len(ps)][1] - ps[(i + 1) % len(ps)][0] * ps[i][1] for i in range(len(ps))) / 2
+    def dentro_tri(T):
+        sg = 1 if cad(T) > 0 else -1
+        def f(x, y): return all(sg * ((T[(i + 1) % 3][0] - T[i][0]) * (y - T[i][1]) - (T[(i + 1) % 3][1] - T[i][1]) * (x - T[i][0])) >= 0 for i in range(3))
+        return f
+    circ = lambda Rg: (lambda t: (Rg * cos(t), Rg * sin(t)))
+    # Teorema 1 com números
+    P = lambda x, y: x * y; Q = lambda x, y: x * x; Rt = [(0, 0), (2, 0), (2, 1), (0, 1)]
+    okk("CIII05 Teorema 1: F = (xy; x²) no retângulo 2 × 1: lados 0, 4, −2, 0; circulação 2 = integral dupla de x", perto(pol(P, Q, Rt), 2, 1e-6) and perto(lin(P, Q, seg((2, 0), (2, 1))), 4) and perto(lin(P, Q, seg((2, 1), (0, 1))), -2, 1e-6) and perto(dupla(lambda x, y: x, 0, 2, 0, 1), 2))
+    okk("CIII05 Teorema 2: integral de x dy no triângulo (0;0), (4;0), (0;3): 6 = área", perto(pol(lambda x, y: 0, lambda x, y: x, [(0, 0), (4, 0), (0, 3)]), 6))
+    okk("CIII05 Teorema 3: fluxo de (3x; 2y) para fora do retângulo 2 × 1: 10; (−y; x) na coroa de 1 a 3: 16π", perto(pol(lambda x, y: -2 * y, lambda x, y: 3 * x, Rt), 10) and perto(lin(lambda x, y: -y, lambda x, y: x, circ(3), 0, 2 * pi) - lin(lambda x, y: -y, lambda x, y: x, circ(1), 0, 2 * pi), 16 * pi, 1e-6))
+    okk("CIII05 chute: integral de x dy no quadrado unitário: 1", perto(pol(lambda x, y: 0, lambda x, y: x, [(0, 0), (1, 0), (1, 1), (0, 1)]), 1))
+    # exemplo 1 e ex. 9: os dois lados do teorema num triângulo
+    for a, b, c, d in [(4, 2, 2, 3), (2, 3, 3, 4), (4, 3, 2, 2)]:
+        T = [(0, 0), (a, 0), (0, b)]; v = 2 * d * a * a * b / 6 - c * a * b / 2
+        okk(f"CIII05 exemplo 1: ({c}y; {d}x²) no triângulo de catetos {a} e {b}: {v:.4f} pela integral de linha e pela dupla", perto(pol(lambda x, y: c * y, lambda x, y: d * x * x, T), v, 1e-6) and abs(dupla(lambda x, y: 2 * d * x - c, 0, a, 0, b, 600, dentro_tri(T)) - v) < 0.02 * (1 + abs(v)))
+    for a, b in [(3, 1), (2, 4), (4, 3)]:
+        T = [(0, 0), (a, 0), (0, b)]; v = a * b * (a - b) / 3
+        okk(f"CIII05 ex. 9: (y²; x²) no triângulo de catetos {a} e {b}: {v:.4f} dos dois lados", perto(pol(lambda x, y: y * y, lambda x, y: x * x, T), v, 1e-6) and abs(dupla(lambda x, y: 2 * x - 2 * y, 0, a, 0, b, 600, dentro_tri(T)) - v) < 0.02 * (1 + abs(v)))
+    for a, b in [(3, 2), (4, 3), (5, 2)]:
+        el = lambda t: (a * cos(t), b * sin(t))
+        okk(f"CIII05 exemplo 2: área da elipse {a} × {b} por ½∮(x dy − y dx) e por ∮ x dy: {a * b}π; no sentido horário, ∮ −y dx + x dy = −{2 * a * b}π", perto(lin(lambda x, y: -y / 2, lambda x, y: x / 2, el, 0, 2 * pi), a * b * pi, 1e-6) and perto(lin(lambda x, y: 0, lambda x, y: x, el, 0, 2 * pi), a * b * pi, 1e-6) and perto(lin(lambda x, y: -y, lambda x, y: x, lambda t: el(-t), 0, 2 * pi), -2 * a * b * pi, 1e-6))
+    for a, b, Rg in [(3, 2, 2), (5, 4, 3)]:
+        okk(f"CIII05 exemplo 3: fluxo de ({a}x; {b}y) para fora do disco de raio {Rg}: {(a + b) * Rg * Rg}π", perto(lin(lambda x, y: -b * y, lambda x, y: a * x, circ(Rg), 0, 2 * pi), (a + b) * Rg * Rg * pi, 1e-6))
+    for a, b, c, d in [(3, 2, 1, 2), (5, 4, 3, 1)]:
+        okk(f"CIII05 ex. 1: (−{c}y; {d}x) no retângulo {a} × {b}: {(c + d) * a * b}", perto(pol(lambda x, y: -c * y, lambda x, y: d * x, [(0, 0), (a, 0), (a, b), (0, b)]), (c + d) * a * b))
+    for a, b in [(2, 3), (4, 1)]:
+        okk(f"CIII05 ex. 2: (xy; x²) no retângulo {a} × {b}: {a * a * b / 2}", perto(pol(lambda x, y: x * y, lambda x, y: x * x, [(0, 0), (a, 0), (a, b), (0, b)]), a * a * b / 2, 1e-6))
+    for a, b, Rg in [(1, 4, 2), (5, 2, 3)]:
+        okk(f"CIII05 ex. 3: ({a}y; {b}x) no raio {Rg}: {(b - a) * Rg * Rg}π", perto(lin(lambda x, y: a * y, lambda x, y: b * x, circ(Rg), 0, 2 * pi), (b - a) * Rg * Rg * pi, 1e-6))
+    for T in [[(1, 1), (5, 2), (2, 4)], [(-1, -2), (1, 0), (2, 2)], [(-3, 0), (4, -2), (-1, 3)]]:
+        okk(f"CIII05 ex. 4: ∮ x dy no triângulo {T}: área {cad(T)} (cadarços), positiva", perto(pol(lambda x, y: 0, lambda x, y: x, T), cad(T)) and cad(T) > 0 and abs(dupla(lambda x, y: 1, -4, 6, -3, 5, 600, dentro_tri(T)) - cad(T)) < 0.03 * (1 + cad(T)))
+    Q4 = [(0, 0), (4, 1), (5, 4), (1, 3)]
+    okk("CIII05 ex. 5: quadrilátero (0;0), (4;1), (5;4), (1;3): área 11 pelos cadarços e pela integral de linha", perto(cad(Q4), 11) and perto(pol(lambda x, y: -y / 2, lambda x, y: x / 2, Q4), 11))
+    # ex. 6: quais integrais dão a área (numa curva torta)
+    cv = lambda t: (2.6 * cos(t) + 0.5 * cos(2 * t), 1.8 * sin(t) + 0.4 * sin(3 * t)); ar = lin(lambda x, y: 0, lambda x, y: x, cv, 0, 2 * pi)
+    okk("CIII05 ex. 6: ∮ x dy = −∮ y dx = ½∮(x dy − y dx) = área (positiva); ∮ y dx = −área; ∮ x dx, ∮ y dy, ∮(x dy + y dx), ∮(x dx + y dy) = 0; ½∮ x dy = metade", ar > 1 and perto(-lin(lambda x, y: y, lambda x, y: 0, cv, 0, 2 * pi), ar, 1e-6) and perto(lin(lambda x, y: -y / 2, lambda x, y: x / 2, cv, 0, 2 * pi), ar, 1e-6) and all(abs(lin(Pq, Qq, cv, 0, 2 * pi)) < 1e-6 for Pq, Qq in [(lambda x, y: x, lambda x, y: 0), (lambda x, y: 0, lambda x, y: y), (lambda x, y: y, lambda x, y: x), (lambda x, y: x, lambda x, y: y)]))
+    for a, b, L, H in [(2, 3, 3, 2), (5, 1, 4, 4)]:
+        okk(f"CIII05 ex. 7: fluxo de ({a}x; {b}y) para fora do retângulo {L} × {H}: {(a + b) * L * H}", perto(pol(lambda x, y: -b * y, lambda x, y: a * x, [(0, 0), (L, 0), (L, H), (0, H)]), (a + b) * L * H))
+    for Rg in [1, 2, 3]:
+        okk(f"CIII05 ex. 8: fluxo de (x³; y³) para fora do disco de raio {Rg}: {3 * Rg ** 4 / 2}π", perto(lin(lambda x, y: -y ** 3, lambda x, y: x ** 3, circ(Rg), 0, 2 * pi, 8000), 3 * Rg ** 4 / 2 * pi, 1e-5))
+    for c, Rg in [(3, 2), (5, 1)]:
+        okk(f"CIII05 ex. 10: (2xy + {c}y; x²) no raio {Rg}: −{c * Rg * Rg}π", perto(lin(lambda x, y: 2 * x * y + c * y, lambda x, y: x * x, circ(Rg), 0, 2 * pi), -c * Rg * Rg * pi, 1e-6))
+    for a, b, Rg in [(1, 3, 2), (4, 2, 3)]:
+        okk(f"CIII05 ex. 11: (x³ − {a}y; {b}x + y³) no raio {Rg}: {(a + b) * Rg * Rg}π", perto(lin(lambda x, y: x ** 3 - a * y, lambda x, y: b * x + y ** 3, circ(Rg), 0, 2 * pi), (a + b) * Rg * Rg * pi, 1e-6))
+    for Rg in [3, 6]:
+        okk(f"CIII05 ex. 12: (0; xy) no contorno do semidisco de raio {Rg}: {2 * Rg ** 3 / 3}", perto(lin(lambda x, y: 0, lambda x, y: x * y, circ(Rg), 0, pi) + lin(lambda x, y: 0, lambda x, y: x * y, seg((-Rg, 0), (Rg, 0))), 2 * Rg ** 3 / 3, 1e-6))
+    for r1, r2, c in [(1, 3, 2), (2, 4, 3)]:
+        okk(f"CIII05 ex. 14: (−{c}y; {c}x) na coroa de {r1} a {r2}: {2 * c * (r2 * r2 - r1 * r1)}π", perto(lin(lambda x, y: -c * y, lambda x, y: c * x, circ(r2), 0, 2 * pi) + lin(lambda x, y: -c * y, lambda x, y: c * x, lambda t: circ(r1)(-t), 0, 2 * pi), 2 * c * (r2 * r2 - r1 * r1) * pi, 1e-6))
+    for a in [1, 2, 4]:
+        cic = lambda t: (a * (t - sin(t)), a * (1 - cos(t)))
+        okk(f"CIII05 ex. 15: área sob um arco de cicloide de raio {a}: {3 * a * a}π (−∮ y dx, arco percorrido de 2π a 0)", perto(-lin(lambda x, y: y, lambda x, y: 0, lambda t: cic(2 * pi - t), 0, 2 * pi), 3 * a * a * pi, 1e-6))
+    # chefão (d): circulação 2π numa curva torta em volta da origem; (e) fluxo do gradiente = integral do laplaciano
+    Pc = lambda x, y: -y / (x * x + y * y); Qc = lambda x, y: x / (x * x + y * y)
+    okk("CIII05 chefão (d): (−y; x)/(x² + y²) numa curva torta em volta da origem: 2π", perto(lin(Pc, Qc, lambda t: (2.7 * cos(t) + 0.4 * cos(2 * t), 2 * sin(t) + 0.5 * sin(2 * t)), 0, 2 * pi, 8000), 2 * pi, 1e-6))
+    fx = lambda x, y: 3 * x * x * y + 2 * x; fy = lambda x, y: x ** 3 + 2 * y  # gradiente de x³y + x² + y²; laplaciano 6xy + 4
+    okk("CIII05 chefão (e): fluxo do gradiente de x³y + x² + y² para fora do retângulo [0;2] × [0;1] = integral do laplaciano 6xy + 4 = 14", perto(pol(lambda x, y: -fy(x, y), lambda x, y: fx(x, y), Rt), 14, 1e-6) and perto(dupla(lambda x, y: 6 * x * y + 4, 0, 2, 0, 1), 14, 1e-5))
+_ciii05()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
