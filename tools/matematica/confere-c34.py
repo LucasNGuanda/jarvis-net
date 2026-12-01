@@ -758,4 +758,65 @@ def _civ05():
     okk("CIV05 chefão (c): com f = sen ωt, s²F − ω = −ω²F dá F = ω/(s² + ω²) (ω = 3, s = 2: 3/13)", perto(2 * 2 * (3 / 13) - 3, -9 * (3 / 13)))
 _civ05()
 
+# ---------- CIV06 ----------
+def _civ06():
+    h = 1e-3
+    def ut(u, x, t): return (u(x, t + h) - u(x, t - h)) / (2 * h)
+    def utt(u, x, t): return (u(x, t + h) - 2 * u(x, t) + u(x, t - h)) / h ** 2
+    def uxx(u, x, t): return (u(x + h, t) - 2 * u(x, t) + u(x - h, t)) / h ** 2
+    PT = [(0.4, 0.3), (1.3, 0.7), (2.6, 0.1)]
+    def calor_ok(u, k, tol=2e-4): return all(abs(ut(u, x, t) - k * uxx(u, x, t)) < tol * (1 + abs(ut(u, x, t))) for x, t in PT)
+    def onda_ok(u, c, tol=2e-4): return all(abs(utt(u, x, t) - c * c * uxx(u, x, t)) < tol * (1 + abs(utt(u, x, t))) for x, t in PT)
+    okk("CIV06 Teorema 1: e^(−4t)sen 2x resolve u_t = u_xx e zera nas pontas; e^(−t)sen 2x não resolve", calor_ok(lambda x, t: exp(-4 * t) * sin(2 * x), 1) and abs(exp(-1) * sin(2 * pi)) < 1e-12 and not calor_ok(lambda x, t: exp(-t) * sin(2 * x), 1))
+    okk("CIV06 Teorema 2: 4e^(−0,5t)sen x + 2e^(−4,5t)sen 3x resolve u_t = 0,5u_xx; em t = 0,5 os fatores são 78% e 11%", calor_ok(lambda x, t: 4 * exp(-0.5 * t) * sin(x) + 2 * exp(-4.5 * t) * sin(3 * x), 0.5) and abs(exp(-0.25) - 0.78) < 5e-3 and abs(exp(-2.25) - 0.11) < 5e-3)
+    okk("CIV06 Teorema 3: cos 6t·sen 2x resolve u_tt = 9u_xx", onda_ok(lambda x, t: cos(6 * t) * sin(2 * x), 3))
+    okk("CIV06 Teorema 4: e^(−9) = 0,00012 e cos 3 = −0,99", abs(exp(-9) - 0.00012) < 5e-6 and abs(cos(3) + 0.99) < 5e-4)
+    for k, n in [(1, 1), (2, 3), (0.5, 2), (5, 4)]:
+        okk(f"CIV06 modo do calor: e^(−{k * n * n}t)sen {n}x resolve u_t = {k}u_xx (ex. 1: λ = {k * n * n})", calor_ok(lambda x, t: exp(-k * n * n * t) * sin(n * x), k, 5e-4))
+    for c, n in [(1, 1), (3, 2), (2, 5), (4, 3)]:
+        okk(f"CIV06 modo da onda: cos({n * c}t)sen {n}x resolve u_tt = {c * c}u_xx (ex. 6: ω = {n * c}); o período comum é 2π/{c}", onda_ok(lambda x, t: cos(n * c * t) * sin(n * x), c, 1e-3) and perto(cos(n * c * (0.3 + 2 * pi / c)), cos(n * c * 0.3)))
+    okk("CIV06 ex. 5: e^(−t)cos x, e^(−9t)sen 3x resolvem u_t = u_xx; e^(−2t)sen 2x, cos t·sen x, e^(t)sen x, e^(−3t)sen 3x e t·sen x não", calor_ok(lambda x, t: exp(-t) * cos(x), 1) and calor_ok(lambda x, t: exp(-9 * t) * sin(3 * x), 1, 1e-3) and not any(calor_ok(u, 1) for u in [lambda x, t: exp(-2 * t) * sin(2 * x), lambda x, t: cos(t) * sin(x), lambda x, t: exp(t) * sin(x), lambda x, t: exp(-3 * t) * sin(3 * x), lambda x, t: t * sin(x)]))
+    # coeficientes das séries de senos por integral numérica
+    bn = lambda f, n: 2 / pi * simpson(lambda x: f(x) * sin(n * x), 0, pi, 4000)
+    okk("CIV06 série de senos do patamar: b_n = 4/(nπ) para n ímpar e 0 para n par (n até 9)", all(abs(bn(lambda x: 1, n) - (4 / (n * pi) if n % 2 else 0)) < 1e-9 for n in range(1, 10)))
+    tri = lambda x: x if x < pi / 2 else pi - x
+    okk("CIV06 série de senos do triângulo: b_n = 4 sen(nπ/2)/(πn²) (n até 9)", all(abs(2 / pi * (simpson(lambda x: x * sin(n * x), 0, pi / 2, 2000) + simpson(lambda x: (pi - x) * sin(n * x), pi / 2, pi, 2000)) - 4 * sin(n * pi / 2) / (pi * n * n)) < 1e-9 for n in range(1, 10)))
+    okk("CIV06 ex. 9: de 3 sen x − 2 sen 4x, a integral dá b₁ = 3, b₄ = −2 e b₂ = 0", abs(bn(lambda x: 3 * sin(x) - 2 * sin(4 * x), 1) - 3) < 1e-9 and abs(bn(lambda x: 3 * sin(x) - 2 * sin(4 * x), 4) + 2) < 1e-9 and abs(bn(lambda x: 3 * sin(x) - 2 * sin(4 * x), 2)) < 1e-9)
+    # calor por diferenças explícitas contra a série (triângulo e patamar)
+    def ftcs(f, k, T, M=120):
+        hx = pi / M; dt = 0.2 * hx * hx / k; st = int(T / dt) + 1; d = T / st; v = [0 if i in (0, M) else f(i * hx) for i in range(M + 1)]
+        for _ in range(st): v = [0] + [v[i] + k * d / hx ** 2 * (v[i + 1] - 2 * v[i] + v[i - 1]) for i in range(1, M)] + [0]
+        return v[M // 2]
+    for nome, f, b in [("triângulo", tri, lambda n: 4 * sin(n * pi / 2) / (pi * n * n)), ("patamar", lambda x: 1, lambda n: 4 / (n * pi) if n % 2 else 0)]:
+        for k, T in [(1, 0.3), (0.5, 1.2)]:
+            serie = sum(b(n) * sin(n * pi / 2) * exp(-k * n * n * T) for n in range(1, 200))
+            okk(f"CIV06 calor, {nome}, k = {k}, t = {T}: no meio da barra a série dá {serie:.4f}, como a simulação por diferenças numa grade", abs(ftcs(f, k, T) - serie) < 2e-3)
+    # onda: série contra d'Alembert
+    def ext(g):
+        def e(x):
+            y = x % (2 * pi)
+            return g(y) if y <= pi else -g(2 * pi - y)
+        return e
+    ft = ext(tri)
+    okk("CIV06 onda, triângulo: a série coincide com d'Alembert (metade da forma inicial para cada lado) em 4 pontos e instantes", all(abs(sum(4 * sin(n * pi / 2) / (pi * n * n) * sin(n * x) * cos(n * c * t) for n in range(1, 4000)) - (ft(x - c * t) + ft(x + c * t)) / 2) < 1e-3 for x, t, c in [(1, 0.4, 1), (2, 1.3, 2), (0.5, 2.2, 1), (pi / 2, pi, 1)]))
+    okk("CIV06 chefão (c): F(x − ct) + G(x + ct) resolve a equação da onda (F = e^(−x²), G = sen 2x·x, c = 1,7)", onda_ok(lambda x, t: exp(-(x - 1.7 * t) ** 2) + sin(2 * (x + 1.7 * t)) * (x + 1.7 * t), 1.7, 2e-3))
+    okk("CIV06 chefão (d): sen nx·cos nct = ½[sen n(x − ct) + sen n(x + ct)] (n = 3, c = 2, 3 pontos)", all(perto(sin(3 * x) * cos(6 * t), (sin(3 * (x - 2 * t)) + sin(3 * (x + 2 * t))) / 2) for x, t in PT))
+    # exemplos e exercícios com valores
+    okk("CIV06 exemplo 1: 4e^(−2t)sen 2x resolve u_t = 0,5u_xx; fator em t = 0,5: e^(−1) = 0,368", calor_ok(lambda x, t: 4 * exp(-2 * t) * sin(2 * x), 0.5) and abs(exp(-1) - 0.368) < 5e-4)
+    okk("CIV06 exemplo 2 / ex. 11: 4e^(−0,25) − 2e^(−2,25) = 2,904; 5e^(−0,5) − 2e^(−4,5) = 3,010", abs(4 * exp(-0.25) - 2 * exp(-2.25) - 2.904) < 6e-4 and abs(5 * exp(-0.5) - 2 * exp(-4.5) - 3.010) < 6e-4)
+    okk("CIV06 exemplo 3: 3cos(4t)sen 2x resolve u_tt = 4u_xx e volta em 2π/4", onda_ok(lambda x, t: 3 * cos(4 * t) * sin(2 * x), 2) and perto(cos(4 * (0.2 + 2 * pi / 4)), cos(0.8)))
+    okk("CIV06 ex. 2, 3, 8 e 12: 6e^(−1) = 2,207; ln 2/0,5 = 1,386; 4cos 2 = −1,665; 2cos 3 = −1,980", abs(6 * exp(-1) - 2.207) < 6e-4 and abs(log(2) / 0.5 - 1.386) < 6e-4 and abs(4 * cos(2) + 1.665) < 6e-4 and abs(2 * cos(3) + 1.980) < 6e-4)
+    for L, n, k in [(2, 3, 4), (5, 5, 1)]:
+        lam = k * (n * pi / L) ** 2
+        okk(f"CIV06 ex. 10: barra de comprimento {L}: e^(−λt)sen({n}πx/{L}) com λ = {k * n * n / (L * L)}π² resolve u_t = {k}u_xx e zera em x = {L}", all(abs(ut(lambda x, t: exp(-lam * t) * sin(n * pi * x / L), x, t) - k * uxx(lambda x, t: exp(-lam * t) * sin(n * pi * x / L), x, t)) < 1e-3 * (1 + abs(lam)) for x, t in [(0.4, 0.01), (1.3, 0.02)]) and abs(sin(n * pi)) < 1e-9)
+    okk("CIV06 ex. 13: o perfil reto 20 + 12x (de 20 a 80 em comprimento 5) tem u_xx = 0 e vale 44 em x = 2", abs(uxx(lambda x, t: 20 + 12 * x, 2, 0)) < 1e-6 and 20 + 12 * 2 == 44 and 20 + 12 * 5 == 80)
+    okk("CIV06 ex. 15: corda de comprimento 3 com período 2: c = 3; cos(πct/L)·sen(πx/L) resolve a equação e repete em t = 2", onda_ok(lambda x, t: cos(pi * 3 * t / 3) * sin(pi * x / 3), 3, 1e-3) and perto(cos(pi * (0.3 + 2)), cos(pi * 0.3)))
+    # chefão (b) e (e)
+    E = lambda t: simpson(lambda x: sum(4 * sin(n * pi / 2) / (pi * n * n) * sin(n * x) * exp(-n * n * t) for n in range(1, 40)) ** 2, 0, pi, 400)
+    okk("CIV06 chefão (b): para o triângulo, ∫u² dx diminui com o tempo (t = 0; 0,1; 0,5; 1; 2)", E(0) > E(0.1) > E(0.5) > E(1) > E(2) > 0)
+    for kt in (0.5, 1, 2):
+        u = sum(4 / (n * pi) * sin(n * pi / 2) * exp(-n * n * kt) for n in range(1, 400, 2)); a1 = 4 / pi * exp(-kt)
+        okk(f"CIV06 chefão (e): patamar, kt = {kt}: no meio u = {u:.6f}; a aproximação (4/π)e^(−kt) erra menos que (4/3π)e^(−9kt)", abs(u - a1) < 4 / (3 * pi) * exp(-9 * kt) and (kt != 1 or abs(abs(u - a1) / a1 - 1e-4) < 3e-5))
+_civ06()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))

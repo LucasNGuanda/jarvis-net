@@ -160,4 +160,30 @@
     const poe = (o) => { if (o.func !== undefined) il = typeof o.func === "number" ? o.func : L.findIndex((x) => x.id === o.func); if (o.s !== undefined) s = Math.max(0.25, Math.min(4, Math.round(+o.s * 4) / 4)); if (o.a !== undefined) a = Math.max(0.5, Math.min(4, Math.round(+o.a * 2) / 2)); C4.marca(el, "l", il); desenha(); };
     el.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => poe({ func: +b.dataset.l }))); q("[data-v=s]").addEventListener("input", (ev) => poe({ s: ev.target.value })); q("[data-v=a]").addEventListener("input", (ev) => poe({ a: ev.target.value }));
     SIM.c4Laplace._ult = { poe, est }; desenha(); };
+
+  /* ---------- CIV06: equações diferenciais parciais (calor e onda) ---------- */
+  /* perfis iniciais em 0 ≤ x ≤ π, com extremos presos em zero: f e os coeficientes exatos da série de senos, b_n = (2/π)·∫ f·sen(nx) dx */
+  C4.PERFIS = [
+    { id: "um modo", tx: "f(x) = sen x", f: (x) => Math.sin(x), b: (n) => (n === 1 ? 1 : 0) },
+    { id: "dois modos", tx: "f(x) = sen x + 0,5 sen 3x", f: (x) => Math.sin(x) + 0.5 * Math.sin(3 * x), b: (n) => (n === 1 ? 1 : n === 3 ? 0.5 : 0) },
+    { id: "triângulo", tx: "triângulo de altura π/2 no meio", f: (x) => (x < PI / 2 ? x : PI - x), b: (n) => (4 / (PI * n * n)) * Math.sin((n * PI) / 2) },
+    { id: "patamar", tx: "f(x) = 1 em toda a barra", f: () => 1, b: (n) => (n % 2 ? 4 / (n * PI) : 0) },
+  ];
+  /* solução por série de senos: calor u_t = k·u_xx e onda u_tt = c²·u_xx (velocidade inicial zero); N termos */
+  C4.calor = (pf, k, t, N = 80) => (x) => { let s = 0; for (let n = 1; n <= N; n++) { const b = pf.b(n); if (b) s += b * Math.sin(n * x) * Math.exp(-k * n * n * t); } return s; };
+  C4.onda = (pf, c, t, N = 80) => (x) => { let s = 0; for (let n = 1; n <= N; n++) { const b = pf.b(n); if (b) s += b * Math.sin(n * x) * Math.cos(n * c * t); } return s; };
+
+  /* nome: "Calor e onda: o mesmo começo, dois destinos" · matéria: Matemática · tema: CIV06 */
+  SIM.c4Edp = (el, F) => { const P = C4.PERFIS; let ip = 2, modo = 0, t = 0.2, k = 1;
+    const q = C4.monta(el, `<div class="bts">equação: ${C4.bts("m", ["calor: u_t = k·u_xx", "onda: u_tt = c²·u_xx"], 0)}</div><div class="bts">começo: ${C4.bts("p", P.map((o) => o.id), 2)}</div><div class="bts">${C4.sl("t", "tempo t", 0, 8, 0.2, 0.05)}${C4.sl("k", "k (ou c)", 0.25, 2, 1, 0.25)}</div>`);
+    const est = () => { const pf = P[ip], u = modo === 0 ? C4.calor(pf, k, t) : C4.onda(pf, k, t); let mx = 0; for (let i = 0; i <= 400; i++) mx = Math.max(mx, Math.abs(u((PI * i) / 400))); let en = 0; for (let n = 1; n <= 80; n++) { const b = pf.b(n) * (modo === 0 ? Math.exp(-k * n * n * t) : 1); en += b * b; } return { modo: modo === 0 ? "calor" : "onda", perfil: pf.id, t, k, u, meio: u(PI / 2), max: mx, energia: (PI / 2) * en }; };
+    const desenha = () => { const pf = P[ip], e = est();
+      q("[data-v=t]").value = String(t); q("[data-r=t]").textContent = nt(t, 2); q("[data-v=k]").value = String(k); q("[data-r=k]").textContent = nt(k, 2);
+      q("[data-v=pal]").innerHTML = A.plano({ x: [-0.2, 3.4], y: [-2, 2], h: 290, px: 1, py: 0.5, fs: [{ f: pf.f, dom: [0.0001, PI - 0.0001], cor: "var(--ink3)" }, { f: e.u, dom: [0, PI], n: 500 }], pts: [{ x: 0, y: 0, r: 4, cor: "var(--ok)" }, { x: PI, y: 0, r: 4, cor: "var(--ok)" }] });
+      q("[data-v=lt]").innerHTML = vis("equação", modo === 0 ? "calor" : "onda") + vis("começo", pf.tx) + vis("valor no meio, u(π/2; t)", nt(e.meio, 4)) + vis("maior valor de |u|", nt(e.max, 4)) + vis(modo === 0 ? "∫ u² dx (vai diminuindo)" : "soma dos quadrados dos modos (não muda)", nt(e.energia, 4));
+      q("[data-v=st]").innerHTML = `Em cinza, o começo (${pf.tx}), numa barra ou corda de comprimento π com as pontas presas em zero (verde). Em cor, a solução no instante t = ${nt(t, 2)}. ${modo === 0 ? `<b>Calor:</b> cada modo sen(nx) só encolhe, com o fator e^(−k·n²·t). Os modos de n grande, que fazem os bicos e as quinas, somem quase na hora; sobra o primeiro, arredondado, que morre devagar. O perfil nunca volta atrás e o maior valor só diminui.` : `<b>Onda:</b> cada modo sen(nx) oscila, com o fator cos(n·c·t), sem perder amplitude. As frequências são 1, 2, 3, ... vezes a fundamental, e depois do tempo 2π/c = ${nt((2 * PI) / k, 3)} todos os modos estão de volta juntos: a forma inicial reaparece, para sempre.`} Troque de equação com o mesmo começo e compare.`; };
+    const poe = (o) => { if (o.modo !== undefined) modo = o.modo === "onda" || o.modo === 1 ? 1 : 0; if (o.perfil !== undefined) ip = typeof o.perfil === "number" ? o.perfil : P.findIndex((x) => x.id === o.perfil); if (o.t !== undefined) t = Math.max(0, Math.min(8, Math.round(+o.t * 20) / 20)); if (o.k !== undefined) k = Math.max(0.25, Math.min(2, Math.round(+o.k * 4) / 4)); C4.marca(el, "m", modo); C4.marca(el, "p", ip); desenha(); };
+    el.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => poe({ modo: +b.dataset.m }))); el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ perfil: +b.dataset.p })));
+    q("[data-v=t]").addEventListener("input", (ev) => poe({ t: ev.target.value })); q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value }));
+    SIM.c4Edp._ult = { poe, est }; desenha(); };
 })();
