@@ -224,4 +224,33 @@
       status: (k) => { const e = est(k), s = S[k.s - 1]; return `Superfície: <b>${s.id}</b>, ${s.tx}. Cada par (u; v) dá um ponto; variando só u ou só v, o ponto corre pelas linhas da malha. Em P, a seta azul é <b>r_u</b> (direção em que P anda quando u cresce) e a verde é <b>r_v</b>; a vermelha é a <b>normal</b>, perpendicular às duas (o produto vetorial r_u × r_v). O remendo laranja é a imagem de um retangulozinho du × dv: a área dele é aproximadamente <b>|r_u × r_v|</b> · du dv, com fator ${nt(e.fator, 3)} neste ponto. Somando o fator em toda a malha: área ${nt(e.area, 4)}${s.area ? `; a fórmula conhecida dá ${s.atx} = ${nt(s.area, 4)}` : " (para esta superfície não há fórmula elementar simples; o número vem da soma)"}. Somando a componente da normal na direção vertical, sai o <b>fluxo</b> do campo (0; 0; 1): ${nt(z(e.fluxoK), 4)}, que é a área da "sombra" da superfície no chão, contada com sinal.`; } });
     function est(k) { k = k || pc.val(); const s = S[k.s - 1], u = s.u[0] + ((s.u[1] - s.u[0]) * k.u) / 100, v = s.v[0] + ((s.v[1] - s.v[0]) * k.v) / 100, ru = s.ru(u, v), rv = s.rv(u, v), w = C3.vet(ru, rv), f = C3.norma(w); return { sup: s.id, u, v, p: s.r(u, v), ru, rv, w, n: f < 1e-12 ? [0, 0, 1] : w.map((x) => x / f), fator: f, area: AR[k.s - 1], fluxoK: FL[k.s - 1] }; }
     SIM.c3Superficie._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
+
+  /* ---------- CIII07: teoremas de Gauss e de Stokes ---------- */
+  /* campos no espaço: F, divergente e a componente z do rotacional, exatos */
+  C3.CAMPOS3 = [
+    { id: "radial", tx: "F = (x; y; z)", F: (x, y, z) => [x, y, z], div: () => 3, rz: () => 0 },
+    { id: "cresce com a altura", tx: "F = (0; 0; z²/2)", F: (x, y, z) => [0, 0, (z * z) / 2], div: (x, y, z) => z, rz: () => 0 },
+    { id: "giro", tx: "F = (−y; x; 0)", F: (x, y) => [-y, x, 0], div: () => 0, rz: () => 2 },
+    { id: "misto", tx: "F = (xy/2; yz/2; zx/2)", F: (x, y, z) => [(x * y) / 2, (y * z) / 2, (z * x) / 2], div: (x, y, z) => (x + y + z) / 2, rz: (x) => -x / 2 },
+    { id: "cúbico", tx: "F = (x³/3; 0; xy)", F: (x, y) => [x ** 3 / 3, 0, x * y], div: (x) => x * x, rz: () => 0 },
+  ];
+  /* Simpson em duas e três variáveis */
+  C3.simp2 = (g, [a0, a1], [b0, b1], n = 12) => C3.simpson((s) => C3.simpson((t) => g(s, t), b0, b1, n), a0, a1, n);
+  C3.simp3 = (g, A0, B0, C0, n = 12) => C3.simpson((s) => C3.simp2((t, w) => g(s, t, w), B0, C0, n), A0[0], A0[1], n);
+  /* caixa [x0; x1] × [y0; y1] × [z0; z1]: fluxo para fora por cada uma das seis faces, na ordem x−, x+, y−, y+, z−, z+ */
+  C3.fluxosCaixa = (Fc, X, Y, Z) => [-C3.simp2((y, z) => Fc(X[0], y, z)[0], Y, Z), C3.simp2((y, z) => Fc(X[1], y, z)[0], Y, Z), -C3.simp2((x, z) => Fc(x, Y[0], z)[1], X, Z), C3.simp2((x, z) => Fc(x, Y[1], z)[1], X, Z), -C3.simp2((x, y) => Fc(x, y, Z[0])[2], X, Y), C3.simp2((x, y) => Fc(x, y, Z[1])[2], X, Y)];
+  /* circulação na borda da tampa z = z1, no sentido anti-horário para quem olha de cima */
+  C3.circTampa = (Fc, X, Y, z1) => C3.simpson((x) => Fc(x, Y[0], z1)[0], X[0], X[1], 24) + C3.simpson((y) => Fc(X[1], y, z1)[1], Y[0], Y[1], 24) - C3.simpson((x) => Fc(x, Y[1], z1)[0], X[0], X[1], 24) - C3.simpson((y) => Fc(X[0], y, z1)[1], Y[0], Y[1], 24);
+
+  /* nome: "Gauss e Stokes numa caixa: o que atravessa as faces e o que há dentro" · matéria: Matemática · tema: CIII07 */
+  SIM.c3Gauss = (el, F) => { const Cs = C3.CAMPOS3, z0 = (v) => (Math.abs(v) < 5e-10 ? 0 : v), NF = ["esquerda (x−)", "direita (x+)", "frente (y−)", "fundo (y+)", "base (z−)", "tampa (z+)"];
+    const pc = G3.palco(el, { az: 30, el: 22, esc: 0.95, alto: 8.6, hmax: 480, knobs: [{ id: "k", rot: "campo", min: 1, max: Cs.length, passo: 1, val: 1, fmt: (v) => Cs[v - 1].tx }, { id: "a", rot: "largura (em x)", min: 1, max: 4, passo: 0.5, val: 3 }, { id: "b", rot: "profundidade (em y)", min: 1, max: 4, passo: 0.5, val: 2 }, { id: "c", rot: "altura (em z)", min: 1, max: 4, passo: 0.5, val: 2 }],
+      modelo: (v) => { const e = est(v), c = Cs[v.k - 1], cen = [[-v.a / 2, 0, v.c / 2], [v.a / 2, 0, v.c / 2], [0, -v.b / 2, v.c / 2], [0, v.b / 2, v.c / 2], [0, 0, 0], [0, 0, v.c]], nor = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]], mx = Math.max(1e-9, ...e.faces.map(Math.abs)), segs = [], pts = [];
+        cen.forEach((p, i) => { const f = e.faces[i]; if (Math.abs(f) < 1e-9) return; const L = (1.3 * f) / mx, q = [p[0] + L * nor[i][0], p[1] + L * nor[i][1], p[2] + L * nor[i][2]]; segs.push([p, q, { cor: f > 0 ? "#3dd68c" : "#e5484d", larg: 3 }]); pts.push([q, "", { r: 3.5, cor: f > 0 ? "#3dd68c" : "#e5484d" }]); });
+        const t = v.c, B = [[-v.a / 2, -v.b / 2, t], [v.a / 2, -v.b / 2, t], [v.a / 2, v.b / 2, t], [-v.a / 2, v.b / 2, t]]; B.forEach((p, i) => segs.push([p, B[(i + 1) % 4], { cor: "var(--warn)", larg: 3 }]));
+        return { m: G3.caixa(v.a, v.b, v.c), o: { opFace: 0.1, semNomes: true, segs3: segs, pts3: pts } }; },
+      leitor: (v) => { const e = est(v); return e.faces.map((f, i) => vis(NF[i], nt(z0(f), 4))).join("") + vis("fluxo total para fora", nt(e.fluxo, 4)) + vis("∭ divergente dV", nt(e.tripla, 4)) + vis("circulação na borda da tampa", nt(e.circ, 4)) + vis("fluxo do rotacional pela tampa", nt(e.fluxoRot, 4)); },
+      status: (v) => { const e = est(v), c = Cs[v.k - 1]; return `Campo ${c.tx}, numa caixa de ${nt(v.a)} × ${nt(v.b)} × ${nt(v.c)} (centrada no eixo z, com a base no chão). Os bastões mostram o que atravessa cada face: <b>verde</b> sai, <b>vermelho</b> entra, e o comprimento acompanha o valor. <b>Gauss:</b> somando as seis faces, o fluxo para fora é ${nt(e.fluxo, 4)}; somando o divergente em todos os pontos de dentro, ${nt(e.tripla, 4)}. São iguais para qualquer caixa e qualquer campo: o que sai pelas paredes é o que as "fontes" de dentro produzem. ${Math.abs(e.fluxo) < 1e-9 ? "Aqui o saldo é zero: tudo o que entra por umas faces sai pelas outras. " : ""}<b>Stokes:</b> a circulação do campo ao longo da borda laranja da tampa (anti-horária, vista de cima) é ${nt(e.circ, 4)}; o fluxo do rotacional através da tampa é ${nt(e.fluxoRot, 4)}. Também iguais.`; } });
+    function est(v) { v = v || pc.val(); const c = Cs[v.k - 1], X = [-v.a / 2, v.a / 2], Y = [-v.b / 2, v.b / 2], Z = [0, v.c], faces = C3.fluxosCaixa(c.F, X, Y, Z); return { campo: c.id, a: v.a, b: v.b, c: v.c, faces, fluxo: z0(faces.reduce((s, x) => s + x, 0)), tripla: z0(C3.simp3(c.div, X, Y, Z)), circ: z0(C3.circTampa(c.F, X, Y, v.c)), fluxoRot: z0(C3.simp2((x, y) => c.rz(x, y, v.c), X, Y)) }; }
+    SIM.c3Gauss._ult = { poe: pc.poe, est: () => est(), arrasta: pc.arrasta, trilho: pc.trilho }; };
 })();

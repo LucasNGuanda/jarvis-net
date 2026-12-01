@@ -408,4 +408,92 @@ def _ciii06():
         okk(f"CIII06 chefão (e): toro a = {a}, b = {b}: 4π²ab", perto(malha(lambda u, v: ((a + b * cos(u)) * cos(v), (a + b * cos(u)) * sin(v), b * sin(u)), 0, 2 * pi, 0, 2 * pi)[0], 4 * pi * pi * a * b, T))
 _ciii06()
 
+# ---------- CIII07 ----------
+def _ciii07():
+    def cr(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    def sb(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+    def fluxo(r, u0, u1, v0, v1, Fc, n=120):
+        """fluxo de Fc por uma superfície dada só por pontos (malha de triângulos), no sentido de r_u × r_v"""
+        fl = 0.0; P = [[r(u0 + (u1 - u0) * i / n, v0 + (v1 - v0) * j / n) for j in range(n + 1)] for i in range(n + 1)]
+        for i in range(n):
+            for j in range(n):
+                for (a, b, c) in ((P[i][j], P[i + 1][j], P[i][j + 1]), (P[i + 1][j + 1], P[i][j + 1], P[i + 1][j])):
+                    w = cr(sb(b, a), sb(c, a)); g = tuple((a[k] + b[k] + c[k]) / 3 for k in range(3)); F = Fc(*g); fl += (F[0] * w[0] + F[1] * w[1] + F[2] * w[2]) / 2
+        return fl
+    h = 1e-5
+    def div(Fc): return lambda x, y, z: (Fc(x + h, y, z)[0] - Fc(x - h, y, z)[0] + Fc(x, y + h, z)[1] - Fc(x, y - h, z)[1] + Fc(x, y, z + h)[2] - Fc(x, y, z - h)[2]) / (2 * h)
+    def rot(Fc): return lambda x, y, z: ((Fc(x, y + h, z)[2] - Fc(x, y - h, z)[2] - Fc(x, y, z + h)[1] + Fc(x, y, z - h)[1]) / (2 * h), (Fc(x, y, z + h)[0] - Fc(x, y, z - h)[0] - Fc(x + h, y, z)[2] + Fc(x - h, y, z)[2]) / (2 * h), (Fc(x + h, y, z)[1] - Fc(x - h, y, z)[1] - Fc(x, y + h, z)[0] + Fc(x, y - h, z)[0]) / (2 * h))
+    def tripla(g, X, Y, Z, dentro=None, n=40):
+        s = 0.0
+        for i in range(n):
+            x = X[0] + (i + 0.5) * (X[1] - X[0]) / n
+            for j in range(n):
+                y = Y[0] + (j + 0.5) * (Y[1] - Y[0]) / n
+                for k in range(n):
+                    z = Z[0] + (k + 0.5) * (Z[1] - Z[0]) / n
+                    if dentro is None or dentro(x, y, z): s += g(x, y, z)
+        return s * (X[1] - X[0]) * (Y[1] - Y[0]) * (Z[1] - Z[0]) / n ** 3
+    def caixa(Fc, L, M, H, n=20):
+        return (fluxo(lambda u, v: (L, u, v), 0, M, 0, H, Fc, n) - fluxo(lambda u, v: (0, u, v), 0, M, 0, H, Fc, n) + fluxo(lambda u, v: (v, M, u), 0, H, 0, L, Fc, n) - fluxo(lambda u, v: (v, 0, u), 0, H, 0, L, Fc, n) + fluxo(lambda u, v: (u, v, H), 0, L, 0, M, Fc, n) - fluxo(lambda u, v: (u, v, 0), 0, L, 0, M, Fc, n))
+    esf = lambda Rg: (lambda u, v: (Rg * sin(u) * cos(v), Rg * sin(u) * sin(v), Rg * cos(u)))
+    def circ(Fc, r, t0=0.0, t1=2 * pi, n=4000):
+        s = 0.0; ant = r(t0)
+        for i in range(1, n + 1):
+            q = r(t0 + (t1 - t0) * i / n); F = Fc(*[(a + b) / 2 for a, b in zip(ant, q)]); s += sum(F[k] * (q[k] - ant[k]) for k in range(3)); ant = q
+        return s
+    T = 4e-3
+    # Teorema 1 com números e chute
+    F1 = lambda x, y, z: (x * x, y, z)
+    okk("CIII07 Teorema 1: (x²; y; z) no cubo unitário: fluxo 3 pelas faces e 3 pela integral do divergente", perto(caixa(F1, 1, 1, 1), 3, 1e-6) and perto(tripla(div(F1), (0, 1), (0, 1), (0, 1), n=20), 3, 1e-5))
+    Fr = lambda x, y, z: (x, y, z)
+    okk("CIII07 chute: (x; y; z) num cubo de aresta 2 em três posições diferentes: fluxo 24", all(perto(fluxo(lambda u, v: (x0 + 2, y0 + u, z0 + v), 0, 2, 0, 2, Fr, 8) - fluxo(lambda u, v: (x0, y0 + u, z0 + v), 0, 2, 0, 2, Fr, 8) + fluxo(lambda u, v: (x0 + v, y0 + 2, z0 + u), 0, 2, 0, 2, Fr, 8) - fluxo(lambda u, v: (x0 + v, y0, z0 + u), 0, 2, 0, 2, Fr, 8) + fluxo(lambda u, v: (x0 + u, y0 + v, z0 + 2), 0, 2, 0, 2, Fr, 8) - fluxo(lambda u, v: (x0 + u, y0 + v, z0), 0, 2, 0, 2, Fr, 8), 24) for x0, y0, z0 in [(0, 0, 0), (5, -3, 2), (-10, 7, 1.5)]))
+    # Teorema 2: três contas, um resultado
+    Fg = lambda x, y, z: (-y, x, 0)
+    okk("CIII07 Teorema 2: (−y; x; 0) na circunferência de raio 2: circulação 8π = fluxo do rotacional pelo disco = pelo hemisfério", perto(circ(Fg, lambda t: (2 * cos(t), 2 * sin(t), 0)), 8 * pi, 1e-6) and perto(fluxo(lambda u, v: (u * cos(v), u * sin(v), 0), 0, 2, 0, 2 * pi, rot(Fg)), 8 * pi, T) and perto(fluxo(esf(2), 0, pi / 2, 0, 2 * pi, rot(Fg)), 8 * pi, T))
+    okk("CIII07 Teorema 3: fluxo de (0; 0; 2) pela esfera de raio 2: zero (8π sai por cima, 8π entra por baixo); volume = (1/3)·fluxo de (x; y; z) = 32π/3", abs(fluxo(esf(2), 0, pi, 0, 2 * pi, lambda x, y, z: (0, 0, 2))) < 1e-6 and perto(fluxo(esf(2), 0, pi / 2, 0, 2 * pi, lambda x, y, z: (0, 0, 2)), 8 * pi, T) and perto(fluxo(esf(2), 0, pi, 0, 2 * pi, Fr) / 3, 32 * pi / 3, T))
+    # exemplos
+    for Rg in [2, 3]:
+        Fc = lambda x, y, z: (x ** 3, y ** 3, z ** 3)
+        okk(f"CIII07 exemplo 1 / ex. 14: (x³; y³; z³) pela esfera de raio {Rg}: {12 * Rg ** 5 / 5}π pela superfície e pela integral do divergente", perto(fluxo(esf(Rg), 0, pi, 0, 2 * pi, Fc), 12 * Rg ** 5 / 5 * pi, T) and abs(tripla(div(Fc), (-Rg, Rg), (-Rg, Rg), (-Rg, Rg), lambda x, y, z: x * x + y * y + z * z <= Rg * Rg, 60) - 12 * Rg ** 5 / 5 * pi) < 0.02 * 12 * Rg ** 5 / 5 * pi)
+    for a, b, c, Rg in [(2, 3, 4, 2), (5, 2, 3, 3)]:
+        Fc = lambda x, y, z: (a * z, b * x, c * y)
+        okk(f"CIII07 exemplo 2 / ex. 7 e 8: ({a}z; {b}x; {c}y): rot = ({c}; {a}; {b}); circulação no raio {Rg}: {b * Rg * Rg}π", all(perto(u, v, 1e-5) for u, v in zip(rot(Fc)(0.3, -1.2, 2), (c, a, b))) and perto(circ(Fc, lambda t: (Rg * cos(t), Rg * sin(t), 0)), b * Rg * Rg * pi, 1e-6))
+    for a, c, Rg in [(2, 3, 3), (1, 4, 3), (3, 5, 6)]:
+        Fc = lambda x, y, z: (a * x, a * y, c * z)
+        okk(f"CIII07 exemplo 3 / ex. 11: ({a}x; {a}y; {c}z) pelo hemisfério aberto de raio {Rg}: {(2 * a + c) * 2 * Rg ** 3 / 3}π; pela tampa z = 0: zero", perto(fluxo(esf(Rg), 0, pi / 2, 0, 2 * pi, Fc), (2 * a + c) * 2 * Rg ** 3 / 3 * pi, T) and abs(fluxo(lambda u, v: (u * cos(v), u * sin(v), 0), 0, Rg, 0, 2 * pi, Fc)) < 1e-9)
+    # exercícios
+    for a, b, c, L, M, H in [(2, 1, 3, 2, 3, 1), (4, 4, 1, 1, 2, 3)]:
+        okk(f"CIII07 ex. 1: ({a}x; {b}y; {c}z) na caixa {L} × {M} × {H}: {(a + b + c) * L * M * H}", perto(caixa(lambda x, y, z: (a * x, b * y, c * z), L, M, H), (a + b + c) * L * M * H, 1e-6))
+    for a, b, c, Rg in [(1, 2, 3, 3), (4, 1, 2, 6)]:
+        okk(f"CIII07 ex. 2: ({a}x; {b}y; {c}z) pela esfera de raio {Rg}: {(a + b + c) * 4 * Rg ** 3 // 3}π", perto(fluxo(esf(Rg), 0, pi, 0, 2 * pi, lambda x, y, z: (a * x, b * y, c * z)), (a + b + c) * 4 * Rg ** 3 / 3 * pi, T))
+    for Rg, hh in [(2, 3), (1, 5)]:
+        lat = fluxo(lambda u, v: (Rg * cos(u), Rg * sin(u), v), 0, 2 * pi, 0, hh, Fr); cima = fluxo(lambda u, v: (u * cos(v), u * sin(v), hh), 0, Rg, 0, 2 * pi, Fr); baixo = fluxo(lambda u, v: (u * cos(v), u * sin(v), 0), 0, Rg, 0, 2 * pi, Fr)
+        okk(f"CIII07 ex. 3: (x; y; z) pelo cilindro fechado {Rg} × {hh}: {3 * Rg * Rg * hh}π (lateral + tampa; base zero)", perto(lat + cima - baixo, 3 * Rg * Rg * hh * pi, T) and abs(baixo) < 1e-9)
+    for L in [1, 2, 3]:
+        okk(f"CIII07 ex. 4: (x²; y²; z²) no cubo de aresta {L}: {3 * L ** 4}", perto(caixa(lambda x, y, z: (x * x, y * y, z * z), L, L, L), 3 * L ** 4, 1e-6))
+    for nome, Fc, zero in [("(y; z; x)", lambda x, y, z: (y, z, x), True), ("(yz; xz; xy)", lambda x, y, z: (y * z, x * z, x * y), True), ("(x; y; −2z)", lambda x, y, z: (x, y, -2 * z), True), ("(−y; x; 0)", Fg, True), ("(x; y; z)", Fr, False), ("(x²; 0; 0)", lambda x, y, z: (x * x, 0, 0), False), ("(0; 0; z)", lambda x, y, z: (0, 0, z), False), ("(x; y; 0)", lambda x, y, z: (x, y, 0), False), ("(xy; 0; 0)", lambda x, y, z: (x * y, 0, 0), False), ("(x; −y; z)", lambda x, y, z: (x, -y, z), False)]:
+        fl = caixa(Fc, 2, 3, 1)
+        okk(f"CIII07 ex. 5: {nome}: fluxo pela caixa 2 × 3 × 1 {'zero' if zero else 'diferente de zero'}", (abs(fl) < 1e-6) == zero)
+    for a, b, Rg, hh in [(1, 3, 2, 1), (4, 2, 3, 0)]:
+        okk(f"CIII07 ex. 6: (−{a}y; {b}x; 0) no raio {Rg}, plano z = {hh}: {(a + b) * Rg * Rg}π", perto(circ(lambda x, y, z: (-a * y, b * x, 0), lambda t: (Rg * cos(t), Rg * sin(t), hh)), (a + b) * Rg * Rg * pi, 1e-6))
+    for Rg in [1, 2]:
+        okk(f"CIII07 ex. 10: (xy²; yz²; zx²) pela esfera de raio {Rg}: {4 * Rg ** 5 / 5}π", perto(fluxo(esf(Rg), 0, pi, 0, 2 * pi, lambda x, y, z: (x * y * y, y * z * z, z * x * x)), 4 * Rg ** 5 / 5 * pi, T))
+    for Rg, hh in [(3, 2), (6, 5)]:
+        Fz = lambda x, y, z: (0, 0, z); lat = fluxo(lambda u, v: (u * cos(v), u * sin(v), hh * u / Rg), 0, Rg, 0, 2 * pi, Fz); base = fluxo(lambda u, v: (u * cos(v), u * sin(v), hh), 0, Rg, 0, 2 * pi, Fz)
+        okk(f"CIII07 ex. 12: (0; 0; z) pelo cone fechado {Rg} × {hh}: base {hh * Rg * Rg}π para fora, lateral {2 * Rg * Rg * hh / 3:.3f}π para dentro, total {Rg * Rg * hh / 3:.3f}π", perto(base, hh * Rg * Rg * pi, T) and perto(lat, 2 * Rg * Rg * hh / 3 * pi, T) and perto(base - lat, Rg * Rg * hh / 3 * pi, T))
+    for Rg in [2, 4]:
+        Fc = lambda x, y, z: (-y, x, z * z)
+        okk(f"CIII07 ex. 13: (−y; x; z²): fluxo do rotacional pelo hemisfério de raio {Rg} = circulação no equador = {2 * Rg * Rg}π", perto(fluxo(esf(Rg), 0, pi / 2, 0, 2 * pi, rot(Fc)), 2 * Rg * Rg * pi, T) and perto(circ(Fc, lambda t: (Rg * cos(t), Rg * sin(t), 0)), 2 * Rg * Rg * pi, 1e-6))
+    for a, k1, k2, k3 in [(2, 1, 1, 1), (3, 2, 1, 3)]:
+        Fc = lambda x, y, z: (k2 * z, k3 * x, k1 * y); A_, B_, C_ = (a, 0, 0), (0, a, 0), (0, 0, a)
+        ci = sum(circ(Fc, (lambda P, Q: (lambda t: tuple(P[k] + t * (Q[k] - P[k]) for k in range(3))))(P, Q), 0, 1, 500) for P, Q in [(A_, B_), (B_, C_), (C_, A_)])
+        okk(f"CIII07 ex. 15: ({k2}z; {k3}x; {k1}y) no triângulo de vértices a = {a}: {(k1 + k2 + k3) * a * a / 2} pela borda e pelo fluxo do rotacional", perto(ci, (k1 + k2 + k3) * a * a / 2) and perto(fluxo(lambda u, v: (u, v * (a - u), a - u - v * (a - u)), 0, a, 0, 1, rot(Fc), 60), (k1 + k2 + k3) * a * a / 2, T))
+    # chefão (d) e (e)
+    c = 1.7; p = lambda x, y, z: 5 - c * z; blob = lambda u, v: ((1.5 + 0.4 * cos(3 * u)) * sin(u) * cos(v), (1.2 + 0.3 * sin(2 * v)) * sin(u) * sin(v), 1.8 * cos(u) + 0.3)
+    fx = -fluxo(blob, 0, pi, 0, 2 * pi, lambda x, y, z: (p(x, y, z), 0, 0), 160); fz = -fluxo(blob, 0, pi, 0, 2 * pi, lambda x, y, z: (0, 0, p(x, y, z)), 160); vol = fluxo(blob, 0, pi, 0, 2 * pi, Fr, 160) / 3
+    okk("CIII07 chefão (d): num corpo torto, a força da pressão p = p0 − cz é vertical e vale c·V", abs(fx) < 5e-3 and vol > 5 and perto(fz, c * vol, 5e-3))
+    Fq = lambda x, y, z: tuple(q / (x * x + y * y + z * z) ** 1.5 for q in (x, y, z))
+    okk("CIII07 chefão (e): fluxo de r/|r|³ pelo mesmo corpo torto (que envolve a origem): 4π", perto(fluxo(blob, 0, pi, 0, 2 * pi, Fq, 200), 4 * pi, 5e-3))
+_ciii07()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))

@@ -130,7 +130,7 @@ window.CATALOGO.push(
     ["CIII04","Integrais de linha e campos conservativos",[],true],
     ["CIII05","Teorema de Green",[],true],
     ["CIII06","Superfícies parametrizadas e integrais de superfície",[],true],
-    ["CIII07","Teoremas de Gauss e de Stokes em uso",[]],
+    ["CIII07","Teoremas de Gauss e de Stokes em uso",[],true],
   ] },
   { id:"MK4", area:"matcalc", letra:"4", cor:"--mK4", nome:"Cálculo 4", desc:"Séries, séries de Fourier, equações diferenciais ordinárias e parciais, transformada de Laplace.", temas:[
     ["CIV01","Convergência de séries: os critérios",[]],
