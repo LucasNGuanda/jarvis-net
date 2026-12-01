@@ -60,7 +60,7 @@ window.CATALOGO.push(
     ["SG15","Métrica: o śloka",[],true],
   ] },
   { id:"SL", area:"sanleit", letra:"SL", cor:"--mO", nome:"Leitura", desc:"Objetivo: ler a Bhagavad Gita no original.", temas:[
-    ["SL01","Frases simples",[]],
+    ["SL01","Frases simples",[],true],
     ["SL02","Subhāṣitas: versos de sabedoria",[]],
     ["SL03","Bhagavad Gita: capítulo 1, versos escolhidos",[]],
     ["SL04","Bhagavad Gita: capítulo 2",[]],
