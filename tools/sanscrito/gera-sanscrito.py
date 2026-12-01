@@ -431,11 +431,65 @@ for w, tit, chave, pt in DC_PT:
         casos[cid] = cols
     m = re.match(r"^(Masculine|Feminine|Neuter) (.+?)-stem", tit)
     DECL.append({"d": w, "iast": iast(w), "gen": GEN[m.group(1)], "tema": m.group(2), "pt": pt, "casos": casos})
+# ---- pronomes (SG08): tabelas dos verbetes do Wiktionary. [página, nome (IAST), tipo, palavra em inglês que tem de estar numa definição ou no título da tabela, tradução, {gênero: começo do título}]
+PR_PT = [
+ ("अहम्", "aham", "pessoal", "I", "eu", {"x": "First-person pronoun"}), ("त्वम्", "tvam", "pessoal", "Second-person", "tu, você", {"x": "Second-person pronoun"}),
+ ("तद्", "tad", "demonstrativo", "that", "aquele, esse; ele, ela", {"m": "Masculine pronominal a-stem", "f": "Feminine pronominal ā-stem", "n": "Neuter pronominal a-stem"}),
+ ("एतद्", "etad", "demonstrativo", "this", "este (aqui)", {"m": "Masculine pronominal a-stem", "f": "Feminine pronominal ā-stem", "n": "Neuter pronominal a-stem"}),
+ ("इदम्", "idam", "demonstrativo", "this", "este", {"m": "Masculine demonstrative pronoun", "f": "Feminine demonstrative pronoun", "n": "Neuter demonstrative pronoun"}),
+ ("किम्", "kim", "interrogativo", "who", "quem? o quê?", {"m": "Masculine pronominal a-stem", "f": "Feminine pronominal ā-stem", "n": "Neuter pronominal a-stem"}),
+ ("यद्", "yad", "relativo", "who", "que, o qual", {"m": "Masculine pronominal a-stem", "f": "Feminine pronominal ā-stem", "n": "Neuter pronominal a-stem"}),
+ ("सर्व", "sarva", "adjetivo pronominal", "all", "todo, inteiro", {"m": "Masculine pronominal a-stem", "f": "Feminine pronominal ā-stem", "n": "Neuter pronominal a-stem"}),
+]
+def le_tabela(w, t, com_voc=False, extras=()):
+    """uma tabela de declinação do dicionário → {caso: [sing, dual, plural]}; confere a leitura de cada forma"""
+    global med_tot, med_ok
+    if t["colunas"] != ["singular", "dual", "plural"]: erros.append(f"pronome: {w}: colunas inesperadas {t['colunas']}")
+    marcas = le_notas(t["notas"]); casos = {}
+    for cid in list(CASO_ID.values()) + list(extras):
+        linha = t["casos"].get(cid)
+        if not linha:
+            if cid != "voc": erros.append(f"pronome: {w}: falta o caso {cid}")
+            continue
+        if len(linha) != 3: erros.append(f"pronome: {w}: caso {cid} incompleto"); continue
+        cols = []
+        for col in linha:
+            fs = []
+            for f in col:
+                d = "".join(ch for ch in f["dev"] if ch not in VED); lido = sem_acento(f["leitura"]); med_tot += 1
+                if iast(d) == lido: med_ok += 1
+                else: erros.append(f"pronome: {w} {cid}: regra {iast(d)}, fonte {lido}")
+                if f["nota"] and f["nota"] not in marcas: erros.append(f"pronome: {w} {cid}: forma com índice {f['nota']} sem nota na tabela")
+                fs.append({"d": d, "iast": lido, "ved": True, "nota": marcas.get(f["nota"], "variante")} if f["nota"] else {"d": d, "iast": lido})
+            if fs and not [x for x in fs if not x.get("ved")]:
+                for x in fs: x.pop("ved", None)
+            cols.append(fs)
+        casos[cid] = cols
+    return casos
+PRON = []
+for w, nome, tipo, chave, pt, gens in PR_PT:
+    dd = D["declinacoes"].get(w)
+    if not dd: erros.append(f"pronome: {w} sem verbete baixado"); continue
+    if not any(re.search(r"\b" + re.escape(chave) + r"\b", d) for d in dd["definicoes"] + [t["titulo"] for t in dd["tabelas"]]): erros.append(f"pronome: {w}: '{chave}' não está nas definições nem nos títulos da fonte")
+    if iast(w) != nome: erros.append(f"pronome: {w}: nome {nome} × leitura {iast(w)}")
+    o = {"id": nome, "d": w, "iast": nome, "tipo": tipo, "pt": pt, "gens": {}}
+    for g, tit in gens.items():
+        tb = [t for t in dd["tabelas"] if t["titulo"].startswith(tit + " declension of")]
+        if len(tb) != 1: erros.append(f"pronome: {w}: esperava uma tabela '{tit}', achei {len(tb)}"); continue
+        c = le_tabela(w, tb[0], extras=("encacc", "encdat") if g == "x" else ())
+        if g == "x": o["encl"] = {"acc": c.pop("encacc", None), "dat": c.pop("encdat", None)}
+        o["gens"][g] = c
+    PRON.append(o)
+# cruzamento com a Wikipedia ("Sanskrit nominals"): as formas enclíticas que a tabela da Wikipedia dá entre parênteses têm de ser as do dicionário (nas = naḥ, vas = vaḥ antes de pausa)
+_wp = D["casos"]["frases"]
+if "pron_encl" not in _wp or "enclitic" not in _wp["pron_encl"]["valor"]: erros.append("pronomes: a frase da Wikipedia sobre as formas enclíticas não foi achada")
+for _k in ("pron_3", "pron_sa", "pron_etad", "pron_idam", "pron_kim", "pron_sarva"):
+    if _k not in _wp: erros.append(f"pronomes: falta a frase {_k} da Wikipedia")
 # só agora, com TUDO conferido (letras, palavras, frases, sandhi de vogais e de consoantes), decide-se se grava
 if erros:
     print("ERROS (nada foi gravado):"); [print(" -", e) for e in erros]; sys.exit(1)
 PALS = [o["pal"] for o in LET if "pal" in o]
-saida = {"CASOS": CASOS, "DECL": DECL, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
+saida = {"CASOS": CASOS, "DECL": DECL, "PRON": PRON, "LETRAS": LET, "CONJ": CONJ, "PALAVRAS": PALS, "SANDHI_C": TABC, "SANDHI_C_CRUZ": {"ok": cz_ok, "total": cz_tot}, "SANDHI": SANDHI, "SANDHI_MEDIDA": {"ok": sv_ok, "total": sv_tot}, "FRASES": FRASES, "LINHAS": LINHAS, "MEDIDA": {"ok": med_ok, "total": med_tot},
          "NOTAS": {**{k: v["valor"] for k, v in D["frases_fonte"].items()}, **{"nom_" + k: v["valor"] for k, v in D["casos"]["frases"].items()}},
          "FONTES": [["Wikipedia (em inglês): Devanagari", "https://en.wikipedia.org/wiki/Devanagari", "tabelas de vogais e de consoantes, sinais de vogal"], ["Wikipedia (em inglês): Help:IPA/Sanskrit", "https://en.wikipedia.org/wiki/Help:IPA/Sanskrit", "pronúncia do sânscrito e som aproximado"], ["Wiktionary (em inglês)", "https://en.wiktionary.org/wiki/Category:Sanskrit_language", "palavras de exemplo, sentidos e frases com a tradução inglesa"]]}
 js = "/* GERADO por tools/sanscrito/gera-sanscrito.py a partir de tools/sanscrito/dadosS.json. NÃO EDITAR À MÃO: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia e Wiktionary em inglês (CC BY-SA 4.0). A tradução das frases para o português é do site, feita a partir da tradução inglesa da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.SA = " + json.dumps(saida, ensure_ascii=False, separators=(",", ":")) + "; })();\n"
@@ -445,6 +499,7 @@ sem = [o["d"] for o in LET if "pal" not in o]; semfr = [o["d"] for o in LET if "
 print(f"gravado: {len(LET)} letras, {sum('pal' in o for o in LET)} com palavra, {sum('frase' in o for o in LET)} com frase da própria palavra, {sum('fraseDe' in o for o in LET)} com frase em que a letra aparece")
 print("sem palavra:", " ".join(sem) or "nenhuma", "| sem frase nenhuma:", " ".join(semfr) or "nenhuma")
 print(f"transliterador: {med_ok} de {med_tot} leituras da fonte reproduzidas")
+print(f"pronomes: {len(PRON)} ({', '.join(x['iast'] for x in PRON)})")
 print(f"declinações: {len(DECL)} palavras ({", ".join(x["iast"] for x in DECL)})")
 print(f"sandhi de consoantes: {len(TABC)} tabelas; cruzamento com Whitney §135: {cz_ok} de {cz_tot}")
 for bl, falta in cobertura: print("   ", bl, "| sem linha para:", " ".join(falta) or "nada")

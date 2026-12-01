@@ -4781,6 +4781,217 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine demonstrative pronoun declension of इ॒यम्",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "इ॒यम्",
+         "leitura": "iyám",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "इ॒मे",
+         "leitura": "imé",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "इ॒माः",
+         "leitura": "imā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "इ॒माम्",
+         "leitura": "imā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "इ॒मे",
+         "leitura": "imé",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "इ॒माः",
+         "leitura": "imā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "अ॒नया॑",
+         "leitura": "anáyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "अ॒या",
+         "leitura": "ayā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भ्याम्",
+         "leitura": "ābhyā́m",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भिः",
+         "leitura": "ābhíḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "अ॒स्यै",
+         "leitura": "asyái",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भ्याम्",
+         "leitura": "ābhyā́m",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भ्यः",
+         "leitura": "ābhyáḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "अ॒स्याः",
+         "leitura": "asyā́ḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भ्याम्",
+         "leitura": "ābhyā́m",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "आ॒भ्यः",
+         "leitura": "ābhyáḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "अ॒स्याः",
+         "leitura": "asyā́ḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "अ॒नयोः॑",
+         "leitura": "anáyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        },
+        {
+         "dev": "अ॒योः",
+         "leitura": "ayóḥ",
+         "marcas": "gen|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "आ॒साम्",
+         "leitura": "āsā́m",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "अ॒स्याम्",
+         "leitura": "asyā́m",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "अ॒नयोः॑",
+         "leitura": "anáyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "अ॒योः",
+         "leitura": "ayóḥ",
+         "marcas": "loc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "आ॒सु",
+         "leitura": "āsú",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
      "titulo": "Neuter demonstrative pronoun declension of इ॒दम्",
      "colunas": [
       "singular",
@@ -5481,6 +5692,217 @@
       ]
      },
      "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine pronominal ā-stem declension of ए॒ता",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "ए॒षा",
+         "leitura": "eṣā́",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ते",
+         "leitura": "eté",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताः",
+         "leitura": "etā́ḥ",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "ए॒ताम्",
+         "leitura": "etā́m",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ते",
+         "leitura": "eté",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताः",
+         "leitura": "etā́ḥ",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "ए॒तया॑",
+         "leitura": "etáyā",
+         "marcas": "ins|s",
+         "nota": null
+        },
+        {
+         "dev": "ए॒ता",
+         "leitura": "etā́",
+         "marcas": "ins|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभ्या॑म्",
+         "leitura": "etā́bhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभिः॑",
+         "leitura": "etā́bhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "ए॒तस्यै॑",
+         "leitura": "etásyai",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभ्या॑म्",
+         "leitura": "etā́bhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभ्यः॑",
+         "leitura": "etā́bhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "ए॒तस्याः॑",
+         "leitura": "etásyāḥ",
+         "marcas": "abl|s",
+         "nota": null
+        },
+        {
+         "dev": "ए॒तस्यै॑",
+         "leitura": "etásyai",
+         "marcas": "abl|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभ्या॑म्",
+         "leitura": "etā́bhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒ताभ्यः॑",
+         "leitura": "etā́bhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "ए॒तस्याः॑",
+         "leitura": "etásyāḥ",
+         "marcas": "gen|s",
+         "nota": null
+        },
+        {
+         "dev": "ए॒तस्यै॑",
+         "leitura": "etásyai",
+         "marcas": "gen|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ए॒तयोः॑",
+         "leitura": "etáyoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒तासा॑म्",
+         "leitura": "etā́sām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "ए॒तस्या॑म्",
+         "leitura": "etásyām",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒तयोः॑",
+         "leitura": "etáyoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ए॒तासु॑",
+         "leitura": "etā́su",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
     },
     {
      "titulo": "Neuter pronominal a-stem declension of ए॒त",
@@ -6746,6 +7168,217 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine pronominal ā-stem declension of का",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "का",
+         "leitura": "kā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "के",
+         "leitura": "ké",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काः",
+         "leitura": "kā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "काम्",
+         "leitura": "kā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "के",
+         "leitura": "ké",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काः",
+         "leitura": "kā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "कया॑",
+         "leitura": "káyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "का",
+         "leitura": "kā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "काभ्या॑म्",
+         "leitura": "kā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काभिः॑",
+         "leitura": "kā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "कस्यै॑",
+         "leitura": "kásyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काभ्या॑म्",
+         "leitura": "kā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काभ्यः॑",
+         "leitura": "kā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "कस्याः॑",
+         "leitura": "kásyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "कस्यै॑",
+         "leitura": "kásyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "काभ्या॑म्",
+         "leitura": "kā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "काभ्यः॑",
+         "leitura": "kā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "कस्याः॑",
+         "leitura": "kásyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "कस्यै॑",
+         "leitura": "kásyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "कयोः॑",
+         "leitura": "káyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कासा॑म्",
+         "leitura": "kā́sām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "कस्या॑म्",
+         "leitura": "kásyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कयोः॑",
+         "leitura": "káyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "कासु॑",
+         "leitura": "kā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter pronominal a-stem declension of क",
      "colunas": [
       "singular",
@@ -7474,6 +8107,273 @@
      "notas": null
     },
     {
+     "titulo": "Feminine ī-stem declension of गु॒र्वी",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "गु॒र्वी",
+         "leitura": "gurvī́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्व्यौ॑",
+         "leitura": "gurvyàu",
+         "marcas": "nom|f|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वी",
+         "leitura": "gurvī́",
+         "marcas": "nom|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्व्यः॑",
+         "leitura": "gurvyàḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वीः",
+         "leitura": "gurvī́ḥ",
+         "marcas": "nom|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "गु॒र्वीम्",
+         "leitura": "gurvī́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्व्यौ॑",
+         "leitura": "gurvyàu",
+         "marcas": "acc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वी",
+         "leitura": "gurvī́",
+         "marcas": "acc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीः",
+         "leitura": "gurvī́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "गु॒र्व्या",
+         "leitura": "gurvyā́",
+         "marcas": "ins|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभ्या॑म्",
+         "leitura": "gurvī́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभिः॑",
+         "leitura": "gurvī́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "गु॒र्व्यै",
+         "leitura": "gurvyái",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभ्या॑म्",
+         "leitura": "gurvī́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभ्यः॑",
+         "leitura": "gurvī́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "गु॒र्व्याः",
+         "leitura": "gurvyā́ḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्व्यै",
+         "leitura": "gurvyái",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभ्या॑म्",
+         "leitura": "gurvī́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीभ्यः॑",
+         "leitura": "gurvī́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "गु॒र्व्याः",
+         "leitura": "gurvyā́ḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्व्यै",
+         "leitura": "gurvyái",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्व्योः",
+         "leitura": "gurvyóḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीणा॑म्",
+         "leitura": "gurvī́ṇām",
+         "marcas": "gen|f|p",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वी॒णाम्",
+         "leitura": "gurvīṇā́m",
+         "marcas": "gen|f|p",
+         "nota": "3"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "गु॒र्व्याम्",
+         "leitura": "gurvyā́m",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्व्योः",
+         "leitura": "gurvyóḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒र्वीषु॑",
+         "leitura": "gurvī́ṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "गुर्वि॑",
+         "leitura": "gúrvi",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गुर्व्यौ॑",
+         "leitura": "gúrvyau",
+         "marcas": "voc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "गुर्वी॑",
+         "leitura": "gúrvī",
+         "marcas": "voc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गुर्व्यः॑",
+         "leitura": "gúrvyaḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "गुर्वीः॑",
+         "leitura": "gúrvīḥ",
+         "marcas": "voc|f|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas.3Rigvedic."
+    },
+    {
      "titulo": "Feminine u-stem declension of गु॒रु",
      "colunas": [
       "singular",
@@ -7727,6 +8627,321 @@
       ]
      },
      "notas": "1Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter u-stem declension of गु॒रु",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "गु॒रु",
+         "leitura": "gurú",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुणी॑",
+         "leitura": "gurúṇī",
+         "marcas": "nom|n|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वी",
+         "leitura": "gurvī́",
+         "marcas": "nom|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रूणि॑",
+         "leitura": "gurū́ṇi",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रु",
+         "leitura": "gurú",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        },
+        {
+         "dev": "गु॒रू",
+         "leitura": "gurū́",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "गु॒रु",
+         "leitura": "gurú",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुणी॑",
+         "leitura": "gurúṇī",
+         "marcas": "acc|n|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वी",
+         "leitura": "gurvī́",
+         "marcas": "acc|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रूणि॑",
+         "leitura": "gurū́ṇi",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रु",
+         "leitura": "gurú",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        },
+        {
+         "dev": "गु॒रू",
+         "leitura": "gurū́",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "गु॒रुणा॑",
+         "leitura": "gurúṇā",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभ्या॑म्",
+         "leitura": "gurúbhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभिः॑",
+         "leitura": "gurúbhiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "गु॒रुणे॑",
+         "leitura": "gurúṇe",
+         "marcas": "dat|n|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रवे॑",
+         "leitura": "guráve",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभ्या॑म्",
+         "leitura": "gurúbhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभ्यः॑",
+         "leitura": "gurúbhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "गु॒रुणः॑",
+         "leitura": "gurúṇaḥ",
+         "marcas": "abl|n|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रोः",
+         "leitura": "guróḥ",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभ्या॑म्",
+         "leitura": "gurúbhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुभ्यः॑",
+         "leitura": "gurúbhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "गु॒रुणः॑",
+         "leitura": "gurúṇaḥ",
+         "marcas": "gen|n|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रोः",
+         "leitura": "guróḥ",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुणोः॑",
+         "leitura": "gurúṇoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वोः",
+         "leitura": "gurvóḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रू॒णाम्",
+         "leitura": "gurūṇā́m",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "गु॒रुणि॑",
+         "leitura": "gurúṇi",
+         "marcas": "loc|n|s",
+         "nota": null
+        },
+        {
+         "dev": "गु॒रौ",
+         "leitura": "guráu",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुणोः॑",
+         "leitura": "gurúṇoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        },
+        {
+         "dev": "गु॒र्वोः",
+         "leitura": "gurvóḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गु॒रुषु॑",
+         "leitura": "gurúṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "गुरु॑",
+         "leitura": "gúru",
+         "marcas": "voc|n|s",
+         "nota": null
+        },
+        {
+         "dev": "गुरो॑",
+         "leitura": "gúro",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "गुरु॑णी",
+         "leitura": "gúruṇī",
+         "marcas": "voc|n|d",
+         "nota": null
+        },
+        {
+         "dev": "गुर्वी॑",
+         "leitura": "gúrvī",
+         "marcas": "voc|n|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "गुरू॑णि",
+         "leitura": "gúrūṇi",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "गुरु॑",
+         "leitura": "gúru",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        },
+        {
+         "dev": "गुरू॑",
+         "leitura": "gúrū",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
     },
     {
      "titulo": "Masculine u-stem declension of गु॒रु",
@@ -8485,6 +9700,243 @@
       ]
      },
      "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of ज॒ला",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "ज॒ला",
+         "leitura": "jalā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒ले",
+         "leitura": "jalé",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाः",
+         "leitura": "jalā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "ज॒लाम्",
+         "leitura": "jalā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒ले",
+         "leitura": "jalé",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाः",
+         "leitura": "jalā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "ज॒लया॑",
+         "leitura": "jaláyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "ज॒ला",
+         "leitura": "jalā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभ्या॑म्",
+         "leitura": "jalā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभिः॑",
+         "leitura": "jalā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "ज॒लायै॑",
+         "leitura": "jalā́yai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभ्या॑म्",
+         "leitura": "jalā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभ्यः॑",
+         "leitura": "jalā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "ज॒लायाः॑",
+         "leitura": "jalā́yāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "ज॒लायै॑",
+         "leitura": "jalā́yai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभ्या॑म्",
+         "leitura": "jalā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाभ्यः॑",
+         "leitura": "jalā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "ज॒लायाः॑",
+         "leitura": "jalā́yāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "ज॒लायै॑",
+         "leitura": "jalā́yai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लयोः॑",
+         "leitura": "jaláyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लाना॑म्",
+         "leitura": "jalā́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "ज॒लाया॑म्",
+         "leitura": "jalā́yām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लयोः॑",
+         "leitura": "jaláyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ज॒लासु॑",
+         "leitura": "jalā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "जले॑",
+         "leitura": "jále",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "जले॑",
+         "leitura": "jále",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "जलाः॑",
+         "leitura": "jálāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
     },
     {
      "titulo": "Neuter a-stem declension of ज॒ल",
@@ -9714,6 +11166,217 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine pronominal ā-stem declension of ता",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ते",
+         "leitura": "té",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताः",
+         "leitura": "tā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "ताम्",
+         "leitura": "tā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ते",
+         "leitura": "té",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताः",
+         "leitura": "tā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "तया॑",
+         "leitura": "táyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "ता",
+         "leitura": "tā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "ताभ्या॑म्",
+         "leitura": "tā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताभिः॑",
+         "leitura": "tā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "तस्यै॑",
+         "leitura": "tásyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताभ्या॑म्",
+         "leitura": "tā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताभ्यः॑",
+         "leitura": "tā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "तस्याः॑",
+         "leitura": "tásyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "तस्यै॑",
+         "leitura": "tásyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ताभ्या॑म्",
+         "leitura": "tā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ताभ्यः॑",
+         "leitura": "tā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "तस्याः॑",
+         "leitura": "tásyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "तस्यै॑",
+         "leitura": "tásyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "तयोः॑",
+         "leitura": "táyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "तासा॑म्",
+         "leitura": "tā́sām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "तस्या॑म्",
+         "leitura": "tásyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "तयोः॑",
+         "leitura": "táyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "तासु॑",
+         "leitura": "tā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter pronominal a-stem declension of त",
      "colunas": [
       "singular",
@@ -10815,6 +12478,273 @@
       ]
      },
      "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ī-stem declension of दे॒वी",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "दे॒वी",
+         "leitura": "devī́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒व्यौ॑",
+         "leitura": "devyàu",
+         "marcas": "nom|f|d",
+         "nota": null
+        },
+        {
+         "dev": "दे॒वी",
+         "leitura": "devī́",
+         "marcas": "nom|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "दे॒व्यः॑",
+         "leitura": "devyàḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        },
+        {
+         "dev": "दे॒वीः",
+         "leitura": "devī́ḥ",
+         "marcas": "nom|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "दे॒वीम्",
+         "leitura": "devī́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒व्यौ॑",
+         "leitura": "devyàu",
+         "marcas": "acc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "दे॒वी",
+         "leitura": "devī́",
+         "marcas": "acc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीः",
+         "leitura": "devī́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "दे॒व्या",
+         "leitura": "devyā́",
+         "marcas": "ins|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभ्या॑म्",
+         "leitura": "devī́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभिः॑",
+         "leitura": "devī́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "दे॒व्यै",
+         "leitura": "devyái",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभ्या॑म्",
+         "leitura": "devī́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभ्यः॑",
+         "leitura": "devī́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "दे॒व्याः",
+         "leitura": "devyā́ḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "दे॒व्यै",
+         "leitura": "devyái",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभ्या॑म्",
+         "leitura": "devī́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीभ्यः॑",
+         "leitura": "devī́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "दे॒व्याः",
+         "leitura": "devyā́ḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "दे॒व्यै",
+         "leitura": "devyái",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "दे॒व्योः",
+         "leitura": "devyóḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीना॑म्",
+         "leitura": "devī́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        },
+        {
+         "dev": "दे॒वी॒नाम्",
+         "leitura": "devīnā́m",
+         "marcas": "gen|f|p",
+         "nota": "3"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "दे॒व्याम्",
+         "leitura": "devyā́m",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒व्योः",
+         "leitura": "devyóḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "दे॒वीषु॑",
+         "leitura": "devī́ṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "देवि॑",
+         "leitura": "dévi",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "देव्यौ॑",
+         "leitura": "dévyau",
+         "marcas": "voc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "देवी॑",
+         "leitura": "dévī",
+         "marcas": "voc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "देव्यः॑",
+         "leitura": "dévyaḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "देवीः॑",
+         "leitura": "dévīḥ",
+         "marcas": "voc|f|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas.3Rigvedic."
     },
     {
      "titulo": "Neuter a-stem declension of दे॒व",
@@ -14829,6 +16759,243 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine ā-stem declension of बला",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "बला",
+         "leitura": "balā",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बले",
+         "leitura": "bale",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाः",
+         "leitura": "balāḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "बलाम्",
+         "leitura": "balām",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बले",
+         "leitura": "bale",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाः",
+         "leitura": "balāḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "बलया",
+         "leitura": "balayā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "बला",
+         "leitura": "balā",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "बलाभ्याम्",
+         "leitura": "balābhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाभिः",
+         "leitura": "balābhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "बलायै",
+         "leitura": "balāyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाभ्याम्",
+         "leitura": "balābhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाभ्यः",
+         "leitura": "balābhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "बलायाः",
+         "leitura": "balāyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "बलायै",
+         "leitura": "balāyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "बलाभ्याम्",
+         "leitura": "balābhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाभ्यः",
+         "leitura": "balābhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "बलायाः",
+         "leitura": "balāyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "बलायै",
+         "leitura": "balāyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "बलयोः",
+         "leitura": "balayoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलानाम्",
+         "leitura": "balānām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "बलायाम्",
+         "leitura": "balāyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलयोः",
+         "leitura": "balayoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलासु",
+         "leitura": "balāsu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "बले",
+         "leitura": "bale",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बले",
+         "leitura": "bale",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "बलाः",
+         "leitura": "balāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter a-stem declension of बल",
      "colunas": [
       "singular",
@@ -15867,6 +18034,267 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine ī-stem declension of भग॑वती",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "भग॑वती",
+         "leitura": "bhágavatī",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्यौ",
+         "leitura": "bhágavatyau",
+         "marcas": "nom|f|d",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वती",
+         "leitura": "bhágavatī",
+         "marcas": "nom|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्यः",
+         "leitura": "bhágavatyaḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वतीः",
+         "leitura": "bhágavatīḥ",
+         "marcas": "nom|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "भग॑वतीम्",
+         "leitura": "bhágavatīm",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्यौ",
+         "leitura": "bhágavatyau",
+         "marcas": "acc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वती",
+         "leitura": "bhágavatī",
+         "marcas": "acc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीः",
+         "leitura": "bhágavatīḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "भग॑वत्या",
+         "leitura": "bhágavatyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभ्याम्",
+         "leitura": "bhágavatībhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभिः",
+         "leitura": "bhágavatībhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "भग॑वत्यै",
+         "leitura": "bhágavatyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभ्याम्",
+         "leitura": "bhágavatībhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभ्यः",
+         "leitura": "bhágavatībhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "भग॑वत्याः",
+         "leitura": "bhágavatyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वत्यै",
+         "leitura": "bhágavatyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभ्याम्",
+         "leitura": "bhágavatībhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीभ्यः",
+         "leitura": "bhágavatībhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "भग॑वत्याः",
+         "leitura": "bhágavatyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वत्यै",
+         "leitura": "bhágavatyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्योः",
+         "leitura": "bhágavatyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीनाम्",
+         "leitura": "bhágavatīnām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "भग॑वत्याम्",
+         "leitura": "bhágavatyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्योः",
+         "leitura": "bhágavatyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वतीषु",
+         "leitura": "bhágavatīṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "भग॑वति",
+         "leitura": "bhágavati",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्यौ",
+         "leitura": "bhágavatyau",
+         "marcas": "voc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वती",
+         "leitura": "bhágavatī",
+         "marcas": "voc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "भग॑वत्यः",
+         "leitura": "bhágavatyaḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "भग॑वतीः",
+         "leitura": "bhágavatīḥ",
+         "marcas": "voc|f|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter vat-stem declension of भग॑वत्",
      "colunas": [
       "singular",
@@ -16633,6 +19061,273 @@
       ]
      },
      "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
+     "titulo": "Feminine i-stem declension of मति॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "मतिः॑",
+         "leitura": "mátiḥ",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मती॑",
+         "leitura": "mátī",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मत॑यः",
+         "leitura": "mátayaḥ",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "मति॑म्",
+         "leitura": "mátim",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मती॑",
+         "leitura": "mátī",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मतीः॑",
+         "leitura": "mátīḥ",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "मत्या॑",
+         "leitura": "mátyā",
+         "marcas": "ins|s",
+         "nota": null
+        },
+        {
+         "dev": "मती॑",
+         "leitura": "mátī",
+         "marcas": "ins|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भ्याम्",
+         "leitura": "mátibhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भिः",
+         "leitura": "mátibhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "मत॑ये",
+         "leitura": "mátaye",
+         "marcas": "dat|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्यै॑",
+         "leitura": "mátyai",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भ्याम्",
+         "leitura": "mátibhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भ्यः",
+         "leitura": "mátibhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "मतेः॑",
+         "leitura": "máteḥ",
+         "marcas": "abl|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्याः॑",
+         "leitura": "mátyāḥ",
+         "marcas": "abl|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्यै॑",
+         "leitura": "mátyai",
+         "marcas": "abl|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भ्याम्",
+         "leitura": "mátibhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मति॑भ्यः",
+         "leitura": "mátibhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "मतेः॑",
+         "leitura": "máteḥ",
+         "marcas": "gen|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्याः॑",
+         "leitura": "mátyāḥ",
+         "marcas": "gen|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्यै॑",
+         "leitura": "mátyai",
+         "marcas": "gen|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "मत्योः॑",
+         "leitura": "mátyoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मती॑नाम्",
+         "leitura": "mátīnām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "मतौ॑",
+         "leitura": "mátau",
+         "marcas": "loc|s",
+         "nota": null
+        },
+        {
+         "dev": "मत्या॑म्",
+         "leitura": "mátyām",
+         "marcas": "loc|s",
+         "nota": null
+        },
+        {
+         "dev": "मता॑",
+         "leitura": "mátā",
+         "marcas": "loc|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मत्योः॑",
+         "leitura": "mátyoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मति॑षु",
+         "leitura": "mátiṣu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "मते॑",
+         "leitura": "máte",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मती॑",
+         "leitura": "mátī",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मत॑यः",
+         "leitura": "mátayaḥ",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
     }
    ],
    "definicoes": [
@@ -17236,6 +19931,315 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine ū-stem declension of म॒धू",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "म॒धूः",
+         "leitura": "madhū́ḥ",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "म॒ध्वौ॑",
+         "leitura": "madhvàu",
+         "marcas": "nom|f|d",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वा॑",
+         "leitura": "madhvā̀",
+         "marcas": "nom|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒ध्वः॑",
+         "leitura": "madhvàḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "म॒धूम्",
+         "leitura": "madhū́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्व॑म्",
+         "leitura": "madhvàm",
+         "marcas": "acc|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒ध्वौ॑",
+         "leitura": "madhvàu",
+         "marcas": "acc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वा॑",
+         "leitura": "madhvā̀",
+         "marcas": "acc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूः",
+         "leitura": "madhū́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वः॑",
+         "leitura": "madhvàḥ",
+         "marcas": "acc|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "म॒ध्वा",
+         "leitura": "madhvā́",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वा॑",
+         "leitura": "madhvā̀",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभ्या॑म्",
+         "leitura": "madhū́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभिः॑",
+         "leitura": "madhū́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "म॒ध्वै",
+         "leitura": "madhvái",
+         "marcas": "dat|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वे॑",
+         "leitura": "madhvè",
+         "marcas": "dat|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभ्या॑म्",
+         "leitura": "madhū́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभ्यः॑",
+         "leitura": "madhū́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "म॒ध्वाः",
+         "leitura": "madhvā́ḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वः॑",
+         "leitura": "madhvàḥ",
+         "marcas": "abl|f|s",
+         "nota": "1"
+        },
+        {
+         "dev": "म॒ध्वै",
+         "leitura": "madhvái",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभ्या॑म्",
+         "leitura": "madhū́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूभ्यः॑",
+         "leitura": "madhū́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "म॒ध्वाः",
+         "leitura": "madhvā́ḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वः॑",
+         "leitura": "madhvàḥ",
+         "marcas": "gen|f|s",
+         "nota": "1"
+        },
+        {
+         "dev": "म॒ध्वै",
+         "leitura": "madhvái",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "म॒ध्वोः",
+         "leitura": "madhvóḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वोः॑",
+         "leitura": "madhvòḥ",
+         "marcas": "gen|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूना॑म्",
+         "leitura": "madhū́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "म॒ध्वाम्",
+         "leitura": "madhvā́m",
+         "marcas": "loc|f|s",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वि॑",
+         "leitura": "madhvì",
+         "marcas": "loc|f|s",
+         "nota": "1"
+        },
+        {
+         "dev": "म॒धू",
+         "leitura": "madhū́",
+         "marcas": "loc|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒ध्वोः",
+         "leitura": "madhvóḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "म॒ध्वोः॑",
+         "leitura": "madhvòḥ",
+         "marcas": "loc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "म॒धूषु॑",
+         "leitura": "madhū́ṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "मधु॑",
+         "leitura": "mádhu",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वौ॑",
+         "leitura": "mádhvau",
+         "marcas": "voc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "मध्वा॑",
+         "leitura": "mádhvā",
+         "marcas": "voc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मध्वः॑",
+         "leitura": "mádhvaḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas.This type of feminine on -ū only occurs in Vedic Sanskrit."
+    },
+    {
      "titulo": "Feminine u-stem declension of मधु॑",
      "colunas": [
       "singular",
@@ -17489,6 +20493,267 @@
       ]
      },
      "notas": "1Brāhmaṇas."
+    },
+    {
+     "titulo": "Feminine ī-stem declension of मध्वी॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "मध्वी॑",
+         "leitura": "mádhvī",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्यौ॑",
+         "leitura": "mádhvyau",
+         "marcas": "nom|f|d",
+         "nota": null
+        },
+        {
+         "dev": "मध्वी॑",
+         "leitura": "mádhvī",
+         "marcas": "nom|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्यः॑",
+         "leitura": "mádhvyaḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        },
+        {
+         "dev": "मध्वीः॑",
+         "leitura": "mádhvīḥ",
+         "marcas": "nom|f|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "मध्वी॑म्",
+         "leitura": "mádhvīm",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्यौ॑",
+         "leitura": "mádhvyau",
+         "marcas": "acc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "मध्वी॑",
+         "leitura": "mádhvī",
+         "marcas": "acc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मध्वीः॑",
+         "leitura": "mádhvīḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "मध्व्या॑",
+         "leitura": "mádhvyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भ्याम्",
+         "leitura": "mádhvībhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भिः",
+         "leitura": "mádhvībhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "मध्व्यै॑",
+         "leitura": "mádhvyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भ्याम्",
+         "leitura": "mádhvībhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भ्यः",
+         "leitura": "mádhvībhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "मध्व्याः॑",
+         "leitura": "mádhvyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "मध्व्यै॑",
+         "leitura": "mádhvyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भ्याम्",
+         "leitura": "mádhvībhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑भ्यः",
+         "leitura": "mádhvībhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "मध्व्याः॑",
+         "leitura": "mádhvyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "मध्व्यै॑",
+         "leitura": "mádhvyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्योः॑",
+         "leitura": "mádhvyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑नाम्",
+         "leitura": "mádhvīnām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "मध्व्या॑म्",
+         "leitura": "mádhvyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्योः॑",
+         "leitura": "mádhvyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्वी॑षु",
+         "leitura": "mádhvīṣu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "मध्वि॑",
+         "leitura": "mádhvi",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्यौ॑",
+         "leitura": "mádhvyau",
+         "marcas": "voc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "मध्वी॑",
+         "leitura": "mádhvī",
+         "marcas": "voc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "मध्व्यः॑",
+         "leitura": "mádhvyaḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        },
+        {
+         "dev": "मध्वीः॑",
+         "leitura": "mádhvīḥ",
+         "marcas": "voc|f|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
     },
     {
      "titulo": "Neuter u-stem declension of मधु॑",
@@ -19301,6 +22566,229 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine pronominal ā-stem declension of या",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "या",
+         "leitura": "yā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ये",
+         "leitura": "yé",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याः",
+         "leitura": "yā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "याम्",
+         "leitura": "yā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ये",
+         "leitura": "yé",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याः",
+         "leitura": "yā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "यया॑",
+         "leitura": "yáyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "या",
+         "leitura": "yā́",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "याभ्या॑म्",
+         "leitura": "yā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभिः॑",
+         "leitura": "yā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "यस्यै॑",
+         "leitura": "yásyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्या॑म्",
+         "leitura": "yā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्यः॑",
+         "leitura": "yā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "यस्याः॑",
+         "leitura": "yásyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "यस्यै॑",
+         "leitura": "yásyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "याभ्या॑म्",
+         "leitura": "yā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्यः॑",
+         "leitura": "yā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "यस्याः॑",
+         "leitura": "yásyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "यस्यै॑",
+         "leitura": "yásyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "ययोः॑",
+         "leitura": "yáyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        },
+        {
+         "dev": "योः",
+         "leitura": "yóḥ",
+         "marcas": "gen|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "यासा॑म्",
+         "leitura": "yā́sām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "यस्या॑म्",
+         "leitura": "yásyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ययोः॑",
+         "leitura": "yáyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        },
+        {
+         "dev": "योः",
+         "leitura": "yóḥ",
+         "marcas": "loc|f|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "यासु॑",
+         "leitura": "yā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter pronominal a-stem declension of य",
      "colunas": [
       "singular",
@@ -19535,6 +23023,271 @@
    ],
    "fonte": "Wiktionary (en): यद् (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/यद्"
+  },
+  "या": {
+   "tabelas": [
+    {
+     "titulo": "Feminine ā-stem declension of या",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "या",
+         "leitura": "yā",
+         "marcas": "nom|s",
+         "nota": null
+        },
+        {
+         "dev": "याः",
+         "leitura": "yāḥ",
+         "marcas": "nom|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "ये",
+         "leitura": "ye",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याः",
+         "leitura": "yāḥ",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "याम्",
+         "leitura": "yām",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ये",
+         "leitura": "ye",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याः",
+         "leitura": "yāḥ",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "यया",
+         "leitura": "yayā",
+         "marcas": "ins|s",
+         "nota": null
+        },
+        {
+         "dev": "या",
+         "leitura": "yā",
+         "marcas": "ins|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "याभ्याम्",
+         "leitura": "yābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभिः",
+         "leitura": "yābhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "यायै",
+         "leitura": "yāyai",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्याम्",
+         "leitura": "yābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्यः",
+         "leitura": "yābhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "यायाः",
+         "leitura": "yāyāḥ",
+         "marcas": "abl|s",
+         "nota": null
+        },
+        {
+         "dev": "यायै",
+         "leitura": "yāyai",
+         "marcas": "abl|s",
+         "nota": "3"
+        }
+       ],
+       [
+        {
+         "dev": "याभ्याम्",
+         "leitura": "yābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याभ्यः",
+         "leitura": "yābhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "यायाः",
+         "leitura": "yāyāḥ",
+         "marcas": "gen|s",
+         "nota": null
+        },
+        {
+         "dev": "यायै",
+         "leitura": "yāyai",
+         "marcas": "gen|s",
+         "nota": "3"
+        }
+       ],
+       [
+        {
+         "dev": "ययोः",
+         "leitura": "yayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "यानाम्",
+         "leitura": "yānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "यायाम्",
+         "leitura": "yāyām",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ययोः",
+         "leitura": "yayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "यासु",
+         "leitura": "yāsu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "ये",
+         "leitura": "ye",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "ये",
+         "leitura": "ye",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "याः",
+         "leitura": "yāḥ",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic remnant of root declension.2Vedic.3Brāhmaṇas."
+    }
+   ],
+   "definicoes": [
+    "to go, proceed, move, walk, set out, march, advance, travel, journey",
+    "to go away, withdraw, retire",
+    "to flee, escape",
+    "to go towards or against, go or come to, enter, approach, arrive at, reach",
+    "to go to a woman for sexual intercourse",
+    "to go to for any purpose",
+    "to extend to",
+    "to last for",
+    "to pass away, elapse (said of time)",
+    "to vanish, disappear (as wealth)",
+    "to come to pass, prosper, succeed",
+    "to proceed, behave, act",
+    "to find out, discover",
+    "to receive or learn (a science) from"
+   ],
+   "fonte": "Wiktionary (en): या (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/या"
   },
   "योग": {
    "tabelas": [
@@ -22969,6 +26722,243 @@
      "notas": "1Vedic."
     },
     {
+     "titulo": "Feminine pronominal ā-stem declension of सर्वा॑",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "सर्वा॑",
+         "leitura": "sárvā",
+         "marcas": "nom|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वे॑",
+         "leitura": "sárve",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वाः॑",
+         "leitura": "sárvāḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "सर्वा॑म्",
+         "leitura": "sárvām",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वे॑",
+         "leitura": "sárve",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वाः॑",
+         "leitura": "sárvāḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "सर्व॑या",
+         "leitura": "sárvayā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सर्वा॑",
+         "leitura": "sárvā",
+         "marcas": "ins|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भ्याम्",
+         "leitura": "sárvābhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भिः",
+         "leitura": "sárvābhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "सर्व॑स्यै",
+         "leitura": "sárvasyai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भ्याम्",
+         "leitura": "sárvābhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भ्यः",
+         "leitura": "sárvābhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "सर्व॑स्याः",
+         "leitura": "sárvasyāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सर्व॑स्यै",
+         "leitura": "sárvasyai",
+         "marcas": "abl|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भ्याम्",
+         "leitura": "sárvābhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑भ्यः",
+         "leitura": "sárvābhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "सर्व॑स्याः",
+         "leitura": "sárvasyāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सर्व॑स्यै",
+         "leitura": "sárvasyai",
+         "marcas": "gen|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "सर्व॑योः",
+         "leitura": "sárvayoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑साम्",
+         "leitura": "sárvāsām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "सर्व॑स्याम्",
+         "leitura": "sárvasyām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्व॑योः",
+         "leitura": "sárvayoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वा॑सु",
+         "leitura": "sárvāsu",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "सर्वे॑",
+         "leitura": "sárve",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वे॑",
+         "leitura": "sárve",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सर्वाः॑",
+         "leitura": "sárvāḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Brāhmaṇas."
+    },
+    {
      "titulo": "Neuter pronominal a-stem declension of सर्व॑",
      "colunas": [
       "singular",
@@ -23220,6 +27210,967 @@
    ],
    "fonte": "Wiktionary (en): सर्व (tabela de declinação)",
    "url": "https://en.wiktionary.org/wiki/सर्व"
+  },
+  "सा": {
+   "tabelas": [
+    {
+     "titulo": "Masculine ā-stem declension of सा",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "nom|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सौ",
+         "leitura": "sáu",
+         "marcas": "nom|m|d",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "nom|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "nom|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "साम्",
+         "leitura": "sā́m",
+         "marcas": "acc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सौ",
+         "leitura": "sáu",
+         "marcas": "acc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "acc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "सः",
+         "leitura": "sáḥ",
+         "marcas": "acc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "ins|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "ins|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभिः॑",
+         "leitura": "sā́bhiḥ",
+         "marcas": "ins|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "dat|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "dat|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः॑",
+         "leitura": "sā́bhyaḥ",
+         "marcas": "dat|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "सः",
+         "leitura": "sáḥ",
+         "marcas": "abl|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "abl|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः॑",
+         "leitura": "sā́bhyaḥ",
+         "marcas": "abl|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "सः",
+         "leitura": "sáḥ",
+         "marcas": "gen|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सोः",
+         "leitura": "sóḥ",
+         "marcas": "gen|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साना॑म्",
+         "leitura": "sā́nām",
+         "marcas": "gen|m|p",
+         "nota": null
+        },
+        {
+         "dev": "साम्",
+         "leitura": "sā́m",
+         "marcas": "gen|m|p",
+         "nota": "2"
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "सि",
+         "leitura": "sí",
+         "marcas": "loc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सोः",
+         "leitura": "sóḥ",
+         "marcas": "loc|m|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सासु॑",
+         "leitura": "sā́su",
+         "marcas": "loc|m|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "voc|m|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सौ",
+         "leitura": "sáu",
+         "marcas": "voc|m|d",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "voc|m|d",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "voc|m|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic.2Perhaps.In practice, this declension is mostly restricted to the strong cases (nom., acc. and voc., except acc.pl.), and tends to be replaced by a-stem declension in later Sanskrit."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of सा",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "nom|f|s",
+         "nota": null
+        },
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "nom|f|s",
+         "nota": "1"
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "nom|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "nom|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "साम्",
+         "leitura": "sā́m",
+         "marcas": "acc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "acc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "acc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "सया॑",
+         "leitura": "sáyā",
+         "marcas": "ins|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "ins|f|s",
+         "nota": "2"
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "ins|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभिः॑",
+         "leitura": "sā́bhiḥ",
+         "marcas": "ins|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "सायै॑",
+         "leitura": "sā́yai",
+         "marcas": "dat|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "dat|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः॑",
+         "leitura": "sā́bhyaḥ",
+         "marcas": "dat|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "सायाः॑",
+         "leitura": "sā́yāḥ",
+         "marcas": "abl|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सायै॑",
+         "leitura": "sā́yai",
+         "marcas": "abl|f|s",
+         "nota": "3"
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "abl|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः॑",
+         "leitura": "sā́bhyaḥ",
+         "marcas": "abl|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "सायाः॑",
+         "leitura": "sā́yāḥ",
+         "marcas": "gen|f|s",
+         "nota": null
+        },
+        {
+         "dev": "सायै॑",
+         "leitura": "sā́yai",
+         "marcas": "gen|f|s",
+         "nota": "3"
+        }
+       ],
+       [
+        {
+         "dev": "सयोः॑",
+         "leitura": "sáyoḥ",
+         "marcas": "gen|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साना॑म्",
+         "leitura": "sā́nām",
+         "marcas": "gen|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "साया॑म्",
+         "leitura": "sā́yām",
+         "marcas": "loc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सयोः॑",
+         "leitura": "sáyoḥ",
+         "marcas": "loc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सासु॑",
+         "leitura": "sā́su",
+         "marcas": "loc|f|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "voc|f|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "voc|f|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sā́ḥ",
+         "marcas": "voc|f|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic remnant of root declension.2Vedic.3Brāhmaṇas."
+    },
+    {
+     "titulo": "Neuter a-stem declension of स",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "सम्",
+         "leitura": "sám",
+         "marcas": "nom|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "nom|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सानि॑",
+         "leitura": "sā́ni",
+         "marcas": "nom|n|p",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "nom|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "सम्",
+         "leitura": "sám",
+         "marcas": "acc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "acc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सानि॑",
+         "leitura": "sā́ni",
+         "marcas": "acc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "acc|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "सेन॑",
+         "leitura": "séna",
+         "marcas": "ins|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "ins|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सैः",
+         "leitura": "sáiḥ",
+         "marcas": "ins|n|p",
+         "nota": null
+        },
+        {
+         "dev": "सेभिः॑",
+         "leitura": "sébhiḥ",
+         "marcas": "ins|n|p",
+         "nota": "1"
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "साय॑",
+         "leitura": "sā́ya",
+         "marcas": "dat|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "dat|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सेभ्यः॑",
+         "leitura": "sébhyaḥ",
+         "marcas": "dat|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "सात्",
+         "leitura": "sā́t",
+         "marcas": "abl|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्या॑म्",
+         "leitura": "sā́bhyām",
+         "marcas": "abl|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सेभ्यः॑",
+         "leitura": "sébhyaḥ",
+         "marcas": "abl|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "सस्य॑",
+         "leitura": "sásya",
+         "marcas": "gen|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सयोः॑",
+         "leitura": "sáyoḥ",
+         "marcas": "gen|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साना॑म्",
+         "leitura": "sā́nām",
+         "marcas": "gen|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "loc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सयोः॑",
+         "leitura": "sáyoḥ",
+         "marcas": "loc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सेषु॑",
+         "leitura": "séṣu",
+         "marcas": "loc|n|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "स",
+         "leitura": "sá",
+         "marcas": "voc|n|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "sé",
+         "marcas": "voc|n|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सानि॑",
+         "leitura": "sā́ni",
+         "marcas": "voc|n|p",
+         "nota": null
+        },
+        {
+         "dev": "सा",
+         "leitura": "sā́",
+         "marcas": "voc|n|p",
+         "nota": "1"
+        }
+       ]
+      ]
+     },
+     "notas": "1Vedic."
+    },
+    {
+     "titulo": "Feminine ā-stem declension of सा",
+     "colunas": [
+      "singular",
+      "dual",
+      "plural"
+     ],
+     "casos": {
+      "nom": [
+       [
+        {
+         "dev": "सा",
+         "leitura": "sā",
+         "marcas": "nom|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "se",
+         "marcas": "nom|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sāḥ",
+         "marcas": "nom|p",
+         "nota": null
+        }
+       ]
+      ],
+      "acc": [
+       [
+        {
+         "dev": "साम्",
+         "leitura": "sām",
+         "marcas": "acc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "se",
+         "marcas": "acc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sāḥ",
+         "marcas": "acc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "ins": [
+       [
+        {
+         "dev": "सया",
+         "leitura": "sayā",
+         "marcas": "ins|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्याम्",
+         "leitura": "sābhyām",
+         "marcas": "ins|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभिः",
+         "leitura": "sābhiḥ",
+         "marcas": "ins|p",
+         "nota": null
+        }
+       ]
+      ],
+      "dat": [
+       [
+        {
+         "dev": "सायै",
+         "leitura": "sāyai",
+         "marcas": "dat|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्याम्",
+         "leitura": "sābhyām",
+         "marcas": "dat|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः",
+         "leitura": "sābhyaḥ",
+         "marcas": "dat|p",
+         "nota": null
+        }
+       ]
+      ],
+      "abl": [
+       [
+        {
+         "dev": "सायाः",
+         "leitura": "sāyāḥ",
+         "marcas": "abl|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्याम्",
+         "leitura": "sābhyām",
+         "marcas": "abl|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साभ्यः",
+         "leitura": "sābhyaḥ",
+         "marcas": "abl|p",
+         "nota": null
+        }
+       ]
+      ],
+      "gen": [
+       [
+        {
+         "dev": "सायाः",
+         "leitura": "sāyāḥ",
+         "marcas": "gen|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सयोः",
+         "leitura": "sayoḥ",
+         "marcas": "gen|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सानाम्",
+         "leitura": "sānām",
+         "marcas": "gen|p",
+         "nota": null
+        }
+       ]
+      ],
+      "loc": [
+       [
+        {
+         "dev": "सायाम्",
+         "leitura": "sāyām",
+         "marcas": "loc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सयोः",
+         "leitura": "sayoḥ",
+         "marcas": "loc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "सासु",
+         "leitura": "sāsu",
+         "marcas": "loc|p",
+         "nota": null
+        }
+       ]
+      ],
+      "voc": [
+       [
+        {
+         "dev": "से",
+         "leitura": "se",
+         "marcas": "voc|s",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "से",
+         "leitura": "se",
+         "marcas": "voc|d",
+         "nota": null
+        }
+       ],
+       [
+        {
+         "dev": "साः",
+         "leitura": "sāḥ",
+         "marcas": "voc|p",
+         "nota": null
+        }
+       ]
+      ]
+     },
+     "notas": null
+    }
+   ],
+   "definicoes": [
+    "feminine nominative singular of तद् (tad); she",
+    "feminine nominative singular of तद् (tad); that one",
+    "(at the end of a compound) winning, gaining, procuring",
+    "alternative form of सि (si, “to bind”)",
+    "name of Lakshmi or Gauri (L.)"
+   ],
+   "fonte": "Wiktionary (en): सा (tabela de declinação)",
+   "url": "https://en.wiktionary.org/wiki/सा"
   },
   "सेना": {
    "tabelas": [
@@ -23980,6 +28931,74 @@
    },
    "an_stems": {
     "valor": "an-stem nouns and in-stem adjectives (occurring prolifically in masc. and neu.) show very similar behavior and can be grouped together:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_pessoais": {
+    "valor": "Sanskrit pronouns in the first and second person are theoretically termed asmad and yuṣmad respectively.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_encl": {
+    "valor": "They resemble one another in how they are declined, and similarly do not mark gender. These pronouns have shortened, enclitic forms in the accusative, dative, and genitive cases (parenthesized in the table below).",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_3": {
+    "valor": "Sanskrit does not have true third person pronouns, but its demonstratives play this role when they stand independently of a substantive. The four different demonstratives in Sanskrit are:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_longe": {
+    "valor": "Both tad and adas are used for objects of reference that are far away, the latter being more emphatic. Both are translated by the English distal demonstrative that.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_perto": {
+    "valor": "By contrast, idam and etad are used for nearby objects, and, again, the latter is more emphatic and has a strong deictic meaning. These two pronouns are translated by the English proximal demonstrative this.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_sa": {
+    "valor": "The masculine singular nominative form of tad, sas exhibits irregular sandhi behaviour — before consonants saḥ becomes sa, giving, for instance, sa gajaḥ rather than the expected *so gajaḥ.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_etad": {
+    "valor": "etad, is declined almost identically to tad. Its paradigm is obtained by prefixing e- to all the forms of tat. Consequently the masculine and feminine nominative singular forms of this pronoun are eṣas and eṣā.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_idam": {
+    "valor": "The declension of idam is somewhat irregular because it is formed from two different stems, i- and a-. The nominative and accusative forms, except the three singular nominatives, are regularly formed with the stem im-, and the remaining forms from a-; an extra -n- is infixed should the ending start with a vowel.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_kim": {
+    "valor": "In Sanskrit, interrogative and relative pronouns are formed analogously to tat. The interrogative pronoun kim is declined like tat, replacing the initial t or s with k. The only exception to this rule is the neuter nominative/accusative singular form, which is kim rather than the expected *kat. The relative pronoun yat is declined like tat, without exception replacing the initial t or s with y.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_correl": {
+    "valor": "The demonstrative tat functions as a correlative pronoun when used in \"independent clauses that 'complete' relative clauses to form complex sentences\"—unlike in English (where one can say, for example, \"The girl with whom you were speaking is my sister\"), relative pronouns must be accompanied by correlative pronouns (which, if applied to the previous example, would be: \"The girl with whom you are speaking, she is my sister\").",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_ex": {
+    "valor": "For a Sanskrit example of a complex sentence using corresponding relative and correlative pronouns, consider: yasmin vane vasati rāmas tasmin vane na vidyante rākṣasāḥ ('In the forest where Rāma lives, there are no demons'). In that example, the pronouns are alike in gender, number, and case, but matching relative–correlative pronouns need not be alike in case—for example: yena puruṣeṇa saha bhāṣate nṛpaḥ sa muniḥ ('The man with whom the king is speaking is a sage').",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_indef": {
+    "valor": "placing one of api, cana, or cit after the interrogative pronoun (for example: kiṃcit, which means 'something').",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_adj": {
+    "valor": "Several adjectives in Sanskrit are declined pronominally. That is, their declension differs from ordinary adjectival declension of a-stems and instead follows the declension of tat in certain respects.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_anya": {
+    "valor": "anya ('other'), anyatara ('either'), itara ('other'), katara ('which of two?'), katama ('which of many?'), and ekatama ('one of many') all follow the tat paradigm exactly.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_sarva": {
+    "valor": "sarva ('every', 'all'), ubhaya ('both'), eka ('one'), and ekatara ('either') follow the tat paradigm except in the neuter nominative/accusative singular, ending in -m rather than -t.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_bhavant": {
+    "valor": "Technically a noun, bhavant means 'you' but is treated like a third-person subject. This is declined very much like any vant-stem adjective.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "pron_refl": {
+    "valor": "There are a number of words in Sanskrit that function as reflexive pronouns. The indeclinable svayam can indicate reflexivity pertaining to subjects of any person or number, and—since subjects in Sanskrit can appear in the nominative, instrumental, or genitive cases—it can have the sense of any of these cases. The noun ātman ('self') and adjective svaḥ ('own'; cf. Latin suus) decline so as to express reflexivity in any case, person, and number. The former is always in the masculine, even when used in relation to a female subject, but the latter declines for gender.",
     "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
    }
   }

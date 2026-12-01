@@ -50,7 +50,7 @@ window.CATALOGO.push(
     ["SG05","Declinação dos temas em -a (masculino e neutro)",[],true],
     ["SG06","Declinação dos temas em -ā e -ī (feminino)",[],true],
     ["SG07","Outros temas nominais",[],true],
-    ["SG08","Pronomes",[]],
+    ["SG08","Pronomes",[],true],
     ["SG09","Verbos: presente e as dez classes",[]],
     ["SG10","Passado e futuro",[]],
     ["SG11","Imperativo e optativo",[]],
