@@ -55,7 +55,7 @@ window.CATALOGO.push(
     ["SG10","Passado e futuro",[],true],
     ["SG11","Imperativo e optativo",[],true],
     ["SG12","Particípios",[],true],
-    ["SG13","Compostos (samāsa): tatpuruṣa, bahuvrīhi, dvandva",[]],
+    ["SG13","Compostos (samāsa): tatpuruṣa, bahuvrīhi, dvandva",[],true],
     ["SG14","Numerais e indeclináveis",[]],
     ["SG15","Métrica: o śloka",[]],
   ] },
