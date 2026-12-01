@@ -43,7 +43,7 @@ window.CATALOGO.push(
     ["DL08","Ler um texto científico",[]],
   ] },
   { id:"SG", area:"san", letra:"SG", cor:"--mSA", nome:"Gramática sânscrita", desc:"Do devanágari ao sandhi, aos oito casos, aos verbos e à métrica do śloka.", temas:[
-    ["SG01","Devanágari: escrita e pronúncia",[]],
+    ["SG01","Devanágari: escrita e pronúncia",[],true],
     ["SG02","Sandhi vocálico",[]],
     ["SG03","Sandhi consonantal e visarga",[]],
     ["SG04","Os oito casos (vibhakti)",[]],
