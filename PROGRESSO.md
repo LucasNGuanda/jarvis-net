@@ -2,6 +2,8 @@
 
 > **Publicação (18/11/2026, branch `github-pages`):** site preparado para o GitHub Pages (título, descrição, `robots.txt`, `sitemap.xml`; caminhos conferidos por HTTP numa subpasta); branch `gh-pages` gerada só com os arquivos do site por `tools/publica-site.sh`; dados pessoais tirados do CLAUDE.md e deste arquivo (ficam em `CLAUDE.local.md`, fora do Git). Em 18/11/2026 o autor aprovou a β 7.0 a 8.3 e tudo foi juntado ao `main`; a `gh-pages` foi gerada de novo na β 8.3. Não feito: ativar o Pages e o Search Console (só o autor pode); limpar o histórico; trocar os códigos de acesso.
 
+> **SÂNSCRITO, SL06 (α 7.5, 01/12/2026; direto no `main`).** Como usar um dicionário: a ordem das letras lida da tabela Barakhadi da Wikipedia (14 vogais, 33 consoantes), comparação letra por letra, sob que forma cada classe está nos verbetes baixados (substantivo no tema, verbo na 3ª do singular com a raiz no cabeçalho) e o caminho da forma ao verbete. Laboratório da ordem alfabética (leitura5.js), só com palavras sem ṃ nem ḥ. Bateria OK.
+>
 > **SÂNSCRITO, SL05 (α 7.4, 01/12/2026; direto no `main`).** Vocabulário: o leitor passa pelos 119 versos dos dois capítulos e conta em quantos trechos cada palavra do banco pode estar (contagem de leituras POSSÍVEIS, dita na tela; as mais contadas: na 46, aham 36, tad 34, ca 32), com a definição do dicionário dos substantivos. Laboratório do vocabulário medido (leitura4.js). Bateria OK.
 >
 > **SÂNSCRITO, SL04 (α 7.3, 01/12/2026; direto no `main`).** Bhagavad Gita, capítulo 2: doze versos escolhidos. Contado na hora: vozes (3, 63, 6), metros (64 em śloka, 6 em triṣṭubh, 2 de contagem irregular: versos 6 e 29), edições (60 iguais, 2 diferentes, 10 sem comparação). Bateria OK.

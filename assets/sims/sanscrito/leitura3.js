@@ -24,7 +24,7 @@
   Z.trads = (ref) => { const m = /(\d+)\.(\d+)/.exec(ref), v = m && Z.gitaVerso(m[1], m[2]), a = m && G().arnold[m[1] + "." + m[2]]; return v ? { v, besant: v.en, arnold: a ? a.en : null, pt: v.pt } : null; };
   Z._lab = { vis, base, rng };
 
-  /* nome: "Da forma ao verbete: o que procurar no dicionário" · matéria: Sânscrito · tema: SL01, SL03 */
+  /* nome: "Da forma ao verbete: o que procurar no dicionário" · matéria: Sânscrito · tema: SL01, SL03, SL06 */
   SIM.saDicForma = (el, F, op = {}) => { el.insertAdjacentHTML("beforeend", `<div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0"><input data-v="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="uma forma em letras latinas (IAST)" style="font:600 18px var(--f-text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:min(420px,90%)"></div><div data-v="tec" style="display:flex;justify-content:center"></div><div class="bts escolha" style="flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px">exemplos: ${(op.exemplos || []).map((w) => `<button class="bt peq" data-e="${w}">${w}</button>`).join("")}</div><div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); let txt = (op.exemplos || [""])[0];
     const sols = () => (txt ? Z.cortaTrecho(Z.norm ? txt.trim().toLowerCase() : txt.trim(), "") : []);
