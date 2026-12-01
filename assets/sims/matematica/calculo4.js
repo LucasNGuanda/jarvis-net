@@ -132,4 +132,32 @@
     SIM.c4Fases._ult = { poe: (o) => { if (o.sistema !== undefined) { is = typeof o.sistema === "number" ? o.sistema : S.findIndex((s) => s.id === o.sistema); C4.marca(el, "s", is); } if (o.p) pa.P.P = o.p.slice(); pa.redesenha(); }, arr: pa.poe, est: () => est() }; };
   /* escrita de ax + by sem "1x" e sem "+ −" */
   C4.lin2 = ([a, b]) => { const t = (k, v, pri) => (k === 0 ? "" : `${k < 0 ? (pri ? "−" : " − ") : pri ? "" : " + "}${Math.abs(k) === 1 ? "" : nt(Math.abs(k), 2)}${v}`), s = t(a, "x", true), u = t(b, "y", s === ""); return s + u || "0"; };
+
+  /* ---------- CIV05: transformada de Laplace ---------- */
+  /* funções do laboratório: f(t; a), a transformada exata F(s; a), a escrita de cada uma, e onde a integral existe (s maior que smin) */
+  C4.LAPLACE = [
+    { id: "constante", tx: "f(t) = 1", Ftx: "1/s", f: () => 1, F: (s) => 1 / s },
+    { id: "rampa", tx: "f(t) = t", Ftx: "1/s²", f: (t) => t, F: (s) => 1 / (s * s) },
+    { id: "exponencial", tx: "f(t) = e^(−at)", Ftx: "1/(s + a)", par: true, f: (t, a) => Math.exp(-a * t), F: (s, a) => 1 / (s + a) },
+    { id: "seno", tx: "f(t) = sen(at)", Ftx: "a/(s² + a²)", par: true, f: (t, a) => Math.sin(a * t), F: (s, a) => a / (s * s + a * a) },
+    { id: "cosseno", tx: "f(t) = cos(at)", Ftx: "s/(s² + a²)", par: true, f: (t, a) => Math.cos(a * t), F: (s, a) => s / (s * s + a * a) },
+    { id: "rampa amortecida", tx: "f(t) = t·e^(−at)", Ftx: "1/(s + a)²", par: true, f: (t, a) => t * Math.exp(-a * t), F: (s, a) => 1 / (s + a) ** 2 },
+    { id: "degrau", tx: "f(t) = 0 antes de t = a e 1 depois", Ftx: "e^(−as)/s", par: true, corte: true, f: (t, a) => (t >= a ? 1 : 0), F: (s, a) => Math.exp(-a * s) / s },
+  ];
+  /* a integral de f(t)·e^(−st) de 0 até T grande (Simpson; no degrau, a partir do salto) */
+  C4.laplaceNum = (o, s, a, n = 8000) => { const T = 50 / s + (o.corte ? a : 0); return C4.simpson((t) => o.f(t, a) * Math.exp(-s * t), o.corte ? a : 0, T, n); };
+
+  /* nome: "Transformada de Laplace: a área de f(t)·e^(−st)" · matéria: Matemática · tema: CIV05 */
+  SIM.c4Laplace = (el, F) => { const L = C4.LAPLACE; let il = 2, a = 1, s = 1;
+    const q = C4.monta(el, `<div class="bts">função: ${C4.bts("l", L.map((o) => o.tx), 2)}</div><div class="bts">${C4.sl("s", "s", 0.25, 4, 1, 0.25)}<span data-v="pw">${C4.sl("a", "a", 0.5, 4, 1, 0.5)}</span></div>`);
+    const est = () => { const o = L[il], nume = C4.laplaceNum(o, s, a), exato = o.F(s, a); return { func: o.id, s, a, num: nume, exato, f1: o.f(1, a) }; };
+    const desenha = () => { const o = L[il], e = est(), T = 10, g = (t) => o.f(t, a) * Math.exp(-s * t), vs = []; for (let i = 0; i <= 400; i++) { vs.push(g((T * i) / 400)); vs.push(Math.max(-3, Math.min(3, o.f((T * i) / 400, a)))); } const fx = C4.faixa(vs, { max: 3, min: -3 });
+      q("[data-v=s]").value = String(s); q("[data-r=s]").textContent = nt(s, 2); q("[data-v=a]").value = String(a); q("[data-r=a]").textContent = nt(a, 2); q("[data-v=pw]").style.display = o.par ? "" : "none";
+      const faixas = []; for (let i = 0; i < 100; i++) { const t = (T * (i + 0.5)) / 100; faixas.push({ x1: t, y1: 0, x2: t, y2: g(t), cor: "var(--warn)", w: 4.4, tr: false }); }
+      q("[data-v=pal]").innerHTML = A.plano({ x: [0, T], y: fx.y, h: 290, px: 1, py: fx.py, segs: faixas, fs: [{ f: (t) => Math.max(fx.y[0], Math.min(fx.y[1], o.f(t, a))), cor: "var(--ink3)", n: 600 }, { f: g, n: 600 }] });
+      q("[data-v=lt]").innerHTML = vis("função", o.tx) + (o.par ? vis("a", nt(a, 2)) : "") + vis("s", nt(s, 2)) + vis("área (a integral, calculada numericamente)", nt(e.num, 5)) + vis(`fórmula F(s) = ${o.Ftx}`, nt(e.exato, 5));
+      q("[data-v=st]").innerHTML = `Em cinza, a função f(t). Em cor, a mesma função multiplicada por <b>e^(−st)</b>, com s = ${nt(s, 2)}: um fator que vale 1 em t = 0 e esmaga tudo o que vem depois, tanto mais depressa quanto maior é s. A <b>transformada de Laplace</b> em s é a área pintada, a integral de f(t)·e^(−st) de 0 até o infinito: ${nt(e.num, 5)}. A fórmula da tabela, ${o.Ftx}, dá ${nt(e.exato, 5)}. Mude s: para cada s há uma área, e a função que leva s nessa área é F(s). Uma função de t virou uma função de s.`; };
+    const poe = (o) => { if (o.func !== undefined) il = typeof o.func === "number" ? o.func : L.findIndex((x) => x.id === o.func); if (o.s !== undefined) s = Math.max(0.25, Math.min(4, Math.round(+o.s * 4) / 4)); if (o.a !== undefined) a = Math.max(0.5, Math.min(4, Math.round(+o.a * 2) / 2)); C4.marca(el, "l", il); desenha(); };
+    el.querySelectorAll("[data-l]").forEach((b) => b.addEventListener("click", () => poe({ func: +b.dataset.l }))); q("[data-v=s]").addEventListener("input", (ev) => poe({ s: ev.target.value })); q("[data-v=a]").addEventListener("input", (ev) => poe({ a: ev.target.value }));
+    SIM.c4Laplace._ult = { poe, est }; desenha(); };
 })();

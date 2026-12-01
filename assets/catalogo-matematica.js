@@ -137,7 +137,7 @@ window.CATALOGO.push(
     ["CIV02","Séries de Fourier",[],true],
     ["CIV03","EDO lineares de 2ª ordem e ressonância",[],true],
     ["CIV04","Sistemas de EDO e plano de fases",[],true],
-    ["CIV05","Transformada de Laplace",[]],
+    ["CIV05","Transformada de Laplace",[],true],
     ["CIV06","Equações diferenciais parciais: calor e onda",[]],
   ] },
   { id:"K3", area:"matcalc", letra:"∮", cor:"--mK3", nome:"Funções especiais e integrais", desc:"W de Lambert, Gama de Euler e integrais fechadas (as \"bolinhas\").", temas:[

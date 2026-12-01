@@ -713,4 +713,49 @@ def _civ04():
     okk("CIV04 ex. 15: na espiral de parte real −a, a distância à origem cai à metade em ln 2/a (a = 1, 2, 0,25)", all(perto(hypot(*rk2([[-a, -3], [3, -a]], (2.5, 0), log(2) / a)), 1.25, 1e-7) for a in (1, 2, 0.25)))
 _civ04()
 
+# ---------- CIV05 ----------
+def _civ05():
+    def L(f, s, T=None, n=40000):
+        T = T or 60 / s + 5
+        return simpson(lambda t: f(t) * exp(-s * t), 0, T, n)
+    def rk(f, y0, v0, T, h=0.0005):
+        y, v, t = y0, v0, 0.0
+        for _ in range(round(T / h)):
+            k1y, k1v = v, f(t, y, v); k2y, k2v = v + h / 2 * k1v, f(t + h / 2, y + h / 2 * k1y, v + h / 2 * k1v); k3y, k3v = v + h / 2 * k2v, f(t + h / 2, y + h / 2 * k2y, v + h / 2 * k2v); k4y, k4v = v + h * k3v, f(t + h, y + h * k3y, v + h * k3v)
+            y += h / 6 * (k1y + 2 * k2y + 2 * k3y + k4y); v += h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); t += h
+        return y
+    def rk1(f, y0, T, h=0.0005):
+        y, t = y0, 0.0
+        for _ in range(round(T / h)):
+            k1 = f(t, y); k2 = f(t + h / 2, y + h / 2 * k1); k3 = f(t + h / 2, y + h / 2 * k2); k4 = f(t + h, y + h * k3); y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); t += h
+        return y
+    S = (0.5, 1, 2, 3.5, 5)
+    okk("CIV05 Teorema 1: ∫e^(−2t) = 1/2; ∫e^(−5t) = 1/5; L{e^(3t)}(5) = 1/2", perto(L(lambda t: 1, 2), 0.5, 1e-7) and perto(L(lambda t: 1, 5), 0.2, 1e-7) and perto(L(lambda t: exp(3 * t), 5, 40), 0.5, 1e-7))
+    okk("CIV05 tabela: 1 → 1/s; t → 1/s²; em 5 valores de s", all(perto(L(lambda t: 1, s), 1 / s, 1e-7) and perto(L(lambda t: t, s), 1 / s ** 2, 1e-7) for s in S))
+    for a in (1, 2, 4, -0.3):
+        okk(f"CIV05 tabela: e^(−{a}t) → 1/(s + {a}); t·e^(−{a}t) → 1/(s + {a})² (deslocamento), em 5 valores de s", all(perto(L(lambda t: exp(-a * t), s), 1 / (s + a), 1e-6) and perto(L(lambda t: t * exp(-a * t), s), 1 / (s + a) ** 2, 1e-6) for s in S))
+    for w in (1, 2, 3, 5):
+        okk(f"CIV05 tabela: sen({w}t) → {w}/(s² + {w * w}); cos({w}t) → s/(s² + {w * w}), em 5 valores de s", all(perto(L(lambda t: sin(w * t), s, n=80000), w / (s * s + w * w), 1e-6) and perto(L(lambda t: cos(w * t), s, n=80000), s / (s * s + w * w), 1e-6) for s in S))
+    okk("CIV05 degrau em t = a → e^(−as)/s (a = 0,5, 2 e 4)", all(perto(simpson(lambda t: exp(-s * t), a, 60 / s + a, 40000), exp(-a * s) / s, 1e-7) for a in (0.5, 2, 4) for s in S))
+    # regra da derivada, com várias funções
+    for nome, f, df, f0 in [("e^(3t)", lambda t: exp(3 * t), lambda t: 3 * exp(3 * t), 1), ("cos 2t", lambda t: cos(2 * t), lambda t: -2 * sin(2 * t), 1), ("t²", lambda t: t * t, lambda t: 2 * t, 0), ("e^(−t)sen 3t", lambda t: exp(-t) * sin(3 * t), lambda t: exp(-t) * (3 * cos(3 * t) - sin(3 * t)), 0)]:
+        okk(f"CIV05 Teorema 2: L{{f'}} = sF − f(0) para f = {nome}, em s = 5 e s = 7", all(perto(L(df, s, 16, 120000), s * L(f, s, 16, 120000) - f0, 1e-6) for s in (5, 7)))
+    okk("CIV05 Teorema 2: 2ª derivada: L{f''} = s²F − s·f(0) − f'(0) para f = cos 2t (f'' = −4cos 2t), em s = 1 e 3", all(perto(L(lambda t: -4 * cos(2 * t), s, n=80000), s * s * L(lambda t: cos(2 * t), s, n=80000) - s, 1e-6) for s in (1, 3)))
+    for c, k, a, s0 in [(3, 2, 4, 2), (6, 5, 3, 4), (4, 6, 1, 2)]:
+        okk(f"CIV05 exemplo 1 / ex. 6: L{{{c} + {k}e^(−{a}t)}}({s0}) = {c / s0 + k / (s0 + a):.5f}", perto(L(lambda t: c + k * exp(-a * t), s0), c / s0 + k / (s0 + a), 1e-6))
+    for a, b, y0 in [(2, 6, 5), (5, 25, 6), (3, 6, 5)]:
+        yf = b / a; y = lambda t: yf + (y0 - yf) * exp(-a * t)
+        okk(f"CIV05 exemplo 2: y' + {a}y = {b}, y(0) = {y0}: y = {yf} + {y0 - yf}e^(−{a}t) confere com a integração em t = 0,7; e {b}/(s(s + {a})) = {yf}/s − {yf}/(s + {a}) em 3 valores de s", perto(rk1(lambda t, yy: b - a * yy, y0, 0.7), y(0.7), 1e-8) and all(perto(b / (s * (s + a)), yf / s - yf / (s + a)) for s in (0.7, 2, 9)))
+    for r1, r2, y0 in [(2, 3, 2), (3, 5, 4), (2, 5, 3)]:
+        k1 = r2 * y0 / (r2 - r1); k2 = -r1 * y0 / (r2 - r1); y = lambda t: k1 * exp(-r1 * t) + k2 * exp(-r2 * t)
+        okk(f"CIV05 exemplo 3: raízes −{r1} e −{r2}, y(0) = {y0}, y'(0) = 0: A = {k1}, B = {k2}; Y(s) confere com as frações em 3 valores de s e y(t) com a integração em t = 0,8", all(perto((y0 * s + (r1 + r2) * y0) / ((s + r1) * (s + r2)), k1 / (s + r1) + k2 / (s + r2)) for s in (0.3, 1, 4)) and perto(rk(lambda t, yy, v: -(r1 + r2) * v - r1 * r2 * yy, y0, 0, 0.8), y(0.8), 1e-8) and perto(L(y, 2), k1 / (2 + r1) + k2 / (2 + r2), 1e-6))
+    okk("CIV05 Teorema 3: y' + 2y = 0, y(0) = 5: y = 5e^(−2t) (integração em t = 1) e Y = 5/(s + 2) (em s = 3)", perto(rk1(lambda t, y: -2 * y, 5, 1), 5 * exp(-2), 1e-8) and perto(L(lambda t: 5 * exp(-2 * t), 3), 1, 1e-6))
+    okk("CIV05 Teorema 4 / ex. 15: Y = 20/(s(s + 4)) é a transformada de 5(1 − e^(−4t)), que tende a 5 = lim sY", all(perto(L(lambda t: 5 * (1 - exp(-4 * t)), s), 20 / (s * (s + 4)), 1e-6) for s in (1, 2.5)) and perto(1e-9 * 20 / (1e-9 * (1e-9 + 4)), 5, 1e-8))
+    for a, b in [(1, 3), (2, 5)]:
+        okk(f"CIV05 ex. 10: 1/((s + {a})(s + {b})) = (1/{b - a})·[1/(s + {a}) − 1/(s + {b})], e é a transformada de (e^(−{a}t) − e^(−{b}t))/{b - a}", all(perto(1 / ((s + a) * (s + b)), (1 / (s + a) - 1 / (s + b)) / (b - a)) for s in (0.4, 2, 7)) and perto(L(lambda t: (exp(-a * t) - exp(-b * t)) / (b - a), 2), 1 / ((2 + a) * (2 + b)), 1e-6))
+    okk("CIV05 ex. 12: y' + 2y = 10, y(0) = 0: y(1) = 5(1 − e^(−2)); ex. 14: y'' + 4y = 0, y(0) = 0, y'(0) = 6: y(1) = 3 sen 2 (integração numérica)", perto(rk1(lambda t, y: 10 - 2 * y, 0, 1), 5 * (1 - exp(-2)), 1e-8) and perto(rk(lambda t, y, v: -4 * y, 0, 6, 1), 3 * sin(2), 1e-8))
+    okk("CIV05 chefão (d): L{t sen t} = 2s/(s² + 1)² em 4 valores de s; e (t/2)sen t resolve y'' + y = cos t com repouso inicial (integração em t = 9)", all(perto(L(lambda t: t * sin(t), s, n=80000), 2 * s / (s * s + 1) ** 2, 1e-6) for s in (0.5, 1, 2, 4)) and perto(rk(lambda t, y, v: cos(t) - y, 0, 0, 9), 4.5 * sin(9), 1e-7))
+    okk("CIV05 chefão (c): com f = sen ωt, s²F − ω = −ω²F dá F = ω/(s² + ω²) (ω = 3, s = 2: 3/13)", perto(2 * 2 * (3 / 13) - 3, -9 * (3 / 13)))
+_civ05()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
