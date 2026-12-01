@@ -10,7 +10,7 @@
   const vis = (r, v) => `<div class="vis"><small>${r}</small><b>${v}</b></div>`;
   /* tabelas tiradas dos dados gerados (uma vez) */
   let TB = null;
-  const tb = () => { if (TB) return TB; const L = S().LETRAS, C = {}, V = {}, M = {}; L.forEach((x) => { if (x.tipo === "consoante") C[x.d] = x.iast.slice(0, -1); else if (x.tipo === "vogal") { V[x.d] = x.iast; if (x.iast !== "a") M[x.matra.slice(1)] = x.iast; } }); const O = {}; L.filter((x) => x.tipo === "sinal").forEach((x) => (O[x.sinal] = x.iast)); return (TB = { C, V, M, O }); };
+  const tb = () => { if (TB) return TB; const L = S().LETRAS, C = {}, V = {}, M = {}; L.forEach((x) => { if (x.tipo === "consoante") C[x.d] = x.iast.slice(0, -1); else if (x.tipo === "vogal") { V[x.d] = x.iast; if (x.iast !== "a") M[x.matra.slice(1)] = x.iast; } }); C["ळ"] = "ḷ"; /* letra védica, fora da tabela das 33: as fontes a leem ḷ */ const O = {}; L.filter((x) => x.tipo === "sinal").forEach((x) => (O[x.sinal] = x.iast)); return (TB = { C, V, M, O }); };
   const ACENTOS = /[॒॑᳚‌‍]/g;
   Z.iast = (s) => { const { C, V, M, O } = tb(); s = String(s).replace(ACENTOS, ""); let o = ""; for (let i = 0; i < s.length; i++) { const ch = s[i], nx = s[i + 1]; if (C[ch] !== undefined) { o += C[ch]; if (nx === VIR) { i++; continue; } if (M[nx] !== undefined) { o += M[nx]; i++; continue; } o += "a"; } else if (V[ch] !== undefined) o += V[ch]; else if (O[ch] !== undefined) o += O[ch]; else if (ch === "ऽ") o += "'"; else if (ch === "।") o += "|"; else if (ch === "॥") o += "||"; else if (ch >= "०" && ch <= "९") continue; else o += ch; } return o; };
   /* sílabas escritas: (consoante + virāma)* consoante [sinal de vogal] [ṃ, ḥ]  ou  vogal [ṃ, ḥ]. Consoante final com virāma fica num pedaço só dela. */
