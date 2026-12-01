@@ -17,9 +17,9 @@ F.registrar("matematica/CIII04", {
     const reta = (P, Q) => GA.seta(P, [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], lar, 0.3).concat([[P, Q, lar]]);
     const curva = (r, t0, t1) => GA.curva(r, t0, t1, 60, lar).concat(GA.seta(r(t0 + 0.48 * (t1 - t0)), r(t0 + 0.52 * (t1 - t0)), lar, 0.3).slice(1));
     /* soma de F·Δr numa poligonal, em Python: P e Q são expressões em x, y; a curva é (X(t); Y(t)), t de t0 a t1 */
-    const pyl = (P, Q, X, Y, t0, t1, n = 2000) => `sum((lambda x, y, dx, dy: (${P}) * dx + (${Q}) * dy)(((lambda t: ${X})(a) + (lambda t: ${X})(b)) / 2, ((lambda t: ${Y})(a) + (lambda t: ${Y})(b)) / 2, (lambda t: ${X})(b) - (lambda t: ${X})(a), (lambda t: ${Y})(b) - (lambda t: ${Y})(a)) for a, b in [(${t0} + i * (${t1} - ${t0}) / ${n}, ${t0} + (i + 1) * (${t1} - ${t0}) / ${n}) for i in range(${n})])`;
+    const pyl = (P, Q, X, Y, t0, t1, n = 2000) => `round(sum((lambda x, y, dx, dy: (${P}) * dx + (${Q}) * dy)(((lambda t: ${X})(a) + (lambda t: ${X})(b)) / 2, ((lambda t: ${Y})(a) + (lambda t: ${Y})(b)) / 2, (lambda t: ${X})(b) - (lambda t: ${X})(a), (lambda t: ${Y})(b) - (lambda t: ${Y})(a)) for a, b in [(${t0} + i * (${t1} - ${t0}) / ${n}, ${t0} + (i + 1) * (${t1} - ${t0}) / ${n}) for i in range(${n})]), 4)`;
     /* soma de f·|Δr| */
-    const pys = (f, X, Y, t0, t1, n = 2000) => `sum((lambda x, y, dx, dy: (${f}) * sqrt(dx * dx + dy * dy))(((lambda t: ${X})(a) + (lambda t: ${X})(b)) / 2, ((lambda t: ${Y})(a) + (lambda t: ${Y})(b)) / 2, (lambda t: ${X})(b) - (lambda t: ${X})(a), (lambda t: ${Y})(b) - (lambda t: ${Y})(a)) for a, b in [(${t0} + i * (${t1} - ${t0}) / ${n}, ${t0} + (i + 1) * (${t1} - ${t0}) / ${n}) for i in range(${n})])`;
+    const pys = (f, X, Y, t0, t1, n = 2000) => `round(sum((lambda x, y, dx, dy: (${f}) * sqrt(dx * dx + dy * dy))(((lambda t: ${X})(a) + (lambda t: ${X})(b)) / 2, ((lambda t: ${Y})(a) + (lambda t: ${Y})(b)) / 2, (lambda t: ${X})(b) - (lambda t: ${X})(a), (lambda t: ${Y})(b) - (lambda t: ${Y})(a)) for a, b in [(${t0} + i * (${t1} - ${t0}) / ${n}, ${t0} + (i + 1) * (${t1} - ${t0}) / ${n}) for i in range(${n})]), 4)`;
     const seg = (P, Q) => [`${P[0]} + t * (${Q[0] - P[0]})`, `${P[1]} + t * (${Q[1] - P[1]})`];
 
     const exemplos = F.exemplo({ titulo: "Integrais de linha, passo a passo", casos: [
