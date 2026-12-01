@@ -1226,6 +1226,359 @@
    "trecho": "The conjuncts for kṣa and jña are not clearly derived from the letters making up their components. The conjunct for kṣa is क्ष (क् + ष) and for jña it is ज्ञ (ज् + ञ)."
   }
  ],
+ "sandhi_vogal": {
+  "regras": {
+   "125": {
+    "valor": "125. The concurrence of two vowels, or of vowel and diphthong, without intervening consonant, is forbidden by the euphony of the later or classical language. It is avoided, according to the circumstances of the case, either by fusion of the two concurrent sounds into one, by the reduction of one of them to a semivowel, or by development of a semivowel between them.",
+    "fonte": "Whitney, Sanskrit Grammar, §125",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "126": {
+    "valor": "126. Two similar simple vowels, short or long, coalesce and form the corresponding long vowel: thus, two a-vowels (either or both of them short or long) form आ ā; two i-vowels, ई ī; two u-vowels, ऊ ū; and theoretically, two ṛ-vowels form ॠ ṝ, but it is questionable whether the case ever practically occurs. Examples are:",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "127": {
+    "valor": "127. An a-vowel combines with a following i-vowel to ए e; with an u-vowel, to ओ o; with ऋ ṛ, to अर् ar; with ऌ ḷ (theoretically), to अल् al; with ए e or ऐ āi, to ऐ āi; with ओ o or औ āu, to औ āu. Examples are:",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "129": {
+    "valor": "129. The i-vowels, the u-vowels, and ऋ ṛ, before a dissimilar vowel or diphthong, are regularly converted each into its own corresponding semivowel, य् y or व् v or र् r. Examples are:",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "131": {
+    "valor": "131. Of a diphthong, the final i- or u-element is changed to its corresponding semivowel, य् y or व् v, before any vowel or diphthong: thus, ए e (really ai: 28 a) becomes अय् ay, and ओ o (that is, au: 28 a) becomes अव् av; ऐ āi becomes आय् āy, and औ āu becomes आव् āv.",
+    "fonte": "Whitney, Sanskrit Grammar, §131",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "132": {
+    "valor": "132. In external combination, we have the important additional rule that the semivowel resulting from the conversion of the final element of a diphthong is in general dropped; and the resulting hiatus is left without further change.",
+    "fonte": "Whitney, Sanskrit Grammar, §132",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "133": {
+    "valor": "133. That is to say, a final ए e (the most frequent case) becomes simply अ a before an initial vowel (except अ a: see 135, below), and both then remain unchanged; and a final ऐ āi, in like manner, becomes (everywhere) आ ā. Thus,",
+    "fonte": "Whitney, Sanskrit Grammar, §133",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "134b": {
+    "valor": "b. The व् v of आव् āv from औ āu is usually retained: thus,",
+    "fonte": "Whitney, Sanskrit Grammar, §134 b",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "135": {
+    "valor": "135. After final ए e or ओ o, an initial अ a disappears.",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   },
+   "138": {
+    "valor": "138. Certain final vowels, moreover, are uncombinable (pragṛhya), or maintain themselves unchanged before any following vowel. Thus,",
+    "fonte": "Whitney, Sanskrit Grammar, §138",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+   }
+  },
+  "exemplos": [
+   {
+    "par": 126,
+    "dev": "स चाप्रजः",
+    "leitura_whitney": "sa cā ’prajaḥ",
+    "partes_whitney": "ca + aprajaḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "स चाप्रजः sa cā ’prajaḥ (ca + aprajaḥ);"
+   },
+   {
+    "par": 126,
+    "dev": "अतीव",
+    "leitura_whitney": "atī ’va",
+    "partes_whitney": "ati + iva",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "अतीव atī ’va (ati + iva);"
+   },
+   {
+    "par": 126,
+    "dev": "सूक्तम्",
+    "leitura_whitney": "sūktam",
+    "partes_whitney": "su-uktam",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "सूक्तम् sūktam (su-uktam);"
+   },
+   {
+    "par": 126,
+    "dev": "राजासीत्",
+    "leitura_whitney": "rājā ”sīt",
+    "partes_whitney": "rājā + āsīt",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "राजासीत् rājā ”sīt (rājā + āsīt);"
+   },
+   {
+    "par": 126,
+    "dev": "अधीश्वरः",
+    "leitura_whitney": "adhīçvaraḥ",
+    "partes_whitney": "adhi-īçvaraḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "अधीश्वरः adhīçvaraḥ (adhi-īçvaraḥ);"
+   },
+   {
+    "par": 126,
+    "dev": "जुहूपभृत्",
+    "leitura_whitney": "juhūpabhṛt",
+    "partes_whitney": "juhū—upabhṛt",
+    "fonte": "Whitney, Sanskrit Grammar, §126",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "जुहूपभृत् juhūpabhṛt (juhū—upabhṛt)."
+   },
+   {
+    "par": 127,
+    "dev": "राजेन्द्र",
+    "leitura_whitney": "rājendra",
+    "partes_whitney": "rāja-indra",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "राजेन्द्र rājendra (rāja-indra);"
+   },
+   {
+    "par": 127,
+    "dev": "हितोपदेशः",
+    "leitura_whitney": "hitopadeçaḥ",
+    "partes_whitney": "hita-upadeçaḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "हितोपदेशः hitopadeçaḥ (hita-upadeçaḥ);"
+   },
+   {
+    "par": 127,
+    "dev": "महर्षिः",
+    "leitura_whitney": "maharṣiḥ",
+    "partes_whitney": "mahā-ṛṣiḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "महर्षिः maharṣiḥ (mahā-ṛṣiḥ);"
+   },
+   {
+    "par": 127,
+    "dev": "सैव",
+    "leitura_whitney": "sāi ’va",
+    "partes_whitney": "sā + eva",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "सैव sāi ’va (sā + eva);"
+   },
+   {
+    "par": 127,
+    "dev": "राजैश्वर्यम्",
+    "leitura_whitney": "rājāiçvaryam",
+    "partes_whitney": "rājā-āiçvaryam",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "राजैश्वर्यम् rājāiçvaryam (rājā-āiçvaryam);"
+   },
+   {
+    "par": 127,
+    "dev": "दिवौकसः",
+    "leitura_whitney": "divāukasaḥ",
+    "partes_whitney": "divā-okasaḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "दिवौकसः divāukasaḥ (divā-okasaḥ);"
+   },
+   {
+    "par": 127,
+    "dev": "ज्वरौषधम्",
+    "leitura_whitney": "jvarāuṣadham",
+    "partes_whitney": "jvara-āuṣadham",
+    "fonte": "Whitney, Sanskrit Grammar, §127",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "ज्वरौषधम् jvarāuṣadham (jvara-āuṣadham)."
+   },
+   {
+    "par": 129,
+    "dev": "इत्याह",
+    "leitura_whitney": "ity āha",
+    "partes_whitney": "iti + āha",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "इत्याह ity āha (iti + āha);"
+   },
+   {
+    "par": 129,
+    "dev": "मध्विव",
+    "leitura_whitney": "madhv iva",
+    "partes_whitney": "madhu + iva",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "मध्विव madhv iva (madhu + iva);"
+   },
+   {
+    "par": 129,
+    "dev": "दुहित्रर्थे",
+    "leitura_whitney": "duhitrarthe",
+    "partes_whitney": "duhitṛ-arthe",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "दुहित्रर्थे duhitrarthe (duhitṛ-arthe);"
+   },
+   {
+    "par": 129,
+    "dev": "स्त्र्यस्य",
+    "leitura_whitney": "stry asya",
+    "partes_whitney": "strī + asya",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "स्त्र्यस्य stry asya (strī + asya);"
+   },
+   {
+    "par": 129,
+    "dev": "वध्वै",
+    "leitura_whitney": "vadhvāi",
+    "partes_whitney": "vadhū-āi",
+    "fonte": "Whitney, Sanskrit Grammar, §129",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "वध्वै vadhvāi (vadhū-āi)."
+   },
+   {
+    "par": 131,
+    "dev": "नय",
+    "leitura_whitney": "naya",
+    "partes_whitney": "ne-a",
+    "fonte": "Whitney, Sanskrit Grammar, §131",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "नय naya (ne-a); नाय nāya (nāi-a);"
+   },
+   {
+    "par": 131,
+    "dev": "नाय",
+    "leitura_whitney": "nāya",
+    "partes_whitney": "nāi-a",
+    "fonte": "Whitney, Sanskrit Grammar, §131",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "नय naya (ne-a); नाय nāya (nāi-a);"
+   },
+   {
+    "par": 131,
+    "dev": "भव",
+    "leitura_whitney": "bhava",
+    "partes_whitney": "bho-a",
+    "fonte": "Whitney, Sanskrit Grammar, §131",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "भव bhava (bho-a); भाव bhāva (bhāu-a)."
+   },
+   {
+    "par": 131,
+    "dev": "भाव",
+    "leitura_whitney": "bhāva",
+    "partes_whitney": "bhāu-a",
+    "fonte": "Whitney, Sanskrit Grammar, §131",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "भव bhava (bho-a); भाव bhāva (bhāu-a)."
+   },
+   {
+    "par": 133,
+    "dev": "त आगताः",
+    "leitura_whitney": "ta āgatāḥ",
+    "partes_whitney": "te + āgatāḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §133",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "त आगताः ta āgatāḥ (te + āgatāḥ);"
+   },
+   {
+    "par": 133,
+    "dev": "नगर इह",
+    "leitura_whitney": "nagara iha",
+    "partes_whitney": "nagare + iha",
+    "fonte": "Whitney, Sanskrit Grammar, §133",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "नगर इह nagara iha (nagare + iha);"
+   },
+   {
+    "par": 133,
+    "dev": "तस्मा अददात्",
+    "leitura_whitney": "tasmā adadāt",
+    "partes_whitney": "tasmāi + adadāt",
+    "fonte": "Whitney, Sanskrit Grammar, §133",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "तस्मा अददात् tasmā adadāt (tasmāi + adadāt);"
+   },
+   {
+    "par": 133,
+    "dev": "स्त्रिया उक्तम्",
+    "leitura_whitney": "striyā uktam",
+    "partes_whitney": "striyāi + uktam",
+    "fonte": "Whitney, Sanskrit Grammar, §133",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "स्त्रिया उक्तम् striyā uktam (striyāi + uktam)."
+   },
+   {
+    "par": 134,
+    "dev": "तावेव",
+    "leitura_whitney": "tāv eva",
+    "partes_whitney": "tāu + eva",
+    "fonte": "Whitney, Sanskrit Grammar, §134",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "तावेव tāv eva (tāu + eva);"
+   },
+   {
+    "par": 134,
+    "dev": "उभाविन्द्राग्नी",
+    "leitura_whitney": "ubhāv indrāgnī",
+    "partes_whitney": "ubhāu + indrāgnī",
+    "fonte": "Whitney, Sanskrit Grammar, §134",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "उभाविन्द्राग्नी ubhāv indrāgnī (ubhāu + indrāgnī)."
+   },
+   {
+    "par": 135,
+    "dev": "ते ऽब्रुवन्",
+    "leitura_whitney": "tè ‘bruvan",
+    "partes_whitney": "té abruvan",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "ते ऽब्रुवन् tè ‘bruvan (té abruvan);"
+   },
+   {
+    "par": 135,
+    "dev": "सो ऽब्रवीत्",
+    "leitura_whitney": "sò ‘bravīt",
+    "partes_whitney": "sáḥ abravīt",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "सो ऽब्रवीत् sò ‘bravīt (sáḥ abravīt);"
+   },
+   {
+    "par": 135,
+    "dev": "हिंसितव्यो ऽग्निः",
+    "leitura_whitney": "hiṅsitavyò ‘gníḥ",
+    "partes_whitney": "hiṅsitavyàḥ agníḥ",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "हिंसितव्यो ऽग्निः hiṅsitavyò ‘gníḥ (hiṅsitavyàḥ agníḥ);"
+   },
+   {
+    "par": 135,
+    "dev": "यदिन्द्रो ऽब्रवीत्",
+    "leitura_whitney": "yád índró ‘bravīt",
+    "partes_whitney": "yád índraḥ ábravīt",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "यदिन्द्रो ऽब्रवीत् yád índró ‘bravīt (yád índraḥ ábravīt);"
+   },
+   {
+    "par": 135,
+    "dev": "यद्राजन्यो ऽब्रवीत्",
+    "leitura_whitney": "yád rājanyó ‘bravīt",
+    "partes_whitney": "yád rājanyàḥ ábravīt",
+    "fonte": "Whitney, Sanskrit Grammar, §135",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III",
+    "trecho": "यद्राजन्यो ऽब्रवीत् yád rājanyó ‘bravīt (yád rājanyàḥ ábravīt)."
+   }
+  ]
+ },
  "frases_fonte": {
   "consoantes_ipa_hindi": {
    "valor": "The table below shows the consonant letters (in combination with inherent vowel a) and their arrangement. To the right of the Devanāgarī letter it shows the Latin script transliteration using International Alphabet of Sanskrit Transliteration, and the phonetic value (IPA) in Hindi.",

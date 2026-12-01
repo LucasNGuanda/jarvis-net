@@ -267,7 +267,7 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - O mapa mental reaproveita `SIM.ruMapaSvg(m, visto)` do russo: devolve `{ svg }` (usar `.svg`) e precisa da lista `visto` (passar `Array(40).fill(true)`); folha com mais de ~17 letras corta na borda.
 - Tabela em HTML dentro de tema: `class="tb"`.
 - Afirmações tiradas do texto por falta de apoio na fonte (não recolocar sem fonte): de que lado fica o sinal do i; o que o computador faz quando não tem o desenho de um conjunto; "padrão dos livros" para o IAST; comparações com o ouvido de quem fala português.
-- **Próximo: SG02 (sandhi vocálico).** Vai precisar de fonte nova (as regras de sandhi) antes de escrever. O objetivo do autor é ler a Bhagavad Gita.
+- **Próximo: SG02 (sandhi vocálico). A fonte já está escolhida e coletada:** W. D. Whitney, *Sanskrit Grammar* (domínio público), capítulo III no Wikisource, §125 a §138; `monta-dados.py` já guarda em `dadosS.json` (`sandhi_vogal`) as 10 regras e os 33 exemplos (devanágari, leitura e decomposição, como Whitney escreve). **Whitney usa uma transliteração antiga** (ç = ś, āi = ai, āu = au, apóstrofos para vogal fundida): converter para o IAST antes de mostrar, e dizer isso. Falta: o gerador passar isso a `SIM.SA`, a regra em JavaScript (medida contra os 33 exemplos), um conversor IAST → devanágari (medido por ida e volta), laboratórios, tema e teste. Para o SG03 (visarga), o apêndice `Appendix:Sanskrit sandhi` do Wiktionary tem as tabelas (página já baixada numa sessão; baixar de novo se preciso). O objetivo do autor é ler a Bhagavad Gita.
 
 ## Para quem continuar daqui
 *(Passagem de bastão escrita no fim do chat de 15/11/2026, β 4.7. Tudo o que foi aprendido nesse chat está aqui ou no PROGRESSO.md.)*

@@ -101,6 +101,24 @@ if not m: sys.exit("frase de kṣa e jña mudou")
 m2 = re.search(r"conjuncts for kṣa and (jña)", l)
 conjuntos.append({"dev": m.group(2), "leitura_fonte": m.group(1), "partes": [m.group(3), m.group(4)], "regra": "conj_ksa_jna", "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants", "url": U_DEV, "trecho": l})
 conjuntos.append({"dev": m.group(5), "leitura_fonte": m2.group(1), "partes": [m.group(6), m.group(7)], "regra": "conj_ksa_jna", "fonte": "Wikipedia (en): Devanagari, seção Conjunct consonants", "url": U_DEV, "trecho": l})
+# ---- sandhi de vogais: W. D. Whitney, Sanskrit Grammar (2ª ed., 1889; domínio público), cap. III, §125 a §138, no Wikisource ----
+U_WH = "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_III"
+sandhi_v = {"regras": {}, "exemplos": []}
+arq_wh = os.path.join(P, "html", "ws_Whitney3.txt")
+if os.path.exists(arq_wh):
+    wh = open(arq_wh, encoding="utf-8").read().split("\n")
+    par = None
+    for l in wh:
+        t = l.strip().lstrip("\u200b").strip()
+        m = re.match(r"^(\d{3})\. ", t)
+        if m: par = int(m.group(1))
+        if par is None or par < 125 or par > 138: continue
+        if m and par in (125, 126, 127, 129, 131, 132, 133, 135, 138): sandhi_v["regras"][str(par)] = {"valor": t[:700], "fonte": "Whitney, Sanskrit Grammar, §" + str(par), "url": U_WH}
+        if par == 134 and t.startswith("b. The"): sandhi_v["regras"]["134b"] = {"valor": t, "fonte": "Whitney, Sanskrit Grammar, §134 b", "url": U_WH}
+        if par not in (126, 127, 129, 131, 133, 134, 135): continue
+        for peda in t.split(";"):
+            e = re.match(r"^\s*([\u0900-\u097F][\u0900-\u097F ]*) ([^()]+?) \(([^()]+)\)\.?$", peda.strip())
+            if e: sandhi_v["exemplos"].append({"par": par, "dev": e.group(1).strip(), "leitura_whitney": e.group(2).strip(), "partes_whitney": e.group(3).strip(), "fonte": "Whitney, Sanskrit Grammar, §" + str(par), "url": U_WH, "trecho": t[:300]})
 # ---- palavras: Wiktionary ----
 palavras = {}
 for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
@@ -124,8 +142,10 @@ for f in sorted(glob.glob(os.path.join(P, "wikt", "*.txt"))):
     palavras[w] = {"entradas": entradas, "fonte": "Wiktionary (en): " + w, "url": "https://en.wiktionary.org/wiki/" + w}
 if erros: print("\n".join(erros)); sys.exit(1)
 saida = {"_meta": {"gerado_por": "tools/sanscrito/monta-dados.py", "gerado_em": str(datetime.date.today()), "regra": "todo valor é fatia literal do texto da página baixada; trecho é a linha de onde saiu", "baixado_com": "curl -sS -A curl, um pedido por vez, com pausa; Wikipedia em HTML convertido em texto (células separadas por |); Wiktionary com action=raw", "licenca": "Wikipedia e Wiktionary: CC BY-SA 4.0"},
-         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
+         "cabecalhos": {"vogais": cab_v, "consoantes": cab_c, "url": U_DEV}, "letras": letras, "conjuntos": conjuntos, "sandhi_vogal": sandhi_v, "frases_fonte": {k: {"valor": v, "url": U_IPA if k == "ipa_chave" else U_DEV} for k, v in frases_fonte.items()}, "palavras": palavras}
 json.dump(saida, open(os.path.join(R, "dadosS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(conjuntos), "conjuntos:", " ".join(c["dev"] + "=" + c["leitura_fonte"] for c in conjuntos))
+print(len(sandhi_v["exemplos"]), "exemplos de sandhi de vogal; regras:", " ".join(sandhi_v["regras"]))
+for x in sandhi_v["exemplos"]: print("  §", x["par"], x["dev"], "|", x["leitura_whitney"], "|", x["partes_whitney"])
 print(len(letras), "letras;", len(palavras), "palavras;", sum(len(d["citacoes"]) for p in palavras.values() for e in p["entradas"] for d in e["defs"]), "citações")
 for L in letras: print(L["dev"], L["iast"], L["ipa_devanagari"], L["lugar_fonte"], L.get("coluna", ""), (L["pronuncia"] or {}).get("ipa"), "|", (L["pronuncia"] or {}).get("aprox_en"))
