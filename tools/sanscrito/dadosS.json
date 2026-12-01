@@ -23933,6 +23933,54 @@
    "neutros": {
     "valor": "Neuters only differ from the masculine in the nominative, accusative and vocative forms, the three forms always being the same:",
     "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "a_longo": {
+    "valor": "A few forms deviate from the standard in many of which an interspersed -y- can be observed. The vocative also undergoes the usual recessive accent shift.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "i_longo": {
+    "valor": "Again most ī- and ū-stem nouns are feminine. ī- and ū-stem adjectives also belong here.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "i_stems": {
+    "valor": "Final i-stem endings are closer to the standard set compared to the a-stem declension. In general, the -i is gunated in some cases, and -n- is inserted intervocalically between the stem and the ending in a few other cases, especially in the neuter. The paradigms are illustrated here in their pre-sandhi forms for masculine agní- , feminine gáti- and neuter vā́ri- .",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "i_neutro": {
+    "valor": "Neuters as always remain identical in the nominative and accusative, and also in the vocative. In the other cases, a -n- is inserted between the stem and the standard endings in all those cases where to avoid a collision of two vowels, making the whole process almost perfectly straightforward.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "u_stems": {
+    "valor": "i- and u-stem declensions are so similar that they can be grouped together. The u-stem paradigms illustrated here in their pre-sandhi forms are for masculine śátru- , feminine dhenú- and neuter mádhu- .",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "r_stems": {
+    "valor": "ṛ-stems are predominantly agental derivatives like dātṛ , though also include kinship terms like pitṛ , mātṛ , and svasṛ . The neuter equivalents of derivative agental nouns once again form secondary stems in -n, as in the -i and -u classes.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "cons_3": {
+    "valor": "Consonant stem nouns may have up to 3 different stems, as well as two special forms:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "cons_forte": {
+    "valor": "A strong stem used for masc./fem. sing. acc., dual nom./acc. and plur. nom.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "cons_media": {
+    "valor": "A medium stem used with oblique cases with consonant endings, as well as the neuter nom./acc. sing.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "cons_fraca": {
+    "valor": "A weak stem used everywhere else.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "cons_reg": {
+    "valor": "One or more of these stems may be identical for some words, but this is generally not regularly predictable from either the nominative singular or the citation form stem. While the stem ending may undergo expected internal sandhi changes as normal, the endings themselves are gracefully regular.",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
+   },
+   "an_stems": {
+    "valor": "an-stem nouns and in-stem adjectives (occurring prolifically in masc. and neu.) show very similar behavior and can be grouped together:",
+    "url": "https://en.wikipedia.org/wiki/Sanskrit_nominals"
    }
   }
  },

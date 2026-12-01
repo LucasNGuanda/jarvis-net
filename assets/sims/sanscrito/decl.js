@@ -35,7 +35,7 @@
   const base = (el, ctr) => { el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div>${ctr}</div></div><div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`); return (s) => el.querySelector(s); };
   const rng = (n) => { let s = n | 0; return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
-  /* nome: "Tema + terminação: monte a forma e confira" · matéria: Sânscrito · tema: SG05 */
+  /* nome: "Tema + terminação: monte a forma e confira" · matéria: Sânscrito · tema: SG05, SG06 */
   SIM.saDeclMonta = (el, F, op = {}) => { const LS = (op.lemas || S().DECL.map((x) => x.iast)).map(Z.lema).filter((L) => L && Z.MODELO[Z.tipo(L)]); let il = Math.max(0, LS.findIndex((L) => L.iast === (op.inicio || "putra"))), caso = "ins", ni = 0;
     const q = base(el, `<div class="bts escolha" style="flex-wrap:wrap;gap:4px">palavra: ${LS.map((L, i) => `<button class="bt peq" data-p="${i}" aria-pressed="${i === il}">${L.iast}</button>`).join("")}</div><div class="bts escolha" style="flex-wrap:wrap;gap:4px;margin-top:8px">caso: ${S().CASOS.map((c) => `<button class="bt peq" data-c="${c.id}" aria-pressed="${c.id === caso}">${c.pt.slice(0, 4)}.</button>`).join("")}</div><div class="bts escolha" style="margin-top:8px">número: ${Z.NUM.map((n, i) => `<button class="bt peq" data-n="${i}" aria-pressed="${i === ni}">${n[1]}</button>`).join("")}</div>`);
     const est = () => { const L = LS[il], tp = Z.tipo(L), T = Z.terminacoes(tp), r = Z.raiz(L), cru = r + T[caso][ni], res = Z.nati(cru), dic = Z.forma(L, caso, ni).map((f) => f.iast); return { lema: L.iast, tipo: tp, modelo: Z.MODELO[tp], raiz: r, term: T[caso][ni], cru, res, nati: cru !== res, dic, bate: dic.includes(res), caso, ni }; };
@@ -61,7 +61,7 @@
     el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ lema: +b.dataset.p }))); el.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => poe({ forma: +b.dataset.f })));
     SIM.saNati._ult = { poe, est }; desenha(); };
 
-  /* nome: "Escreva a forma pedida" · matéria: Sânscrito · tema: SG05 */
+  /* nome: "Escreva a forma pedida" · matéria: Sânscrito · tema: SG05, SG06 */
   SIM.saEscreveForma = (el, F, op = {}) => { const LS = (op.lemas || S().DECL.map((x) => x.iast)).map(Z.lema).filter(Boolean); let rnd = Math.random, at = null, certas = 0, total = 0, feito = false;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0"><input data-v="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="a forma, em letras latinas" style="font:600 20px var(--f-text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:280px"><button class="bt" data-v="ok">conferir</button><button class="bt peq" data-v="prox">outra</button></div><div data-v="tec" style="display:flex;justify-content:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); Z.teclado(inp, q("[data-v=tec]"));
