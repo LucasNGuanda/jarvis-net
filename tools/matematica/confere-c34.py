@@ -496,4 +496,45 @@ def _ciii07():
     okk("CIII07 chefão (e): fluxo de r/|r|³ pelo mesmo corpo torto (que envolve a origem): 4π", perto(fluxo(blob, 0, pi, 0, 2 * pi, Fq, 200), 4 * pi, 5e-3))
 _ciii07()
 
+# ---------- CIV01 ----------
+def _civ01():
+    from fractions import Fraction as Fr
+    from math import factorial
+    def tras(a, n0, n1): return sum(a(n) for n in range(n1, n0 - 1, -1))
+    okk("CIV01 chute: a harmônica passa de 10 pela primeira vez com 12 367 termos", tras(lambda n: 1 / n, 1, 12366) < 10 < tras(lambda n: 1 / n, 1, 12367))
+    okk("CIV01 Teorema 1: somas parciais da geométrica de razão 1/2: 1; 1,5; 1,75; 1,875", [float(sum(Fr(1, 2) ** k for k in range(n))) for n in (1, 2, 3, 4)] == [1, 1.5, 1.75, 1.875])
+    okk("CIV01 Teorema 2: 1/3 + 1/4 > 1/2; 1/5 + … + 1/8 > 1/2; 1 + 1/4 + 1/9 + 1/16 = 1,4236; resto menor que 0,25", Fr(1, 3) + Fr(1, 4) > Fr(1, 2) and sum(Fr(1, n) for n in range(5, 9)) > Fr(1, 2) and abs(float(sum(Fr(1, n * n) for n in range(1, 5))) - 1.4236) < 5e-5 and pi ** 2 / 6 - float(sum(Fr(1, n * n) for n in range(1, 5))) < 0.25)
+    okk("CIV01 Teorema 3: razão de n/2ⁿ: 1; 0,75; 0,667 e tende a 1/2", [(n + 1) / (2 * n) for n in (1, 2)] == [1, 0.75] and abs(4 / 6 - 0.667) < 5e-4 and abs((10 ** 6 + 1) / (2 * 10 ** 6) - 0.5) < 1e-6)
+    ps = [float(sum(Fr((-1) ** (n + 1), n) for n in range(1, k + 1))) for k in range(1, 6)]
+    okk("CIV01 Teorema 4: somas parciais da harmônica alternada: 1; 0,5; 0,833; 0,583; 0,783; limite ln 2 = 0,693", all(abs(a - b) < 6e-4 for a, b in zip(ps, [1, 0.5, 0.833, 0.583, 0.783])) and abs(log(2) - 0.693) < 5e-4 and abs(tras(lambda n: (-1) ** (n + 1) / n, 1, 200000) - log(2)) < 1e-5)
+    for k in [2, 3, 4, 5]:
+        okk(f"CIV01 exemplo 1: n²/{k}ⁿ: a razão em n = 10⁶ é 1/{k} e a soma de 200 termos estaciona", abs(((10 ** 6 + 1) ** 2 / 10 ** 12) / k - 1 / k) < 1e-5 and abs(tras(lambda n: n * n / k ** n, 1, 200) - tras(lambda n: n * n / k ** n, 1, 100)) < 1e-12)
+        Hk = sum(Fr(1, i) for i in range(1, k + 1))
+        okk(f"CIV01 exemplo 2 / ex. 4: soma de 1/(n(n + {k})) = H_{k}/{k} = {float(Hk / k):.4f} (frações parciais exatas e soma de 10⁶ termos)", all(Fr(1, n * (n + k)) == Fr(1, k) * (Fr(1, n) - Fr(1, n + k)) for n in range(1, 30)) and abs(tras(lambda n: 1 / (n * (n + k)), 1, 10 ** 6) - float(Hk / k)) < 2e-6)
+    okk("CIV01 ex. 4 com k = 1: soma 1", abs(tras(lambda n: 1 / (n * (n + 1)), 1, 10 ** 6) - 1) < 2e-6)
+    alt = tras(lambda n: (-1) ** (n + 1) / n ** 2, 1, 10 ** 6)
+    for M in [3, 4, 5, 6]:
+        okk(f"CIV01 exemplo 3: série alternada de 1/n²: o erro com {M} termos é menor que 1/{(M + 1) ** 2}; soma π²/12", abs(alt - pi ** 2 / 12) < 1e-9 and abs(alt - tras(lambda n: (-1) ** (n + 1) / n ** 2, 1, M)) < 1 / (M + 1) ** 2)
+    for a, k in [(3, 2), (9, 6)]:
+        okk(f"CIV01 ex. 1: geométrica {a}·(1/{k})ⁿ desde n = 0: {a * k / (k - 1):.4f}", abs(tras(lambda n: a / k ** n, 0, 200) - a * k / (k - 1)) < 1e-12)
+    for k in [2, 3, 6]:
+        okk(f"CIV01 ex. 8: (1/{k})ⁿ desde n = 2: 1/{k * (k - 1)}", abs(tras(lambda n: 1 / k ** n, 2, 200) - 1 / (k * (k - 1))) < 1e-12)
+        okk(f"CIV01 ex. 12: soma de n/{k}ⁿ: {k}/{(k - 1) ** 2}", abs(tras(lambda n: n / k ** n, 1, 300) - k / (k - 1) ** 2) < 1e-12)
+    okk("CIV01 ex. 9: dízimas 0,ddd… = d/9", all(abs(tras(lambda n: d / 10 ** n, 1, 60) - d / 9) < 1e-14 for d in range(1, 9)))
+    for q in [2, 3, 5]:
+        okk(f"CIV01 ex. 10: integral de 1/x^{q} de 1 a infinito: 1/{q - 1} (Simpson até 50 mais a cauda com x = 1/t)", abs(simpson(lambda x: x ** -q, 1, 50, 20000) + simpson(lambda t: t ** (q - 2), 0, 1 / 50, 2000) - 1 / (q - 1)) < 1e-6)
+    okk("CIV01 ex. 11: razão de n!/nⁿ tende a 1/e (n = 10⁶); a série converge", abs((10 ** 6 / (10 ** 6 + 1)) ** (10 ** 6) - 1 / e) < 1e-6)
+    okk("CIV01 ex. 6: com N termos da harmônica alternada o erro é menor que 1/(N + 1) (N = 10, 100, 1000)", all(abs(log(2) - tras(lambda n: (-1) ** (n + 1) / n, 1, Nn)) < 1 / (Nn + 1) for Nn in (10, 100, 1000)))
+    for M, v in [(3, 2.6667), (4, 2.7083), (5, 2.7167), (6, 2.7181)]:
+        okk(f"CIV01 ex. 15: soma de 1/n! até n = {M}: {v}", abs(float(sum(Fr(1, factorial(n)) for n in range(M + 1))) - v) < 6e-5)
+    # ex. 13 e 14: destino das séries por comparação no limite (quociente com a série-p) e pelo comportamento das somas
+    for nome, a, cmp, c in [("(2n + 1)/(n³ + 5) ~ 2/n²", lambda n: (2 * n + 1) / (n ** 3 + 5), lambda n: 1 / n ** 2, 2), ("3n²/(n³ + 1) ~ 3/n", lambda n: 3 * n * n / (n ** 3 + 1), lambda n: 1 / n, 3), ("√n/(n² + 4) ~ 1/n^1,5", lambda n: sqrt(n) / (n * n + 4), lambda n: n ** -1.5, 1), ("(n + 7)/(n√n) ~ 1/√n", lambda n: (n + 7) / (n * sqrt(n)), lambda n: n ** -0.5, 1)]:
+        okk(f"CIV01 ex. 13: {nome}: o quociente em n = 10⁸ é {c}", abs(a(10 ** 8) / cmp(10 ** 8) - c) < 1e-3)
+    okk("CIV01 ex. 14: (−1)ⁿ/√n converge (somas de 10⁶ e 10⁶ + 1 termos diferem em 0,001) e a série dos módulos passa de 1000; (−1)ⁿ·n/(n + 1) tem termo de módulo perto de 1", abs(tras(lambda n: (-1) ** n / sqrt(n), 1, 10 ** 6) - tras(lambda n: (-1) ** n / sqrt(n), 1, 10 ** 6 + 1)) < 1.1e-3 and tras(lambda n: 1 / sqrt(n), 1, 10 ** 6) > 1000 and abs(10 ** 6 / (10 ** 6 + 1) - 1) < 1e-5)
+    # chefão
+    okk("CIV01 chefão (a): os blocos da harmônica que terminam em 1/2^k somam pelo menos 1/2 (k = 1 a 12)", all(sum(Fr(1, n) for n in range(2 ** (k - 1) + 1, 2 ** k + 1)) >= Fr(1, 2) for k in range(1, 13)))
+    okk("CIV01 chefão (b): soma de 1/n² até 10⁶ é menor que 2 e vale π²/6 a menos de 10⁻⁶", tras(lambda n: 1 / n ** 2, 1, 10 ** 6) < 2 and abs(tras(lambda n: 1 / n ** 2, 1, 10 ** 6) - pi ** 2 / 6) < 1.1e-6)
+    okk("CIV01 chefão (e): a integral de 1/(x ln x) de 2 a X é ln(ln X) − ln(ln 2), que cresce sem limite (X = 10, 10⁴, 10⁸)", all(abs(simpson(lambda u: 1 / u, log(2), log(X), 4000) - (log(log(X)) - log(log(2)))) < 1e-6 for X in (10, 10 ** 4, 10 ** 8)) and log(log(10 ** 8)) > log(log(10 ** 4)) > log(log(10)))
+_civ01()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))

@@ -133,7 +133,7 @@ window.CATALOGO.push(
     ["CIII07","Teoremas de Gauss e de Stokes em uso",[],true],
   ] },
   { id:"MK4", area:"matcalc", letra:"4", cor:"--mK4", nome:"Cálculo 4", desc:"Séries, séries de Fourier, equações diferenciais ordinárias e parciais, transformada de Laplace.", temas:[
-    ["CIV01","Convergência de séries: os critérios",[]],
+    ["CIV01","Convergência de séries: os critérios",[],true],
     ["CIV02","Séries de Fourier",[]],
     ["CIV03","EDO lineares de 2ª ordem e ressonância",[]],
     ["CIV04","Sistemas de EDO e plano de fases",[]],
