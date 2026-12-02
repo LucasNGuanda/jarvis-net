@@ -315,10 +315,12 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 *(Passagem de bastão escrita no fim do chat de 15/11/2026, β 4.7. Tudo o que foi aprendido nesse chat está aqui ou no PROGRESSO.md.)*
 
 ### Comece por aqui
-- O projeto é o **Jarvis**, no `main` de **LucasNGuanda/site-fisica**. Leia primeiro este CLAUDE.md inteiro e depois o **"Estado final"** no topo do PROGRESSO.md (números reais, segredinhos, códigos e dívida técnica tema por tema).
-- Só a **Física** (96 temas na aba Física, 18 experimentos, 11 temas na aba Experimental) e o **Cálculo** (27 temas, na Matemática) têm conteúdo escrito. Química, Matemática (fora o Cálculo) e os três idiomas (Russo, Alemão e Sânscrito) estão só cadastrados, como "em breve".
-- **Próximo passo sugerido:** a dívida técnica, começando pela **Mecânica** (A01–A20: subir de 12–14 para 15–20 exercícios, pôr figura nos 178 exercícios sem figura e o `F.chute` em todos). Depois os módulos com 7 exercícios (F, O, M, U, N e o Cálculo). Esperar o autor escolher.
-- Não há pendência antiga em aberto: o N02 e os `{,}` foram corrigidos na β 4.7.
+*(Atualizado no fim do chat de 01/12/2026, α 7.7. O texto antigo desta parte era da β 4.7 e dizia que só a Física estava escrita: não vale mais.)*
+- O projeto é o **Jarvis**, no `main` do repositório do autor (`jarvis-net`; neste ambiente o remoto ainda usa o nome antigo, `site-fisica`). Site público: https://lucasnguanda.github.io/jarvis-net/. Leia este CLAUDE.md inteiro e depois o topo do PROGRESSO.md.
+- **Estado na α 7.7:** Física completa (96 temas, 18 experimentos, 11 de experimental). Matemática completa menos a aba Olimpíada e demonstrações (31 temas, parada por ordem do autor). Química completa (79 temas, 25 experimentos, Moléculas, tabela periódica). Russo completo menos o RL07 (depende de provas que o autor mandar). **Sânscrito completo** (Alfabeto, SG01 a SG15, SL01 a SL07). Alemão: só cadastrado, nada escrito.
+- **O que falta, para o autor escolher:** alemão inteiro (DG01 a DG18, DL01 a DL08); aba Olimpíada da matemática; RL07 do russo; dívida técnica da Física (Mecânica A01 a A20 com menos exercícios e sem figura em muitos; módulos com 7 exercícios); portal de progresso e mapa de erros; trocar os códigos de ADM e de tester na versão final.
+- **Não rodada desde a α 5.2: a regressão completa do site** (~45 min). Desde então só rodaram as baterias por tema. Vale rodar antes de qualquer mudança grande.
+- Os scripts de apoio do sânscrito (`sg.sh`, `sgfecha.sh`, `passo.sh`, downloads) e as páginas baixadas ficavam no scratchpad da sessão e somem com ela: o que importa (dados com trecho) está em `tools/sanscrito/dadosS.json`; os scripts se refazem pela descrição da seção do sânscrito.
 
 ### Como entregar
 - **Entrega grande se faz numa branch**: mandar o **ZIP** para o autor testar (`git archive --format=zip --prefix=jarvis-beta-X.Y/ -o <scratchpad>/jarvis-beta-X.Y.zip HEAD`) com uma lista curta do que testar, e **só juntar no `main` depois do ok dele** (`git merge --no-ff`). Coisa pequena e pedida vai direto, mas sempre depois da regressão.
