@@ -12,7 +12,7 @@ window.AREAS.push(
   { id:"sanleit", materia:"sanscrito", nome:"Leitura e tradução", inicio:"sanscrito-leitura", titulo:"Leitura e tradução", anim:"om", icone:`<svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 9C12 6 7 6 4 7v18c3-1 8-1 12 2 4-3 9-3 12-2V7c-3-1-8-1-12 2z" style="stroke:currentColor" stroke-width="1.8"/><path d="M16 9v18" style="stroke:currentColor" stroke-width="1.4"/><path d="M7 12h5M7 16h6M20 12h5M19 16h6" style="stroke:var(--mSA)" stroke-width="1.6" stroke-linecap="round"/></svg>` },
 );
 window.CATALOGO.push(
-  { id:"DG", area:"deu", letra:"DG", cor:"--mDE", nome:"Gramática alemã", desc:"Do alfabeto aos casos, à declinação dos adjetivos e à posição do verbo.", temas:[
+  { id:"DG", area:"deu", letra:"DG", cor:"--mDE", nome:"Gramática alemã", desc:"Do alfabeto aos casos, à declinação dos adjetivos, à posição do verbo e ao discurso indireto.", temas:[
     ["DG01","Alfabeto, pronúncia e ortografia (umlauts e ß)",[]],
     ["DG02","Substantivos: gênero, plural e a letra maiúscula",[]],
     ["DG03","Artigos definidos e indefinidos",[]],
@@ -27,10 +27,13 @@ window.CATALOGO.push(
     ["DG12","Futuro e Konjunktiv II",[]],
     ["DG13","Verbos modais",[]],
     ["DG14","Preposições com acusativo, dativo e as de dois casos",[]],
-    ["DG15","Ordem das palavras e a posição do verbo",[]],
-    ["DG16","Orações subordinadas e conectores",[]],
-    ["DG17","Voz passiva",[]],
-    ["DG18","Numerais, horas e datas",[]],
+    ["DG15","Verbos reflexivos e verbos com preposição fixa",[]],
+    ["DG16","Ordem das palavras e a posição do verbo",[]],
+    ["DG17","Orações subordinadas e conectores",[]],
+    ["DG18","Orações relativas",[]],
+    ["DG19","Voz passiva",[]],
+    ["DG20","Konjunktiv I e discurso indireto",[]],
+    ["DG21","Numerais, horas e datas",[]],
   ] },
   { id:"DL", area:"deuleit", letra:"DL", cor:"--mC", nome:"Leitura", desc:"Textos A1–B1, vocabulário de exatas, compostos e textos científicos.", temas:[
     ["DL01","Textos nível A1",[]],
