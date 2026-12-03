@@ -613,6 +613,59 @@ def TNO01():
     return r
 
 
+def TNO02():
+    from math import gcd
+    primos = [p for p in range(2, 200) if all(p % d for d in range(2, p))]
+    r = {}
+    r[1] = 2 ** 100 % 11; r[2] = 3 ** 50 % 7; r[3] = 2 ** 2024 % 19; assert 2024 % 18 == 8 and 247 % 19 == 0
+    inv = next(x for x in range(11) if 3 * x % 11 == 1); cand = {"A": 3 ** 9, "B": 3 ** 10, "C": 3 ** 11, "D": 3 ** 5, "E": 3 ** 8}; certas = [k for k, v in cand.items() if v % 11 == inv]; assert certas == ["A"]; r[4] = "A"
+    r[5] = sum(k ** 6 for k in range(1, 8)) % 7
+    f6 = {"A": lambda n: n ** 6 - 1, "B": lambda n: n ** 7 - n, "C": lambda n: n ** 7 - 1, "D": lambda n: n ** 6 - n, "E": lambda n: n ** 7 + n}
+    c6 = [k for k, f in f6.items() if all(f(n) % 7 == 0 for n in range(-50, 51))]; assert c6 == ["B"]; r[6] = "B"
+    assert all((n ** 7 - n) % 42 == 0 for n in range(-300, 301))
+    r[8] = 3 ** (4 ** 5) % 11
+    def classes(n, a):
+        from itertools import product
+        vistos = set(); c = 0
+        for f in product(range(a), repeat=n):
+            if f in vistos: continue
+            c += 1
+            for k in range(n): vistos.add(f[k:] + f[:k])
+        return c
+    r[9] = classes(7, 3); assert r[9] == (3 ** 7 - 3) // 7 + 3
+    assert pow(2, 340, 341) == 1 and 341 == 11 * 31; r[10] = ("conceito", "D")
+    grandes = [p for p in range(2, 3000) if all(p % d for d in range(2, int(p ** 0.5) + 1))]
+    s11 = [p for p in grandes if (pow(29, p, p) + 1) % p == 0]; assert s11 == [2, 3, 5]; r[11] = len(s11)
+    for p in primos:
+        if p > 5: assert int("1" * (p - 1)) % p == 0
+    r[13] = pow(5, 5 ** 5, 23); assert 3125 % 22 == 1
+    for p in primos[:12]:
+        for a in range(-12, 13):
+            for b in range(-12, 13):
+                if (a ** p - b ** p) % p == 0: assert (a ** p - b ** p) % (p * p) == 0
+    r[15] = 2 ** 1000 % 77
+    for p in primos[1:]:
+        for a in range(1, p): assert pow(a, (p - 1) // 2, p) in (1, p - 1)
+    # teorema, rearranjo, exemplos e chefão
+    for p in primos:
+        for a in range(1, 3 * p):
+            assert pow(a, p, p) == a % p
+            if a % p: assert pow(a, p - 1, p) == 1 and sorted(k * a % p for k in range(1, p)) == list(range(1, p))
+    assert 3 ** 100 % 7 == 4 and 7 ** 222 % 11 == 5 and all((n ** 5 - n) % 30 == 0 for n in range(-200, 201)) and len(str(3 ** 100)) == 48 and 3 ** 7 % 8 == 3
+    assert classes(3, 2) == 4 and classes(5, 2) == 8 and classes(4, 2) == 6
+    for p in primos:
+        if p % 4 == 3:
+            for a in range(0, 2 * p):
+                for b in range(0, 2 * p):
+                    if (a * a + b * b) % p == 0: assert a % p == 0 and b % p == 0
+    for n in range(1, 3000):
+        m = n * n + 1; d = 2
+        while d * d <= m:
+            while m % d == 0: assert d % 4 != 3; m //= d
+            d += 1
+        assert m == 1 or m % 4 != 3
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

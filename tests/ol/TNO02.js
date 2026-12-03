@@ -1,0 +1,18 @@
+// TNO02: as potências módulo m e as classes de rotação das filas de contas.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olFermat._ult, ruins = []; let n0 = 0, pseudo = 0, acusa = 0; const mdc = (a, b) => (b ? mdc(b, a % b) : a), primo = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    for (let m = 2; m <= 40; m++) for (let a = 1; a < m; a++) { u.poe({ m, a }); const e = u.est(); n0++; const esp = []; for (let k = 1; k < m; k++) esp.push(Number((BigInt(a) ** BigInt(k)) % BigInt(m)));
+      if (e.pot.join() !== esp.join() || e.primo !== primo(m) || e.mdc !== mdc(a, m) || e.ultimo !== esp[m - 2] || (primo(m) && e.ultimo !== 1)) ruins.push(m + ',' + a); if (!primo(m) && a > 1) { if (e.ultimo === 1) pseudo++; else acusa++; } }
+    u.poe({ m: 7, a: 3 }); const casas = document.querySelectorAll('#lab-fermat svg rect').length, st = document.querySelector('#lab-fermat .status').textContent;
+    u.poe({ m: 15, a: 4 }); const st2 = document.querySelector('#lab-fermat .status').textContent; u.poe({ m: 15, a: 2 }); const st3 = document.querySelector('#lab-fermat .status').textContent;
+    return { ruins, n0, pseudo, acusa, casas, st, st2, st3 }; });
+  ok(r.ruins.length === 0 && r.pseudo > 5 && r.acusa > 300 && r.casas === 6 && /primo/.test(r.st) && /Cuidado/.test(r.st2) && /não é primo/.test(r.st3) && !/Cuidado/.test(r.st3), `laboratório das potências: nos ${r.n0} pares (m até 40, base menor que m), cada resto mostrado é o refeito à parte com inteiros grandes; com m primo a última casa é sempre 1; com m composto ela acusa em ${r.acusa} casos e engana em ${r.pseudo}, e a tela avisa` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 4).join('; ') : ''));
+  const c = await p.evaluate(() => { const u = SIM.olColar._ult, ruins = []; let n0 = 0; const mdc = (a, b) => (b ? mdc(b, a % b) : a), primo = (n) => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; };
+    for (let n = 2; n <= 8; n++) for (let a = 2; a <= 3; a++) { u.poe({ n, a, idx: 0 }); const e = u.est(); n0++; let burn = 0; for (let k = 0; k < n; k++) burn += Math.pow(a, mdc(k, n)); burn /= n; const ts = Object.keys(e.tam).map(Number); let soma = 0; ts.forEach((t) => { soma += t * e.tam[t]; });
+      if (e.classes !== burn || soma !== Math.pow(a, n) || e.total !== soma || ts.some((t) => n % t) || e.tam[1] !== a || (primo(n) && (ts.length !== 2 || e.resto !== 0)) || e.resto !== (Math.pow(a, n) - a) % n) ruins.push(n + ',' + a); }
+    u.poe({ n: 5, a: 2, idx: 2 }); const e1 = u.est(), bolas = document.querySelectorAll('#lab-colar svg circle').length, giro = e1.classe.every((f) => e1.classe.includes(f.slice(1) + f[0]));
+    document.querySelector('#lab-colar [data-b=prox]').dispatchEvent(new MouseEvent('click', { bubbles: true })); const e2 = u.est();
+    u.poe({ n: 4, a: 2, idx: 0 }); const t4 = u.est().tam, st4 = document.querySelector('#lab-colar .status').textContent; u.poe({ n: 7, a: 3, idx: 0 }); const e7 = u.est();
+    return { ruins, n0, bolas, tam1: e1.classe.length, giro, i1: e1.idx, i2: e2.idx, t4, st4, c7: e7.classes }; });
+  ok(c.ruins.length === 0 && c.bolas === c.tam1 * 5 && c.giro && c.i2 === c.i1 + 1 && c.t4[1] === 2 && c.t4[2] === 1 && c.t4[4] === 3 && /não é primo/.test(c.st4) && c.c7 === 315, `laboratório dos colares: nos ${c.n0} casos (2 a 8 contas, 2 ou 3 cores), o número de classes é o da contagem por simetria feita à parte, os tamanhos dividem n e somam todas as filas; com n primo só há tamanhos 1 e n e o resto é zero; a classe mostrada é fechada por giro; 7 contas e 3 cores dão 315` + (c.ruins.length ? ' → ' + c.ruins.slice(0, 4).join('; ') : ''));
+};
