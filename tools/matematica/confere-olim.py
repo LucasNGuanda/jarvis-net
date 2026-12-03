@@ -1407,6 +1407,134 @@ def CBO04():
             assert any(all((f[i], f[i + 1]) in venceu for i in range(n - 1)) for f in permutations(range(n)))
     return r
 
+def GEO01():
+    """Tudo por coordenadas: cada figura é montada com pontos e medida."""
+    import random
+    from math import hypot, acos, degrees, cos, sin, radians, sqrt
+    r = {}
+    sub = lambda p, q: (p[0] - q[0], p[1] - q[1])
+    em = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    d = lambda p, q: hypot(p[0] - q[0], p[1] - q[1])
+    cr = lambda u, v: u[0] * v[1] - u[1] * v[0]
+    dot = lambda u, v: u[0] * v[0] + u[1] * v[1]
+    area = lambda a, b, c: abs(cr(sub(b, a), sub(c, a))) / 2
+    def inter(a, b, c, e):
+        u, v = sub(b, a), sub(e, c); t = cr(sub(c, a), v) / cr(u, v); return em(a, b, t)
+    def ang(a, v, b):
+        u, w = sub(a, v), sub(b, v); return degrees(acos(max(-1, min(1, dot(u, w) / (hypot(*u) * hypot(*w))))))
+    def pe(p, a, b):
+        u = sub(b, a); t = dot(sub(p, a), u) / dot(u, u); return em(a, b, t)
+    def circ(a, b, c):
+        D = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]))
+        n = lambda p: p[0] ** 2 + p[1] ** 2
+        return ((n(a) * (b[1] - c[1]) + n(b) * (c[1] - a[1]) + n(c) * (a[1] - b[1])) / D, (n(a) * (c[0] - b[0]) + n(b) * (a[0] - c[0]) + n(c) * (b[0] - a[0])) / D)
+    def orto(a, b, c):
+        return inter(a, pe(a, b, c), b, pe(b, c, a))
+    def inc(a, b, c):
+        x, y, z = d(b, c), d(c, a), d(a, b); s = x + y + z
+        return ((x * a[0] + y * b[0] + z * c[0]) / s, (x * a[1] + y * b[1] + z * c[1]) / s)
+    bar = lambda a, b, c: ((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3)
+    perto = lambda x, y, e=1e-6: abs(x - y) <= e * max(1, abs(x), abs(y))
+    def deAng(R, angs):   # triângulo inscrito no círculo de raio R: vértices em ângulos dados (graus)
+        return [(R * cos(radians(t)), R * sin(radians(t))) for t in angs]
+    def triA(R, A, B):    # ângulos internos A e B (graus): arcos opostos 2A, 2B, 2C
+        C = 180 - A - B; return deAng(R, [0, 2 * C, 2 * C + 2 * A])   # vértices A, B, C com arco BC = 2A
+    A, B, C = (2.0, 5.0), (0.0, 0.0), (7.0, 0.0)
+
+    # P1: BD/DC = 2/3, CE/EA = 1/2; F pela reta CP
+    D_, E_ = em(B, C, 2 / 5), em(C, A, 1 / 3); P_ = inter(A, D_, B, E_); F_ = inter(C, P_, A, B)
+    r[1] = d(A, F_) / d(F_, B)
+    # P2: AF/FB = 2, BD/DC = 3 com D além de C
+    F_ = em(A, B, 2 / 3); D_ = em(B, C, 1.5); assert perto(d(B, D_) / d(D_, C), 3); E_ = inter(F_, D_, A, C)
+    r[2] = d(E_, A) / d(C, E_)
+    # P3: medianas perpendiculares 9 e 12: G na origem, A = (6,0), B = (0,8), C = -(A+B)
+    a3, b3 = (6.0, 0.0), (0.0, 8.0); c3 = (-6.0, -8.0)
+    m1, m2 = em(b3, c3, .5), em(a3, c3, .5); assert perto(d(a3, m1), 9) and perto(d(b3, m2), 12) and abs(dot(sub(m1, a3), sub(m2, b3))) < 1e-9
+    r[3] = area(a3, b3, c3)
+    # P4, P5: ângulos
+    a, b, c = triA(5, 50, 60); assert perto(ang(b, a, c), 50); r[4] = ang(b, orto(a, b, c), c)
+    a, b, c = triA(5, 70, 55); assert perto(ang(b, a, c), 70); r[5] = ang(b, inc(a, b, c), c)
+    for Bx in (40, 62, 75):
+        a, b, c = triA(5, 70, Bx); assert perto(ang(b, inc(a, b, c), c), 125)
+        a, b, c = triA(5, 50, Bx + 5); assert perto(ang(b, orto(a, b, c), c), 130)
+    # P6
+    a, b, c = (0.0, 0.0), (8.0, 0.0), (0.0, 6.0); r[6] = d(orto(b, c, a), circ(a, b, c))
+    # bissetrizes concorrem (P7) em triângulos sorteados, por Ceva
+    r[8] = ("conceito", "B")
+    # P9
+    a, b, c = triA(9, 60, 50); ms = [em(b, c, .5), em(a, c, .5), em(a, b, .5)]; o9 = circ(*ms); r[9] = d(o9, ms[0])
+    # P10
+    D_, E_ = em(B, C, 1 / 3), em(C, A, 1 / 4); P_ = inter(A, D_, B, E_); r[10] = d(A, P_) / d(P_, D_)
+    # P11
+    vals = []
+    for Bx in (50, 65, 80):
+        a, b, c = triA(10, 60, Bx); vals.append(d(a, orto(a, b, c)))
+    assert all(perto(v, 10) for v in vals); r[11] = vals[0]
+    # P13
+    vals = []
+    for Bx in (40, 55, 75):
+        a, b, c = triA(6, 60, Bx); I = inc(a, b, c); o = circ(a, b, c); u = sub(I, a); k = -2 * dot(sub(a, o), u) / dot(u, u); M = (a[0] + u[0] * k, a[1] + u[1] * k)
+        assert perto(d(M, o), 6) and perto(d(M, b), d(M, c)); vals.append(d(M, I))
+    assert all(perto(v, 6) for v in vals); r[13] = vals[0]
+    # P14
+    for tri in ((A, B, C), ((1.0, 6.0), (-2.0, 0.5), (9.0, 1.0))):
+        a, b, c = tri; D_, E_, F_ = em(b, c, 2 / 3), em(c, a, 2 / 3), em(a, b, 2 / 3)
+        X, Y, Z = inter(a, D_, b, E_), inter(b, E_, c, F_), inter(c, F_, a, D_)
+        assert perto(area(X, Y, Z) / area(a, b, c), 1 / 7) and perto(d(a, X) / d(X, D_), 3 / 4) and perto(area(a, b, X) / area(a, b, c), 2 / 7)
+    r[14] = 84 / 7
+    # P16
+    a, b, c = (0.0, 4.0), (-3.0, 0.0), (3.0, 0.0); assert perto(d(a, b), 5) and perto(d(b, c), 6); o = circ(a, b, c); h = orto(a, b, c)
+    assert perto(o[1], 7 / 8) and perto(h[1], 9 / 4); r[16] = d(o, h)
+
+    # exemplos
+    D_, E_ = em(B, C, 3 / 5), em(C, A, 4 / 7); P_ = inter(A, D_, B, E_); F_ = inter(C, P_, A, B); assert perto(d(A, F_) / d(F_, B), 1 / 2)
+    F_ = em(A, B, .5); D_ = em(B, C, 2); E_ = inter(F_, D_, A, C); assert perto(d(A, E_), 2 * d(E_, C))
+    a, b, c = (0.0, 0.0), (8.0, 0.0), (2.0, 6.0); o, g, h = circ(a, b, c), bar(a, b, c), orto(a, b, c)
+    assert perto(o[0], 4) and perto(o[1], 2) and perto(g[0], 10 / 3) and perto(g[1], 2) and perto(h[0], 2) and perto(h[1], 2)
+
+    # teoremas, em 300 triângulos sorteados
+    rnd = random.Random(2026); n = 0
+    while n < 300:
+        a, b, c = [(rnd.uniform(-5, 5), rnd.uniform(-5, 5)) for _ in range(3)]
+        if area(a, b, c) < 3: continue
+        n += 1
+        o, g, h, i = circ(a, b, c), bar(a, b, c), orto(a, b, c), inc(a, b, c); R = d(o, a)
+        AA, BB, CC = ang(b, a, c), ang(a, b, c), ang(a, c, b); acut = max(AA, BB, CC) < 89
+        # Ceva: ida
+        t1, t2 = rnd.uniform(.15, .85), rnd.uniform(.15, .85); D_, E_ = em(b, c, t1), em(c, a, t2); P_ = inter(a, D_, b, E_); F_ = inter(c, P_, a, b)
+        prod = (d(b, D_) / d(D_, c)) * (d(c, E_) / d(E_, a)) * (d(a, F_) / d(F_, b)); assert perto(prod, 1, 1e-7)
+        # Ceva: volta (produto 1 => concorrem; produto != 1 => não)
+        x = 1 / ((t1 / (1 - t1)) * (t2 / (1 - t2))); F2 = em(a, b, x / (1 + x)); assert d(F2, F_) < 1e-7
+        F3 = em(a, b, min(.95, x / (1 + x) + .1)); Q = inter(c, F3, a, D_); assert d(Q, P_) > 1e-4
+        # Menelaus
+        F_ = em(a, b, rnd.uniform(.2, .8)); D_ = em(b, c, rnd.uniform(1.3, 2.5)); E_ = inter(F_, D_, a, c)
+        assert perto((d(a, F_) / d(F_, b)) * (d(b, D_) / d(D_, c)) * (d(c, E_) / d(E_, a)), 1, 1e-7)
+        # Euler
+        assert abs(cr(sub(g, o), sub(h, o))) < 1e-7 and perto(d(g, h), 2 * d(o, g), 1e-7)
+        M = em(b, c, .5); assert perto(d(a, h), 2 * d(o, M), 1e-7) and perto(d(a, h), 2 * R * abs(cos(radians(AA))), 1e-6)
+        # ângulos
+        assert perto(ang(b, i, c), 90 + AA / 2, 1e-6)
+        if acut: assert perto(ang(b, h, c), 180 - AA, 1e-6) and perto(ang(b, o, c), 2 * AA, 1e-6)
+        # reflexos de H
+        p_ = pe(h, b, c); h1 = (2 * p_[0] - h[0], 2 * p_[1] - h[1]); h2 = (2 * M[0] - h[0], 2 * M[1] - h[1]); a2 = (2 * o[0] - a[0], 2 * o[1] - a[1])
+        assert perto(d(h1, o), R, 1e-7) and perto(d(h2, o), R, 1e-7) and d(h2, a2) < 1e-7
+        # ponto médio do arco
+        u = sub(i, a); k = -2 * dot(sub(a, o), u) / dot(u, u); Mm = (a[0] + u[0] * k, a[1] + u[1] * k)
+        assert perto(d(Mm, b), d(Mm, c), 1e-7) and perto(d(Mm, b), d(Mm, i), 1e-7)
+        # nove pontos
+        N = em(o, h, .5); nove = [em(b, c, .5), em(a, c, .5), em(a, b, .5), pe(a, b, c), pe(b, c, a), pe(c, a, b), em(a, h, .5), em(b, h, .5), em(c, h, .5)]
+        assert all(perto(d(N, X), R / 2, 1e-7) for X in nove)
+        # bissetrizes por Ceva (P7): pés pelo teorema da bissetriz
+        la, lb, lc = d(b, c), d(c, a), d(a, b); assert perto((lc / lb) * (la / lc) * (lb / la), 1)
+        D_ = em(b, c, lc / (lb + lc)); assert abs(cr(sub(D_, a), sub(i, a))) < 1e-7
+        # órtico (P15)
+        if acut:
+            D_, E_, F_ = pe(a, b, c), pe(b, c, a), pe(c, a, b); assert perto(ang(E_, D_, a), ang(F_, D_, a), 1e-6) and d(inc(D_, E_, F_), h) < 1e-6
+    # P8: o incentro fora da reta de Euler num escaleno; na reta num isósceles
+    a, b, c = (0.5, 6.0), (0.0, 0.0), (7.0, 0.0); o, h, i = circ(a, b, c), orto(a, b, c), inc(a, b, c); assert abs(cr(sub(h, o), sub(i, o))) / d(h, o) > 0.1
+    a = (3.5, 5.0); o, h, i = circ(a, b, c), orto(a, b, c), inc(a, b, c); assert abs(o[0] - 3.5) < 1e-9 and abs(h[0] - 3.5) < 1e-9 and abs(i[0] - 3.5) < 1e-9
+    return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
