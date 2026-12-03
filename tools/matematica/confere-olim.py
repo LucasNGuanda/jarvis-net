@@ -1664,6 +1664,107 @@ def GEO02():
     assert perto(pot((1.0, 2.0), O0, 1), pot((1.0, 2.0), (6.0, 0.0), 5)); t = corta((7.0, 0.0), __import__("math").atan2(3, -3), O0, 5); assert perto(t[0], 3 * sqrt(2)) and perto(t[1], 4 * sqrt(2))
     return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
 
+def GEO03():
+    """Tudo por coordenadas: cada figura é invertida ponto por ponto e a imagem é medida."""
+    import random
+    from math import hypot, sqrt, cos, sin, pi, acos, radians
+    r = {}
+    sub = lambda p, q: (p[0] - q[0], p[1] - q[1])
+    d = lambda p, q: hypot(p[0] - q[0], p[1] - q[1])
+    dot = lambda u, v: u[0] * v[0] + u[1] * v[1]
+    cr = lambda u, v: u[0] * v[1] - u[1] * v[0]
+    perto = lambda x, y, e=1e-6: abs(x - y) <= e * max(1, abs(x), abs(y))
+    O0 = (0.0, 0.0)
+    def inv(p, k, c=O0):
+        u = sub(p, c); q = dot(u, u); return (c[0] + u[0] * k * k / q, c[1] + u[1] * k * k / q)
+    def circ(a, b, c):
+        D = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])); n = lambda p: p[0] ** 2 + p[1] ** 2
+        return ((n(a) * (b[1] - c[1]) + n(b) * (c[1] - a[1]) + n(c) * (a[1] - b[1])) / D, (n(a) * (c[0] - b[0]) + n(b) * (a[0] - c[0]) + n(c) * (b[0] - a[0])) / D)
+    def imagem_circ(C, rr, k, n=7):   # inverte pontos do círculo; devolve (centro, raio) do círculo pelos três primeiros e confere os outros
+        ps = [inv((C[0] + rr * cos(2 * pi * i / n + .3), C[1] + rr * sin(2 * pi * i / n + .3)), k) for i in range(n)]
+        cc = circ(ps[0], ps[1], ps[2]); R_ = d(cc, ps[0]); assert all(perto(d(cc, p), R_, 1e-7) for p in ps); return cc, R_
+    def imagem_reta(A, B, k, n=7):
+        ps = [inv((A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t), k) for t in (-3, -1.2, -.4, 0, .5, 1.7, 4)]
+        cc = circ(ps[0], ps[1], ps[2]); R_ = d(cc, ps[0]); assert all(perto(d(cc, p), R_, 1e-7) for p in ps) and perto(d(cc, O0), R_, 1e-7); return cc, R_
+    r[1] = d(inv((4.0, 0.0), 6), O0)
+    r[2] = d(inv((25.0, 0.0), 10), O0)
+    r[3] = ("conceito", "D")
+    r[4] = imagem_reta((2.0, -1.0), (2.0, 3.0), 4)[1]
+    # P5: círculo por O de diâmetro 8: as imagens dos pontos ficam todas à mesma distância de O na direção do centro
+    xs = [inv((4 + 4 * cos(t), 4 * sin(t)), 4)[0] for t in (.3, 1.1, 2.0, 2.9, -1.4)]; assert all(perto(x, xs[0]) for x in xs); r[5] = xs[0]
+    A, B = (3.0, 0.0), (0.0, 4.0); assert perto(d(A, B), 5); r[6] = d(inv(A, 6), inv(B, 6))
+    # P7: P' é o ponto médio da corda de contato
+    for (k, dp) in ((2.4, 5.0), (1.0, 1.3), (3.0, 10.0)):
+        a = acos(k / dp); T, S_ = (k * cos(a), k * sin(a)), (k * cos(a), -k * sin(a)); Pp = (dp, 0.0); assert abs(dot(T, sub(Pp, T))) < 1e-9
+        Mm = ((T[0] + S_[0]) / 2, (T[1] + S_[1]) / 2); assert d(Mm, inv(Pp, k)) < 1e-9
+    cc, R_ = imagem_circ((5.0, 0.0), 3.0, 2); r[8] = R_; r[9] = d(cc, inv((5.0, 0.0), 2)); assert perto(d(cc, O0), 1.25) and perto(d(inv((5.0, 0.0), 2), O0), .8)
+    # P10: círculos por P e P' (vários): tangente de O = k
+    Pp = (8.0, 0.0); Pl = inv(Pp, 5)
+    for y in (-3.0, .5, 2.0, 7.0):
+        c = ((Pp[0] + Pl[0]) / 2, y); rr = d(c, Pp); assert perto(d(c, Pl), rr); t = sqrt(d(c, O0) ** 2 - rr * rr); assert perto(t, 5)
+    r[10] = t
+    # P11: círculo ortogonal fica parado
+    for (k, dc) in ((2.4, 4.0), (1.0, 3.0), (5.0, 5.5)):
+        rr = sqrt(dc * dc - k * k); cc, R_ = imagem_circ((dc, 0.0), rr, k); assert perto(cc[0], dc) and abs(cc[1]) < 1e-7 and perto(R_, rr)
+    # P12: trapézio por coordenadas; inscritível; Ptolomeu
+    h = sqrt(25 - 2.5 ** 2); A, B, C, D_ = (-4.0, 0.0), (4.0, 0.0), (1.5, h), (-1.5, h); assert perto(d(B, C), 5) and perto(d(A, D_), 5) and perto(d(C, D_), 3)
+    cc = circ(A, B, C); assert perto(d(cc, D_), d(cc, A)); r[12] = d(A, C); assert perto(d(A, C) * d(B, D_), 3 * 8 + 5 * 5)
+    # P13: círculo tangente aos dois dados e a c0, resolvido direto (sem inversão), por bisseção no raio
+    def falta(rr):   # x = 2r pelas duas primeiras condições; y pela tangência interna ao grande; resíduo da tangência a c0
+        x = 2 * rr; y2 = (6 - rr) ** 2 - (x - 6) ** 2
+        return (x - 8) ** 2 + y2 - (4 + rr) ** 2, x, y2
+    lo, hi = .5, 3.0; assert falta(lo)[0] * falta(hi)[0] < 0
+    for _ in range(200):
+        m = (lo + hi) / 2
+        if falta(lo)[0] * falta(m)[0] <= 0: hi = m
+        else: lo = m
+    rr = lo; x = 2 * rr; y = sqrt(falta(rr)[2]); c1 = (x, y)
+    assert perto(d(c1, (6.0, 0.0)), 6 - rr) and perto(d(c1, (2.0, 0.0)), 2 + rr) and perto(d(c1, (8.0, 0.0)), 4 + rr) and perto(rr, 12 / 7) and perto(y, 2 * rr)
+    r[13] = 12 / rr
+    # pela inversão, como na resolução: imagem do círculo de centro (2, 2) e raio 1 com k² = 12
+    cc, R_ = imagem_circ((2.0, 2.0), 1.0, sqrt(12)); assert perto(R_, 12 / 7) and d(cc, c1) < 1e-7
+    # cadeia de Pappus (chefão): altura do centro = 2n · raio, e tangências conferidas na figura original
+    for (d1, d2) in ((4.0, 12.0), (3.0, 5.0), (1.0, 9.0)):
+        k2 = 7.0; a, b = k2 / d2, k2 / d1; rho = (b - a) / 2; ant = None
+        for n in range(0, 6):
+            cc, R_ = imagem_circ(((a + b) / 2, 2 * n * rho), rho, sqrt(k2)); assert perto(cc[1], 2 * n * R_, 1e-7)
+            assert perto(d(cc, (d2 / 2, 0.0)), d2 / 2 - R_, 1e-7) and perto(d(cc, (d1 / 2, 0.0)), d1 / 2 + R_, 1e-7)
+            if ant: assert perto(d(cc, ant[0]), R_ + ant[1], 1e-7)
+            ant = (cc, R_)
+    # P14: tangentes em O viram paralelas (pontos invertidos com a mesma abscissa em cada círculo)
+    for (c1x, c2x) in ((1.5, -2.2), (1.0, 3.0)):
+        xs1 = [inv((c1x + abs(c1x) * cos(t), abs(c1x) * sin(t)), 2)[0] for t in (.4, 1.3, 2.2, -1.0)]; xs2 = [inv((c2x + abs(c2x) * cos(t), abs(c2x) * sin(t)), 2)[0] for t in (.4, 1.3, 2.2, -1.0)]
+        assert all(perto(x, xs1[0]) for x in xs1) and all(perto(x, xs2[0]) for x in xs2) and abs(xs1[0] - xs2[0]) > .1
+    # P15
+    cc, R_ = imagem_circ((5.0, 0.0), 1.0, 6); r[15] = R_; cs, Rs = imagem_reta((4.0, -2.0), (4.0, 5.0), 6); assert perto(Rs, 4.5) and perto(d(cc, cs), Rs - R_)
+    # P16: PA = PB + PC no arco BC
+    A, B, C = [(3 * cos(radians(t)), 3 * sin(radians(t))) for t in (90, 210, 330)]
+    for t in range(215, 330, 5):
+        Pp = (3 * cos(radians(t)), 3 * sin(radians(t))); assert perto(d(Pp, A), d(Pp, B) + d(Pp, C), 1e-9)
+    # propriedades gerais, com sorteio
+    rnd = random.Random(31); ig = 0
+    for _ in range(300):
+        k = rnd.uniform(.5, 4); A, B = [(rnd.uniform(-6, 6), rnd.uniform(-6, 6)) for _ in range(2)]
+        if d(A, O0) < .3 or d(B, O0) < .3 or d(A, B) < .3 or abs(cr(A, B)) < .2: continue
+        Ai, Bi = inv(A, k), inv(B, k); assert perto(d(Ai, Bi), k * k * d(A, B) / (d(A, O0) * d(B, O0)), 1e-7) and perto(d(O0, A) * d(O0, Ai), k * k)
+        ang = lambda p, v, q: acos(max(-1, min(1, dot(sub(p, v), sub(q, v)) / (d(p, v) * d(q, v)))))
+        assert perto(ang(O0, A, B), ang(O0, Bi, Ai), 1e-6) and perto(ang(O0, B, A), ang(O0, Ai, Bi), 1e-6)
+        cc, R_ = imagem_reta(A, B, k)   # reta fora de O → círculo por O; diâmetro k²/distância
+        u = sub(B, A); dist = abs(cr(sub(O0, A), u)) / hypot(*u); assert perto(2 * R_, k * k / dist, 1e-6)
+        C = (rnd.uniform(-6, 6), rnd.uniform(-6, 6)); rr = rnd.uniform(.3, 3); p = d(C, O0) ** 2 - rr * rr
+        if abs(p) > .3 and d(C, O0) > .2:
+            cc, R_ = imagem_circ(C, rr, k); assert perto(R_, k * k * rr / abs(p), 1e-6) and d(cc, (C[0] * k * k / p, C[1] * k * k / p)) < 1e-6 * max(1, R_) and d(cc, inv(C, k)) > 1e-9
+        # Ptolomeu: quatro pontos quaisquer; e igualdade em quatro pontos de um círculo, em ordem
+        Pq = [(rnd.uniform(-5, 5), rnd.uniform(-5, 5)) for _ in range(4)]; a, b, c, e = Pq
+        assert d(a, b) * d(c, e) + d(a, e) * d(b, c) >= d(a, c) * d(b, e) - 1e-9
+        ts = sorted(rnd.uniform(0, 2 * pi) for _ in range(4)); a, b, c, e = [(2 * cos(t) + 1, 2 * sin(t) - 1) for t in ts]
+        assert perto(d(a, b) * d(c, e) + d(a, e) * d(b, c), d(a, c) * d(b, e), 1e-9); ig += 1
+    assert ig > 200
+    # exemplos
+    assert perto(d(inv((2.0, 0.0), 4), O0), 8) and perto(2 * imagem_reta((3.0, -1.0), (3.0, 2.0), 6)[1], 12)
+    cc, R_ = imagem_circ((10.0, 0.0), 6.0, 8); assert perto(cc[0], 10) and perto(R_, 6)
+    return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
