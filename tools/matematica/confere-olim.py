@@ -937,6 +937,59 @@ def DES02():
     assert perto(min(15 * math.cos(t) + 20 * math.sin(t) for t in grade(0, math.pi / 2)), 15, 1e-2) and perto(max(math.cos(t) + math.sin(t) for t in ang), math.sqrt(2))
     return r
 
+def DES03():
+    import random
+    from itertools import permutations
+    from fractions import Fraction as Fr
+    rnd = random.Random(20261205)
+    sp = lambda a, b: [sum(x * y for x, y in zip(a, p)) for p in permutations(b)]
+    r = {}
+    assert max(sp((2, 5, 10), (1, 3, 4))) == 57 and 10 + 15 + 8 == 33; r[1] = min(sp((2, 5, 10), (1, 3, 4)))
+    r[2] = max(sp((1, 2, 3, 4), (5, 6, 7, 8))); r[3] = min(sp((1, 3, 5), (2, 4, 6)))
+    assert sp((1, 2), (1, 2)) == [5, 4]; r[4] = ("conceito", "C")
+    s5 = sp((1, 2, 4), (1, 2, 4)); assert sorted(s5) == [12, 14, 14, 17, 20, 21] and {p: sum(x * y for x, y in zip((1, 2, 4), p)) for p in permutations((1, 2, 4))} == {(1, 2, 4): 21, (2, 1, 4): 20, (1, 4, 2): 17, (2, 4, 1): 14, (4, 1, 2): 14, (4, 2, 1): 12}; r[5] = len(set(s5))
+    def fila(t):
+        ac = 0; tot = 0
+        for x in t: ac += x; tot += ac
+        return tot
+    r[7] = min(fila(p) for p in permutations((2, 3, 5, 7))); assert fila((2, 3, 5, 7)) == r[7] == 4 * 2 + 3 * 3 + 2 * 5 + 7
+    a, b = (1, 2, 3), (1, 2, 3); S = lambda p, q: sum(x * y for x, y in zip(p, q))
+    assert not S(a, b) <= S(a, b[::-1]) and not 3 * S(a, b) <= 36 and not 1 >= 9 and not 1 * 2 + 2 * 1 >= 1 + 4 and (14, 10, 42) == (S(a, b), S(a, b[::-1]), 3 * S(a, b)); r[8] = ("conceito", "E")
+    a, b = (1, 2, 6), (2, 3, 4); r[9] = 3 * S(a, b) - sum(a) * sum(b); assert r[9] == 1 * 1 + 5 * 2 + 4 * 1 and S(a, b) == 32
+    v11 = [sum(Fr(x, i + 1) for i, x in enumerate(p)) for p in permutations(range(1, 6))]; assert min(v11) == 5 and v11.count(5) == 1; r[11] = 5
+    r[12] = min(p[0] * p[1] + p[2] * p[3] + p[4] * p[5] for p in permutations(range(1, 7))); assert r[12] == 6 + 10 + 12
+    assert all((6 - q) * (p - 1) == 6 * p + q - 6 - p * q and (5 - q) * (p - 2) == 5 * p + 2 * q - 10 - p * q for p in range(1, 7) for q in range(1, 7))
+    g = [6 * i / 600 for i in range(1, 600)]; m15 = min(x ** 3 + y ** 3 + (6 - x - y) ** 3 for x in g for y in g if x + y < 6); assert abs(m15 - 24) < 1e-3; r[15] = 24
+    # rearranjo: todas as permutações, listas com negativos e repetições
+    for _ in range(3000):
+        n = rnd.randint(2, 6); a = sorted(rnd.randint(-9, 9) for _ in range(n)); b = sorted(rnd.randint(-9, 9) for _ in range(n)); t = sp(a, b)
+        assert max(t) == S(a, b) and min(t) == S(a, b[::-1])
+        c = b[:]; rnd.shuffle(c)
+        for i in range(n - 1):
+            if c[i] > c[i + 1]:
+                d = c[:]; d[i], d[i + 1] = d[i + 1], d[i]; assert S(a, d) - S(a, c) == (a[i + 1] - a[i]) * (c[i] - c[i + 1]) >= 0
+                inv = lambda w: sum(1 for p in range(n) for q in range(p + 1, n) if w[p] > w[q]); assert inv(d) == inv(c) - 1
+        dif = n * S(a, b) - sum(a) * sum(b); assert dif == sum((a[i] - a[j]) * (b[i] - b[j]) for i in range(n) for j in range(i + 1, n)) >= 0 and n * S(a, b[::-1]) <= sum(a) * sum(b)
+        c2 = [rnd.randint(-9, 9) for _ in range(n)]; a2 = [rnd.randint(-9, 9) for _ in range(n)]; assert n * S(a2, c2) - sum(a2) * sum(c2) == sum((a2[i] - a2[j]) * (c2[i] - c2[j]) for i in range(n) for j in range(i + 1, n))
+    for _ in range(20000):
+        a, b, c = (rnd.uniform(0.05, 20) for _ in range(3)); e = 1e-9
+        assert a ** 3 + b ** 3 >= a * a * b + a * b * b - e and a ** 3 + b ** 3 + c ** 3 >= a * a * b + b * b * c + c * c * a - e and a / b + b / c + c / a >= 3 - e
+        assert 3 * (a ** 3 + b ** 3 + c ** 3) >= (a + b + c) * (a * a + b * b + c * c) - e
+        x, y, z = (rnd.uniform(-20, 20) for _ in range(3)); assert x ** 4 + y ** 4 + z ** 4 >= x * y * z * (x + y + z) - 1e-6 and x * x + y * y + z * z >= x * y + y * z + z * x - e and 3 * (x * x + y * y + z * z) >= (x + y + z) ** 2 - e
+        # chefão: produto 1
+        n = rnd.randint(2, 7); w = [rnd.uniform(0.2, 5) for _ in range(n - 1)]; pr = 1.0
+        for t in w: pr *= t
+        w.append(1 / pr); ak = []; pr = 1.0
+        for t in w: pr *= t; ak.append(pr)
+        assert abs(ak[-1] - 1) < 1e-9 and all(abs(ak[k] / ak[k - 1] - w[k]) < 1e-9 for k in range(n)) and sum(w) >= n - e
+    # texto
+    assert sorted(sp((1, 2, 3), (1, 2, 3))) == [10, 11, 11, 13, 13, 14] and [S((1, 2, 3), p) for p in ((1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1))] == [14, 13, 13, 11, 11, 10]
+    assert (2 * 3 + 5 * 7, 2 * 7 + 5 * 3, (5 - 2) * (7 - 3)) == (41, 29, 12) and (3 * S((1, 3, 5), (2, 4, 9)), 9 * 15, 4 + 28 + 10) == (177, 135, 42)
+    t = sp((4, 6, 9), (2, 5, 8)); assert (max(t), min(t)) == (110, 80) and sorted(sp((1, 2, 3), (4, 5, 6)))[0] == 28 and S((1, 2, 3), (4, 5, 6)) == 32 and S((1, 2, 3), (5, 6, 4)) == 29
+    assert (3 * S((1, 2, 3), (2, 3, 1)), 3 * S((1, 2, 3), (1, 3, 2))) == (33, 39)
+    assert (16, 16, 28, 12, 133, 70) == (8 + 8, 4 * 2 + 2 * 4, 1 + 27, 3 + 9, 8 + 125, 20 + 50) and (36, 2 + 12 + 9, 9 + 2 + 12) == (36, 23, 23) and (3 * 36, 6 * 14) == (108, 84) and (1 + 16 + 81, 6 * 6, 1 + 16 + 16, -4 * 3) == (98, 36, 33, -12)
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

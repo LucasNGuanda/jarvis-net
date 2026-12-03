@@ -179,7 +179,7 @@ window.CATALOGO.push(
   { id:"DES", area:"olim", letra:"DES", cor:"--mS", nome:"Desigualdades", desc:"Médias, Cauchy–Schwarz, rearranjo e Jensen.", temas:[
     ["DES01","MA-MG-MH",[],true],
     ["DES02","Cauchy-Schwarz",[],true],
-    ["DES03","Rearranjo e Chebyshev",[]],
+    ["DES03","Rearranjo e Chebyshev",[],true],
     ["DES04","Jensen e convexidade",[]],
   ] },
   { id:"CBO", area:"olim", letra:"CBO", cor:"--mX", nome:"Combinatória olímpica", desc:"Contagem, bijeções, grafos e jogos.", temas:[
