@@ -185,7 +185,7 @@ window.CATALOGO.push(
   { id:"CBO", area:"olim", letra:"CBO", cor:"--mX", nome:"Combinatória olímpica", desc:"Contagem, bijeções, grafos e jogos.", temas:[
     ["CBO01","Bijeções",[],true],
     ["CBO02","Recorrências",[],true],
-    ["CBO03","Funções geradoras",[]],
+    ["CBO03","Funções geradoras",[],true],
     ["CBO04","Grafos",[]],
   ] },
   { id:"GEO", area:"olim", letra:"GEO", cor:"--mN", nome:"Geometria olímpica", desc:"Ângulos, potência de ponto, homotetia e inversão.", temas:[

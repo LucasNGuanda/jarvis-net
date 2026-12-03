@@ -1211,6 +1211,89 @@ def CBO02():
     assert all(A3[n] == A3[n - 2] + 2 * B3[n - 1] for n in range(2, 9)) and all(B3[n] == A3[n - 1] + B3[n - 2] for n in range(3, 9))
     return r
 
+def CBO03():
+    from itertools import product, combinations
+    from math import comb
+    from collections import Counter
+    from fractions import Fraction
+    r = {}; N = 40
+    def mul(a, b, n=N):
+        o = [0] * (n + 1)
+        for i, x in enumerate(a):
+            if x:
+                for j, y in enumerate(b):
+                    if i + j > n: break
+                    o[i + j] += x * y
+        return o
+    def geo(c=1, k=1, n=N): return [c ** (i // k) if i % k == 0 else 0 for i in range(n + 1)]     # 1/(1 − c·x^k)
+    def pol(*cs): return list(cs)
+    def prod(fs):
+        o = [1]
+        for f in fs: o = mul(o, f)
+        return o
+    r[1] = sum(1 for a in range(3) for b in range(4) for c in range(5) if a + b + c == 5)
+    assert mul([1, 1, 1], [1, 1, 1, 1])[:6] == [1, 2, 3, 3, 2, 1] and prod([[1] * 3, [1] * 4, [1] * 5])[5] == r[1] == 2 + 3 + 3 + 2 + 1
+    paga = lambda ms, n: sum(1 for q in product(*[range(n // m + 1) for m in ms]) if sum(a * m for a, m in zip(q, ms)) == n)
+    B = mul(geo(1, 2), geo(1, 5)); assert all(B[n] == paga((2, 5), n) for n in range(31))
+    A = mul([1, 0, 1], [1, 0, 0, 0, 0, 1]); C = geo(1, 7); Dd = mul(geo(2), geo(5)); E = mul([0, 0, 1, 0, 0, 1], geo())
+    assert A[4] == 0 != B[4] and C[2] == 0 != B[2] and Dd[1] == 7 and B[1] == 0 and E[3] == 1 and B[3] == 0; r[2] = ("conceito", "B")
+    r[3] = paga((1, 2, 5), 15); assert prod([geo(), geo(1, 2), geo(1, 5)])[15] == r[3] == 8 + 6 + 3 + 1 and all(paga((1, 2), v) == v // 2 + 1 for v in range(20))
+    r[4] = sum(1 for a in range(11) for b in range(11) if 10 - a - b >= 0); assert prod([geo()] * 3)[10] == r[4] == comb(12, 2)
+    for k in range(1, 6): assert prod([geo()] * k)[:20] == [comb(n + k - 1, k - 1) for n in range(20)]
+    d6 = [0] + [1] * 6
+    r[5] = sum(1 for d in product(range(1, 7), repeat=3) if sum(d) == 10); assert prod([d6] * 3)[10] == r[5] == comb(9, 2) - 3 * comb(3, 2)
+    subs = [c for k in range(9) for c in combinations(range(1, 9), k)]
+    r[6] = sum(1 for c in subs if sum(c) == 10); assert prod([[1] + [0] * (k - 1) + [1] for k in range(1, 9)])[10] == r[6]
+    assert sorted(c for c in subs if sum(c) == 10) == sorted([(2, 8), (3, 7), (1, 2, 7), (4, 6), (1, 3, 6), (1, 4, 5), (2, 3, 5), (1, 2, 3, 4)]) and sum((5, 6)) != 10
+    for n in range(0, 15): assert sum(comb(n, k) for k in range(n + 1)) == 2 ** n and (n == 0 or sum((-1) ** k * comb(n, k) for k in range(n + 1)) == 0)
+    assert geo(2)[:5] == [1, 2, 4, 8, 16] and prod([geo()] * 2)[:4] == [1, 2, 3, 4] and [2 * x for x in geo()][:3] == [2, 2, 2] and geo(1, 2)[:4] == [1, 0, 1, 0]; r[8] = ("conceito", "E")
+    def parts(n, m=None, dist=False, odd=False):
+        if m is None: m = n
+        if n == 0: return [()]
+        out = []
+        for k in range(min(n, m), 0, -1):
+            if odd and k % 2 == 0: continue
+            out += [(k,) + p for p in parts(n - k, k - 1 if dist else k, dist, odd)]
+        return out
+    r[9] = len(parts(7, dist=True)); assert sorted(parts(7, dist=True)) == sorted([(7,), (6, 1), (5, 2), (4, 3), (4, 2, 1)])
+    r[10] = sum(1 for d in product(range(3), repeat=4) if sum(d) == 4); assert prod([[1, 1, 1]] * 4)[4] == r[10] == comb(7, 3) - 4 * comb(4, 3)
+    Fb = [0, 1]
+    while len(Fb) < 90: Fb.append(Fb[-1] + Fb[-2])
+    Sx = sum(Fraction(Fb[n], 2 ** n) for n in range(1, 80)); assert abs(Sx - 2) < Fraction(1, 10 ** 6) and Fraction(1, 2) / (1 - Fraction(1, 2) - Fraction(1, 4)) == 2; r[11] = 2
+    assert mul([1, -1, -1], Fb[:N + 1])[:N + 1] == [0, 1] + [0] * (N - 1)        # (1 − x − x²)·F(x) = x
+    r[12] = len(parts(10, odd=True)); assert r[12] == len(parts(10, dist=True)) == 10
+    assert sorted(parts(10, odd=True)) == sorted([(9, 1), (7, 3), (7, 1, 1, 1), (5, 5), (5, 3, 1, 1), (5,) + (1,) * 5, (3, 3, 3, 1), (3, 3) + (1,) * 4, (3,) + (1,) * 7, (1,) * 10])
+    for m in range(0, 8):
+        for n in range(0, 8):
+            for rr in range(0, m + n + 2): assert sum(comb(m, k) * comb(n, rr - k) for k in range(rr + 1)) == comb(m + n, rr)
+    assert (comb(3, 0) * comb(4, 2), comb(3, 1) * comb(4, 1), comb(3, 2) * comb(4, 0), comb(7, 2)) == (6, 12, 3, 21)
+    da, db = [1, 2, 2, 3, 3, 4], [1, 3, 4, 5, 6, 8]
+    assert Counter(a + b for a in da for b in db) == Counter(a + b for a in range(1, 7) for b in range(1, 7)); r[14] = sum(1 for a in da for b in db if a + b == 7)
+    pa = [0] * 9; pb = [0] * 9
+    for a in da: pa[a] += 1
+    for b in db: pb[b] += 1
+    f1 = prod([[0, 1], [1, 1], [1, 1, 1]]); f2 = prod([[0, 1], [1, 1], [1, 1, 1], [1, -1, 1], [1, -1, 1]]); f3 = prod([[0, 1], [1, 1], [1, 1, 1], [1, -1, 1]])
+    assert f1[:9] == pa and f2[:9] == pb and f3[:7] == d6 and all(x == 0 for x in f1[9:] + f2[9:] + f3[7:])
+    r[15] = sum(1 for d in product(range(6), repeat=4) if sum(d) == 15); assert r[15] == comb(8, 3) == prod([[1] * 6] * 4)[15] == prod([[1] * 6] * 4)[5]
+    a = [1]
+    for n in range(1, 12): a.append(3 * a[-1] + 2 ** n)
+    assert a[:6] == [1, 5, 19, 65, 211, 665] and all(a[n] == 3 ** (n + 1) - 2 ** (n + 1) for n in range(12)) and mul(geo(2), geo(3))[:12] == a; r[16] = a[5]
+    # exemplos
+    assert sum(1 for m in (0, 2, 4, 6) for b in range(3) for l in range(7) if m + b + l == 6) == 10 == prod([[1, 0, 1, 0, 1, 0, 1], [1, 1, 1], geo()])[6]
+    assert sum(1 for d in product(range(1, 7), repeat=3) if sum(d) == 8) == 21 == comb(7, 2)
+    hb = [0]
+    for n in range(1, 12): hb.append(2 * hb[-1] + 1)
+    assert hb[:5] == [0, 1, 3, 7, 15] and [x - y for x, y in zip(geo(2), geo())][:12] == hb and mul([0, 1], mul(geo(), geo(2)))[:12] == hb
+    assert mul([1, 1], mul([1, 1], [1, 1]))[:4] == [1, 3, 3, 1] and mul([1, -1], [1, 1, 1, 1])[:5] == [1, 0, 0, 0, -1]
+    # chefão: partes diferentes = partes ímpares
+    for n in range(1, 31): assert len(parts(n, dist=True)) == len(parts(n, odd=True))
+    assert [(len(parts(n, dist=True)), len(parts(n, odd=True))) for n in (5, 6, 7, 9)] == [(3, 3), (4, 4), (5, 5), (8, 8)]
+    assert sorted(parts(9, dist=True)) == sorted([(9,), (8, 1), (7, 2), (6, 3), (6, 2, 1), (5, 4), (5, 3, 1), (4, 3, 2)])
+    assert sorted(parts(9, odd=True)) == sorted([(9,), (7, 1, 1), (5, 3, 1), (5, 1, 1, 1, 1), (3, 3, 3), (3, 3, 1, 1, 1), (3,) + (1,) * 6, (1,) * 9])
+    assert sorted(parts(5, odd=True)) == sorted([(5,), (3, 1, 1), (1,) * 5]) and sorted(parts(6, odd=True)) == sorted([(5, 1), (3, 3), (3, 1, 1, 1), (1,) * 6]) and sorted(parts(7, odd=True)) == sorted([(7,), (5, 1, 1), (3, 3, 1), (3, 1, 1, 1, 1), (1,) * 7])
+    assert sorted(parts(5, dist=True)) == sorted([(5,), (4, 1), (3, 2)]) and sorted(parts(6, dist=True)) == sorted([(6,), (5, 1), (4, 2), (3, 2, 1)])
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

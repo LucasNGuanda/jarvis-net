@@ -1,0 +1,23 @@
+// CBO03: somas de dados contadas resultado por resultado; trocos contados por laços à parte.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olGerDados._ult, ruins = []; let n0 = 0;
+    for (let k = 1; k <= 4; k++) for (let f = 2; f <= 8; f++) { u.poe({ k, f, s: k }); const e = u.est(), cont = Array(k * f + 1).fill(0); const go = (i, soma) => { if (i === k) { cont[soma]++; return; } for (let a = 1; a <= f; a++) go(i + 1, soma + a); }; go(0, 0); n0++;
+      if (e.coef.length !== cont.length || e.coef.some((c, i) => c !== cont[i]) || e.total !== cont.reduce((a, b) => a + b, 0) || e.total !== Math.pow(f, k)) ruins.push('coef ' + k + 'd' + f);
+      const mx = Math.max(...cont), modas = cont.map((c, i) => (c === mx ? i : -1)).filter((i) => i >= 0); if (e.modas.join() !== modas.join()) ruins.push('modas ' + k + 'd' + f);
+      for (const s of [k, k * f, Math.floor((k + k * f) / 2)]) { u.poe({ s }); const g = u.est(); if (g.s !== s || g.modos !== cont[s]) ruins.push('soma ' + s + ' em ' + k + 'd' + f); }
+      if (document.querySelectorAll('#lab-dados rect[data-c]').length !== k * f - k + 1) ruins.push('barras ' + k + 'd' + f); }
+    u.poe({ k: 2, f: 6, s: 7 }); const a = u.est(), st = document.querySelector('#lab-dados .status').textContent, lt = document.querySelector('#lab-dados .leitor').textContent; u.poe({ k: 3, f: 6, s: 10 }); const b = u.est(); u.poe({ s: 99 }); const c = u.est();
+    const sl = document.querySelector('#lab-dados [data-v=k]'); sl.value = '1'; sl.dispatchEvent(new Event('input', { bubbles: true })); const d = u.est();
+    return { ruins, n0, a: a.modos, am: a.modas.join(), st, lt, b: b.modos, bm: b.modas.join(), cs: c.s, dk: d.k, ds: d.s }; });
+  ok(r.ruins.length === 0 && r.a === 6 && r.am === '7' && /6 de 36/.test(r.st) && /36/.test(r.lt) && r.b === 27 && r.bm === '10,11' && r.cs === 18 && r.dk === 1 && r.ds <= 6, `laboratório dos dados: nas ${r.n0} combinações (1 a 4 dados, 2 a 8 faces), cada coeficiente é o número de resultados com aquela soma, contados um a um à parte; a soma dos coeficientes é o total de resultados; dois dados comuns: 6 modos de dar 7; três: 27 modos de dar 10, e 10 e 11 empatam no topo; soma fora da faixa é trazida para dentro` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 4).join('; ') : ''));
+  const t = await p.evaluate(() => { const u = SIM.olGerTroco._ult, ruins = []; let n0 = 0; const T = [1, 2, 5, 10];
+    for (let m = 1; m < 16; m++) { const ms = T.filter((_, i) => m >> i & 1); u.poe({ moedas: ms, n: 0 }); const e0 = u.est();
+      const conta = (n) => { let c = 0; const lim = (v) => (ms.includes(v) ? Math.floor(n / v) : 0); for (let a = 0; a <= lim(1); a++) for (let b = 0; b <= lim(2); b++) for (let cc = 0; cc <= lim(5); cc++) for (let d = 0; d <= lim(10); d++) if (a + 2 * b + 5 * cc + 10 * d === n) c++; return c; };
+      for (let n = 0; n <= 30; n++) { n0++; if (e0.coef[n] !== conta(n)) ruins.push('coef ' + ms + ' n=' + n); }
+      for (const n of [0, 7, 15, 30]) { u.poe({ n }); const e = u.est(); if (e.modos !== conta(n) || e.lista.length !== e.modos || new Set(e.lista.map(String)).size !== e.lista.length || e.lista.some((w) => w.reduce((s, q, i) => s + q * e.ordem[i], 0) !== n)) ruins.push('lista ' + ms + ' n=' + n); } }
+    u.poe({ moedas: [1, 2, 5], n: 15 }); const a = u.est(); u.poe({ moedas: [2, 5], n: 3 }); const b = u.est(), stb = document.querySelector('#lab-troco .status').textContent; u.poe({ moedas: [2, 5], n: 30 }); const c = u.est();
+    const cl = (v) => document.querySelector(`#lab-troco [data-b="${v}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); cl(10); const d = u.est(), pr = document.querySelector('#lab-troco [data-b="10"]').getAttribute('aria-pressed'); cl(10); cl(5); const f = u.est(); cl(2); const g = u.est();
+    const sl = document.querySelector('#lab-troco [data-v=n]'); sl.value = '12'; sl.dispatchEvent(new Event('input', { bubbles: true })); const h = u.est();
+    return { ruins, n0, a: a.modos, b: b.modos, stb, c: c.modos, d: d.moedas.join(), pr, f: f.moedas.join(), g: g.moedas.join(), hn: h.n }; });
+  ok(t.ruins.length === 0 && t.a === 18 && t.b === 0 && /não dá para pagar 3/.test(t.stb) && t.c === 4 && t.d === '2,5,10' && t.pr === 'true' && t.f === '2' && t.g === '2' && t.hn === 12, `laboratório dos trocos: nos 15 conjuntos de moedas e valores de 0 a 30 (${t.n0} casos), o coeficiente é o número de modos contado por laços à parte, e a lista mostrada tem esse tamanho, sem repetição, com cada linha somando o valor; 1, 2 e 5 pagam 15 de 18 modos; 2 e 5 não pagam 3; a última moeda não pode ser desligada` + (t.ruins.length ? ' → ' + t.ruins.slice(0, 4).join('; ') : ''));
+};

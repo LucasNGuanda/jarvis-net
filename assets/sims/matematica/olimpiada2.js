@@ -448,4 +448,46 @@
       q("[data-v=st]").innerHTML = e.tipo === "duas" ? `Duas raízes reais diferentes: a fórmula fechada é aₙ = A·r₁ⁿ + B·r₂ⁿ, com A = ${d3(e.A)} e B = ${d3(e.B)} tirados de a₀ e a₁. Conferência: nos ${N} termos da tabela, a maior diferença entre a fórmula e a recorrência é ${e.erro < 1e-6 ? "menor que 0,000001" : d3(e.erro)}.` : e.tipo === "dupla" ? (e.fecha ? `Raiz dupla r = ${d3(e.r1)}: a fórmula fechada é aₙ = (A + B·n)·rⁿ, com A = ${d3(e.A)} e B = ${d3(e.B)}. Conferência nos ${N} termos: maior diferença ${e.erro < 1e-6 ? "menor que 0,000001" : d3(e.erro)}.` : `Aqui p = 0 e q = 0: todos os termos a partir de a₂ são zero.`) : `O discriminante p² + 4q = ${mn(e.disc)} é negativo: as raízes não são reais. A recorrência continua valendo (a tabela está certa), mas a fórmula fechada usa números complexos e fica fora deste laboratório.`; };
     ["p", "q", "a0", "a1"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
     SIM.olRecLinear._ult = { poe, est }; desenha(); };
+  /* ---------- CBO03: funções geradoras ---------- */
+  /* polinômios como listas de coeficientes (índice = expoente) */
+  O.pmul = (a, b) => { const o = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => { if (x) b.forEach((y, j) => (o[i + j] += x * y)); }); return o; };
+  O.ppow = (a, k) => { let o = [1]; for (let i = 0; i < k; i++) o = O.pmul(o, a); return o; };
+  /* coeficientes de 1/((1 − x^c1)(1 − x^c2)…) até x^N: modos de pagar cada valor com as moedas dadas */
+  O.troco = (moedas, N) => { const o = Array(N + 1).fill(0); o[0] = 1; moedas.forEach((c) => { for (let v = c; v <= N; v++) o[v] += o[v - c]; }); return o; };
+  O.trocoLista = (moedas, n) => { const ms = [...moedas].sort((a, b) => b - a), out = []; const go = (i, resta, at) => { if (i === ms.length) { if (resta === 0) out.push(at.slice()); return; } for (let q = Math.floor(resta / ms[i]); q >= 0; q--) { at.push(q); go(i + 1, resta - q * ms[i], at); at.pop(); } }; go(0, n, []); return { ms, out }; };
+  const barras = (coef, lo, hi, sel, W, H, rot) => { const mx = Math.max(1, ...coef.slice(lo, hi + 1)), n = hi - lo + 1, bw = Math.min(34, (W - 40) / n), x0 = W / 2 - (n * bw) / 2, base = H - 26; let s = `<line x1="${x0 - 6}" y1="${base}" x2="${x0 + n * bw + 6}" y2="${base}" style="stroke:var(--line2)"/>`;
+    for (let v = lo; v <= hi; v++) { const c = coef[v] || 0, h = (c / mx) * (base - 26), x = x0 + (v - lo) * bw, on = v === sel; s += `<rect data-c="${v}" x="${(x + 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:${on ? "var(--warn)" : "var(--mod)"};fill-opacity:${on ? 0.95 : 0.6}"/>`;
+      if (bw >= 15 || on) s += `<text data-k="${v}" x="${(x + bw / 2).toFixed(1)}" y="${(base - h - 4).toFixed(1)}" text-anchor="middle" style="font:${on ? 700 : 500} ${bw >= 22 ? 11 : 9.5}px Inter,system-ui,sans-serif;fill:${on ? "var(--warn)" : "var(--ink2)"}">${c}</text>`;
+      if (bw >= 15 || (v - lo) % 5 === 0 || on) s += T(x + bw / 2, base + 14, v, { f: bw >= 22 ? 11 : 9.5, c: on ? "var(--warn)" : "var(--ink2)", w: on ? 700 : 400 }); }
+    return s + T(W / 2, H - 1, rot, { f: 10.5, c: "var(--ink2)" }); };
+
+  /* nome: "Multiplicar polinômios é contar: a soma de vários dados" · matéria: Matemática · tema: CBO03 */
+  SIM.olGerDados = (el, F) => { let k = 2, f = 6, s = 7;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("k", "dados", 1, 4, k, 80)}${sl("f", "faces", 2, 8, f, 80)}${sl("s", "soma", 1, 32, s, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x);
+    const est = () => { const um = Array(f + 1).fill(1); um[0] = 0; const coef = O.ppow(um, k), mx = Math.max(...coef), modas = []; coef.forEach((c, i) => { if (c === mx) modas.push(i); }); return { k, f, s, coef, modos: coef[s] || 0, total: Math.pow(f, k), modas }; };
+    const poe = (o) => { const lim = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+x))); if (o.k != null) k = lim(o.k, 1, 4); if (o.f != null) f = lim(o.f, 2, 8); if (o.s != null) s = +o.s; s = lim(s, k, k * f); desenha(); };
+    const desenha = () => { const e = est(), ss = q("[data-v=s]"); ss.min = String(k); ss.max = String(k * f); [["k", k], ["f", f], ["s", s]].forEach(([n, v]) => { q(`[data-v=${n}]`).value = String(v); q(`[data-r=${n}]`).textContent = v; });
+      q("[data-v=pal]").innerHTML = svg(560, 190, barras(e.coef, k, k * f, s, 560, 186, "expoente = soma dos dados; altura = coeficiente = número de modos"));
+      const fator = f === 2 ? "x + x²" : f === 3 ? "x + x² + x³" : `x + x² + … + x${SIM.mb.sup(f)}`;
+      q("[data-v=lt]").innerHTML = vis("polinômio", k === 1 ? fator : `(${fator})${SIM.mb.sup(k)}`) + vis(`coeficiente de x${SIM.mb.sup(s)}`, e.modos) + vis("soma dos coeficientes", e.total);
+      q("[data-v=st]").innerHTML = `Cada dado é o polinômio ${fator}: um termo para cada face. Multiplicar os ${k === 1 ? "" : k + " "}polinômios é escolher uma face de cada dado, e os expoentes se somam. Por isso o coeficiente de x${SIM.mb.sup(s)} é o número de modos de a soma dar ${s}: ${e.modos} de ${e.total}. ${e.modas.length === 1 ? "A soma com mais modos é " + e.modas[0] : "As somas com mais modos são " + e.modas.join(" e ")}.`; };
+    ["k", "f", "s"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    SIM.olGerDados._ult = { poe, est }; desenha(); };
+
+  /* nome: "Trocos: o coeficiente de xⁿ conta os modos de pagar n" · matéria: Matemática · tema: CBO03 */
+  SIM.olGerTroco = (el, F) => { const TODAS = [1, 2, 5, 10]; let usa = [1, 2, 5], n = 10; const N = 30;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${TODAS.map((c) => `<button class="bt peq" data-b="${c}">moeda de ${c}</button>`).join("")}</div><div class="bts" style="margin-top:8px">${sl("n", "valor n", 0, N, n, 260)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x);
+    const est = () => { const coef = O.troco(usa, N), L = O.trocoLista(usa, n); return { moedas: usa.slice(), n, coef, modos: coef[n], lista: L.out, ordem: L.ms }; };
+    const poe = (o) => { if (o.moedas) { const m = TODAS.filter((c) => o.moedas.includes(c)); if (m.length) usa = m; } if (o.n != null) n = Math.max(0, Math.min(N, Math.round(+o.n))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; TODAS.forEach((c) => q(`[data-b="${c}"]`).setAttribute("aria-pressed", usa.includes(c) ? "true" : "false"));
+      q("[data-v=pal]").innerHTML = svg(560, 190, barras(e.coef, 0, N, n, 560, 186, "expoente = valor a pagar; altura = coeficiente = número de modos"));
+      const den = usa.map((c) => `(1 − x${c === 1 ? "" : SIM.mb.sup(c)})`).join("");
+      q("[data-v=lt]").innerHTML = vis("função geradora", `1 / ${den}`) + vis(`modos de pagar ${n}`, e.modos);
+      const mostra = e.lista.slice(0, 6).map((w) => w.map((qt, i) => (qt ? `${qt} de ${e.ordem[i]}` : "")).filter(Boolean).join(" + ") || "nenhuma moeda").join("; ");
+      q("[data-v=st]").innerHTML = `Cada moeda de valor c entra com o fator 1 + x<sup>c</sup> + x<sup>2c</sup> + … = 1/(1 − x<sup>c</sup>): usar zero, uma, duas… moedas daquele valor. O coeficiente de x<sup>${n}</sup> no produto é o número de modos de pagar ${n}: <b>${e.modos}</b>.` + (e.modos ? ` ${e.modos <= 6 ? "São eles" : "Alguns deles"}: ${mostra}${e.modos > 6 ? "; …" : "."}` : ` Com essas moedas não dá para pagar ${n}.`); };
+    TODAS.forEach((c) => q(`[data-b="${c}"]`).addEventListener("click", () => { const m = usa.includes(c) ? usa.filter((x) => x !== c) : usa.concat(c); if (m.length) poe({ moedas: m }); }));
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olGerTroco._ult = { poe, est }; desenha(); };
 })();
