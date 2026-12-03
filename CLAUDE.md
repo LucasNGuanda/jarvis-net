@@ -332,6 +332,9 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - O `tlabsOL` cobra, em todo tema: 15 a 20 problemas, os três botões (Dica 1, Dica 2, Resposta e resolução), nível Máximo depois do Físico, letras do gabarito variadas, e que a resposta escrita comece pelo número do gabarito.
 - **Resposta de problema numérico é texto puro** (`resp: \`16.\``), sem `$…$`, e a resolução não começa com algarismo (o texto colado vira "21.1").
 - Tema com seção "Resumo" escrita à mão não ganha a folha de fórmulas automática (é assim no motor).
+- **Andamento (03/12/2026): 13 de 31.** Módulos DM (DM01 a DM07) e TNO (TNO01 a TNO06) completos; faltam DES01–DES04, CBO01–CBO04, GEO01–GEO04, FUN01–FUN03, PRI01–PRI03, na ordem do catálogo. Lista tema a tema no PROGRESSO.md. A regressão completa NÃO foi rodada depois destes temas (só a bateria de cada um, `thome` e `tacesso`).
+- Os laboratórios e o núcleo do módulo TNO ficam em `assets/sims/matematica/olimpiada2.js` (mesmo `SIM.ol`): `mdc`, `inv`, `linear`, `crt2`, `potmod`, `colares`, `fatores`, `phi`, `fatmod`, `ordem`, `diofLin`. Código novo entra antes do `})();` final.
+- **Figura de problema que pinta a resposta entrega a resposta** (TNO03: a grade com os primos com n em verde dava φ(n) por contagem): em problema, a grade vai sem cor. O `tmec` clica sempre na alternativa A: "Ainda não" é o esperado quando a certa é outra.
 - Bateria de um tema: script `ol.sh <COD>` no scratchpad (etiquetas, índice, tsim, tlabsOL + conferidor, tmec, tchaves, texemp três vezes, tfigtexto duas vezes, tbusca, tmaterias; termina em "BATERIA OK <COD>"). O cartão da Matemática na tela inicial conta os temas escritos: atualizar a cada tema.
 
 ## Para quem continuar daqui
