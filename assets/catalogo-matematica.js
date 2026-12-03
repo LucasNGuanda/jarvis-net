@@ -171,7 +171,7 @@ window.CATALOGO.push(
   { id:"TNO", area:"olim", letra:"TNO", cor:"--mM", nome:"Teoria dos números olímpica", desc:"Congruências, ordem, resíduos e equações diofantinas.", temas:[
     ["TNO01","Congruências avançadas",[],true],
     ["TNO02","Pequeno Teorema de Fermat",[],true],
-    ["TNO03","Teorema de Euler e função totiente",[]],
+    ["TNO03","Teorema de Euler e função totiente",[],true],
     ["TNO04","Teorema de Wilson",[]],
     ["TNO05","Ordem e raízes primitivas",[]],
     ["TNO06","Equações diofantinas",[]],

@@ -666,6 +666,49 @@ def TNO02():
         assert m == 1 or m % 4 != 3
     return r
 
+def TNO03():
+    from math import gcd, factorial
+    phi = lambda n: sum(1 for k in range(1, n + 1) if gcd(k, n) == 1)
+    def phif(n):
+        r, m, d = n, n, 2
+        while d * d <= m:
+            if m % d == 0:
+                r = r // d * (d - 1)
+                while m % d == 0: m //= d
+            d += 1
+        return r // m * (m - 1) if m > 1 else r
+    for n in range(1, 2001): assert phi(n) == phif(n)
+    r = {}
+    r[1] = phi(36); r[2] = phi(100); r[3] = pow(3, 84, 100)
+    c4 = [n for n in (12, 16, 18, 20, 24) if 2 * phi(n) == n]; assert c4 == [16] and [phi(n) for n in (12, 16, 18, 20, 24)] == [4, 8, 6, 8, 8]; r[4] = "B"
+    r[5] = sum(1 for k in range(1, 30) if gcd(k, 30) == 1); r[6] = 2 ** 50 % 15
+    assert all(phi(n) % 2 == 0 for n in range(3, 1500))
+    assert 2 ** phi(4) % 4 == 0 and phi(4) == 2 and phi(2) == 1 and phi(9) == 6; r[8] = ("conceito", "C")
+    r[9] = sum(k for k in range(1, 21) if gcd(k, 20) == 1); assert all(2 * sum(k for k in range(1, n + 1) if gcd(k, n) == 1) == n * phi(n) for n in range(2, 300))
+    assert [phi(d) for d in (1, 2, 3, 4, 6, 9, 12, 18, 36)] == [1, 1, 2, 2, 2, 6, 4, 6, 12]; r[10] = sum(phi(d) for d in range(1, 37) if 36 % d == 0)
+    r[11] = pow(7, 2026, 1000); assert phif(1000) == 400 and 7 ** 4 % 1000 == 401 and pow(7, 20, 1000) == 1 and 7 ** 6 == 117649
+    s12 = [n for n in range(1, 2001) if phif(n) == 8]; assert s12 == [15, 16, 20, 24, 30]; r[12] = len(s12)
+    for n in range(1, 200):
+        if gcd(n, 10) == 1: assert int("1" * phif(9 * n)) % n == 0
+    r[14] = pow(3, 3 ** 27, 100); assert phif(40) == 16 and pow(3, 27, 40) == 27 and 3 ** 5 % 100 == 43 and 43 * 43 % 100 == 49 and 2187 % 100 == 87
+    for a in range(2, 7):
+        for n in range(1, 9): assert phif(a ** n - 1) % n == 0
+    assert (phif(7), phif(15), phif(8)) == (6, 8, 4)
+    s16 = [n for n in range(1, 101) if 3 * phi(n) == n]; assert s16 == [6, 12, 18, 24, 36, 48, 54, 72, 96]; r[16] = len(s16)
+    # teoria, exemplos e chefão
+    for n in range(2, 301):
+        for a in range(1, n):
+            if gcd(a, n) == 1: assert pow(a, phi(n), n) == 1 % n
+            else: assert all(pow(a, k, n) != 1 for k in range(1, n + 1))
+    for m in range(1, 60):
+        for n in range(1, 60):
+            if gcd(m, n) == 1: assert phi(m * n) == phi(m) * phi(n)
+    assert phi(360) == 96 and pow(7, 2026, 100) == 49 and 7 ** 4 % 100 == 1 and all((2 ** factorial(n) - 1) % n == 0 for n in (1, 3, 5, 7, 9)) and 2 ** 6 - 1 == 63
+    assert [phi(n) for n in (2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16)] == [1, 2, 2, 4, 2, 6, 4, 6, 4, 4, 8, 8] and sorted(3 * k % 10 for k in (1, 3, 7, 9)) == [1, 3, 7, 9] and 1 * 3 * 7 * 9 == 189
+    assert all(sum(phi(d) for d in range(1, n + 1) if n % d == 0) == n for n in range(1, 400))
+    assert sum(gcd(k, 12) for k in range(1, 13)) == 40 == 12 * 1 + 6 * 1 + 4 * 2 + 3 * 2 + 2 * 2 + 1 * 4
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

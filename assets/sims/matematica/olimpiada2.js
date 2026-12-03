@@ -72,4 +72,36 @@
       q("[data-v=st]").innerHTML = `Duas filas estão na mesma classe quando uma é a outra girada (a primeira conta vai para o fim). Acima, a classe ${e.idx + 1} de ${e.classes}, com ${c.length} ${c.length === 1 ? "fila" : "filas"}. ` + (e.primo ? `Como ${n} é <b>primo</b>, só há dois tamanhos de classe: 1 (as ${a} filas de uma cor só) e ${n}. Então as outras ${e.total} − ${a} = ${e.total - a} filas se dividem em grupos de ${n}: <b>${n} divide ${a}<sup>${n}</sup> − ${a}</b>. É o pequeno teorema de Fermat, provado por contagem.` : `Como ${n} <b>não é primo</b>, aparecem classes de tamanhos intermediários (filas com um padrão que se repete), e a conta não fecha em grupos de ${n}: ${e.resto === 0 ? `aqui, por coincidência, ${a}^${n} − ${a} ainda é múltiplo de ${n}` : `${a}^${n} − ${a} = ${e.total - a} deixa resto ${e.resto} por ${n}`}.`); };
     ["n", "a"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value, idx: 2 }))); q("[data-b=prox]").addEventListener("click", () => poe({ idx: idx + 1 }));
     SIM.olColar._ult = { poe, est }; desenha(); };
+  /* ---------- TNO03: função totiente e teorema de Euler ---------- */
+  O.fatores = (n) => { const r = []; for (let d = 2; d * d <= n; d++) if (n % d === 0) { let e = 0; while (n % d === 0) { n /= d; e++; } r.push([d, e]); } if (n > 1) r.push([n, 1]); return r; };
+  O.phi = (n) => O.fatores(n).reduce((s, [p]) => (s / p) * (p - 1), n);
+
+  /* nome: "Função φ: os números de 1 a n sem fator comum com n" · matéria: Matemática · tema: TNO03 */
+  SIM.olTotiente = (el, F) => { let n = 12;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "número n", 2, 60, n, 260)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), sup = (e) => String(e).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+    const est = () => { const cop = []; for (let k = 1; k <= n; k++) if (O.mdc(k, n) === 1) cop.push(k); const fat = O.fatores(n); return { n, cop, phi: cop.length, formula: O.phi(n), fat, primos: fat.map((f) => f[0]) }; };
+    const poe = (o) => { ({ n } = { n, ...o }); n = Math.max(2, Math.min(60, Math.round(+n))); desenha(); };
+    const desenha = () => { const e = est(), porL = 15, w = 34, x0 = (560 - porL * w) / 2, linhas = Math.ceil(n / porL); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = ""; for (let k = 1; k <= n; k++) { const lin = Math.floor((k - 1) / porL), col = (k - 1) % porL, c = O.mdc(k, n) === 1; s += `<rect data-k="${k}" data-c="${c ? 1 : 0}" x="${x0 + col * w + 2}" y="${4 + lin * 34}" width="${w - 4}" height="28" rx="5" style="fill:var(--card2);stroke:${c ? "var(--ok)" : "var(--line)"};stroke-width:${c ? 2.2 : 1}"/>` + T(x0 + (col + 0.5) * w, 23 + lin * 34, k, { f: 12, w: c ? 700 : 400, c: c ? "var(--ok)" : "var(--ink2)" }); }
+      q("[data-v=pal]").innerHTML = svg(560, linhas * 34 + 6, s);
+      const ft = e.fat.map(([p, x]) => p + (x > 1 ? sup(x) : "")).join(" · "), conta = `${n}` + e.primos.map((p) => ` · ${p - 1}/${p}`).join("");
+      q("[data-v=lt]").innerHTML = vis("n", `${n} = ${ft}`) + vis("φ(n), contando", e.phi) + vis("pela fórmula", `${conta} = ${e.formula}`);
+      q("[data-v=st]").innerHTML = `Em verde, os números de 1 a ${n} que <b>não têm fator comum</b> com ${n}: são ${e.phi}, e esse número é φ(${n}). ` + (e.fat.length === 1 && e.fat[0][1] === 1 ? `Como ${n} é primo, só ele mesmo fica de fora: φ(${n}) = ${n} − 1.` : e.fat.length === 1 ? `Como ${n} é potência do primo ${e.primos[0]}, ficam de fora exatamente os múltiplos de ${e.primos[0]}: um em cada ${e.primos[0]}.` : `Ficam de fora os múltiplos de ${e.primos.join(", de ").replace(/, de ([^,]*)$/, " e de $1")}. A fórmula tira, para cada primo p que divide n, a fração 1/p do que sobrou.`); };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olTotiente._ult = { poe, est }; desenha(); };
+
+  /* nome: "Euler: as potências de a módulo n e o expoente φ(n)" · matéria: Matemática · tema: TNO03 */
+  SIM.olEuler = (el, F) => { let a = 3, n = 10;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "módulo n", 2, 40, n, 190)}${sl("a", "base a", 1, 39, a, 190)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const phi = O.phi(n), pot = Array.from({ length: phi }, (_, i) => O.potmod(a, i + 1, n)); return { a, n, phi, mdc: O.mdc(a, n), pot, ultimo: pot[phi - 1], primeiro: pot.indexOf(1) + 1 }; };
+    const poe = (o) => { ({ a, n } = { a, n, ...o }); n = Math.max(2, Math.min(40, Math.round(+n))); a = Math.max(1, Math.min(n - 1, Math.round(+a))); desenha(); };
+    const desenha = () => { const e = est(), porL = Math.min(e.phi, 20), w = Math.min(30, 540 / porL), x0 = (560 - porL * w) / 2, linhas = Math.ceil(e.phi / porL); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; q("[data-v=a]").value = String(a); q("[data-r=a]").textContent = a;
+      let s = ""; e.pot.forEach((v, i) => { const lin = Math.floor(i / porL), col = i % porL, um = v === 1, fim = i === e.phi - 1, y = 4 + lin * 62; s += T(x0 + (col + 0.5) * w, y + 12, i + 1, { f: 9.5, c: fim ? "var(--warn)" : "var(--ink2)", w: fim ? 700 : 400 }) + `<rect data-k="${i + 1}" x="${x0 + col * w + 1.5}" y="${y + 18}" width="${w - 3}" height="28" rx="5" style="fill:var(--card2);stroke:${fim ? "var(--warn)" : um ? "var(--ok)" : "var(--line)"};stroke-width:${fim || um ? 2.2 : 1}"/>` + T(x0 + (col + 0.5) * w, y + 37, v, { f: w < 26 ? 10 : 12, w: 700, c: um ? "var(--ok)" : "var(--ink)" }); });
+      q("[data-v=pal]").innerHTML = svg(560, linhas * 62, s);
+      q("[data-v=lt]").innerHTML = vis("φ(n)", e.phi) + vis("mdc(a, n)", e.mdc) + vis(`resto de ${a}^${e.phi} por ${n}`, e.ultimo);
+      q("[data-v=st]").innerHTML = `Em cima, o expoente k, de 1 até φ(${n}) = ${e.phi}; embaixo, o resto de ${a}<sup>k</sup> por ${n}. ` + (e.mdc === 1 ? `Como mdc(${a}, ${n}) = 1, o teorema de Euler garante: a última casa vale <b>1</b>.` + (e.primeiro < e.phi ? ` (O 1 apareceu antes, no expoente ${e.primeiro}, que é um divisor de ${e.phi}: φ(n) é um expoente que funciona sempre, não o menor.)` : ``) : `Aqui mdc(${a}, ${n}) = ${e.mdc}, <b>diferente de 1</b>: o teorema não se aplica, e nenhuma potência de ${a} deixa resto 1 por ${n} (toda potência tem fator comum com ${n}).`); };
+    ["a", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olEuler._ult = { poe, est }; desenha(); };
 })();
