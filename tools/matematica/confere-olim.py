@@ -884,6 +884,59 @@ def DES01():
     assert (Fr(3, 2) ** 2, Fr(5, 2) ** 4) == (Fr(9, 4), Fr(625, 16)) and [round(float(Fr(n + 1, n) ** n), 3) for n in (3, 10, 100)] == [2.37, 2.594, 2.705]
     return r
 
+def DES02():
+    import random, math
+    from fractions import Fraction as Fr
+    rnd = random.Random(20261204); perto = lambda a, b, t=2e-3: abs(a - b) < t
+    grade = lambda lo, hi, n=40000: [lo + (hi - lo) * i / n for i in range(1, n)]
+    ang = [2 * math.pi * i / 200000 for i in range(200000)]
+    r = {}
+    assert perto(max(3 * 5 * math.cos(t) + 4 * 5 * math.sin(t) for t in ang), 25) and 9 + 16 == 25; r[1] = 25
+    assert perto(min((10 - 2 * y) ** 2 + y * y for y in grade(-20, 20)), 20) and (2 + 8, 4 + 16) == (10, 20); r[2] = 20
+    assert perto(min(x * x + y * y + (6 - x - y) ** 2 for x in grade(-6, 10, 800) for y in grade(-6, 10, 800)), 12); r[3] = 12
+    assert (1 * 0 + 0 * 1) ** 2 < 1 and (2 + 2) ** 2 == 16 < 25 and (3 + 12) ** 2 == 225 == 5 * 45; r[4] = ("conceito", "D")
+    s14 = math.sqrt(14); m5 = max(s14 * (math.sin(f) * math.cos(t) + 2 * math.sin(f) * math.sin(t) + 3 * math.cos(f)) for f in grade(0, math.pi, 1500) for t in grade(0, 2 * math.pi, 1500)); assert perto(m5, 14, 1e-2) and m5 <= 14 + 1e-9; r[5] = 14
+    assert perto(min(1 / x + 4 / (1 - x) for x in grade(0, 1)), 9) and 3 + 6 == 9; r[7] = 9
+    assert all(((a + b) ** 2 <= 2 * (a * a + b * b)) for a in range(-9, 10) for b in range(-9, 10)); r[8] = ("conceito", "B")
+    assert perto(min((18 - 2 * y - 2 * z) ** 2 + y * y + z * z for y in grade(-4, 12, 1600) for z in grade(-4, 12, 1600)), 36) and (2 + 8 + 8, 4 + 16 + 16) == (18, 36); r[9] = 36
+    assert perto(max(3 * math.sqrt(x) + 4 * math.sqrt(4 - x) for x in grade(0, 4)), 10) and 3 * Fr(6, 5) + 4 * Fr(8, 5) == 10 and Fr(36, 25) + Fr(64, 25) == 4; r[11] = 10
+    assert perto(min(1 / x + 4 / y + 9 / (9 - x - y) for x in grade(0, 9, 900) for y in grade(0, 9, 900) if x + y < 9), 4) and Fr(2, 3) + Fr(4, 3) + 2 == 4 and Fr(3, 2) + 3 + Fr(9, 2) == 9; r[12] = 4
+    s18 = math.sqrt(18); assert perto(max(s18 * math.cos(t) + s18 * math.sin(t) for t in ang), 6) and 9 + 4 * Fr(9, 4) == 18; r[14] = 6
+    # P16: existe (x, y) real com x + y = 5 − z e x² + y² = 11 − z²? resolve o 2º grau em x
+    zs = []
+    for z in grade(-6, 6, 120000):
+        sm, q = 5 - z, 11 - z * z  # 2x² − 2·sm·x + sm² − q = 0
+        if 4 * sm * sm - 8 * (sm * sm - q) >= 0: zs.append(z)
+    assert perto(max(zs), 3, 1e-3) and perto(min(zs), 1 / 3, 1e-3) and (1 + 1 + 3, 1 + 1 + 9) == (5, 11); r[16] = 3
+    # demonstrações, em amostras aleatórias (semente fixa)
+    for _ in range(20000):
+        n = rnd.randint(2, 6); a = [rnd.uniform(-20, 20) for _ in range(n)]; b = [rnd.uniform(-20, 20) for _ in range(n)]
+        A = sum(x * x for x in a); B = sum(x * y for x, y in zip(a, b)); C = sum(y * y for y in b); assert B * B <= A * C * (1 + 1e-12) + 1e-9
+        k = rnd.uniform(-3, 3); bb = [k * x for x in a]; assert abs(sum(x * y for x, y in zip(a, bb)) ** 2 - A * sum(y * y for y in bb)) <= 1e-6 * (1 + A * A)
+        y = [rnd.uniform(0.05, 20) for _ in range(n)]; assert sum(p * p / q for p, q in zip(a, y)) >= sum(a) ** 2 / sum(y) - 1e-9
+        p, q, u, v = a[0], a[1], b[0], b[1]
+        assert abs((p * p + q * q) * (u * u + v * v) - (p * u + q * v) ** 2 - (p * v - q * u) ** 2) < 1e-6
+        assert math.hypot(p, q) + math.hypot(u, v) >= math.hypot(p + u, q + v) - 1e-9
+        c = rnd.uniform(-20, 20); assert (p + q + c) ** 2 <= 3 * (p * p + q * q + c * c) + 1e-9 and p * p + q * q + c * c >= p * q + q * c + c * p - 1e-9
+        x1, x2, x3 = (rnd.uniform(0.05, 20) for _ in range(3))
+        assert x1 * x1 / x2 + x2 * x2 / x3 + x3 * x3 / x1 >= x1 + x2 + x3 - 1e-9 and x1 / (x2 + 2 * x3) + x2 / (x3 + 2 * x1) + x3 / (x1 + 2 * x2) >= 1 - 1e-12
+        # chefão
+        w = [rnd.uniform(0.01, 1) for _ in range(n + 1)]; t = sum(w); w = [x / t for x in w]; m = len(w)
+        s1 = sum(w[i] ** 2 / (w[i] + w[(i + 1) % m]) for i in range(m)); s2 = sum(w[(i + 1) % m] ** 2 / (w[i] + w[(i + 1) % m]) for i in range(m))
+        assert abs(s1 - s2) < 1e-12 and s1 >= 0.5 - 1e-12
+    cyc = lambda w: sum(w[i] ** 2 / (w[i] + w[(i + 1) % len(w)]) for i in range(len(w)))
+    assert cyc([Fr(1, 3)] * 3) == Fr(1, 2) and cyc([Fr(1, 2), Fr(1, 3), Fr(1, 6)]) == Fr(203, 360) and all(cyc([Fr(1, n)] * n) == Fr(1, 2) for n in range(2, 9))
+    # texto: tabelas, exemplos, pegadinha
+    assert (17 * 13, 11 ** 2, (4 * 3 - 1 * 2) ** 2) == (221, 121, 100) and (5 * 45, 15 ** 2) == (225, 225) and (2 * 1 - 1 * 2, 5 * 5) == (0, 25)
+    assert perto(max(2 * math.sqrt(52) * math.cos(t) + 3 * math.sqrt(52) * math.sin(t) for t in ang), 26) and (16 + 36, 8 + 18, 13 * 52) == (52, 26, 676)
+    assert perto(min(4 / s + 9 / (5 - s) for s in grade(0, 5)), 5) and Fr(4, 2) + Fr(9, 3) == 5
+    assert ((2 + 2 + 2) ** 2, 3 * 12, 36, 3 * 14, 16, 3 * 26) == (36, 36, 36, 42, 16, 78)
+    e10 = lambda a, b, c: Fr(a * a, b) + Fr(b * b, c) + Fr(c * c, a); assert (e10(2, 2, 2), e10(1, 2, 4), e10(2, 1, 2)) == (6, Fr(35, 2), Fr(13, 2))
+    e15 = lambda a, b, c: Fr(a, b + 2 * c) + Fr(b, c + 2 * a) + Fr(c, a + 2 * b); assert (e15(1, 1, 1), e15(1, 2, 3), e15(4, 1, 1)) == (1, Fr(9, 8), Fr(29, 18))
+    assert 1 + 4 == 5 and Fr(9, 2) < 5 and 1 - Fr(1, 2) == Fr(1, 2) and Fr(1, 2) - 1 == Fr(-1, 2)
+    assert perto(min(15 * math.cos(t) + 20 * math.sin(t) for t in grade(0, math.pi / 2)), 15, 1e-2) and perto(max(math.cos(t) + math.sin(t) for t in ang), math.sqrt(2))
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

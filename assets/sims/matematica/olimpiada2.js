@@ -243,4 +243,40 @@
       q("[data-v=st]").innerHTML = `Os termos x e ${k}/x têm produto sempre igual a ${k}. Pela desigualdade das médias, a soma nunca fica abaixo de 2√${k} = ${dec(e.min)} (linha tracejada). ` + (Math.abs(e.a - e.b) < 0.06 ? `Agora os dois termos estão (quase) <b>iguais</b>, e a soma encosta no piso: o mínimo acontece em x = √${k} = ${dec(e.xmin)}.` : `Os termos estão diferentes (${dec(e.a)} e ${dec(e.b)}), e a soma está ${dec(e.f - e.min)} acima do piso. Mova x até os dois termos ficarem iguais.`); };
     q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value })); q("[data-v=x]").addEventListener("input", (ev) => poe({ x: ev.target.value }));
     SIM.olSomaInv._ult = { poe, est }; desenha(); };
+  /* ---------- DES02: Cauchy-Schwarz ---------- */
+  /* nome: "Cauchy-Schwarz no plano: dois vetores, o produto escalar e a sobra" · matéria: Matemática · tema: DES02 */
+  SIM.olCauchy = (el, F) => { let a = 4, b = 1, c = 2, d = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("a", "a", -6, 6, a, 100)}${sl("b", "b", -6, 6, b, 100)}${sl("c", "c", -6, 6, c, 100)}${sl("d", "d", -6, 6, d, 100)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const esq = (a * a + b * b) * (c * c + d * d), dot = a * c + b * d, det = a * d - b * c; return { a, b, c, d, esq, dot, dir: dot * dot, det, sobra: esq - dot * dot, igual: det === 0 }; };
+    const poe = (o) => { ({ a, b, c, d } = { a, b, c, d, ...o }); [a, b, c, d] = [a, b, c, d].map((x) => Math.max(-6, Math.min(6, Math.round(+x)))); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 250, u = 17, cx = W / 2, cy = H / 2, X = (x) => cx + x * u, Y = (y) => cy - y * u; ["a", "b", "c", "d"].forEach((k) => { const v = { a, b, c, d }[k]; q(`[data-v=${k}]`).value = String(v); q(`[data-r=${k}]`).textContent = String(v).replace("-", "−"); });
+      let s = ""; for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="1.1" style="fill:var(--ink2);opacity:.35"/>`;
+      s += `<line x1="${X(-7.5)}" y1="${cy}" x2="${X(7.5)}" y2="${cy}" style="stroke:var(--line)"/><line x1="${cx}" y1="${Y(-7.2)}" x2="${cx}" y2="${Y(7.2)}" style="stroke:var(--line)"/>`;
+      s += `<polygon data-par="1" points="${X(0)},${Y(0)} ${X(a)},${Y(b)} ${X(a + c)},${Y(b + d)} ${X(c)},${Y(d)}" style="fill:var(--warn);fill-opacity:.16;stroke:var(--warn);stroke-opacity:.5;stroke-dasharray:4 3"/>`;
+      const seta = (x, y, cor, nome) => `<line x1="${cx}" y1="${cy}" x2="${X(x)}" y2="${Y(y)}" style="stroke:${cor};stroke-width:2.6"/><circle cx="${X(x)}" cy="${Y(y)}" r="4.5" style="fill:${cor}"/>` + T(X(x) + (x >= 0 ? 12 : -12), Y(y) - 7, nome, { f: 12, w: 700, c: cor });
+      s += seta(a, b, "var(--mod)", "u") + seta(c, d, "var(--ok)", "v");
+      q("[data-v=pal]").innerHTML = svg(W, H, s); const m = (x) => String(x).replace("-", "−");
+      q("[data-v=lt]").innerHTML = vis("(a² + b²)(c² + d²)", e.esq) + vis("(ac + bd)²", `${m(e.dot)}² = ${e.dir}`) + vis("sobra: (ad − bc)²", `${m(e.det)}² = ${e.sobra}`);
+      q("[data-v=st]").innerHTML = `Os vetores u = (${m(a)}, ${m(b)}) e v = (${m(c)}, ${m(d)}). A identidade (a² + b²)(c² + d²) = (ac + bd)² + (ad − bc)² diz que o lado esquerdo passa do direito por um quadrado: ${e.esq} = ${e.dir} + ${e.sobra}. ` + (e.igual ? `Aqui a sobra é <b>zero</b>: os vetores estão na mesma reta (são proporcionais) e o paralelogramo amarelo achatou. É o caso de igualdade.` : `A sobra é o quadrado da área do paralelogramo amarelo (${Math.abs(e.det)}). Ela só some quando u e v ficam na mesma reta.`); };
+    ["a", "b", "c", "d"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olCauchy._ult = { poe, est }; desenha(); };
+
+  /* nome: "Reta e origem: o menor valor de x² + y² sobre ax + by = c" · matéria: Matemática · tema: DES02 */
+  SIM.olRetaOrigem = (el, F) => { let a = 3, b = 4, c = 10, t = 2.5;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("a", "a", 1, 5, a, 90)}${sl("b", "b", 1, 5, b, 90)}${sl("c", "c", 1, 10, c, 110)}<label style="font-size:13px;color:var(--ink2)">ponto <input type="range" data-v="t" min="-6" max="6" step="0.1" value="${t}" style="vertical-align:middle;width:200px"> <b data-r="t" style="color:var(--ink);display:inline-block;width:34px"></b></label></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const n2 = a * a + b * b, n = Math.sqrt(n2), px = (a * c) / n2, py = (b * c) / n2, x = px - (b / n) * t, y = py + (a / n) * t; return { a, b, c, t, x, y, q: x * x + y * y, min: (c * c) / n2, pe: [px, py], naReta: a * x + b * y }; };
+    const poe = (o) => { ({ a, b, c, t } = { a, b, c, t, ...o }); a = Math.max(1, Math.min(5, Math.round(+a))); b = Math.max(1, Math.min(5, Math.round(+b))); c = Math.max(1, Math.min(10, Math.round(+c))); t = Math.max(-6, Math.min(6, Math.round(+t * 10) / 10)); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 270, u = 14, cx = W / 2, cy = H / 2 + 20, X = (x) => cx + x * u, Y = (y) => cy - y * u, n = Math.sqrt(a * a + b * b); ["a", "b", "c"].forEach((k) => { q(`[data-v=${k}]`).value = String({ a, b, c }[k]); q(`[data-r=${k}]`).textContent = { a, b, c }[k]; }); q("[data-v=t]").value = String(t); q("[data-r=t]").textContent = dec(t, 1).replace("-", "−");
+      let s = `<line x1="${X(-12)}" y1="${cy}" x2="${X(12)}" y2="${cy}" style="stroke:var(--line)"/><line x1="${cx}" y1="${Y(-7)}" x2="${cx}" y2="${Y(10.5)}" style="stroke:var(--line)"/>`;
+      const A = [e.pe[0] - (b / n) * 9, e.pe[1] + (a / n) * 9], B = [e.pe[0] + (b / n) * 9, e.pe[1] - (a / n) * 9];
+      s += `<circle data-c="1" cx="${cx}" cy="${cy}" r="${(Math.sqrt(e.q) * u).toFixed(1)}" style="fill:none;stroke:var(--warn);stroke-width:1.3;stroke-dasharray:4 4;opacity:.8"/><line data-reta="1" x1="${X(A[0]).toFixed(1)}" y1="${Y(A[1]).toFixed(1)}" x2="${X(B[0]).toFixed(1)}" y2="${Y(B[1]).toFixed(1)}" style="stroke:var(--mod);stroke-width:2"/>`;
+      s += `<line x1="${cx}" y1="${cy}" x2="${X(e.pe[0]).toFixed(1)}" y2="${Y(e.pe[1]).toFixed(1)}" style="stroke:var(--ok);stroke-width:1.6;stroke-dasharray:3 3"/><circle cx="${X(e.pe[0]).toFixed(1)}" cy="${Y(e.pe[1]).toFixed(1)}" r="4" style="fill:var(--ok)"/>`;
+      s += `<line x1="${cx}" y1="${cy}" x2="${X(e.x).toFixed(1)}" y2="${Y(e.y).toFixed(1)}" style="stroke:var(--warn);stroke-width:2"/><circle data-p="1" cx="${X(e.x).toFixed(1)}" cy="${Y(e.y).toFixed(1)}" r="5.5" style="fill:var(--warn);stroke:var(--bg);stroke-width:1.5"/><circle cx="${cx}" cy="${cy}" r="3" style="fill:var(--ink)"/>` + T(cx - 9, cy + 14, "O", { f: 11, c: "var(--ink2)" });
+      q("[data-v=pal]").innerHTML = svg(W, H, s);
+      q("[data-v=lt]").innerHTML = vis("ponto (x, y)", `(${dec(e.x)}; ${dec(e.y)})`.replace(/-/g, "−")) + vis("x² + y²", dec(e.q, 3)) + vis("piso: c²/(a² + b²)", dec(e.min, 3));
+      q("[data-v=st]").innerHTML = `O ponto amarelo anda sobre a reta ${a}x + ${b}y = ${c}; x² + y² é o quadrado da distância dele à origem. Por Cauchy-Schwarz, (${a}² + ${b}²)(x² + y²) ≥ (${a}x + ${b}y)² = ${c * c}, logo x² + y² ≥ ${c * c}/${a * a + b * b} = ${dec(e.min, 3)}. ` + (Math.abs(t) < 0.05 ? `O ponto está no <b>pé da perpendicular</b> (verde): aqui (x, y) é proporcional a (${a}, ${b}) e o piso é atingido.` : `Agora o valor é ${dec(e.q, 3)}, acima do piso. Leve o ponto até a marca verde.`); };
+    ["a", "b", "c", "t"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olRetaOrigem._ult = { poe, est }; desenha(); };
 })();

@@ -178,7 +178,7 @@ window.CATALOGO.push(
   ] },
   { id:"DES", area:"olim", letra:"DES", cor:"--mS", nome:"Desigualdades", desc:"Médias, Cauchy–Schwarz, rearranjo e Jensen.", temas:[
     ["DES01","MA-MG-MH",[],true],
-    ["DES02","Cauchy-Schwarz",[]],
+    ["DES02","Cauchy-Schwarz",[],true],
     ["DES03","Rearranjo e Chebyshev",[]],
     ["DES04","Jensen e convexidade",[]],
   ] },
