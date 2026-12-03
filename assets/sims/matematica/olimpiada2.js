@@ -365,4 +365,48 @@
       q("[data-v=st]").innerHTML = `Os três ângulos somam 180°, então a média deles é sempre 60°. À direita: os três pontos sobre a curva do seno, a média das três alturas (amarelo) e o seno da média (verde). Como o seno é côncavo de 0° a 180°, o amarelo nunca passa do verde: a soma dos senos é no máximo 3 · sen 60° ≈ 2,5981. ` + (e.eq ? `No triângulo <b>equilátero</b> os dois coincidem: é o máximo.` : `Agora faltam ${dec(e.teto - e.soma, 4)} para o teto.`); };
     q("[data-v=A]").addEventListener("input", (ev) => poe({ A: ev.target.value })); q("[data-v=B]").addEventListener("input", (ev) => poe({ B: ev.target.value })); q("[data-b=eq]").addEventListener("click", () => poe({ A: 60, B: 60 }));
     SIM.olTriSenos._ult = { poe, est }; desenha(); };
+  /* ---------- CBO01: Bijeções ---------- */
+  O.binom = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
+  /* grade m × n (m passos para a direita, n para cima) com o caminho da palavra (letras D e C). o = { leg, u, diag } */
+  O.caminho = (m, n, pal, D, o = {}) => { const W = 560, u = o.u || Math.min(44, 300 / m, 150 / n), x0 = (W - m * u) / 2, y0 = 14, H = y0 + n * u + (o.leg ? 34 : 16), X = (x) => x0 + x * u, Y = (y) => y0 + (n - y) * u; let s = "";
+    for (let i = 0; i <= m; i++) s += `<line x1="${X(i).toFixed(1)}" y1="${Y(0).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(n).toFixed(1)}" style="stroke:var(--line2);stroke-width:1"/>`;
+    for (let j = 0; j <= n; j++) s += `<line x1="${X(0).toFixed(1)}" y1="${Y(j).toFixed(1)}" x2="${X(m).toFixed(1)}" y2="${Y(j).toFixed(1)}" style="stroke:var(--line2);stroke-width:1"/>`;
+    if (o.diag) s += `<line x1="${X(0).toFixed(1)}" y1="${Y(0).toFixed(1)}" x2="${X(Math.min(m, n)).toFixed(1)}" y2="${Y(Math.min(m, n)).toFixed(1)}" style="stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4"/>`;
+    let x = 0, y = 0, pts = `${X(0).toFixed(1)},${Y(0).toFixed(1)}`; for (const c of pal || "") { if (c === "D") x++; else y++; pts += ` ${X(x).toFixed(1)},${Y(y).toFixed(1)}`; }
+    if (pal) s += `<polyline data-cam="1" points="${pts}" style="fill:none;stroke:var(--mod);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round"/><circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5" style="fill:var(--mod)"/>`;
+    s += `<circle cx="${X(0).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="4" style="fill:var(--ink)"/><circle cx="${X(m).toFixed(1)}" cy="${Y(n).toFixed(1)}" r="4" style="fill:var(--ok)"/>`;
+    if (o.leg) s += T(W / 2, H - 10, o.leg, { f: 12, c: "var(--ink2)" });
+    return svg(W, H, s, D); };
+  /* nome: "Caminho, palavra e subconjunto: três jeitos de escrever a mesma coisa" · matéria: Matemática · tema: CBO01 */
+  SIM.olBijCaminho = (el, F) => { let m = 3, n = 2, pal = "DCD";
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("m", "passos para a direita", 1, 5, m, 90)}${sl("n", "passos para cima", 1, 4, n, 90)}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-b="D">→ direita (D)</button><button class="bt peq" data-b="C">↑ cima (C)</button><button class="bt peq" data-b="ap">apagar o último</button><button class="bt peq" data-b="li">limpar</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const conta = (c) => pal.split("").filter((x) => x === c).length;
+    const est = () => ({ m, n, pal, nD: conta("D"), nC: conta("C"), completo: pal.length === m + n, sub: pal.split("").map((c, i) => (c === "C" ? i + 1 : 0)).filter(Boolean), total: O.binom(m + n, n) });
+    const cabe = (w) => w.split("").filter((x) => x === "D").length <= m && w.split("").filter((x) => x === "C").length <= n && /^[DC]*$/.test(w);
+    const poe = (o) => { if (o.m != null) m = Math.max(1, Math.min(5, Math.round(+o.m))); if (o.n != null) n = Math.max(1, Math.min(4, Math.round(+o.n))); if (o.pal != null && cabe(o.pal)) pal = o.pal; while (!cabe(pal)) pal = pal.slice(0, -1); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=m]").value = String(m); q("[data-r=m]").textContent = m; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; q("[data-b=D]").disabled = e.nD >= m; q("[data-b=C]").disabled = e.nC >= n; q("[data-b=ap]").disabled = !pal.length;
+      q("[data-v=pal]").innerHTML = O.caminho(m, n, pal, null, { u: Math.min(46, 300 / m, 170 / n) });
+      q("[data-v=lt]").innerHTML = vis("palavra", pal || "(vazia)") + vis("posições das letras C", e.completo ? `{${e.sub.join(", ")}}` : "…") + vis(`caminhos ao todo: C(${m + n}, ${n})`, e.total);
+      q("[data-v=st]").innerHTML = e.completo ? `Caminho completo. A palavra <b>${pal}</b> tem ${m + n} letras, ${n} delas C; as posições dos C formam o subconjunto {${e.sub.join(", ")}} de {1, …, ${m + n}}. Cada caminho dá um subconjunto de ${n} posições e cada subconjunto dá um caminho: por isso os caminhos são C(${m + n}, ${n}) = ${e.total}.` : `Monte um caminho do ponto branco ao verde com os botões: faltam ${m - e.nD} passo(s) para a direita e ${n - e.nC} para cima. Cada passo é uma letra da palavra.`; };
+    q("[data-v=m]").addEventListener("input", (ev) => poe({ m: ev.target.value })); q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    q("[data-b=D]").addEventListener("click", () => poe({ pal: pal + "D" })); q("[data-b=C]").addEventListener("click", () => poe({ pal: pal + "C" })); q("[data-b=ap]").addEventListener("click", () => poe({ pal: pal.slice(0, -1) })); q("[data-b=li]").addEventListener("click", () => poe({ pal: "" }));
+    SIM.olBijCaminho._ult = { poe, est }; desenha(); };
+
+  /* nome: "Pares e ímpares: casando os subconjuntos pelo elemento 1" · matéria: Matemática · tema: CBO01 */
+  SIM.olBijParImpar = (el, F) => { let n = 4, sel = 5;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "n", 1, 5, n, 90)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const tam = (x) => { let c = 0; while (x) { c += x & 1; x >>= 1; } return c; }, nome = (x) => { const v = []; for (let i = 0; i < n; i++) if (x & (1 << i)) v.push(i + 1); return v.length ? `{${v.join(", ")}}` : "∅"; };
+    const est = () => { const pares = []; for (let x = 0; x < 1 << n; x++) if (tam(x) % 2 === 0) pares.push([x, x ^ 1]); return { n, pares, nPar: pares.length, nImpar: (1 << n) - pares.length, sel, parceiro: sel ^ 1, nomeSel: nome(sel), nomePar: nome(sel ^ 1) }; };
+    const poe = (o) => { if (o.n != null) n = Math.max(1, Math.min(5, Math.round(+o.n))); if (o.sel != null) sel = +o.sel; sel = Math.max(0, Math.min((1 << n) - 1, sel)); desenha(); };
+    const desenha = () => { const e = est(), lin = e.pares.length, cols = lin > 8 ? 2 : 1, porCol = Math.ceil(lin / cols), dy = 24, W = 560, H = 40 + porCol * dy; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = ""; for (let c = 0; c < cols; c++) { const xb = cols === 1 ? 140 : 20 + c * 275; s += T(xb + 60, 18, "tamanho par", { f: 11, c: "var(--ink2)", w: 600 }) + T(xb + 200, 18, "tamanho ímpar", { f: 11, c: "var(--ink2)", w: 600 }); }
+      e.pares.forEach(([a, b], i) => { const c = Math.floor(i / porCol), k = i % porCol, xb = cols === 1 ? 140 : 20 + c * 275, y = 42 + k * dy, at = sel === a || sel === b; const caixa = (x, v) => `<g data-s="${v}" style="cursor:pointer"><rect x="${x - 54}" y="${y - 15}" width="108" height="20" rx="6" style="fill:var(--card2);stroke:${sel === v ? "var(--warn)" : at ? "var(--ok)" : "var(--line)"};stroke-width:${at ? 2 : 1}"/>${T(x, y, nome(v), { f: 11.5, w: at ? 700 : 500 })}</g>`;
+        s += `<line x1="${xb + 114}" y1="${y - 5}" x2="${xb + 146}" y2="${y - 5}" style="stroke:${at ? "var(--ok)" : "var(--line)"};stroke-width:${at ? 2 : 1}"/>` + caixa(xb + 60, a) + caixa(xb + 200, b); });
+      q("[data-v=pal]").innerHTML = svg(W, H, s); el.querySelectorAll("g[data-s]").forEach((g) => g.addEventListener("click", () => poe({ sel: +g.dataset.s })));
+      q("[data-v=lt]").innerHTML = vis("subconjuntos de tamanho par", e.nPar) + vis("de tamanho ímpar", e.nImpar) + vis("ao todo: 2ⁿ", 1 << n);
+      q("[data-v=st]").innerHTML = `A regra do casamento: <b>se o 1 está no subconjunto, tire; se não está, ponha</b>. O tamanho muda de exatamente um, então par vira ímpar e ímpar vira par. Escolhido: ${e.nomeSel}, que casa com ${e.nomePar}; aplicar a regra de novo volta ao primeiro. Cada linha é um casal, ninguém fica sozinho: há ${e.nPar} de cada lado, metade de ${1 << n}.`; };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olBijParImpar._ult = { poe, est }; desenha(); };
 })();

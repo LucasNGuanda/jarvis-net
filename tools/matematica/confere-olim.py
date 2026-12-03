@@ -1045,6 +1045,74 @@ def DES04():
     assert perto(min(2 * u / u + 0 * u + (u + 1 / u) for u in grade(0, 5)) - 2, 2) and abs(3 * math.sqrt(3) / 2 * 2 - 2 * 2.5981) < 1e-3
     return r
 
+def CBO01():
+    from itertools import product, combinations
+    from math import comb
+    r = {}
+    def caminhos(m, n): return [w for w in product("DC", repeat=m + n) if w.count("D") == m]
+    def passa(w, px, py):
+        x = y = 0
+        for c in w:
+            if c == "D": x += 1
+            else: y += 1
+            if (x, y) == (px, py): return True
+        return False
+    r[1] = len(caminhos(4, 2)); assert r[1] == comb(6, 2)
+    subs = lambda n: [tuple(i + 1 for i in range(n) if x >> i & 1) for x in range(1 << n)]
+    r[2] = sum(1 for a in subs(6) if len(a) % 2 == 0); assert r[2] == 1 + 15 + 15 + 1
+    U = set(range(1, 6)); d2 = list(combinations(range(1, 6), 2))
+    assert len({tuple(sorted(U - set(a))) for a in d2}) == 10 and len({tuple(sorted(set(a) | {min(U - set(a))})) for a in d2}) < 10 and tuple(sorted({3, 4} | {7})) not in combinations(range(1, 6), 3); r[3] = ("conceito", "C")
+    r[4] = sum(1 for x in range(1, 9) for y in range(1, 9) if 9 - x - y >= 1); assert r[4] == comb(8, 2)
+    def comps(n): return [()] if n == 0 else [(k,) + c for k in range(1, n + 1) for c in comps(n - k)]
+    assert [len(comps(n)) for n in (3, 4, 5)] == [4, 8, 16] and sorted(comps(3)) == [(1, 1, 1), (1, 2), (2, 1), (3,)] and sorted(comps(4)) == sorted([(4,), (3, 1), (1, 3), (2, 2), (2, 1, 1), (1, 2, 1), (1, 1, 2), (1, 1, 1, 1)]); r[5] = len(comps(7))
+    r[6] = sum(1 for a in range(6) for b in range(6) if 5 - a - b >= 0); assert r[6] == comb(7, 2) and sum(1 for x in range(10) for y in range(10) if 9 - x - y >= 0) == 55
+    nd = lambda n: sum(1 for d in range(1, n + 1) if n % d == 0)
+    assert all((nd(n) % 2 == 1) == (int(n ** 0.5 + 0.5) ** 2 == n) for n in range(1, 2001)) and (nd(12), nd(16), nd(18)) == (6, 5, 6)
+    r[8] = sum(1 for n in range(1, 101) if nd(n) % 2 == 1)
+    def cruz(n):
+        dg = [(i, j) for i, j in combinations(range(n), 2) if (j - i) % n not in (1, n - 1)]
+        return sum(1 for (a, b), (c, d) in combinations(dg, 2) if len({a, b, c, d}) == 4 and (a < c < b) != (a < d < b))
+    r[9] = cruz(7); assert [cruz(n) for n in (4, 5, 6, 7, 8)] == [comb(n, 4) for n in (4, 5, 6, 7, 8)]
+    S3 = subs(3); T = lambda f: len({f(set(a)) for a in S3})
+    fz = lambda s: frozenset(s); rot = {1: 2, 2: 3, 3: 1}
+    assert [T(lambda a: fz({1, 2, 3} - a)), T(lambda a: fz(a ^ {1})), T(lambda a: fz(rot[x] for x in a)), T(lambda a: fz(a | {1})), T(lambda a: fz(a))] == [8, 8, 8, 4, 8]; r[10] = ("conceito", "D")
+    r[11] = sum(1 for x in product(range(1, 7), repeat=3) if x[0] <= x[1] <= x[2]); assert r[11] == comb(8, 3)
+    semviz = lambda c: all(b - a >= 2 for a, b in zip(c, c[1:]))
+    r[12] = sum(1 for c in combinations(range(1, 13), 4) if semviz(c)); assert r[12] == comb(9, 4) and semviz((1, 4, 6, 11)) and not semviz((2, 3, 7, 9))
+    assert all(sum(1 for c in combinations(range(1, n + 1), k) if semviz(c)) == (comb(n - k + 1, k) if n - k + 1 >= 0 else 0) for n in range(1, 11) for k in range(1, 5))
+    c44 = caminhos(4, 4); r[14] = sum(1 for w in c44 if not passa(w, 2, 2)); assert (len(c44), len(c44) - r[14]) == (70, 36) and not passa("DDDCCCDC", 2, 2)
+    r[16] = sum(1 for c in combinations(range(12), 3) if all((b - a) % 12 not in (1, 11) for a, b in combinations(c, 2))); assert r[16] == comb(8, 2) + comb(9, 3) == 28 + 84
+    # identidades e bijeções
+    for n in range(1, 11):
+        ss = subs(n); assert sum(1 for a in ss if len(a) % 2 == 0) == sum(1 for a in ss if len(a) % 2) == 2 ** (n - 1)
+        for k in range(1, n + 1): assert k * comb(n, k) == n * comb(n - 1, k - 1) and comb(n, k) == comb(n, n - k)
+        if n >= 2: assert sum(comb(i, 2) for i in range(2, n + 1)) == comb(n + 1, 3)
+    assert [sum(comb(i, 2) for i in range(2, n + 1)) for n in (2, 3, 4, 5)] == [1, 4, 10, 20]
+    # chefão: reflexão
+    def bom(w):
+        d = c = 0
+        for ch in w:
+            if ch == "D": d += 1
+            else: c += 1
+            if c > d: return False
+        return True
+    def reflete(w):
+        d = c = 0
+        for i, ch in enumerate(w):
+            if ch == "D": d += 1
+            else: c += 1
+            if c > d: return w[:i + 1] + tuple("C" if x == "D" else "D" for x in w[i + 1:])
+    for n in range(1, 8):
+        todos = caminhos(n, n); bons = [w for w in todos if bom(w)]; ruins = [w for w in todos if not bom(w)]; alvo = set(caminhos(n - 1, n + 1))
+        im = {reflete(w) for w in ruins}; assert im == alvo and len(im) == len(ruins) and all(reflete(reflete(w)) == w for w in ruins) and len(bons) == comb(2 * n, n) - comb(2 * n, n + 1)
+    assert sorted("".join(w) for w in caminhos(2, 2) if bom(w)) == ["DCDC", "DDCC"] and sorted("".join(w) for w in caminhos(3, 3) if bom(w)) == sorted(["DDDCCC", "DDCDCC", "DDCCDC", "DCDDCC", "DCDCDC"]) and comb(8, 4) - comb(8, 5) == 14 and bom(tuple("DDCDCCDC"))
+    # texto: exemplos e abertura
+    assert len(caminhos(3, 2)) == 10 and sorted("".join(w) for w in caminhos(2, 1)) == ["CDD", "DCD", "DDC"] and sum(1 for a in product(range(1, 7), repeat=3) if 7 - sum(a) >= 1) == 20
+    j = 37; partidas = 0
+    while j > 1: partidas += j // 2; j = j - j // 2
+    assert partidas == 36
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
