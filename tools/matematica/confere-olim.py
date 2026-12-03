@@ -797,6 +797,56 @@ def TNO05():
     assert pow(3, 3, 7) == 6 and pow(2, 5, 11) == 10 and (2 ** 5 - 1, 2 ** 7 - 1, 2 ** 11 - 1) == (31, 127, 2047)
     return r
 
+def TNO06():
+    from math import gcd, isqrt
+    r = {}
+    r[1] = sum(1 for x in range(1, 50) for y in range(1, 50) if 3 * x + 5 * y == 47)
+    eqs = [(4, 6, 10), (6, 9, 20), (5, 7, 1), (3, 12, 9), (2, 4, 6)]; sem = [i for i, (a, b, c) in enumerate(eqs) if not any(a * x + b * y == c for x in range(-40, 41) for y in range(-40, 41))]; assert sem == [1]; r[2] = "ABCDE"[sem[0]]
+    r[3] = next(x for x in range(1, 99) if (1 - 7 * x) % 11 == 0)
+    r[4] = sum(1 for x in range(1, 300) for y in range(1, 300) if x * y == x + y + 5)
+    r[5] = sum(1 for x in range(1, 300) for y in range(1, 300) if x * x - y * y == 15)
+    mods = [m for m in (2, 3, 5, 7) if not any((x * x - 3 * y * y - 2) % m == 0 for x in range(m) for y in range(m))]; assert mods == [3]; r[6] = {2: "A", 5: "B", 7: "C", 3: "D"}[mods[0]]
+    assert sorted({(x ** 3 + y ** 3) % 9 for x in range(9) for y in range(9)}) == [0, 1, 2, 7, 8] and [k ** 3 % 9 for k in range(9)] == [0, 1, 8, 0, 1, 8, 0, 1, 8]
+    r[8] = sum(1 for x in range(1, 3000) for y in range(1, 3000) if 6 * (x + y) == x * y)
+    r[9] = max(c for b in range(1, 500) for c in range(1, 500) if 81 + b * b == c * c)
+    pode = lambda v: any((v - 7 * b) % 4 == 0 for b in range(0, v // 7 + 1)); r[10] = max(v for v in range(1, 300) if not pode(v)); assert all(pode(v) for v in (15, 16, 18, 19, 20, 21))
+    r[11] = sum(1 for x in range(-60, 61) for y in range(-60, 61) if x * x + x * y + y * y == 7)
+    assert [(x, y, z) for x in range(-60, 61) for y in range(-60, 61) for z in range(0, 61) if x * x + y * y == 3 * z * z] == [(0, 0, 0)]
+    s13 = [(x, y) for x in range(1, 61) for y in range(1, 41) if 2 ** x + 1 == 3 ** y]; assert s13 == [(1, 1), (3, 2)]; r[13] = len(s13)
+    for a in range(1, 301):
+        for b in range(a, 301):
+            c = isqrt(a * a + b * b)
+            if c * c == a * a + b * b: assert a * b * c % 60 == 0
+    s15 = [(x, y) for y in range(1, 80) for x in range(1, 200) if x * x - 2 * y * y == 1]; assert s15[:2] == [(3, 2), (17, 12)]; r[15] = s15[1][0]
+    for x in range(-2000, 2001):
+        v = x ** 3 + 7
+        if v >= 0: assert isqrt(v) ** 2 != v
+    # chefão: todo terno primitivo com hipotenusa até 500 sai da fórmula, uma só vez
+    gerados = {}
+    for m in range(2, 40):
+        for n in range(1, m):
+            if gcd(m, n) == 1 and (m - n) % 2 == 1: gerados[(m * m - n * n, 2 * m * n, m * m + n * n)] = gerados.get((m * m - n * n, 2 * m * n, m * m + n * n), 0) + 1
+    assert all(v == 1 for v in gerados.values())
+    for a in range(1, 500):
+        for b in range(2, 500, 2):
+            c = isqrt(a * a + b * b)
+            if c * c == a * a + b * b and c <= 500 and gcd(gcd(a, b), c) == 1: assert (a, b, c) in gerados
+    # exemplos e texto
+    assert [(x, y) for x in range(1, 40) for y in range(1, 40) if 5 * x + 3 * y == 31] == [(2, 7), (5, 2)]
+    assert [(x, y) for x in range(1, 400) for y in range(1, 400) if x * y - 2 * x - 3 * y == 2] == [(4, 10), (5, 6), (7, 4), (11, 3)]
+    assert sorted({x * x % 7 for x in range(7)}) == [0, 1, 2, 4] and [x * x % 7 for x in range(7)] == [0, 1, 4, 2, 2, 4, 1]
+    assert [sorted({x * x % m for x in range(m)}) for m in (3, 4, 5, 8)] == [[0, 1], [0, 1], [0, 1, 4], [0, 1, 4]] and [sorted({x ** 3 % m for x in range(m)}) for m in (7, 9)] == [[0, 1, 6], [0, 1, 8]]
+    assert all(3 * x + 5 * y == 7 for x, y in ((4, -1), (9, -4), (14, -7), (-1, 2), (-6, 5))) and not any(4 * x + 7 * y == 17 for x in range(9) for y in range(9))
+    for a in range(1, 13):
+        for b in range(1, 13):
+            for c in range(-30, 31):
+                sols = {(x, y) for x in range(-60, 61) for y in range(-60, 61) if a * x + b * y == c}; d = gcd(a, b)
+                assert bool(sols) == (c % d == 0)
+                if sols:
+                    x0, y0 = min(sols, key=lambda t: abs(t[0])); assert sols == {(x0 + b // d * t, y0 - a // d * t) for t in range(-200, 201) if abs(x0 + b // d * t) <= 60 and abs(y0 - a // d * t) <= 60}
+    assert [2 * y * y + 1 for y in range(3, 12)] == [19, 33, 51, 73, 99, 129, 163, 201, 243] and (5 * 12 * 13, 8 * 15 * 17) == (780, 2040)
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

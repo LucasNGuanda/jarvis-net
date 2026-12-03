@@ -174,7 +174,7 @@ window.CATALOGO.push(
     ["TNO03","Teorema de Euler e função totiente",[],true],
     ["TNO04","Teorema de Wilson",[],true],
     ["TNO05","Ordem e raízes primitivas",[],true],
-    ["TNO06","Equações diofantinas",[]],
+    ["TNO06","Equações diofantinas",[],true],
   ] },
   { id:"DES", area:"olim", letra:"DES", cor:"--mS", nome:"Desigualdades", desc:"Médias, Cauchy–Schwarz, rearranjo e Jensen.", temas:[
     ["DES01","MA-MG-MH",[]],

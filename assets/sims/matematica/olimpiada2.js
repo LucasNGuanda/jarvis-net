@@ -169,4 +169,41 @@
       q("[data-v=st]").innerHTML = `Em cada casa, a ordem de a módulo ${e.p}. Toda ordem é um divisor de ${m}. Em verde, os de ordem máxima ${m}: são as <b>raízes primitivas</b> módulo ${e.p} (${e.prims.join(", ")}). São ${e.prims.length} = φ(${m}); e, para cada divisor d de ${m}, há exatamente φ(d) restos de ordem d.`; };
     q("[data-v=i]").addEventListener("input", (ev) => poe({ i: ev.target.value }));
     SIM.olPrimitivas._ult = { poe, est, PS }; desenha(); };
+  /* ---------- TNO06: equações diofantinas ---------- */
+  /* solução de ax + by = c: devolve null ou { d, x0, y0, px, py } com x = x0 + px·t, y = y0 − py·t */
+  O.diofLin = (a, b, c) => { const d = O.mdc(Math.abs(a), Math.abs(b)); if (d === 0 || c % d !== 0) return null; const px = b / d, py = a / d; for (let x = 0; x < Math.abs(px) || x === 0; x++) { if ((c - a * x) % b === 0) return { d, x0: x, y0: (c - a * x) / b, px, py }; } return null; };
+
+  /* nome: "Reta diofantina: as soluções inteiras de ax + by = c" · matéria: Matemática · tema: TNO06 */
+  SIM.olDiofLin = (el, F) => { let a = 3, b = 5, c = 7; const J = 10;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("a", "a", 1, 9, a, 120)}${sl("b", "b", 1, 9, b, 120)}${sl("c", "c", -20, 20, c, 170)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const s = O.diofLin(a, b, c), sols = []; for (let x = -J; x <= J; x++) for (let y = -J; y <= J; y++) if (a * x + b * y === c) sols.push([x, y]); return { a, b, c, d: O.mdc(a, b), tem: !!s, geral: s, sols }; };
+    const poe = (o) => { ({ a, b, c } = { a, b, c, ...o }); a = Math.max(1, Math.min(9, Math.round(+a))); b = Math.max(1, Math.min(9, Math.round(+b))); c = Math.max(-20, Math.min(20, Math.round(+c))); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 300, u = 13, cx = W / 2, cy = H / 2, X = (x) => cx + x * u, Y = (y) => cy - y * u; ["a", "b", "c"].forEach((k) => { q(`[data-v=${k}]`).value = String({ a, b, c }[k]); q(`[data-r=${k}]`).textContent = { a, b, c }[k]; });
+      let s = ""; for (let x = -J; x <= J; x++) for (let y = -J; y <= J; y++) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="1.3" style="fill:var(--ink2);opacity:.45"/>`;
+      s += `<line x1="${X(-J - 0.6)}" y1="${cy}" x2="${X(J + 0.6)}" y2="${cy}" style="stroke:var(--line);stroke-width:1.2"/><line x1="${cx}" y1="${Y(-J - 0.6)}" x2="${cx}" y2="${Y(J + 0.6)}" style="stroke:var(--line);stroke-width:1.2"/>` + T(X(J + 1.2), cy + 4, "x", { f: 11, c: "var(--ink2)" }) + T(cx, Y(J + 0.9), "y", { f: 11, c: "var(--ink2)" });
+      const yDe = (x) => (c - a * x) / b; let x1 = -J - 0.5, x2 = J + 0.5; const corta = (x) => Math.max(-J - 0.5, Math.min(J + 0.5, yDe(x)));
+      if (yDe(x1) > J + 0.5) x1 = (c - b * (J + 0.5)) / a; if (yDe(x1) < -J - 0.5) x1 = (c + b * (J + 0.5)) / a; if (yDe(x2) < -J - 0.5) x2 = (c + b * (J + 0.5)) / a; if (yDe(x2) > J + 0.5) x2 = (c - b * (J + 0.5)) / a;
+      if (x1 < x2) s += `<line data-reta="1" x1="${X(x1).toFixed(1)}" y1="${Y(corta(x1)).toFixed(1)}" x2="${X(x2).toFixed(1)}" y2="${Y(corta(x2)).toFixed(1)}" style="stroke:${e.tem ? "var(--mod)" : "var(--bad)"};stroke-width:1.8"/>`;
+      e.sols.forEach(([x, y]) => { s += `<circle data-s="${x},${y}" cx="${X(x)}" cy="${Y(y)}" r="5" style="fill:var(--ok);stroke:var(--bg);stroke-width:1.5"/>`; });
+      q("[data-v=pal]").innerHTML = svg(W, H, s); const g = e.geral, sn = (v) => (v < 0 ? `− ${-v}` : `+ ${v}`);
+      q("[data-v=lt]").innerHTML = vis("equação", `${a}x + ${b}y = ${c}`) + vis("mdc(a, b)", e.d) + vis("soluções na janela", e.sols.length);
+      q("[data-v=st]").innerHTML = e.tem ? `Como mdc(${a}, ${b}) = ${e.d} divide ${c}, a reta passa por pontos de coordenadas inteiras (em verde). Uma solução: (${g.x0}, ${g.y0}). <b>Todas:</b> x = ${g.x0} ${sn(g.px)}t, y = ${g.y0} ${sn(-g.py)}t, com t inteiro. De um ponto verde ao seguinte, anda-se ${g.px} para a direita e ${g.py} para baixo.` : `Como mdc(${a}, ${b}) = ${e.d} <b>não divide</b> ${c}, a reta não passa por <b>nenhum</b> ponto de coordenadas inteiras: o lado esquerdo é sempre múltiplo de ${e.d}, e ${c} não é.`; };
+    ["a", "b", "c"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olDiofLin._ult = { poe, est }; desenha(); };
+
+  /* nome: "Ternos pitagóricos: de m e n aos três lados" · matéria: Matemática · tema: TNO06 */
+  SIM.olTerno = (el, F) => { let m = 2, n = 1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("m", "m", 2, 9, m, 170)}${sl("n", "n", 1, 8, n, 170)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const A = m * m - n * n, B = 2 * m * n, C = m * m + n * n, g = O.mdc(O.mdc(A, B), C); return { m, n, a: A, b: B, c: C, mdc: g, primitivo: g === 1, cond: O.mdc(m, n) === 1 && (m - n) % 2 === 1 }; };
+    const poe = (o) => { ({ m, n } = { m, n, ...o }); m = Math.max(2, Math.min(9, Math.round(+m))); n = Math.max(1, Math.min(m - 1, Math.round(+n))); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 210, k = Math.min(400 / e.b, 150 / e.a), bx = e.b * k, ay = e.a * k, x0 = (W - bx) / 2, y0 = 180; q("[data-v=m]").value = String(m); q("[data-r=m]").textContent = m; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = `<polygon data-tri="1" points="${x0},${y0} ${x0 + bx},${y0} ${x0},${y0 - ay}" style="fill:var(--mod);fill-opacity:.14;stroke:var(--mod);stroke-width:2"/><rect x="${x0}" y="${y0 - 10}" width="10" height="10" style="fill:none;stroke:var(--ink2);stroke-width:1"/>`;
+      s += T(x0 + bx / 2, y0 + 16, `2mn = ${e.b}`, { f: 12, w: 700, c: "var(--ink)" }) + T(x0 - 8, y0 - ay / 2 + 4, `m² − n² = ${e.a}`, { f: 12, w: 700, c: "var(--ink)", a: "end" }) + T(x0 + bx / 2 + 10, y0 - ay / 2 - 8, `m² + n² = ${e.c}`, { f: 12, w: 700, c: "var(--ink)", a: "start" });
+      q("[data-v=pal]").innerHTML = svg(W, H, s);
+      q("[data-v=lt]").innerHTML = vis("terno", `(${e.a}, ${e.b}, ${e.c})`) + vis("conferindo", `${e.a * e.a} + ${e.b * e.b} = ${e.c * e.c}`) + vis("mdc dos três", e.mdc);
+      q("[data-v=st]").innerHTML = `Com m = ${m} e n = ${n}: (m² − n²)² + (2mn)² = (m² + n²)² é uma identidade, então o terno sempre funciona. ` + (e.primitivo ? `Aqui m e n não têm fator comum e um é par e o outro ímpar: o terno é <b>primitivo</b> (os três lados não têm fator comum).` : `Aqui o terno <b>não é primitivo</b>: os três lados são múltiplos de ${e.mdc}, porque ` + (O.mdc(m, n) > 1 ? `m e n têm o fator comum ${O.mdc(m, n)}.` : `m e n são os dois ímpares (e aí os três lados saem pares).`)); };
+    ["m", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olTerno._ult = { poe, est }; desenha(); };
 })();
