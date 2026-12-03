@@ -409,4 +409,43 @@
       q("[data-v=st]").innerHTML = `A regra do casamento: <b>se o 1 está no subconjunto, tire; se não está, ponha</b>. O tamanho muda de exatamente um, então par vira ímpar e ímpar vira par. Escolhido: ${e.nomeSel}, que casa com ${e.nomePar}; aplicar a regra de novo volta ao primeiro. Cada linha é um casal, ninguém fica sozinho: há ${e.nPar} de cada lado, metade de ${1 << n}.`; };
     q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
     SIM.olBijParImpar._ult = { poe, est }; desenha(); };
+  /* ---------- CBO02: Recorrências ---------- */
+  O.ladrilhos = (n) => (n === 0 ? [[]] : n < 0 ? [] : O.ladrilhos(n - 1).map((w) => [1].concat(w)).concat(O.ladrilhos(n - 2).map((w) => [2].concat(w))));
+  O.recLin = (p, q, a0, a1, N) => { const t = [a0, a1]; for (let i = 2; i < N; i++) t.push(p * t[i - 1] + q * t[i - 2]); return t.slice(0, N); };
+  /* faixa 1 × n ladrilhada: w = lista de 1 e 2. Devolve o trecho de SVG (sem a moldura). */
+  O.faixa = (w, x, y, u, h) => { let s = "", k = 0; w.forEach((t) => { s += `<rect x="${(x + k * u + 1).toFixed(1)}" y="${y}" width="${(t * u - 2).toFixed(1)}" height="${h}" rx="3" style="fill:${t === 1 ? "var(--mod)" : "var(--ok)"};fill-opacity:${t === 1 ? 0.75 : 0.55};stroke:var(--bg);stroke-width:.6"/>`; k += t; }); return s; };
+  /* nome: "Ladrilhar a faixa 1 × n: separar pelo primeiro ladrilho" · matéria: Matemática · tema: CBO02 */
+  SIM.olRecLadrilho = (el, F) => { let n = 5;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "comprimento n", 1, 7, n, 130)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const lista = O.ladrilhos(n), com1 = lista.filter((w) => w[0] === 1), com2 = lista.filter((w) => w[0] === 2); return { n, lista, total: lista.length, com1: com1.length, com2: com2.length, ant1: O.ladrilhos(n - 1).length, ant2: n >= 2 ? O.ladrilhos(n - 2).length : 0 }; };
+    const poe = (o) => { if (o.n != null) n = Math.max(1, Math.min(7, Math.round(+o.n))); desenha(); };
+    const desenha = () => { const e = est(), W = 560, u = 22, dy = 19, g1 = e.lista.filter((w) => w[0] === 1), g2 = e.lista.filter((w) => w[0] === 2), H = 44 + Math.max(g1.length, g2.length, 1) * dy; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = T(140, 18, `começam com quadrado: ${g1.length}`, { f: 11.5, c: "var(--ink2)", w: 600 }) + T(420, 18, `começam com dominó: ${g2.length}`, { f: 11.5, c: "var(--ink2)", w: 600 });
+      g1.forEach((w, i) => { s += `<g data-l="1">${O.faixa(w, 140 - (n * u) / 2, 30 + i * dy, u, 14)}</g>`; }); g2.forEach((w, i) => { s += `<g data-l="2">${O.faixa(w, 420 - (n * u) / 2, 30 + i * dy, u, 14)}</g>`; });
+      if (!g2.length) s += T(420, 44, "nenhum (a faixa é curta demais)", { f: 11, c: "var(--ink2)" });
+      q("[data-v=pal]").innerHTML = svg(W, H, s);
+      q("[data-v=lt]").innerHTML = vis(`faixa 1 × ${n}: total`, e.total) + vis(`faixa 1 × ${n - 1}`, e.ant1) + vis(`faixa 1 × ${n - 2 < 0 ? "…" : n - 2}`, n >= 2 ? e.ant2 : "sem");
+      q("[data-v=st]").innerHTML = `Ladrilho curto = quadrado (1 × 1); ladrilho comprido = dominó (1 × 2). Tirando o <b>primeiro</b> ladrilho de cada linha, sobra um ladrilhamento menor: à esquerda, todos os da faixa 1 × ${n - 1} (${e.ant1}); à direita, todos os da faixa 1 × ${n - 2} (${n >= 2 ? e.ant2 : 0}).` + (n >= 2 ? ` Por isso ${e.total} = ${e.ant1} + ${e.ant2}: cada termo é a soma dos dois anteriores.` : ``); };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olRecLadrilho._ult = { poe, est }; desenha(); };
+
+  /* nome: "Recorrência linear de 2ª ordem: os termos e a fórmula fechada" · matéria: Matemática · tema: CBO02 */
+  SIM.olRecLinear = (el, F) => { let p = 1, qq = 1, a0 = 1, a1 = 1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("p", "p", -4, 5, p, 90)}${sl("q", "q", -6, 6, qq, 90)}</div><div class="bts" style="margin-top:8px">${sl("a0", "a₀", -3, 5, a0, 90)}${sl("a1", "a₁", -3, 5, a1, 90)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), N = 10;
+    const est = () => { const t = O.recLin(p, qq, a0, a1, N), disc = p * p + 4 * qq; let tipo, r1 = null, r2 = null, A = null, B = null, fecha = null;
+      if (disc > 0) { tipo = "duas"; r1 = (p + Math.sqrt(disc)) / 2; r2 = (p - Math.sqrt(disc)) / 2; B = (a1 - a0 * r1) / (r2 - r1); A = a0 - B; fecha = t.map((_, i) => A * Math.pow(r1, i) + B * Math.pow(r2, i)); }
+      else if (disc === 0) { tipo = "dupla"; r1 = r2 = p / 2; A = a0; B = r1 === 0 ? 0 : a1 / r1 - a0; fecha = r1 === 0 ? null : t.map((_, i) => (A + B * i) * Math.pow(r1, i)); }
+      else tipo = "complexas";
+      return { p, q: qq, a0, a1, t, disc, tipo, r1, r2, A, B, fecha, erro: fecha ? Math.max(...fecha.map((x, i) => Math.abs(x - t[i]))) : null }; };
+    const poe = (o) => { const lim = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+x))); if (o.p != null) p = lim(o.p, -4, 5); if (o.q != null) qq = lim(o.q, -6, 6); if (o.a0 != null) a0 = lim(o.a0, -3, 5); if (o.a1 != null) a1 = lim(o.a1, -3, 5); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 96, cw = 50; [["p", p], ["q", qq], ["a0", a0], ["a1", a1]].forEach(([k, v]) => { q(`[data-v=${k}]`).value = String(v); q(`[data-r=${k}]`).textContent = mn(v); });
+      let s = T(34, 34, "n", { f: 12, c: "var(--ink2)", w: 600 }) + T(34, 68, "aₙ", { f: 12, c: "var(--ink2)", w: 600 }) + `<line x1="14" y1="45" x2="546" y2="45" style="stroke:var(--line)"/>`;
+      e.t.forEach((v, i) => { const tx = mn(v); s += T(60 + cw * i + cw / 2, 34, i, { f: 12, c: "var(--ink2)" }) + `<text data-t="${i}" x="${60 + cw * i + cw / 2}" y="68" text-anchor="middle" style="font:700 ${tx.length > 6 ? 9.5 : tx.length > 4 ? 11 : 13}px Inter,system-ui,sans-serif;fill:var(--ink)">${tx}</text>`; });
+      q("[data-v=pal]").innerHTML = svg(W, H, s); const cf = (ts) => { let o = ""; ts.forEach(([c, v]) => { if (!c) return; const m = Math.abs(c), corpo = v ? (m === 1 ? "" : m + "·") + v : String(m); o += o ? (c < 0 ? " − " : " + ") + corpo : (c < 0 ? "−" : "") + corpo; }); return o || "0"; }, d3 = (x) => dec(x, 3).replace("-", "−");
+      q("[data-v=lt]").innerHTML = vis("recorrência", `aₙ = ${cf([[p, "aₙ₋₁"], [qq, "aₙ₋₂"]])}`) + vis("equação característica", `r² = ${cf([[p, "r"], [qq, ""]])}`) + vis("raízes", e.tipo === "complexas" ? "não reais" : e.tipo === "dupla" ? d3(e.r1) + " (dupla)" : `${d3(e.r1)} e ${d3(e.r2)}`);
+      q("[data-v=st]").innerHTML = e.tipo === "duas" ? `Duas raízes reais diferentes: a fórmula fechada é aₙ = A·r₁ⁿ + B·r₂ⁿ, com A = ${d3(e.A)} e B = ${d3(e.B)} tirados de a₀ e a₁. Conferência: nos ${N} termos da tabela, a maior diferença entre a fórmula e a recorrência é ${e.erro < 1e-6 ? "menor que 0,000001" : d3(e.erro)}.` : e.tipo === "dupla" ? (e.fecha ? `Raiz dupla r = ${d3(e.r1)}: a fórmula fechada é aₙ = (A + B·n)·rⁿ, com A = ${d3(e.A)} e B = ${d3(e.B)}. Conferência nos ${N} termos: maior diferença ${e.erro < 1e-6 ? "menor que 0,000001" : d3(e.erro)}.` : `Aqui p = 0 e q = 0: todos os termos a partir de a₂ são zero.`) : `O discriminante p² + 4q = ${mn(e.disc)} é negativo: as raízes não são reais. A recorrência continua valendo (a tabela está certa), mas a fórmula fechada usa números complexos e fica fora deste laboratório.`; };
+    ["p", "q", "a0", "a1"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olRecLinear._ult = { poe, est }; desenha(); };
 })();

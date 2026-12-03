@@ -927,7 +927,7 @@ def DES02():
     cyc = lambda w: sum(w[i] ** 2 / (w[i] + w[(i + 1) % len(w)]) for i in range(len(w)))
     assert cyc([Fr(1, 3)] * 3) == Fr(1, 2) and cyc([Fr(1, 2), Fr(1, 3), Fr(1, 6)]) == Fr(203, 360) and all(cyc([Fr(1, n)] * n) == Fr(1, 2) for n in range(2, 9))
     # texto: tabelas, exemplos, pegadinha
-    assert (17 * 13, 11 ** 2, (4 * 3 - 1 * 2) ** 2) == (221, 121, 100) and (5 * 45, 15 ** 2) == (225, 225) and (2 * 1 - 1 * 2, 5 * 5) == (0, 25)
+    assert (17 * 10, (4 * 1 + 1 * 3) ** 2, (4 * 3 - 1 * 1) ** 2) == (170, 49, 121) and 170 == 49 + 121 and (5 * 45, 15 ** 2) == (225, 225) and (2 * 1 - 1 * 2, 5 * 5) == (0, 25)
     assert perto(max(2 * math.sqrt(52) * math.cos(t) + 3 * math.sqrt(52) * math.sin(t) for t in ang), 26) and (16 + 36, 8 + 18, 13 * 52) == (52, 26, 676)
     assert perto(min(4 / s + 9 / (5 - s) for s in grade(0, 5)), 5) and Fr(4, 2) + Fr(9, 3) == 5
     assert ((2 + 2 + 2) ** 2, 3 * 12, 36, 3 * 14, 16, 3 * 26) == (36, 36, 36, 42, 16, 78)
@@ -1111,6 +1111,104 @@ def CBO01():
     j = 37; partidas = 0
     while j > 1: partidas += j // 2; j = j - j // 2
     assert partidas == 36
+    return r
+
+def CBO02():
+    from itertools import product, combinations
+    from collections import deque
+    r = {}
+    def faixas(n, pecas=(1, 2)): return [()] if n == 0 else [(k,) + w for k in pecas if k <= n for w in faixas(n - k, pecas)]
+    f = [len(faixas(n)) for n in range(0, 11)]
+    assert f[1:9] == [1, 2, 3, 5, 8, 13, 21, 34] and all(f[n] == f[n - 1] + f[n - 2] for n in range(2, 11)); r[1] = f[8]
+    assert sorted("".join("Q" if k == 1 else "D" for k in w) for w in faixas(5)) == sorted("QQQQQ QQQD QQDQ QDQQ DQQQ QDD DQD DDQ".split()) and len(faixas(4)) == 5 and len(faixas(3)) == 3
+    sem11 = lambda n: sum(1 for w in product("01", repeat=n) if "11" not in "".join(w))
+    b = [sem11(n) for n in range(1, 9)]; assert b[:2] == [2, 3] and all(b[i] == b[i - 1] + b[i - 2] for i in range(2, 8)); r[2] = sem11(6)
+    def hanoi(n):
+        ini = tuple([0] * n); alvo = {tuple([1] * n), tuple([2] * n)}; d = {ini: 0}; fila = deque([ini])
+        while fila:
+            s = fila.popleft()
+            if s in alvo: return d[s]
+            topo = {}
+            for i, h in enumerate(s):
+                if h not in topo: topo[h] = i          # disco 0 é o menor
+            for h, i in topo.items():
+                for g in range(3):
+                    if g != h and (g not in topo or topo[g] > i):
+                        t = s[:i] + (g,) + s[i + 1:]
+                        if t not in d: d[t] = d[s] + 1; fila.append(t)
+    hs = [hanoi(n) for n in range(1, 8)]; assert hs == [2 ** n - 1 for n in range(1, 8)]; r[3] = hs[5]
+    a = [None, 1]
+    for n in range(2, 6): a.append(3 * a[-1] + 2)
+    assert a[1:] == [1, 5, 17, 53, 161] and all(a[n] == 2 * 3 ** (n - 1) - 1 for n in range(1, 6)); r[4] = a[5]
+    def escada(n): return 1 if n == 0 else sum(escada(n - k) for k in (1, 2) if k <= n)
+    s = [escada(n) for n in range(1, 9)]; assert s[:5] == [1, 2, 3, 5, 8] and all(s[i] == s[i - 1] + s[i - 2] for i in range(2, 8))
+    assert 2 * s[1] != s[2] and s[1] + 2 != s[2] and s[1] * s[0] != s[2] and 2 * s[0] != s[2]; r[5] = ("conceito", "A")
+    # regiões por Euler: V − A + F = 2 no plano fechado com um ponto no infinito (retas) ou direto (circunferências)
+    def reg_retas(n): V = n * (n - 1) // 2 + 1; A = n * n; return 2 - V + A          # cada reta: n − 1 pontos, n pedaços, as pontas vão ao infinito
+    assert [reg_retas(n) for n in (1, 2, 3)] == [2, 4, 7] and all(reg_retas(n) == 1 + n * (n + 1) // 2 for n in range(1, 30)) and all(reg_retas(n) == reg_retas(n - 1) + n for n in range(2, 30)); r[6] = reg_retas(7)
+    assert all(2 * (2 ** (n - 1) - 1) + 1 == 2 ** n - 1 for n in range(1, 40))
+    def cores(n): return sum(2 ** w.count(1) for w in faixas(n))
+    u = [cores(n) for n in range(1, 8)]; assert u[:5] == [2, 5, 12, 29, 70] and all(u[i] == 2 * u[i - 1] + u[i - 2] for i in range(2, 7)); r[8] = u[4]
+    semAA = lambda n: sum(1 for w in product("ABC", repeat=n) if "AA" not in "".join(w))
+    w = [semAA(n) for n in range(1, 9)]; assert w[:5] == [3, 8, 22, 60, 164] and all(w[i] == 2 * w[i - 1] + 2 * w[i - 2] for i in range(2, 8)); r[9] = w[4]
+    an = [3 * 2 ** n - 1 for n in range(0, 12)]; assert an[:4] == [2, 5, 11, 23] and all(an[n] == 2 * an[n - 1] + 1 for n in range(1, 12))
+    assert 2 * an[0] == 4 != an[1] and an[0] + 3 == an[1] and an[1] + 3 == 8 != an[2] and 2 * an[0] - 1 == 3 != an[1] and an[1] + an[0] == 7 != an[2]; r[10] = ("conceito", "D")
+    c = [2, 5]
+    for n in range(2, 12): c.append(5 * c[-1] - 6 * c[-2])
+    assert c[:7] == [2, 5, 13, 35, 97, 275, 793] and all(c[n] == 2 ** n + 3 ** n for n in range(12)); r[11] = c[6]
+    def domino(m, n):                                    # ladrilhamentos de m × n por dominós: busca casa a casa
+        livre = [[True] * n for _ in range(m)]
+        def go():
+            for j in range(n):
+                for i in range(m):
+                    if livre[i][j]:
+                        t = 0; livre[i][j] = False
+                        if i + 1 < m and livre[i + 1][j]: livre[i + 1][j] = False; t += go(); livre[i + 1][j] = True
+                        if j + 1 < n and livre[i][j + 1]: livre[i][j + 1] = False; t += go(); livre[i][j + 1] = True
+                        livre[i][j] = True; return t
+            return 1
+        return go()
+    d = [domino(2, n) for n in range(1, 11)]; assert d == [1, 2, 3, 5, 8, 13, 21, 34, 55, 89]; r[12] = d[9]
+    Fb = [0, 1, 1]
+    while len(Fb) < 45: Fb.append(Fb[-1] + Fb[-2])
+    assert all(sum(Fb[1:n + 1]) == Fb[n + 2] - 1 for n in range(1, 40)) and [sum(Fb[1:n + 1]) for n in range(1, 6)] == [1, 2, 4, 7, 12]
+    assert all(abs(((1 + 5 ** .5) / 2) ** n / 5 ** .5 - ((1 - 5 ** .5) / 2) ** n / 5 ** .5 - Fb[n]) < 1e-6 * max(1, Fb[n]) for n in range(1, 40))
+    roda = lambda n: sum(1 for x in product(range(3), repeat=n) if all(x[i] != x[(i + 1) % n] for i in range(n)))
+    cc = {n: roda(n) for n in range(3, 10)}; assert (cc[3], cc[4], cc[5]) == (6, 18, 30) and all(cc[n] == 3 * 2 ** (n - 1) - cc[n - 1] for n in range(4, 10)); r[14] = cc[6]
+    def reg_circ(n): V = n * (n - 1); A = 2 * n * (n - 1); return 2 - V + A      # n ≥ 2: cada par dá 2 pontos; cada circunferência tem 2(n − 1) arcos
+    assert [reg_circ(n) for n in (2, 3)] == [4, 8] and all(reg_circ(n) == n * n - n + 2 for n in range(2, 30)) and all(reg_circ(n) == reg_circ(n - 1) + 2 * (n - 1) for n in range(3, 30))
+    cs = [2]
+    for n in range(2, 7): cs.append(cs[-1] + 2 * (n - 1))
+    assert cs == [2, 4, 8, 14, 22, 32]; r[15] = reg_circ(6)
+    sem3 = lambda n: sum(1 for x in product("KC", repeat=n) if "KKK" not in "".join(x))
+    t = [sem3(n) for n in range(1, 11)]; assert t[:8] == [2, 4, 7, 13, 24, 44, 81, 149] and all(t[i] == t[i - 1] + t[i - 2] + t[i - 3] for i in range(3, 10)); r[16] = t[7]
+    assert "KKK" not in "KKCKKCKC" and "KKK" in "CKKKCCCK" and "11" not in "010010" and "11" not in "100101" and "11" in "011000" and "AA" not in "ABACA" and "AA" in "BAACB"
+    # exemplos
+    assert escada(5) == 8
+    e = [2, 4]
+    for n in range(2, 12): e.append(4 * e[-1] - 3 * e[-2])
+    assert e[:5] == [2, 4, 10, 28, 82] and all(e[n] == 3 ** n + 1 for n in range(12))
+    g = [0]
+    for n in range(1, 12): g.append(2 * g[-1] + 3)
+    assert g[:5] == [0, 3, 9, 21, 45] and all(g[n] == 3 * 2 ** n - 3 for n in range(12))
+    # raiz dupla: n·rⁿ cumpre a recorrência a = 2r·a' − r²·a''
+    assert all(2 * rr * (n - 1) * rr ** (n - 1) - rr * rr * (n - 2) * rr ** (n - 2) == n * rr ** n for rr in range(-4, 5) for n in range(2, 12))
+    # chefão: 3 × n contado casa a casa, e o sistema A/B
+    A3 = [domino(3, n) for n in range(0, 9)]; assert A3 == [1, 0, 3, 0, 11, 0, 41, 0, 153]
+    def domino_sem_canto(n):
+        m = 3; livre = [[True] * n for _ in range(m)]; livre[0][0] = False
+        def go():
+            for j in range(n):
+                for i in range(m):
+                    if livre[i][j]:
+                        t = 0; livre[i][j] = False
+                        if i + 1 < m and livre[i + 1][j]: livre[i + 1][j] = False; t += go(); livre[i + 1][j] = True
+                        if j + 1 < n and livre[i][j + 1]: livre[i][j + 1] = False; t += go(); livre[i][j + 1] = True
+                        livre[i][j] = True; return t
+            return 1
+        return go()
+    B3 = [None] + [domino_sem_canto(n) for n in range(1, 9)]; assert [B3[1], B3[3], B3[5], B3[7]] == [1, 4, 15, 56]
+    assert all(A3[n] == A3[n - 2] + 2 * B3[n - 1] for n in range(2, 9)) and all(B3[n] == A3[n - 1] + B3[n - 2] for n in range(3, 9))
     return r
 
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}

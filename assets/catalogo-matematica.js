@@ -184,7 +184,7 @@ window.CATALOGO.push(
   ] },
   { id:"CBO", area:"olim", letra:"CBO", cor:"--mX", nome:"Combinatória olímpica", desc:"Contagem, bijeções, grafos e jogos.", temas:[
     ["CBO01","Bijeções",[],true],
-    ["CBO02","Recorrências",[]],
+    ["CBO02","Recorrências",[],true],
     ["CBO03","Funções geradoras",[]],
     ["CBO04","Grafos",[]],
   ] },
