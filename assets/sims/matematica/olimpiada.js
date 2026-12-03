@@ -92,4 +92,44 @@
       q("[data-v=st]").innerHTML = `De 1 a ${N}: ${e.pq} ${e.pq === 1 ? "número tem" : "números têm"} P e Q, ${e.pnq} ${e.pnq === 1 ? "tem" : "têm"} P sem Q e ${e.npq} ${e.npq === 1 ? "tem" : "têm"} Q sem P. ` + (e.direta ? `Nenhum número é "${nome(p)}" sem ser "${nome(qq)}": a afirmação não tem furo neste trecho (isso é um teste, não uma demonstração). ` : `A afirmação "se n é ${nome(p)}, então n é ${nome(qq)}" é <b>falsa</b>: fura em ${lista(e.furaDireta)}. `) + (e.reciproca ? `A recíproca também passa sem furo. ` : `A recíproca fura em ${lista(e.furaRec)}. `) + `Repare: a contrapositiva sempre acompanha a afirmação (as duas são furadas pelos <b>mesmos</b> números, os vermelhos), e a inversa sempre acompanha a recíproca (os amarelos). Já afirmação e recíproca são independentes.`; };
     q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value })); el.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => poe({ p: b.dataset.p }))); el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => poe({ q: b.dataset.q })));
     SIM.olImplica._ult = { poe, est }; desenha(); };
+  /* ---------- DM02: absurdo ---------- */
+  /* para cada denominador q de 1 a Q: o inteiro p mais próximo de q·√n e a sobra d = p² − n·q² (zero só se √n = p/q) */
+  O.sobras = (n, Q) => { const r = []; for (let q = 1; q <= Q; q++) { const m = n * q * q; let a = Math.floor(Math.sqrt(m)); while ((a + 1) * (a + 1) <= m) a++; while (a * a > m) a--; /* a = parte inteira de q·√n, acertada com inteiros */ const p = 4 * m <= (2 * a + 1) * (2 * a + 1) ? a : a + 1; r.push({ q, p, d: p * p - m }); } return r; };
+  /* rede de pontos de coordenadas inteiras (0..nx, 0..ny) com um polígono por cima. pol = [[x, y], …]; o = { rot: [textos dos vértices], leg } */
+  O.rede = (nx, ny, pol, D, o = {}) => { const W = 560, c = Math.min(34, 400 / nx, 180 / ny), x0 = (W - nx * c) / 2, H = ny * c + (o.leg ? 52 : 30), X = (x) => x0 + x * c, Y = (y) => 14 + (ny - y) * c; let s = "";
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) s += `<circle cx="${X(i).toFixed(1)}" cy="${Y(j).toFixed(1)}" r="2.2" style="fill:var(--ink3)"/>`;
+    if (pol && pol.length) { s += `<polygon points="${pol.map(([x, y]) => X(x).toFixed(1) + "," + Y(y).toFixed(1)).join(" ")}" style="fill:var(--mod);fill-opacity:.18;stroke:var(--mod);stroke-width:2"/>`; pol.forEach(([x, y], i) => { s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5" style="fill:var(--mod)"/>` + (o.rot && o.rot[i] ? T(X(x) + 9, Y(y) - 7, o.rot[i], { f: 12, w: 700, a: "start" }) : ""); }); }
+    if (o.leg) s += T(W / 2, H - 10, o.leg, { f: 12, c: "var(--ink2)" });
+    return svg(W, H, s, D); };
+  O.PRIMOS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41];
+  O.fatora = (n) => { const f = []; let d = 2; while (d * d <= n) { while (n % d === 0) { f.push(d); n /= d; } d += d === 2 ? 1 : 2; } if (n > 1) f.push(n); return f; };
+
+  /* nome: "A fração que nunca chega: p² − n·q² para a raiz de n" · matéria: Matemática · tema: DM02 */
+  SIM.olRaiz = (el, F) => { let n = 2, Q = 12;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "raiz de n, com n =", 2, 30, n, 200)}${sl("Q", "denominadores de 1 até", 1, 500, Q, 220)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const v = O.sobras(n, Q), zero = v.find((x) => x.d === 0) || null, menor = v.reduce((a, b) => (Math.abs(b.d) < Math.abs(a.d) ? b : a)), perto = v.reduce((a, b) => (Math.abs(b.p / b.q - Math.sqrt(n)) < Math.abs(a.p / a.q - Math.sqrt(n)) ? b : a)); return { n, Q, zero, menor, perto, quadrado: Math.round(Math.sqrt(n)) ** 2 === n, lista: v }; };
+    const poe = (o) => { ({ n, Q } = { n, Q, ...o }); n = Math.max(2, Math.min(30, Math.round(+n))); Q = Math.max(1, Math.min(500, Math.round(+Q))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; q("[data-v=Q]").value = String(Q); q("[data-r=Q]").textContent = Q;
+      const m = e.lista.slice(0, 12), w = 42, x0 = (560 - m.length * w) / 2; let s = T(x0 - 6, 22, "q", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 48, "p", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 76, "sobra", { f: 11, a: "end", c: "var(--ink2)" });
+      m.forEach((x, i) => { s += `<rect x="${x0 + i * w + 2}" y="60" width="${w - 4}" height="24" rx="5" style="fill:${x.d === 0 ? "var(--ok)" : "var(--card2)"};fill-opacity:${x.d === 0 ? 0.6 : 1};stroke:var(--line)"/>` + T(x0 + i * w + w / 2, 22, x.q, { f: 12, c: "var(--ink2)" }) + T(x0 + i * w + w / 2, 48, x.p, { f: 12 }) + T(x0 + i * w + w / 2, 77, String(x.d).replace("-", "−"), { f: 12, w: 700, c: x.d === 0 ? "var(--ink)" : "var(--mod)" }); });
+      q("[data-v=pal]").innerHTML = svg(560, 92, s);
+      q("[data-v=lt]").innerHTML = vis("fração mais próxima", `${e.perto.p}/${e.perto.q}`) + vis("(p/q)²", ((e.perto.p / e.perto.q) ** 2).toFixed(8).replace(".", ",")) + vis("menor sobra |p² − n·q²|", Math.abs(e.menor.d)) + vis("sobra zero?", e.zero ? `sim: ${e.zero.p}/${e.zero.q}` : "nunca");
+      q("[data-v=st]").innerHTML = e.zero ? `${n} é um quadrado perfeito: a sobra p² − ${n}·q² zera logo em ${e.zero.p}/${e.zero.q}, e a raiz é o inteiro ${e.zero.p / e.zero.q}.`
+        : `Para cada denominador q de 1 a ${Q}, o site pegou o inteiro p mais próximo de q·√${n} e calculou a sobra p² − ${n}·q². Se alguma fração p/q fosse igual a √${n}, a sobra seria <b>zero</b>. Ela chega a ${Math.abs(e.menor.d)} (em ${e.menor.p}/${e.menor.q}), mas nunca a zero. A busca só cobre os denominadores testados; quem garante que a sobra não zera para <b>nenhum</b> denominador é a demonstração por absurdo.`; };
+    ["n", "Q"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olRaiz._ult = { poe, est }; desenha(); };
+
+  /* nome: "O produto dos primos mais um: sempre aparece primo novo" · matéria: Matemática · tema: DM02 */
+  SIM.olEuclides = (el, F) => { let k = 4;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("k", "usar os primeiros k primos, k =", 1, 13, k, 220)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const lista = O.PRIMOS.slice(0, k), N = lista.reduce((a, b) => a * b, 1) + 1, fat = O.fatora(N); return { k, lista, N, fat, primo: fat.length === 1, novos: fat.filter((p) => !lista.includes(p)), restos: lista.map((p) => N % p) }; };
+    const poe = (o) => { ({ k } = { k, ...o }); k = Math.max(1, Math.min(13, Math.round(+k))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=k]").value = String(k); q("[data-r=k]").textContent = k;
+      q("[data-v=pal]").innerHTML = Z.fichas(e.lista, null, { larg: 34 });
+      q("[data-v=lt]").innerHTML = vis("N = produto + 1", e.N.toLocaleString("pt-BR")) + vis("N é primo?", e.primo ? "sim" : "não") + vis("fatores primos de N", e.fat.map((p) => p.toLocaleString("pt-BR")).join(" × ")) + vis("resto de N por cada primo da lista", [...new Set(e.restos)].join(", "));
+      q("[data-v=st]").innerHTML = `N deixa resto 1 na divisão por cada primo da lista; logo nenhum deles divide N. ` + (e.primo ? `Aqui o próprio N é primo, e não está na lista.` : `Aqui N <b>não</b> é primo (cuidado: o argumento não diz que N é primo!), mas os seus fatores primos, ${e.fat.map((p) => p.toLocaleString("pt-BR")).join(" e ")}, estão todos fora da lista.`) + ` De um jeito ou de outro, apareceu primo novo: nenhuma lista finita contém todos os primos.`; };
+    q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value }));
+    SIM.olEuclides._ult = { poe, est }; desenha(); };
 })();

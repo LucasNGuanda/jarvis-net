@@ -45,6 +45,45 @@ def DM01():
     assert 8 ** 2 + 1 == 5 * 13 and 2 ** 32 + 1 == 641 * 6700417
     return r
 
+def DM02():
+    from fractions import Fraction
+    r = {}
+    r[1] = ("conceito", "B")
+    assert not any(6 * a + 9 * b == 100 for a in range(-200, 201) for b in range(-200, 201))
+    r[3] = sum(1 for n in range(1, 101) if isqrt(n) ** 2 != n)
+    # P6: a única falsa é a D (soma de dois irracionais): contraexemplo raiz de 2 e o oposto
+    r[6] = ("conceito", "D")
+    N = 2 * 3 * 5 * 7 * 11 * 13 + 1
+    r[8] = next(d for d in range(2, N) if N % d == 0); assert N == 30031 == 59 * 509 and primo(59) and primo(509)
+    assert not any(a * a - b * b == 2026 for a in range(1, 1100) for b in range(0, 1100))
+    r[11] = sum(1 for n in range(1, 101) if not any(a * a - b * b == n for a in range(0, 60) for b in range(0, 60)))
+    melhor = [999]
+    def rec(k, mn, resto, ch):
+        if k == 0:
+            if resto == 0: melhor[0] = min(melhor[0], sum(ch[-3:]))
+            return
+        for v in range(mn, resto // k + 1): rec(k - 1, v + 1, resto - v, ch + [v])
+    rec(7, 1, 100, []); r[14] = melhor[0]; assert sum([11, 12, 13, 14, 15, 16, 19]) == 100
+    # afirmações das demonstrações
+    assert not any(p * p == 6 * q * q or p * p == 3 * q * q or p * p == 2 * q * q for q in range(1, 400) for p in range(1, 1000))
+    assert not any(10 ** p == 2 ** q or 2 ** p == 3 ** q for p in range(1, 40) for q in range(1, 130))
+    assert not any(a * a == 4 * b + 3 for a in range(-200, 201) for b in range(-200, 10100))
+    assert not any(a * p * p + b * p * q + c * q * q == 0 for a in (1, 3, -5, 7) for b in (1, -3, 5, 9) for c in (1, 3, -7, -1) for p in range(-40, 41) for q in range(1, 41) if gcd(p, q) == 1)
+    # triângulo equilátero na rede: nenhum com vértices em 0..7
+    pts = [(x, y) for x in range(8) for y in range(8)]
+    d2 = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+    assert not any(d2(a, b) == d2(a, c) == d2(b, c) for a, b, c in combinations(pts, 3))
+    # descida da raiz de 2 e a tabela do chefão
+    assert (2 * 12 - 17, 17 - 12) == (7, 5) and (2 * 5 - 7, 7 - 5) == (3, 2)
+    assert all((n * n + n + 41) % 41 == 0 for n in (41, 82, 123)) and [n * n + n + 41 for n in (41, 82, 123)] == [1763, 6847, 15293]
+    # primos 4k + 3: 4·(produto) − 1 tem sempre um fator primo 4k + 3 fora da lista
+    for lista in ([3], [3, 7], [3, 7, 11], [3, 7, 11, 19]):
+        pr = 1
+        for x in lista: pr *= x
+        n = 4 * pr - 1; fs = [d for d in range(2, n + 1) if n % d == 0 and primo(d)]
+        assert any(f % 4 == 3 and f not in lista for f in fs)
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
