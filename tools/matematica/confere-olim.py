@@ -1535,6 +1535,135 @@ def GEO01():
     a = (3.5, 5.0); o, h, i = circ(a, b, c), orto(a, b, c), inc(a, b, c); assert abs(o[0] - 3.5) < 1e-9 and abs(h[0] - 3.5) < 1e-9 and abs(i[0] - 3.5) < 1e-9
     return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
 
+def GEO02():
+    """Tudo por coordenadas: círculos e retas montados com pontos e medidos."""
+    import random
+    from math import hypot, sqrt, cos, sin, pi, acos, radians
+    r = {}
+    sub = lambda p, q: (p[0] - q[0], p[1] - q[1])
+    d = lambda p, q: hypot(p[0] - q[0], p[1] - q[1])
+    dot = lambda u, v: u[0] * v[0] + u[1] * v[1]
+    cr = lambda u, v: u[0] * v[1] - u[1] * v[0]
+    em = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    pot = lambda p, c, rr: d(p, c) ** 2 - rr * rr
+    perto = lambda x, y, e=1e-6: abs(x - y) <= e * max(1, abs(x), abs(y))
+    def corta(p, th, c, rr):   # reta por p na direção th: distâncias (com sinal) aos dois cortes
+        e = (cos(th), sin(th)); w = sub(p, c); b = dot(w, e); cc = dot(w, w) - rr * rr; dl = b * b - cc
+        if dl < 0: return None
+        return (-b - sqrt(dl), -b + sqrt(dl))
+    def direcao(p, c, rr, alvo, lado):   # direção em que o pedaço "lado" (0: |t1|, 1: |t2|) mede alvo, por bisseção
+        f = lambda th: abs(corta(p, th, c, rr)[lado]) - alvo
+        base = __import__("math").atan2(c[1] - p[1], c[0] - p[0]); lo, hi = base, base + pi / 2
+        if corta(p, hi, c, rr) is None:   # ponto exterior: até a tangente
+            hi = base + __import__("math").asin(rr / d(p, c)) - 1e-12
+        assert f(lo) * f(hi) <= 0, (f(lo), f(hi))
+        for _ in range(200):
+            m = (lo + hi) / 2
+            if f(lo) * f(m) <= 0: hi = m
+            else: lo = m
+        return (lo + hi) / 2
+    def circ(a, b, c):
+        D = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])); n = lambda p: p[0] ** 2 + p[1] ** 2
+        return ((n(a) * (b[1] - c[1]) + n(b) * (c[1] - a[1]) + n(c) * (a[1] - b[1])) / D, (n(a) * (c[0] - b[0]) + n(b) * (a[0] - c[0]) + n(c) * (b[0] - a[0])) / D)
+    def pe(p, a, b):
+        u = sub(b, a); t = dot(sub(p, a), u) / dot(u, u); return em(a, b, t)
+    def inter(a, b, c, e):
+        u, v = sub(b, a), sub(e, c); t = cr(sub(c, a), v) / cr(u, v); return em(a, b, t)
+    def inc(a, b, c):
+        x, y, z = d(b, c), d(c, a), d(a, b); s = x + y + z
+        return ((x * a[0] + y * b[0] + z * c[0]) / s, (x * a[1] + y * b[1] + z * c[1]) / s)
+    O0 = (0.0, 0.0)
+
+    # P1: círculo de raio 5,5 e P a 2,5 do centro (potência −24): cordas com PA = 3 e PC = 4
+    Pp = (2.5, 0.0); assert perto(pot(Pp, O0, 5.5), -24)
+    t = corta(Pp, direcao(Pp, O0, 5.5, 3, 0), O0, 5.5); assert perto(min(abs(t[0]), abs(t[1])), 3) and perto(max(abs(t[0]), abs(t[1])), 8)
+    t = corta(Pp, direcao(Pp, O0, 5.5, 4, 0), O0, 5.5); assert perto(min(abs(t[0]), abs(t[1])), 4); r[1] = max(abs(t[0]), abs(t[1]))
+    # P2: PA = 4, PB = 9: círculo de raio 2,5... potência 36 com secante pelo centro: d − r = 4, d + r = 9
+    Pp = (6.5, 0.0); t = corta(Pp, pi, O0, 2.5); assert perto(t[0], 4) and perto(t[1], 9); r[2] = sqrt(pot(Pp, O0, 2.5))
+    # tangente medida de verdade: ponto de tangência T com OT perpendicular a PT
+    a = acos(2.5 / 6.5); T = (2.5 * cos(a), 2.5 * sin(a)); assert abs(dot(T, sub(Pp, T))) < 1e-9 and perto(d(Pp, T), r[2])
+    # P3
+    Pp = (13.0, 0.0); a = acos(5 / 13); T = (5 * cos(a), 5 * sin(a)); assert abs(dot(T, sub(Pp, T))) < 1e-9; r[3] = d(Pp, T)
+    # P4: menor corda por P (varredura de direções)
+    Pp = (3.0, 0.0); cs = []
+    for k in range(0, 18001):
+        t = corta(Pp, pi * k / 18000, O0, 5); cs.append(t[1] - t[0])
+    r[4] = min(cs); assert perto(max(cs), 10)
+    # P5
+    Pp = (5.0, 0.0); t = corta(Pp, direcao(Pp, O0, 7, 3, 0), O0, 7); assert perto(abs(t[0]), 3); r[5] = t[1] - t[0]
+    r[6] = ("conceito", "C")
+    # P7: ponto do segmento dos centros com potências iguais, por bisseção
+    f = lambda x: pot((x, 0), O0, 7) - pot((x, 0), (8.0, 0.0), 5); lo, hi = 0.0, 8.0
+    for _ in range(100):
+        m = (lo + hi) / 2
+        if f(lo) * f(m) <= 0: hi = m
+        else: lo = m
+    r[7] = lo
+    # P8: PT = 6, AB = 5: círculo de raio 2,5, P a 6,5 (potência 36); a secante pelo centro tem AB = 5
+    Pp = (6.5, 0.0); t = corta(Pp, pi, O0, 2.5); assert perto(t[1] - t[0], 5) and perto(sqrt(pot(Pp, O0, 2.5)), 6); r[8] = t[0]
+    assert [x for x in range(1, 40) if x * (x + 5) == 36] == [4]
+    # P9: triângulo retângulo de hipotenusa 13, pé da altura a 4 de B
+    B, C = (0.0, 0.0), (13.0, 0.0); A = (4.0, sqrt(4 * 9)); assert abs(dot(sub(B, A), sub(C, A))) < 1e-9; r[9] = A[1]
+    # P10: círculo por B, C, D e o segundo corte com AC
+    A, B = (0.0, 0.0), (6.0, 0.0); C = (8 * cos(radians(55)), 8 * sin(radians(55))); Dd = (4.0, 0.0); cc = circ(B, C, Dd); rr = d(cc, B)
+    th = radians(55); t = corta(A, th, cc, rr); assert perto(max(t), 8); r[10] = min(t)
+    for ang in (35, 80, 110):
+        C = (8 * cos(radians(ang)), 8 * sin(radians(ang))); cc = circ(B, C, Dd); t = corta(A, radians(ang), cc, d(cc, B)); assert perto(min(t), 3)
+    # P11: relação de Euler em triângulos sorteados; depois a conta
+    rnd = random.Random(7); n = 0
+    while n < 300:
+        a, b, c = [(rnd.uniform(-5, 5), rnd.uniform(-5, 5)) for _ in range(3)]
+        ar = abs(cr(sub(b, a), sub(c, a))) / 2
+        if ar < 3: continue
+        n += 1; o = circ(a, b, c); i = inc(a, b, c); Rr = d(o, a); rin = 2 * ar / (d(a, b) + d(b, c) + d(c, a))
+        assert perto(d(o, i) ** 2, Rr * Rr - 2 * Rr * rin, 1e-7) and Rr >= 2 * rin - 1e-9
+        # passos da demonstração: IM = MB e IA · IM = 2Rr
+        u = sub(i, a); k = -2 * dot(sub(a, o), u) / dot(u, u); Mm = (a[0] + u[0] * k, a[1] + u[1] * k); assert perto(d(i, a) * d(i, Mm), 2 * Rr * rin, 1e-7)
+        # P16 e chefão, nos acutângulos
+        la, lb, lc = d(b, c), d(c, a), d(a, b); m = sorted([la, lb, lc])
+        if m[2] ** 2 < m[0] ** 2 + m[1] ** 2 - 1e-3:
+            Df, Ef, Ff = pe(a, b, c), pe(b, c, a), pe(c, a, b); h = inter(a, Df, b, Ef)
+            assert perto(d(h, a) * d(h, Df), d(h, b) * d(h, Ef), 1e-7) and perto(d(h, b) * d(h, Ef), d(h, c) * d(h, Ff), 1e-7)
+            Dx, Ex = em(a, b, rnd.uniform(.1, .9)), em(a, c, rnd.uniform(.1, .9))
+            p1 = pot(h, em(b, Ex, .5), d(b, Ex) / 2); p2 = pot(h, em(c, Dx, .5), d(c, Dx) / 2); assert perto(p1, p2, 1e-7) and perto(p1, -d(h, b) * d(h, Ef), 1e-7)
+    r[11] = sqrt(8 * 8 - 2 * 8 * 3)
+    # P13 (e P12): tangente comum externa construída; ponto médio no eixo radical
+    for (r1, r2, dc) in ((2.0, 7.0, 13.0), (1.5, 2.5, 3.0), (2.4, 2.0, 3.4)):
+        C1, C2 = (0.0, 0.0), (dc, 0.0); b = acos((r1 - r2) / dc); nn = (cos(b), sin(b)); S_ = (r1 * nn[0], r1 * nn[1]); T_ = (dc + r2 * nn[0], r2 * nn[1])
+        assert abs(dot(sub(T_, S_), nn)) < 1e-9; Mm = em(S_, T_, .5); assert perto(pot(Mm, C1, r1), pot(Mm, C2, r2)) and perto(pot(Mm, C1, r1), d(Mm, S_) ** 2)
+        x = (dc * dc + r1 * r1 - r2 * r2) / (2 * dc); assert perto(Mm[0], x)
+        if (r1, r2, dc) == (2.0, 7.0, 13.0): assert perto(d(S_, T_), 12); r[13] = pot(Mm, C1, r1)
+    # P15: centro radical por sistema linear e conferência nas três potências
+    cs = [((0.0, 0.0), 2.0), ((6.0, 0.0), 4.0), ((0.0, 8.0), 6.0)]
+    def centro(cs):
+        (c1, r1), (c2, r2), (c3, r3) = cs
+        a1, b1, k1 = 2 * (c2[0] - c1[0]), 2 * (c2[1] - c1[1]), dot(c2, c2) - dot(c1, c1) - r2 * r2 + r1 * r1
+        a2, b2, k2 = 2 * (c3[0] - c1[0]), 2 * (c3[1] - c1[1]), dot(c3, c3) - dot(c1, c1) - r3 * r3 + r1 * r1
+        D = a1 * b2 - a2 * b1; return ((k1 * b2 - k2 * b1) / D, (a1 * k2 - a2 * k1) / D)
+    Zc = centro(cs); assert perto(Zc[0], 2) and perto(Zc[1], 2); ps = [pot(Zc, c, rr) for c, rr in cs]; assert all(perto(p, 4) for p in ps); r[15] = sqrt(ps[0])
+    # eixo radical e centro radical em círculos sorteados (P6, P14, teoria)
+    n = 0
+    while n < 300:
+        c1, c2, c3 = [(rnd.uniform(-4, 4), rnd.uniform(-4, 4)) for _ in range(3)]; r1, r2, r3 = [rnd.uniform(.5, 3) for _ in range(3)]
+        if d(c1, c2) < .5 or abs(cr(sub(c2, c1), sub(c3, c1))) < 1: continue
+        n += 1; dc = d(c1, c2); x = (dc * dc + r1 * r1 - r2 * r2) / (2 * dc); e = ((c2[0] - c1[0]) / dc, (c2[1] - c1[1]) / dc); Mm = (c1[0] + e[0] * x, c1[1] + e[1] * x); pp = (-e[1], e[0])
+        for s in (-3, -1, 0, 2, 5):
+            X = (Mm[0] + pp[0] * s, Mm[1] + pp[1] * s); assert perto(pot(X, c1, r1), pot(X, c2, r2), 1e-7)
+            Y = (X[0] + e[0] * .3, X[1] + e[1] * .3); assert abs(pot(Y, c1, r1) - pot(Y, c2, r2)) > 1e-3
+        if abs(r1 - r2) < dc < r1 + r2:   # cortes: potência zero nos dois, sobre o eixo
+            hh = sqrt(r1 * r1 - x * x); A_ = (Mm[0] + pp[0] * hh, Mm[1] + pp[1] * hh); assert abs(pot(A_, c1, r1)) < 1e-7 and abs(pot(A_, c2, r2)) < 1e-7
+        Zc = centro([(c1, r1), (c2, r2), (c3, r3)]); ps = [pot(Zc, c1, r1), pot(Zc, c2, r2), pot(Zc, c3, r3)]; assert perto(ps[0], ps[1], 1e-6) and perto(ps[1], ps[2], 1e-6)
+    # potência constante nas secantes, dentro e fora
+    for Pp in ((7.0, 0.0), (2.0, 1.0), (-6.0, 3.0)):
+        ref = pot(Pp, O0, 5)
+        for k in range(0, 360, 7):
+            t = corta(Pp, radians(k), O0, 5)
+            if t: assert perto(t[0] * t[1], ref, 1e-7)
+    # exemplos
+    assert perto(sqrt(3 * 12), 6); assert perto(pot((3.0, 4.0), O0, 3), 16) and perto(pot((3.0, 4.0), (8.0, 0.0), 5), 16); assert 2 * 12 == 3 * 8 and 2 * 12 != 3 * 7
+    assert perto(pot((1.0, 2.0), O0, 1), pot((1.0, 2.0), (6.0, 0.0), 5)); t = corta((7.0, 0.0), __import__("math").atan2(3, -3), O0, 5); assert perto(t[0], 3 * sqrt(2)) and perto(t[1], 4 * sqrt(2))
+    return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

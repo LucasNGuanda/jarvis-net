@@ -190,7 +190,7 @@ window.CATALOGO.push(
   ] },
   { id:"GEO", area:"olim", letra:"GEO", cor:"--mN", nome:"Geometria olímpica", desc:"Ângulos, potência de ponto, homotetia e inversão.", temas:[
     ["GEO01","Pontos notáveis e retas especiais",[],true],
-    ["GEO02","Potência de ponto e eixo radical",[]],
+    ["GEO02","Potência de ponto e eixo radical",[],true],
     ["GEO03","Inversão",[]],
     ["GEO04","Projetiva básica",[]],
   ] },

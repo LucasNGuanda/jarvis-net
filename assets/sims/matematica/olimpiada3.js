@@ -41,4 +41,48 @@
       leitor: (P) => { const e = est(P); return e.ok ? vis("raio do circuncírculo", dec(e.R)) + vis("raio do círculo dos 9 pontos", dec(e.raio)) + vis("GH / OG", e.OG < 0.02 ? "—" : dec(e.GH / e.OG)) : vis("triângulo", "achatado demais"); },
       status: (P) => { const e = est(P); return e.ok ? `Laranja: pontos médios dos lados. Vermelho: pés das alturas. Verde: pontos médios de AH, BH e CH. Os nove estão no mesmo círculo, de centro N (ponto médio de OH) e raio igual à metade do raio do circuncírculo (tracejado); o maior desvio medido agora é ${e.desvio < 1e-9 ? "menor que 0,000000001" : dec(e.desvio, 6)}. Na reta azul, O, G e H ficam alinhados, com GH igual ao dobro de OG.` + (e.OG < 0.02 ? ` (Triângulo quase equilátero: O, G e H quase coincidem.)` : ``) : `Triângulo achatado demais para desenhar os pontos. Afaste os vértices.`; } });
     SIM.olNovePontos._ult = { poe: pa.poe, est }; };
+  /* ---------- GEO02: potência de ponto e eixo radical ---------- */
+  O.pot = (P, C, r) => { const d = G.dist(P, C); return d * d - r * r; };
+  /* reta PQ contra o círculo (C, r): os dois pontos de corte, o mais perto de P primeiro; null se a reta não corta */
+  O.secante = (P, Q, C, r) => { const u = G.sub(Q, P), n = Math.hypot(u[0], u[1]); if (n < 1e-9) return null; const e = [u[0] / n, u[1] / n], w = G.sub(P, C), b = G.pint(w, e), c = G.pint(w, w) - r * r, dl = b * b - c; if (dl < 0) return null;
+    const t1 = -b - Math.sqrt(dl), t2 = -b + Math.sqrt(dl), X = G.soma(P, G.esc(e, t1)), Y = G.soma(P, G.esc(e, t2)), [Aa, Bb] = Math.abs(t1) <= Math.abs(t2) ? [X, Y] : [Y, X]; return { A: Aa, B: Bb, PA: G.dist(P, Aa), PB: G.dist(P, Bb), prod: Math.abs(t1 * t2), tangente: dl < 1e-9 }; };
+  /* eixo radical de dois círculos: ponto M na reta dos centros e direção perpendicular; null se concêntricos */
+  O.eixoRad = (C1, r1, C2, r2) => { const d = G.dist(C1, C2); if (d < 1e-9) return null; const x = (d * d + r1 * r1 - r2 * r2) / (2 * d), e = G.esc(G.sub(C2, C1), 1 / d), M = G.soma(C1, G.esc(e, x)), dir = [-e[1], e[0]];
+    const tipo = d > r1 + r2 + 1e-9 ? "exteriores" : Math.abs(d - r1 - r2) <= 1e-9 ? "tangentes por fora" : d > Math.abs(r1 - r2) + 1e-9 ? "secantes" : Math.abs(d - Math.abs(r1 - r2)) <= 1e-9 ? "tangentes por dentro" : "um dentro do outro";
+    const h2 = r1 * r1 - x * x, corte = tipo === "secantes" ? [G.soma(M, G.esc(dir, Math.sqrt(h2))), G.soma(M, G.esc(dir, -Math.sqrt(h2)))] : null; return { M, dir, x, d, tipo, corte }; };
+
+  /* nome: "Eixo radical: onde as potências empatam" · matéria: Matemática · tema: GEO02 */
+  SIM.olEixoRadical = (el, F) => { const st = { r1: 1.8, r2: 1.2 };
+    function est(P) { P = P || pa.P; const e = O.eixoRad(P.O1, st.r1, P.O2, st.r2), p1 = O.pot(P.X, P.O1, st.r1), p2 = O.pot(P.X, P.O2, st.r2); return { O1: P.O1.slice(), O2: P.O2.slice(), X: P.X.slice(), r1: st.r1, r2: st.r2, p1, p2, dif: p1 - p2, eixo: e, noEixo: Math.abs(p1 - p2) < 0.05, t1: p1 > 0 ? Math.sqrt(p1) : null, t2: p2 > 0 ? Math.sqrt(p2) : null }; }
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 370, pts: { O1: [3.4, 3.4], O2: [6.6, 3.9], X: [5.6, 5.9] },
+      limita: (k, pos, P) => (k === "O1" && G.dist(pos, P.O2) < 0.3 ? P.O1 : k === "O2" && G.dist(pos, P.O1) < 0.3 ? P.O2 : pos),
+      ctrls: `<div class="ctrls"><div><div class="bts"><button class="bt peq" data-b="r1m">raio 1 −</button><button class="bt peq" data-b="r1p">raio 1 +</button><button class="bt peq" data-b="r2m">raio 2 −</button><button class="bt peq" data-b="r2p">raio 2 +</button><button class="bt peq" data-b="proj">levar X ao eixo</button></div></div></div>`,
+      cena: (P) => { const e = est(P), segs = [], pts = []; if (e.eixo) { segs.push([G.soma(e.eixo.M, G.esc(e.eixo.dir, -14)), G.soma(e.eixo.M, G.esc(e.eixo.dir, 14)), { cor: VM, larg: 2 }], [P.O1, P.O2, { cor: "var(--ink3)", larg: 1, trac: true }]); if (e.eixo.corte) e.eixo.corte.forEach((Z) => pts.push([Z, "", { r: 3.5, cor: VM }])); }
+        const tg = (Cc, rr, cor) => { const d = G.dist(P.X, Cc); if (d <= rr + 1e-6) return; const a = Math.atan2(P.X[1] - Cc[1], P.X[0] - Cc[0]), b = Math.acos(rr / d), Tt = [Cc[0] + rr * Math.cos(a + b), Cc[1] + rr * Math.sin(a + b)]; segs.push([P.X, Tt, { cor, larg: 1.5 }]); pts.push([Tt, "", { r: 3, cor }]); }; tg(P.O1, st.r1, AZ); tg(P.O2, st.r2, "var(--warn)");
+        return { circs: [[P.O1, st.r1, { cor: AZ, op: 0.1, larg: 2 }], [P.O2, st.r2, { cor: "var(--warn)", op: 0.1, larg: 2 }]], segs, pts }; },
+      posRot: (k) => (k === "X" ? [14, -12] : [0, 17]),
+      leitor: (P) => { const e = est(P); return vis("potência no círculo 1", dec(e.p1)) + vis("potência no círculo 2", dec(e.p2)) + vis("diferença", dec(e.dif)) + vis("círculos", e.eixo ? e.eixo.tipo : "concêntricos"); },
+      status: (P) => { const e = est(P); return (e.noEixo ? `X está no eixo radical (reta vermelha): as duas potências empatam` + (e.t1 != null && e.t2 != null ? `, e as tangentes de X aos dois círculos têm o mesmo comprimento (${dec(e.t1)}).` : `.`) : `X está fora do eixo radical: as potências são diferentes. Arraste X até a reta vermelha, ou use o botão.`) + ` O eixo é perpendicular à reta dos centros` + (e.eixo && e.eixo.corte ? ` e, como os círculos se cortam, passa pelos dois pontos de corte.` : `.`); } });
+    const muda = (k, dv) => { st[k] = Math.max(0.6, Math.min(3, Math.round((st[k] + dv) * 10) / 10)); pa.redesenha(); };
+    [["r1m", "r1", -0.2], ["r1p", "r1", 0.2], ["r2m", "r2", -0.2], ["r2p", "r2", 0.2]].forEach(([b, k, dv]) => el.querySelector(`[data-b=${b}]`).addEventListener("click", () => muda(k, dv)));
+    const dentro = (Q) => Q[0] >= 0.2 && Q[0] <= 9.8 && Q[1] >= 0.2 && Q[1] <= 6.8, noEixo = (Q, e) => G.soma(e.eixo.M, G.esc(e.eixo.dir, G.pint(G.sub(Q, e.eixo.M), e.eixo.dir)));
+    /* leva X ao ponto do eixo mais próximo; se ele cair fora da janela, ao ponto do eixo mais próximo do meio da janela */
+    const proj = () => { const e = est(); if (!e.eixo) return; let Q = noEixo(pa.P.X, e); if (!dentro(Q)) Q = noEixo([5, 3.5], e); if (!dentro(Q)) return; pa.P.X = Q; pa.redesenha(); }; el.querySelector("[data-b=proj]").addEventListener("click", proj);
+    SIM.olEixoRadical._ult = { poe: (o) => { if (o.r1 != null) st.r1 = o.r1; if (o.r2 != null) st.r2 = o.r2; ["O1", "O2", "X"].forEach((k) => { if (o[k]) pa.P[k] = o[k].slice(); }); pa.redesenha(); }, est, proj }; };
+  /* centro radical de três círculos [[C, r], …]: encontro de dois eixos; null se os centros estão alinhados */
+  O.centroRad = (cs) => { const e12 = O.eixoRad(cs[0][0], cs[0][1], cs[1][0], cs[1][1]), e13 = O.eixoRad(cs[0][0], cs[0][1], cs[2][0], cs[2][1]), e23 = O.eixoRad(cs[1][0], cs[1][1], cs[2][0], cs[2][1]); if (!e12 || !e13 || !e23) return null;
+    const Z = G.inter(e12.M, G.soma(e12.M, e12.dir), e13.M, G.soma(e13.M, e13.dir)); if (!Z || Math.abs(G.vet(e12.dir, e13.dir)) < 1e-3) return { eixos: [e12, e13, e23], Z: null }; const pots = cs.map(([C, r]) => O.pot(Z, C, r)); return { eixos: [e12, e13, e23], Z, pots, pot: pots[0], tang: pots[0] > 0 ? Math.sqrt(pots[0]) : null }; };
+
+  /* nome: "Centro radical: três círculos, três eixos, um ponto" · matéria: Matemática · tema: GEO02 */
+  SIM.olCentroRadical = (el, F) => { const rs = [1.7, 1.3, 1.5], cores = [AZ, "var(--warn)", VD], ks = ["O1", "O2", "O3"];
+    function est(P) { P = P || pa.P; const cs = ks.map((k, i) => [P[k], rs[i]]), c = O.centroRad(cs); return Object.assign({ O1: P.O1.slice(), O2: P.O2.slice(), O3: P.O3.slice(), rs: rs.slice(), ok: !!(c && c.Z) }, c || {}); }
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 380, pts: { O1: [3.3, 4.6], O2: [6.8, 4.9], O3: [5.2, 2.2] },
+      limita: (k, pos, P) => (ks.some((q) => q !== k && G.dist(pos, P[q]) < 0.4) ? P[k] : pos),
+      cena: (P) => { const e = est(P), segs = [], pts = []; (e.eixos || []).forEach((x, i) => segs.push([G.soma(x.M, G.esc(x.dir, -14)), G.soma(x.M, G.esc(x.dir, 14)), { cor: VM, larg: 1.6, trac: i === 2 }]));
+        if (e.ok) { pts.push([e.Z, "Z", { pos: [13, -11], r: 5, cor: VM }]); if (e.tang != null) ks.forEach((k, i) => { const Cc = P[k], d = G.dist(e.Z, Cc), a = Math.atan2(e.Z[1] - Cc[1], e.Z[0] - Cc[0]), b = Math.acos(rs[i] / d), Tt = [Cc[0] + rs[i] * Math.cos(a + b), Cc[1] + rs[i] * Math.sin(a + b)]; segs.push([e.Z, Tt, { cor: cores[i], larg: 1.4 }]); pts.push([Tt, "", { r: 3, cor: cores[i] }]); }); }
+        return { circs: ks.map((k, i) => [P[k], rs[i], { cor: cores[i], op: 0.1, larg: 2 }]), segs, pts }; },
+      posRot: () => [0, 17],
+      leitor: (P) => { const e = est(P); return e.ok ? e.pots.map((x, i) => vis("potência de Z no círculo " + (i + 1), dec(x, 3))).join("") + vis("tangente de Z", e.tang != null ? dec(e.tang) : "—") : vis("centros", "alinhados"); },
+      status: (P) => { const e = est(P); return e.ok ? `As três retas vermelhas são os eixos radicais dos círculos tomados dois a dois (a tracejada é a do par 2 e 3). Elas passam pelo mesmo ponto Z, o centro radical: a potência de Z é a mesma nos três círculos.` + (e.tang != null ? ` Z está fora dos três, e as tangentes de Z a eles têm o mesmo comprimento.` : ` Z está dentro dos círculos: a potência é negativa e não há tangente.`) + ` Arraste os centros.` : `Centros alinhados (ou quase): os três eixos são paralelos e não há centro radical. Tire um centro da reta.`; } });
+    SIM.olCentroRadical._ult = { poe: (o) => { ks.forEach((k) => { if (o[k]) pa.P[k] = o[k].slice(); }); pa.redesenha(); }, est }; };
 })();
