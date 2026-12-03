@@ -177,4 +177,38 @@
         : n > e.maior ? `${n} é uma das ${a} bases da indução (${e.bases.join(", ")}): confere-se na mão, ${n} = ${e.x} × ${a} + ${e.y} × ${b}. A partir delas, somando selos de ${a}, chega-se a todo valor maior.` : `${n} pode ser formado (${e.x} × ${a} + ${e.y} × ${b}), mas está abaixo do maior impossível, ${e.maior}: nessa região os valores possíveis e impossíveis se misturam, e a indução ainda não começou.`; };
     q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value })); el.querySelectorAll("[data-s]").forEach((x) => x.addEventListener("click", () => { const [u, v] = x.dataset.s.split(",").map(Number); poe({ a: u, b: v }); }));
     SIM.olSelos._ult = { poe, est }; desenha(); };
+  /* ---------- DM04: contagem dupla ---------- */
+  /* tabela L × C de zeros e uns sorteada (semente fixa → mesma tabela) */
+  O.tabela01 = (L, C, dens, sem) => { const g = Z.gera(sem * 7919 + L * 31 + C), m = []; for (let i = 0; i < L; i++) { m.push([]); for (let j = 0; j < C; j++) m[i].push(g() * 100 < dens ? 1 : 0); } return m; };
+  /* m apertos de mão sorteados entre n pessoas: lista de pares [i, j], sem repetir */
+  O.apertos = (n, m, sem) => { const g = Z.gera(sem * 104729 + n), ps = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) ps.push([i, j]); for (let k = ps.length - 1; k > 0; k--) { const r = Math.floor(g() * (k + 1)); [ps[k], ps[r]] = [ps[r], ps[k]]; } return ps.slice(0, Math.max(0, Math.min(m, ps.length))); };
+
+  /* nome: "Alunos e clubes: somar por linhas ou por colunas" · matéria: Matemática · tema: DM04 */
+  SIM.olIncid = (el, F) => { let L = 5, C = 6, dens = 45, sem = 1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("L", "alunos", 2, 8, L, 110)}${sl("C", "clubes", 2, 10, C, 110)}${sl("dens", "chance de marca (%)", 10, 90, dens, 120)}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-b="novo">sortear outra tabela</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const m = O.tabela01(L, C, dens, sem), somaL = m.map((l) => l.reduce((a, b) => a + b, 0)), somaC = Array.from({ length: C }, (_, j) => m.reduce((a, l) => a + l[j], 0)); return { L, C, dens, sem, mat: m, somaL, somaC, totalL: somaL.reduce((a, b) => a + b, 0), totalC: somaC.reduce((a, b) => a + b, 0) }; };
+    const poe = (o) => { ({ L, C, dens, sem } = { L, C, dens, sem, ...o }); L = Math.max(2, Math.min(8, Math.round(+L))); C = Math.max(2, Math.min(10, Math.round(+C))); dens = Math.max(10, Math.min(90, Math.round(+dens))); sem = Math.max(1, Math.round(+sem) || 1); desenha(); };
+    const desenha = () => { const e = est(), c = 30, x0 = (560 - (C + 1) * c) / 2 + 20, y0 = 26; [["L", L], ["C", C], ["dens", dens]].forEach(([k, v]) => { q(`[data-v=${k}]`).value = String(v); q(`[data-r=${k}]`).textContent = v; });
+      let s = ""; for (let j = 0; j < C; j++) s += T(x0 + (j + 0.5) * c, 16, "C" + (j + 1), { f: 10.5, c: "var(--ink2)" });
+      for (let i = 0; i < L; i++) { s += T(x0 - 8, y0 + (i + 0.5) * c + 4, "A" + (i + 1), { f: 10.5, c: "var(--ink2)", a: "end" }); for (let j = 0; j < C; j++) s += `<rect x="${x0 + j * c}" y="${y0 + i * c}" width="${c}" height="${c}" style="fill:var(--card2);stroke:var(--line2)"/>` + (e.mat[i][j] ? `<circle data-m="1" cx="${x0 + (j + 0.5) * c}" cy="${y0 + (i + 0.5) * c}" r="7" style="fill:var(--mod)"/>` : ""); s += T(x0 + C * c + 18, y0 + (i + 0.5) * c + 4.5, e.somaL[i], { f: 13, w: 700, c: "var(--ok)" }); }
+      for (let j = 0; j < C; j++) s += T(x0 + (j + 0.5) * c, y0 + L * c + 19, e.somaC[j], { f: 13, w: 700, c: "var(--warn)" });
+      q("[data-v=pal]").innerHTML = svg(560, y0 + L * c + 30, s);
+      q("[data-v=lt]").innerHTML = vis("soma das linhas (por aluno)", e.somaL.join(" + ") + " = " + e.totalL) + vis("soma das colunas (por clube)", e.somaC.join(" + ") + " = " + e.totalC);
+      q("[data-v=st]").innerHTML = `Cada bolinha é uma inscrição: um par (aluno, clube). Contando <b>por aluno</b> (verde, à direita) dá ${e.totalL}; contando <b>por clube</b> (amarelo, embaixo) dá ${e.totalC}. Tem de dar o mesmo, porque é a mesma coleção de bolinhas contada em duas ordens. Toda contagem dupla é isto: achar a "tabela" escondida no problema e somá-la dos dois jeitos.`; };
+    ["L", "C", "dens"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value }))); q("[data-b=novo]").addEventListener("click", () => poe({ sem: sem + 1 }));
+    SIM.olIncid._ult = { poe, est, semente: (n) => poe({ sem: n }) }; desenha(); };
+
+  /* nome: "Apertos de mão: a soma dos graus é o dobro dos apertos" · matéria: Matemática · tema: DM04 */
+  SIM.olApertos = (el, F) => { let n = 7, m = 9, sem = 1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "pessoas", 3, 12, n, 130)}${sl("m", "apertos de mão", 0, 66, m, 180)}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-b="novo">sortear outros apertos</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const max = (n * (n - 1)) / 2, mm = Math.min(m, max), ar = O.apertos(n, mm, sem), graus = Array(n).fill(0); ar.forEach(([i, j]) => { graus[i]++; graus[j]++; }); return { n, m: mm, sem, arestas: ar, graus, soma: graus.reduce((a, b) => a + b, 0), impares: graus.filter((g) => g % 2).length }; };
+    const poe = (o) => { ({ n, m, sem } = { n, m, sem, ...o }); n = Math.max(3, Math.min(12, Math.round(+n))); m = Math.max(0, Math.min((n * (n - 1)) / 2, Math.round(+m))); sem = Math.max(1, Math.round(+sem) || 1); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; const sm = q("[data-v=m]"); sm.max = (n * (n - 1)) / 2; sm.value = String(e.m); q("[data-r=m]").textContent = e.m;
+      q("[data-v=pal]").innerHTML = O.grafo(O.roda(n, (k) => e.graus[k]).map((v, k) => v.concat([e.graus[k] % 2 ? "var(--warn)" : "var(--card2)"])), e.arestas, null, { h: 250, r: 14, leg: "o número em cada pessoa é quantas mãos ela apertou; em amarelo, as de número ímpar" });
+      q("[data-v=lt]").innerHTML = vis("apertos", e.m) + vis("soma dos números das pessoas", e.graus.join(" + ") + " = " + e.soma) + vis("pessoas com número ímpar", e.impares);
+      q("[data-v=st]").innerHTML = `Cada aperto de mão é contado duas vezes na soma, uma por cada pessoa que participa dele: por isso a soma (${e.soma}) é o dobro do número de apertos (${e.m}). Uma soma par não pode ter uma quantidade ímpar de parcelas ímpares: há ${e.impares} ${e.impares === 1 ? "pessoa" : "pessoas"} com número ímpar, e esse número é sempre <b>par</b>. Sorteie de novo e tente achar uma festa em que ele seja ímpar.`; };
+    ["n", "m"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value }))); q("[data-b=novo]").addEventListener("click", () => poe({ sem: sem + 1 }));
+    SIM.olApertos._ult = { poe, est, semente: (k) => poe({ sem: k }) }; desenha(); };
 })();

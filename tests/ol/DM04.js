@@ -1,0 +1,15 @@
+// DM04: a tabela de incidências e os apertos de mão.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olIncid._ult, ruins = []; let n = 0, difer = 0, ant = '';
+    for (let L = 2; L <= 8; L += 2) for (let C = 2; C <= 10; C += 4) for (const dens of [10, 45, 90]) for (let sem = 1; sem <= 6; sem++) { u.poe({ L, C, dens, sem }); const e = u.est(); n++; let tot = 0; e.mat.forEach((l) => l.forEach((v) => { tot += v; })); const bol = document.querySelectorAll('#lab-incid [data-m]').length;
+      if (e.totalL !== tot || e.totalC !== tot || bol !== tot || e.somaL.length !== L || e.somaC.length !== C) ruins.push([L, C, dens, sem].join(',')); const ch = JSON.stringify(e.mat); if (ch !== ant) difer++; ant = ch; }
+    u.semente(3); const a = JSON.stringify(u.est().mat); u.semente(4); u.semente(3); const b = JSON.stringify(u.est().mat); document.querySelector('#lab-incid [data-b=novo]').click(); const c = u.est().sem;
+    return { ruins, n, difer, igual: a === b, c }; });
+  ok(r.ruins.length === 0 && r.igual && r.c === 4 && r.difer > r.n * 0.8, `laboratório da tabela: em ${r.n} tabelas sorteadas (tamanhos, chances e sementes) a soma por linhas, a soma por colunas, o total contado casa a casa e o número de bolinhas desenhadas são iguais; a mesma semente dá a mesma tabela; o botão sorteia outra` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 4).join('; ') : ''));
+  const a = await p.evaluate(() => { const u = SIM.olApertos._ult, ruins = []; let n0 = 0, impTotal = 0;
+    for (let n = 3; n <= 12; n++) for (const m of [0, 1, 2, 5, 9, 14, 66]) for (let sem = 1; sem <= 8; sem++) { u.poe({ n, m, sem }); const e = u.est(); n0++; const max = n * (n - 1) / 2, mm = Math.min(m, max), g = Array(n).fill(0), vistos = new Set(); e.arestas.forEach(([i, j]) => { g[i]++; g[j]++; vistos.add(Math.min(i, j) + '-' + Math.max(i, j)); if (i === j) ruins.push('laço'); });
+      if (e.arestas.length !== mm || vistos.size !== mm || g.join() !== e.graus.join() || e.soma !== 2 * mm || e.impares % 2 !== 0 || e.impares !== g.filter((x) => x % 2).length) ruins.push([n, m, sem].join(',')); impTotal += e.impares;
+      const linhas = document.querySelectorAll('#lab-apertos svg line').length, bolas = document.querySelectorAll('#lab-apertos svg circle').length; if (linhas !== mm || bolas !== n) ruins.push('desenho ' + [n, m, sem].join(',')); }
+    u.poe({ n: 7, m: 9, sem: 1 }); const st = document.querySelector('#lab-apertos .status').textContent; u.poe({ n: 99, m: 999 }); const l = u.est(); return { ruins, n0, impTotal, st, l: l.n + '|' + l.m }; });
+  ok(a.ruins.length === 0 && a.impTotal > 100 && /dobro/.test(a.st) && a.l === '12|66', `laboratório dos apertos: em ${a.n0} festas sorteadas os apertos não se repetem, os graus mostrados são os contados à parte, a soma é o dobro do número de apertos e o número de pessoas de grau ímpar é sempre par (houve festas com ímpares: o teste não passa por falta de caso); o desenho tem uma linha por aperto` + (a.ruins.length ? ' → ' + a.ruins.slice(0, 4).join('; ') : ''));
+};

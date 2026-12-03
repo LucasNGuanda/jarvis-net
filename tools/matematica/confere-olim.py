@@ -169,6 +169,69 @@ def DM03():
         assert tem_caminho(6, vai)
     return r
 
+def DM04():
+    import random
+    from math import comb, factorial
+    r = {}
+    r[1] = 12 * 5 // 2
+    # existe mesmo uma festa de 12 com 5 apertos cada (roda: vizinhos a distância 1, 2 e o oposto)
+    ar = {tuple(sorted((i, (i + d) % 12))) for i in range(12) for d in (1, 2, 6)}; g = [sum(1 for a in ar if i in a) for i in range(12)]; assert g == [5] * 12 and len(ar) == r[1]
+    # P2: 9 pessoas com 3 apertos cada: busca exaustiva nos grafos de 9 vértices é cara; basta a paridade, conferida aqui em todos os grafos de 5 vértices (soma dos graus = 2·arestas)
+    pares5 = list(combinations(range(5), 2))
+    for bits in product([0, 1], repeat=10):
+        gr = [0] * 5
+        for (a, b), t in zip(pares5, bits):
+            if t: gr[a] += 1; gr[b] += 1
+        assert sum(gr) == 2 * sum(bits) and sum(1 for x in gr if x % 2) % 2 == 0
+    assert (9 * 3) % 2 == 1; r[2] = ("conceito", "C")
+    r[3] = 5 * 21 // 7
+    # P4: icosaedro pelos vértices (0, ±1, ±phi) e permutações cíclicas: 12 vértices, arestas = pares à menor distância
+    phi = (1 + 5 ** 0.5) / 2; vs = []
+    for a in (-1, 1):
+        for b in (-phi, phi): vs += [(0, a, b), (a, b, 0), (b, 0, a)]
+    d = lambda u, v: sum((x - y) ** 2 for x, y in zip(u, v)); mn = min(d(u, v) for u, v in combinations(vs, 2))
+    ares = [(i, j) for i, j in combinations(range(12), 2) if abs(d(vs[i], vs[j]) - mn) < 1e-9]
+    faces = [t for t in combinations(range(12), 3) if all((a, b) in ares for a, b in combinations(t, 2))]
+    assert len(faces) == 20; r[4] = len(ares)
+    r[5] = sum(1 for i, j in combinations(range(12), 2) if (j - i) % 12 not in (1, 11))
+    assert [sum(1 for i, j in combinations(range(n), 2) if (j - i) % n not in (1, n - 1)) for n in (4, 5, 6)] == [2, 5, 9]
+    r[6] = 8 * 15 // 3
+    assert all(k * comb(n, k) == n * comb(n - 1, k - 1) for n in range(1, 30) for k in range(1, n + 1))
+    r[8] = (comb(10, 2) - 7) * 3 + 7 * 2
+    r[9] = sum(100 * a + 10 * b + c for a, b, c in permutations([1, 2, 3, 4, 5], 3)); assert len(list(permutations(range(5), 3))) == 60
+    # P11: busca exaustiva de um sistema de triplas em 7 pontos com cada par uma vez
+    trip = list(combinations(range(7), 3)); achados = []
+    def busca(i, usados, escolhidas):
+        if len(usados) == 21: achados.append(list(escolhidas)); return
+        if i == len(trip) or achados: return
+        ps = set(combinations(trip[i], 2))
+        if not (ps & usados): busca(i + 1, usados | ps, escolhidas + [trip[i]])
+        busca(i + 1, usados, escolhidas)
+    busca(0, set(), []); assert achados; r[11] = len(achados[0])
+    fano = [(1, 2, 4), (2, 3, 5), (3, 4, 6), (4, 5, 7), (5, 6, 1), (6, 7, 2), (7, 1, 3)]
+    assert sorted(tuple(sorted(p)) for t in fano for p in combinations(t, 2)) == sorted(combinations(range(1, 8), 2))
+    assert all(sum(k * comb(n, k) for k in range(1, n + 1)) == n * 2 ** (n - 1) for n in range(1, 30))
+    r[13] = sum(1 for A in range(64) for B in range(64) if A & B == A); assert r[13] == sum(comb(6, k) * 2 ** k for k in range(7))
+    assert all(sum(k * factorial(k) for k in range(1, n + 1)) == factorial(n + 1) - 1 for n in range(1, 20))
+    # torneios: soma v² = soma d²; triplas cíclicas = C(n,3) − soma C(v,2); máximo 14 com 7
+    rnd = random.Random(11); mx = 0
+    def ciclicas(n, v):
+        return sum(1 for a, b, c in combinations(range(n), 3) if (v[a][b] and v[b][c] and v[c][a]) or (v[b][a] and v[c][b] and v[a][c]))
+    for t in range(1500):
+        n = 7 if t % 2 else rnd.randint(3, 8); v = [[False] * n for _ in range(n)]
+        for a, b in combinations(range(n), 2):
+            if rnd.random() < 0.5: v[a][b] = True
+            else: v[b][a] = True
+        vi = [sum(l) for l in v]; di = [n - 1 - x for x in vi]
+        assert sum(x * x for x in vi) == sum(x * x for x in di)
+        c = ciclicas(n, v); assert c == comb(n, 3) - sum(comb(x, 2) for x in vi)
+        if n == 7: mx = max(mx, c)
+    v = [[(j - i) % 7 in (1, 2, 3) for j in range(7)] for i in range(7)]
+    assert ciclicas(7, v) == 14 and mx <= 14
+    # exemplos
+    assert sum([3, 3, 2, 2, 2]) // 2 == 6 and all(sum(range(1, n)) == comb(n, 2) for n in range(2, 60)) and comb(6, 2) % 6 != 0 and comb(7, 2) // 7 == 3
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
