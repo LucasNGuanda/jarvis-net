@@ -421,6 +421,157 @@ def DM06():
     return r
 
 
+def DM07():
+    import random
+    from math import comb, gcd
+    from functools import lru_cache
+    rnd = random.Random(7); r = {}
+    # P1: busca em largura nos 2^7 estados dos copos
+    vis = {0}; fr = [0]
+    while fr:
+        x = fr.pop()
+        for a, b in combinations(range(7), 2):
+            y = x ^ (1 << a) ^ (1 << b)
+            if y not in vis: vis.add(y); fr.append(y)
+    assert 127 not in vis and all(bin(x).count("1") % 2 == 0 for x in vis); r[1] = "C"
+    fins = set()
+    for _ in range(300):
+        v = list(range(1, 21))
+        while len(v) > 1:
+            rnd.shuffle(v); a = v.pop(); b = v.pop(); v.append(a + b - 1)
+        fins.add(v[0])
+    assert len(fins) == 1; r[2] = fins.pop()
+    def fim3(v):
+        if len(v) == 1: return {v[0]}
+        out = set()
+        for i, j in combinations(range(len(v)), 2):
+            out |= fim3(tuple(x for k, x in enumerate(v) if k not in (i, j)) + (v[i] * v[j] + v[i] + v[j],))
+        return out
+    f3 = fim3((1, 2, 3, 4)); assert len(f3) == 1; r[3] = f3.pop()
+    r[4] = ("conceito", "E")
+    # cavalo: todo salto troca a cor
+    assert all((i + j) % 2 != (i + a + j + b) % 2 for i in range(8) for j in range(8) for a, b in ((1, 2), (2, 1), (-1, 2), (2, -1))) and (0 + 0) % 2 == (7 + 7) % 2
+    ops = [2021, 2024, 2025, 2026, 2027]; ok5 = [x for x in ops if x % 3 == 1]; assert ok5 == [2026] and 1 + 3 * 675 == 2026; r[5] = "ABCDE"[ops.index(2026)]
+    # P6: emparelhamento máximo no tabuleiro sem (0,0) e (7,7)
+    def empar(n, fora):
+        cel = [(i, j) for i in range(n) for j in range(n) if (i, j) not in fora]; par = {}
+        def tenta(c, visto):
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (c[0] + d[0], c[1] + d[1])
+                if v in fora or not (0 <= v[0] < n and 0 <= v[1] < n) or v in visto: continue
+                visto.add(v)
+                if v not in par or tenta(par[v], visto): par[v] = c; return True
+            return False
+        return sum(1 for c in cel if (c[0] + c[1]) % 2 == 0 and tenta(c, set()))
+    r[6] = empar(8, {(0, 0), (7, 7)}); assert empar(8, {(0, 0), (0, 7)}) == 31 and empar(4, {(0, 0), (3, 3)}) == 6 and empar(2, {(0, 0), (1, 1)}) == 0
+    # P7: paridade
+    assert sum(range(1, 7)) % 2 == 1
+    r[8] = 30 - 1
+    @lru_cache(None)
+    def vals(n):
+        if n == 1: return frozenset([0])
+        return frozenset(a * (n - a) + x + y for a in range(1, n // 2 + 1) for x in vals(a) for y in vals(n - a))
+    assert all(vals(n) == frozenset([comb(n, 2)]) for n in range(1, 13)); r[9] = next(iter(vals(10)))
+    tr = [(4, 6, 12), (3, 5, 12), (0, 5, 12), (1, 8, 10), (2, 2, 12)]; q = [sum(x * x for x in t) for t in tr]; assert q.count(169) == 1 and 3 * 3 + 4 * 4 + 12 * 12 == 169
+    assert abs(0.6 * 4 - 0.8 * 3) < 1e-12 and abs(0.8 * 4 + 0.6 * 3 - 5) < 1e-12
+    for _ in range(1000):
+        a, b = rnd.uniform(-9, 9), rnd.uniform(-9, 9); assert abs((0.6 * a - 0.8 * b) ** 2 + (0.8 * a + 0.6 * b) ** 2 - a * a - b * b) < 1e-9
+    r[10] = "ABCDE"[q.index(169)]
+    mk = [sum(1 << (i * 4 + j) for j in range(4)) for i in range(4)] + [sum(1 << (i * 4 + j) for i in range(4)) for j in range(4)]
+    vis = {0}; fr = [0]
+    while fr:
+        x = fr.pop()
+        for m in mk:
+            if x ^ m not in vis: vis.add(x ^ m); fr.append(x ^ m)
+    r[11] = len(vis)
+    # P12: busca limitada no hexágono (valores até 6): nunca todos iguais; e o invariante vale 2
+    ini = (1, 0, 1, 0, 0, 0); vis = {ini}; fr = [ini]
+    while fr:
+        x = fr.pop()
+        for k in range(6):
+            y = list(x); y[k] += 1; y[(k + 1) % 6] += 1; y = tuple(y)
+            if max(y) <= 6 and y not in vis: vis.add(y); fr.append(y)
+    assert all(len(set(x)) > 1 and x[0] - x[1] + x[2] - x[3] + x[4] - x[5] == 2 for x in vis) and len(vis) > 1000
+    # P13: busca em largura nas 720 ordens
+    ini = (6, 5, 4, 3, 2, 1); dist = {ini: 0}; fr = [ini]
+    while fr:
+        nv = []
+        for x in fr:
+            for k in range(5):
+                y = list(x); y[k], y[k + 1] = y[k + 1], y[k]; y = tuple(y)
+                if y not in dist: dist[y] = dist[x] + 1; nv.append(y)
+        fr = nv
+    r[13] = dist[(1, 2, 3, 4, 5, 6)]; assert len(dist) == 720
+    # P14: mdc e mmc
+    for _ in range(3000):
+        v = [rnd.randint(1, 60) for _ in range(rnd.randint(2, 6))]; prod0 = 1
+        for x in v: prod0 *= x
+        passos = 0
+        while True:
+            ps = [(i, j) for i, j in combinations(range(len(v)), 2) if v[i] % v[j] and v[j] % v[i]]
+            if not ps: break
+            i, j = rnd.choice(ps); s0 = sum(v); g = gcd(v[i], v[j]); v[i], v[j] = g, v[i] * v[j] // g; assert sum(v) > s0; passos += 1; assert passos < 500
+        pr = 1
+        for x in v: pr *= x
+        assert pr == prod0
+    assert (gcd(6, 10), 60 // gcd(6, 10), gcd(2, 15), 2 + 30 + 15, 1 + 30 + 30) == (2, 30, 1, 47, 61)
+    # P15: peças 1 x 4 no 6 x 6
+    pcs = []
+    for i in range(6):
+        for j in range(3):
+            pcs.append(sum(1 << (i * 6 + j + k) for k in range(4))); pcs.append(sum(1 << ((j + k) * 6 + i) for k in range(4)))
+    @lru_cache(None)
+    def f(occ, cell):
+        while cell < 36 and occ >> cell & 1: cell += 1
+        if cell >= 36: return 0
+        b = f(occ | 1 << cell, cell + 1)
+        for pc in pcs:
+            if pc & -pc == 1 << cell and not pc & occ: b = max(b, 1 + f(occ | pc, cell + 1))
+        return b
+    r[15] = f(0, 0)
+    corb = lambda c: (c // 6 // 2 + c % 6 // 2) % 2
+    assert all(sum(corb(c) for c in range(36) if pc >> c & 1) == 2 for pc in pcs) and sum(corb(c) for c in range(36)) == 16
+    cata = [(0, 0, "h"), (1, 0, "h"), (0, 4, "v"), (0, 5, "v"), (4, 2, "h"), (5, 2, "h"), (2, 0, "v"), (2, 1, "v")]; cob = []
+    for i, j, t in cata: cob += [(i, j + k) if t == "h" else (i + k, j) for k in range(4)]
+    assert len(cob) == 32 == len(set(cob)) and all(0 <= a < 6 and 0 <= b < 6 for a, b in cob)
+    # P16: gafanhotos, busca em janela
+    ini = frozenset([(0, 0), (1, 0), (0, 1)]); vis = {ini}; fr = [ini]
+    while fr:
+        x = fr.pop()
+        for pp in x:
+            for qq in x:
+                if pp == qq: continue
+                n = (2 * qq[0] - pp[0], 2 * qq[1] - pp[1])
+                if n in x or max(abs(n[0]), abs(n[1])) > 6: continue
+                y = frozenset(x - {pp} | {n})
+                if y not in vis: vis.add(y); fr.append(y)
+    assert all((1, 1) not in x for x in vis) and len(vis) > 500
+    # exemplo da tabela de sinais
+    for _ in range(500):
+        L_, C_ = rnd.randint(1, 4), rnd.randint(1, 4); t = [[rnd.randint(-9, 9) for _ in range(C_)] for _ in range(L_)]; passos = 0
+        while True:
+            ls = [("l", i) for i in range(L_) if sum(t[i]) < 0] + [("c", j) for j in range(C_) if sum(t[i][j] for i in range(L_)) < 0]
+            if not ls: break
+            tp, k = rnd.choice(ls); T0 = sum(map(sum, t))
+            for i in range(L_):
+                for j in range(C_):
+                    if (tp == "l" and i == k) or (tp == "c" and j == k): t[i][j] = -t[i][j]
+            assert sum(map(sum, t)) > T0; passos += 1; assert passos < 5000
+    assert sum([2, -5, 1]) == -2 and 2 - 5 + 1 - 3 + 4 + 0 == -1 and -2 + 5 - 1 - 3 + 4 + 0 == 3
+    # chefão
+    def umacor(s0):
+        vis = {s0}; fr = [s0]
+        while fr:
+            a = fr.pop()
+            for i, j in combinations(range(3), 2):
+                if a[i] and a[j]:
+                    b = list(a); b[i] -= 1; b[j] -= 1; b[3 - i - j] += 2; b = tuple(b)
+                    if b not in vis: vis.add(b); fr.append(b)
+        return any(sorted(x)[1] == 0 for x in vis)
+    assert not umacor((10, 14, 21)) and umacor((10, 16, 19))
+    return r
+
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
