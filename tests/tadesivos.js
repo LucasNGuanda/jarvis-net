@@ -3,7 +3,7 @@
    girar, redimensionar, remover, limpar tudo, pointer-events fora do modo de edição, empurrão ao mudar a janela,
    persistência e exportação. Capturas em tests/capturas/ad-*.png */
 const { chromium } = require('playwright');
-const URL = 'file:///home/user/site-fisica/index.html#/home';
+const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/home';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); await require('./adm')(p);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -72,7 +72,7 @@ const URL = 'file:///home/user/site-fisica/index.html#/home';
   ok((await p.evaluate(() => JARVIS._ad.itens().length)) === 0, 'limpar tudo'); await p.keyboard.press('Escape'); ok(!(await p.$('.jv-painel')), 'Esc fecha o painel');
   /* exportar inclui jarvis:adesivos */
   await p.evaluate(() => localStorage.setItem('jarvis:adesivos', JSON.stringify({ v: 1, itens: [{ u: 't', id: 'pi', x: -300, y: 400, s: 80, r: 10 }] })));
-  await p.goto('file:///home/user/site-fisica/index.html#/inicio'); await p.waitForTimeout(500);
+  await p.goto('file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/inicio'); await p.waitForTimeout(500);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => document.getElementById('bt-exp').click())]);
   const txt = require('fs').readFileSync(await dl.path(), 'utf8'); ok(/jarvis:adesivos/.test(txt), 'exportar progresso inclui os adesivos');
   await p.evaluate(() => localStorage.removeItem('jarvis:adesivos'));

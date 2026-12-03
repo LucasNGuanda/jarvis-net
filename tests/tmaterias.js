@@ -3,7 +3,7 @@
    abas do topo só da matéria atual, módulos do catálogo, animação, "Continuar de onde parei", componentes num tema de teste
    dentro da Química, mhchem (\ce{}), links da tela inicial e o link antigo #/quimica/inicio. */
 const { chromium } = require('playwright');
-const BASE = 'file:///home/user/site-fisica/index.html#/';
+const BASE = 'file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 860 } }); await require('./adm')(p);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

@@ -2,7 +2,7 @@
    Simula um progresso salvo pela versão antiga (tudo em fisica:) e confere a migração, os links antigos e cruzados, as abas,
    o sumário, a busca, o "continuar de onde parei" e os contadores das duas matérias. */
 const { chromium } = require('playwright');
-const BASE = 'file:///home/user/site-fisica/index.html#/';
+const BASE = 'file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 860 } }); await require('./adm')(p);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

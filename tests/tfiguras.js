@@ -2,7 +2,7 @@
    Confere: cadastro (3 figuras, 1 padrão), cada uma desenha e se mexe, escolha pelo painel, cor própria × cor do tema,
    velocidade (0 = parado de verdade), salvo em jarvis:figura, recarregar mantém, exportar inclui, sem erro de JS. */
 const { chromium } = require('playwright');
-const URL = 'file:///home/user/site-fisica/index.html#/home';
+const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/home';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); await require('./adm')(p);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -39,7 +39,7 @@ const URL = 'file:///home/user/site-fisica/index.html#/home';
   /* recarregar mantém; exportar inclui */
   await p.reload(); await p.waitForTimeout(600);
   ok(await p.evaluate(() => !!document.querySelector('.jv-ilu .jv-galaxia') && JARVIS.figuraCfg().vel === 2), 'recarregar mantém figura e velocidade');
-  await p.goto('file:///home/user/site-fisica/index.html#/inicio'); await p.waitForTimeout(400);
+  await p.goto('file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/inicio'); await p.waitForTimeout(400);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => document.getElementById('bt-exp').click())]);
   ok(/jarvis:figura/.test(require('fs').readFileSync(await dl.path(), 'utf8')), 'exportar progresso inclui a figura central');
   await p.evaluate(() => localStorage.removeItem('jarvis:figura'));

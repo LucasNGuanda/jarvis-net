@@ -1,6 +1,6 @@
 /* Segundo segredo (β 3.8), na página inicial da Matemática. Detalhes só no PROGRESSO.md. Uso: node tests/tsegredo2.js */
 const { chromium } = require('playwright');
-const BASE = 'file:///home/user/site-fisica/index.html#/';
+const BASE = 'file://' + require('path').resolve(__dirname, '..', 'index.html') + '#/';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 860 } }); await require('./adm')(p);
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
