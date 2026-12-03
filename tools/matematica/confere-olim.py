@@ -330,6 +330,97 @@ def DM05():
     return r
 
 
+def DM06():
+    import random
+    from math import ceil
+    rnd = random.Random(6); r = {}
+    sols = [v for v in product(range(1, 10), repeat=6) if all(2 * v[i] == v[i - 1] + v[(i + 1) % 6] for i in range(6))]
+    assert all(len(set(v)) == 1 for v in sols) and len(sols) == 9; r[1] = 6 * 7
+    assert all(len({v[i] for i in range(5)}) == 1 for v in product(range(1, 8), repeat=5) if all(2 * v[i] == v[i - 1] + v[(i + 1) % 5] for i in range(5)))
+    r[2] = ("conceito", "C"); assert min(x for x in range(101, 200) if x % 2 == 0) == 102 and min(x * x for x in range(1, 20) if x * x > 50) == 64
+    md = lambda n: next(d for d in range(2, n + 1) if n % d == 0)
+    r[3] = md(2021); assert 43 * 47 == 2021 and 45 ** 2 - 4 == 2021
+    assert all(all(md(n) % q for q in range(2, md(n))) for n in range(2, 3000))
+    r[4] = ceil(195 / 30); assert 15 * 7 + 15 * 6 == 195 and 30 * 6 < 195
+    def torneios(n):
+        ps = list(combinations(range(n), 2))
+        for bits in product([0, 1], repeat=len(ps)):
+            w = [[False] * n for _ in range(n)]
+            for (a, b), t in zip(ps, bits):
+                if t: w[a][b] = True
+                else: w[b][a] = True
+            yield w
+    mn6 = 9
+    for n in (3, 4, 5, 6):
+        for w in torneios(n):
+            v = [sum(l) for l in w]; mx = max(v)
+            if n == 6: mn6 = min(mn6, mx)
+            for a in range(n):
+                if v[a] == mx:
+                    assert all(any(w[a][c] and w[c][b] for c in range(n)) for b in range(n) if w[b][a])
+    reg = [[(j - i) % 7 in (1, 2, 3) for j in range(7)] for i in range(7)]; assert [sum(l) for l in reg] == [3] * 7
+    achou = False
+    while not achou:
+        w = [[False] * 7 for _ in range(7)]
+        for a, b in combinations(range(7), 2):
+            if rnd.random() < 0.5: w[a][b] = True
+            else: w[b][a] = True
+        v = [sum(l) for l in w]
+        if v.count(max(v)) == 1 and v.count(min(v)) == 1 and w[v.index(min(v))][v.index(max(v))]: achou = True
+    r[5] = "B"; r[7] = mn6
+    w6 = [[(j - i) % 6 in (1, 2) or ((j - i) % 6 == 3 and i < 3) for j in range(6)] for i in range(6)]; assert sorted(sum(l) for l in w6) == [2, 2, 2, 3, 3, 3] and all(w6[i][j] != w6[j][i] for i, j in combinations(range(6), 2))
+    # P6 em tabuleiro 3 x 3, valores de 1 a 4
+    viz = {(i, j): [(i + a, j + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < 3 and 0 <= j + b < 3] for i in range(3) for j in range(3)}; cs = sorted(viz)
+    for v in product(range(1, 5), repeat=9):
+        t = dict(zip(cs, v))
+        if all(len(viz[c]) * t[c] == sum(t[x] for x in viz[c]) for c in cs): assert len(set(v)) == 1
+    r[8] = ("conceito", "D")
+    r[9] = next(n for n in range(4, 1000) if md(n) == 7 and n != 7)
+    # P10: nenhum subconjunto de 3 a 7 elementos de 0..9
+    for k in range(3, 8):
+        for c in combinations(range(10), k):
+            assert not all(any(a + b == 2 * x for a, b in combinations([y for y in c if y != x], 2)) for x in c)
+    r[11] = len([(x, y, z) for x in range(1, 40) for y in range(x, 300) for z in range(y, 3000) if y * z + x * z + x * y == x * y * z])
+    # P12: todos os subconjuntos com máximo M ≤ 16 fechados por diferença são {d, 2d, …, M}
+    for Mx in range(1, 17):
+        for mask in range(1 << (Mx - 1)):
+            S = {i + 1 for i in range(Mx - 1) if mask >> i & 1} | {Mx}
+            if all(b - a in S for a in S for b in S if a < b):
+                d = min(S); assert S == set(range(d, Mx + 1, d))
+    S = set(range(5, 61, 5)); assert len(S) == 12 and all(b - a in S for a in S for b in S if a < b); r[12] = min(S)
+    # P13: pistolas de água
+    for _ in range(20000):
+        n = rnd.choice([1, 3, 5, 7, 9]); pts = [(rnd.random(), rnd.random()) for _ in range(n)]; alvo = set()
+        for i in range(n):
+            if n > 1: alvo.add(min((j for j in range(n) if j != i), key=lambda j: (pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2))
+        assert len(alvo) < n
+    # P14: grafos de grau até 3; a divisão de menos inimizades internas serve
+    for _ in range(400):
+        n = rnd.randint(2, 9); gr = [0] * n; ar = []
+        for a, b in rnd.sample(list(combinations(range(n), 2)), k=n * (n - 1) // 2):
+            if gr[a] < 3 and gr[b] < 3 and rnd.random() < 0.7: ar.append((a, b)); gr[a] += 1; gr[b] += 1
+        best = min(range(1 << n), key=lambda m: sum(1 for a, b in ar if (m >> a & 1) == (m >> b & 1)))
+        assert all(sum(1 for a, b in ar if x in (a, b) and (best >> a & 1) == (best >> b & 1)) <= 1 for x in range(n))
+    assert [(x, y, z) for x in range(61) for y in range(61) for z in range(61) if x ** 3 + 2 * y ** 3 == 4 * z ** 3] == [(0, 0, 0)]
+    # P16: triângulo de área máxima e o triângulo das paralelas
+    ar2 = lambda a, b, c: abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
+    for _ in range(1500):
+        ps = [(rnd.randint(-20, 20), rnd.randint(-20, 20)) for _ in range(rnd.randint(3, 9))]
+        a, b, c = max(combinations(ps, 3), key=lambda t: ar2(*t))
+        if ar2(a, b, c) == 0: continue
+        A2 = (b[0] + c[0] - a[0], b[1] + c[1] - a[1]); B2 = (a[0] + c[0] - b[0], a[1] + c[1] - b[1]); C2 = (a[0] + b[0] - c[0], a[1] + b[1] - c[1])
+        assert ar2(A2, B2, C2) == 4 * ar2(a, b, c)
+        assert all(ar2(q, A2, B2) + ar2(q, B2, C2) + ar2(q, C2, A2) == ar2(A2, B2, C2) for q in ps)
+    # chefão: reta com exatamente dois pontos
+    col = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) == (b[1] - a[1]) * (c[0] - a[0]); n_ok = 0
+    for _ in range(3000):
+        ps = list({(rnd.randint(0, 4), rnd.randint(0, 4)) for _ in range(rnd.randint(3, 10))})
+        if len(ps) < 3 or all(col(ps[0], ps[1], q) for q in ps): continue
+        assert any(sum(1 for q in ps if col(a, b, q)) == 2 for a, b in combinations(ps, 2)); n_ok += 1
+    assert n_ok > 2000
+    return r
+
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

@@ -165,7 +165,7 @@ window.CATALOGO.push(
     ["DM03","Indução e indução forte",[],true],
     ["DM04","Contagem dupla",[],true],
     ["DM05","Princípio da casa dos pombos",[],true],
-    ["DM06","Princípio extremal",[]],
+    ["DM06","Princípio extremal",[],true],
     ["DM07","Invariantes e monovariantes",[]],
   ] },
   { id:"TNO", area:"olim", letra:"TNO", cor:"--mM", nome:"Teoria dos números olímpica", desc:"Congruências, ordem, resíduos e equações diofantinas.", temas:[
