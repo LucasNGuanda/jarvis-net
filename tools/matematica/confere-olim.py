@@ -232,6 +232,104 @@ def DM04():
     assert sum([3, 3, 2, 2, 2]) // 2 == 6 and all(sum(range(1, n)) == comb(n, 2) for n in range(2, 60)) and comb(6, 2) % 6 != 0 and comb(7, 2) // 7 == 3
     return r
 
+def DM05():
+    import random
+    from math import comb, ceil
+    r = {}
+    def minimo(k, m):  # menor n tal que toda distribuição de n em k casas tem casa com m (busca nas distribuições mais parelhas)
+        n = 1
+        while max(n // k + (1 if i < n % k else 0) for i in range(k)) < m: n += 1
+        return n
+    r[1] = minimo(4, 2); r[2] = minimo(4, 3); assert minimo(3, 2) == 4 and minimo(11, 4) == 34 and minimo(11, 3) == 23
+    assert all(max(c) >= ceil(n / k) for n in range(1, 9) for k in range(1, 5) for c in product(range(n + 1), repeat=k) if sum(c) == n)
+    r[3] = ("conceito", "C")
+    r[4] = ceil(400 / 12); assert 4 * 34 + 8 * 33 == 400 and 12 * 33 < 400
+    best = 0
+    for mask in range(1 << 20):
+        if bin(mask).count("1") <= best: continue
+        if not any((mask >> i) & 1 and (mask >> (19 - i)) & 1 for i in range(10)): best = bin(mask).count("1")
+    r[5] = best + 1
+    pts = [(0, 0), (2, 0), (0, 2), (2, 2), (1, 1)]; mn = min(((a - c) ** 2 + (b - d) ** 2) ** 0.5 for (a, b), (c, d) in combinations(pts, 2)); assert abs(mn - 2 ** 0.5) < 1e-12
+    rnd = random.Random(5)
+    for _ in range(20000):
+        q = [(rnd.uniform(0, 2), rnd.uniform(0, 2)) for _ in range(5)]
+        assert min(((a - c) ** 2 + (b - d) ** 2) ** 0.5 for (a, b), (c, d) in combinations(q, 2)) <= 2 ** 0.5 + 1e-12
+    r[6] = "B"
+    assert len({x % 9 for x in range(1, 10)}) == 9; r[7] = 9 + 1
+    # P8: todas as festas de 2 a 6 pessoas têm dois graus iguais
+    for n in range(2, 7):
+        ps = list(combinations(range(n), 2))
+        for bits in product([0, 1], repeat=len(ps)):
+            g = [0] * n
+            for (a, b), t in zip(ps, bits):
+                if t: g[a] += 1; g[b] += 1
+            assert len(set(g)) < n
+    # P9: maior conjunto de 1..100 sem diferença 10 (caminhos r, r+10, ...: programação dinâmica em cada um)
+    tot = 0
+    for res in range(1, 11):
+        com, sem = 0, 0
+        for _ in range(res, 101, 10): com, sem = sem + 1, max(com, sem)
+        tot += max(com, sem)
+    r[9] = tot + 1
+    ex9 = [x for b in range(0, 100, 20) for x in range(b + 1, b + 11)]; assert len(ex9) == 50 and not any(abs(a - b) == 10 for a, b in combinations(ex9, 2))
+    # P10: A, C, D são casamentos perfeitos de 50 pares; E falha em 50..100
+    for pares in ([(2 * k - 1, 2 * k) for k in range(1, 51)], [(k, 101 - k) for k in range(1, 51)], [(k, k + 50) for k in range(1, 51)]):
+        assert sorted(x for p in pares for x in p) == list(range(1, 101))
+    from math import gcd
+    assert all(gcd(k, k + 1) == 1 for k in range(1, 100))
+    e10 = list(range(50, 101)); assert len(e10) == 51 and not any(a + b == 100 for a, b in combinations(e10, 2))
+    r[10] = "E"
+    def trio(n, col): return any(col[(a, b)] == col[(a, c)] == col[(b, c)] for a, b, c in combinations(range(n), 3))
+    ps5 = list(combinations(range(5), 2)); pent = {p: (1 if (p[1] - p[0]) % 5 in (1, 4) else 0) for p in ps5}; assert not trio(5, pent)
+    ps6 = list(combinations(range(6), 2)); assert all(trio(6, dict(zip(ps6, bits))) for bits in product([0, 1], repeat=15)); r[11] = 6
+    # P12: n de 1 a 9, todos os subconjuntos de n+1 elementos de 1..2n
+    for n in range(1, 10):
+        assert all(any(b % a == 0 for a, b in combinations(c, 2)) for c in combinations(range(1, 2 * n + 1), n + 1))
+        assert not any(b % a == 0 for a, b in combinations(range(n + 1, 2 * n + 1), 2))
+    # P13: filas ao acaso
+    for _ in range(20000):
+        n = rnd.randint(1, 12); a = [rnd.randint(-50, 50) for _ in range(n)]
+        assert any(sum(a[i:j]) % n == 0 for i in range(n) for j in range(i + 1, n + 1))
+    assert sum([4, 6]) == 10 and [3, 7, 13, 15, 24] == [sum([3, 4, 6, 2, 9][:k]) for k in range(1, 6)]
+    # P14: reis no 8 x 8, programação dinâmica por linhas
+    lin = [m for m in range(256) if not m & (m << 1)]; melhor = {0: 0}
+    for _ in range(8):
+        nv = {}
+        for m in lin:
+            v = max(t for pm, t in melhor.items() if not (m & pm) and not (m & (pm << 1)) and not (m & (pm >> 1))) + bin(m).count("1")
+            nv[m] = v
+        melhor = nv
+    r[14] = max(melhor.values())
+    # P15: paridades em 3 coordenadas
+    cls = list(product([0, 1], repeat=3)); assert not any(all((a + b) % 2 == 0 for a, b in zip(p, q)) for p, q in combinations(cls, 2)); r[15] = len(cls) + 1
+    for _ in range(5000):
+        q = [tuple(rnd.randint(-9, 9) for _ in range(3)) for _ in range(9)]
+        assert any(all((a + b) % 2 == 0 for a, b in zip(p, w)) for p, w in combinations(q, 2))
+    # P16: todos os conjuntos de 7 números de 1 a 20
+    assert sum(range(14, 21)) == 119 and 2 ** 7 - 1 == 127
+    for c in combinations(range(1, 21), 7):
+        somas = {0}; rep = False
+        for x in c:
+            nv = {t + x for t in somas}
+            if nv & somas: rep = True; break
+            somas |= nv
+        assert rep
+    assert 3 + 5 == 8 and 3 + 11 == 14
+    # chefão
+    def ordem(f, sinal):
+        best = [1] * len(f)
+        for j in range(len(f)):
+            for i in range(j):
+                if (f[j] - f[i]) * sinal > 0: best[j] = max(best[j], best[i] + 1)
+        return max(best)
+    assert all(max(ordem(f, 1), ordem(f, -1)) >= 3 for f in permutations(range(5)))
+    for _ in range(20000):
+        f = list(range(10)); rnd.shuffle(f); assert max(ordem(f, 1), ordem(f, -1)) >= 4
+    f9 = [3, 2, 1, 6, 5, 4, 9, 8, 7]; assert ordem(f9, 1) == 3 and ordem(f9, -1) == 3
+    fx = [4, 9, 1, 7, 10, 3, 8, 2, 6, 5]; assert ordem(fx, -1) >= 4
+    return r
+
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

@@ -164,7 +164,7 @@ window.CATALOGO.push(
     ["DM02","Demonstração por absurdo",[],true],
     ["DM03","Indução e indução forte",[],true],
     ["DM04","Contagem dupla",[],true],
-    ["DM05","Princípio da casa dos pombos",[]],
+    ["DM05","Princípio da casa dos pombos",[],true],
     ["DM06","Princípio extremal",[]],
     ["DM07","Invariantes e monovariantes",[]],
   ] },
