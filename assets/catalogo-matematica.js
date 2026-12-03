@@ -157,10 +157,10 @@ window.CATALOGO.push(
     ["SC02","USP · MAT 111 (Cálculo I): Prova 1, 2015",["USP"],true],
   ]},
 
-  /* ===================== ÁREA EXPERIMENTAL (medidas, incertezas, gráficos) — temas a definir com o Lucas ===================== */
+  /* ===================== ÁREA EXPERIMENTAL (medidas, incertezas, gráficos) — temas a definir com o autor ===================== */
   /* aba Olimpíada e demonstrações */
   { id:"DM", area:"olim", letra:"DM", cor:"--mA", nome:"Técnicas de demonstração", desc:"Indução, absurdo, contrapositiva, casa dos pombos e invariantes.", temas:[
-    ["DM01","Demonstração direta e contrapositiva",[]],
+    ["DM01","Demonstração direta e contrapositiva",[],true],
     ["DM02","Demonstração por absurdo",[]],
     ["DM03","Indução e indução forte",[]],
     ["DM04","Contagem dupla",[]],
@@ -199,7 +199,7 @@ window.CATALOGO.push(
     ["FUN02","Cauchy e suas variantes",[]],
     ["FUN03","Problemas de olimpíada",[]],
   ] },
-  { id:"PRI", area:"olim", letra:"PRI", cor:"--mK5", nome:"Projeto números primos", desc:"O projeto pessoal do Lucas: fórmulas e padrões dos primos.", temas:[
+  { id:"PRI", area:"olim", letra:"PRI", cor:"--mK5", nome:"Projeto números primos", desc:"O projeto pessoal do autor: fórmulas e padrões dos primos.", temas:[
     ["PRI01","Distribuição dos primos",[]],
     ["PRI02","Fórmulas e tentativas históricas",[]],
     ["PRI03","Meu caderno de investigação",[]],
