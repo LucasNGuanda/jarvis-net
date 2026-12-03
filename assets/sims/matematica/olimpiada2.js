@@ -104,4 +104,35 @@
       q("[data-v=st]").innerHTML = `Em cima, o expoente k, de 1 até φ(${n}) = ${e.phi}; embaixo, o resto de ${a}<sup>k</sup> por ${n}. ` + (e.mdc === 1 ? `Como mdc(${a}, ${n}) = 1, o teorema de Euler garante: a última casa vale <b>1</b>.` + (e.primeiro < e.phi ? ` (O 1 apareceu antes, no expoente ${e.primeiro}, que é um divisor de ${e.phi}: φ(n) é um expoente que funciona sempre, não o menor.)` : ``) : `Aqui mdc(${a}, ${n}) = ${e.mdc}, <b>diferente de 1</b>: o teorema não se aplica, e nenhuma potência de ${a} deixa resto 1 por ${n} (toda potência tem fator comum com ${n}).`); };
     ["a", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
     SIM.olEuler._ult = { poe, est }; desenha(); };
+  /* ---------- TNO04: teorema de Wilson ---------- */
+  O.fatmod = (k, n) => { let r = 1 % n; for (let i = 2; i <= k; i++) r = (r * i) % n; return r; };
+
+  /* nome: "Wilson: os pares de inversos dentro de (n − 1)!" · matéria: Matemática · tema: TNO04 */
+  SIM.olWilson = (el, F) => { let n = 11;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "módulo n", 2, 31, n, 260)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const pares = [], sozinhos = [], sem = []; for (let k = 1; k < n; k++) { if (O.mdc(k, n) !== 1) { sem.push(k); continue; } const v = O.inv(k, n); if (v === k) sozinhos.push(k); else if (k < v) pares.push([k, v]); } return { n, primo: O.primo(n), resto: O.fatmod(n - 1, n), pares, sozinhos, sem }; };
+    const poe = (o) => { ({ n } = { n, ...o }); n = Math.max(2, Math.min(31, Math.round(+n))); desenha(); };
+    const desenha = () => { const e = est(), m = n - 1, w = Math.min(34, 540 / m), x0 = (560 - m * w) / 2, cx = (k) => x0 + (k - 0.5) * w, yb = 96; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = ""; e.pares.forEach(([a, b]) => { const r = (cx(b) - cx(a)) / 2, alt = Math.min(84, 18 + r * 0.42); s += `<path data-p="${a}-${b}" d="M ${cx(a).toFixed(1)} ${yb} Q ${((cx(a) + cx(b)) / 2).toFixed(1)} ${(yb - 2 * alt).toFixed(1)} ${cx(b).toFixed(1)} ${yb}" style="fill:none;stroke:var(--ok);stroke-width:1.6;opacity:.85"/>`; });
+      for (let k = 1; k < n; k++) { const so = e.sozinhos.includes(k), se = e.sem.includes(k), cor = so ? "var(--warn)" : se ? "var(--bad)" : "var(--ok)"; s += `<rect data-k="${k}" data-t="${so ? "s" : se ? "x" : "p"}" x="${(cx(k) - w / 2 + 1.5).toFixed(1)}" y="${yb}" width="${(w - 3).toFixed(1)}" height="26" rx="5" style="fill:var(--card2);stroke:${cor};stroke-width:${so || se ? 2.2 : 1.4}"/>` + T(cx(k), yb + 18, k, { f: w < 24 ? 9.5 : 12, w: 700, c: se ? "var(--ink2)" : "var(--ink)" }); }
+      q("[data-v=pal]").innerHTML = svg(560, yb + 32, s);
+      q("[data-v=lt]").innerHTML = vis("n", `${n} (${e.primo ? "primo" : "não é primo"})`) + vis("pares de inversos", e.pares.length) + vis(`resto de ${n - 1}! por ${n}`, e.resto);
+      q("[data-v=st]").innerHTML = `Os números de 1 a ${n - 1}. Um arco verde liga dois números cujo produto deixa resto 1 por ${n}; em amarelo, os que são inversos de si mesmos` + (e.sem.length ? `; em vermelho, os que têm fator comum com ${n} e não têm inverso` : ``) + `. ` + (e.primo ? (n === 2 ? `Com n = 2 só há o número 1, e 1! = 1 deixa resto 1 = 2 − 1.` : `Como ${n} é <b>primo</b>, todos têm inverso e só 1 e ${n - 1} ficam sozinhos. No produto ${n - 1}!, cada par vale 1 e sobra 1 · ${n - 1}: o resto é <b>${n - 1}</b>, isto é, −1. É o teorema de Wilson.`) : `Como ${n} <b>não é primo</b>, há fatores de ${n} dentro do produto ${n - 1}!, e o resto é ${e.resto}` + (e.resto === 0 ? `: o fatorial é múltiplo de ${n}.` : ` (o 4 é o único composto em que o resto não é zero).`) + ` Nunca dá ${n - 1}.`); };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olWilson._ult = { poe, est }; desenha(); };
+
+  /* nome: "Tabela de Wilson: o resto de (n − 1)! por n" · matéria: Matemática · tema: TNO04 */
+  SIM.olWilsonTab = (el, F) => { let N = 20;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("N", "até n =", 10, 40, N, 240)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const linhas = [], marcados = [], zeros = []; for (let n = 2; n <= N; n++) { const r = O.fatmod(n - 1, n); linhas.push({ n, r }); if (r === n - 1) marcados.push(n); if (r === 0) zeros.push(n); } return { N, linhas, marcados, zeros }; };
+    const poe = (o) => { ({ N } = { N, ...o }); N = Math.max(10, Math.min(40, Math.round(+N))); desenha(); };
+    const desenha = () => { const e = est(), porL = 13, w = 42, x0 = (560 - porL * w) / 2, linhas = Math.ceil(e.linhas.length / porL); q("[data-v=N]").value = String(N); q("[data-r=N]").textContent = N;
+      let s = ""; e.linhas.forEach((l, i) => { const lin = Math.floor(i / porL), col = i % porL, m = l.r === l.n - 1, y = 4 + lin * 60; s += T(x0 + (col + 0.5) * w, y + 12, "n = " + l.n, { f: 9.5, c: m ? "var(--ok)" : "var(--ink2)", w: m ? 700 : 400 }) + `<rect data-n="${l.n}" data-m="${m ? 1 : 0}" x="${x0 + col * w + 2}" y="${y + 18}" width="${w - 4}" height="28" rx="5" style="fill:var(--card2);stroke:${m ? "var(--ok)" : "var(--line)"};stroke-width:${m ? 2.2 : 1}"/>` + T(x0 + (col + 0.5) * w, y + 37, l.r, { f: 12, w: 700, c: m ? "var(--ok)" : l.r === 0 ? "var(--ink2)" : "var(--ink)" }); });
+      q("[data-v=pal]").innerHTML = svg(560, linhas * 60 + 2, s);
+      q("[data-v=lt]").innerHTML = vis("resto igual a n − 1", e.marcados.length + " vezes") + vis("resto zero", e.zeros.length + " vezes");
+      q("[data-v=st]").innerHTML = `Em cada casa, o resto de (n − 1)! na divisão por n. Em verde, as casas em que o resto é n − 1 (ou seja, −1): n = ${e.marcados.join(", ")}. São <b>exatamente os primos</b> até ${N}. Nos compostos o resto é 0, com a única exceção do 4 (resto 2).`; };
+    q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value }));
+    SIM.olWilsonTab._ult = { poe, est }; desenha(); };
 })();

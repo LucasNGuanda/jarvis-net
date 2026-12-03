@@ -709,6 +709,39 @@ def TNO03():
     assert sum(gcd(k, 12) for k in range(1, 13)) == 40 == 12 * 1 + 6 * 1 + 4 * 2 + 3 * 2 + 2 * 2 + 1 * 4
     return r
 
+def TNO04():
+    from math import factorial as f, comb, gcd
+    primo = lambda n: n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+    r = {}
+    r[1] = f(10) % 11; r[2] = f(9) % 11; r[3] = f(14) % 17
+    r[4] = {11: "A", 1: "B", 6: "C", 0: "D", 2: "E"}[f(11) % 12]
+    r[5] = 2 * f(16) % 17; r[6] = ("conceito", "E")
+    for n in range(2, 401):
+        w = f(n - 1) % n; assert (w == n - 1) == primo(n)
+        if not primo(n) and n > 4: assert w == 0
+    assert f(3) % 4 == 2 and [f(n - 1) % n for n in (4, 6, 8, 9, 10)] == [2, 0, 0, 0, 0]
+    r[8] = f(20) % 23; r[9] = next(x for x in range(2, 10) if 7 * x % 11 == 1); assert 2 * 6 % 11 == 1 and 3 * 4 % 11 == 1 and 5 * 9 % 11 == 1
+    r[10] = f(5) ** 2 % 11; r[11] = f(8) ** 2 % 17
+    r[13] = sum(1 for n in range(2, 51) if (f(n - 1) + 1) % n == 0); assert [n for n in range(2, 51) if primo(n)] == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+    assert 437 == 19 * 23; r[15] = f(18) % 437
+    for p in range(3, 200):
+        if not primo(p): continue
+        m = (p - 1) // 2; s = (-1) ** (m + 1) % p
+        assert f(m) ** 2 % p == s and f(p - 2) % p == 1 and 2 * f(p - 3) % p == p - 1
+        imp = 1
+        for k in range(1, p - 1, 2): imp *= k
+        assert imp * imp % p == s
+        if p % 4 == 1: assert (f(m) ** 2 + 1) % p == 0
+        S = p * (p - 1) // 2; assert f(p - 1) % S == (p - 1) % S and gcd(p, (p - 1) // 2) == 1
+        if p < 80:
+            for k in range(1, p + 1): assert (f(k - 1) * f(p - k) - (-1) ** k) % p == 0
+            for k in range(0, p): assert (comb(p - 1, k) - (-1) ** k) % p == 0
+            inv = {a: next(x for x in range(1, p) if a * x % p == 1) for a in range(1, p)}; assert [a for a in inv if inv[a] == a] == [1, p - 1]
+    assert f(28) % 31 == 15 and 2 * f(26) % 29 == 28 and f(6) + 1 == 7 * 103 and f(4) == 24 and f(5) % 6 == 0 and (f(12) + 1) % 13 == 0
+    assert (4 * 4 + 1, 12 * 12 + 1) == (17, 5 * 29) and 1 * 9 * 25 % 7 == 1 and 9 % 5 == 4 and [comb(6, k) for k in range(7)] == [1, 6, 15, 20, 15, 6, 1]
+    assert (sum(range(1, 5)), sum(range(1, 7)), 24 % 10, 720 % 21) == (10, 21, 4, 6) and 120 % 11 == 10 and 36 % 7 == 1
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

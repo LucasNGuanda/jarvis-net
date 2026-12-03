@@ -1,0 +1,17 @@
+// TNO04: os pares de inversos e a tabela do resto de (n − 1)! por n.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olWilson._ult, ruins = []; let n0 = 0; const mdc = (a, b) => (b ? mdc(b, a % b) : a), primo = (n) => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; };
+    for (let n = 2; n <= 31; n++) { u.poe({ n }); const e = u.est(); n0++; let f = 1n; for (let k = 2n; k < BigInt(n); k++) f *= k; const resto = Number(f % BigInt(n)), usados = new Set(); let bom = e.resto === resto && e.primo === primo(n) && (primo(n) ? resto === n - 1 : resto !== n - 1);
+      e.pares.forEach(([a, b]) => { if (a === b || (a * b) % n !== 1 || usados.has(a) || usados.has(b)) bom = false; usados.add(a); usados.add(b); }); e.sozinhos.forEach((a) => { if ((a * a) % n !== 1 % n || usados.has(a)) bom = false; usados.add(a); }); e.sem.forEach((a) => { if (mdc(a, n) === 1 || usados.has(a)) bom = false; usados.add(a); });
+      if (usados.size !== n - 1) bom = false; if (primo(n) && n > 2 && (e.sozinhos.join() !== '1,' + (n - 1) || e.sem.length || e.pares.length !== (n - 3) / 2)) bom = false;
+      const arcos = document.querySelectorAll('#lab-wilson svg path').length, casas = document.querySelectorAll('#lab-wilson svg rect').length; if (arcos !== e.pares.length || casas !== n - 1) bom = false; if (!bom) ruins.push(n); }
+    u.poe({ n: 11 }); const st = document.querySelector('#lab-wilson .status').textContent, par = !!document.querySelector('#lab-wilson svg path[data-p="7-8"]'); u.poe({ n: 12 }); const st2 = document.querySelector('#lab-wilson .status').textContent, verm = document.querySelectorAll('#lab-wilson svg rect[data-t="x"]').length; u.poe({ n: 4 }); const st4 = document.querySelector('#lab-wilson .status').textContent;
+    return { ruins, n0, st, par, st2, verm, st4 }; });
+  ok(r.ruins.length === 0 && r.par && /teorema de Wilson/.test(r.st) && /resto é 0/.test(r.st2) && r.verm === 7 && /resto é 2/.test(r.st4), `laboratório dos pares: para os ${r.n0} módulos (2 a 31), o resto mostrado é o do fatorial refeito com inteiros grandes; cada número de 1 a n − 1 aparece uma só vez (par de produto 1, inverso de si mesmo ou sem inverso); com n primo só 1 e n − 1 ficam sozinhos e o resto é n − 1; com n composto nunca é` + (r.ruins.length ? ' → ' + r.ruins.join('; ') : ''));
+  const t = await p.evaluate(() => { const u = SIM.olWilsonTab._ult, ruins = []; const primo = (n) => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; };
+    for (let N = 10; N <= 40; N++) { u.poe({ N }); const e = u.est(), ps = []; for (let n = 2; n <= N; n++) if (primo(n)) ps.push(n); let bom = e.marcados.join() === ps.join() && e.linhas.length === N - 1;
+      e.linhas.forEach((l) => { let f = 1n; for (let k = 2n; k < BigInt(l.n); k++) f *= k; if (Number(f % BigInt(l.n)) !== l.r) bom = false; }); const verdes = [...document.querySelectorAll('#lab-wilsontab svg rect[data-m="1"]')].map((x) => +x.dataset.n); if (verdes.join() !== ps.join()) bom = false;
+      if (e.zeros.join() !== e.linhas.filter((l) => !primo(l.n) && l.n !== 4).map((l) => l.n).join()) bom = false; if (!bom) ruins.push(N); }
+    return { ruins }; });
+  ok(t.ruins.length === 0, `laboratório da tabela: para todo limite de 10 a 40, cada resto é o do fatorial refeito com inteiros grandes, as casas verdes são exatamente os primos e os zeros são exatamente os compostos diferentes de 4` + (t.ruins.length ? ' → ' + t.ruins.join('; ') : ''));
+};

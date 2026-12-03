@@ -172,7 +172,7 @@ window.CATALOGO.push(
     ["TNO01","Congruências avançadas",[],true],
     ["TNO02","Pequeno Teorema de Fermat",[],true],
     ["TNO03","Teorema de Euler e função totiente",[],true],
-    ["TNO04","Teorema de Wilson",[]],
+    ["TNO04","Teorema de Wilson",[],true],
     ["TNO05","Ordem e raízes primitivas",[]],
     ["TNO06","Equações diofantinas",[]],
   ] },
