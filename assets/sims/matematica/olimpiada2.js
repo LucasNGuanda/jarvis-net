@@ -490,4 +490,61 @@
     TODAS.forEach((c) => q(`[data-b="${c}"]`).addEventListener("click", () => { const m = usa.includes(c) ? usa.filter((x) => x !== c) : usa.concat(c); if (m.length) poe({ moedas: m }); }));
     q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
     SIM.olGerTroco._ult = { poe, est }; desenha(); };
+  /* ---------- CBO04: grafos ---------- */
+  /* grafo = n vértices (0 … n − 1) e lista E de pares [i, j]; arestas repetidas são permitidas (multigrafo) */
+  O.gGraus = (n, E) => { const g = Array(n).fill(0); E.forEach(([i, j]) => { g[i]++; g[j]++; }); return g; };
+  O.gComps = (n, E) => { const c = Array(n).fill(-1); let k = 0; for (let s = 0; s < n; s++) { if (c[s] >= 0) continue; const pilha = [s]; c[s] = k; while (pilha.length) { const v = pilha.pop(); E.forEach(([i, j]) => { const w = i === v ? j : j === v ? i : -1; if (w >= 0 && c[w] < 0) { c[w] = k; pilha.push(w); } }); } k++; } return { de: c, n: k }; };
+  /* "circuito" (todos os graus pares), "caminho" (exatamente dois ímpares) ou "nenhum"; as arestas têm de estar num pedaço só */
+  O.gEuler = (n, E) => { if (!E.length) return "nenhum"; const g = O.gGraus(n, E), c = O.gComps(n, E), com = new Set(); g.forEach((d, v) => { if (d) com.add(c.de[v]); }); if (com.size !== 1) return "nenhum"; const imp = g.filter((d) => d % 2).length; return imp === 0 ? "circuito" : imp === 2 ? "caminho" : "nenhum"; };
+
+  /* nome: "Monte um grafo: graus, arestas e pedaços" · matéria: Matemática · tema: CBO04 */
+  SIM.olGrafoGraus = (el, F) => { let n = 6, E = [[0, 1], [1, 2], [2, 0], [2, 3]], sel = -1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "vértices", 3, 8, n, 70)}<button class="bt peq" data-b="li">limpar</button><button class="bt peq" data-b="ci">ciclo</button><button class="bt peq" data-b="co">completo</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x), chave = ([i, j]) => (i < j ? i + "-" + j : j + "-" + i), norm = (L) => { const v = new Set(), o = []; L.forEach(([a, b]) => { a = +a; b = +b; if (a === b || a < 0 || b < 0 || a >= n || b >= n) return; const p = a < b ? [a, b] : [b, a]; if (!v.has(chave(p))) { v.add(chave(p)); o.push(p); } }); return o.sort((x, y) => x[0] - y[0] || x[1] - y[1]); };
+    const est = () => { const graus = O.gGraus(n, E), c = O.gComps(n, E), A = E.length; return { n, E: E.map((e) => e.slice()), A, graus, soma: graus.reduce((a, b) => a + b, 0), impares: graus.filter((d) => d % 2).length, comps: c.n, temCiclo: A > n - c.n, arvore: c.n === 1 && A === n - 1, euler: O.gEuler(n, E), sel }; };
+    const poe = (o) => { if (o.n != null) { n = Math.max(3, Math.min(8, Math.round(+o.n))); E = norm(E); sel = -1; } if (o.E) E = norm(o.E); if (o.sel != null) sel = o.sel; desenha(); };
+    const troca = (a, b) => { const k = chave([a, b]); E = E.some((e) => chave(e) === k) ? E.filter((e) => chave(e) !== k) : norm(E.concat([[a, b]])); };
+    const desenha = () => { const e = est(), W = 560, H = 250, cx = 280, cy = 122, R = 96, P = (k) => [cx + R * Math.sin((2 * Math.PI * k) / n), cy - R * Math.cos((2 * Math.PI * k) / n)]; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n;
+      let s = ""; E.forEach(([i, j]) => { const a = P(i), b = P(j); s += `<line data-e="${i}-${j}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" style="stroke:var(--ink2);stroke-width:2.2"/>`; });
+      for (let k = 0; k < n; k++) { const p = P(k), imp = e.graus[k] % 2; s += `<g data-p="${k}" style="cursor:pointer"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="16" style="fill:${k === sel ? "var(--mod)" : "var(--card2)"};stroke:${imp ? "var(--warn)" : "var(--mod)"};stroke-width:2.4"/>${T(p[0], p[1] + 4.5, e.graus[k], { f: 13, w: 700, c: k === sel ? "var(--bg)" : "var(--ink)" })}</g>`; }
+      q("[data-v=pal]").innerHTML = svg(W, H, s + T(cx, H - 6, "o número em cada vértice é o grau; contorno laranja = grau ímpar", { f: 11, c: "var(--ink2)" }));
+      q("[data-v=lt]").innerHTML = vis("arestas", e.A) + vis("soma dos graus", e.soma) + vis("graus ímpares", e.impares) + vis("pedaços", e.comps);
+      q("[data-v=st]").innerHTML = (sel >= 0 ? `Vértice escolhido. Clique em outro para ligar ou desligar os dois. ` : `Clique em dois vértices para ligar (ou desligar) os dois. `) + `A soma dos graus é sempre o dobro do número de arestas (${e.soma} = 2 · ${e.A}), e por isso o número de vértices de grau ímpar é par (${e.impares}). ` + (e.arvore ? `Este grafo é uma <b>árvore</b>: um pedaço só, sem ciclo, com ${n} − 1 = ${e.A} arestas.` : e.temCiclo ? `Há ciclo: são ${e.A} arestas, mais que vértices menos pedaços (${n} − ${e.comps} = ${n - e.comps}).` : `Não há ciclo: cada pedaço é uma árvore, e as arestas são vértices menos pedaços (${n} − ${e.comps} = ${e.A}).`);
+      el.querySelectorAll("[data-p]").forEach((g) => g.addEventListener("click", () => { const k = +g.dataset.p; if (sel < 0) sel = k; else if (sel === k) sel = -1; else { troca(sel, k); sel = -1; } desenha(); })); };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    q("[data-b=li]").addEventListener("click", () => poe({ E: [], sel: -1 })); q("[data-b=ci]").addEventListener("click", () => poe({ E: Array.from({ length: n }, (_, k) => [k, (k + 1) % n]), sel: -1 }));
+    q("[data-b=co]").addEventListener("click", () => { const L = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) L.push([i, j]); poe({ E: L, sel: -1 }); });
+    SIM.olGrafoGraus._ult = { poe, est }; desenha(); };
+
+  /* figuras para o passeio de Euler: V em 0…100, E com arestas repetidas quando há duas pontes */
+  O.EULER = [
+    { id: "casa", nome: "casinha", V: [[22, 96], [78, 96], [78, 44], [22, 44], [50, 4]], E: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [3, 4], [2, 4]] },
+    { id: "envelope", nome: "quadrado com diagonais", V: [[22, 92], [78, 92], [78, 12], [22, 12]], E: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]] },
+    { id: "pontes", nome: "sete pontes", V: [[45, 6], [45, 94], [30, 50], [84, 50]], E: [[0, 2], [0, 2], [1, 2], [1, 2], [0, 3], [1, 3], [2, 3]] },
+    { id: "estrela", nome: "estrela no pentágono", V: [0, 1, 2, 3, 4].map((k) => [50 + 40 * Math.sin((2 * Math.PI * k) / 5), 52 - 48 * Math.cos((2 * Math.PI * k) / 5)]), E: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [2, 4], [4, 1], [1, 3], [3, 0]] },
+    { id: "grade", nome: "grade 3 × 3", V: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => [22 + 28 * (k % 3), 10 + 40 * Math.floor(k / 3)]), E: [[0, 1], [1, 2], [3, 4], [4, 5], [6, 7], [7, 8], [0, 3], [3, 6], [1, 4], [4, 7], [2, 5], [5, 8]] },
+  ];
+  /* nome: "Desenhar sem tirar o lápis: o passeio de Euler" · matéria: Matemática · tema: CBO04 */
+  SIM.olEulerPasseio = (el, F) => { let gi = 0, passos = [], usadas = [];
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${O.EULER.map((g, i) => `<button class="bt peq" data-g="${i}">${g.nome}</button>`).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-b="de">desfazer</button><button class="bt peq" data-b="re">recomeçar</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x), G = () => O.EULER[gi];
+    const livre = (a, b) => G().E.findIndex(([i, j], k) => !usadas.includes(k) && ((i === a && j === b) || (i === b && j === a)));
+    const anda = (v) => { if (v < 0 || v >= G().V.length) return false; if (!passos.length) { passos = [v]; return true; } const k = livre(passos[passos.length - 1], v); if (k < 0) return false; usadas.push(k); passos.push(v); return true; };
+    const est = () => { const g = G(), n = g.V.length, graus = O.gGraus(n, g.E), pos = passos.length ? passos[passos.length - 1] : -1, restam = g.E.length - usadas.length, saidas = pos < 0 ? -1 : g.E.filter(([i, j], k) => !usadas.includes(k) && (i === pos || j === pos)).length;
+      return { g: g.id, n, A: g.E.length, graus, impares: graus.filter((d) => d % 2).length, tipo: O.gEuler(n, g.E), passos: passos.slice(), usadas: usadas.slice(), pos, restam, completo: restam === 0, preso: pos >= 0 && restam > 0 && saidas === 0, fechado: restam === 0 && passos.length > 1 && passos[0] === pos }; };
+    const poe = (o) => { if (o.g != null) { const i = typeof o.g === "number" ? o.g : O.EULER.findIndex((x) => x.id === o.g); if (i >= 0 && i < O.EULER.length) { gi = i; passos = []; usadas = []; } } if (o.passos) { passos = []; usadas = []; for (const v of o.passos) if (!anda(+v)) break; } desenha(); };
+    const desenha = () => { const e = est(), g = G(), W = 560, H = 250, X = (x) => 150 + (x / 100) * 260, Y = (y) => 14 + (y / 100) * 200; let s = ""; const vistos = {};
+      O.EULER.forEach((x, i) => q(`[data-g="${i}"]`).setAttribute("aria-pressed", i === gi ? "true" : "false"));
+      g.E.forEach(([i, j], k) => { const ch = i + "-" + j, rep = g.E.filter(([a, b]) => a === i && b === j).length, ord = (vistos[ch] = (vistos[ch] || 0) + 1), x1 = X(g.V[i][0]), y1 = Y(g.V[i][1]), x2 = X(g.V[j][0]), y2 = Y(g.V[j][1]), u = usadas.includes(k), st = `fill:none;stroke:${u ? "var(--ok)" : "var(--ink2)"};stroke-width:${u ? 4 : 2.2}`;
+        if (rep === 1) s += `<line data-e="${k}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="${st}"/>`;
+        else { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), sg = ord === 1 ? 1 : -1; s += `<path data-e="${k}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${(mx - (sg * 24 * dy) / L).toFixed(1)} ${(my + (sg * 24 * dx) / L).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" style="${st}"/>`; } });
+      g.V.forEach(([x, y], k) => { const imp = e.graus[k] % 2; s += `<g data-p="${k}" style="cursor:pointer"><circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="14" style="fill:${k === e.pos ? "var(--mod)" : "var(--card2)"};stroke:${imp ? "var(--warn)" : "var(--mod)"};stroke-width:2.4"/>${T(X(x), Y(y) + 4.5, e.graus[k], { f: 12, w: 700, c: k === e.pos ? "var(--bg)" : "var(--ink)" })}</g>`; });
+      q("[data-v=pal]").innerHTML = svg(W, H, s + T(W / 2, H - 6, "o número em cada vértice é o grau; contorno laranja = grau ímpar", { f: 11, c: "var(--ink2)" }));
+      q("[data-v=lt]").innerHTML = vis("linhas", e.A) + vis("já desenhadas", e.usadas.length) + vis("vértices de grau ímpar", e.impares);
+      const prev = e.tipo === "circuito" ? `Todos os graus são pares: dá para desenhar tudo sem tirar o lápis, começando em qualquer vértice e terminando onde começou.` : e.tipo === "caminho" ? `Há exatamente dois vértices de grau ímpar: dá para desenhar tudo sem tirar o lápis, mas só começando num deles e terminando no outro.` : `Há ${e.impares} vértices de grau ímpar: é impossível desenhar tudo sem tirar o lápis (seriam precisos no máximo dois).`;
+      q("[data-v=st]").innerHTML = (e.pos < 0 ? `Clique num vértice para pôr o lápis; depois clique nos vizinhos, um por vez. ` : e.completo ? `<b>Desenho completo${e.fechado ? ", e o lápis voltou ao começo" : ""}.</b> ` : e.preso ? `<b>Preso:</b> não sobra linha saindo daqui, e ainda faltam ${e.restam}. ` : `Faltam ${e.restam} linhas. `) + prev;
+      el.querySelectorAll("[data-p]").forEach((n) => n.addEventListener("click", () => { anda(+n.dataset.p); desenha(); })); };
+    O.EULER.forEach((x, i) => q(`[data-g="${i}"]`).addEventListener("click", () => poe({ g: i })));
+    q("[data-b=re]").addEventListener("click", () => poe({ passos: [] })); q("[data-b=de]").addEventListener("click", () => { if (passos.length > 1) { passos.pop(); usadas.pop(); } else passos = []; desenha(); });
+    SIM.olEulerPasseio._ult = { poe, est }; desenha(); };
 })();

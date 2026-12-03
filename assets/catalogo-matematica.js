@@ -186,7 +186,7 @@ window.CATALOGO.push(
     ["CBO01","Bijeções",[],true],
     ["CBO02","Recorrências",[],true],
     ["CBO03","Funções geradoras",[],true],
-    ["CBO04","Grafos",[]],
+    ["CBO04","Grafos",[],true],
   ] },
   { id:"GEO", area:"olim", letra:"GEO", cor:"--mN", nome:"Geometria olímpica", desc:"Ângulos, potência de ponto, homotetia e inversão.", temas:[
     ["GEO01","Pontos notáveis e retas especiais",[]],

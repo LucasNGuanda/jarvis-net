@@ -1294,6 +1294,119 @@ def CBO03():
     assert sorted(parts(5, dist=True)) == sorted([(5,), (4, 1), (3, 2)]) and sorted(parts(6, dist=True)) == sorted([(6,), (5, 1), (4, 2), (3, 2, 1)])
     return r
 
+def CBO04():
+    from itertools import combinations, permutations, product
+    from math import comb
+    r = {}
+    def grafos(n):
+        P = list(combinations(range(n), 2))
+        for m in range(1 << len(P)): yield [P[i] for i in range(len(P)) if m >> i & 1]
+    def graus(n, E):
+        g = [0] * n
+        for a, b in E: g[a] += 1; g[b] += 1
+        return g
+    def pedacos(n, E):
+        c = list(range(n))
+        def f(x):
+            while c[x] != x: c[x] = c[c[x]]; x = c[x]
+            return x
+        for a, b in E: c[f(a)] = f(b)
+        return len({f(x) for x in range(n)})
+    def tem_ciclo(n, E):                                   # por busca, sem usar a contagem de arestas
+        viz = {v: [] for v in range(n)}
+        for k, (a, b) in enumerate(E): viz[a].append((b, k)); viz[b].append((a, k))
+        visto = set()
+        for s in range(n):
+            if s in visto: continue
+            pilha = [(s, -1)]; visto.add(s)
+            while pilha:
+                v, veio = pilha.pop()
+                for w, k in viz[v]:
+                    if k == veio: continue
+                    if w in visto: return True
+                    visto.add(w); pilha.append((w, k))
+        return False
+    def passeios(n, E, fechado=None):                      # todos os passeios que usam cada aresta uma vez: devolve o conjunto dos (começo, fim)
+        out = set(); m = len(E)
+        def go(v, usadas, ini):
+            if len(usadas) == m: out.add((ini, v)); return
+            for k, (a, b) in enumerate(E):
+                if k in usadas: continue
+                if a == v: go(b, usadas | {k}, ini)
+                elif b == v: go(a, usadas | {k}, ini)
+        for s in range(n): go(s, frozenset(), s)
+        return out
+    def euler(n, E):
+        if not E: return "nenhum"
+        g = graus(n, E); usados = [v for v in range(n) if g[v]]
+        idx = {v: i for i, v in enumerate(usados)}
+        if pedacos(len(usados), [(idx[a], idx[b]) for a, b in E]) != 1: return "nenhum"
+        imp = sum(1 for d in g if d % 2); return "circuito" if imp == 0 else "caminho" if imp == 2 else "nenhum"
+    # teoremas em todos os grafos de até 5 vértices
+    for n in range(1, 6):
+        for E in grafos(n):
+            g = graus(n, E); c = pedacos(n, E); cic = tem_ciclo(n, E)
+            assert sum(g) == 2 * len(E) and sum(1 for d in g if d % 2) % 2 == 0
+            assert cic == (len(E) > n - c) and ((c == 1 and not cic) == (c == 1 and len(E) == n - 1))
+            if c == 1 and not cic and n >= 2: assert sum(1 for d in g if d == 1) >= 2
+            if min(g) >= 2: assert cic
+            if n >= 2: assert len(set(g)) < n
+            if n <= 4 or len(E) <= 8:
+                ps = passeios(n, E); t = euler(n, E)
+                if E: assert (t == "circuito") == (bool(ps) and all(a == b for a, b in ps)) and (t == "caminho") == (bool(ps) and all(a != b for a, b in ps)) and (t == "nenhum") == (not ps)
+                if t == "caminho": assert {v for p in ps for v in p} == {v for v in range(n) if g[v] % 2}
+    def existe(lista):                                      # Havel–Hakimi
+        L = sorted(lista, reverse=True)
+        while L and L[0] > 0:
+            d = L.pop(0)
+            if d > len(L): return False
+            for i in range(d):
+                L[i] -= 1
+                if L[i] < 0: return False
+            L.sort(reverse=True)
+        return True
+    l1 = [4, 3, 3, 2, 2, 1, 1]; assert existe(l1); r[1] = sum(l1) // 2
+    L4 = {tuple(sorted(graus(4, E), reverse=True)) for E in grafos(4)}
+    assert [x in L4 for x in [(3, 3, 2, 2), (3, 2, 2, 1), (2, 2, 2, 2), (3, 3, 3, 2), (1, 1, 1, 1)]] == [True, True, True, False, True] and all(existe(list(x)) == (tuple(sorted(x, reverse=True)) in L4) for x in product(range(4), repeat=4)); r[2] = ("conceito", "D")
+    r[3] = len(list(combinations(range(9), 2))); assert r[3] == 9 * 8 // 2
+    fl = [(i, i + 1) for i in range(19) if i not in (4, 9, 14)]; assert pedacos(20, fl) == 4 and not tem_ciclo(20, fl); r[4] = len(fl)
+    assert (pedacos(10, [(0, 2), (1, 2), (2, 3), (4, 5), (6, 7), (8, 9)]), tem_ciclo(10, [(0, 2), (1, 2), (2, 3), (4, 5), (6, 7), (8, 9)])) == (4, False)
+    casa = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3), (3, 4), (2, 4)]; pc = passeios(5, casa)
+    assert graus(5, casa) == [3, 3, 4, 4, 2] and pc == {(0, 1), (1, 0)}; r[5] = ("conceito", "C")
+    seq = [0, 1, 2, 3, 0, 2, 4, 3, 1]; us = [tuple(sorted(p)) for p in zip(seq, seq[1:])]; assert sorted(us) == sorted(tuple(sorted(e)) for e in casa)
+    quad = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3)]; assert graus(4, quad) == [3, 3, 3, 3] and not passeios(4, quad)
+    reg = sorted({tuple(sorted((i, (i + d) % 10))) for i in range(10) for d in (1, 5)}); assert graus(10, reg) == [3] * 10; r[6] = len(reg)
+    assert 7 * 3 % 2 == 1
+    r[8] = comb(6, 2) - 5
+    estr = [(0, 1)] + [(0, k) for k in range(2, 6)] + [(1, k) for k in range(6, 10)]; assert sorted(graus(10, estr), reverse=True) == [5, 5] + [1] * 8 and pedacos(10, estr) == 1 and len(estr) == 9
+    r[9] = [f + 2 for f in range(1, 50) if 10 + f == 2 * (f + 1)][0]; assert r[9] == 10
+    assert [f for f in range(1, 50) if 10 + f == 2 * (2 + f)] == [6]
+    arvs = lambda n: sum(1 for E in grafos(n) if len(E) == n - 1 and pedacos(n, E) == 1)
+    assert (arvs(3), arvs(4), arvs(5)) == (3, 16, 125); r[10] = arvs(4)
+    a4 = [E for E in grafos(4) if len(E) == 3 and pedacos(4, E) == 1]; assert sum(1 for E in a4 if max(graus(4, E)) == 3) == 4 and sum(1 for E in a4 if max(graus(4, E)) == 2) == 12
+    g6 = list(grafos(6))
+    r[12] = max(len(E) for E in g6 if pedacos(6, E) > 1) + 1; assert r[12] == 15 - 5 + 1 and min(a * (6 - a) for a in range(1, 6)) == 5
+    def tri(n, E):
+        S = set(E); return any((a, b) in S and (a, c) in S and (b, c) in S for a, b, c in combinations(range(n), 3))
+    r[13] = max(len(E) for E in g6 if not tri(6, E)); assert r[13] == 9 == max(d * (6 - d) for d in range(7)) and not tri(6, [(a, b) for a in range(3) for b in range(3, 6)])
+    gr = [(0, 1), (1, 2), (3, 4), (4, 5), (6, 7), (7, 8), (0, 3), (3, 6), (1, 4), (4, 7), (2, 5), (5, 8)]
+    r[14] = min(bin(m).count("1") for m in range(1 << 12) if all(d % 2 == 0 for d in graus(9, gr + [gr[i] for i in range(12) if m >> i & 1])))
+    assert graus(9, gr) == [2, 3, 2, 3, 4, 3, 2, 3, 2] and graus(9, gr + [(0, 1), (0, 3), (5, 8), (7, 8)]) == [4, 4, 2, 4, 4, 4, 2, 4, 4] and not any(set(e) <= {1, 3, 5, 7} for e in gr)
+    pares = lambda n: sum(1 for E in grafos(n) if all(d % 2 == 0 for d in graus(n, E)))
+    assert (pares(3), pares(4)) == (2, 8); r[15] = pares(5); assert r[15] == 2 ** comb(4, 2)
+    for n in (4, 5, 6):
+        gs = g6 if n == 6 else list(grafos(n))
+        assert min(k for k in range(n) if all(pedacos(n, E) == 1 for E in gs if min(graus(n, E)) >= k)) == n // 2
+    doisK5 = [(a, b) for a, b in combinations(range(5), 2)] + [(a + 5, b + 5) for a, b in combinations(range(5), 2)]
+    assert min(graus(10, doisK5)) == 4 and pedacos(10, doisK5) == 2 and 2 * (5 + 1) > 10; r[16] = 5
+    # chefão: todo torneio de até 5 jogadores tem fila
+    for n in range(2, 6):
+        P = list(combinations(range(n), 2))
+        for m in range(1 << len(P)):
+            venceu = set((a, b) if m >> i & 1 else (b, a) for i, (a, b) in enumerate(P))
+            assert any(all((f[i], f[i + 1]) in venceu for i in range(n - 1)) for f in permutations(range(n)))
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
