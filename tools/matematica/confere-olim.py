@@ -847,6 +847,43 @@ def TNO06():
     assert [2 * y * y + 1 for y in range(3, 12)] == [19, 33, 51, 73, 99, 129, 163, 201, 243] and (5 * 12 * 13, 8 * 15 * 17) == (780, 2040)
     return r
 
+def DES01():
+    import random, math
+    from fractions import Fraction as Fr
+    from math import factorial
+    rnd = random.Random(20261203); perto = lambda a, b: abs(a - b) < 2e-3
+    grade = lambda lo, hi, n=40000: [lo + (hi - lo) * i / n for i in range(1, n)]
+    r = {}
+    m1 = min(x + 9 / x for x in grade(0, 30)); assert perto(m1, 6) and 3 + 9 / 3 == 6; r[1] = 6
+    m2 = max(a * (10 - a) for a in grade(0, 10)); assert perto(m2, 25); r[2] = 25
+    m3 = min(x + 36 / x for x in grade(0, 60)); assert perto(m3, 12); r[3] = 12
+    assert Fr(2 + Fr(1, 2), 2) == Fr(5, 4); r[4] = ("conceito", "C")
+    m5 = min(4 * x + 1 / x for x in grade(0, 10)); assert perto(m5, 4) and 4 * Fr(1, 2) + 2 == 4; r[5] = 4
+    m6 = max(x * y * (12 - x - y) for x in grade(0, 12, 480) for y in grade(0, 12, 480) if x + y < 12); assert perto(m6, 64); r[6] = 64
+    r[8] = int(Fr(2) / (Fr(1, 40) + Fr(1, 60))); assert Fr(2) / (Fr(1, 40) + Fr(1, 60)) == 48
+    m9 = min(x * x + 16 / x for x in grade(0, 20)); assert perto(m9, 12) and 4 + 16 / 2 == 12; r[9] = 12
+    m11 = max((12 - 2 * y) * y for y in grade(0, 6)); assert perto(m11, 18) and 6 * 3 == 18; r[11] = 18
+    m13 = max(x * x * (6 - x) for x in grade(0, 6)); assert perto(m13, 32) and 16 * 2 == 32; r[13] = 32
+    m15 = min((1 + a) * (1 + b) * (1 + 8 / (a * b)) for a in grade(0, 12, 600) for b in grade(0, 12, 600)); assert perto(m15, 27) and 3 ** 3 == 27; r[15] = 27
+    # demonstrações, em amostras aleatórias (semente fixa)
+    for _ in range(20000):
+        n = rnd.randint(2, 6); v = [rnd.uniform(0.05, 50) for _ in range(n)]
+        mh = n / sum(1 / x for x in v); mg = math.exp(sum(math.log(x) for x in v) / n); ma = sum(v) / n; mq = math.sqrt(sum(x * x for x in v) / n)
+        assert mh <= mg * (1 + 1e-12) and mg <= ma * (1 + 1e-12) and ma <= mq * (1 + 1e-12) and sum(v) * sum(1 / x for x in v) >= n * n * (1 - 1e-12)
+        a, b, c = v[0], v[1], rnd.uniform(0.05, 50)
+        assert a / b + b / a >= 2 - 1e-12 and (a + b) * (b + c) * (c + a) >= 8 * a * b * c * (1 - 1e-12) and a ** 3 + b ** 3 + c ** 3 >= 3 * a * b * c * (1 - 1e-12)
+        assert a / (b + c) + b / (c + a) + c / (a + b) >= 1.5 - 1e-12
+        x, y, z = (rnd.uniform(-50, 50) for _ in range(3)); assert x * x + y * y + z * z >= x * y + y * z + z * x - 1e-9
+    for n in range(2, 60): assert Fr(factorial(n)) < Fr(n + 1, 2) ** n
+    e = [Fr(n + 1, n) ** n for n in range(1, 120)]; assert all(e[i] < e[i + 1] for i in range(len(e) - 1)) and all(x < 4 for x in e)
+    # texto: médias de 2 e 8, tabelas, pegadinha
+    assert Fr(2) / (Fr(1, 2) + Fr(1, 8)) == Fr(16, 5) and math.isqrt(16) == 4 and abs(math.sqrt(34) - 5.83) < 0.005
+    assert (8 + 27 + 64, 125 + 8 + 8, 3 * 24, 3 * 20) == (99, 141, 72, 60) and (1 + 2) * (2 + 3) * (3 + 1) == 60 and Fr(3, 2) + Fr(2, 3) == Fr(13, 6)
+    nes = lambda a, b, c: Fr(a, b + c) + Fr(b, c + a) + Fr(c, a + b); assert (nes(1, 1, 1), nes(1, 2, 3), nes(1, 1, 4)) == (Fr(3, 2), Fr(17, 10), Fr(12, 5))
+    assert perto(min(x + 1 / x for x in grade(3, 30)), 10 / 3) and perto(min(t + 25 / t for t in grade(0, 40)), 10) and perto(max(t * (10 - 2 * t) for t in grade(0, 5)), 12.5)
+    assert (Fr(3, 2) ** 2, Fr(5, 2) ** 4) == (Fr(9, 4), Fr(625, 16)) and [round(float(Fr(n + 1, n) ** n), 3) for n in (3, 10, 100)] == [2.37, 2.594, 2.705]
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

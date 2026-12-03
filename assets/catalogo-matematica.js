@@ -177,7 +177,7 @@ window.CATALOGO.push(
     ["TNO06","Equações diofantinas",[],true],
   ] },
   { id:"DES", area:"olim", letra:"DES", cor:"--mS", nome:"Desigualdades", desc:"Médias, Cauchy–Schwarz, rearranjo e Jensen.", temas:[
-    ["DES01","MA-MG-MH",[]],
+    ["DES01","MA-MG-MH",[],true],
     ["DES02","Cauchy-Schwarz",[]],
     ["DES03","Rearranjo e Chebyshev",[]],
     ["DES04","Jensen e convexidade",[]],

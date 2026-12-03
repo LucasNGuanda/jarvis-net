@@ -206,4 +206,41 @@
       q("[data-v=st]").innerHTML = `Com m = ${m} e n = ${n}: (m² − n²)² + (2mn)² = (m² + n²)² é uma identidade, então o terno sempre funciona. ` + (e.primitivo ? `Aqui m e n não têm fator comum e um é par e o outro ímpar: o terno é <b>primitivo</b> (os três lados não têm fator comum).` : `Aqui o terno <b>não é primitivo</b>: os três lados são múltiplos de ${e.mdc}, porque ` + (O.mdc(m, n) > 1 ? `m e n têm o fator comum ${O.mdc(m, n)}.` : `m e n são os dois ímpares (e aí os três lados saem pares).`)); };
     ["m", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
     SIM.olTerno._ult = { poe, est }; desenha(); };
+  /* ---------- DES01: as médias ---------- */
+  O.medias = (v) => { const n = v.length, s = v.reduce((a, b) => a + b, 0); return { mh: n / v.reduce((a, b) => a + 1 / b, 0), mg: Math.exp(v.reduce((a, b) => a + Math.log(b), 0) / n), ma: s / n, mq: Math.sqrt(v.reduce((a, b) => a + b * b, 0) / n) }; };
+  const dec = (x, c = 2) => x.toFixed(c).replace(".", ",");
+
+  /* nome: "Quatro médias na reta: harmônica, geométrica, aritmética e quadrática" · matéria: Matemática · tema: DES01 */
+  SIM.olMedias = (el, F) => { let v = [2, 8, 8, 14];
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${[0, 1, 2, 3].map((i) => sl("v" + i, "x" + "₁₂₃₄"[i], 1, 20, v[i], 110)).join("")}</div><div class="bts" style="margin-top:8px"><button class="bt peq" data-b="ig">igualar todos</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => ({ v: v.slice(), ...O.medias(v), iguais: v.every((x) => x === v[0]) });
+    const poe = (o) => { if (o.v) v = o.v.map((x) => Math.max(1, Math.min(20, Math.round(+x)))); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 170, x0 = 30, u = 25, X = (x) => x0 + x * u, yb = 118; v.forEach((x, i) => { q(`[data-v=v${i}]`).value = String(x); q(`[data-r=v${i}]`).textContent = x; });
+      let s = `<line x1="${X(0)}" y1="${yb}" x2="${X(20)}" y2="${yb}" style="stroke:var(--line);stroke-width:1.5"/>`; for (let k = 0; k <= 20; k += 2) s += `<line x1="${X(k)}" y1="${yb - 3}" x2="${X(k)}" y2="${yb + 3}" style="stroke:var(--line)"/>` + T(X(k), yb + 18, k, { f: 10, c: "var(--ink2)" });
+      const cont = {}; v.forEach((x) => { cont[x] = (cont[x] || 0) + 1; s += `<circle data-x="${x}" cx="${X(x)}" cy="${yb - 8 - (cont[x] - 1) * 11}" r="4.5" style="fill:var(--ink2)"/>`; });
+      [["MH", e.mh, "var(--ink)", 22], ["MG", e.mg, "var(--warn)", 42], ["MA", e.ma, "var(--ok)", 62], ["MQ", e.mq, "var(--bad)", 82]].forEach(([nome, val, cor, y]) => { s += `<line data-m="${nome}" x1="${X(val).toFixed(1)}" y1="${y + 4}" x2="${X(val).toFixed(1)}" y2="${yb}" style="stroke:${cor};stroke-width:2"/>` + T(X(val), y, `${nome} ${dec(val)}`, { f: 11, w: 700, c: cor }); });
+      q("[data-v=pal]").innerHTML = svg(W, H, s);
+      q("[data-v=lt]").innerHTML = vis("harmônica", dec(e.mh, 3)) + vis("geométrica", dec(e.mg, 3)) + vis("aritmética", dec(e.ma, 3)) + vis("quadrática", dec(e.mq, 3));
+      q("[data-v=st]").innerHTML = `Os pontos cinza são os quatro números; os traços, as quatro médias. ` + (e.iguais ? `Com os quatro números <b>iguais</b>, as quatro médias coincidem: é o único caso de igualdade.` : `A ordem é sempre a mesma: <b>MH &lt; MG &lt; MA &lt; MQ</b>. Aproxime os números uns dos outros e as médias se aproximam; elas só se encontram quando os quatro números são iguais.`); };
+    [0, 1, 2, 3].forEach((i) => q(`[data-v=v${i}]`).addEventListener("input", (ev) => { const w = v.slice(); w[i] = ev.target.value; poe({ v: w }); })); q("[data-b=ig]").addEventListener("click", () => poe({ v: [v[0], v[0], v[0], v[0]] }));
+    SIM.olMedias._ult = { poe, est }; desenha(); };
+
+  /* nome: "x + k/x: a soma de dois termos de produto fixo" · matéria: Matemática · tema: DES01 */
+  SIM.olSomaInv = (el, F) => { let k = 9, x = 1.5;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("k", "k", 1, 16, k, 150)}<label style="font-size:13px;color:var(--ink2)">x <input type="range" data-v="x" min="0.5" max="8" step="0.1" value="${x}" style="vertical-align:middle;width:220px"> <b data-r="x" style="color:var(--ink);display:inline-block;width:34px"></b></label></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => ({ k, x, a: x, b: k / x, f: x + k / x, min: 2 * Math.sqrt(k), xmin: Math.sqrt(k) });
+    const poe = (o) => { ({ k, x } = { k, x, ...o }); k = Math.max(1, Math.min(16, Math.round(+k))); x = Math.max(0.5, Math.min(8, Math.round(+x * 10) / 10)); desenha(); };
+    const desenha = () => { const e = est(), W = 560, H = 230, x0 = 46, y0 = 200, ux = 60, uy = 9.5, X = (t) => x0 + t * ux, Y = (t) => y0 - t * uy; q("[data-v=k]").value = String(k); q("[data-r=k]").textContent = k; q("[data-v=x]").value = String(x); q("[data-r=x]").textContent = dec(x, 1);
+      let s = `<line x1="${X(0)}" y1="${y0}" x2="${X(8.2)}" y2="${y0}" style="stroke:var(--line);stroke-width:1.3"/><line x1="${X(0)}" y1="${y0}" x2="${X(0)}" y2="${Y(20)}" style="stroke:var(--line);stroke-width:1.3"/>`;
+      for (let t = 1; t <= 8; t++) s += T(X(t), y0 + 15, t, { f: 10, c: "var(--ink2)" }); for (let t = 5; t <= 20; t += 5) s += T(X(0) - 8, Y(t) + 4, t, { f: 10, c: "var(--ink2)", a: "end" });
+      let d = ""; for (let t = 0.5; t <= 8.001; t += 0.05) { const y = t + k / t; if (y <= 20) d += (d ? " L " : "M ") + X(t).toFixed(1) + " " + Y(y).toFixed(1); }
+      s += `<line data-min="1" x1="${X(0)}" y1="${Y(e.min).toFixed(1)}" x2="${X(8.2)}" y2="${Y(e.min).toFixed(1)}" style="stroke:var(--ok);stroke-width:1.4;stroke-dasharray:5 4"/>` + T(X(8.2), Y(e.min) - 5, `2√k = ${dec(e.min)}`, { f: 10.5, c: "var(--ok)", a: "end", w: 700 }) + `<path d="${d}" style="fill:none;stroke:var(--mod);stroke-width:2"/>`;
+      if (e.f <= 20) s += `<line x1="${X(x).toFixed(1)}" y1="${y0}" x2="${X(x).toFixed(1)}" y2="${Y(e.f).toFixed(1)}" style="stroke:var(--ink2);stroke-dasharray:2 3"/><circle data-p="1" cx="${X(x).toFixed(1)}" cy="${Y(e.f).toFixed(1)}" r="5.5" style="fill:var(--warn);stroke:var(--bg);stroke-width:1.5"/>`;
+      q("[data-v=pal]").innerHTML = svg(W, H, s);
+      q("[data-v=lt]").innerHTML = vis("os dois termos", `${dec(e.a)} e ${dec(e.b)}`) + vis("produto", k) + vis("soma x + k/x", dec(e.f, 3)) + vis("piso 2√k", dec(e.min, 3));
+      q("[data-v=st]").innerHTML = `Os termos x e ${k}/x têm produto sempre igual a ${k}. Pela desigualdade das médias, a soma nunca fica abaixo de 2√${k} = ${dec(e.min)} (linha tracejada). ` + (Math.abs(e.a - e.b) < 0.06 ? `Agora os dois termos estão (quase) <b>iguais</b>, e a soma encosta no piso: o mínimo acontece em x = √${k} = ${dec(e.xmin)}.` : `Os termos estão diferentes (${dec(e.a)} e ${dec(e.b)}), e a soma está ${dec(e.f - e.min)} acima do piso. Mova x até os dois termos ficarem iguais.`); };
+    q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value })); q("[data-v=x]").addEventListener("input", (ev) => poe({ x: ev.target.value }));
+    SIM.olSomaInv._ult = { poe, est }; desenha(); };
 })();
