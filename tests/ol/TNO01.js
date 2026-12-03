@@ -1,0 +1,17 @@
+// TNO01: a congruência linear e a tabela do teorema chinês.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olLinear._ult, ruins = []; let n0 = 0, semSol = 0, varias = 0; const mdc = (a, b) => (b ? mdc(b, a % b) : a);
+    for (let m = 2; m <= 24; m++) for (let a = 1; a <= 24; a++) for (let b = 0; b < m; b++) { u.poe({ m, a, b }); const e = u.est(); n0++; const d = mdc(a, m), esp = []; for (let x = 0; x < m; x++) if ((a * x - b) % m === 0) esp.push(x);
+      if (e.d !== d || e.sols.join() !== esp.join() || esp.length !== (b % d === 0 ? d : 0) || e.tem !== (b % d === 0)) ruins.push([a, b, m].join(',')); if (!esp.length) semSol++; if (esp.length > 1) varias++; }
+    u.poe({ a: 14, b: 10, m: 18 }); const dest = document.querySelectorAll('#lab-linear svg rect[style*="--ok"]').length, casas = document.querySelectorAll('#lab-linear svg rect').length, st = document.querySelector('#lab-linear .status').textContent;
+    u.poe({ a: 6, b: 4, m: 9 }); const st2 = document.querySelector('#lab-linear .status').textContent, dest2 = document.querySelectorAll('#lab-linear svg rect[style*="--ok"]').length; u.poe({ a: 5, b: 99, m: 7 }); const lim = u.est().b;
+    return { ruins, n0, semSol, varias, dest, casas, st, st2, dest2, lim }; });
+  ok(r.ruins.length === 0 && r.semSol > 500 && r.varias > 500 && r.dest === 2 && r.casas === 18 && /2 soluções/.test(r.st) && /não tem solução/.test(r.st2) && r.dest2 === 0 && r.lim === 6, `laboratório da congruência linear: nas ${r.n0} congruências com a e m até 24, as soluções mostradas são as achadas à parte por teste direto, e o número delas é mdc(a, m) quando ele divide b e zero quando não divide (${r.semSol} casos sem solução, ${r.varias} com mais de uma); as casas destacadas são as soluções` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 4).join('; ') : ''));
+  const a = await p.evaluate(() => { const u = SIM.olChines._ult, ruins = []; let n0 = 0, vazios = 0; const mdc = (a, b) => (b ? mdc(b, a % b) : a);
+    for (let m = 2; m <= 9; m++) for (let n = 2; n <= 9; n++) for (let r = 0; r < m; r++) for (let s = 0; s < n; s++) { u.poe({ m, n, r, s }); const e = u.est(); n0++; const d = mdc(m, n), L = m * n / d; let x = null; for (let k = 0; k < L; k++) if (k % m === r && k % n === s) { x = k; break; }
+      if (e.d !== d || e.L !== L || e.x !== x || (x === null) !== ((r - s) % d !== 0) || e.cheias !== L || (d === 1 && e.cheias !== m * n)) ruins.push([m, n, r, s].join(',')); if (x === null) vazios++; }
+    u.poe({ m: 3, n: 5, r: 2, s: 3 }); const x1 = u.est().x, nums = document.querySelectorAll('#lab-chines svg rect').length; document.querySelector('#lab-chines [data-c="1-2"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); const x2 = u.est().x;
+    u.poe({ m: 6, n: 4, r: 1, s: 2 }); const st = document.querySelector('#lab-chines .status').textContent, tr = document.querySelectorAll('#lab-chines svg rect[style*="dasharray"]').length;
+    return { ruins, n0, vazios, x1, x2, nums, st, tr }; });
+  ok(a.ruins.length === 0 && a.vazios > 200 && a.x1 === 8 && a.x2 === 7 && a.nums === 15 && /vazia/.test(a.st) && a.tr === 12, `laboratório do teorema chinês: nos ${a.n0} sistemas com módulos de 2 a 9, a solução mostrada é a achada à parte por teste direto; com módulos primos entre si a tabela fica cheia; com fator comum, só mmc casas são ocupadas e o sistema sem solução é dito na tela (${a.vazios} casos); clicar numa casa escolhe os restos` + (a.ruins.length ? ' → ' + a.ruins.slice(0, 4).join('; ') : ''));
+};

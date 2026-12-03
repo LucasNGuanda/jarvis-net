@@ -1,0 +1,43 @@
+/* Matemática · aba Olimpíada e demonstrações: laboratórios do módulo TNO (teoria dos números olímpica).
+   Acrescenta ao núcleo SIM.ol: mdc, inv (inverso módulo m), linear (soluções de ax ≡ b mod m), crt2 (sistema de duas congruências, moduli quaisquer).
+   Laboratórios: SIM.olLinear (a congruência linear, casa a casa) e SIM.olChines (a tabela dos pares de restos).
+   Contas conferidas em Python (tools/matematica/confere-olim.py) e nos testes (tests/ol/TNO01.js). */
+(function () {
+  const SIM = window.SIM, A = SIM.al, Z = SIM.ar, O = SIM.ol, { vis, T } = A, sl = Z.sl, svg = O.svg;
+  O.mdc = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  O.inv = (a, m) => { a = ((a % m) + m) % m; for (let x = 1; x < m; x++) if ((a * x) % m === 1) return x; return m === 1 ? 0 : null; };
+  O.linear = (a, b, m) => { const s = []; for (let x = 0; x < m; x++) if ((((a * x - b) % m) + m) % m === 0) s.push(x); return s; };
+  O.crt2 = (r, m, s, n) => { const d = O.mdc(m, n), L = (m * n) / d; for (let x = 0; x < L; x++) if (x % m === ((r % m) + m) % m && x % n === ((s % n) + n) % n) return { x, L, d }; return { x: null, L, d }; };
+
+  /* nome: "A congruência ax ≡ b (mod m), casa a casa" · matéria: Matemática · tema: TNO01 */
+  SIM.olLinear = (el, F) => { let a = 14, b = 10, m = 18;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("a", "a", 1, 24, a, 150)}${sl("b", "b", 0, 23, b, 150)}${sl("m", "módulo m", 2, 24, m, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const d = O.mdc(a, m), sols = O.linear(a, b, m); return { a, b, m, d, sols, tem: b % d === 0, valores: Array.from({ length: m }, (_, x) => (a * x) % m) }; };
+    const poe = (o) => { ({ a, b, m } = { a, b, m, ...o }); m = Math.max(2, Math.min(24, Math.round(+m))); a = Math.max(1, Math.min(24, Math.round(+a))); b = Math.max(0, Math.min(m - 1, Math.round(+b))); desenha(); };
+    const desenha = () => { const e = est(), w = Math.min(34, 536 / m), x0 = (560 - m * w) / 2; ["a", "b", "m"].forEach((k) => { q(`[data-v=${k}]`).value = String({ a, b, m }[k]); q(`[data-r=${k}]`).textContent = { a, b, m }[k]; });
+      let s = T(x0 - 4, 22, "x", { f: 11, c: "var(--ink2)", a: "end" }) + T(x0 - 4, 56, "ax", { f: 11, c: "var(--ink2)", a: "end" });
+      e.valores.forEach((v, x) => { const ok = v === b; s += T(x0 + (x + 0.5) * w, 22, x, { f: w < 26 ? 10 : 12, c: ok ? "var(--ok)" : "var(--ink2)", w: ok ? 700 : 400 }) + `<rect data-x="${x}" x="${x0 + x * w + 1.5}" y="36" width="${w - 3}" height="30" rx="5" style="fill:var(--card2);stroke:${ok ? "var(--ok)" : "var(--line)"};stroke-width:${ok ? 2.2 : 1}"/>` + T(x0 + (x + 0.5) * w, 56, v, { f: w < 26 ? 10.5 : 13, w: 700, c: ok ? "var(--ok)" : "var(--ink)" }); });
+      q("[data-v=pal]").innerHTML = svg(600, 78, `<g transform="translate(30 0)">${s}</g>`);
+      const dist = new Set(e.valores).size;
+      q("[data-v=lt]").innerHTML = vis("congruência", `${a}x ≡ ${b} (mod ${m})`) + vis("d = mdc(a, m)", e.d) + vis("d divide b?", e.tem ? "sim" : "não") + vis("soluções de 0 a m − 1", e.sols.length ? e.sols.join(", ") : "nenhuma");
+      q("[data-v=st]").innerHTML = `A linha de baixo mostra ${a}x reduzido módulo ${m}, para x de 0 a ${m - 1}. Aparecem ${dist} valores diferentes (${m} ÷ ${e.d}), todos múltiplos de ${e.d}, e cada um aparece ${e.d} ${e.d === 1 ? "vez" : "vezes"}. ` + (e.tem ? (e.d === 1 ? `Como mdc(${a}, ${m}) = 1, cada resto aparece exatamente uma vez: a congruência tem <b>uma solução</b>, x ≡ ${e.sols[0]} (mod ${m}).` : `Como ${e.d} divide ${b}, há <b>${e.d} soluções</b> módulo ${m}; elas andam de ${m / e.d} em ${m / e.d}: uma solução só módulo ${m / e.d}.`) : `Como ${e.d} não divide ${b}, o valor ${b} <b>nunca aparece</b>: a congruência não tem solução.`); };
+    ["a", "b", "m"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olLinear._ult = { poe, est }; desenha(); };
+
+  /* nome: "Teorema chinês dos restos: a tabela dos pares de restos" · matéria: Matemática · tema: TNO01 */
+  SIM.olChines = (el, F) => { let m = 3, n = 5, r = 2, s = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("m", "módulo m (linhas)", 2, 9, m, 150)}${sl("n", "módulo n (colunas)", 2, 9, n, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x);
+    const est = () => { const c = O.crt2(r, m, s, n), grade = Array.from({ length: m }, () => Array(n).fill(null)); for (let k = 0; k < c.L; k++) grade[k % m][k % n] = k; return { m, n, r, s, d: c.d, L: c.L, x: c.x, grade, cheias: grade.flat().filter((v) => v !== null).length }; };
+    const poe = (o) => { ({ m, n, r, s } = { m, n, r, s, ...o }); m = Math.max(2, Math.min(9, Math.round(+m))); n = Math.max(2, Math.min(9, Math.round(+n))); r = Math.max(0, Math.min(m - 1, Math.round(+r))); s = Math.max(0, Math.min(n - 1, Math.round(+s))); desenha(); };
+    const desenha = () => { const e = est(), c = Math.min(40, 250 / m, 420 / n), x0 = (560 - n * c) / 2 + 20, y0 = 30; ["m", "n"].forEach((k) => { q(`[data-v=${k}]`).value = String({ m, n }[k]); q(`[data-r=${k}]`).textContent = { m, n }[k]; });
+      let g = T(x0 + (n * c) / 2, 10, "resto por " + n, { f: 10.5, c: "var(--ink2)" }) + `<text x="${x0 - 30}" y="${y0 + (m * c) / 2}" transform="rotate(-90 ${x0 - 30} ${y0 + (m * c) / 2})" text-anchor="middle" style="font-size:10.5px;fill:var(--ink2)">resto por ${m}</text>`;
+      for (let j = 0; j < n; j++) g += T(x0 + (j + 0.5) * c, y0 - 6, j, { f: 10.5, c: j === s ? "var(--ok)" : "var(--ink2)" });
+      for (let i = 0; i < m; i++) { g += T(x0 - 10, y0 + (i + 0.5) * c + 4, i, { f: 10.5, c: i === r ? "var(--ok)" : "var(--ink2)" }); for (let j = 0; j < n; j++) { const v = e.grade[i][j], alvo = i === r && j === s; g += `<rect data-c="${i}-${j}" x="${x0 + j * c + 1.5}" y="${y0 + i * c + 1.5}" width="${c - 3}" height="${c - 3}" rx="5" style="cursor:pointer;fill:${v === null ? "transparent" : "var(--card2)"};stroke:${alvo ? "var(--ok)" : "var(--line)"};stroke-width:${alvo ? 2.4 : 1}${v === null ? ";stroke-dasharray:3 3" : ""}"/>` + (v === null ? "" : T(x0 + (j + 0.5) * c, y0 + (i + 0.5) * c + 4.5, v, { f: c < 30 ? 10 : 12.5, w: 700, c: alvo ? "var(--ok)" : "var(--ink)" }).replace("<text", '<text pointer-events="none"')); } }
+      q("[data-v=pal]").innerHTML = svg(600, y0 + m * c + 8, g); q("[data-v=pal]").querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => { const [i, j] = b.dataset.c.split("-").map(Number); poe({ r: i, s: j }); }));
+      q("[data-v=lt]").innerHTML = vis("sistema", `x ≡ ${r} (mod ${m}), x ≡ ${s} (mod ${n})`) + vis("mdc(m, n)", e.d) + vis("casas ocupadas", `${e.cheias} de ${m * n}`) + vis("solução", e.x === null ? "não existe" : `x ≡ ${e.x} (mod ${e.L})`);
+      q("[data-v=st]").innerHTML = `Cada número k, de 0 a ${e.L - 1}, foi posto na casa (resto de k por ${m}, resto de k por ${n}). ` + (e.d === 1 ? `Como mdc(${m}, ${n}) = 1, os ${m * n} números caíram em casas <b>diferentes</b> e encheram a tabela: todo par de restos acontece exatamente uma vez a cada ${e.L} números. ` : `Como mdc(${m}, ${n}) = ${e.d}, os restos se repetem a cada mmc = ${e.L} números, e só ${e.cheias} das ${m * n} casas são ocupadas: aquelas em que os dois restos têm a mesma sobra na divisão por ${e.d}. `) + (e.x === null ? `A casa escolhida está <b>vazia</b>: ${r} e ${s} não deixam o mesmo resto por ${e.d}, e o sistema não tem solução.` : `Na casa escolhida está o <b>${e.x}</b>: as soluções do sistema são ${e.x}, ${e.x + e.L}, ${e.x + 2 * e.L}, …`) + ` Clique numa casa para escolher os restos.`; };
+    ["m", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olChines._ult = { poe, est }; desenha(); };
+})();

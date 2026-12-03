@@ -572,6 +572,47 @@ def DM07():
     return r
 
 
+def TNO01():
+    from math import gcd
+    r = {}
+    r[1] = next(x for x in range(26) if 7 * x % 26 == 1)
+    r[2] = next(x for x in range(1, 12) if 5 * x % 11 == 3)
+    s3 = [x for x in range(12) if 8 * x % 12 == 4]; assert s3 == [2, 5, 8, 11]; r[3] = {1: "A", 4: "B", 2: "C", 0: "D", 12: "E"}[len(s3)]
+    cg = [(3, 5, 7), (4, 2, 6), (6, 3, 9), (6, 4, 9), (5, 0, 10)]; sem = [i for i, (a, b, m) in enumerate(cg) if not any((a * x - b) % m == 0 for x in range(m))]; assert sem == [3]; r[4] = "ABCDE"[sem[0]]
+    r[5] = next(x for x in range(1, 999) if x % 5 == 2 and x % 7 == 3)
+    r[6] = next(x for x in range(1, 9999) if x % 2 == 1 and x % 3 == 2 and x % 5 == 4 and x % 7 == 0)
+    q8 = sorted({x * x % 8 for x in range(1000)}); assert q8 == [0, 1, 4]; r[7] = "C"
+    assert not any((a * a + b * b) % 4 == 3 for a in range(60) for b in range(60)) and 2023 % 4 == 3 and not any(a * a + b * b == 2023 for a in range(46) for b in range(46))
+    s9 = [x for x in range(100) if x * x % 100 == 1]; assert s9 == [1, 49, 51, 99]; r[9] = len(s9)
+    r[10] = next(n for n in range(1, 999) if 17 * n % 100 == 1); assert all(17 * n % 100 != 1 for n in (3, 23, 33, 43))
+    r[11] = next(x for x in range(1, 999) if x % 6 == 3 and x % 10 == 7); assert not any(x % 6 == 3 and x % 10 == 4 for x in range(600))
+    # P12 em miniatura: 3 consecutivos com quadrados 4, 9, 25
+    x = next(x for x in range(1, 2000) if (x + 1) % 4 == 0 and (x + 2) % 9 == 0 and (x + 3) % 25 == 0); assert (7 + 1) % 4 == 0 and (7 + 2) % 9 == 0
+    s13 = [x for x in range(30) if (x * x - x) % 30 == 0]; assert s13 == [0, 1, 6, 10, 15, 16, 21, 25]; r[13] = len(s13)
+    assert not any((a * a + b * b + c * c) % 8 == 7 for a in range(16) for b in range(16) for c in range(16))
+    s15 = [x for x in range(1000, 1693) if x % 7 == 3 and x % 9 == 4 and x % 11 == 5]; assert len(s15) == 1 and (2 * s15[0] + 1) % 693 == 0; r[15] = s15[0]
+    primos = [p for p in range(2, 200) if all(p % d for d in range(2, p))]
+    assert all(sorted(x for x in range(p) if x * x % p == 1) == sorted({1 % p, p - 1}) for p in primos) and [x for x in range(8) if x * x % 8 == 1] == [1, 3, 5, 7]
+    # teoria: inverso, congruência linear, teorema chinês
+    for m in range(2, 60):
+        for a in range(1, m):
+            tem = any(a * x % m == 1 for x in range(m)); assert tem == (gcd(a, m) == 1)
+            for b in range(m):
+                ns = sum(1 for x in range(m) if (a * x - b) % m == 0); d = gcd(a, m); assert ns == (d if b % d == 0 else 0)
+    for m in range(2, 41):
+        for n in range(2, 41):
+            d = gcd(m, n); L = m * n // d; pares = {}
+            for x in range(L): pares.setdefault((x % m, x % n), []).append(x)
+            assert all(len(v) == 1 for v in pares.values()) and len(pares) == L and all((a - b) % d == 0 for a, b in pares)
+    assert [x for x in range(18) if 14 * x % 18 == 10] == [2, 11] and [x for x in range(140) if x % 7 == 3 and x % 5 == 2 and x % 4 == 1] == [17]
+    assert [6 * x % 9 for x in range(9)] == [0, 6, 3, 0, 6, 3, 0, 6, 3] and (7 % 3, 7 % 5, 8 % 3, 8 % 5, 14 % 3, 14 % 5) == (1, 2, 2, 3, 2, 4)
+    assert sorted({x ** 3 % 9 for x in range(9)}) == [0, 1, 8] and sorted({x * x % 5 for x in range(5)}) == [0, 1, 4] and sorted({x * x % 3 for x in range(3)}) == [0, 1]
+    # chefão 2 x 2
+    a = next(a for a in range(1, 999) if a % 6 == 0 and a % 35 == 34); b = next(b for b in range(1, 999) if b % 10 == 0 and b % 21 == 20)
+    assert (a, b) == (174, 20) and [gcd(a + i, b + j) for i in (0, 1) for j in (0, 1)] == [2, 3, 5, 7]
+    return r
+
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

@@ -169,7 +169,7 @@ window.CATALOGO.push(
     ["DM07","Invariantes e monovariantes",[],true],
   ] },
   { id:"TNO", area:"olim", letra:"TNO", cor:"--mM", nome:"Teoria dos números olímpica", desc:"Congruências, ordem, resíduos e equações diofantinas.", temas:[
-    ["TNO01","Congruências avançadas",[]],
+    ["TNO01","Congruências avançadas",[],true],
     ["TNO02","Pequeno Teorema de Fermat",[]],
     ["TNO03","Teorema de Euler e função totiente",[]],
     ["TNO04","Teorema de Wilson",[]],
