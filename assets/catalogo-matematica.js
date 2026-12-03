@@ -180,7 +180,7 @@ window.CATALOGO.push(
     ["DES01","MA-MG-MH",[],true],
     ["DES02","Cauchy-Schwarz",[],true],
     ["DES03","Rearranjo e Chebyshev",[],true],
-    ["DES04","Jensen e convexidade",[]],
+    ["DES04","Jensen e convexidade",[],true],
   ] },
   { id:"CBO", area:"olim", letra:"CBO", cor:"--mX", nome:"Combinatória olímpica", desc:"Contagem, bijeções, grafos e jogos.", temas:[
     ["CBO01","Bijeções",[]],

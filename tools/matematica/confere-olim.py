@@ -990,6 +990,61 @@ def DES03():
     assert (16, 16, 28, 12, 133, 70) == (8 + 8, 4 * 2 + 2 * 4, 1 + 27, 3 + 9, 8 + 125, 20 + 50) and (36, 2 + 12 + 9, 9 + 2 + 12) == (36, 23, 23) and (3 * 36, 6 * 14) == (108, 84) and (1 + 16 + 81, 6 * 6, 1 + 16 + 16, -4 * 3) == (98, 36, 33, -12)
     return r
 
+def DES04():
+    import random, math
+    from fractions import Fraction as Fr
+    rnd = random.Random(20261206); perto = lambda a, b, t=2e-3: abs(a - b) < t
+    grade = lambda lo, hi, n=40000: [lo + (hi - lo) * i / n for i in range(1, n)]
+    r = {}
+    meio = lambda f: (f(2), (f(1) + f(3)) / 2)
+    tst = [meio(lambda x: math.sqrt(x)), meio(lambda x: 1 / x), meio(lambda x: -x * x), meio(lambda x: 6 - x ** 3), meio(lambda x: x - x * x)]
+    assert [a <= b for a, b in tst] == [False, True, False, False, False] and tst[2:] == [(-4, -5.0), (-2, -8.0), (-2, -3.0)]; r[1] = ("conceito", "B")
+    # P2 e P11: teto pela corda; atingido por reta; e nenhuma convexa de uma família passa do teto
+    assert Fr(3 + 11, 2) == 7 and 2 * 3 + 1 == 7 and (2 * 1 + 1, 2 * 5 + 1) == (3, 11); r[2] = 7
+    for _ in range(4000):
+        c = rnd.uniform(0, 5); p = rnd.uniform(-3, 9)  # f(x) = α x + β + c (x − p)², convexa, ajustada a f(1) = 3 e f(5) = 11
+        q = lambda x: c * (x - p) ** 2; al = (11 - 3 - q(5) + q(1)) / 4; be = 3 - al - q(1); f = lambda x: al * x + be + q(x)
+        assert abs(f(1) - 3) < 1e-9 and abs(f(5) - 11) < 1e-9 and f(3) <= 7 + 1e-9
+        al = (4 - 10 - q(6) + q(0)) / 6; be = 10 - q(0); f = lambda x: al * x + be + q(x); assert abs(f(0) - 10) < 1e-9 and abs(f(6) - 4) < 1e-9 and f(4) <= 6 + 1e-9
+    assert perto(min(x * x + (10 - x) ** 2 for x in grade(-10, 20)), 50); r[3] = 50
+    g = grade(0, 1, 700); assert perto(min(1 / x + 1 / y + 1 / (1 - x - y) for x in g for y in g if x + y < 1 - 1e-9), 9, 1e-2); r[4] = 9
+    assert perto(max(math.sqrt(x) + math.sqrt(8 - x) for x in grade(0, 8)), 4); r[5] = 4
+    sen = lambda g_: math.sin(math.radians(g_)); tg = lambda g_: math.tan(math.radians(g_))
+    assert perto(max(sen(a) + sen(60 - a) for a in grade(0, 60)), 1); r[7] = 1
+    assert math.sqrt(10) > 3 and math.sqrt(20) != 6; r[8] = ("conceito", "A")
+    assert perto(min(x ** 3 + (4 - x) ** 3 for x in grade(0, 4)), 16); r[9] = 16
+    assert Fr(1, 3) * 0 + Fr(2, 3) * 6 == 4 and Fr(1, 3) * 10 + Fr(2, 3) * 4 == 6 and (10 - 0, 10 - 6) == (10, 4); r[11] = 6
+    gg = lambda u: (u + 1 / u) ** 2; assert perto(min(gg(x) + gg(1 - x) for x in grade(0, 1)), 12.5) and 2 * Fr(5, 2) ** 2 == Fr(25, 2); r[12] = 12.5
+    g = grade(-4, 10, 700); assert perto(min(2 ** x + 2 ** y + 2 ** (6 - x - y) for x in g for y in g), 12, 1e-2); r[14] = 12
+    m16 = min(tg(a) + tg(b) + tg(180 - a - b) for a in grade(0, 90, 900) for b in grade(0, 90, 900) if a + b > 90 + 1e-9); assert perto(m16 / math.sqrt(3), 3, 1e-3) and m16 >= 3 * math.sqrt(3) - 1e-9; r[16] = 3
+    # formas das funções da tabela e Jensen com pesos
+    conv = [(lambda x: x * x, -30, 30), (lambda x: x ** 4, -5, 5), (lambda x: x ** 3, 0, 20), (lambda x: 1 / x, 0.05, 30), (lambda x: 1 / (x * x), 0.05, 30), (lambda x: 2 ** x, -8, 8), (tg, 0, 89)]
+    conc = [(math.sqrt, 0, 50), (math.log, 0.05, 50), (sen, 0, 180)]
+    for _ in range(20000):
+        for lista, sinal in ((conv, 1), (conc, -1)):
+            for f, lo, hi in lista:
+                n = rnd.randint(2, 6); xs = [rnd.uniform(lo, hi) for _ in range(n)]; w = [rnd.random() + 1e-3 for _ in range(n)]; t = sum(w); w = [x / t for x in w]
+                m = sum(a * b for a, b in zip(w, xs)); assert sinal * (sum(a * f(b) for a, b in zip(w, xs)) - f(m)) >= -1e-7 * (1 + abs(f(m)))
+        x, y, t = rnd.uniform(-20, 20), rnd.uniform(-20, 20), rnd.random(); assert abs(t * x * x + (1 - t) * y * y - (t * x + (1 - t) * y) ** 2 - t * (1 - t) * (x - y) ** 2) < 1e-9
+        a, b, c = (rnd.uniform(0, 30) for _ in range(3)); assert math.sqrt((a + b) / 2) >= (math.sqrt(a) + math.sqrt(b)) / 2 - 1e-12 and (a + b + c) ** 3 <= 9 * (a ** 3 + b ** 3 + c ** 3) + 1e-6
+        p, q = rnd.uniform(-20, 20), rnd.uniform(-20, 20); assert (p + q) ** 4 <= 8 * (p ** 4 + q ** 4) + 1e-6
+        A = rnd.uniform(0.01, 179.9); B = rnd.uniform(0.01, 179.99 - A); assert sen(A) + sen(B) + sen(180 - A - B) <= 3 * math.sqrt(3) / 2 + 1e-12
+        # chefão
+        u = rnd.uniform(1e-3, 3); assert 1 / (1 + u * u) >= 1 - u / 2 - 1e-12
+        v = rnd.uniform(1e-3, 3 - u); z = 3 - u - v
+        if z > 0: assert sum(1 / (1 + k * k) for k in (u, v, z)) >= 1.5 - 1e-12
+    f = lambda x: 1 / (1 + Fr(x) ** 2)
+    assert [f(Fr(k, 5)) for k in (1, 2, 3)] == [Fr(25, 26), Fr(25, 29), Fr(25, 34)] and [f(k) for k in (1, 2, 3)] == [Fr(1, 2), Fr(1, 5), Fr(1, 10)]
+    assert (f(Fr(1, 5)) + f(Fr(3, 5))) / 2 == Fr(375, 442) < f(Fr(2, 5)) and (f(1) + f(3)) / 2 == Fr(3, 10) > f(2) and abs(375 / 442 - 0.848) < 1e-3 and abs(25 / 29 - 0.862) < 1e-3
+    # texto: exemplos, tabelas, pegadinha
+    assert perto(max(math.sqrt(s) + math.sqrt(18 - s) for s in grade(0, 18)), 6)
+    g = grade(0, 6, 700); assert perto(min(1 / a + 1 / b + 1 / (6 - a - b) for a in g for b in g if a + b < 6 - 1e-9), 1.5, 1e-2)
+    assert (4 ** 4, 8 * 32, 6 ** 4, 8 * (16 + 256), 1, 8 * (16 + 81)) == (256, 256, 1296, 2176, 1, 776) and (6 ** 3, 9 * 24, 9 * 36, 27, 9 * 27) == (216, 216, 324, 27, 243)
+    assert abs(math.sqrt(10) - 3.162) < 1e-3 and abs(math.sqrt(8) - 2.828) < 1e-3 and abs(math.sqrt(2) - 1.41) < 5e-3 and abs((1 + math.sqrt(3)) / 2 - 1.37) < 5e-3
+    assert (25, 34, 9) == (5 ** 2, (4 + 64) // 2, (8 - 2) ** 2 // 4) and perto(max(x * x + (10 - x) ** 2 for x in grade(0, 10)), 100, 1e-2) and ((-1) ** 3, ((-2) ** 3 + 0) // 2) == (-1, -4)
+    assert perto(min(2 * u / u + 0 * u + (u + 1 / u) for u in grade(0, 5)) - 2, 2) and abs(3 * math.sqrt(3) / 2 * 2 - 2 * 2.5981) < 1e-3
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
