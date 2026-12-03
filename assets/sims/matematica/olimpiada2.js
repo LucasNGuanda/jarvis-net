@@ -135,4 +135,38 @@
       q("[data-v=st]").innerHTML = `Em cada casa, o resto de (n − 1)! na divisão por n. Em verde, as casas em que o resto é n − 1 (ou seja, −1): n = ${e.marcados.join(", ")}. São <b>exatamente os primos</b> até ${N}. Nos compostos o resto é 0, com a única exceção do 4 (resto 2).`; };
     q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value }));
     SIM.olWilsonTab._ult = { poe, est }; desenha(); };
+  /* ---------- TNO05: ordem e raízes primitivas ---------- */
+  O.ordem = (a, n) => { if (O.mdc(a, n) !== 1) return null; let k = 1, x = ((a % n) + n) % n; while (x !== 1 % n) { x = (x * a) % n; k++; } return k; };
+
+  /* nome: "Ordem: o ciclo das potências de a módulo n" · matéria: Matemática · tema: TNO05 */
+  SIM.olOrdem = (el, F) => { let a = 2, n = 7;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "módulo n", 2, 31, n, 190)}${sl("a", "base a", 1, 30, a, 190)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const ord = O.ordem(a, n), phi = O.phi(n), ciclo = []; if (ord) for (let k = 1; k <= ord; k++) ciclo.push(O.potmod(a, k, n)); return { a, n, mdc: O.mdc(a, n), ord, phi, ciclo, prim: ord === phi }; };
+    const poe = (o) => { ({ a, n } = { a, n, ...o }); n = Math.max(2, Math.min(31, Math.round(+n))); a = Math.max(1, Math.min(n - 1, Math.round(+a))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; q("[data-v=a]").value = String(a); q("[data-r=a]").textContent = a; let s = "", H = 60;
+      if (e.ord) { const m = e.ord, R0 = Math.max(56, Math.min(92, 26 + m * 4.4)), cx = 280, cy = R0 + 26; H = 2 * R0 + 52; const pos = (i) => [cx + R0 * Math.sin((2 * Math.PI * i) / m), cy - R0 * Math.cos((2 * Math.PI * i) / m)];
+        s += `<circle cx="${cx}" cy="${cy}" r="${R0}" style="fill:none;stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 4"/>`;
+        e.ciclo.forEach((v, i) => { const [x, y] = pos(i + 1), um = v === 1, r = m > 20 ? 10 : 12.5; s += `<circle data-k="${i + 1}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--card2);stroke:${um ? "var(--ok)" : "var(--mod)"};stroke-width:${um ? 2.4 : 1.5}"/>` + T(x, y + 4, v, { f: m > 20 ? 9.5 : 11.5, w: 700, c: um ? "var(--ok)" : "var(--ink)" }); });
+        s += T(cx, cy - 2, `ordem ${m}`, { f: 13, w: 700, c: "var(--ink)" }) + T(cx, cy + 14, `× ${a} a cada passo`, { f: 10, c: "var(--ink2)" }); }
+      else s += T(280, 34, `mdc(${a}, ${n}) = ${e.mdc}: nenhuma potência de ${a} deixa resto 1`, { f: 12.5, c: "var(--bad)", w: 700 });
+      q("[data-v=pal]").innerHTML = svg(560, H, s);
+      q("[data-v=lt]").innerHTML = vis(`ordem de ${a} módulo ${n}`, e.ord || "não existe") + vis("φ(n)", e.phi) + vis("raiz primitiva?", e.ord ? (e.prim ? "sim" : "não") : "—");
+      q("[data-v=st]").innerHTML = e.ord ? `As potências ${a}<sup>1</sup>, ${a}<sup>2</sup>, … módulo ${n}, no sentido horário, até o primeiro 1 (em verde, no alto). A volta tem <b>${e.ord}</b> casas: é a ordem de ${a} módulo ${n}. Depois do 1 tudo se repete. A ordem ${e.ord} divide φ(${n}) = ${e.phi}` + (e.prim ? ` e é igual a ele: as potências de ${a} passam por <b>todos</b> os restos primos com ${n}. Por isso ${a} é uma <b>raiz primitiva</b> módulo ${n}.` : `, mas é menor: as potências de ${a} só alcançam ${e.ord} dos ${e.phi} restos primos com ${n}.`) : `A ordem só existe quando a base não tem fator comum com o módulo.`; };
+    ["a", "n"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: ev.target.value })));
+    SIM.olOrdem._ult = { poe, est }; desenha(); };
+
+  /* nome: "Raízes primitivas: a ordem de cada resto módulo p" · matéria: Matemática · tema: TNO05 */
+  SIM.olPrimitivas = (el, F) => { const PS = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]; let i = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("i", "primo p", 0, PS.length - 1, i, 220)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const p = PS[i], ords = [], prims = [], cont = {}; for (let a = 1; a < p; a++) { const o = O.ordem(a, p); ords.push(o); cont[o] = (cont[o] || 0) + 1; if (o === p - 1) prims.push(a); } return { p, ords, prims, cont, phi: O.phi(p - 1) }; };
+    const poe = (o) => { if (o.p !== undefined) o = { i: PS.indexOf(+o.p) }; ({ i } = { i, ...o }); i = Math.max(0, Math.min(PS.length - 1, Math.round(+i))); desenha(); };
+    const desenha = () => { const e = est(), m = e.p - 1, porL = Math.min(m, 15), w = Math.min(36, 540 / porL), x0 = (560 - porL * w) / 2, linhas = Math.ceil(m / porL); q("[data-v=i]").value = String(i); q("[data-r=i]").textContent = e.p;
+      let s = ""; e.ords.forEach((o, k) => { const lin = Math.floor(k / porL), col = k % porL, pr = o === m, y = 4 + lin * 60; s += T(x0 + (col + 0.5) * w, y + 12, "a = " + (k + 1), { f: 9.5, c: pr ? "var(--ok)" : "var(--ink2)", w: pr ? 700 : 400 }) + `<rect data-a="${k + 1}" data-p="${pr ? 1 : 0}" x="${x0 + col * w + 2}" y="${y + 18}" width="${w - 4}" height="28" rx="5" style="fill:var(--card2);stroke:${pr ? "var(--ok)" : "var(--line)"};stroke-width:${pr ? 2.2 : 1}"/>` + T(x0 + (col + 0.5) * w, y + 37, o, { f: 12, w: 700, c: pr ? "var(--ok)" : "var(--ink)" }); });
+      q("[data-v=pal]").innerHTML = svg(560, linhas * 60 + 2, s); const ds = Object.keys(e.cont).map(Number).sort((x, y) => x - y);
+      q("[data-v=lt]").innerHTML = vis("raízes primitivas", e.prims.length) + vis(`φ(${m})`, e.phi) + vis("quantos de cada ordem", ds.map((d) => `${e.cont[d]} de ordem ${d}`).join(" · "));
+      q("[data-v=st]").innerHTML = `Em cada casa, a ordem de a módulo ${e.p}. Toda ordem é um divisor de ${m}. Em verde, os de ordem máxima ${m}: são as <b>raízes primitivas</b> módulo ${e.p} (${e.prims.join(", ")}). São ${e.prims.length} = φ(${m}); e, para cada divisor d de ${m}, há exatamente φ(d) restos de ordem d.`; };
+    q("[data-v=i]").addEventListener("input", (ev) => poe({ i: ev.target.value }));
+    SIM.olPrimitivas._ult = { poe, est, PS }; desenha(); };
 })();

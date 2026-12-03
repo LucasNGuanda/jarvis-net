@@ -173,7 +173,7 @@ window.CATALOGO.push(
     ["TNO02","Pequeno Teorema de Fermat",[],true],
     ["TNO03","Teorema de Euler e função totiente",[],true],
     ["TNO04","Teorema de Wilson",[],true],
-    ["TNO05","Ordem e raízes primitivas",[]],
+    ["TNO05","Ordem e raízes primitivas",[],true],
     ["TNO06","Equações diofantinas",[]],
   ] },
   { id:"DES", area:"olim", letra:"DES", cor:"--mS", nome:"Desigualdades", desc:"Médias, Cauchy–Schwarz, rearranjo e Jensen.", temas:[

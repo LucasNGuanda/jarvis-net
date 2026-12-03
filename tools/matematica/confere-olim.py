@@ -742,6 +742,61 @@ def TNO04():
     assert (sum(range(1, 5)), sum(range(1, 7)), 24 % 10, 720 % 21) == (10, 21, 4, 6) and 120 % 11 == 10 and 36 % 7 == 1
     return r
 
+def TNO05():
+    from math import gcd
+    primo = lambda n: n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+    def o(a, n):
+        if gcd(a, n) != 1: return None
+        k, x = 1, a % n
+        while x != 1 % n: x = x * a % n; k += 1
+        return k
+    phi = lambda n: sum(1 for k in range(1, n + 1) if gcd(k, n) == 1)
+    r = {}
+    r[1] = o(2, 7); r[2] = o(3, 7); r[3] = o(2, 17)
+    oc = {o(a, 11) for a in range(1, 11)}; fora = [x for x in (1, 2, 4, 5, 10) if x not in oc]; assert fora == [4] and (o(1, 11), o(10, 11), o(3, 11), o(2, 11)) == (1, 2, 5, 10); r[4] = "C"
+    r[5] = o(2, 9)
+    pr7 = [a for a in range(1, 7) if o(a, 7) == 6]; assert pr7 == [3, 5] and (o(2, 7), o(4, 7), o(6, 7), o(1, 7)) == (3, 3, 2, 1); r[6] = "A"
+    r[8] = sum(1 for a in range(1, 11) if o(a, 11) == 10); assert [pow(2, j, 11) for j in (1, 3, 7, 9)] == [2, 8, 7, 6]
+    r[9] = next(n for n in range(1, 99) if (2 ** n - 1) % 31 == 0); r[10] = o(10, 37); assert 999 == 27 * 37 and 99 % 37 and 9 % 37
+    r[11] = sum(1 for n in range(1, 101) if (2 ** n - 1) % 7 == 0)
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23):
+        m, d = 2 ** p - 1, 2
+        while d * d <= m:
+            while m % d == 0: assert d % p == 1; m //= d
+            d += 1
+        if m > 1: assert m % p == 1
+    r[13] = next(q for q in range(2, 2048) if 2047 % q == 0); assert 2047 == 23 * 89
+    assert [n for n in range(1, 3001) if pow(2, n, n) == 1 % n] == [1]
+    r[15] = o(2, 81); assert 512 % 81 == 26 and pow(2, 18, 81) == 28 and pow(2, 27, 81) == 80
+    for p in range(3, 120):
+        if not primo(p): continue
+        ords = {a: o(a, p) for a in range(1, p)}
+        for d in range(1, p):
+            if (p - 1) % d == 0: assert sum(1 for a in ords if ords[a] == d) == phi(d)
+            else: assert d not in ords.values()
+        g = next(a for a in ords if ords[a] == p - 1); assert pow(g, (p - 1) // 2, p) == p - 1 and sorted(pow(g, j, p) for j in range(1, p)) == list(range(1, p))
+        for j in range(1, p): assert o(pow(g, j, p), p) == (p - 1) // gcd(j, p - 1)
+    for n in range(2, 80):
+        for a in range(1, n):
+            k = o(a, n)
+            if k is None: continue
+            assert phi(n) % k == 0
+            for N in range(1, 3 * k + 2): assert (pow(a, N, n) == 1 % n) == (N % k == 0)
+            for j in range(1, 2 * k + 1): assert o(pow(a, j, n), n) == k // gcd(j, k)
+    # exemplos e texto
+    assert o(3, 11) == 5 and o(2, 19) == 18 and pow(2, 6, 19) == 7 and pow(2, 9, 19) == 18 and [o(a, 8) for a in (1, 3, 5, 7)] == [1, 2, 2, 2]
+    assert [pow(2, k, 7) for k in range(1, 7)] == [2, 4, 1, 2, 4, 1] and [pow(3, k, 7) for k in range(1, 7)] == [3, 2, 6, 4, 5, 1]
+    assert [(j, pow(2, j, 11), o(pow(2, j, 11), 11)) for j in range(1, 11)] == [(1, 2, 10), (2, 4, 5), (3, 8, 10), (4, 5, 5), (5, 10, 2), (6, 9, 5), (7, 7, 10), (8, 3, 5), (9, 6, 10), (10, 1, 1)]
+    for n in range(1, 3001):
+        m, d = n * n + 1, 3
+        while m % 2 == 0: m //= 2
+        while d * d <= m:
+            while m % d == 0: assert d % 4 == 1; m //= d
+            d += 2
+        assert m == 1 or m % 4 == 1
+    assert pow(3, 3, 7) == 6 and pow(2, 5, 11) == 10 and (2 ** 5 - 1, 2 ** 7 - 1, 2 ** 11 - 1) == (31, 127, 2047)
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
