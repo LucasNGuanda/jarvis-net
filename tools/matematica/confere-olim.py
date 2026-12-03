@@ -84,6 +84,91 @@ def DM02():
         assert any(f % 4 == 3 and f not in lista for f in fs)
     return r
 
+def DM03():
+    from fractions import Fraction
+    from functools import lru_cache
+    r = {}
+    S = Fraction(0); alvo = None
+    for n in range(1, 400):
+        S += Fraction(1, n * (n + 1)); assert S == Fraction(n, n + 1)
+        if S == Fraction(99, 100): alvo = n
+    r[1] = alvo
+    assert all((n ** 3 + 5 * n) % 6 == 0 for n in range(1, 2000))
+    r[3] = ("conceito", "B")
+    r[4] = next(n0 for n0 in range(1, 50) if all(2 ** n > n * n for n in range(n0, 300)))
+    Fb = [0, 1, 1]
+    while len(Fb) < 60: Fb.append(Fb[-1] + Fb[-2])
+    assert all(sum(Fb[1:n + 1]) == Fb[n + 2] - 1 for n in range(1, 50))
+    pode = lambda a, b, n: any((n - b * y) % a == 0 for y in range(0, n // b + 1))
+    r[6] = max(n for n in range(1, 300) if not pode(4, 7, n))
+    a = [0, 1, 3]
+    for n in range(3, 11): a.append(3 * a[-1] - 2 * a[-2])
+    r[8] = a[10]; assert all(a[n] == 2 ** n - 1 for n in range(1, 11))
+    assert all((1 + Fraction(x, 10)) ** n >= 1 + n * Fraction(x, 10) for x in range(-10, 40) for n in range(1, 30))
+    # P10: com passo de 3 em 3, quais conjuntos de bases alcançam 1..60
+    def alcanca(bases):
+        v = set(bases)
+        for k in range(1, 61):
+            if k in v: v.add(k + 3)
+        return all(k in v for k in range(1, 61))
+    ops = {"A": [1], "B": [1, 2], "C": [1, 4, 7], "D": [1, 2, 3], "E": []}
+    certas = [k for k, b in ops.items() if alcanca(b)]; assert len(certas) == 1; r[10] = certas[0]
+    r[12] = 1 + 20 * 21 // 2; assert r[12] == 20 * 20 - 20 * 19 // 2 + 1
+    Rg = 1
+    for k in range(1, 21): Rg += k
+    assert Rg == r[12]
+    assert all(sum(Fraction(1, i * i) for i in range(1, n + 1)) <= 2 - Fraction(1, n) for n in range(1, 200))
+    @lru_cache(None)
+    def q(m, n):
+        if m * n == 1: return frozenset([0])
+        v = set()
+        for i in range(1, m): v |= {1 + x + y for x in q(i, n) for y in q(m - i, n)}
+        for j in range(1, n): v |= {1 + x + y for x in q(m, j) for y in q(m, n - j)}
+        return frozenset(v)
+    assert q(6, 8) == frozenset([47]); r[14] = 47
+    # exemplos e teoria
+    assert all((4 ** n + 15 * n - 1) % 9 == 0 for n in range(1, 200)) and all(pode(3, 5, n) for n in range(8, 500)) and not pode(3, 5, 7)
+    f = 1
+    for n in range(1, 60):
+        f *= n; assert (f > 2 ** n) == (n >= 4)
+    assert all(sum(range(1, 2 * n, 2)) == n * n for n in range(1, 300))
+    # postos: sempre existe partida boa (sorteios com semente fixa)
+    import random
+    rnd = random.Random(7)
+    for _ in range(300):
+        n = rnd.randint(1, 8); d = [rnd.randint(1, 9) for _ in range(n)]; g = [0] * n
+        for _ in range(sum(d)): g[rnd.randrange(n)] += 1
+        def serve(s):
+            t = 0
+            for i in range(n):
+                t += g[(s + i) % n] - d[(s + i) % n]
+                if t < 0: return False
+            return True
+        assert any(serve(s) for s in range(n))
+    # Zeckendorf: todo n até 2000 é soma de Fibonaccis distintos não consecutivos (guloso)
+    fib = [1, 2]
+    while fib[-1] < 5000: fib.append(fib[-1] + fib[-2])
+    for n in range(1, 2001):
+        m = n; idx = []
+        while m:
+            i = max(k for k in range(len(fib)) if fib[k] <= m); idx.append(i); m -= fib[i]
+        assert all(idx[k] - idx[k + 1] >= 2 for k in range(len(idx) - 1))
+    # torneios: caminho por todas as cidades (todos os torneios de 4 e amostras de 6)
+    def tem_caminho(n, vai):
+        return any(all(vai[(c[i], c[i + 1])] for i in range(n - 1)) for c in permutations(range(n)))
+    pares = list(combinations(range(4), 2))
+    for bits in product([0, 1], repeat=len(pares)):
+        vai = {}
+        for (a_, b_), t in zip(pares, bits): vai[(a_, b_)] = bool(t); vai[(b_, a_)] = not t
+        assert tem_caminho(4, vai)
+    pares = list(combinations(range(6), 2))
+    for _ in range(60):
+        vai = {}
+        for (a_, b_) in pares:
+            t = rnd.random() < 0.5; vai[(a_, b_)] = t; vai[(b_, a_)] = not t
+        assert tem_caminho(6, vai)
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

@@ -106,12 +106,12 @@
 
   /* nome: "A fração que nunca chega: p² − n·q² para a raiz de n" · matéria: Matemática · tema: DM02 */
   SIM.olRaiz = (el, F) => { let n = 2, Q = 12;
-    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "raiz de n, com n =", 2, 30, n, 200)}${sl("Q", "denominadores de 1 até", 1, 500, Q, 220)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "raiz de n, com n =", 2, 30, n, 150)}${sl("Q", "denominadores de 1 até", 1, 500, Q, 170)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
-    const est = () => { const v = O.sobras(n, Q), zero = v.find((x) => x.d === 0) || null, menor = v.reduce((a, b) => (Math.abs(b.d) < Math.abs(a.d) ? b : a)), perto = v.reduce((a, b) => (Math.abs(b.p / b.q - Math.sqrt(n)) < Math.abs(a.p / a.q - Math.sqrt(n)) ? b : a)); return { n, Q, zero, menor, perto, quadrado: Math.round(Math.sqrt(n)) ** 2 === n, lista: v }; };
+    const est = () => { const v = O.sobras(n, Q), zero = v.find((x) => x.d === 0) || null, menor = v.reduce((a, b) => (Math.abs(b.d) <= Math.abs(a.d) ? b : a)), perto = v.reduce((a, b) => (Math.abs(b.p / b.q - Math.sqrt(n)) < Math.abs(a.p / a.q - Math.sqrt(n)) ? b : a)); return { n, Q, zero, menor, perto, quadrado: Math.round(Math.sqrt(n)) ** 2 === n, lista: v }; };
     const poe = (o) => { ({ n, Q } = { n, Q, ...o }); n = Math.max(2, Math.min(30, Math.round(+n))); Q = Math.max(1, Math.min(500, Math.round(+Q))); desenha(); };
     const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; q("[data-v=Q]").value = String(Q); q("[data-r=Q]").textContent = Q;
-      const m = e.lista.slice(0, 12), w = 42, x0 = (560 - m.length * w) / 2; let s = T(x0 - 6, 22, "q", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 48, "p", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 76, "sobra", { f: 11, a: "end", c: "var(--ink2)" });
+      const m = e.lista.slice(0, 12), w = 38, x0 = (560 - m.length * w) / 2; let s = T(x0 - 6, 22, "q", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 48, "p", { f: 11, a: "end", c: "var(--ink2)" }) + T(x0 - 6, 76, "sobra", { f: 11, a: "end", c: "var(--ink2)" });
       m.forEach((x, i) => { s += `<rect x="${x0 + i * w + 2}" y="60" width="${w - 4}" height="24" rx="5" style="fill:${x.d === 0 ? "var(--ok)" : "var(--card2)"};fill-opacity:${x.d === 0 ? 0.6 : 1};stroke:var(--line)"/>` + T(x0 + i * w + w / 2, 22, x.q, { f: 12, c: "var(--ink2)" }) + T(x0 + i * w + w / 2, 48, x.p, { f: 12 }) + T(x0 + i * w + w / 2, 77, String(x.d).replace("-", "−"), { f: 12, w: 700, c: x.d === 0 ? "var(--ink)" : "var(--mod)" }); });
       q("[data-v=pal]").innerHTML = svg(560, 92, s);
       q("[data-v=lt]").innerHTML = vis("fração mais próxima", `${e.perto.p}/${e.perto.q}`) + vis("(p/q)²", ((e.perto.p / e.perto.q) ** 2).toFixed(8).replace(".", ",")) + vis("menor sobra |p² − n·q²|", Math.abs(e.menor.d)) + vis("sobra zero?", e.zero ? `sim: ${e.zero.p}/${e.zero.q}` : "nunca");
@@ -132,4 +132,49 @@
       q("[data-v=st]").innerHTML = `N deixa resto 1 na divisão por cada primo da lista; logo nenhum deles divide N. ` + (e.primo ? `Aqui o próprio N é primo, e não está na lista.` : `Aqui N <b>não</b> é primo (cuidado: o argumento não diz que N é primo!), mas os seus fatores primos, ${e.fat.map((p) => p.toLocaleString("pt-BR")).join(" e ")}, estão todos fora da lista.`) + ` De um jeito ou de outro, apareceu primo novo: nenhuma lista finita contém todos os primos.`; };
     q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value }));
     SIM.olEuclides._ult = { poe, est }; desenha(); };
+  /* ---------- DM03: indução ---------- */
+  /* cobre o tabuleiro 2ⁿ × 2ⁿ, menos a casa (fi, fj), com triminós em L. Devolve a grade com o número da peça em cada casa (0 na casa que falta) */
+  O.triminos = (n, fi, fj) => { const N = 2 ** n, g = Array.from({ length: N }, () => Array(N).fill(-1)); let id = 0; g[fi][fj] = 0;
+    const rec = (t, l, sz, hi, hj) => { if (sz === 1) return; const h = sz / 2, me = ++id, qs = [[t, l, t + h - 1, l + h - 1], [t, l + h, t + h - 1, l + h], [t + h, l, t + h, l + h - 1], [t + h, l + h, t + h, l + h]];
+      qs.forEach(([qt, ql, ci, cj]) => { const dentro = hi >= qt && hi < qt + h && hj >= ql && hj < ql + h; if (dentro) rec(qt, ql, h, hi, hj); else { g[ci][cj] = me; rec(qt, ql, h, ci, cj); } }); };
+    rec(0, 0, N, fi, fj); return g; };
+  O.selos = (a, b, n) => { for (let y = 0; b * y <= n; y++) if ((n - b * y) % a === 0) return [(n - b * y) / a, y]; return null; };
+
+  /* nome: "Triminós em L: o tabuleiro 2ⁿ × 2ⁿ sem uma casa" · matéria: Matemática · tema: DM03 */
+  SIM.olTrimino = (el, F) => { let n = 3, fi = 2, fj = 5;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("n", "n (lado 2ⁿ) =", 1, 5, n, 110)}${sl("i", "linha da casa que falta", 1, 32, fi + 1, 130)}${sl("j", "coluna", 1, 32, fj + 1, 130)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const N = 2 ** n, g = O.triminos(n, fi, fj); return { n, lado: N, falta: [fi, fj], pecas: (N * N - 1) / 3, grade: g }; };
+    const poe = (o) => { if (o.i !== undefined) o.fi = o.i - 1; if (o.j !== undefined) o.fj = o.j - 1; ({ n, fi, fj } = { n, fi, fj, ...o }); n = Math.max(1, Math.min(5, Math.round(+n))); const N = 2 ** n; fi = Math.max(0, Math.min(N - 1, Math.round(+fi))); fj = Math.max(0, Math.min(N - 1, Math.round(+fj))); desenha(); };
+    const CS = ["var(--mod)", "var(--ok)", "var(--warn)", "var(--mC)", "var(--mK3)", "var(--mK5)"];
+    const desenha = () => { const e = est(), N = e.lado, g = e.grade, c = Math.min(40, 288 / N), x0 = (560 - N * c) / 2, y0 = 6; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; [["i", fi], ["j", fj]].forEach(([k, v]) => { const sld = q(`[data-v=${k}]`); sld.max = N; sld.value = String(v + 1); q(`[data-r=${k}]`).textContent = v + 1; });
+      let s = ""; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) s += `<rect data-c="${i},${j}" x="${(x0 + j * c).toFixed(2)}" y="${(y0 + i * c).toFixed(2)}" width="${c.toFixed(2)}" height="${c.toFixed(2)}" style="fill:${g[i][j] === 0 ? "var(--ink)" : CS[(g[i][j] * 7 + (g[i][j] >> 2)) % CS.length]};fill-opacity:${g[i][j] === 0 ? 0.9 : 0.5};cursor:pointer"/>`;
+      /* contorno das peças: risco onde a casa vizinha é de outra peça */
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (j + 1 < N && g[i][j] !== g[i][j + 1]) s += `<line x1="${(x0 + (j + 1) * c).toFixed(2)}" y1="${(y0 + i * c).toFixed(2)}" x2="${(x0 + (j + 1) * c).toFixed(2)}" y2="${(y0 + (i + 1) * c).toFixed(2)}" style="stroke:var(--bg);stroke-width:2"/>`; if (i + 1 < N && g[i][j] !== g[i + 1][j]) s += `<line x1="${(x0 + j * c).toFixed(2)}" y1="${(y0 + (i + 1) * c).toFixed(2)}" x2="${(x0 + (j + 1) * c).toFixed(2)}" y2="${(y0 + (i + 1) * c).toFixed(2)}" style="stroke:var(--bg);stroke-width:2"/>`; }
+      s += `<rect x="${x0}" y="${y0}" width="${N * c}" height="${N * c}" style="fill:none;stroke:var(--line2);stroke-width:1.5"/>` + (n > 1 ? `<line x1="${x0 + (N * c) / 2}" y1="${y0}" x2="${x0 + (N * c) / 2}" y2="${y0 + N * c}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4"/><line x1="${x0}" y1="${y0 + (N * c) / 2}" x2="${x0 + N * c}" y2="${y0 + (N * c) / 2}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4"/>` : "");
+      q("[data-v=pal]").innerHTML = svg(560, y0 + N * c + 8, s);
+      q("[data-v=pal]").querySelectorAll("[data-c]").forEach((r) => r.addEventListener("click", () => { const [i, j] = r.dataset.c.split(",").map(Number); poe({ fi: i, fj: j }); }));
+      q("[data-v=lt]").innerHTML = vis("tabuleiro", `${N} × ${N}`) + vis("casas a cobrir", N * N - 1) + vis("triminós usados", e.pecas) + vis("casa que falta", `linha ${fi + 1}, coluna ${fj + 1}`);
+      q("[data-v=st]").innerHTML = n === 1 ? `Base: num tabuleiro 2 × 2 sem uma casa, as três casas restantes formam exatamente um triminó em L.` : `Passo: corte o tabuleiro ${N} × ${N} nos quatro quadrantes (linhas tracejadas). Um deles tem a casa que falta. Um triminó posto bem no centro tira uma casa de cada um dos outros três. Agora os quatro quadrantes são tabuleiros ${N / 2} × ${N / 2} <b>sem uma casa</b>, e a hipótese de indução cobre cada um. Clique numa casa para mudar a que falta: o método funciona para qualquer uma.`; };
+    ["n", "i", "j"].forEach((k) => q(`[data-v=${k}]`).addEventListener("input", (ev) => poe({ [k]: +ev.target.value })));
+    SIM.olTrimino._ult = { poe, est }; desenha(); };
+
+  O.PARES_SELO = [[3, 5], [4, 7], [5, 8], [3, 7], [5, 6]];
+  /* nome: "Selos de dois valores: a indução forte em ação" · matéria: Matemática · tema: DM03 */
+  SIM.olSelos = (el, F) => { let a = 3, b = 5, n = 23;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts escolha">${O.PARES_SELO.map(([x, y]) => `<button class="bt peq" data-s="${x},${y}" aria-pressed="${x === a && y === b}">selos de ${x} e ${y}</button>`).join("")}</div><div class="bts" style="margin-top:8px">${sl("n", "valor n =", 1, 60, n, 300)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const M = a * b - a - b, r = O.selos(a, b, n), imp = []; for (let k = 1; k <= 60; k++) if (!O.selos(a, b, k)) imp.push(k); const cadeia = []; if (r) { let k = n; cadeia.push(k); while (k - a > M) { k -= a; cadeia.push(k); } } return { a, b, n, pode: !!r, x: r ? r[0] : null, y: r ? r[1] : null, maior: M, impossiveis: imp, cadeia, bases: Array.from({ length: a }, (_, i) => M + 1 + i) }; };
+    const poe = (o) => { ({ a, b, n } = { a, b, n, ...o }); if (!O.PARES_SELO.some(([x, y]) => x === a && y === b)) { a = 3; b = 5; } n = Math.max(1, Math.min(60, Math.round(+n))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; el.querySelectorAll("[data-s]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.s === a + "," + b));
+      const C = 20, c = 26, h = 22, x0 = 20; let s = ""; for (let k = 1; k <= 60; k++) { const i = Math.floor((k - 1) / C), j = (k - 1) % C, pode = !e.impossiveis.includes(k), base = e.bases.includes(k), cad = e.cadeia.includes(k);
+        s += `<rect data-k="${k}" data-p="${pode ? 1 : 0}" x="${x0 + j * c}" y="${6 + i * h}" width="${c - 2}" height="${h - 2}" rx="4" style="fill:${!pode ? "var(--bad)" : base ? "var(--warn)" : "var(--ok)"};fill-opacity:${cad ? 0.85 : 0.35};stroke:${k === n ? "var(--ink)" : "var(--line)"};stroke-width:${k === n ? 2 : 1}"/>` + T(x0 + j * c + c / 2 - 1, 6 + i * h + 14.5, k, { f: 10.5, w: 600 }); }
+      s += [["var(--bad)", "impossível"], ["var(--warn)", "bases da indução"], ["var(--ok)", "possível"]].map(([cor, t], k) => `<rect x="${x0 + k * 150}" y="${80}" width="12" height="12" rx="3" style="fill:${cor};fill-opacity:.6"/>` + T(x0 + k * 150 + 18, 90, t, { f: 11.5, a: "start", c: "var(--ink2)" })).join("");
+      q("[data-v=pal]").innerHTML = svg(560, 100, s);
+      q("[data-v=lt]").innerHTML = vis(`${n} com selos de ${a} e ${b}`, e.pode ? `${e.x} × ${a} + ${e.y} × ${b}` : "impossível") + vis("maior valor impossível", e.maior) + vis("quantos impossíveis", e.impossiveis.length) + vis("bases da indução", e.bases.join(", "));
+      q("[data-v=st]").innerHTML = !e.pode ? `${n} não pode ser formado com selos de ${a} e ${b} (teste todas as quantidades do selo de ${b}: nenhuma deixa um múltiplo de ${a}). O maior valor impossível é ${e.maior}.`
+        : n > e.maior + a ? `Indução forte: para formar ${n}, tire um selo de ${a} e use o que já se sabe para ${n - a}. A descida ${e.cadeia.join(" → ")} termina numa das <b>${a} bases</b> (${e.bases.join(", ")}), que são conferidas uma a uma. É por isso que são precisas ${a} bases seguidas: o passo volta ${a} casas.`
+        : n > e.maior ? `${n} é uma das ${a} bases da indução (${e.bases.join(", ")}): confere-se na mão, ${n} = ${e.x} × ${a} + ${e.y} × ${b}. A partir delas, somando selos de ${a}, chega-se a todo valor maior.` : `${n} pode ser formado (${e.x} × ${a} + ${e.y} × ${b}), mas está abaixo do maior impossível, ${e.maior}: nessa região os valores possíveis e impossíveis se misturam, e a indução ainda não começou.`; };
+    q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value })); el.querySelectorAll("[data-s]").forEach((x) => x.addEventListener("click", () => { const [u, v] = x.dataset.s.split(",").map(Number); poe({ a: u, b: v }); }));
+    SIM.olSelos._ult = { poe, est }; desenha(); };
 })();

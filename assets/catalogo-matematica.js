@@ -162,7 +162,7 @@ window.CATALOGO.push(
   { id:"DM", area:"olim", letra:"DM", cor:"--mA", nome:"Técnicas de demonstração", desc:"Indução, absurdo, contrapositiva, casa dos pombos e invariantes.", temas:[
     ["DM01","Demonstração direta e contrapositiva",[],true],
     ["DM02","Demonstração por absurdo",[],true],
-    ["DM03","Indução e indução forte",[]],
+    ["DM03","Indução e indução forte",[],true],
     ["DM04","Contagem dupla",[]],
     ["DM05","Princípio da casa dos pombos",[]],
     ["DM06","Princípio extremal",[]],
