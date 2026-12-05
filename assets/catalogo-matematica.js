@@ -196,7 +196,7 @@ window.CATALOGO.push(
   ] },
   { id:"FUN", area:"olim", letra:"FUN", cor:"--mK1", nome:"Equações funcionais", desc:"Substituições, injetividade e Cauchy.", temas:[
     ["FUN01","Técnicas básicas de substituição",[],true],
-    ["FUN02","Cauchy e suas variantes",[]],
+    ["FUN02","Cauchy e suas variantes",[],true],
     ["FUN03","Problemas de olimpíada",[]],
   ] },
   { id:"PRI", area:"olim", letra:"PRI", cor:"--mK5", nome:"Projeto números primos", desc:"O projeto pessoal do autor: fórmulas e padrões dos primos.", temas:[

@@ -1962,6 +1962,94 @@ def FUN01():
     assert not eq(lambda t: 1 if t > 0 else 0) and not eq(lambda t: 5 if t == 0 else 0) and not eq(lambda t: t)
     return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
 
+def FUN02():
+    """Frações exatas. Os valores saem dos degraus (somar de um em um, trocar o sinal, dividir), não da fórmula cx."""
+    from fractions import Fraction as Fr
+    from math import log, exp, sqrt, isclose
+    import random
+    rnd = random.Random(11); r = {}
+    def soma_n(v, n):   # f(n·a) a partir de f(a) = v, somando de um em um
+        t = Fr(0)
+        for _ in range(n): t += v
+        return t
+    def divide(v, n):   # f(a/n): o único t com n parcelas iguais a t somando v
+        t = Fr(v) / n; assert soma_n(t, n) == v; return t
+    # P1
+    r[1] = soma_n(Fr(3), 7)
+    # P2: f(2) = 10; 4 parcelas de 1/2
+    r[2] = divide(10, 4)
+    # P3: f(3) = 12 → f(1) → f(5) → f(5/2)
+    f1 = divide(12, 3); r[3] = divide(soma_n(f1, 5), 2)
+    r[4] = ("conceito", "D")
+    # P5: multiplicando de um em um
+    t = Fr(1)
+    for _ in range(5): t *= 2
+    r[5] = t
+    # P6: 32 = 2·2·2·2·2
+    v, x = Fr(3), 2
+    while x < 32: x *= 2; v += 3
+    assert x == 32; r[6] = v
+    # P7: direto pela equação: f(2) = f(1) + f(1) − 3; f(4) = f(2) + f(2) − 3
+    f2 = 5 + 5 - 3; r[7] = f2 + f2 - 3; g = lambda t: 2 * t + 3; assert g(4) == r[7] and all(g(a + b) == g(a) + g(b) - 3 for a in range(-9, 10) for b in range(-9, 10))
+    # P8: 7 = (1 + f4)/2; f4 = (7 + f6)/2
+    f4 = 2 * 7 - 1; r[8] = 2 * f4 - 7; g = lambda t: 3 * t + 1; assert g(0) == 1 and g(2) == 7 and g(6) == r[8]
+    r[9] = ("conceito", "B")
+    for c in (0, 2, Fr(7, 3)): assert all(c * (a + b) == c * a + c * b for a in range(-5, 6) for b in range(-5, 6))
+    assert (1 + 2) ** 2 != 1 + 4 and abs(1 + (-1)) != abs(1) + abs(-1)   # x² e |x| não são aditivas
+    # P10
+    r[10] = sqrt(9.0)
+    # P11: 4 = 2t + 2·(1/4)
+    r[11] = (Fr(4) - Fr(1, 2)) / 2; g = lambda t: t * t + 3 * t; assert g(Fr(1)) == 4 and g(Fr(1, 2)) == r[11]
+    qs = [Fr(rnd.randint(-30, 30), rnd.randint(1, 9)) for _ in range(40)]; assert all(g(a + b) == g(a) + g(b) + 2 * a * b for a in qs for b in qs)
+    # P13: raízes de 2x² + 6x − 20, por varredura de inteiros e pela fórmula
+    rz = [x for x in range(-50, 51) if 2 * x * x + 6 * x == 20]; assert rz == [-5, 2]; r[13] = 2
+    # P15: fatoração à mão
+    def fat(n):
+        d, o = 2, []
+        while n > 1:
+            while n % d == 0: o.append(d); n //= d
+            d += 1
+        return o
+    r[15] = sum(fat(360)) - sum(fat(7)); assert fat(360) == [2, 2, 2, 3, 3, 5]
+    # uma função assim existe e cumpre a equação: soma dos primos com multiplicidade (numerador menos denominador)
+    fp = lambda q: sum(fat(q.numerator)) - sum(fat(q.denominator)); ps = [Fr(rnd.randint(1, 60), rnd.randint(1, 60)) for _ in range(40)]; assert all(fp(a * b) == fp(a) + fp(b) for a in ps for b in ps) and fp(Fr(360, 7)) == 10
+    # exemplos
+    assert divide(soma_n(Fr(6), 5), 3) == 10
+    g = lambda t: t * t + 4 * t; assert g(Fr(1)) == 5 and g(Fr(3)) == 21 and all(g(a + b) == g(a) + g(b) + 2 * a * b for a in qs for b in qs)
+    assert isclose(3 ** 2, 9) and isclose(3 ** -2, 1 / 9) and isclose(3 ** .5, sqrt(3))
+    # teoria: escada em números (f(1) = 3)
+    assert soma_n(Fr(3), 3) == 9 and divide(9, 2) == Fr(9, 2)
+    # variantes: cada família cumpre a equação e a troca dá função aditiva
+    xs = [rnd.uniform(.2, 5) for _ in range(30)]
+    for k in (-3, -1, 0, 2, 2.5):
+        fam = [(lambda x: 2 ** (k * x), lambda f: (lambda t: log(f(t))), lambda f, x, y: (f(x + y), f(x) * f(y))),
+               (lambda x: k * log(x), lambda f: (lambda t: f(exp(t))), lambda f, x, y: (f(x * y), f(x) + f(y))),
+               (lambda x: x ** k, lambda f: (lambda t: log(f(exp(t)))), lambda f, x, y: (f(x * y), f(x) * f(y))),
+               (lambda x: k * x + 3, lambda f: (lambda t: f(t) - f(0)), lambda f, x, y: (f((x + y) / 2), (f(x) + f(y)) / 2)),
+               (lambda x: k * x + 3, lambda f: (lambda t: f(t) - 3), lambda f, x, y: (f(x + y), f(x) + f(y) - 3)),
+               (lambda x: x * x + k * x, lambda f: (lambda t: f(t) - t * t), lambda f, x, y: (f(x + y), f(x) + f(y) + 2 * x * y))]
+        for f, troca, eq in fam:
+            g = troca(f)
+            for x in xs[:12]:
+                for y in xs[12:24]:
+                    a, b = eq(f, x, y); assert isclose(a, b, rel_tol=1e-9, abs_tol=1e-9) and isclose(g(x + y), g(x) + g(y), rel_tol=1e-9, abs_tol=1e-9)
+    # P14 (Pexider): f = cx + a + b, g = cx + a, h = cx + b
+    for c, a, b in ((2, 1, -3), (Fr(1, 2), 0, 5)):
+        f = lambda t: c * t + a + b; gg = lambda t: c * t + a; h = lambda t: c * t + b; assert all(f(x + y) == gg(x) + h(y) and (f(x + y) - f(0)) == (f(x) - f(0)) + (f(y) - f(0)) for x in qs[:15] for y in qs[:15])
+    # P16: 0 e x cumprem as duas; 2x não
+    assert all((x + y, x * y) == (x + y, x * y) for x in qs[:5] for y in qs[:5]) and any(2 * (x * y) != (2 * x) * (2 * y) for x in qs[:5] for y in qs[:5])
+    # chefão: f = cx cumpre; e as contas dos passos (1) e (3), com f(x) = Fv e f(1) = c números QUAISQUER (não supõe f = cx)
+    for _ in range(200):
+        x = Fr(rnd.randint(-20, 20), rnd.randint(1, 7)); c = Fr(rnd.randint(-9, 9), rnd.randint(1, 5)); Fv = Fr(rnd.randint(-30, 30), rnd.randint(1, 5))
+        if x in (0, 1): continue
+        assert 1 / (x - 1) - 1 / x == 1 / (x * x - x) and c * (1 / x) == (c * x) / (x * x)
+        # (1): de (Fv − c)/(x − 1)² − Fv/x² = (S − Fv)/(x²(x − 1)²) sai S = 2x·Fv − c·x²
+        S = 2 * x * Fv - c * x * x; assert (Fv - c) / (x - 1) ** 2 - Fv / x ** 2 == (S - Fv) / (x * x * (x - 1) ** 2)
+        # (3): as duas expressões de f(t²) diferem exatamente por 4c − 4Fv/x
+        e1 = S + 2 * c + S / x ** 4; e2 = 2 * (x + 1 / x) * (Fv + Fv / x ** 2) - c * (x * x + 2 + 1 / x ** 2); assert e1 - e2 == 4 * c - 4 * Fv / x
+        assert e1 == 2 * x * Fv + 2 * Fv / x ** 3 - c * x * x - c / x ** 2 + 2 * c and e2 == 2 * x * Fv + 4 * Fv / x + 2 * Fv / x ** 3 - c * x * x - 2 * c - c / x ** 2
+    return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

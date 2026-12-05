@@ -601,4 +601,59 @@
       q("[data-v=st]").innerHTML = `A equação vale para todo x, então vale também com 1 − x no lugar de x (segunda linha, em amarelo). As duas linhas formam um sistema com duas incógnitas, f(x) e f(1 − x). ` + (s.tipo === "uma" ? `Como a² ≠ b², o sistema tem solução única: (a² − b²) · f(x) = a · x − b · (1 − x). Vale para todo x, e é a única função possível.` : a === 0 && b === 0 ? `Com a = b = 0, a equação vira 0 = x, falsa para quase todo x: nenhuma função serve.` : a === b ? `Com a = b, os lados esquerdos das duas linhas são iguais, mas os direitos (x e 1 − x) só coincidem em x = 1/2: nenhuma função serve.` : `Com a = −b, somando as duas linhas o lado esquerdo dá 0 e o direito dá 1: nenhuma função serve.`); };
     ["a", "b", "x"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
     SIM.olFuncSistema._ult = { poe, est }; desenha(); };
+
+  /* ---------- FUN02: Cauchy e variantes ---------- */
+  /* Fração p/q reduzida, com o sinal no numerador. */
+  O.fracRed = (p, q) => { if (q < 0) { p = -p; q = -q; } const d = O.mdc(p, q) || 1; return [p / d, q / d]; };
+  O.fracTxt = (p, q) => { const [a, b] = O.fracRed(p, q); return (a < 0 ? "−" : "") + Math.abs(a) + (b === 1 ? "" : "/" + b); };
+  /* Função aditiva com f(1) = c: valor em p/q, pelos degraus (inteiro positivo, negativo, fração). */
+  O.cauchy = (c, p, q) => { const fp = c * p, [n, d] = O.fracRed(fp, q); return { fp, num: n, den: d, val: fp / q }; };
+  /* Variantes: f(k) é a família de soluções; g(f) é a troca que deixa a equação aditiva; esq e dir são os dois lados da variante. x, y > 0 em todas. */
+  const cfx = (k) => (k === 1 ? "x" : k === -1 ? "−x" : String(k).replace("-", "−") + "x");
+  O.FVAR = [
+    { id: "exp", txt: "f(x + y) = f(x) · f(y),  f > 0", troca: "g(x) = ln f(x)", fam: (k) => (k === 0 ? "f(x) = 1" : `f(x) = 2^(${cfx(k)})`), f: (k) => (x) => Math.pow(2, k * x), g: (f) => (t) => Math.log(f(t)), esq: (f, x, y) => f(x + y), dir: (f, x, y) => f(x) * f(y) },
+    { id: "log", txt: "f(xy) = f(x) + f(y),  x, y > 0", troca: "g(t) = f(eᵗ)", fam: (k) => (k === 0 ? "f(x) = 0" : k === 1 ? "f(x) = ln x" : `f(x) = ${String(k).replace("-", "−")} · ln x`), f: (k) => (x) => k * Math.log(x), g: (f) => (t) => f(Math.exp(t)), esq: (f, x, y) => f(x * y), dir: (f, x, y) => f(x) + f(y) },
+    { id: "pot", txt: "f(xy) = f(x) · f(y),  x, y > 0,  f > 0", troca: "g(t) = ln f(eᵗ)", fam: (k) => (k === 0 ? "f(x) = 1" : k === 1 ? "f(x) = x" : `f(x) = x^(${String(k).replace("-", "−")})`), f: (k) => (x) => Math.pow(x, k), g: (f) => (t) => Math.log(f(Math.exp(t))), esq: (f, x, y) => f(x * y), dir: (f, x, y) => f(x) * f(y) },
+    { id: "jensen", txt: "f((x + y)/2) = (f(x) + f(y))/2", troca: "g(x) = f(x) − f(0)", fam: (k) => (k === 0 ? "f(x) = 3" : `f(x) = ${cfx(k)} + 3`), f: (k) => (x) => k * x + 3, g: (f) => (t) => f(t) - f(0), esq: (f, x, y) => f((x + y) / 2), dir: (f, x, y) => (f(x) + f(y)) / 2 },
+    { id: "const", txt: "f(x + y) = f(x) + f(y) − 3", troca: "g(x) = f(x) − 3", fam: (k) => (k === 0 ? "f(x) = 3" : `f(x) = ${cfx(k)} + 3`), f: (k) => (x) => k * x + 3, g: (f) => (t) => f(t) - 3, esq: (f, x, y) => f(x + y), dir: (f, x, y) => f(x) + f(y) - 3 },
+    { id: "quad", txt: "f(x + y) = f(x) + f(y) + 2xy", troca: "g(x) = f(x) − x²", fam: (k) => (k === 0 ? "f(x) = x²" : `f(x) = x² ${k < 0 ? "−" : "+"} ${cfx(Math.abs(k))}`), f: (k) => (x) => x * x + k * x, g: (f) => (t) => f(t) - t * t, esq: (f, x, y) => f(x + y), dir: (f, x, y) => f(x) + f(y) + 2 * x * y },
+  ];
+
+  /* nome: "Escada de Cauchy: de f(1) até qualquer racional" · matéria: Matemática · tema: FUN02 */
+  SIM.olCauchyEscada = (el, F) => { let c = 3, p = 5, qq = 2;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("c", "f(1)", -5, 5, c, 140)}${sl("p", "numerador p", -12, 12, p, 140)}${sl("q", "denominador q", 1, 12, qq, 140)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), mn = (v) => String(v).replace("-", "−");
+    const est = () => Object.assign({ c, p, q: qq, x: p / qq, xTxt: O.fracTxt(p, qq) }, O.cauchy(c, p, qq));
+    const poe = (o) => { const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v))); if (o.c != null) c = lim(o.c, -5, 5); if (o.p != null) p = lim(o.p, -12, 12); if (o.q != null) qq = lim(o.q, 1, 12); desenha(); };
+    const desenha = () => { const s = est(); [["c", c], ["p", p], ["q", qq]].forEach(([n, v]) => { q(`[data-v=${n}]`).value = String(v); q(`[data-r=${n}]`).textContent = mn(v); });
+      const W = 560, H = 300, x0 = 40, x1 = 520, y0 = 112, y1 = 286, X = (x) => x0 + ((x + 12) / 24) * (x1 - x0), Y = (y) => (y0 + y1) / 2 - (y / 60) * ((y1 - y0) / 2), vt = O.fracTxt(s.num, s.den);
+      let g = `<rect x="20" y="8" width="520" height="92" rx="10" style="fill:none;stroke:var(--line)"/>` + T(280, 28, "degrau 1 (somar):  f(" + Math.abs(p) + ") = " + Math.abs(p) + " · f(1) = " + mn(c * Math.abs(p)), { f: 13, c: "var(--ink)" });
+      g += T(280, 48, p < 0 ? "degrau 2 (sinal):  f(" + mn(p) + ") = −f(" + -p + ") = " + mn(s.fp) : "degrau 2 (sinal):  não é preciso, p não é negativo", { f: 13, c: p < 0 ? "var(--ink)" : "var(--ink3)" });
+      g += T(280, 68, qq > 1 ? "degrau 3 (dividir):  " + qq + " · f(" + O.fracTxt(p, qq) + ") = f(" + mn(p) + ") = " + mn(s.fp) : "degrau 3 (dividir):  não é preciso, q = 1", { f: 13, c: qq > 1 ? "var(--ink)" : "var(--ink3)" });
+      g += T(280, 90, "f(" + s.xTxt + ") = " + vt + (s.den === 1 ? "" : " = " + dec(s.val, 3).replace("-", "−")), { f: 15, c: "var(--ok)" });
+      g += `<line x1="${x0}" y1="${Y(0)}" x2="${x1}" y2="${Y(0)}" style="stroke:var(--line)"/><line x1="${X(0)}" y1="${y0}" x2="${X(0)}" y2="${y1}" style="stroke:var(--line)"/>`;
+      for (let k = -12 * qq; k <= 12 * qq; k++) { const x = k / qq, y = c * x; if (Math.abs(y) > 60.001) continue; g += `<circle data-pt="1" cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${qq > 6 ? 1.3 : 2}" style="fill:var(--ink3)"/>`; }
+      g += `<circle cx="${X(1).toFixed(1)}" cy="${Y(c).toFixed(1)}" r="5" style="fill:var(--warn)"/>` + (Math.abs(s.val) <= 60 ? `<circle data-alvo="1" cx="${X(s.x).toFixed(1)}" cy="${Y(s.val).toFixed(1)}" r="6" style="fill:var(--ok)"/>` : ``) + T(x1, Y(0) + 14, "12", { f: 10, c: "var(--ink2)" }) + T(x0, Y(0) + 14, "−12", { f: 10, c: "var(--ink2)" }) + T(X(0) + 12, y0 + 10, "60", { f: 10, c: "var(--ink2)" });
+      q("[data-v=pal]").innerHTML = svg(W, H, g);
+      q("[data-v=lt]").innerHTML = vis("x = p/q", s.xTxt) + vis("f(p)", mn(s.fp)) + vis("f(p/q)", vt) + vis("f(1) · x", dec(c * s.x, 3).replace("-", "−"));
+      q("[data-v=st]").innerHTML = `Só com a equação f(x + y) = f(x) + f(y) e o valor de f(1), os três degraus obrigam f(p/q) = f(1) · p/q. No gráfico: bolinha amarela = f(1); bolinha verde = o racional escolhido; pontinhos = todos os racionais de denominador ${qq} entre −12 e 12. Estão todos sobre a mesma reta pela origem` + (Math.abs(s.val) > 60 ? ` (o ponto escolhido saiu do quadro).` : `.`) + ` Para os irracionais a equação sozinha não diz nada: é aí que entra a hipótese extra.`; };
+    ["c", "p", "q"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    SIM.olCauchyEscada._ult = { poe, est }; desenha(); };
+
+  /* nome: "Variantes de Cauchy: a troca que leva à equação aditiva" · matéria: Matemática · tema: FUN02 */
+  SIM.olCauchyVariantes = (el, F) => { let v = 0, k = 2, x = 2, y = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${O.FVAR.map((g, i) => `<button class="bt peq" data-c="${i}">${g.txt}</button>`).join("")}</div><div class="bts" style="margin-top:8px">${sl("k", "constante k", -3, 3, k, 130)}${sl("x", "x", 1, 6, x, 130)}${sl("y", "y", 1, 6, y, 130)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), mn = (w) => String(w).replace("-", "−"), m = (w) => (Math.abs(w) >= 1e5 ? w.toExponential(3).replace(".", ",").replace("e+", " · 10^").replace("-", "−") : dec(w, Number.isInteger(w) ? 0 : 4).replace("-", "−")), igual = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+    const est = () => { const V = O.FVAR[v], f = V.f(k), g = V.g(f), esq = V.esq(f, x, y), dir = V.dir(f, x, y), gxy = g(x + y), gs = g(x) + g(y); return { v, id: V.id, k, x, y, esq, dir, vale: igual(esq, dir), gx: g(x), gy: g(y), gxy, gsoma: gs, aditiva: igual(gxy, gs), g1: g(1) }; };
+    const poe = (o) => { const lim = (w, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+w))); if (o.v != null) v = lim(o.v, 0, O.FVAR.length - 1); if (o.k != null) k = lim(o.k, -3, 3); if (o.x != null) x = lim(o.x, 1, 6); if (o.y != null) y = lim(o.y, 1, 6); desenha(); };
+    const desenha = () => { const s = est(), V = O.FVAR[v]; el.querySelectorAll("[data-c]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.c === v))); [["k", k], ["x", x], ["y", y]].forEach(([n, w]) => { q(`[data-v=${n}]`).value = String(w); q(`[data-r=${n}]`).textContent = mn(w); });
+      const W = 560, H = 176; let g = `<rect x="20" y="8" width="520" height="160" rx="10" style="fill:none;stroke:var(--line)"/>` + T(280, 28, "variante: " + V.txt, { f: 13, c: "var(--ink)" }) + T(280, 48, "uma solução: " + V.fam(k).replace(/-/g, "−") + ";  em x = " + x + ", y = " + y, { f: 12, c: "var(--ink2)" });
+      g += T(150, 76, "lado esquerdo: " + m(s.esq), { f: 14, c: "var(--ink)" }) + T(410, 76, "lado direito: " + m(s.dir), { f: 14, c: "var(--ink)" }) + T(280, 77, s.vale ? "=" : "≠", { f: 18, c: s.vale ? "var(--ok)" : "var(--bad, #e5484d)" });
+      g += `<line x1="40" y1="94" x2="520" y2="94" style="stroke:var(--line)"/>` + T(280, 114, "a troca: " + V.troca, { f: 13, c: "var(--warn)" });
+      g += T(150, 144, "g(x + y) = " + m(s.gxy), { f: 14, c: "var(--ink)" }) + T(410, 144, "g(x) + g(y) = " + m(s.gsoma), { f: 14, c: "var(--ink)" }) + T(280, 145, s.aditiva ? "=" : "≠", { f: 18, c: s.aditiva ? "var(--ok)" : "var(--bad, #e5484d)" });
+      q("[data-v=pal]").innerHTML = svg(W, H, g);
+      q("[data-v=lt]").innerHTML = vis("g(x)", m(s.gx)) + vis("g(y)", m(s.gy)) + vis("g(1)", m(s.g1)) + vis("g(1) · (x + y)", m(s.g1 * (x + y)));
+      q("[data-v=st]").innerHTML = `Em cima: a função da família cumpre a variante neste par (x, y). Embaixo: depois da troca, a função g cumpre a equação de Cauchy, g(x + y) = g(x) + g(y), e por isso g(x) = g(1) · x (com a hipótese extra de sempre). Desfazendo a troca sai a família de soluções da variante; a constante k é o que sobra livre.` + (V.id === "exp" || V.id === "pot" ? ` Nesta variante a troca usa o logaritmo, e por isso f tem de ser positiva.` : ``); };
+    el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => poe({ v: +b.dataset.c }))); ["k", "x", "y"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    SIM.olCauchyVariantes._ult = { poe, est }; desenha(); };
 })();
