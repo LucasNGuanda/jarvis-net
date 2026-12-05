@@ -200,7 +200,7 @@ window.CATALOGO.push(
     ["FUN03","Problemas de olimpíada",[],true],
   ] },
   { id:"PRI", area:"olim", letra:"PRI", cor:"--mK5", nome:"Projeto números primos", desc:"O projeto pessoal do autor: fórmulas e padrões dos primos.", temas:[
-    ["PRI01","Distribuição dos primos",[]],
+    ["PRI01","Distribuição dos primos",[],true],
     ["PRI02","Fórmulas e tentativas históricas",[]],
     ["PRI03","Meu caderno de investigação",[]],
   ] },

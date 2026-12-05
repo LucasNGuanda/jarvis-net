@@ -699,4 +699,54 @@
       q("[data-v=st]").innerHTML = `Se f(x) = mx + n, então f(f(x)) = m²x + n(m + 1). Comparando com ax + b: m² = a e n(m + 1) = b. ` + (s.tipo === "nenhuma" ? `Com a negativo não há m real. Mais que isso: nenhuma função monótona serve, porque f(f(x)) de uma função monótona é sempre não decrescente, e ax + b com a negativo é decrescente.` : s.tipo === "duas" ? `Há dois valores de m (a raiz positiva e a negativa), e cada um dá um n.` : s.tipo === "infinitas" ? `Com a = 1 e b = 0, f(f(x)) = x: serve a identidade (m = 1, n = 0) e, com m = −1, a condição vira 0 = 0 e n fica livre.` : a === 0 ? `Com a = 0, m = 0: a função é a constante b.` : `Com a = 1 e b ≠ 0: m = 1 dá n = b/2; m = −1 pediria 0 = b, impossível.`) + ` Atenção: isto lista só as soluções <b>afins</b>; podem existir outras, que não são retas.`; };
     ["a", "b", "x"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
     SIM.olAfimDupla._ult = { poe, est }; desenha(); };
+
+  /* ---------- módulo PRI (projeto números primos) ---------- */
+  // crivo: menor[n] = menor fator primo de n (0 para n < 2); primos = lista até N
+  O.crivo = (N) => { const menor = new Array(N + 1).fill(0), primos = []; for (let i = 2; i <= N; i++) { if (!menor[i]) { menor[i] = i; primos.push(i); } for (const p of primos) { if (p > menor[i] || i * p > N) break; menor[i * p] = p; } } return { menor, primos }; };
+  O.piX = (x) => O.crivo(Math.floor(x)).primos.length;
+  O.lacunaMax = (N) => { const ps = O.crivo(N).primos; let g = 0, p = 2; for (let i = 0; i + 1 < ps.length; i++) if (ps[i + 1] - ps[i] > g) { g = ps[i + 1] - ps[i]; p = ps[i]; } return { g, p, q: p + g }; };
+  O.classes = (N, m) => { const c = new Array(m).fill(0); O.crivo(N).primos.forEach((p) => c[p % m]++); return c; };
+  const milhar = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  /* nome: "Crivo de Eratóstenes, etapa por etapa" · matéria: Matemática · tema: PRI01 */
+  SIM.olCrivo = (el, F) => { let N = 100, k = 0; const CORES = ["var(--mod)", "var(--warn)", "var(--bad)", "var(--ink3)", "var(--mod)", "var(--warn)"];
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("N", "até N", 30, 200, N, 170)}${sl("k", "etapas feitas", 0, 6, k, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const c = O.crivo(N), usados = c.primos.filter((p) => p * p <= N), kk = Math.min(k, usados.length), feitos = usados.slice(0, kk); let riscados = 0; const vivo = [];
+      for (let n = 2; n <= N; n++) { if (c.menor[n] !== n && feitos.includes(c.menor[n])) riscados++; else vivo.push(n); }
+      return { N, k: kk, kmax: usados.length, usados, feitos, riscados, vivos: vivo, restam: vivo.length, completo: kk === usados.length, pi: c.primos.length, menor: c.menor }; };
+    const poe = (o) => { if (o.N != null) N = Math.max(30, Math.min(200, Math.round(+o.N))); if (o.k != null) k = Math.max(0, Math.min(6, Math.round(+o.k))); desenha(); };
+    const desenha = () => { const e = est(); k = e.k; q("[data-v=N]").value = String(N); q("[data-r=N]").textContent = N; q("[data-v=k]").value = String(k); q("[data-r=k]").textContent = k;
+      const col = 20, w = 27, x0 = 10, lin = Math.ceil(N / col); let g = "";
+      for (let n = 1; n <= N; n++) { const i = Math.floor((n - 1) / col), j = (n - 1) % col, x = x0 + j * w, y = 6 + i * 24, m = e.menor[n], idx = e.feitos.indexOf(m), risc = n > 1 && m !== n && idx >= 0, chefe = e.feitos.includes(n), primo = n > 1 && m === n && (e.completo || chefe);
+        g += `<rect data-n="${n}" data-e="${n === 1 ? "um" : risc ? "risc" : primo ? "primo" : "vivo"}" x="${x + 1}" y="${y + 1}" width="${w - 2}" height="22" rx="4" style="fill:${primo ? "var(--card2)" : "transparent"};stroke:${primo ? "var(--ok)" : risc ? "transparent" : "var(--line)"};stroke-width:${primo ? 1.6 : 1}"/>` + T(x + w / 2, y + 16, n, { f: 10.5, c: n === 1 ? "var(--ink3)" : risc ? CORES[idx] : primo ? "var(--ok)" : "var(--ink)", w: primo ? 700 : 400 });
+        if (risc) g += `<line x1="${x + 5}" y1="${y + 18}" x2="${x + w - 5}" y2="${y + 5}" style="stroke:${CORES[idx]};stroke-width:1;opacity:.75"/>`; }
+      q("[data-v=pal]").innerHTML = svg(560, 12 + lin * 24, g);
+      q("[data-v=lt]").innerHTML = vis("primos usados para riscar", e.feitos.length ? e.feitos.join(", ") : "nenhum ainda") + vis("riscados", e.riscados) + vis("ainda de pé (de 2 a N)", e.restam) + vis("π(N)", e.completo ? e.pi : "falta riscar");
+      const prox = e.usados[e.k];
+      q("[data-v=st]").innerHTML = e.completo ? `Crivo terminado: os ${e.pi} números de pé são <b>todos os primos até ${N}</b>. Bastou riscar os múltiplos de ${e.usados.join(", ")}, que são os primos até √${N} ≈ ${dec(Math.sqrt(N), 1)}: um número composto até ${N} tem um fator primo que não passa dessa raiz. O número 1 fica de fora: não é primo nem composto.` : `Etapa ${e.k} de ${e.kmax}. Próximo passo: o menor número de pé ainda não usado é <b>${prox}</b>; ele é primo (nenhum primo menor o riscou), e riscam-se os seus múltiplos a partir de ${prox}² = ${prox * prox} (os menores já foram riscados por primos menores). Os números de pé ainda <b>não</b> são todos primos: falta riscar.`; };
+    q("[data-v=N]").addEventListener("input", (ev) => poe({ N: ev.target.value })); q("[data-v=k]").addEventListener("input", (ev) => poe({ k: ev.target.value }));
+    SIM.olCrivo._ult = { poe, est }; desenha(); };
+
+  /* nome: "Quantos primos até x? A escada π(x) e a curva x / ln x" · matéria: Matemática · tema: PRI01 */
+  SIM.olContaPrimos = (el, F) => { let c = 10, m = 4;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("c", "x (em centenas)", 1, 100, c, 190)}${sl("m", "classes módulo m", 3, 12, m, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const X = 100 * c, pi = O.piX(X), aprox = X / Math.log(X), cl = O.classes(X, m), lac = O.lacunaMax(X), cop = []; for (let r = 1; r < m; r++) if (O.mdc(r, m) === 1) cop.push(r);
+      return { X, m, pi, aprox, razao: pi / aprox, classes: cl, coprimos: cop, lac, foraCop: cl.reduce((s, v, r) => s + (O.mdc(r, m) === 1 ? 0 : v), 0) }; };
+    const poe = (o) => { if (o.c != null) c = Math.max(1, Math.min(100, Math.round(+o.c))); if (o.X != null) c = Math.max(1, Math.min(100, Math.round(+o.X / 100))); if (o.m != null) m = Math.max(3, Math.min(12, Math.round(+o.m))); desenha(); };
+    const desenha = () => { const e = est(), X = e.X; q("[data-v=c]").value = String(c); q("[data-r=c]").textContent = milhar(X); q("[data-v=m]").value = String(m); q("[data-r=m]").textContent = m;
+      // gráfico: escada π(t) e curva t / ln t, de 2 a X
+      const gx = 44, gy = 14, gw = 300, gh = 170, ymax = Math.max(e.pi, e.aprox) * 1.08, px = (t) => gx + (t / X) * gw, py = (v) => gy + gh - (v / ymax) * gh, ps = O.crivo(X).primos;
+      let esc = `M${px(0).toFixed(1)} ${py(0).toFixed(1)}`, n = 0; const passo = Math.max(1, Math.floor(ps.length / 400)); ps.forEach((p, i) => { if (i % passo === 0 || i === ps.length - 1) { esc += ` H${px(p).toFixed(1)} V${py(i + 1).toFixed(1)}`; n = i + 1; } }); esc += ` H${px(X).toFixed(1)}`;
+      let cur = ""; for (let i = 0; i <= 120; i++) { const t = 2 + ((X - 2) * i) / 120; cur += (i ? " L" : "M") + px(t).toFixed(1) + " " + py(t / Math.log(t)).toFixed(1); }
+      let g = `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" style="fill:none;stroke:var(--line)"/><path data-g="esc" d="${esc}" style="fill:none;stroke:var(--ok);stroke-width:1.8"/><path data-g="cur" d="${cur}" style="fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:5 4"/>` + T(gx - 6, gy + gh + 4, "0", { f: 10, c: "var(--ink2)", a: "end" }) + T(gx + gw, gy + gh + 14, milhar(X), { f: 10, c: "var(--ink2)", a: "end" }) + T(gx - 6, py(e.pi) + 4, e.pi, { f: 10, c: "var(--ok)", a: "end" }) + T(gx + 8, gy + 14, "π(x): escada", { f: 10.5, c: "var(--ok)", a: "start" }) + T(gx + 8, gy + 28, "x / ln x: tracejada", { f: 10.5, c: "var(--warn)", a: "start" });
+      // barras das classes
+      const bx = 380, bw = 170, mx = Math.max(1, ...e.classes), w = bw / m; g += T(bx + bw / 2, gy + 6, "primos até x, pelo resto por " + m, { f: 10.5, c: "var(--ink2)" });
+      e.classes.forEach((v, r) => { const h = (v / mx) * (gh - 40), cop = O.mdc(r, m) === 1; g += `<rect data-r="${r}" x="${(bx + r * w + 2).toFixed(1)}" y="${(gy + gh - 14 - h).toFixed(1)}" width="${(w - 4).toFixed(1)}" height="${Math.max(h, 0.8).toFixed(1)}" rx="2" style="fill:${cop ? "var(--mod)" : "var(--ink3)"}"/>` + T(bx + (r + 0.5) * w, gy + gh, r, { f: 9.5, c: "var(--ink2)" }) + T(bx + (r + 0.5) * w, gy + gh - 18 - h, v, { f: m > 9 ? 8 : 9.5, c: cop ? "var(--ink)" : "var(--ink3)" }); });
+      q("[data-v=pal]").innerHTML = svg(570, gy + gh + 22, g);
+      q("[data-v=lt]").innerHTML = vis("π(x)", e.pi) + vis("x / ln x", dec(e.aprox, 1)) + vis("π(x) ÷ (x / ln x)", dec(e.razao, 3)) + vis("maior lacuna até x", `${e.lac.g} (de ${milhar(e.lac.p)} a ${milhar(e.lac.q)})`);
+      q("[data-v=st]").innerHTML = `Até ${milhar(X)} há <b>${e.pi}</b> primos; a conta x / ln x dá ${dec(e.aprox, 1)}. O teorema dos números primos (enunciado no texto, não demonstrado aqui) diz que a razão entre as duas tende a 1; nesta faixa ela ainda está em ${dec(e.razao, 3)}: a aproximação é lenta. À direita: nas classes de resto <b>sem fator comum</b> com ${m} (${e.coprimos.join(", ")}) os primos se repartem quase por igual; nas outras cabem, ao todo, só ${e.foraCop} ${e.foraCop === 1 ? "primo" : "primos"} (os que dividem ${m}).`; };
+    q("[data-v=c]").addEventListener("input", (ev) => poe({ c: ev.target.value })); q("[data-v=m]").addEventListener("input", (ev) => poe({ m: ev.target.value }));
+    SIM.olContaPrimos._ult = { poe, est }; desenha(); };
 })();

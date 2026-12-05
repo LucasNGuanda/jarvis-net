@@ -2149,6 +2149,85 @@ def FUN03():
         k, c, x, y = (Fr(rnd.randint(-9, 9), rnd.randint(1, 4)) for _ in range(4)); assert k * (k * x + c + k * y + c) + c == k * k * (x + y) + 2 * k * c + c
     return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
 
+def PRI01():
+    """Tudo por crivo e por divisão por tentativa; as afirmações das demonstrações testadas em massa."""
+    from math import log, log2, isqrt, factorial
+    N = 10 ** 6
+    s = bytearray([1]) * (N + 1); s[0] = s[1] = 0
+    for i in range(2, isqrt(N) + 1):
+        if s[i]: s[i * i::i] = bytearray(len(s[i * i::i]))
+    PR = [i for i in range(N + 1) if s[i]]
+    def primo(n):   # divisão por tentativa, à parte do crivo
+        if n < 2: return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0: return False
+            d += 1
+        return True
+    assert all(bool(s[n]) == primo(n) for n in range(0, 5000))
+    pi = lambda x: sum(1 for p in PR if p <= x)
+    # tabela do texto
+    tab = {10: (4, "4.3", "0.921"), 100: (25, "21.7", "1.151"), 1000: (168, "144.8", "1.161"), 10 ** 4: (1229, "1085.7", "1.132"), 10 ** 5: (9592, "8685.9", "1.104"), 10 ** 6: (78498, "72382.4", "1.084")}
+    for x, (c, a, q) in tab.items():
+        assert pi(x) == c and f"{x / log(x):.1f}" == a and f"{c / (x / log(x)):.3f}" == q, x
+    # inclusão e exclusão do texto e dos exemplos
+    assert sum(1 for n in range(1, 101) if all(n % q for q in (2, 3, 5, 7))) == 22 == 100 - (50 + 33 + 20 + 14) + (16 + 10 + 7 + 6 + 4 + 2) - (3 + 2 + 1 + 0)
+    assert [100 // d for d in (2, 3, 5, 7)] == [50, 33, 20, 14] and [100 // d for d in (6, 10, 14, 15, 21, 35)] == [16, 10, 7, 6, 4, 2] and [100 // d for d in (30, 42, 70, 105)] == [3, 2, 1, 0]
+    sem = [n for n in range(1, 61) if n % 2 and n % 3 and n % 5]
+    assert len(sem) == 16 == 60 - (30 + 20 + 12 - 10 - 6 - 4 + 2) and [n for n in sem if n > 1 and not primo(n)] == [49] and pi(60) == 17
+    assert 221 == 13 * 17 and 221 % 7 == 4 and 221 % 11 == 1 and 14 ** 2 == 196
+    assert factorial(7) == 5040 and all(not primo(5040 + k) for k in range(2, 8)) and all(not primo(120 + k) for k in range(2, 6))
+    assert primo(23) and 119 == 7 * 17
+    # demonstrações em massa
+    for n in range(4, 3000):
+        if not primo(n): assert any(n % p == 0 for p in PR if p * p <= n)            # fator primo até a raiz
+    for n in range(3, 9):
+        q = min(p for p in PR if (factorial(n) - 1) % p == 0) if factorial(n) - 1 <= N else None
+        if q: assert n < q < factorial(n)
+        assert all((factorial(n) + k) % k == 0 for k in range(2, n + 1))
+    assert all(p % 6 in (1, 5) for p in PR if p > 3) and all((p * p - 1) % 24 == 0 for p in PR if p > 3)
+    assert all(any(s[q] for q in range(n + 1, 2 * n)) for n in range(2, 5000))       # Bertrand, só conferido
+    r = {}
+    r[1] = pi(50)
+    r[2] = sum(1 for p in PR if 100 < p < 130)
+    assert primo(397) and 19 ** 2 == 361; r[3] = sum(1 for p in PR if p * p <= 397)
+    r[4] = sum(1 for p in PR if p + 2 < 100 and s[p + 2])
+    n5 = 2 * 3 * 5 * 7 * 11 * 13 + 1; assert n5 == 30031 == 59 * 509 and primo(59) and primo(509) and all(n5 % p == 1 for p in (2, 3, 5, 7, 11, 13)); r[5] = ("conceito", "B")
+    n6 = 2 * 3 * 5 * 7 - 1; assert n6 == 209; r[6] = min(p for p in PR if n6 % p == 0)
+    r[7] = sum(1 for n in range(1, 101) if n % 2 and n % 3 and n % 5); assert 50 + 33 + 20 - 16 - 10 - 6 + 3 == 74
+    pm = [p for p in PR if p < 100]; difs = [b - a for a, b in zip(pm, pm[1:])]; r[8] = max(difs); assert sorted(difs)[-2] == 6
+    r[9] = min(n for n in range(2, 2000) if all(not s[n + j] for j in range(7)))
+    # P10: D sempre vale; as outras têm contraexemplo
+    assert not primo(25) and 29 - 23 == 6 and not primo(19 + 6) and not primo(5 * 5 + 2); r[10] = ("conceito", "D")
+    assert [p for p in PR if p < 10 ** 5 and s[p + 2] and s[p + 4]] == [3]                # P11
+    c12 = [n for n in range(2, 201) if not primo(n) and all(n % q for q in (2, 3, 5, 7))]; assert c12 == [121, 143, 169, 187]; r[12] = len(c12)
+    # P13: o número 4·(produto) − 1 sempre tem fator primo 4k + 3 fora da lista
+    lista = [p for p in PR if p % 4 == 3][:5]
+    for t in range(1, 6):
+        prod = 1
+        for p in lista[:t]: prod *= p
+        Nn = 4 * prod - 1; fs = []; m = Nn; d = 2
+        while d * d <= m:
+            while m % d == 0: fs.append(d); m //= d
+            d += 1
+        if m > 1: fs.append(m)
+        assert any(q % 4 == 3 and q not in lista[:t] for q in fs)
+    t14 = [p for p in PR if p < 10 ** 5 and s[p + 10] and s[p + 14]]; assert t14 == [3]; r[14] = 3 + 13 + 17
+    # P15: n! nunca é quadrado (n de 2 a 60) e o maior primo até n aparece uma vez
+    for n in range(2, 61):
+        f = factorial(n); assert isqrt(f) ** 2 != f
+        p = max(q for q in PR if q <= n); assert 2 * p > n and f % p == 0 and f % (p * p) != 0
+    t16 = [p for p in PR if p < 10 ** 4 and primo(p * p + 14)]; assert t16 == [3]; r[16] = 3 * 3 + 14
+    # chefão
+    for n in range(1, 13):
+        assert PR[n - 1] <= 2 ** (2 ** (n - 1))
+        prod = 1
+        for p in PR[:n]: prod *= p
+        assert PR[n] <= prod + 1
+    for x in list(range(2, 3000)) + [10 ** 4, 10 ** 5, 10 ** 6]: assert pi(x) > log2(log2(x))
+    assert 4.3 < log2(log2(10 ** 6)) < 4.4
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
