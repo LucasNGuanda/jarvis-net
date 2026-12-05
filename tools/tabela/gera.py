@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
+"""ATENÇÃO (05/12/2026): os "usos" não vêm mais da Royal Society of Chemistry (decisão do autor). Quem escreve os usos em assets/tabela-dados.js
+agora é tools/tabela/aplica-usos.py, a partir de tools/tabela/usos_wp.json (Wikipedia). Este gerador ficou como registro de como o resto foi montado;
+se for rodado de novo, rodar o aplica-usos.py em seguida.
+
+
 gera.py: gera tabela-dados.js (118 elementos) e brancos.md (= brancos_manual.md + relatório automático) a partir dos brutos.
 
 Rodar (o -I isola o Python dos arquivos baixados):

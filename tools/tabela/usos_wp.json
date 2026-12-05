@@ -1,0 +1,2346 @@
+{
+ "_sobre": "Usos dos 118 elementos mostrados na tabela periódica. Cada frase é do site, em português, escrita a partir do artigo do elemento na Wikipedia em inglês (texto sob CC BY-SA 4.0), baixado em texto bruto (action=raw) na data de acesso. \"apoio\" guarda, para cada frase, as palavras do artigo que a sustentam e o trecho em volta (sem as marcas de formatação). Corrigir aqui e rodar python3 tools/tabela/aplica-usos.py. Substitui as frases resumidas da Royal Society of Chemistry (decisão do autor, 03/12/2026).",
+ "acesso": "05/12/2026",
+ "elementos": {
+  "1": {
+   "artigo": "https://en.wikipedia.org/wiki/Hydrogen",
+   "usos": "produção de amônia (fertilizantes), refino de petróleo, hidrogenação e combustível",
+   "apoio": [
+    {
+     "palavra": "ammonia",
+     "trecho": "xpensive. Its main industrial uses include fossil fuel processing and ammonia production for fertilizer. Emerging uses for hydrogen include the use"
+    },
+    {
+     "palavra": "fertilizer",
+     "trecho": "strial uses include fossil fuel processing and ammonia production for fertilizer. Emerging uses for hydrogen include the use of fuel cells to generate"
+    },
+    {
+     "palavra": "hydrocracking",
+     "trecho": "g\" of fossil fuels. Key consumers of include hydrodesulfurization and hydrocracking. Many of these reactions can be classified as hydrogenolysis, i.e., t"
+    },
+    {
+     "palavra": "Hydrogenation",
+     "trecho": "unsaturated organic compounds, such as alkenes and alkynes, is called hydrogenation. Even if the reaction is energetically favorable, it does not occur s"
+    },
+    {
+     "palavra": "fuel",
+     "trecho": "onized. Nearly all hydrogen production is done by transforming fossil fuels, particularly steam reforming of natural gas. It can also be produce"
+    }
+   ]
+  },
+  "2": {
+   "artigo": "https://en.wikipedia.org/wiki/Helium",
+   "usos": "resfriamento criogênico (ímãs supercondutores), solda, detecção de vazamentos e balões",
+   "apoio": [
+    {
+     "palavra": "cryogenic",
+     "trecho": "tes, by far the largest supplier of the gas. Liquid helium is used in cryogenics (its largest single use, consuming about a quarter of production), a"
+    },
+    {
+     "palavra": "superconducting magnets",
+     "trecho": "use, consuming about a quarter of production), and in the cooling of superconducting magnets, with its main commercial application in MRI scanners. Helium's other"
+    },
+    {
+     "palavra": "welding",
+     "trecho": "s—as a pressurizing and purge gas, as a protective atmosphere for arc welding, and in processes such as growing crystals to make silicon wafers—acc"
+    },
+    {
+     "palavra": "leak detection",
+     "trecho": "purging systems, welding, maintenance of controlled atmospheres, and leak detection. Other uses by category were relatively minor fractions. === Controll"
+    },
+    {
+     "palavra": "balloons",
+     "trecho": "f the gas produced. A small but well-known use is as a lifting gas in balloons and airships. As with any gas whose density differs from that of air,"
+    }
+   ]
+  },
+  "3": {
+   "artigo": "https://en.wikipedia.org/wiki/Lithium",
+   "usos": "baterias de íons de lítio (carros elétricos, eletrônicos), cerâmicas, vidros e graxas",
+   "apoio": [
+    {
+     "palavra": "lithium-ion batteries",
+     "trecho": "or iron, steel and aluminium production, lithium metal batteries, and lithium-ion batteries. Batteries alone consume more than three-quarters of lithium producti"
+    },
+    {
+     "palavra": "electric cars",
+     "trecho": "es have become essential in modern technology powering things such as electric cars, portable electronics, and satellites. In the 20th century, lithium b"
+    },
+    {
+     "palavra": "ceramics and glass",
+     "trecho": "e lithium polymer battery and the lithium iron phosphate battery. === Ceramics and glass === The second largest use, accounting for 4% of lithium worldwide, i"
+    },
+    {
+     "palavra": "greases",
+     "trecho": "history. The first major application was in high-temperature lithium greases for machines crucial for World War II and other purposes shortly afte"
+    }
+   ]
+  },
+  "4": {
+   "artigo": "https://en.wikipedia.org/wiki/Beryllium",
+   "usos": "janelas para raios X, ligas com cobre e peças leves para aviões e satélites",
+   "apoio": [
+    {
+     "palavra": "radiation windows",
+     "trecho": "l) continued to be used into the 20th century. == Applications == === Radiation windows === Because of its low atomic number and very low absorption for X-ra"
+    },
+    {
+     "palavra": "X-ray",
+     "trecho": "s low density and atomic mass, beryllium is relatively transparent to X-rays and other forms of ionizing radiation; therefore, it is the most com"
+    },
+    {
+     "palavra": "beryllium copper",
+     "trecho": "added as an alloying element to aluminium, copper (notably the alloy beryllium copper), iron, or nickel, beryllium improves many physical properties. For e"
+    },
+    {
+     "palavra": "satellites",
+     "trecho": "aerospace material for aircraft components, missiles, spacecraft, and satellites. Because of its low density and atomic mass, beryllium is relatively"
+    }
+   ]
+  },
+  "5": {
+   "artigo": "https://en.wikipedia.org/wiki/Boron",
+   "usos": "fibra de vidro, vidro borossilicato, cerâmicas, detergentes e reatores nucleares",
+   "apoio": [
+    {
+     "palavra": "fiberglass",
+     "trecho": "nds. About half of all production consumed globally is an additive in fiberglass for insulation and structural materials. The next leading use is in p"
+    },
+    {
+     "palavra": "borosilicate glass",
+     "trecho": "n high-strength, lightweight structural and heat-resistant materials. Borosilicate glass is desired for its greater strength and thermal shock resistance than"
+    },
+    {
+     "palavra": "ceramics",
+     "trecho": "ion and structural materials. The next leading use is in polymers and ceramics in high-strength, lightweight structural and heat-resistant materials"
+    },
+    {
+     "palavra": "detergents",
+     "trecho": "ow. Agriculture consumes 11% of global boron production. Bleaches and detergents consume about 6%. === Boronated fiberglass === Fiberglasses, a fiber"
+    },
+    {
+     "palavra": "neutron absorber",
+     "trecho": "ws tiny speakers to deliver appreciable audio power. ===Shielding and neutron absorber in nuclear reactors=== Boron shielding is used as a control for nucle"
+    }
+   ]
+  },
+  "6": {
+   "artigo": "https://en.wikipedia.org/wiki/Carbon",
+   "usos": "combustíveis fósseis, aço, grafite (lápis, eletrodos) e diamante industrial (brocas, serras)",
+   "apoio": [
+    {
+     "palavra": "steel",
+     "trecho": "the elemental metal. This exothermic reaction is used in the iron and steel industry to smelt iron and to control the carbon content of steel: :"
+    },
+    {
+     "palavra": "pencils",
+     "trecho": "at first of sufficient size and purity that, until the 19th century, pencils were made by sawing blocks of natural graphite into strips before enc"
+    },
+    {
+     "palavra": "electrodes",
+     "trecho": "ricant and a pigment, as a moulding material in glass manufacture, in electrodes for dry batteries and in electroplating and electroforming, in brushe"
+    },
+    {
+     "palavra": "industrial-grade diamonds",
+     "trecho": "o categories: one dealing with gem-grade diamonds and the other, with industrial-grade diamonds. While a large trade in both types of diamonds exists, the two market"
+    },
+    {
+     "palavra": "drill tips or saw blades",
+     "trecho": "r their small size can be used industrially. Diamonds are embedded in drill tips or saw blades, or ground into a powder for use in grinding and polishing applicatio"
+    }
+   ]
+  },
+  "7": {
+   "artigo": "https://en.wikipedia.org/wiki/Nitrogen",
+   "usos": "atmosfera inerte (embalagem de alimentos) e nitrogênio líquido para resfriar e congelar",
+   "apoio": [
+    {
+     "palavra": "modified atmosphere",
+     "trecho": "a fire, explosion, or oxidising hazard. Some examples include: * As a modified atmosphere, pure or mixed with carbon dioxide, to nitrogenate and preserve the f"
+    },
+    {
+     "palavra": "packaged",
+     "trecho": "xed with carbon dioxide, to nitrogenate and preserve the freshness of packaged or bulk foods (by delaying rancidity and other forms of oxidative dam"
+    },
+    {
+     "palavra": "Liquid nitrogen",
+     "trecho": "mmercial uses such as food packaging, and much of the rest is used as liquid nitrogen in cryogenic applications. Many industrially important compounds, suc"
+    },
+    {
+     "palavra": "refrigeration of food",
+     "trecho": "g even when such low temperatures are not strictly necessary, such as refrigeration of food, freeze-branding livestock, freezing pipes to halt flow when valves a"
+    }
+   ]
+  },
+  "8": {
+   "artigo": "https://en.wikipedia.org/wiki/Oxygen",
+   "usos": "oxigênio medicinal, mergulho, fabricação de aço e solda e corte de metais",
+   "apoio": [
+    {
+     "palavra": "oxygen therapy",
+     "trecho": "g, welding and cutting of steels and other metals, rocket propellant, oxygen therapy, and life-support systems in aircraft, submarines, spaceflight, and d"
+    },
+    {
+     "palavra": "scuba",
+     "trecho": "centration for lower pressure is needed to maintain suit flexibility. Scuba and surface-supplied underwater divers and submarines also rely on ar"
+    },
+    {
+     "palavra": "steel",
+     "trecho": "in combustion. Common industrial uses of oxygen include production of steel, plastics and textiles, brazing, welding and cutting of steels and ot"
+    },
+    {
+     "palavra": "welding",
+     "trecho": "f oxygen include production of steel, plastics and textiles, brazing, welding and cutting of steels and other metals, rocket propellant, oxygen the"
+    },
+    {
+     "palavra": "cutting",
+     "trecho": "lude production of steel, plastics and textiles, brazing, welding and cutting of steels and other metals, rocket propellant, oxygen therapy, and li"
+    }
+   ]
+  },
+  "9": {
+   "artigo": "https://en.wikipedia.org/wiki/Fluorine",
+   "usos": "ácido fluorídrico, gases refrigerantes, teflon e enriquecimento de urânio",
+   "apoio": [
+    {
+     "palavra": "hydrofluoric acid",
+     "trecho": "omposition of fluorite was later determined to be calcium difluoride. Hydrofluoric acid was used in glass etching from 1720 onward. Andreas Sigismund Marggra"
+    },
+    {
+     "palavra": "refrigerant",
+     "trecho": "d is usually very stable. Organofluorine compounds are widely used as refrigerants, electrical insulation, and PTFE (Teflon). Pharmaceuticals such as a"
+    },
+    {
+     "palavra": "Teflon",
+     "trecho": "nds are widely used as refrigerants, electrical insulation, and PTFE (Teflon). Pharmaceuticals such as atorvastatin and fluoxetine contain C−F bon"
+    },
+    {
+     "palavra": "uranium hexafluoride",
+     "trecho": "trifluoride and the Manhattan Project used huge quantities to produce uranium hexafluoride for uranium enrichment. Since is as corrosive as fluorine, gaseous di"
+    }
+   ]
+  },
+  "10": {
+   "artigo": "https://en.wikipedia.org/wiki/Neon",
+   "usos": "letreiros luminosos, lâmpadas indicadoras e laser de hélio-neônio",
+   "apoio": [
+    {
+     "palavra": "Neon signs",
+     "trecho": "essful. Neon tubes were introduced to the U.S. in 1923 with two large neon signs bought by a Los Angeles Packard car dealership. The glow and arrestin"
+    },
+    {
+     "palavra": "glow lamps",
+     "trecho": "rmth. Neon's notable applications include its use in low-voltage neon glow lamps, high-voltage discharge tubes, and neon advertising signs, where it e"
+    },
+    {
+     "palavra": "helium–neon laser",
+     "trecho": "red emission line is responsible for the characteristic red light of helium–neon lasers. Although neon has some applications in plasma tubes and as a refrig"
+    }
+   ]
+  },
+  "11": {
+   "artigo": "https://en.wikipedia.org/wiki/Sodium",
+   "usos": "sal de cozinha, soda cáustica, bicarbonato, degelo de ruas e metal líquido em reatores",
+   "apoio": [
+    {
+     "palavra": "sodium chloride",
+     "trecho": "um compounds, sodium hydroxide (lye) is used in soap manufacture, and sodium chloride (edible salt) is a de-icing agent and a nutrient for animals includin"
+    },
+    {
+     "palavra": "hydroxide",
+     "trecho": "first isolated by Humphry Davy in 1807 by the electrolysis of sodium hydroxide. Among many other useful sodium compounds, sodium hydroxide (lye) is"
+    },
+    {
+     "palavra": "bicarbonate",
+     "trecho": "ng and de-icing and as a preservative; examples of the uses of sodium bicarbonate include baking, as a raising agent, and sodablasting. Along with pota"
+    },
+    {
+     "palavra": "de-icing",
+     "trecho": ") is used in soap manufacture, and sodium chloride (edible salt) is a de-icing agent and a nutrient for animals including humans. Sodium is an essen"
+    },
+    {
+     "palavra": "heat transfer",
+     "trecho": "t in the adaptive optics for land-based visible-light telescopes. === Heat transfer === Liquid sodium is used as a heat transfer fluid in sodium-cooled f"
+    },
+    {
+     "palavra": "reactors",
+     "trecho": "Liquid sodium is used as a heat transfer fluid in sodium-cooled fast reactors because it has the high thermal conductivity and low neutron absorpti"
+    }
+   ]
+  },
+  "12": {
+   "artigo": "https://en.wikipedia.org/wiki/Magnesium",
+   "usos": "ligas leves com alumínio, peças de carros e aviões, aço sem enxofre e produção de titânio",
+   "apoio": [
+    {
+     "palavra": "aluminium alloys",
+     "trecho": "ys was 500,000 tonnes per year, compared with 101.3 million tonnes of aluminium alloys (and about 25% of magnesium was consumed this way). Their use has bee"
+    },
+    {
+     "palavra": "die-casting",
+     "trecho": ". The main applications of magnesium are, in order: aluminium alloys, die-casting (alloyed with zinc), removing sulfur in the production of iron and st"
+    },
+    {
+     "palavra": "removing sulfur",
+     "trecho": "ium are, in order: aluminium alloys, die-casting (alloyed with zinc), removing sulfur in the production of iron and steel, and the production of titanium i"
+    },
+    {
+     "palavra": "Kroll process",
+     "trecho": "e production of iron and steel, and the production of titanium in the Kroll process. Magnesium is used in lightweight materials and alloys. For example,"
+    },
+    {
+     "palavra": "aircraft",
+     "trecho": "e main aerospace construction metals and was used for German military aircraft as early as World War I and extensively for German aircraft in World"
+    }
+   ]
+  },
+  "13": {
+   "artigo": "https://en.wikipedia.org/wiki/Aluminium",
+   "usos": "transporte (carros, aviões), embalagens (latas, papel-alumínio), construção e cabos elétricos",
+   "apoio": [
+    {
+     "palavra": "Transportation",
+     "trecho": "urpassing copper. In the 21st century, most aluminium was consumed in transportation, engineering, construction, and packaging in the United States, Weste"
+    },
+    {
+     "palavra": "Packaging",
+     "trecho": "minium was consumed in transportation, engineering, construction, and packaging in the United States, Western Europe, and Japan. The standard atomic"
+    },
+    {
+     "palavra": "cans",
+     "trecho": "vity until the late 1960s, when the growing use of aluminium beverage cans brought it to public awareness. Recycling involves melting the scrap,"
+    },
+    {
+     "palavra": "foil",
+     "trecho": "used in jewelry, eyeglass frames, optical instruments, tableware, and foil, and other everyday items in the 1890s and early 20th century. Alumin"
+    },
+    {
+     "palavra": "construction",
+     "trecho": "century, most aluminium was consumed in transportation, engineering, construction, and packaging in the United States, Western Europe, and Japan. The s"
+    },
+    {
+     "palavra": "conductor",
+     "trecho": "y machined and cast. Aluminium is an excellent thermal and electrical conductor, and the amount of aluminium required to match the same amperage in c"
+    }
+   ]
+  },
+  "14": {
+   "artigo": "https://en.wikipedia.org/wiki/Silicon",
+   "usos": "vidro, cimento e cerâmica, ligas, silicones e semicondutores (chips, células solares)",
+   "apoio": [
+    {
+     "palavra": "glass",
+     "trecho": "ramics such as porcelain, and in traditional silicate-based soda–lime glass and many other specialty glasses. Silicon compounds such as silicon c"
+    },
+    {
+     "palavra": "cement",
+     "trecho": "on with clays, silica sand, and stone. Silicates are used in Portland cement for mortar and stucco, and mixed with silica sand and gravel to make"
+    },
+    {
+     "palavra": "ceramic",
+     "trecho": "for walkways, foundations, and roads. They are also used in whiteware ceramics such as porcelain, and in traditional silicate-based soda–lime glass"
+    },
+    {
+     "palavra": "ferrosilicon",
+     "trecho": "ce of scrap iron with low amounts of phosphorus and sulfur, producing ferrosilicon. Ferrosilicon, an iron-silicon alloy that contains varying ratios of"
+    },
+    {
+     "palavra": "silicones",
+     "trecho": "cs. Silicon is the basis of the widely used synthetic polymers called silicones. The late 20th century to early 21st century has been described as th"
+    },
+    {
+     "palavra": "semiconductor",
+     "trecho": "is a tetravalent non-metal (sometimes considered as a metalloid) and semiconductor. It is a member of group 14 in the periodic table: carbon is above it"
+    },
+    {
+     "palavra": "solar cells",
+     "trecho": "conductor material in various electrical devices such as transistors, solar cells, and integrated circuits. It dominates semiconductor applications due"
+    }
+   ]
+  },
+  "15": {
+   "artigo": "https://en.wikipedia.org/wiki/Phosphorus",
+   "usos": "fertilizantes (fosfatos), fósforos de segurança, detergentes e aço e bronze fosforoso",
+   "apoio": [
+    {
+     "palavra": "fertiliser",
+     "trecho": "sformation of phosphate rock into phosphoric acid for phosphate-based fertilisers. Phosphorus is an essential and often limiting nutrient for plants,"
+    },
+    {
+     "palavra": "Safety matches",
+     "trecho": "ice of phosphorus on the world market. ==Applications== ===Matches=== Safety matches are very difficult to ignite on any surface other than a special stri"
+    },
+    {
+     "palavra": "detergents",
+     "trecho": "tions of phosphorus compounds include pesticides, food additives, and detergents. Phosphorus is essential to all known forms of life, largely through"
+    },
+    {
+     "palavra": "phosphor bronze",
+     "trecho": "is also an important component in steel production, in the making of phosphor bronze, and in many other related products. Phosphorus is added to metallic"
+    }
+   ]
+  },
+  "16": {
+   "artigo": "https://en.wikipedia.org/wiki/Sulfur",
+   "usos": "ácido sulfúrico (fertilizantes), vulcanização da borracha, fungicidas e pesticidas",
+   "apoio": [
+    {
+     "palavra": "sulfuric acid",
+     "trecho": "leum. The greatest commercial use of the element is the production of sulfuric acid for sulfate and phosphate fertilizers, and other chemical processes."
+    },
+    {
+     "palavra": "fertilizer",
+     "trecho": "element is the production of sulfuric acid for sulfate and phosphate fertilizers, and other chemical processes. Sulfur is used in matches, insecticid"
+    },
+    {
+     "palavra": "vulcanization",
+     "trecho": "port to proteins. The latter has been artificially mimicked in rubber vulcanization. ==History== ===Antiquity=== According to the Ebers Papyrus, a sulfur"
+    },
+    {
+     "palavra": "fungicide",
+     "trecho": "ther chemical processes. Sulfur is used in matches, insecticides, and fungicides. Many sulfur compounds are odoriferous, and the smells of odorized n"
+    },
+    {
+     "palavra": "pesticide",
+     "trecho": "d Li-S batteries that operate near room temperature. ===Fungicide and pesticide=== Elemental sulfur is one of the oldest fungicides and pesticides. \""
+    }
+   ]
+  },
+  "17": {
+   "artigo": "https://en.wikipedia.org/wiki/Chlorine",
+   "usos": "desinfecção da água, alvejantes, PVC e outros compostos da indústria química",
+   "apoio": [
+    {
+     "palavra": "disinfect",
+     "trecho": "elemental chlorine led to the development of commercial bleaches and disinfectants, and a reagent for many processes in the chemical industry. Chlor"
+    },
+    {
+     "palavra": "bleach",
+     "trecho": "potential of elemental chlorine led to the development of commercial bleaches and disinfectants, and a reagent for many processes in the chemical"
+    },
+    {
+     "palavra": "polyvinyl chloride",
+     "trecho": "consumer products, about two-thirds of them organic chemicals such as polyvinyl chloride (PVC), many intermediates for the production of plastics, and other e"
+    },
+    {
+     "palavra": "chemical industry",
+     "trecho": "l bleaches and disinfectants, and a reagent for many processes in the chemical industry. Chlorine is used in the manufacture of a wide range of consumer prod"
+    }
+   ]
+  },
+  "18": {
+   "artigo": "https://en.wikipedia.org/wiki/Argon",
+   "usos": "gás de proteção em soldas e na metalurgia, lâmpadas e conservação de alimentos e documentos",
+   "apoio": [
+    {
+     "palavra": "shielding gas",
+     "trecho": "fractional distillation of liquid air. It is mostly used as an inert shielding gas in welding and other high-temperature industrial processes where ordi"
+    },
+    {
+     "palavra": "welding",
+     "trecho": "llation of liquid air. It is mostly used as an inert shielding gas in welding and other high-temperature industrial processes where ordinarily unre"
+    },
+    {
+     "palavra": "lighting",
+     "trecho": "raphite from burning. It is also used in incandescent and fluorescent lighting, and other gas-discharge tubes. It makes a distinctive blue-green gas"
+    },
+    {
+     "palavra": "preservative",
+     "trecho": "chemical baths and use of expensive, dangerous and rare materials. ===Preservative=== Argon is used to displace oxygen- and moisture-containing air in p"
+    }
+   ]
+  },
+  "19": {
+   "artigo": "https://en.wikipedia.org/wiki/Potassium",
+   "usos": "fertilizantes (o K do NPK), sabões e aditivos de alimentos",
+   "apoio": [
+    {
+     "palavra": "fertilizer",
+     "trecho": "tes the soil of potassium, and this can be remedied with agricultural fertilizers containing potassium, accounting for 95% of global potassium chemica"
+    },
+    {
+     "palavra": "NPK",
+     "trecho": "f chloride (KCl), sulfate (), or nitrate (), representing the 'K' in 'NPK'. Agricultural fertilizers consume 95% of global potassium chemical p"
+    },
+    {
+     "palavra": "soap",
+     "trecho": "loit the high solubility of its compounds in water, such as saltwater soap. Heavy crop production rapidly depletes the soil of potassium, and th"
+    },
+    {
+     "palavra": "food additive",
+     "trecho": "edications. It is given by slow injection into a vein or by mouth. ===Food additives=== Potassium sodium tartrate (, Rochelle salt) is a main constituent"
+    }
+   ]
+  },
+  "20": {
+   "artigo": "https://en.wikipedia.org/wiki/Calcium",
+   "usos": "siderurgia, ligas com chumbo para baterias, cimento e cal (compostos)",
+   "apoio": [
+    {
+     "palavra": "steelmaking",
+     "trecho": "ill, in small quantities it is often used as an alloying component in steelmaking, and sometimes, as a calcium–lead alloy, in making automotive batteri"
+    },
+    {
+     "palavra": "automotive batteries",
+     "trecho": "ent in steelmaking, and sometimes, as a calcium–lead alloy, in making automotive batteries. Calcium is the most abundant metal and the fifth-most abundant eleme"
+    },
+    {
+     "palavra": "cement",
+     "trecho": "supplementation, in the paper industry as bleaches, as components in cement and electrical insulators, and in the manufacture of soaps. On the ot"
+    },
+    {
+     "palavra": "lime",
+     "trecho": "most common calcium compound on Earth is calcium carbonate, found in limestone and the fossils of early sea life; gypsum, anhydrite, fluorite,"
+    }
+   ]
+  },
+  "21": {
+   "artigo": "https://en.wikipedia.org/wiki/Scandium",
+   "usos": "ligas de alumínio e escândio para peças aeroespaciais e lâmpadas de vapor metálico",
+   "apoio": [
+    {
+     "palavra": "aluminium-scandium alloys",
+     "trecho": "Production of aluminium alloys began in 1971, following a US patent. Aluminium-scandium alloys were also developed in the USSR. Laser crystals of gadolinium-scandiu"
+    },
+    {
+     "palavra": "aerospace",
+     "trecho": "ation of scandium by weight is in aluminium-scandium alloys for minor aerospace industry components. These alloys contain between 0.1% and 0.5% of sc"
+    },
+    {
+     "palavra": "metal-halide lamps",
+     "trecho": "gh strength & ductility. ===Light sources=== The first scandium-based metal-halide lamps were patented by General Electric and made in North America, although"
+    }
+   ]
+  },
+  "22": {
+   "artigo": "https://en.wikipedia.org/wiki/Titanium",
+   "usos": "pigmento branco (dióxido de titânio), ligas leves para aviões e navios, implantes médicos",
+   "apoio": [
+    {
+     "palavra": "white pigment",
+     "trecho": "(TiO2), is a popular photocatalyst and is used in the manufacture of white pigments. Other compounds include titanium tetrachloride (TiCl4), a component"
+    },
+    {
+     "palavra": "titanium dioxide",
+     "trecho": "ral ores by the Kroll and Hunter processes. The most common compound, titanium dioxide (TiO2), is a popular photocatalyst and is used in the manufacture of"
+    },
+    {
+     "palavra": "aircraft",
+     "trecho": "litary aviation, particularly in high-performance jets, starting with aircraft such as the F-100 Super Sabre and Lockheed A-12 and SR-71. Throughout"
+    },
+    {
+     "palavra": "implants",
+     "trecho": "g to a range of medical applications including prostheses, orthopedic implants, dental implants, and surgical instruments. The two most useful prope"
+    }
+   ]
+  },
+  "23": {
+   "artigo": "https://en.wikipedia.org/wiki/Vanadium",
+   "usos": "aditivo do aço (ferrovanádio), ligas com titânio e catalisador da produção de ácido sulfúrico",
+   "apoio": [
+    {
+     "palavra": "ferrovanadium",
+     "trecho": "ompound that can subsequently be reduced to produce vanadium metal or ferrovanadium alloys. In 2024, global vanadium production reached approximately 135"
+    },
+    {
+     "palavra": "titanium alloy",
+     "trecho": "rength and temperature stability of titanium. Mixed with aluminium in titanium alloys, it is used in jet engines, high-speed airframes and dental implants"
+    },
+    {
+     "palavra": "sulfuric acid",
+     "trecho": "ound, vanadium pentoxide, is used as a catalyst for the production of sulfuric acid. The vanadium redox battery for energy storage may be an important ap"
+    },
+    {
+     "palavra": "catalyst",
+     "trecho": "ortant industrial vanadium compound, vanadium pentoxide, is used as a catalyst for the production of sulfuric acid. The vanadium redox battery for e"
+    }
+   ]
+  },
+  "24": {
+   "artigo": "https://en.wikipedia.org/wiki/Chromium",
+   "usos": "aço inoxidável, cromagem de peças e pigmentos",
+   "apoio": [
+    {
+     "palavra": "Stainless steel",
+     "trecho": "nt to corrosion and discoloration by adding metallic chromium to form stainless steel. Stainless steel and chrome plating (electroplating with chromium) to"
+    },
+    {
+     "palavra": "chrome plating",
+     "trecho": "adding metallic chromium to form stainless steel. Stainless steel and chrome plating (electroplating with chromium) together comprise 85% of the commercia"
+    },
+    {
+     "palavra": "pigment",
+     "trecho": "ating optimal conditions for metal preservation. Chromium minerals as pigments came to the attention of the west in the eighteenth century. On 26 J"
+    }
+   ]
+  },
+  "25": {
+   "artigo": "https://en.wikipedia.org/wiki/Manganese",
+   "usos": "produção de aço, ligas de alumínio e pilhas (dióxido de manganês)",
+   "apoio": [
+    {
+     "palavra": "Steelmaking",
+     "trecho": "hard. Around the beginning of the 19th century, manganese was used in steelmaking and several patents were granted. In 1816, it was documented that iro"
+    },
+    {
+     "palavra": "aluminium alloys",
+     "trecho": "or British military steel helmets and later by the U.S. military. === Aluminium alloys === Manganese is used in production of alloys with aluminium. Alumini"
+    },
+    {
+     "palavra": "manganese dioxide",
+     "trecho": "was later called magnesia, known now in modern times as pyrolusite or manganese dioxide. Neither this mineral nor elemental manganese is magnetic. In the 16t"
+    },
+    {
+     "palavra": "alkaline battery",
+     "trecho": ", most batteries contained manganese. The zinc–carbon battery and the alkaline battery normally use industrially produced manganese dioxide because naturall"
+    }
+   ]
+  },
+  "26": {
+   "artigo": "https://en.wikipedia.org/wiki/Iron",
+   "usos": "aço e ferro fundido (construção, máquinas, veículos) e catalisador da síntese de amônia",
+   "apoio": [
+    {
+     "palavra": "steel",
+     "trecho": "Bronze Age to the Iron Age. In the modern world, iron alloys, such as steel, stainless steel, cast iron and special steels, are by far the most c"
+    },
+    {
+     "palavra": "cast iron",
+     "trecho": "ge. In the modern world, iron alloys, such as steel, stainless steel, cast iron and special steels, are by far the most common industrial metals, due"
+    },
+    {
+     "palavra": "construction",
+     "trecho": "are then easily separated. The slag can be used as a material in road construction or to improve mineral-poor soils for agriculture. Steelmaking thus re"
+    },
+    {
+     "palavra": "Haber",
+     "trecho": "g enzymes are pervasive. Iron catalysts are traditionally used in the Haber–Bosch process for the production of ammonia and the Fischer–Tropsch p"
+    },
+    {
+     "palavra": "ammonia",
+     "trecho": "l ferrate(VI) anion is such a strong oxidizing agent that it oxidizes ammonia to nitrogen () and water to oxygen: :{{chem2|4 FeO_{4}(2-) + 34 H2O →"
+    }
+   ]
+  },
+  "27": {
+   "artigo": "https://en.wikipedia.org/wiki/Cobalt",
+   "usos": "eletrodos de baterias recarregáveis, superligas para turbinas, ímãs e pigmento azul",
+   "apoio": [
+    {
+     "palavra": "rechargeable batteries",
+     "trecho": "in the 21st century as an essential constituent of materials used in rechargeable batteries, superalloys, and catalysts. It has been argued that cobalt will be o"
+    },
+    {
+     "palavra": "superalloys",
+     "trecho": "an essential constituent of materials used in rechargeable batteries, superalloys, and catalysts. It has been argued that cobalt will be one of the mai"
+    },
+    {
+     "palavra": "turbine",
+     "trecho": "ity cobalt was highly sought after for its use in jet engines and gas turbines. An adequate supply of the ore was found in Idaho near Blackbird can"
+    },
+    {
+     "palavra": "magnets",
+     "trecho": "of samarium and cobalt (samarium–cobalt magnet) are used in permanent magnets. It is also alloyed with 95% platinum for jewelry, yielding an alloy"
+    },
+    {
+     "palavra": "cobalt blue",
+     "trecho": ", lustrous, somewhat brittle, gray metal. Cobalt-based blue pigments (cobalt blue) have been used since antiquity for jewelry and paints, and to impart"
+    }
+   ]
+  },
+  "28": {
+   "artigo": "https://en.wikipedia.org/wiki/Nickel",
+   "usos": "aço inoxidável, ligas, niquelação, moedas e baterias recarregáveis",
+   "apoio": [
+    {
+     "palavra": "stainless steel",
+     "trecho": "corrosion-resistant plating. About 68% of world production is used in stainless steel. A further 10% is used for nickel-based and copper-based alloys, 9% f"
+    },
+    {
+     "palavra": "electroplating",
+     "trecho": "es in sulfuric acid, forming both a hexa- and heptahydrate useful for electroplating nickel. Common salts of nickel, such as chloride, nitrate, and sulfat"
+    },
+    {
+     "palavra": "coinage",
+     "trecho": "South Africa in 1924 made large-scale nickel production possible. == Coinage == Aside from the aforementioned Bactrian coins, nickel was not a com"
+    },
+    {
+     "palavra": "rechargeable batteries",
+     "trecho": "lloy steels, 3% in foundries, and 4% in other applications such as in rechargeable batteries, including those in electric vehicles (EVs). Nickel is widely used in"
+    }
+   ]
+  },
+  "29": {
+   "artigo": "https://en.wikipedia.org/wiki/Copper",
+   "usos": "fios e cabos elétricos, telhados e encanamentos, ligas (latão e bronze)",
+   "apoio": [
+    {
+     "palavra": "electrical wire",
+     "trecho": "rter of copper. ==Applications== The major applications of copper are electrical wire (60%), roofing and plumbing (20%), and industrial machinery (15%). Co"
+    },
+    {
+     "palavra": "roofing",
+     "trecho": "y and historically as pigments. Copper used in buildings, usually for roofing, oxidizes to form a green patina of compounds called verdigris. Coppe"
+    },
+    {
+     "palavra": "plumbing",
+     "trecho": "e major applications of copper are electrical wire (60%), roofing and plumbing (20%), and industrial machinery (15%). Copper is used mostly as a pur"
+    },
+    {
+     "palavra": "brass",
+     "trecho": "umerous copper alloys have been formulated, many with important uses. Brass is an alloy of copper and zinc. Bronze usually refers to copper–tin a"
+    },
+    {
+     "palavra": "bronze",
+     "trecho": "irst metal to be purposely alloyed with another metal, tin, to create bronze, . Commonly encountered compounds are copper(II) salts, which often i"
+    }
+   ]
+  },
+  "30": {
+   "artigo": "https://en.wikipedia.org/wiki/Zinc",
+   "usos": "galvanização do aço contra corrosão, latão e pilhas",
+   "apoio": [
+    {
+     "palavra": "Galvanizing",
+     "trecho": "jor applications of zinc include, with percentages given for the US # Galvanizing (55%) # Brass and bronze (16%) # Other alloys (21%) # Miscellaneous ("
+    },
+    {
+     "palavra": "anti-corrosion",
+     "trecho": "# Brass and bronze (16%) # Other alloys (21%) # Miscellaneous (8%) ===Anti-corrosion and batteries=== Zinc is most commonly used as an anti-corrosion agen"
+    },
+    {
+     "palavra": "Brass",
+     "trecho": "te marine trophic structures and consequently impacting biodiversity. Brass, an alloy of copper and zinc in various proportions, was used as earl"
+    },
+    {
+     "palavra": "batteries",
+     "trecho": "the major application for zinc. Other applications include electrical batteries, small non-structural casts, and alloys such as brass. A variety of z"
+    }
+   ]
+  },
+  "31": {
+   "artigo": "https://en.wikipedia.org/wiki/Gallium",
+   "usos": "semicondutores (arseneto e nitreto de gálio): LEDs, circuitos integrados e células solares",
+   "apoio": [
+    {
+     "palavra": "Semiconductor",
+     "trecho": "nary chalcogenides, and , have the zincblende structure. They are all semiconductors but are easily hydrolysed and have limited utility. ===Nitrides and"
+    },
+    {
+     "palavra": "Gallium arsenide",
+     "trecho": "effect of supercooling. Gallium is predominantly used in electronics. Gallium arsenide, the primary chemical compound of gallium in electronics, is used in"
+    },
+    {
+     "palavra": "gallium nitride",
+     "trecho": "high-speed switching circuits, and infrared circuits. Semiconducting gallium nitride and indium gallium nitride produce blue and violet light-emitting dio"
+    },
+    {
+     "palavra": "light-emitting diodes",
+     "trecho": "ng gallium nitride and indium gallium nitride produce blue and violet light-emitting diodes and diode lasers. Gallium is also used in the production of artificia"
+    },
+    {
+     "palavra": "integrated circuits",
+     "trecho": "rnets. As of 2022, 44% of world use went to light fixtures and 36% to integrated circuits, with smaller shares equal to ~7% going to photovoltaics and magnets"
+    },
+    {
+     "palavra": "photovoltaic",
+     "trecho": "ing gallium on a commercial scale to fabricate light emitting diodes, photovoltaics and semiconductors, while the metals industry used it to reduce the"
+    }
+   ]
+  },
+  "32": {
+   "artigo": "https://en.wikipedia.org/wiki/Germanium",
+   "usos": "fibras ópticas, óptica de infravermelho, eletrônica, células solares e catalisadores",
+   "apoio": [
+    {
+     "palavra": "fiber optic",
+     "trecho": "of semiconductor electronics. Meanwhile, the demand for germanium for fiber optic communication networks, infrared night vision systems, and polymeriza"
+    },
+    {
+     "palavra": "infrared optics",
+     "trecho": "on germanium. Presently, the major end uses are fibre-optic systems, infrared optics, solar cell applications, and light-emitting diodes (LEDs). Germanium"
+    },
+    {
+     "palavra": "electronics",
+     "trecho": "r electronic devices. Historically, the first decade of semiconductor electronics was based entirely on germanium. Presently, the major end uses are fi"
+    },
+    {
+     "palavra": "solar",
+     "trecho": "esently, the major end uses are fibre-optic systems, infrared optics, solar cell applications, and light-emitting diodes (LEDs). Germanium compou"
+    },
+    {
+     "palavra": "polymerization catalysts",
+     "trecho": "d light-emitting diodes (LEDs). Germanium compounds are also used for polymerization catalysts and have most recently found use in the production of nanowires. This"
+    }
+   ]
+  },
+  "33": {
+   "artigo": "https://en.wikipedia.org/wiki/Arsenic",
+   "usos": "conservante de madeira, ligas com chumbo (baterias) e semicondutores (arseneto de gálio)",
+   "apoio": [
+    {
+     "palavra": "wood preservative",
+     "trecho": "xicity of arsenic to insects, bacteria, and fungi led to its use as a wood preservative. In the 1930s, a process of treating wood with chromated copper arsen"
+    },
+    {
+     "palavra": "lead",
+     "trecho": "is important to industry. The primary use of arsenic is in alloys of lead (for example, in car batteries and ammunition). Arsenic is also a com"
+    },
+    {
+     "palavra": "batteries",
+     "trecho": "The primary use of arsenic is in alloys of lead (for example, in car batteries and ammunition). Arsenic is also a common n-type dopant in semiconduc"
+    },
+    {
+     "palavra": "gallium arsenide",
+     "trecho": "ectronic devices, and a component of the III–V compound semiconductor gallium arsenide. Arsenic and its compounds, especially the trioxide, are used in the"
+    }
+   ]
+  },
+  "34": {
+   "artigo": "https://en.wikipedia.org/wiki/Selenium",
+   "usos": "fabricação de vidro, eletrólise do manganês, ligas e células solares",
+   "apoio": [
+    {
+     "palavra": "production of glass",
+     "trecho": "use of selenium, accounting for about 50% of consumption, is for the production of glass. Selenium compounds confer a red color to glass. This color cancels o"
+    },
+    {
+     "palavra": "electrowinning of manganese",
+     "trecho": "tonnes/year. ==Applications== ===Manganese electrolysis=== During the electrowinning of manganese, the addition of selenium dioxide decreases the power necessary to op"
+    },
+    {
+     "palavra": "alloys",
+     "trecho": "a red color may be desired, produced by mixtures of CdSe and CdS. ===Alloys=== Selenium is used with bismuth in brasses to replace more toxic lea"
+    },
+    {
+     "palavra": "solar cells",
+     "trecho": "nium produces the same machinability improvement in copper alloys. ===Solar cells=== Selenium was used as the photoabsorbing layer in the first solid-s"
+    }
+   ]
+  },
+  "35": {
+   "artigo": "https://en.wikipedia.org/wiki/Bromine",
+   "usos": "retardantes de chama e outros compostos orgânicos de bromo",
+   "apoio": [
+    {
+     "palavra": "flame retardants",
+     "trecho": "ydrogen bromide, which is obtained by burning hydrogen in bromine. ===Flame retardants=== Brominated flame retardants represent a commodity of growing impor"
+    },
+    {
+     "palavra": "organobromine",
+     "trecho": "e only other element that is liquid is mercury. At high temperatures, organobromine compounds readily dissociate to yield free bromine atoms, a process t"
+    }
+   ]
+  },
+  "36": {
+   "artigo": "https://en.wikipedia.org/wiki/Krypton",
+   "usos": "flashes fotográficos, lâmpadas fluorescentes e letreiros luminosos",
+   "apoio": [
+    {
+     "palavra": "photographic flashes",
+     "trecho": "seful in photography as a white light source. Krypton is used in some photographic flashes for high speed photography. Krypton gas is also combined with mercury"
+    },
+    {
+     "palavra": "fluorescent lamp",
+     "trecho": "amounts in the atmosphere and is often used with other rare gases in fluorescent lamps. Krypton is chemically inert. Krypton, like the other noble gases, i"
+    },
+    {
+     "palavra": "luminous signs",
+     "trecho": "speed photography. Krypton gas is also combined with mercury to make luminous signs that glow with a bright greenish-blue light. Krypton is mixed with ar"
+    }
+   ]
+  },
+  "37": {
+   "artigo": "https://en.wikipedia.org/wiki/Rubidium",
+   "usos": "pesquisa (resfriamento a laser, condensado de Bose-Einstein) e relógios atômicos",
+   "apoio": [
+    {
+     "palavra": "laser cooling",
+     "trecho": "ized Rb, is one of the most commonly used atomic species employed for laser cooling and Bose–Einstein condensation. Its desirable features for this appli"
+    },
+    {
+     "palavra": "Bose–Einstein",
+     "trecho": "d electronic applications. In 1995, rubidium-87 was used to produce a Bose–Einstein condensate, for which the discoverers, Eric Allin Cornell, Carl Edwin"
+    },
+    {
+     "palavra": "atomic clock",
+     "trecho": "g polarized neutron beams for other purposes. The resonant element in atomic clocks utilizes the hyperfine structure of rubidium's energy levels, and ru"
+    }
+   ]
+  },
+  "38": {
+   "artigo": "https://en.wikipedia.org/wiki/Strontium",
+   "usos": "vidro de tubos de TV antigos (barra os raios X), fogos de artifício vermelhos e ímãs de ferrita",
+   "apoio": [
+    {
+     "palavra": "cathode-ray tubes",
+     "trecho": "eets (see strontian process). At the peak of production of television cathode-ray tubes, as much as 75% of strontium consumption in the United States was use"
+    },
+    {
+     "palavra": "X-ray",
+     "trecho": "in glass for colour television cathode-ray tubes, where it prevented X-ray emission. This application for strontium has been declining because C"
+    },
+    {
+     "palavra": "fireworks",
+     "trecho": "lly inert. Strontium carbonate and other strontium salts are added to fireworks to give a deep red colour. This same effect identifies strontium cati"
+    },
+    {
+     "palavra": "ferrite magnets",
+     "trecho": "production. Strontium carbonate is used in the manufacturing of hard ferrite magnets. Strontium chloride is sometimes used in toothpastes for sensitive te"
+    }
+   ]
+  },
+  "39": {
+   "artigo": "https://en.wikipedia.org/wiki/Yttrium",
+   "usos": "fósforos vermelhos de telas e LEDs, granadas para lasers (YAG) e supercondutores",
+   "apoio": [
+    {
+     "palavra": "phosphors",
+     "trecho": "t. The most important present-day use of yttrium is as a component of phosphors, especially those used in LEDs. It was once widely used in the red ph"
+    },
+    {
+     "palavra": "garnet",
+     "trecho": "een luminescence. As such yttrium compounds such as yttrium aluminium garnet (YAG) are useful for phosphors and are an important component of whit"
+    },
+    {
+     "palavra": "laser",
+     "trecho": "ed in the production of electrodes, electrolytes, electronic filters, lasers, superconductors, various medical applications, and tracing various"
+    },
+    {
+     "palavra": "superconductor",
+     "trecho": "e production of electrodes, electrolytes, electronic filters, lasers, superconductors, various medical applications, and tracing various materials to enha"
+    }
+   ]
+  },
+  "40": {
+   "artigo": "https://en.wikipedia.org/wiki/Zirconium",
+   "usos": "revestimento do combustível de reatores nucleares e cerâmicas resistentes ao calor (zircão)",
+   "apoio": [
+    {
+     "palavra": "cladding",
+     "trecho": "zirconium leads to bright white sparks. === Nuclear applications === Cladding for nuclear reactor fuels consumes about 1% of the zirconium supply,"
+    },
+    {
+     "palavra": "nuclear reactors",
+     "trecho": ", however, necessitating the separation of hafnium from zirconium for nuclear reactors. Several separation schemes are in use. The liquid–liquid extraction"
+    },
+    {
+     "palavra": "opacifier",
+     "trecho": "as well. The metal and its alloys are mainly used as a refractory and opacifier; zirconium alloys are used to clad nuclear fuel rods due to their low"
+    },
+    {
+     "palavra": "ceramic",
+     "trecho": "ear to white-coloured solid has exceptional fracture toughness (for a ceramic) and chemical resistance, especially in its cubic form. These propert"
+    }
+   ]
+  },
+  "41": {
+   "artigo": "https://en.wikipedia.org/wiki/Niobium",
+   "usos": "aços estruturais de alta resistência, superligas e ímãs supercondutores",
+   "apoio": [
+    {
+     "palavra": "structural steel",
+     "trecho": "of of niobium mined in 2006, an estimated 90% was used in high-grade structural steel. The second-largest application is superalloys. Niobium alloy superco"
+    },
+    {
+     "palavra": "superalloys",
+     "trecho": "carbide and nitride. The temperature stability of niobium-containing superalloys is important for its use in jet and rocket engines. Niobium is used i"
+    },
+    {
+     "palavra": "superconducting magnets",
+     "trecho": "hese alloys, also containing titanium and tin, are widely used in the superconducting magnets of MRI scanners. Other applications of niobium include welding, nucle"
+    }
+   ]
+  },
+  "42": {
+   "artigo": "https://en.wikipedia.org/wiki/Molybdenum",
+   "usos": "aços estruturais, inoxidáveis e de ferramentas, superligas e catalisadores",
+   "apoio": [
+    {
+     "palavra": "structural steel",
+     "trecho": "h the rest used in chemical applications. The estimated global use is structural steel 35%, stainless steel 25%, chemicals 14%, tool & high-speed steels 9%,"
+    },
+    {
+     "palavra": "stainless steel",
+     "trecho": "mical applications. The estimated global use is structural steel 35%, stainless steel 25%, chemicals 14%, tool & high-speed steels 9%, cast iron 6%, molybd"
+    },
+    {
+     "palavra": "high-speed steels",
+     "trecho": "it was used both in armor plating and as a substitute for tungsten in high-speed steels. Some British tanks were protected by 75 mm (3 in) manganese steel pl"
+    },
+    {
+     "palavra": "superalloys",
+     "trecho": "bout 80%) is used in steel alloys, including high-strength alloys and superalloys. Most molybdenum compounds have low solubility in water. Heating moly"
+    },
+    {
+     "palavra": "catalyst",
+     "trecho": "bout 14% of world production of the element) are used as pigments and catalysts. are by far the most common bacterial catalysts for breaking the che"
+    }
+   ]
+  },
+  "43": {
+   "artigo": "https://en.wikipedia.org/wiki/Technetium",
+   "usos": "exames de medicina nuclear (tecnécio-99m como traçador radioativo)",
+   "apoio": [
+    {
+     "palavra": "Technetium-99m",
+     "trecho": ", 'artificial', + One short-lived gamma-ray–emitting nuclear isomer, technetium-99m, is used in nuclear medicine for a wide variety of tests, such as bon"
+    },
+    {
+     "palavra": "radioactive tracer",
+     "trecho": "n radioactive isotope medical tests. For example, technetium-99m is a radioactive tracer that medical imaging equipment tracks in the human body. It is well s"
+    },
+    {
+     "palavra": "medical imaging",
+     "trecho": "dical tests. For example, technetium-99m is a radioactive tracer that medical imaging equipment tracks in the human body. It is well suited to the role bec"
+    }
+   ]
+  },
+  "44": {
+   "artigo": "https://en.wikipedia.org/wiki/Ruthenium",
+   "usos": "contatos elétricos, resistores de chips e catalisadores",
+   "apoio": [
+    {
+     "palavra": "electrical contacts",
+     "trecho": "5.5 tonnes in 2017. Most ruthenium produced is used in wear-resistant electrical contacts and thick-film resistors. A minor application for ruthenium is in pla"
+    },
+    {
+     "palavra": "chip resistors",
+     "trecho": "enium dioxide with lead and bismuth ruthenates are used in thick-film chip resistors. These two electronic applications account for 50% of the ruthenium c"
+    },
+    {
+     "palavra": "catalysis",
+     "trecho": "ere consumed in 2016, 13.8 of them in electrical applications, 7.7 in catalysis, and 4.6 in electrochemistry. Because it hardens platinum and palladi"
+    }
+   ]
+  },
+  "45": {
+   "artigo": "https://en.wikipedia.org/wiki/Rhodium",
+   "usos": "catalisadores de automóveis, catálise industrial e acabamento de joias",
+   "apoio": [
+    {
+     "palavra": "catalytic converter",
+     "trecho": "world rhodium production) is as one of the catalysts in the three-way catalytic converters in automobiles. Because rhodium metal is inert against corrosion and"
+    },
+    {
+     "palavra": "catalyst",
+     "trecho": "se (consuming about 80% of world rhodium production) is as one of the catalysts in the three-way catalytic converters in automobiles. Because rhodiu"
+    },
+    {
+     "palavra": "jewelry",
+     "trecho": "lied in high-temperature and corrosion-resistant coatings. White gold jewelry is often plated with a thin rhodium layer to provide a bright reflect"
+    }
+   ]
+  },
+  "46": {
+   "artigo": "https://en.wikipedia.org/wiki/Palladium",
+   "usos": "catalisadores de automóveis, eletrônica (capacitores), odontologia e joias",
+   "apoio": [
+    {
+     "palavra": "catalytic converters",
+     "trecho": "han half the supply of palladium and its congener platinum is used in catalytic converters, which convert as much as 90% of the harmful gases in automobile exha"
+    },
+    {
+     "palavra": "capacitors",
+     "trecho": "ary application of palladium in electronics is in multi-layer ceramic capacitors in which palladium (and palladium-silver alloy) is used for electrode"
+    },
+    {
+     "palavra": "dentistry",
+     "trecho": "rbon dioxide and water vapor). Palladium is also used in electronics, dentistry, medicine, hydrogen purification, chemical applications, electrochemi"
+    },
+    {
+     "palavra": "jewellery",
+     "trecho": "palladium today is in catalytic converters. Palladium is also used in jewellery, dentistry, watch making, blood sugar test strips, aircraft spark plu"
+    }
+   ]
+  },
+  "47": {
+   "artigo": "https://en.wikipedia.org/wiki/Silver",
+   "usos": "joias e talheres, contatos e condutores elétricos, soldas e fotografia",
+   "apoio": [
+    {
+     "palavra": "jewellery",
+     "trecho": "etals of antiquity, and has had an enduring role in monetary systems, jewellery, tableware and decorative arts. Its purity is commonly measured on a"
+    },
+    {
+     "palavra": "cutlery",
+     "trecho": "continues to be a major use today. Examples include table silver for cutlery, for which silver is highly suited due to its antibacterial propertie"
+    },
+    {
+     "palavra": "electrical contacts",
+     "trecho": "ver is an important industrial material. It is used in photovoltaics, electrical contacts and conductors, printed electronics, brazing alloys, catalysis, speci"
+    },
+    {
+     "palavra": "brazing",
+     "trecho": "otovoltaics, electrical contacts and conductors, printed electronics, brazing alloys, catalysis, specialised mirrors and window coatings, and antim"
+    },
+    {
+     "palavra": "Photography",
+     "trecho": "the presence of potassium bromide (KBr). These compounds are used in photography to bleach silver images, converting them to silver bromide that can e"
+    }
+   ]
+  },
+  "48": {
+   "artigo": "https://en.wikipedia.org/wiki/Cadmium",
+   "usos": "baterias de níquel-cádmio, pigmentos, revestimento de metais e reatores nucleares",
+   "apoio": [
+    {
+     "palavra": "nickel–cadmium batteries",
+     "trecho": "astic. Cadmium's use is generally decreasing because it is toxic, and nickel–cadmium batteries have been replaced with nickel–metal hydride and lithium-ion batterie"
+    },
+    {
+     "palavra": "pigments",
+     "trecho": "g on steel, and cadmium compounds are used as red, orange, and yellow pigments, to color glass, and to stabilize plastic. Cadmium's use is generally"
+    },
+    {
+     "palavra": "electroplating",
+     "trecho": "is a common component of electric batteries, pigments, coatings, and electroplating. === Batteries === In 2009, 86% of cadmium was used in batteries, pre"
+    },
+    {
+     "palavra": "control rods",
+     "trecho": "ecause it is a neutron poison, cadmium is also used as a component of control rods in nuclear fission reactors. One of its few new uses is in cadmium te"
+    }
+   ]
+  },
+  "49": {
+   "artigo": "https://en.wikipedia.org/wiki/Indium",
+   "usos": "óxido de índio e estanho (telas de cristal líquido), soldas e semicondutores",
+   "apoio": [
+    {
+     "palavra": "indium tin oxide",
+     "trecho": "Indium is used primarily in the production of flat-panel displays as indium tin oxide (ITO), a transparent and conductive coating applied to glass. It is a"
+    },
+    {
+     "palavra": "liquid-crystal displays",
+     "trecho": "f indium phosphide semiconductors and indium tin oxide thin films for liquid-crystal displays (LCD) aroused much interest. By 1992, the thin-film application had b"
+    },
+    {
+     "palavra": "solder",
+     "trecho": "the semiconductor industry, in low-melting-point metal alloys such as solders and soft-metal high-vacuum seals. It is used in the manufacture of b"
+    },
+    {
+     "palavra": "semiconductor",
+     "trecho": "arent and conductive coating applied to glass. It is also used in the semiconductor industry, in low-melting-point metal alloys such as solders and soft-"
+    }
+   ]
+  },
+  "50": {
+   "artigo": "https://en.wikipedia.org/wiki/Tin",
+   "usos": "soldas, folha de flandres (latas de aço estanhado) e ligas como o bronze",
+   "apoio": [
+    {
+     "palavra": "solder",
+     "trecho": "modern times, tin is used in many alloys, most notably tin-lead soft solders, which are typically 60% or more tin, and in the manufacture of tran"
+    },
+    {
+     "palavra": "tin plating",
+     "trecho": "tronic applications. Another large application is corrosion-resistant tin plating of steel. Because of the low toxicity of inorganic tin, tin-plated st"
+    },
+    {
+     "palavra": "tin cans",
+     "trecho": "inorganic tin, tin-plated steel is widely used for food packaging as \"tin cans\". Some organotin compounds can be extremely toxic. ==Characteristics="
+    },
+    {
+     "palavra": "bronze",
+     "trecho": "xidize in air or water. The first tin alloy used on a large scale was bronze, made of tin and copper (12.5% and 87.5% respectively), from as early"
+    }
+   ]
+  },
+  "51": {
+   "artigo": "https://en.wikipedia.org/wiki/Antimony",
+   "usos": "retardantes de chama, baterias de chumbo-ácido e plásticos",
+   "apoio": [
+    {
+     "palavra": "flame retardants",
+     "trecho": "ies. Antimony trioxide is a prominent additive for halogen-containing flame retardants. Antimony is used as a dopant in semiconductor devices. ==Characteris"
+    },
+    {
+     "palavra": "lead–acid batteries",
+     "trecho": "and plain bearings. It improves the rigidity of lead-alloy plates in lead–acid batteries. Antimony trioxide is a prominent additive for halogen-containing fla"
+    },
+    {
+     "palavra": "plastics",
+     "trecho": "s consumed in flame retardants, 33% in lead–acid batteries, and 8% in plastics. ===Flame retardants=== Antimony is mainly used as the trioxide for f"
+    }
+   ]
+  },
+  "52": {
+   "artigo": "https://en.wikipedia.org/wiki/Tellurium",
+   "usos": "células solares de filme fino, materiais termoelétricos e ligas de aço, cobre e chumbo",
+   "apoio": [
+    {
+     "palavra": "thin-film solar cells",
+     "trecho": "hese applications were overtaken by the growing importance of CdTe in thin-film solar cells in the 2000s. ==Production== Most Te (and Se) is obtained from porphy"
+    },
+    {
+     "palavra": "thermoelectric",
+     "trecho": ". Commercially, the primary use of tellurium is CdTe solar panels and thermoelectric devices. A more traditional application in copper (tellurium copper)"
+    },
+    {
+     "palavra": "metallurgy",
+     "trecho": "of tellurium were thin-film solar cells (40%), thermoelectrics (30%), metallurgy (15%), and rubber (5%), with the first two applications experiencing"
+    },
+    {
+     "palavra": "machinability",
+     "trecho": "copper (tellurium copper) and steel alloys, where tellurium improves machinability, also consumes a considerable portion of tellurium production. Tellur"
+    }
+   ]
+  },
+  "53": {
+   "artigo": "https://en.wikipedia.org/wiki/Iodine",
+   "usos": "contraste para raios X, desinfetantes (tintura de iodo), suplemento na ração animal e no sal",
+   "apoio": [
+    {
+     "palavra": "X-ray",
+     "trecho": "ing, including single photon emission computed tomography (SPECT) and X-ray computed tomography (X-Ray CT) scans. Iodine-125 (half-life 59.392 da"
+    },
+    {
+     "palavra": "tincture of iodine",
+     "trecho": "t to use sterilisation of the operative field. In 1908, he introduced tincture of iodine as a way to rapidly sterilise the human skin in the surgical field. I"
+    },
+    {
+     "palavra": "animal feed",
+     "trecho": "ne compounds. Among the major uses of iodine compounds are catalysts, animal feed supplements, stabilisers, dyes, colourants and pigments, pharmaceutic"
+    },
+    {
+     "palavra": "iodised salt",
+     "trecho": "onsumes a large portion of available iodine. Iodine is a component of iodised salt. A saturated solution of potassium iodide is used to treat acute thyr"
+    }
+   ]
+  },
+  "54": {
+   "artigo": "https://en.wikipedia.org/wiki/Xenon",
+   "usos": "lâmpadas de flash e de descarga, lasers, anestesia e propulsão iônica de satélites",
+   "apoio": [
+    {
+     "palavra": "flash lamps",
+     "trecho": "ate, the first noble gas compound to be synthesized. Xenon is used in flash lamps and arc lamps, and as a general anesthetic. The first excimer laser d"
+    },
+    {
+     "palavra": "lasers",
+     "trecho": "bromine. The diatomic molecule XeF, present in xenon fluoride excimer lasers, has a ground state that is bound, but only very weakly, with an Xe–F"
+    },
+    {
+     "palavra": "anesthe",
+     "trecho": "hesized. Xenon is used in flash lamps and arc lamps, and as a general anesthetic. The first excimer laser design used a xenon dimer molecule () as"
+    },
+    {
+     "palavra": "ion thruster",
+     "trecho": "thetical weakly interacting massive particles and as a propellant for ion thrusters in spacecraft. Naturally occurring xenon consists of seven stable is"
+    }
+   ]
+  },
+  "55": {
+   "artigo": "https://en.wikipedia.org/wiki/Caesium",
+   "usos": "fluidos de perfuração de poços de petróleo e relógios atômicos (definição do segundo)",
+   "apoio": [
+    {
+     "palavra": "drilling fluids",
+     "trecho": "he largest application of the element has been as caesium formate for drilling fluids, but it has a range of applications in the production of electricity,"
+    },
+    {
+     "palavra": "Atomic clocks",
+     "trecho": "des of photoelectric cells. Caesium is widely used in highly accurate atomic clocks. In 1967, the International System of Units began using a specific hy"
+    },
+    {
+     "palavra": "definition of the second",
+     "trecho": "cks regulate the timing of cell phone networks and the Internet. ==== Definition of the second ==== The second, symbol s, is the SI unit of time. The BIPM restated"
+    }
+   ]
+  },
+  "56": {
+   "artigo": "https://en.wikipedia.org/wiki/Barium",
+   "usos": "fluidos de perfuração de poços, contraste em raios X e tubos de vácuo",
+   "apoio": [
+    {
+     "palavra": "drilling fluid",
+     "trecho": "en color. Barium sulfate is used as an insoluble additive to oil well drilling fluid as well as a highly reflective white pigment. In a purer form it is u"
+    },
+    {
+     "palavra": "radiocontrast",
+     "trecho": "highly reflective white pigment. In a purer form it is used in X-ray radiocontrast agents for imaging the human gastrointestinal tract. Water-soluble ba"
+    },
+    {
+     "palavra": "vacuum tubes",
+     "trecho": "ew industrial applications. Historically, it was used as a getter for vacuum tubes and in oxide form as the emissive coating on indirectly heated cathod"
+    }
+   ]
+  },
+  "57": {
+   "artigo": "https://en.wikipedia.org/wiki/Lanthanum",
+   "usos": "baterias de carros híbridos, pedras de isqueiro (mischmetal) e vidros ópticos",
+   "apoio": [
+    {
+     "palavra": "nickel–metal hydride",
+     "trecho": "uses of lanthanum include: * One material used for anodic material of nickel–metal hydride batteries is . Due to high cost to extract the other lanthanides, a m"
+    },
+    {
+     "palavra": "hybrid",
+     "trecho": "hanides (all but europium and ytterbium) are related to the extent of hybridisation of the 6s, 5d, and 4f electrons (lowering with increasing 4f i"
+    },
+    {
+     "palavra": "lighter flints",
+     "trecho": "energy conservation systems. * Mischmetal, a pyrophoric alloy used in lighter flints, contains 25% to 45% lanthanum. * Lanthanum oxide and the boride are"
+    },
+    {
+     "palavra": "optical glass",
+     "trecho": "improves the alkali resistance of glass and is used in making special optical glasses, such as infrared-absorbing glass, as well as camera and telescope"
+    }
+   ]
+  },
+  "58": {
+   "artigo": "https://en.wikipedia.org/wiki/Cerium",
+   "usos": "polimento de vidro, catalisadores de automóveis e pedras de isqueiro (liga pirofórica)",
+   "apoio": [
+    {
+     "palavra": "polishing",
+     "trecho": "tions, both of which use . The industrial application of ceria is for polishing, especially chemical-mechanical planarization (CMP). In its other mai"
+    },
+    {
+     "palavra": "catalytic converter",
+     "trecho": "cerium(IV) oxide is used to polish glass and is an important part of catalytic converters. Cerium metal is used in ferrocerium lighters for its pyrophoric pro"
+    },
+    {
+     "palavra": "ferrocerium",
+     "trecho": "is an important part of catalytic converters. Cerium metal is used in ferrocerium lighters for its pyrophoric properties. Cerium-doped YAG phosphor is"
+    }
+   ]
+  },
+  "59": {
+   "artigo": "https://en.wikipedia.org/wiki/Praseodymium",
+   "usos": "ímãs (com neodímio), pigmento amarelo para cerâmica e óculos de soldador (didímio)",
+   "apoio": [
+    {
+     "palavra": "magnets",
+     "trecho": "neodymium–praseodymium (NdPr) alloys used in high-strength permanent magnets for electric vehicles and wind turbines. ==Applications== Leo Moser ("
+    },
+    {
+     "palavra": "Praseodymium Yellow",
+     "trecho": "aseodymium, which continues today, is in the form of a yellow-orange \"Praseodymium Yellow\" stain for ceramics, which is a solid solution in the zircon lattice."
+    },
+    {
+     "palavra": "ceramics",
+     "trecho": "ay, is in the form of a yellow-orange \"Praseodymium Yellow\" stain for ceramics, which is a solid solution in the zircon lattice. This stain has no h"
+    },
+    {
+     "palavra": "didymium",
+     "trecho": "t Carl Gustav Mosander extracted a rare-earth oxide residue he called didymium from a residue he called \"lanthana\", in turn separated from cerium sa"
+    },
+    {
+     "palavra": "welder",
+     "trecho": "a component of didymium glass, which is used to make certain types of welder's and glass blower's goggles. * Praseodymium oxide in solid solution"
+    }
+   ]
+  },
+  "60": {
+   "artigo": "https://en.wikipedia.org/wiki/Neodymium",
+   "usos": "ímãs permanentes muito fortes (motores, fones, turbinas eólicas), lasers e vidros coloridos",
+   "apoio": [
+    {
+     "palavra": "permanent magnets",
+     "trecho": "duce strong magnetic fields from small, lightweight components. These permanent magnets are used in audio equipment, computer hard disk drives, electric vehi"
+    },
+    {
+     "palavra": "electric motors",
+     "trecho": "ators that position the read/write heads. Larger applications include electric motors in industrial equipment, robots and electric vehicles. In permanent-m"
+    },
+    {
+     "palavra": "headphones",
+     "trecho": "hones, microphones and loudspeakers. Other audio applications include headphones. Neodymium-based magnetic materials have also been investigated for u"
+    },
+    {
+     "palavra": "wind turbine",
+     "trecho": "hard disk drives, electric vehicle motors and the generators of some wind turbines. Neodymium compounds are also used as catalysts in the manufacture o"
+    },
+    {
+     "palavra": "lasers",
+     "trecho": "tion. Neodymium ions also provide the active component in solid-state lasers, including Nd:YAG lasers and neodymium-glass lasers, used in manufact"
+    },
+    {
+     "palavra": "glass",
+     "trecho": "ts in the manufacture of synthetic rubber. Neodymium imparts color to glass and is used in decorative glassware and optical filters. Its selectiv"
+    }
+   ]
+  },
+  "61": {
+   "artigo": "https://en.wikipedia.org/wiki/Promethium",
+   "usos": "tinta luminosa e baterias atômicas (promécio-147)",
+   "apoio": [
+    {
+     "palavra": "luminous paint",
+     "trecho": "plications is promethium-147, chemical compounds of which are used in luminous paint, atomic batteries and thickness-measurement devices. Because natural"
+    },
+    {
+     "palavra": "atomic batter",
+     "trecho": "omethium-147, chemical compounds of which are used in luminous paint, atomic batteries and thickness-measurement devices. Because natural promethium is e"
+    },
+    {
+     "palavra": "promethium-147",
+     "trecho": "l promethium are rare alpha decays of natural europium-151 (producing promethium-147) and spontaneous fission of uranium (various isotopes). Promethium-14"
+    }
+   ]
+  },
+  "62": {
+   "artigo": "https://en.wikipedia.org/wiki/Samarium",
+   "usos": "ímãs de samário-cobalto, reatores nucleares e tratamento de câncer (samário-153)",
+   "apoio": [
+    {
+     "palavra": "samarium–cobalt magnets",
+     "trecho": "rium mining and production. The main commercial use of samarium is in samarium–cobalt magnets, which have permanent magnetization second only to neodymium magnets;"
+    },
+    {
+     "palavra": "Neutron absorber",
+     "trecho": "t cancer and osteosarcoma. Another isotope, samarium-149, is a strong neutron absorber and so is added to control rods of nuclear reactors. It also forms as"
+    },
+    {
+     "palavra": "samarium-153",
+     "trecho": "without losing their permanent magnetic properties. The radioisotope samarium-153 is the active component of the drug samarium (153Sm) lexidronam (Quad"
+    },
+    {
+     "palavra": "cancer",
+     "trecho": "nent of the drug samarium (153Sm) lexidronam (Quadramet), which kills cancer cells in lung cancer, prostate cancer, breast cancer and osteosarcoma"
+    }
+   ]
+  },
+  "63": {
+   "artigo": "https://en.wikipedia.org/wiki/Europium",
+   "usos": "fósforos vermelhos e azuis de telas e lâmpadas e marcas de segurança em cédulas de euro",
+   "apoio": [
+    {
+     "palavra": "red phosphor",
+     "trecho": "=== One of the first major commercial applications of europium was in red phosphors for colour television. Europium-doped yttrium orthovanadate, YVO4:Eu"
+    },
+    {
+     "palavra": "blue",
+     "trecho": "epend strongly on the halide ligand; EuCl2, for example, emits in the blue region. === Hydrides === The binary hydride europium dihydride, EuH2,"
+    },
+    {
+     "palavra": "fluorescent",
+     "trecho": "e also been important in electric lighting. In traditional three-band fluorescent lamps, Eu(III)-activated materials provide red emission while Eu(II)-"
+    },
+    {
+     "palavra": "euro banknotes",
+     "trecho": "tes, identity documents and security labels. Red-emitting features on euro banknotes show the characteristic 5D0 → 7FJ emission pattern of Eu(III), althou"
+    }
+   ]
+  },
+  "64": {
+   "artigo": "https://en.wikipedia.org/wiki/Gadolinium",
+   "usos": "contraste em ressonância magnética, absorvedor de nêutrons em reatores e fósforos",
+   "apoio": [
+    {
+     "palavra": "MRI contrast",
+     "trecho": "ium complexes are used as intravenously administered gadolinium-based MRI contrast agents in medical magnetic resonance imaging. The main uses of gadoli"
+    },
+    {
+     "palavra": "nuclear reactors",
+     "trecho": "therefore, used sometimes for shielding in neutron radiography and in nuclear reactors. Like most of the rare earths, gadolinium forms trivalent ions with f"
+    },
+    {
+     "palavra": "phosphor",
+     "trecho": "with fluorescent properties, and salts of gadolinium(III) are used as phosphors in various applications. Gadolinium(III) ions in water-soluble salts"
+    }
+   ]
+  },
+  "65": {
+   "artigo": "https://en.wikipedia.org/wiki/Terbium",
+   "usos": "fósforos verdes de lâmpadas e telas e a liga Terfenol-D (sonares e sensores)",
+   "apoio": [
+    {
+     "palavra": "green phosphors",
+     "trecho": "en researched in depth. Most of the world's terbium supply is used in green phosphors. Terbium oxide is used in fluorescent lamps and television and monito"
+    },
+    {
+     "palavra": "Terfenol-D",
+     "trecho": "f fuel cells that operate at elevated temperatures. As a component of Terfenol-D (an alloy that expands and contracts when exposed to magnetic fields"
+    },
+    {
+     "palavra": "sonar",
+     "trecho": "more than any other alloy), terbium is of use in actuators, in naval sonar systems and in sensors. Terbium is considered non-hazardous, though i"
+    },
+    {
+     "palavra": "sensors",
+     "trecho": "alloy), terbium is of use in actuators, in naval sonar systems and in sensors. Terbium is considered non-hazardous, though its biological role and"
+    }
+   ]
+  },
+  "66": {
+   "artigo": "https://en.wikipedia.org/wiki/Dysprosium",
+   "usos": "ímãs de motores de carros elétricos e turbinas eólicas, reatores nucleares e lasers",
+   "apoio": [
+    {
+     "palavra": "permanent magnets",
+     "trecho": "dding at Iowa State University in the early 1950s. Due to its role in permanent magnets used for wind turbines, it has been argued that dysprosium will be on"
+    },
+    {
+     "palavra": "electric-car motors",
+     "trecho": "ysprosium is increasingly in demand for the permanent magnets used in electric-car motors and wind-turbine generators. Neodymium–iron–boron magnets can have up"
+    },
+    {
+     "palavra": "wind turbine",
+     "trecho": "re crucial for electric vehicle motors and the efficient operation of wind turbines. It is used for its high thermal neutron absorption cross-section in"
+    },
+    {
+     "palavra": "control rods",
+     "trecho": "used for its high thermal neutron absorption cross-section in making control rods in nuclear reactors, for its high magnetic susceptibility () in data-"
+    },
+    {
+     "palavra": "laser",
+     "trecho": "m is used, in conjunction with vanadium and other elements, in making laser materials and commercial lighting. Because of dysprosium's high therm"
+    }
+   ]
+  },
+  "67": {
+   "artigo": "https://en.wikipedia.org/wiki/Holmium",
+   "usos": "lasers médicos, peças polares de ímãs muito fortes e padrão de calibração de espectrofotômetros",
+   "apoio": [
+    {
+     "palavra": "laser",
+     "trecho": "nd thus are used in the same way as some other rare earths in certain laser and glass-colorant applications. Holmium has the highest magnetic per"
+    },
+    {
+     "palavra": "magnetic pole piece",
+     "trecho": "erated magnetic fields, when placed within high-strength magnets as a magnetic pole piece (also called a magnetic flux concentrator). Holmium is also used in t"
+    },
+    {
+     "palavra": "calibration standard",
+     "trecho": "aks in the spectral range 200 to 900 nm. They are therefore used as a calibration standard for optical spectrophotometers. The radioactive but long-lived Ho is"
+    },
+    {
+     "palavra": "spectrophotometers",
+     "trecho": "900 nm. They are therefore used as a calibration standard for optical spectrophotometers. The radioactive but long-lived Ho is used in calibration of gamma-ra"
+    }
+   ]
+  },
+  "68": {
+   "artigo": "https://en.wikipedia.org/wiki/Erbium",
+   "usos": "lasers médicos e odontológicos e amplificadores de fibra óptica",
+   "apoio": [
+    {
+     "palavra": "laser surgery",
+     "trecho": "rficial. Such shallow tissue deposition of laser energy is helpful in laser surgery, and for the efficient production of steam which produces enamel abla"
+    },
+    {
+     "palavra": "dentistry",
+     "trecho": "er-lasers, a large variety of medical applications (e.g. dermatology, dentistry) rely on the erbium ion's emission (see Er:YAG laser) when lit at ano"
+    },
+    {
+     "palavra": "optical",
+     "trecho": "me. Erbium's principal uses involve its pink-colored ions, which have optical fluorescent properties particularly useful in certain laser applicati"
+    },
+    {
+     "palavra": "amplifier",
+     "trecho": "his process results in an unusually mechanically simple laser optical amplifier for signals transmitted by fiber optics. The wavelength is especially"
+    }
+   ]
+  },
+  "69": {
+   "artigo": "https://en.wikipedia.org/wiki/Thulium",
+   "usos": "lasers para cirurgia e fonte de raios X em aparelhos portáteis",
+   "apoio": [
+    {
+     "palavra": "laser-based surgery",
+     "trecho": "on depth in air or in water. This makes thulium lasers attractive for laser-based surgery. === X-ray source === Despite its high cost, portable X-ray devices u"
+    },
+    {
+     "palavra": "portable X-ray devices",
+     "trecho": "radioactive isotopes of thulium are used as radiation sources in some portable X-ray devices. In 1879, the Swedish chemist Per Teodor Cleve separated two previous"
+    }
+   ]
+  },
+  "70": {
+   "artigo": "https://en.wikipedia.org/wiki/Ytterbium",
+   "usos": "relógios atômicos, fonte de raios gama para radiografia, lasers e aditivo do aço inoxidável",
+   "apoio": [
+    {
+     "palavra": "atomic clocks",
+     "trecho": "0 and 350 keV. Yb is also used in nuclear medicine. ===High-stability atomic clocks=== In 2013, a pair of experimental atomic clocks based on ytterbium a"
+    },
+    {
+     "palavra": "gamma rays",
+     "trecho": "een 1953 and 1998 at about US$1,000/kg. ==Applications== ===Source of gamma rays=== The Yb isotope (with a half-life of 32 days), which is created alo"
+    },
+    {
+     "palavra": "radiograph",
+     "trecho": "mples (which emit gamma rays) act like tiny X-ray machines useful for radiography of small objects. Experiments show that radiographs taken with a Yb"
+    },
+    {
+     "palavra": "laser",
+     "trecho": "nt, ytterbium is mainly used as a dopant of stainless steel or active laser media, and less often as a gamma ray source. Natural ytterbium is a m"
+    },
+    {
+     "palavra": "stainless steel",
+     "trecho": "obtained in 1953. At present, ytterbium is mainly used as a dopant of stainless steel or active laser media, and less often as a gamma ray source. Natural"
+    }
+   ]
+  },
+  "71": {
+   "artigo": "https://en.wikipedia.org/wiki/Lutetium",
+   "usos": "detectores de tomografia (PET), refino de petróleo e tratamento do câncer de próstata",
+   "apoio": [
+    {
+     "palavra": "positron emission tomography",
+     "trecho": "oxyorthosilicate is currently the preferred compound for detectors in positron emission tomography (PET). Lutetium aluminium garnet (LuAG) is used as a phosphor in ligh"
+    },
+    {
+     "palavra": "petroleum cracking",
+     "trecho": ". === Stable isotopes === Stable lutetium can be used as catalysts in petroleum cracking in refineries and can also be used in alkylation, hydrogenation, and"
+    },
+    {
+     "palavra": "prostate cancer",
+     "trecho": "pain palliation. Lutetium (Lu) vipivotide tetraxetan is a therapy for prostate cancer, FDA approved in 2022. ==Precautions== Like other rare-earth metals,"
+    }
+   ]
+  },
+  "72": {
+   "artigo": "https://en.wikipedia.org/wiki/Hafnium",
+   "usos": "barras de controle de reatores nucleares, ligas resistentes ao calor e microprocessadores",
+   "apoio": [
+    {
+     "palavra": "control rods",
+     "trecho": "alloys with nickel, and was used in larger quantities to produce the control rods used in nuclear reactors. Hafnium's large neutron capture cross secti"
+    },
+    {
+     "palavra": "nuclear reactors",
+     "trecho": "and was used in larger quantities to produce the control rods used in nuclear reactors. Hafnium's large neutron capture cross section makes it a good materi"
+    },
+    {
+     "palavra": "heat resistance",
+     "trecho": "uclear reactors and as an additive in nickel alloys to increase their heat resistance. Hafnium has limited technical applications due to a few factors. It"
+    },
+    {
+     "palavra": "Microprocessors",
+     "trecho": "temperatures that are higher than the same alloy without hafnium. ===Microprocessors=== Hafnium-based compounds are employed in gates of transistors as in"
+    }
+   ]
+  },
+  "73": {
+   "artigo": "https://en.wikipedia.org/wiki/Tantalum",
+   "usos": "capacitores de eletrônicos (celulares, computadores), superligas e implantes cirúrgicos",
+   "apoio": [
+    {
+     "palavra": "capacitors",
+     "trecho": "such as reaction vessels and vacuum furnaces. It is used in tantalum capacitors for electronic equipment such as computers. It is being investigated"
+    },
+    {
+     "palavra": "portable telephone",
+     "trecho": "he size and weight advantages, tantalum capacitors are attractive for portable telephones, personal computers, automotive electronics and cameras. ===Alloys=="
+    },
+    {
+     "palavra": "superalloys",
+     "trecho": "ing carbide tools for metalworking equipment and in the production of superalloys for jet engine components, chemical process equipment, nuclear reacto"
+    },
+    {
+     "palavra": "implants",
+     "trecho": "with human hard tissue, making it uniquely useful for bone and dental implants. Tantalum coatings are increasingly used in the construction of compl"
+    }
+   ]
+  },
+  "74": {
+   "artigo": "https://en.wikipedia.org/wiki/Tungsten",
+   "usos": "carbeto de tungstênio (ferramentas de corte), ligas de aço e filamentos de lâmpadas",
+   "apoio": [
+    {
+     "palavra": "Tungsten carbide",
+     "trecho": "mpounds are often used as industrial catalysts. Its largest use is in tungsten carbide, a wear-resistant material used in metalworking, mining, and construc"
+    },
+    {
+     "palavra": "cutting",
+     "trecho": "quipment and employed in production itself, e.g., in tungsten carbide cutting tools for machining steel. Elemental tungsten is mostly used in the 2"
+    },
+    {
+     "palavra": "steels",
+     "trecho": "ed in tungsten carbide, with the remaining major use being alloys and steels: less than 10% is used in other compounds. Tungsten is the only metal"
+    },
+    {
+     "palavra": "filament",
+     "trecho": ", which have numerous applications, including incandescent light bulb filaments, X-ray tubes, electrodes in gas tungsten arc welding, superalloys, a"
+    }
+   ]
+  },
+  "75": {
+   "artigo": "https://en.wikipedia.org/wiki/Rhenium",
+   "usos": "superligas de motores a jato e catalisadores de platina-rênio para gasolina de alta octanagem",
+   "apoio": [
+    {
+     "palavra": "superalloys",
+     "trecho": "liest samples had been obtained and worked commercially. Nickel-based superalloys of rhenium are used in combustion chambers, turbine blades, and exhau"
+    },
+    {
+     "palavra": "jet engine",
+     "trecho": "e used in combustion chambers, turbine blades, and exhaust nozzles of jet engines. These alloys contain up to 6% rhenium, making jet engine constructi"
+    },
+    {
+     "palavra": "platinum–rhenium catalysts",
+     "trecho": "of the worldwide rhenium production. Another major application is in platinum–rhenium catalysts, which are primarily used in making lead-free, high-octane gasoline."
+    },
+    {
+     "palavra": "high-octane gasoline",
+     "trecho": "inum–rhenium catalysts, which are primarily used in making lead-free, high-octane gasoline. ===Alloys=== Nickel-based superalloys have improved creep strength w"
+    }
+   ]
+  },
+  "76": {
+   "artigo": "https://en.wikipedia.org/wiki/Osmium",
+   "usos": "ligas muito duras (pontas de canetas-tinteiro, contatos elétricos) e microscopia",
+   "apoio": [
+    {
+     "palavra": "fountain pens",
+     "trecho": "and, along with other platinum-group metals, are used in the tips of fountain pens, instrument pivots, and electrical contacts, as they can resist wear"
+    },
+    {
+     "palavra": "electrical contacts",
+     "trecho": "ridium, and other platinum-group metals for fountain pen nib tipping, electrical contacts, and other applications that require extreme durability and hardness."
+    },
+    {
+     "palavra": "Osmium tetroxide",
+     "trecho": "mium is . The most common compound exhibiting the +8 oxidation state, osmium tetroxide (), is a toxic, volatile, and water-soluble solid with a \"pronounced"
+    },
+    {
+     "palavra": "microscopy",
+     "trecho": "applications are more prominent, with major applications in electron microscopy and laboratory-scale production of vicinal diols. == Characteristics"
+    }
+   ]
+  },
+  "77": {
+   "artigo": "https://en.wikipedia.org/wiki/Iridium",
+   "usos": "cadinhos para altas temperaturas, velas de ignição, eletrodos da produção de cloro e OLEDs",
+   "apoio": [
+    {
+     "palavra": "crucibles",
+     "trecho": "t uses of iridium and its alloys are in high-performance spark plugs, crucibles for recrystallization of semiconductors at high temperatures, and ele"
+    },
+    {
+     "palavra": "spark plugs",
+     "trecho": ". The dominant uses of iridium and its alloys are in high-performance spark plugs, crucibles for recrystallization of semiconductors at high temperatur"
+    },
+    {
+     "palavra": "electrodes for producing chlorine",
+     "trecho": "corrosion, it has industrial applications. The main areas of use are electrodes for producing chlorine and other corrosive products, OLEDs, crucibles, catalysts (e.g. aceti"
+    },
+    {
+     "palavra": "OLEDs",
+     "trecho": "s and iodides in industrial catalysis. Iridium is a component of some OLEDs. Iridium is found in meteorites in much higher abundance than in the"
+    }
+   ]
+  },
+  "78": {
+   "artigo": "https://en.wikipedia.org/wiki/Platinum",
+   "usos": "catalisadores de automóveis, joias, catalisador da indústria química e do refino de petróleo",
+   "apoio": [
+    {
+     "palavra": "vehicle emissions control",
+     "trecho": "= Of the 218 tonnes of platinum sold in 2014, 98 tonnes were used for vehicle emissions control devices (45 %), 74.7 tonnes for jewelry (34 %), 20.0 tonnes for chemi"
+    },
+    {
+     "palavra": "jewelry",
+     "trecho": "lectrodes, platinum resistance thermometers, dentistry equipment, and jewelry. Platinum is also used in the glass industry to manipulate molten gla"
+    },
+    {
+     "palavra": "catalyst",
+     "trecho": "chings, indelible ink, plating, mirrors, porcelain coloring, and as a catalyst. Treatment of hexachloroplatinic acid with an ammonium salt, such as"
+    },
+    {
+     "palavra": "petroleum refining",
+     "trecho": ".7 tonnes for jewelry (34 %), 20.0 tonnes for chemical production and petroleum refining (9.2 %), and 5.85 tonnes for electrical applications such as hard dis"
+    }
+   ]
+  },
+  "79": {
+   "artigo": "https://en.wikipedia.org/wiki/Gold",
+   "usos": "joias, reserva de valor e moedas, contatos elétricos de eletrônicos e restaurações dentárias",
+   "apoio": [
+    {
+     "palavra": "jewelry",
+     "trecho": "n platinum), gold is a precious metal that has been used for coinage, jewelry, and other works of art throughout recorded history. In the past, a g"
+    },
+    {
+     "palavra": "investment",
+     "trecho": "ld's consumption of new gold produced is about 50% in jewelry, 40% in investments, and 10% in industry. Gold's high malleability, ductility, resistanc"
+    },
+    {
+     "palavra": "coins",
+     "trecho": "a gold standard was often implemented as a monetary policy. Most gold coins ceased to be minted as a circulating currency in the 1930s, and the w"
+    },
+    {
+     "palavra": "electrical connectors",
+     "trecho": "y of electricity have led to its continued use in corrosion-resistant electrical connectors in all types of computerized devices (its chief industrial use). Gold"
+    },
+    {
+     "palavra": "tooth restoration",
+     "trecho": "nfrared shielding, the production of colored glass, gold leafing, and tooth restoration. Auranofin is a gold-containing drug used to treat rheumatoid arthrit"
+    }
+   ]
+  },
+  "80": {
+   "artigo": "https://en.wikipedia.org/wiki/Mercury_(element)",
+   "usos": "lâmpadas fluorescentes e amálgama dentário; em abandono, pela toxicidade, nos termômetros",
+   "apoio": [
+    {
+     "palavra": "fluorescent lamps",
+     "trecho": "s, sphygmomanometers, float valves, mercury switches, mercury relays, fluorescent lamps and other devices, but concerns about the element's toxicity have led"
+    },
+    {
+     "palavra": "dental amalgam",
+     "trecho": "mporary=== In contemporary medicine, mercury remains an ingredient in dental amalgams. Thiomersal (called Thimerosal in the United States) is an organic c"
+    },
+    {
+     "palavra": "thermometers",
+     "trecho": "irectly or through mechanisms of biomagnification. Mercury is used in thermometers, barometers, manometers, sphygmomanometers, float valves, mercury swi"
+    }
+   ]
+  },
+  "81": {
+   "artigo": "https://en.wikipedia.org/wiki/Thallium",
+   "usos": "óptica de infravermelho, eletrônica e exames do coração (tálio-201); já foi veneno de rato",
+   "apoio": [
+    {
+     "palavra": "infrared optical",
+     "trecho": "Thallium(I) bromide and thallium(I) iodide crystals have been used as infrared optical materials, because they are harder than other common infrared optics,"
+    },
+    {
+     "palavra": "thallium-201",
+     "trecho": "anufacturing. It is also used in infrared detectors. The radioisotope thallium-201 (as the soluble chloride TlCl) is used in small amounts as an agent i"
+    },
+    {
+     "palavra": "stress test",
+     "trecho": "agent in a nuclear medicine scan, during one type of nuclear cardiac stress test. Soluble thallium salts (many of which are nearly tasteless) are high"
+    },
+    {
+     "palavra": "rat poison",
+     "trecho": "nearly tasteless) are highly toxic and they were historically used in rat poisons and insecticides. Because of their nonselective toxicity, use of the"
+    }
+   ]
+  },
+  "82": {
+   "artigo": "https://en.wikipedia.org/wiki/Lead",
+   "usos": "baterias de chumbo-ácido (carros), blindagem contra radiação, munição e lastro",
+   "apoio": [
+    {
+     "palavra": "lead–acid batter",
+     "trecho": "of 2014, production of lead is increasing worldwide due to its use in lead–acid batteries. There are two major categories of production: primary from mined"
+    },
+    {
+     "palavra": "radiation shielding",
+     "trecho": "s, solders, pewter, fusible alloys, lead paints, leaded gasoline, and radiation shielding. Lead is a neurotoxin that accumulates in soft tissues and bones. It"
+    },
+    {
+     "palavra": "bullets",
+     "trecho": ", resulted in its extensive use in construction, plumbing, batteries, bullets, shots (pellets), weights, solders, pewter, fusible alloys, lead pain"
+    },
+    {
+     "palavra": "ballast",
+     "trecho": "ave been exploited in a number of related applications. It is used as ballast in sailboat keels; its density allows it to take up a small volume an"
+    }
+   ]
+  },
+  "83": {
+   "artigo": "https://en.wikipedia.org/wiki/Bismuth",
+   "usos": "remédios para o estômago, cosméticos, pigmentos e ligas e soldas que substituem o chumbo",
+   "apoio": [
+    {
+     "palavra": "diarrhea",
+     "trecho": "w pharmaceuticals, notably bismuth subsalicylate can be used to treat diarrhea. Bismuth's unusual propensity to expand as it solidifies is responsib"
+    },
+    {
+     "palavra": "cosmetics",
+     "trecho": "unt for about half the global production of bismuth. They are used in cosmetics, pigments, and a few pharmaceuticals, notably bismuth subsalicylate c"
+    },
+    {
+     "palavra": "pigments",
+     "trecho": "ut half the global production of bismuth. They are used in cosmetics, pigments, and a few pharmaceuticals, notably bismuth subsalicylate can be used"
+    },
+    {
+     "palavra": "solders",
+     "trecho": "g World War II, bismuth was considered a strategic material, used for solders, fusible alloys, medications, and atomic research. To stabilize the m"
+    },
+    {
+     "palavra": "low-melting",
+     "trecho": "ismuth expands 3.32% on solidification, so it was long a component of low-melting typesetting alloys, where it compensated for the contraction of the o"
+    }
+   ]
+  },
+  "84": {
+   "artigo": "https://en.wikipedia.org/wiki/Polonium",
+   "usos": "fonte de partículas alfa: aparelhos antiestáticos e fonte de calor em sondas espaciais",
+   "apoio": [
+    {
+     "palavra": "alpha particles",
+     "trecho": "heaters in space probes, antistatic devices, sources of neutrons and alpha particles, and poison. It is extremely dangerous to humans. == Characteristics"
+    },
+    {
+     "palavra": "static",
+     "trecho": "ose are related to its radioactivity: as heaters in space probes, antistatic devices, sources of neutrons and alpha particles, and poison. It is e"
+    },
+    {
+     "palavra": "heat source",
+     "trecho": "nerating about 140 watts of power. Therefore, Po is used as an atomic heat source to power radioisotope thermoelectric generators via thermoelectric ma"
+    },
+    {
+     "palavra": "Lunokhod",
+     "trecho": "ermoelectric materials. For example, Po heat sources were used in the Lunokhod 1 (1970) and Lunokhod 2 (1973) Moon rovers to keep their internal com"
+    }
+   ]
+  },
+  "85": {
+   "artigo": "https://en.wikipedia.org/wiki/Astatine",
+   "usos": "só pesquisa: o ástato-211 é estudado para tratar tumores (medicina nuclear)",
+   "apoio": [
+    {
+     "palavra": "astatine-211",
+     "trecho": "ither the most stable isotope, astatine-210, nor the medically useful astatine-211 occur naturally; they are usually produced by bombarding bismuth-209"
+    },
+    {
+     "palavra": "nuclear medicine",
+     "trecho": "es |} Newly formed astatine-211 is the subject of ongoing research in nuclear medicine. It must be used quickly as it decays with a half-life of 7.2 hours;"
+    },
+    {
+     "palavra": "tumors",
+     "trecho": "t ! Applications |- | [At]astatine-tellurium colloids | Compartmental tumors |- | 6-[At]astato-2-methyl-1,4-naphthoquinol diphosphate | Adenocarci"
+    }
+   ]
+  },
+  "86": {
+   "artigo": "https://en.wikipedia.org/wiki/Radon",
+   "usos": "já foi usado em radioterapia; hoje serve para pesquisa (traçador em hidrologia e geologia)",
+   "apoio": [
+    {
+     "palavra": "radiation therapy",
+     "trecho": "Nuclear medicine ==== Radon has been produced commercially for use in radiation therapy, but for the most part has been replaced by radionuclides made in par"
+    },
+    {
+     "palavra": "hydrolog",
+     "trecho": "n's rapid loss to air and comparatively rapid decay, radon is used in hydrologic research that studies the interaction between groundwater and strea"
+    },
+    {
+     "palavra": "tracer",
+     "trecho": "day half-life of Rn makes it useful in physical sciences as a natural tracer. Because radon is a gas at standard conditions, unlike its decay-chai"
+    }
+   ]
+  },
+  "87": {
+   "artigo": "https://en.wikipedia.org/wiki/Francium",
+   "usos": "sem uso comercial (instável e raro); só pesquisa em química e em estrutura atômica",
+   "apoio": [
+    {
+     "palavra": "no commercial applications",
+     "trecho": "ne-211. ==Applications== Due to its instability and rarity, there are no commercial applications for francium. It has been used for research purposes in the fields of"
+    },
+    {
+     "palavra": "research purposes",
+     "trecho": "ere are no commercial applications for francium. It has been used for research purposes in the fields of chemistry and of atomic structure. Its use as a pote"
+    },
+    {
+     "palavra": "atomic structure",
+     "trecho": "has been used for research purposes in the fields of chemistry and of atomic structure. Its use as a potential diagnostic aid for various cancers has also b"
+    }
+   ]
+  },
+  "88": {
+   "artigo": "https://en.wikipedia.org/wiki/Radium",
+   "usos": "pesquisa em física atômica e tratamento de câncer nos ossos; já foi tinta luminosa",
+   "apoio": [
+    {
+     "palavra": "atomic, molecular, and optical physics",
+     "trecho": "Modern applications== Radium is seeing increasing use in the field of atomic, molecular, and optical physics. Symmetry breaking forces scale proportional to \\ Z^3\\ , which makes"
+    },
+    {
+     "palavra": "radium-223",
+     "trecho": "ncer treatment of bone metastasis in the form of a solution including radium-223 chloride. The main indication of treatment is the therapy of bony met"
+    },
+    {
+     "palavra": "bone",
+     "trecho": "iate decay product radon as well as its tendency to accumulate in the bones. Radium, in the form of radium chloride, was discovered by Marie and"
+    },
+    {
+     "palavra": "luminous paint",
+     "trecho": "ause radioluminescence. For this property, it was widely used in self-luminous paints following its discovery. Of the radioactive elements that occur in q"
+    }
+   ]
+  },
+  "89": {
+   "artigo": "https://en.wikipedia.org/wiki/Actinium",
+   "usos": "sem uso industrial; fonte de nêutrons e, em estudo, tratamento de câncer",
+   "apoio": [
+    {
+     "palavra": "no significant industrial use",
+     "trecho": "r. Owing to its scarcity, high price, and radioactivity, actinium has no significant industrial use. Its current applications include a neutron source and an agent for r"
+    },
+    {
+     "palavra": "neutron source",
+     "trecho": "has no significant industrial use. Its current applications include a neutron source and an agent for radiation therapy. ==History== André-Louis Debierne,"
+    },
+    {
+     "palavra": "cancer treatments",
+     "trecho": "icant industrial use, but 225Ac is currently being studied for use in cancer treatments such as targeted alpha therapies. 227Ac is highly radioactive and was"
+    }
+   ]
+  },
+  "90": {
+   "artigo": "https://en.wikipedia.org/wiki/Thorium",
+   "usos": "camisas de lampião a gás, ligas e eletrodos de solda, e combustível nuclear em estudo",
+   "apoio": [
+    {
+     "palavra": "gas lamp mantles",
+     "trecho": "e brightness of the flame; this is the main reason thorium is used in gas lamp mantles. All substances emit energy (glow) at high temperatures, but the ligh"
+    },
+    {
+     "palavra": "welding",
+     "trecho": "ctive properties. Thorium is still used as an alloying element in TIG welding electrodes but is slowly being replaced in the field with different c"
+    },
+    {
+     "palavra": "nuclear fuel",
+     "trecho": "ecome marginal. It has been suggested as a replacement for uranium as nuclear fuel in nuclear reactors, and several thorium reactors have been built. Th"
+    }
+   ]
+  },
+  "91": {
+   "artigo": "https://en.wikipedia.org/wiki/Protactinium",
+   "usos": "sem uso fora da pesquisa científica (raro, muito radioativo e tóxico)",
+   "apoio": [
+    {
+     "palavra": "no uses for protactinium outside scientific research",
+     "trecho": "scarcity, high radioactivity, and high toxicity, there are currently no uses for protactinium outside scientific research, and for this purpose, protactinium is mostly extracted from spent nu"
+    },
+    {
+     "palavra": "high toxicity",
+     "trecho": "ninite ore deposits. Because of its scarcity, high radioactivity, and high toxicity, there are currently no uses for protactinium outside scientific rese"
+    }
+   ]
+  },
+  "92": {
+   "artigo": "https://en.wikipedia.org/wiki/Uranium",
+   "usos": "combustível de usinas nucleares, armas nucleares e, o urânio empobrecido, projéteis e blindagem",
+   "apoio": [
+    {
+     "palavra": "nuclear power plants",
+     "trecho": "of uranium exploit its unique nuclear properties. Uranium is used in nuclear power plants and nuclear weapons because it is the only naturally occurring elemen"
+    },
+    {
+     "palavra": "nuclear weapons",
+     "trecho": "nique nuclear properties. Uranium is used in nuclear power plants and nuclear weapons because it is the only naturally occurring element with a fissile iso"
+    },
+    {
+     "palavra": "depleted uranium",
+     "trecho": "ian use for uranium harnesses the heat energy to produce electricity. Depleted uranium (U) is used in kinetic energy penetrators and armor plating. The 1789"
+    },
+    {
+     "palavra": "projectiles",
+     "trecho": "tion of uranium in the military sector is in high-density penetrating projectiles. This ammunition consists of depleted uranium (DU) alloyed with 1–2%"
+    },
+    {
+     "palavra": "armor",
+     "trecho": "icity. Depleted uranium (U) is used in kinetic energy penetrators and armor plating. The 1789 discovery of uranium in the mineral pitchblende is"
+    }
+   ]
+  },
+  "93": {
+   "artigo": "https://en.wikipedia.org/wiki/Neptunium",
+   "usos": "matéria-prima do plutônio-238 (geradores de sondas espaciais) e detectores de nêutrons",
+   "apoio": [
+    {
+     "palavra": "plutonium-238 production",
+     "trecho": "can also form a complex together. == Applications == === Precursor in plutonium-238 production === An important use of Np is as a precursor in plutonium-238 product"
+    },
+    {
+     "palavra": "spacecraft",
+     "trecho": "rn used in radioisotope thermal generators to provide electricity for spacecraft. Neptunium has also been used in detectors of high-energy neutrons. T"
+    },
+    {
+     "palavra": "neutron",
+     "trecho": "in 1940. Since then, most neptunium has been and still is produced by neutron irradiation of uranium in nuclear reactors. The vast majority is gene"
+    }
+   ]
+  },
+  "94": {
+   "artigo": "https://en.wikipedia.org/wiki/Plutonium",
+   "usos": "armas nucleares, combustível de reatores e fonte de energia de sondas espaciais",
+   "apoio": [
+    {
+     "palavra": "nuclear weapons",
+     "trecho": "they can sustain a nuclear chain reaction, leading to applications in nuclear weapons and nuclear reactors. Plutonium-240 has a high rate of spontaneous fi"
+    },
+    {
+     "palavra": "Mixed oxide fuel",
+     "trecho": "ke a single atomic bomb using very sophisticated assembly designs. ===Mixed oxide fuel=== Spent nuclear fuel from normal light water reactors contains pluto"
+    },
+    {
+     "palavra": "radioisotope thermoelectric generators",
+     "trecho": "-life of 87.7 years and emits alpha particles. It is a heat source in radioisotope thermoelectric generators, which are used to power some spacecraft. Plutonium isotopes are expe"
+    },
+    {
+     "palavra": "spacecraft",
+     "trecho": "radioisotope thermoelectric generators, which are used to power some spacecraft. Plutonium isotopes are expensive and inconvenient to separate, so pa"
+    }
+   ]
+  },
+  "95": {
+   "artigo": "https://en.wikipedia.org/wiki/Americium",
+   "usos": "detectores de fumaça domésticos (amerício-241) e fonte de nêutrons",
+   "apoio": [
+    {
+     "palavra": "smoke detector",
+     "trecho": "rams of americium. It is widely used in commercial ionization chamber smoke detectors, as well as in neutron sources and industrial gauges. Several unusua"
+    },
+    {
+     "palavra": "Neutron source",
+     "trecho": "used in commercial ionization chamber smoke detectors, as well as in neutron sources and industrial gauges. Several unusual applications, such as nuclear"
+    }
+   ]
+  },
+  "96": {
+   "artigo": "https://en.wikipedia.org/wiki/Curium",
+   "usos": "espectrômetros de sondas espaciais e, em estudo, geradores termoelétricos",
+   "apoio": [
+    {
+     "palavra": "alpha particle X-ray spectrometer",
+     "trecho": "pacemakers and RTGs for spacecraft. It served as the α-source in the alpha particle X-ray spectrometers of several space probes, including the Sojourner, Spirit, Opportunit"
+    },
+    {
+     "palavra": "radioisotope thermoelectric generators",
+     "trecho": "the longest-lived curium isotopes predominantly emit alpha particles. Radioisotope thermoelectric generators can use the heat from this process, but this is hindered by the rarit"
+    }
+   ]
+  },
+  "97": {
+   "artigo": "https://en.wikipedia.org/wiki/Berkelium",
+   "usos": "sem uso fora da pesquisa científica; serve de alvo para produzir elementos mais pesados",
+   "apoio": [
+    {
+     "palavra": "no use for any isotope of berkelium outside basic scientific research",
+     "trecho": "substituted cyclooctatetraenides. ==Applications== There is currently no use for any isotope of berkelium outside basic scientific research. Berkelium-249 is a common target nuclide to prepare still heavier tr"
+    },
+    {
+     "palavra": "target",
+     "trecho": "ucts and the production of sufficient quantities of americium for the target material. First, americium (241Am) nitrate solution was coated on a p"
+    }
+   ]
+  },
+  "98": {
+   "artigo": "https://en.wikipedia.org/wiki/Californium",
+   "usos": "fonte de nêutrons: partida de reatores, análise por ativação e tratamento de cânceres",
+   "apoio": [
+    {
+     "palavra": "startup neutron source",
+     "trecho": "neutrons per microgram per minute. This property makes it useful as a startup neutron source for some nuclear reactors and as a portable (non-reactor based) neutr"
+    },
+    {
+     "palavra": "neutron activation analysis",
+     "trecho": "ear reactors and as a portable (non-reactor based) neutron source for neutron activation analysis to detect trace amounts of elements in samples. Neutrons from califor"
+    },
+    {
+     "palavra": "cancers",
+     "trecho": "rom californium are used as a treatment of certain cervical and brain cancers where other radiation therapy is ineffective. It has been used in edu"
+    }
+   ]
+  },
+  "99": {
+   "artigo": "https://en.wikipedia.org/wiki/Einsteinium",
+   "usos": "quase sem uso fora da pesquisa científica: produção de elementos mais pesados",
+   "apoio": [
+    {
+     "palavra": "almost no use for any isotope of einsteinium outside basic scientific research",
+     "trecho": "of f-electrons with the inner Es electrons. ==Applications== There is almost no use for any isotope of einsteinium outside basic scientific research aiming at production of higher transuranium elements and superheavy e"
+    }
+   ]
+  },
+  "100": {
+   "artigo": "https://en.wikipedia.org/wiki/Fermium",
+   "usos": "sem uso fora da pesquisa científica (quantidades pequenas e meias-vidas curtas)",
+   "apoio": [
+    {
+     "palavra": "no uses for it outside basic scientific research",
+     "trecho": "its isotopes having relatively short half-lives, there are currently no uses for it outside basic scientific research. == Discovery == Fermium was first discovered in the fallout from the"
+    }
+   ]
+  },
+  "101": {
+   "artigo": "https://en.wikipedia.org/wiki/Mendelevium",
+   "usos": "sem uso fora da pesquisa científica (só quantidades mínimas são produzidas)",
+   "apoio": [
+    {
+     "palavra": "no uses for it outside basic",
+     "trecho": "wn isotopes of mendelevium have short half-lives; there are currently no uses for it outside basic scientific research, and only small amounts are produced. ==Discovery"
+    },
+    {
+     "palavra": "only small amounts are produced",
+     "trecho": "e are currently no uses for it outside basic scientific research, and only small amounts are produced. ==Discovery== Mendelevium was the ninth transuranic element to be sy"
+    }
+   ]
+  },
+  "102": {
+   "artigo": "https://en.wikipedia.org/wiki/Nobelium",
+   "usos": "produzido só em aceleradores de partículas; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "can only be produced in particle accelerators",
+     "trecho": "inide series. Like all elements with atomic number over 100, nobelium can only be produced in particle accelerators by bombarding lighter elements with charged particles. A total of twe"
+    }
+   ]
+  },
+  "103": {
+   "artigo": "https://en.wikipedia.org/wiki/Lawrencium",
+   "usos": "produzido só em aceleradores de partículas; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "can only be produced in particle accelerators",
+     "trecho": "de series. Like all elements with atomic numbers over 100, lawrencium can only be produced in particle accelerators by bombarding lighter elements with charged particles. Fourteen isoto"
+    }
+   ]
+  },
+  "104": {
+   "artigo": "https://en.wikipedia.org/wiki/Rutherfordium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Rutherfordium is a synthetic chemical element; it has symbol Rf and atomic number 104. It is named"
+    }
+   ]
+  },
+  "105": {
+   "artigo": "https://en.wikipedia.org/wiki/Dubnium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Dubnium is a synthetic chemical element; it has symbol Db and atomic number 105. It is highl"
+    }
+   ]
+  },
+  "106": {
+   "artigo": "https://en.wikipedia.org/wiki/Seaborgium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Seaborgium is a synthetic chemical element; it has symbol Sg and atomic number 106. It is named"
+    }
+   ]
+  },
+  "107": {
+   "artigo": "https://en.wikipedia.org/wiki/Bohrium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Bohrium is a synthetic chemical element; it has symbol Bh and atomic number 107. It is named"
+    }
+   ]
+  },
+  "108": {
+   "artigo": "https://en.wikipedia.org/wiki/Hassium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Hassium is a synthetic chemical element; it has symbol Hs and atomic number 108. It is highl"
+    }
+   ]
+  },
+  "109": {
+   "artigo": "https://en.wikipedia.org/wiki/Meitnerium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Meitnerium is a synthetic chemical element; it has symbol Mt and atomic number 109. It is an ex"
+    }
+   ]
+  },
+  "110": {
+   "artigo": "https://en.wikipedia.org/wiki/Darmstadtium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Darmstadtium is a synthetic chemical element; it has symbol Ds and atomic number 110. It is extre"
+    }
+   ]
+  },
+  "111": {
+   "artigo": "https://en.wikipedia.org/wiki/Roentgenium",
+   "usos": "sem aplicação prática: só alguns átomos foram produzidos, em laboratório",
+   "apoio": [
+    {
+     "palavra": "Only a few roentgenium atoms have ever been synthesized",
+     "trecho": "icist Wilhelm Röntgen (also spelled Roentgen), who discovered X-rays. Only a few roentgenium atoms have ever been synthesized, and they have no practical application. In the periodic table, it is"
+    },
+    {
+     "palavra": "no practical application",
+     "trecho": "nly a few roentgenium atoms have ever been synthesized, and they have no practical application. In the periodic table, it is a d-block transactinide element. It is"
+    }
+   ]
+  },
+  "112": {
+   "artigo": "https://en.wikipedia.org/wiki/Copernicium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Copernicium is a synthetic chemical element; it has symbol Cn and atomic number 112. Its known i"
+    }
+   ]
+  },
+  "113": {
+   "artigo": "https://en.wikipedia.org/wiki/Nihonium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Nihonium is a synthetic chemical element; it has symbol Nh and atomic number 113. It is extre"
+    }
+   ]
+  },
+  "114": {
+   "artigo": "https://en.wikipedia.org/wiki/Flerovium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Flerovium is a synthetic chemical element; it has symbol Fl and atomic number 114. It is an ex"
+    }
+   ]
+  },
+  "115": {
+   "artigo": "https://en.wikipedia.org/wiki/Moscovium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Moscovium is a synthetic chemical element; it has symbol Mc and atomic number 115. It was firs"
+    }
+   ]
+  },
+  "116": {
+   "artigo": "https://en.wikipedia.org/wiki/Livermorium",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Livermorium is a synthetic chemical element; it has symbol Lv and atomic number 116. It is an ex"
+    }
+   ]
+  },
+  "117": {
+   "artigo": "https://en.wikipedia.org/wiki/Tennessine",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Tennessine is a synthetic element; it has symbol Ts and atomic number 117. It has the second-hi"
+    }
+   ]
+  },
+  "118": {
+   "artigo": "https://en.wikipedia.org/wiki/Oganesson",
+   "usos": "elemento sintético, só produzido em laboratório; o artigo da fonte não cita usos",
+   "apoio": [
+    {
+     "palavra": "synthetic",
+     "trecho": "Oganesson is a synthetic chemical element; it has symbol Og and atomic number 118. It was firs"
+    }
+   ]
+  }
+ }
+}

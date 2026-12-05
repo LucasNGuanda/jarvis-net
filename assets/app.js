@@ -820,7 +820,7 @@
     el.innerHTML = `<div class="cab-tema"><div class="sobre"><span>${info.mod.letra} · ${info.mod.nome}</span></div>
       <h1>${info.cod} · ${info.nome}</h1><div class="marcas">${F.selos(info.marcas)}${(def.retoma || []).map(F.ret).join("")}</div>
       <nav class="indice" id="indice"></nav></div>${corpo}
-      <div class="fim"><div><b>Terminou o tema?</b><div style="color:var(--ink2);font-size:14px">Marca como feito e a bolinha do menu fica verde.</div></div><span class="esp"></span><button class="bt pri" id="bt-feito"></button></div>`;
+      <div class="fim"><div><b>Terminou o tema?</b><div style="color:var(--ink2);font-size:14px">Marca como feito e a bolinha do menu fica verde.</div></div><span class="esp"></span><button class="bt pri" id="bt-feito"></button></div>${window.CREDITOS ? window.CREDITOS.linha(info) : ""}`;
     $("#indice").innerHTML = $$(".secao", el).map((s) => `<a href="${F.href(info.cod, info.mat, s.id)}">${s.querySelector("h2").textContent.replace(/^\d+/, "")}</a>`).join("");
     const bf = $("#bt-feito");
     const pinta = () => { bf.textContent = feitos()[info.cod] ? "✓ Feito (desmarcar)" : "Marcar como feito"; };
@@ -887,8 +887,9 @@
     document.documentElement.style.removeProperty("--mod");
     /* tela inicial do projeto e matérias registradas em assets/materias.js (docs/MODELO_DE_DADOS.md) */
     const J = window.JARVIS, mat = J ? J.materia(cod) : null;
-    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || (!!mat && !mat.pronta)));
+    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || cod === "creditos" || (!!mat && !mat.pronta)));
     if (J && cod === "codigos" && J.codigos) { J.codigos(pag); window.scrollTo(0, 0); return; } /* β 4.1: página de códigos de acesso */
+    if (J && cod === "creditos" && J.creditos) { J.creditos(pag); window.scrollTo(0, 0); return; } /* créditos e licenças: aberta a todos, inclusive ao visitante */
     if (J && cod === "home") { J.home(pag); window.scrollTo(0, 0); return; }
     if (mat && !mat.pronta) { J.emBreve(pag, mat); window.scrollTo(0, 0); return; }
     if (mat && mat.pronta && (!h[1] || h[1] === "inicio") && mat.rota !== "#/" + (h[1] ? cod + "/" + h[1] : cod)) { location.replace(mat.rota); return; } /* só o id da matéria: #/fisica → #/inicio; link antigo #/quimica/inicio → #/quimica */

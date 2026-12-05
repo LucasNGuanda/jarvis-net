@@ -4172,14 +4172,6 @@
   "Ea_H2O2": {
    "sem_catalisador": [
     {
-     "valor": 75,
-     "valor_texto": "75",
-     "unidade": "kJ/mol",
-     "fonte": "Purdue ChemEd (demo sheet 22.13) (purdue_demo_22.13)",
-     "url": "https://chemed.chem.purdue.edu/genchem/demosheets/22.13.html",
-     "trecho": "activation energy of the reaction is about 75 kJ/mol in the absence of catalyst"
-    },
-    {
      "valor": 75.3,
      "valor_texto": "75.3",
      "unidade": "kJ/mol",
@@ -4187,32 +4179,6 @@
      "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/04%3A_Reaction_Mechanisms/4.04%3A_Ea_and_Catalysts",
      "trecho": "At 300 K, the activation energy, Ea, for the decomposition of \\(\\ce{H2O2}\\) has been measured to be 75.3 kJ/mol",
      "obs": "enunciado de exercício"
-    },
-    {
-     "valor": 75,
-     "valor_texto": "75",
-     "unidade": "kJ/mol",
-     "fonte": "Doc Brown's Chemistry (docbrown_ASA2rates1a)",
-     "url": "https://docbrown.info/page03/ASA2rates1a.htm",
-     "trecho": "(i) uncatalysed: 75 kJmol-1"
-    }
-   ],
-   "platina": [
-    {
-     "valor": 49,
-     "valor_texto": "49",
-     "unidade": "kJ/mol",
-     "fonte": "Purdue ChemEd (demo sheet 22.13) (purdue_demo_22.13)",
-     "url": "https://chemed.chem.purdue.edu/genchem/demosheets/22.13.html",
-     "trecho": "Platinum metal catalysts can lower the activation energy to about 49 kJ/mol"
-    },
-    {
-     "valor": 49,
-     "valor_texto": "49",
-     "unidade": "kJ/mol",
-     "fonte": "Doc Brown's Chemistry (docbrown_ASA2rates1a)",
-     "url": "https://docbrown.info/page03/ASA2rates1a.htm",
-     "trecho": "(ii) catalysed with colloidal platinum: 49 kJmol-1"
     }
    ],
    "iodeto": [
@@ -4228,14 +4194,6 @@
    ],
    "catalase": [
     {
-     "valor": "below 8",
-     "valor_texto": "below 8",
-     "unidade": "kJ/mol",
-     "fonte": "Purdue ChemEd (demo sheet 22.13) (purdue_demo_22.13)",
-     "url": "https://chemed.chem.purdue.edu/genchem/demosheets/22.13.html",
-     "trecho": "catalase enzyme (found in blood) lowers the activation energy to below 8 kJ/mol"
-    },
-    {
      "valor": 8.4,
      "valor_texto": "8.4",
      "unidade": "kJ/mol",
@@ -4243,28 +4201,9 @@
      "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/04%3A_Reaction_Mechanisms/4.04%3A_Ea_and_Catalysts",
      "trecho": "When catalyzed by the enzyme catalase, the activation energy is 8.4 kJ/mol",
      "obs": "enunciado de exercício"
-    },
-    {
-     "valor": 23,
-     "valor_texto": "23",
-     "unidade": "kJ/mol",
-     "fonte": "Doc Brown's Chemistry (docbrown_ASA2rates1a)",
-     "url": "https://docbrown.info/page03/ASA2rates1a.htm",
-     "trecho": "(iii) catalysed by the enzyme catalase in you body: 23 kJmol-1",
-     "obs": "DIVERGE das outras duas fontes"
     }
    ],
-   "entalpia_reacao": [
-    {
-     "valor": -196.1,
-     "valor_texto": "-196.1",
-     "unidade": "kJ (para 2 mol de H2O2)",
-     "fonte": "Purdue ChemEd (demo sheet 22.13) (purdue_demo_22.13)",
-     "url": "https://chemed.chem.purdue.edu/genchem/demosheets/22.13.html",
-     "trecho": "2 H2O2 (aq) ---> 2 H2O (l) + O2 (g) enthalpy: -196.1 kJ/mol"
-    }
-   ],
-   "obs": "Nenhuma página da Wikipedia baixada (Hydrogen peroxide, Catalysis, Activation energy, Catalase) traz esses números; as fontes são páginas didáticas."
+   "obs": "Nenhuma página da Wikipedia baixada (Hydrogen peroxide, Catalysis, Activation energy, Catalase) traz esses números. Em 05/12/2026 saíram daqui, por decisão do autor, os sete valores de Purdue ChemEd e de Doc Brown's Chemistry (páginas sem licença aberta); ficam só os da LibreTexts. Nenhum tema do site usa estes valores."
   },
   "meia_vida": {
    "C-14": [

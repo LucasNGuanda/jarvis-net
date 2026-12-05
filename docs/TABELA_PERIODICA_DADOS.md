@@ -12,7 +12,7 @@
 - **★ (estrelas)**: lista de 27 elementos escolhida pelo Jarvis (os que mais aparecem em química geral de OBQ e ITA). **Não é estatística de provas**: é critério meu, editável em `estrelas`, no fim do arquivo de dados.
 - **Lacunas de Mendeleiev**: eka-boro (Sc, 1879), eka-alumínio (Ga, 1875), eka-silício (Ge, 1886) e eka-manganês (Tc, 1937); previsões do artigo de 1871. Fonte: https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements
 - **Raio atômico** é o de van der Waals (PubChem): não é comparável ao raio do tema B07.
-- **Usos**: resumo e tradução, feitos por IA, da seção "Uses" da tabela periódica da Royal Society of Chemistry (fonte única). Vale uma leitura.
+- **Usos**: frases do site, em português, escritas a partir do artigo de cada elemento na Wikipedia em inglês (CC BY-SA 4.0), em 05/12/2026; cada frase tem as palavras do artigo que a sustentam, com o trecho, em `tools/tabela/usos_wp.json` (412 palavras conferidas). Substituem as frases resumidas da Royal Society of Chemistry, retiradas por decisão do autor (03/12/2026). Para corrigir: editar esse arquivo e rodar `python3 tools/tabela/aplica-usos.py`.
 - **Não conferidos em segunda fonte**: eletronegatividade, raio, energia de ionização, afinidade eletrônica, pontos de fusão e ebulição e densidade (só PubChem).
 
 ---
@@ -32,13 +32,13 @@ Gerado em 15/11/2026 por `gera.py` (esta primeira parte é escrita à mão, em `
 - **pf** (15): Rf a Og. **pe** (25): At, Fr, Pa, Bk a Og. **dens** (22): Fr, Cf a Og. Tudo sem valor no PubChem.
 - **ano** (14): os que a linha do tempo da Wikipedia põe na tabela "Pre-modern and early modern discoveries": C, S, Fe, Cu, Zn, As, Ag, Sn, Sb, Pt, Au, Hg, Pb, Bi. Autor "conhecido desde a Antiguidade". Atenção a três deles, em que o PubChem dá ano: **Zn (1746), Pt (1735), Bi (1753)**. A nota da própria Wikipedia cita esses anos (Marggraf documenta o isolamento do zinco em 1746; Antonio de Ulloa observa a platina em 1735; Geoffroy mostra em 1753 que o bismuto é distinto do chumbo), e diz que a platina era usada por pré-colombianos e o bismuto conhecido "desde tempos antigos". Ficou null; se preferir o ano, edite à mão.
 - **meia** (80): null de propósito nos 80 elementos com isótopo estável. Os outros 38 (Tc, Pm, Bi e Z ≥ 84) estão todos preenchidos.
-- **usos**: nenhum null. As 118 frases foram escritas à mão em português resumindo a seção "Uses" da página de cada elemento na Royal Society of Chemistry (texto original em `usos_rsc_en.txt`). "só pesquisa científica" só aparece onde a RSC diz isso (At, Es a Og). Fr: a RSC diz "no uses"; Bk: "no commercial or technological use".
+- **usos**: nenhum null. As 118 frases vêm do artigo de cada elemento na Wikipedia em inglês (ver "Usos" acima). Onde o artigo não cita uso (No, Lr e de Rf a Og, menos o Rg), a frase diz isso em vez de afirmar "só pesquisa".
 
 ## pf e pe: exceções e avisos
 
-- **As (pf 1090 K > pe 887 K)**: é a única linha com pf ≥ pe. Não é erro: o arsênio sublima a 1 atm (a RSC escreve "Sublimes at 616 °C, 889 K", https://periodic-table.rsc.org/element/33); o "pf" do PubChem só existe sob pressão. Sugestão para a tela: mostrar "sublima" no lugar de fusão/ebulição.
-- **C (pf 3823 K, pe 4098 K)**: passa no teste pf < pe, mas também sublima (RSC: "Sublimes at 3825 °C, 4098 K", https://periodic-table.rsc.org/element/6). O pf do PubChem não é uma fusão a 1 atm.
-- **He (pf 0,95 K)**: a RSC dá o ponto de fusão como "Unknown" (https://periodic-table.rsc.org/element/2); o valor do PubChem só vale sob pressão.
+- **As (pf 1090 K > pe 887 K)**: é a única linha com pf ≥ pe. Não é erro: o arsênio sublima a 1 atm (Wikipedia, Arsenic: "Arsenic sublimes upon heating at atmospheric pressure, converting directly to a gaseous form without an intervening liquid state"); o "pf" do PubChem só existe sob pressão. Sugestão para a tela: mostrar "sublima" no lugar de fusão/ebulição.
+- **C (pf 3823 K, pe 4098 K)**: passa no teste pf < pe, mas também sublima (Wikipedia, Carbon: "Carbon also has the highest sublimation point of all elements"). O pf do PubChem não é uma fusão a 1 atm.
+- **He (pf 0,95 K)**: o hélio não solidifica à pressão atmosférica (Wikipedia, Helium: "helium does not solidify at atmospheric pressure"); o valor do PubChem só vale sob pressão.
 
 ## Ano e autor: a regra usada
 
@@ -70,9 +70,9 @@ Confirmado em https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements (ba
 
 ## O que não foi feito ou merece conferência
 
-- Não baixei a página de cada elemento na Wikipedia (a API limitou as requisições do agente anterior); os usos vêm só da RSC.
+- (Resolvido em 05/12/2026.) Na primeira versão as páginas de cada elemento na Wikipedia não tinham sido baixadas e os usos vinham de outra fonte; agora vêm da Wikipedia.
 - Os valores do PubChem não foram conferidos um a um contra uma segunda fonte, fora a massa (NIST), o ano (Wikipedia) e o estado físico (comparado com a lista do próprio site, ver validação).
-- As frases de `usos` são resumo e tradução minha do texto da RSC: vale uma leitura do Lucas.
+- As frases de `usos` são do site (escritas com ajuda de IA a partir da Wikipedia): vale uma leitura do autor.
 - Nomes de institutos ficaram em inglês, como na fonte (ex.: "Joint Institute for Nuclear Research, Dubna").
 
 <!-- GERADO por gera.py -->
