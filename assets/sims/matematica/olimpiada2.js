@@ -547,4 +547,58 @@
     O.EULER.forEach((x, i) => q(`[data-g="${i}"]`).addEventListener("click", () => poe({ g: i })));
     q("[data-b=re]").addEventListener("click", () => poe({ passos: [] })); q("[data-b=de]").addEventListener("click", () => { if (passos.length > 1) { passos.pop(); usadas.pop(); } else passos = []; desenha(); });
     SIM.olEulerPasseio._ult = { poe, est }; desenha(); };
+
+  /* ---------- FUN01: equações funcionais, substituição ---------- */
+  /* Equações de teste: esq e dir recebem a função candidata e os números x, y. "uma" = só a variável x aparece; "semZero" = x = 0 fica de fora. */
+  O.FEQ = [
+    { id: "aditiva", txt: "f(x + y) = f(x) + f(y)", esq: (f, x, y) => f(x + y), dir: (f, x, y) => f(x) + f(y) },
+    { id: "quadrado", txt: "f(x + y) = f(x) + f(y) + 2xy", esq: (f, x, y) => f(x + y), dir: (f, x, y) => f(x) + f(y) + 2 * x * y },
+    { id: "produto", txt: "f(x) · f(y) = f(x + y) + xy", esq: (f, x, y) => f(x) * f(y), dir: (f, x, y) => f(x + y) + x * y },
+    { id: "multiplicativa", txt: "f(xy) = f(x) · f(y)", esq: (f, x, y) => f(x * y), dir: (f, x, y) => f(x) * f(y) },
+    { id: "soma-diferenca", txt: "f(x + y) + f(x − y) = 2x² + 2y²", esq: (f, x, y) => f(x + y) + f(x - y), dir: (f, x, y) => 2 * x * x + 2 * y * y },
+    { id: "inverso", txt: "f(x) + 2 · f(1/x) = 3x  (x ≠ 0)", uma: true, semZero: true, esq: (f, x) => f(x) + 2 * f(1 / x), dir: (f, x) => 3 * x },
+  ];
+  O.FCAND = [
+    { id: "zero", txt: "f(x) = 0", f: (x) => 0 }, { id: "x", txt: "f(x) = x", f: (x) => x }, { id: "3x", txt: "f(x) = 3x", f: (x) => 3 * x }, { id: "x+1", txt: "f(x) = x + 1", f: (x) => x + 1 },
+    { id: "1-x", txt: "f(x) = 1 − x", f: (x) => 1 - x }, { id: "x2", txt: "f(x) = x²", f: (x) => x * x }, { id: "x2+x", txt: "f(x) = x² + x", f: (x) => x * x + x }, { id: "2/x-x", txt: "f(x) = 2/x − x", f: (x) => 2 / x - x },
+  ];
+  /* Testa a candidata em todos os pares inteiros de −N a N. Devolve quantos pares têm valor, quantos falham e o primeiro contraexemplo (o de menor |x| + |y|). */
+  O.fTesta = (eq, cand, N = 5) => { let total = 0, falhas = 0, contra = null, m = 1e9; for (let x = -N; x <= N; x++) for (let y = eq.uma ? 0 : -N; y <= (eq.uma ? 0 : N); y++) { if (eq.semZero && x === 0) continue; const a = eq.esq(cand.f, x, y), b = eq.dir(cand.f, x, y); if (!isFinite(a) || !isFinite(b)) continue; total++; if (Math.abs(a - b) > 1e-9) { falhas++; const p = Math.abs(x) + Math.abs(y) + (x < 0 ? 0.1 : 0) + (y < 0 ? 0.05 : 0); if (p < m) { m = p; contra = [x, y]; } } } return { total, falhas, contra }; };
+  /* a·f(x) + b·f(1 − x) = x. Trocando x por 1 − x vem a segunda equação; o sistema tem solução única quando a² ≠ b². */
+  O.fSistema = (a, b, x) => { const det = a * a - b * b; if (det === 0) return { det, tipo: "nenhuma" }; return { det, tipo: "uma", fx: (a * x - b * (1 - x)) / det, f1x: (a * (1 - x) - b * x) / det }; };
+
+  /* nome: "Testador de candidatas: esta função satisfaz a equação?" · matéria: Matemática · tema: FUN01 */
+  SIM.olFuncTesta = (el, F) => { let e = 0, c = 1, x = 2, y = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${O.FEQ.map((g, i) => `<button class="bt peq" data-e="${i}">${g.txt}</button>`).join("")}</div><div class="bts" style="margin-top:8px">${O.FCAND.map((g, i) => `<button class="bt peq" data-c="${i}">${g.txt}</button>`).join("")}</div><div class="bts" style="margin-top:8px">${sl("x", "x", -5, 5, x, 150)}${sl("y", "y", -5, 5, y, 150)}<button class="bt peq" data-b="contra">ir para um contraexemplo</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), m = (v) => (isFinite(v) ? dec(v, Number.isInteger(v) ? 0 : 3).replace("-", "−") : "sem valor");
+    const est = () => { const eq = O.FEQ[e], cd = O.FCAND[c], semX = eq.semZero && x === 0, esq = semX ? NaN : eq.esq(cd.f, x, y), dir = semX ? NaN : eq.dir(cd.f, x, y), tem = isFinite(esq) && isFinite(dir), t = O.fTesta(eq, cd); return { e, c, eq: eq.id, cand: cd.id, x, y, esq, dir, tem, igual: tem && Math.abs(esq - dir) < 1e-9, total: t.total, falhas: t.falhas, contra: t.contra, uma: !!eq.uma }; };
+    const poe = (o) => { const lim = (v) => Math.max(-5, Math.min(5, Math.round(+v))); if (o.e != null) e = Math.max(0, Math.min(O.FEQ.length - 1, +o.e)); if (o.c != null) c = Math.max(0, Math.min(O.FCAND.length - 1, +o.c)); if (o.x != null) x = lim(o.x); if (o.y != null) y = lim(o.y); desenha(); };
+    const desenha = () => { const s = est(), eq = O.FEQ[e], cd = O.FCAND[c]; el.querySelectorAll("[data-e]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.e === e))); el.querySelectorAll("[data-c]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.c === c))); [["x", x], ["y", y]].forEach(([n, v]) => { q(`[data-v=${n}]`).value = String(v); q(`[data-r=${n}]`).textContent = String(v).replace("-", "−"); });
+      q("[data-b=contra]").disabled = !s.contra; const W = 560, H = 128, cor = !s.tem ? "var(--ink3)" : s.igual ? "var(--ok)" : "var(--bad, #e5484d)";
+      let g = `<rect x="20" y="10" width="520" height="108" rx="10" style="fill:var(--bg2, transparent);stroke:${cor};stroke-width:1.6"/>` + T(280, 34, "equação: " + eq.txt, { f: 13, c: "var(--ink)" }) + T(280, 56, "candidata: " + cd.txt + (eq.uma ? ";  testando em x = " + String(x).replace("-", "−") : ";  testando em x = " + String(x).replace("-", "−") + ", y = " + String(y).replace("-", "−")), { f: 12, c: "var(--ink2)" });
+      g += T(150, 92, "lado esquerdo: " + m(s.esq), { f: 15, c: "var(--ink)" }) + T(410, 92, "lado direito: " + m(s.dir), { f: 15, c: "var(--ink)" }) + T(280, 93, !s.tem ? "?" : s.igual ? "=" : "≠", { f: 20, c: cor });
+      q("[data-v=pal]").innerHTML = svg(W, H, g);
+      q("[data-v=lt]").innerHTML = vis("neste ponto", !s.tem ? "sem valor" : s.igual ? "vale" : "falha") + vis(eq.uma ? "valores de x testados" : "pares (x, y) testados", String(s.total)) + vis("falhas", String(s.falhas));
+      q("[data-v=st]").innerHTML = (eq.uma ? `Esta equação só tem a variável x (o y não aparece). ` : ``) + (s.falhas ? `A candidata <b>não</b> é solução: falha em ${s.falhas} de ${s.total} ${eq.uma ? "valores" : "pares"} inteiros de −5 a 5. Um único contraexemplo já basta para descartar` + (s.contra ? ` (por exemplo, x = ${String(s.contra[0]).replace("-", "−")}${eq.uma ? "" : ", y = " + String(s.contra[1]).replace("-", "−")}).` : `.`) : `A candidata passou em todos os ${s.total} ${eq.uma ? "valores" : "pares"} inteiros de −5 a 5. <b>Isso não é demonstração</b>: testar pontos nunca prova que vale para todos os reais. A prova é a conta com letras, que está no texto.`); };
+    el.querySelectorAll("[data-e]").forEach((b) => b.addEventListener("click", () => poe({ e: +b.dataset.e }))); el.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => poe({ c: +b.dataset.c }))); ["x", "y"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    q("[data-b=contra]").addEventListener("click", () => { const s = est(); if (s.contra) poe({ x: s.contra[0], y: s.contra[1] }); });
+    SIM.olFuncTesta._ult = { poe, est }; desenha(); };
+
+  /* nome: "Trocar x por 1 − x: o sistema que entrega f(x)" · matéria: Matemática · tema: FUN01 */
+  SIM.olFuncSistema = (el, F) => { let a = 2, b = 1, x = 3;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("a", "a", -4, 4, a, 150)}${sl("b", "b", -4, 4, b, 150)}${sl("x", "x", -4, 5, x, 150)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), mn = (v) => String(v).replace("-", "−"), m = (v) => dec(v, Number.isInteger(v) ? 0 : 3).replace("-", "−");
+    const est = () => Object.assign({ a, b, x, x2: 1 - x }, O.fSistema(a, b, x));
+    const poe = (o) => { const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v))); if (o.a != null) a = lim(o.a, -4, 4); if (o.b != null) b = lim(o.b, -4, 4); if (o.x != null) x = lim(o.x, -4, 5); desenha(); };
+    const termo = (k, s, pri) => (k === 0 ? "" : (pri ? (k < 0 ? "−" : "") : k < 0 ? " − " : " + ") + (Math.abs(k) === 1 ? "" : Math.abs(k) + " · ") + s);
+    const lado = (k1, s1, k2, s2) => { const t1 = termo(k1, s1, true), t2 = termo(k2, s2, !t1); return t1 + t2 || "0"; };
+    const desenha = () => { const s = est(); [["a", a], ["b", b], ["x", x]].forEach(([n, v]) => { q(`[data-v=${n}]`).value = String(v); q(`[data-r=${n}]`).textContent = mn(v); });
+      const W = 560, H = 150, A1 = `f(${mn(x)})`, A2 = `f(${mn(1 - x)})`; let g = `<rect x="20" y="10" width="520" height="130" rx="10" style="fill:none;stroke:var(--line)"/>` + T(280, 32, "equação: " + lado(a, "f(x)", b, "f(1 − x)") + " = x", { f: 13, c: "var(--ink)" });
+      g += T(280, 62, "em x = " + mn(x) + ":   " + lado(a, A1, b, A2) + " = " + mn(x), { f: 14, c: "var(--ink)" }) + T(280, 86, "em x = " + mn(1 - x) + ":   " + lado(b, A1, a, A2) + " = " + mn(1 - x), { f: 14, c: "var(--warn)" });
+      g += T(280, 120, s.tipo === "uma" ? A1 + " = " + m(s.fx) + "   e   " + A2 + " = " + m(s.f1x) : "as duas linhas se contradizem: não existe função", { f: 15, c: s.tipo === "uma" ? "var(--ok)" : "var(--bad, #e5484d)" });
+      q("[data-v=pal]").innerHTML = svg(W, H, g);
+      q("[data-v=lt]").innerHTML = vis("a² − b²", mn(s.det)) + vis("f(x)", s.tipo === "uma" ? m(s.fx) : "—") + vis("f(1 − x)", s.tipo === "uma" ? m(s.f1x) : "—");
+      q("[data-v=st]").innerHTML = `A equação vale para todo x, então vale também com 1 − x no lugar de x (segunda linha, em amarelo). As duas linhas formam um sistema com duas incógnitas, f(x) e f(1 − x). ` + (s.tipo === "uma" ? `Como a² ≠ b², o sistema tem solução única: (a² − b²) · f(x) = a · x − b · (1 − x). Vale para todo x, e é a única função possível.` : a === 0 && b === 0 ? `Com a = b = 0, a equação vira 0 = x, falsa para quase todo x: nenhuma função serve.` : a === b ? `Com a = b, os lados esquerdos das duas linhas são iguais, mas os direitos (x e 1 − x) só coincidem em x = 1/2: nenhuma função serve.` : `Com a = −b, somando as duas linhas o lado esquerdo dá 0 e o direito dá 1: nenhuma função serve.`); };
+    ["a", "b", "x"].forEach((n) => q(`[data-v=${n}]`).addEventListener("input", (ev) => poe({ [n]: ev.target.value })));
+    SIM.olFuncSistema._ult = { poe, est }; desenha(); };
 })();

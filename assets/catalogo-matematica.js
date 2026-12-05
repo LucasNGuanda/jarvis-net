@@ -195,7 +195,7 @@ window.CATALOGO.push(
     ["GEO04","Projetiva básica",[],true],
   ] },
   { id:"FUN", area:"olim", letra:"FUN", cor:"--mK1", nome:"Equações funcionais", desc:"Substituições, injetividade e Cauchy.", temas:[
-    ["FUN01","Técnicas básicas de substituição",[]],
+    ["FUN01","Técnicas básicas de substituição",[],true],
     ["FUN02","Cauchy e suas variantes",[]],
     ["FUN03","Problemas de olimpíada",[]],
   ] },

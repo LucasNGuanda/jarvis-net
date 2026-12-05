@@ -1887,6 +1887,81 @@ def GEO04():
     V = (0.0, 4.0); im = [inter(V, (x, 0.0), (4.0, 0.0), (0.0, 2.0)) for x in (0, 1, 2, 4)]; assert all(perto(q[0], e) for q, e in zip(im, (0, 4 / 7, 4 / 3, 4))) and perto(rd(im[0][0], im[3][0], im[1][0], im[2][0]), 1 / 3)
     return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
 
+def FUN01():
+    """Frações exatas. Cada função encontrada é testada na equação em muitos pontos; os valores pedidos saem também de sistemas lineares resolvidos à parte."""
+    from fractions import Fraction as Fr
+    import random
+    rnd = random.Random(7); r = {}
+    pts = [Fr(rnd.randint(-40, 40), rnd.randint(1, 9)) for _ in range(60)]; nz = [p for p in pts if p != 0]
+    def todo(eq, dom=None, dois=True):   # eq(x, y) → True em todos os pontos
+        dom = dom or pts; return all(eq(x, y) for x in dom for y in (dom[:25] if dois else [0]))
+    def sis2(a11, a12, b1, a21, a22, b2):   # Cramer
+        det = a11 * a22 - a12 * a21; return Fr(b1 * a22 - a12 * b2, det), Fr(a11 * b2 - b1 * a21, det)
+    # P1, P2: resolver "dentro = alvo" e ler o lado direito
+    x = Fr(10) - 3; r[1] = 2 * x + 1; f = lambda t: 2 * t - 5; assert todo(lambda x, y: f(x + 3) == 2 * x + 1, dois=False)
+    x = (Fr(5) + 1) / 2; r[2] = x * x; f = lambda t: ((t + 1) / 2) ** 2; assert todo(lambda x, y: f(2 * x - 1) == x * x, dois=False)
+    # P3: 2 f(0) = f(0) + 4; e existe solução (a constante 4 e também x + 4)
+    r[3] = 4
+    for f in (lambda t: Fr(4), lambda t: t + 4, lambda t: -3 * t + 4): assert todo(lambda x, y: f(x) + f(y) == f(x + y) + 4) and f(Fr(0)) == 4
+    # P4: sistema em f(4), f(−4)
+    f4, fm4 = sis2(1, 2, 3 * 4 + 6, 2, 1, 3 * (-4) + 6); r[4] = fm4; f = lambda t: 2 - 3 * t; assert f(Fr(-4)) == fm4 and f(Fr(4)) == f4 == -10 and todo(lambda x, y: f(x) + 2 * f(-x) == 3 * x + 6, dois=False)
+    # P5: sistema em f(1/2), f(2)
+    fh, f2 = sis2(1, 2, Fr(3, 2), 2, 1, 6); r[5] = fh; f = lambda t: 2 / t - t; assert f(Fr(1, 2)) == fh and f(Fr(2)) == f2 == -1 and todo(lambda x, y: f(x) + 2 * f(1 / x) == 3 * x, nz, False)
+    # P6: a nula serve; nenhuma das outras alternativas
+    r[6] = ("conceito", "C"); assert todo(lambda x, y: 0 == 0 + 0) and not todo(lambda x, y: x * y == x + y)
+    # P7
+    f = lambda t: 5 + 2 * t; r[7] = f(Fr(7)); assert todo(lambda x, y: f(x + y) == f(x) + 2 * y)
+    # P8
+    f = lambda t: t * t; r[8] = f(Fr(6)); assert todo(lambda x, y: f(x + y) + f(x - y) == 2 * x * x + 2 * y * y)
+    # P9: constantes 0 e 2 servem; mistura e 2x não
+    r[9] = ("conceito", "B")
+    for c in (0, 2): assert c * c == c + c
+    for c in (1, 3, -1, Fr(1, 2)): assert c * c != c + c
+    mist = lambda t: 0 if t < 0 else 2; assert not todo(lambda x, y: mist(x) * mist(y) == mist(x) + mist(y)) and not todo(lambda x, y: 4 * x * y == 2 * x + 2 * y)
+    # P10
+    f = lambda t: 3 + t * (t + 1); r[10] = f(Fr(4)); assert todo(lambda x, y: f(x) - f(y) == (x - y) * (x + y + 1))
+    # P11: sistema em f(3), f(−2)
+    f3, fm2 = sis2(2, 1, 27, 1, 2, 12); r[11] = f3; f = lambda t: t * t + 2 * t - 1; assert f(Fr(3)) == f3 and f(Fr(-2)) == fm2 and todo(lambda x, y: 2 * f(x) + f(1 - x) == 3 * x * x, dois=False)
+    # P12: entre os polinômios de grau até 2 com coeficientes numa grade, só 1 + x e 1 − x servem
+    achou = []
+    for a in range(-3, 4):
+        for b in range(-3, 4):
+            for c in range(-3, 4):
+                f = lambda t, a=a, b=b, c=c: a * t * t + b * t + c
+                if todo(lambda x, y: f(x) * f(y) == f(x + y) + x * y, pts[:12]): achou.append((a, b, c))
+    assert sorted(achou) == [(0, -1, 1), (0, 1, 1)]; r[12] = (1 + 3) + (1 - 3)
+    # P13: sistema 3 × 3 por eliminação, e a fórmula geral testada
+    g = lambda t: (t - 1) / t; a = Fr(2); b = g(a); c = g(b); assert b == Fr(1, 2) and c == -1 and g(c) == a
+    s1, s2, s3 = 1 + a, 1 + b, 1 + c; r[13] = (s1 + s3 - s2) / 2
+    f = lambda t: (t ** 3 - t ** 2 - 1) / (2 * t * (t - 1)); dom = [p for p in pts if p not in (0, 1)]; assert f(a) == r[13] and todo(lambda x, y: f(x) + f(g(x)) == 1 + x, dom, False)
+    # P14 (demonstração): a função 1/2 − x serve, e c ≠ 1/2 não
+    f = lambda t: Fr(1, 2) - t; assert todo(lambda x, y: f(x - f(y)) == 1 - x - y)
+    for cc in (0, 1, Fr(1, 3)): assert not todo(lambda x, y: (cc - (x - (cc - y))) == 1 - x - y)
+    # P15: pela recorrência, de um em um; e a fórmula em todos os pares inteiros
+    v = {1: 3}
+    for n in range(1, 10): v[n + 1] = v[n] + v[1] + 2 * n
+    r[15] = v[10]; f = lambda n: n * n + 2 * n; assert all(f(n) == v[n] for n in v) and all(f(x + y) == f(x) + f(y) + 2 * x * y for x in range(-15, 16) for y in range(-15, 16))
+    # P16 (demonstração)
+    f = lambda t: t + 1; assert todo(lambda x, y: f(x) * f(y) - f(x * y) == x + y)
+    # exemplos
+    f = lambda t: 2 * t + 9; assert todo(lambda x, y: f(3 * x - 2) == 6 * x + 5, dois=False) and f(Fr(10)) == 29
+    f = lambda t: 2 - 2 * t; assert todo(lambda x, y: f(x) + 3 * f(-x) == 4 * x + 8, dois=False)
+    for cc in (0, 5, Fr(-7, 3)):
+        f = lambda t, cc=cc: t * t + cc; assert todo(lambda x, y: f(x + y) == f(x) + y * y + 2 * x * y)
+    # teoria: fórmula geral do sistema com g(g(x)) = x, para três trocas e vários a, b, h
+    for gg, dom in ((lambda t: -t, pts), (lambda t: 1 - t, pts), (lambda t: 1 / t, nz)):
+        for (a, b) in ((2, 1), (1, 3), (-2, 5), (4, -1)):
+            for h in (lambda t: 3 * t, lambda t: t * t + 1, lambda t: 2 - 5 * t + t ** 3):
+                f = lambda t, a=a, b=b, h=h, gg=gg: Fr(a * h(t) - b * h(gg(t))) / (a * a - b * b); assert all(a * f(x) + b * f(gg(x)) == h(x) for x in dom)
+    # teoria: f(x + y) = f(x) + y e f(x²) = x não têm solução comum (c = 0 em x = 0 e c = −2 em x = 2)
+    assert 0 - 0 * 0 == 0 and 2 - 2 * 2 == -2
+    # chefão: as soluções servem; misturas não
+    eq = lambda f: todo(lambda x, y: x * f(y) + y * f(x) == (x + y) * f(x) * f(y), pts + [Fr(0)] * 3)
+    assert eq(lambda t: 0)
+    for cc in (0, 1, 7, Fr(-5, 2)): assert eq(lambda t, cc=cc: cc if t == 0 else 1)
+    assert not eq(lambda t: 1 if t > 0 else 0) and not eq(lambda t: 5 if t == 0 else 0) and not eq(lambda t: t)
+    return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

@@ -1,0 +1,39 @@
+// FUN01: cada equação e cada candidata do testador são reescritas aqui, à parte, e comparadas par a par; o sistema é conferido substituindo de volta nas duas linhas.
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const u = SIM.olFuncTesta._ult, ruins = [], O = SIM.ol;
+    // à parte: as mesmas equações e candidatas, escritas de novo, na ordem dos botões
+    const EQ = [(f, x, y) => f(x + y) - (f(x) + f(y)), (f, x, y) => f(x + y) - (f(x) + f(y) + 2 * x * y), (f, x, y) => f(x) * f(y) - (f(x + y) + x * y), (f, x, y) => f(x * y) - f(x) * f(y), (f, x, y) => f(x + y) + f(x - y) - (2 * x * x + 2 * y * y), (f, x) => f(x) + 2 * f(1 / x) - 3 * x];
+    const CA = [() => 0, (x) => x, (x) => 3 * x, (x) => x + 1, (x) => 1 - x, (x) => x * x, (x) => x * x + x, (x) => 2 / x - x];
+    const rotE = [...document.querySelectorAll('#lab-testa [data-e]')].map((b) => b.textContent), rotC = [...document.querySelectorAll('#lab-testa [data-c]')].map((b) => b.textContent);
+    const solucoes = []; let n = 0;
+    for (let e = 0; e < EQ.length; e++) for (let c = 0; c < CA.length; c++) { let total = 0, falhas = 0; for (let x = -5; x <= 5; x++) for (let y = e === 5 ? 0 : -5; y <= (e === 5 ? 0 : 5); y++) { if (e === 5 && x === 0) continue; const d = EQ[e](CA[c], x, y); if (!isFinite(d)) continue; total++; if (Math.abs(d) > 1e-9) falhas++; }
+      u.poe({ e, c, x: 2, y: 3 }); const s = u.est(); n++; if (s.total !== total || s.falhas !== falhas || (falhas > 0) !== !!s.contra) ruins.push(`contagem ${e},${c}: ${s.falhas}/${s.total} × ${falhas}/${total}`);
+      if (s.contra) { const d = EQ[e](CA[c], s.contra[0], s.contra[1]); if (!(Math.abs(d) > 1e-9)) ruins.push(`contraexemplo falso ${e},${c}`); u.poe({ x: s.contra[0], y: s.contra[1] }); const s2 = u.est(); if (s2.igual || !s2.tem) ruins.push(`no contraexemplo a tela diz que vale ${e},${c}`); }
+      if (!falhas && total) solucoes.push(e + ':' + c);
+      for (const [x, y] of [[2, 3], [-4, 1], [0, 0], [5, -5], [1, 1]]) { u.poe({ x, y }); const t = u.est(), d = e === 5 && x === 0 ? NaN : EQ[e](CA[c], x, y); if (isFinite(d) !== t.tem || (t.tem && Math.abs(t.esq - t.dir - d) > 1e-9) || (t.tem && t.igual !== Math.abs(d) < 1e-9)) ruins.push(`ponto ${e},${c},${x},${y}`); } }
+    // botões e contraexemplo
+    const cl = (s) => document.querySelector('#lab-testa ' + s).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    cl('[data-e="2"]'); cl('[data-c="1"]'); const a = u.est(), pe = document.querySelector('#lab-testa [data-e="2"]').getAttribute('aria-pressed') + document.querySelector('#lab-testa [data-c="1"]').getAttribute('aria-pressed') + document.querySelector('#lab-testa [data-e="0"]').getAttribute('aria-pressed');
+    u.poe({ x: 0, y: 0 }); cl('[data-b=contra]'); const b = u.est(), stB = document.querySelector('#lab-testa .status').textContent;
+    cl('[data-c="3"]'); const c3 = u.est(), stC = document.querySelector('#lab-testa .status').textContent, des = document.querySelector('#lab-testa [data-b=contra]').disabled;
+    const sx = document.querySelector('#lab-testa [data-v=x]'); sx.value = '-3'; sx.dispatchEvent(new Event('input', { bubbles: true })); const dsl = u.est().x;
+    u.poe({ e: 5, c: 7, x: 0 }); const z = u.est(), ltZ = document.querySelector('#lab-testa .leitor').textContent; u.poe({ e: 0, c: 1, x: 2, y: 3 });
+    return { ruins, n, solucoes: solucoes.join(' '), rotE, rotC, a: a.eq + '/' + a.cand, pe, b: [b.x, b.y, b.igual, b.tem], stB, c3: c3.falhas, stC, des, dsl, z: [z.tem, z.total, z.falhas], ltZ }; });
+  // soluções esperadas, deduzidas no papel: aditiva: 0, x, 3x; quadrado: x²; x² + x; produto: x + 1, 1 − x; multiplicativa: 0, x, x²; soma-diferença: x²; inverso: 2/x − x
+  ok(r.ruins.length === 0 && r.n === 48 && r.solucoes === '0:0 0:1 0:2 1:5 1:6 2:3 2:4 3:0 3:1 3:5 4:5 5:7' && r.rotE.length === 6 && r.rotC.length === 8 && /2xy/.test(r.rotE[1]) && /1 − x/.test(r.rotC[4]) && r.a === 'produto/x' && r.pe === 'truetruefalse' && r.b[2] === false && r.b[3] === true && /não<\/b>|não é solução/.test(r.stB) && r.c3 === 0 && /não é demonstração/.test(r.stC) && r.des === true && r.dsl === -3 && r.z[0] === false && r.z[1] === 10 && r.z[2] === 0 && /sem valor/.test(r.ltZ),
+    `laboratório do testador: nas ${r.n} combinações de equação e candidata, o número de pares testados, o de falhas e o contraexemplo batem com as equações reescritas à parte; em 5 pontos de cada combinação, os dois lados mostrados são os da conta à parte; as únicas que passam são as 12 deduzidas no papel (${r.solucoes}); os botões trocam equação e candidata; "ir para um contraexemplo" leva a um ponto em que a tela mostra ≠ e fica desligado quando não há; candidata que passa leva o aviso "isso não é demonstração"; x = 0 na equação com 1/x aparece "sem valor"` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 5).join('; ') : ''));
+  const t = await p.evaluate(() => { const u = SIM.olFuncSistema._ult, ruins = []; let n = 0, uma = 0, nenhuma = 0;
+    for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) for (let x = -4; x <= 5; x++) { u.poe({ a, b, x }); const s = u.est(); n++;
+      if (a * a === b * b) { nenhuma++; if (s.tipo !== 'nenhuma') ruins.push(`devia ser nenhuma ${a},${b}`); continue; } uma++;
+      if (s.tipo !== 'uma' || Math.abs(a * s.fx + b * s.f1x - x) > 1e-9 || Math.abs(a * s.f1x + b * s.fx - (1 - x)) > 1e-9) ruins.push(`sistema ${a},${b},${x}`);
+      // a função inteira: f(t) = (a t − b (1 − t)) / (a² − b²) tem de cumprir a equação em outros pontos
+      const f = (t) => (a * t - b * (1 - t)) / (a * a - b * b); for (const t of [-7.5, 0.3, 2.25, 11]) if (Math.abs(a * f(t) + b * f(1 - t) - t) > 1e-9) ruins.push(`função ${a},${b}`); if (Math.abs(f(x) - s.fx) > 1e-9) ruins.push(`fx ${a},${b},${x}`); }
+    u.poe({ a: 2, b: 1, x: 3 }); const e = u.est(), pal = document.querySelector('#lab-sistema .palco').textContent, lt = document.querySelector('#lab-sistema .leitor').textContent;
+    u.poe({ a: 3, b: 3, x: 1 }); const st1 = document.querySelector('#lab-sistema .status').textContent, pal1 = document.querySelector('#lab-sistema .palco').textContent; u.poe({ a: 2, b: -2 }); const st2 = document.querySelector('#lab-sistema .status').textContent; u.poe({ a: 0, b: 0 }); const st3 = document.querySelector('#lab-sistema .status').textContent, pal3 = document.querySelector('#lab-sistema .palco').textContent;
+    u.poe({ a: 1, b: -1, x: 2 }); const pal4 = document.querySelector('#lab-sistema .palco').textContent; u.poe({ a: 2, b: 1, x: 3 });
+    const sa = document.querySelector('#lab-sistema [data-v=a]'); sa.value = '4'; sa.dispatchEvent(new Event('input', { bubbles: true })); const dsl = u.est(); u.poe({ a: 2, b: 1, x: 3 });
+    return { ruins, n, uma, nenhuma, fx: e.fx, f1x: e.f1x, pal, lt, st1, pal1, st2, st3, pal3, pal4, dslA: dsl.a, dslDet: dsl.det }; });
+  // a = 2, b = 1, x = 3: 2 f(3) + f(−2) = 3 e 2 f(−2) + f(3) = −2 → f(3) = 8/3, f(−2) = −7/3
+  ok(t.ruins.length === 0 && t.n === 810 && t.nenhuma === 170 && Math.abs(t.fx - 8 / 3) < 1e-12 && Math.abs(t.f1x + 7 / 3) < 1e-12 && /2 · f\(3\) \+ f\(−2\) = 3/.test(t.pal) && /f\(3\) \+ 2 · f\(−2\) = −2/.test(t.pal) && /2,667/.test(t.lt) && /−2,333/.test(t.lt) && /a = b/.test(t.st1) && /não existe função/.test(t.pal1) && /a = −b/.test(t.st2) && /0 = x/.test(t.st3) && /equação: 0 = x/.test(t.pal3) && /equação: f\(x\) − f\(1 − x\) = x/.test(t.pal4) && t.dslA === 4 && t.dslDet === 15,
+    `laboratório do sistema: nas ${t.n} combinações de a, b e x, quando a² ≠ b² (${t.uma}) os dois valores mostrados cumprem as duas linhas e a função inteira cumpre a equação em outros pontos; quando a² = b² (${t.nenhuma}) a tela diz que não existe função, com o motivo de cada caso (a = b, a = −b, a = b = 0); a equação é escrita sem "1 ·" e sem "+ −"; o controle deslizante muda a conta` + (t.ruins.length ? ' → ' + t.ruins.slice(0, 5).join('; ') : ''));
+};
