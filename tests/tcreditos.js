@@ -28,7 +28,7 @@ const ok = (c, m) => { console.log((c ? 'ok ' : 'FALHA ') + m); if (!c) falhas++
   await v.close();
   /* ADM: a linha no fim dos temas */
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', (e) => erros.push(String(e))); await require('./adm')(p);
-  const CASOS = [['#/quimica/F01', 'ncsa'], ['#/quimica/J04', 'ncsa'], ['#/quimica/E01', 'wiki'], ['#/quimica/EQ05', 'wiki'], ['#/quimica/EQ09', 'ncsa'], ['#/quimica/A01', null], ['#/quimica/D03', null], ['#/A01', null], ['#/matematica/MB01', null], ['#/russo/RG01', 'wiki'], ['#/russo/RL01', 'wiki'], ['#/sanscrito/SG01', 'wiki']];
+  const CASOS = [['#/quimica/F01', 'ncsa'], ['#/quimica/J04', 'ncsa'], ['#/quimica/E01', 'wiki'], ['#/quimica/EQ05', 'wiki'], ['#/quimica/EQ09', 'ncsa'], ['#/quimica/A01', null], ['#/quimica/D03', null], ['#/A01', null], ['#/matematica/MB01', null], ['#/russo/RG01', 'wiki'], ['#/russo/RL01', 'wiki'], ['#/sanscrito/SG01', 'wiki'], ['#/alemao/DG01', 'wiki']];
   for (const [rota, esp] of CASOS) { await p.goto(RAIZ + rota); await p.waitForFunction(() => document.querySelector('#pagina .fim'), null, { timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => { const l = document.querySelector('#pagina .cred-linha'); return l ? { t: l.dataset.cred, txt: l.textContent, link: !!l.querySelector('a[href="#/creditos"]'), depois: !!(document.querySelector('#pagina .fim').compareDocumentPosition(l) & 4) } : null; });
     if (esp === null) ok(r === null, `${rota}: sem linha de crédito (tema sem material de terceiros)`);

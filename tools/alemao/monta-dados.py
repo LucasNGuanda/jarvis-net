@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Monta tools/alemao/dadosD.json a partir das páginas baixadas (pasta dada como argumento).
+Uso: python3 -I tools/alemao/monta-dados.py <pasta>
+  <pasta>/wp/<Página>.html   páginas da Wikipedia em inglês (HTML como o site entrega)
+  <pasta>/wt/<palavra>.html  verbetes do Wiktionary em inglês (um por palavra)
+Regra: todo "valor" é fatia literal do texto da página; "trecho" é a linha de onde saiu. Nada é escrito de memória aqui.
+O que não for encontrado como o coletor espera vira erro e o arquivo não é gravado.
+Licença das fontes (lida nas próprias páginas): CC BY-SA 4.0 e GFDL."""
+import json, os, re, sys, glob, html, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from html2txt import converte
+P = sys.argv[1]
+R = os.path.dirname(os.path.abspath(__file__))
+WP = "https://en.wikipedia.org/wiki/"; WT = "https://en.wiktionary.org/wiki/"
+erros = []
+def pagina(nome):
+    return converte(open(os.path.join(P, "wp", nome + ".html"), encoding="utf-8").read()).split("\n")
+def secao(linhas, titulo, ate=None):
+    """linhas entre '== titulo ==' e o próximo título (ou o título 'ate')"""
+    i = [k for k, l in enumerate(linhas) if l == "== %s ==" % titulo]
+    if len(i) != 1: erros.append("seção não encontrada (ou repetida): " + titulo); return []
+    j = i[0] + 1
+    while j < len(linhas) and not (linhas[j] == "== %s ==" % ate if ate else linhas[j].startswith("== ")): j += 1
+    return linhas[i[0] + 1:j]
+cel = lambda l: [c.strip() for c in l.lstrip("| ").split(" | ")] if l.startswith("|") else []
+
+# ================= ortografia (Wikipedia: German orthography) =================
+ort = pagina("German_orthography"); U_ORT = WP + "German_orthography"
+alfabeto = []
+for sec, esp in (("Basic alphabet", False), ("Special letters", True)):
+    for l in secao(ort, sec):
+        c = cel(l)
+        if len(c) == 5 and len(c[0]) == 1 and len(c[1]) == 1 and c[0].lower() in (c[1], "ß" if c[0] == "ẞ" else c[1]):
+            alfabeto.append({"M": c[0], "m": c[1], "nome": c[2], "ipa_nome": c[3], "soletrar": c[4], "especial": esp, "fonte": "Wikipedia (en): German orthography, tabela '%s'" % sec, "url": U_ORT, "trecho": l})
+if len(alfabeto) != 30: erros.append("alfabeto: esperava 30 letras, achei %d" % len(alfabeto))
+
+consoantes = []; graf = None
+for l in secao(ort, "Consonants"):
+    c = cel(l)
+    if not c or c[0] == "Grapheme(s)": continue
+    if len(c) >= 3 and re.search(r"\[|silent|same as", c[2]): graf = c[0]; ctx, som, nota = c[1], c[2], (c[3] if len(c) > 3 else "")
+    elif len(c) >= 2 and re.search(r"\[|silent|same as", c[1]): ctx, som, nota = c[0], c[1], (c[2] if len(c) > 2 else "")
+    else: erros.append("consoantes: linha estranha: " + l); continue
+    consoantes.append({"grafema": graf, "contexto": "" if ctx == graf else ctx, "som": som, "nota": nota, "fonte": "Wikipedia (en): German orthography, tabela de consoantes", "url": U_ORT, "trecho": l})
+if len(consoantes) < 55: erros.append("consoantes: poucas linhas (%d)" % len(consoantes))
+
+def lista_vogais(sec, tipo):
+    r = []
+    for l in secao(ort, sec):
+        m = re.match(r"^⟨([^⟩]+)⟩:? \[([^\]]+)\](?: or \[([^\]]+)\])?(?: \(([^)]*)\))? as in (\S+) ['‘]([^'’]+)['’]", l)
+        if m: r.append({"tipo": tipo, "grafemas": [x.strip() for x in m.group(1).split(",")], "som": "[" + m.group(2) + "]", "som2": "[" + m.group(3) + "]" if m.group(3) else "", "obs": m.group(4) or "", "palavra": m.group(5), "en": m.group(6), "fonte": "Wikipedia (en): German orthography, seção '%s'" % sec, "url": U_ORT, "trecho": l})
+    return r
+vogais = lista_vogais("Short vowels", "curta") + lista_vogais("Long vowels", "longa") + lista_vogais("Diphthongs", "ditongo")
+if [sum(1 for v in vogais if v["tipo"] == t) for t in ("curta", "longa", "ditongo")] != [9, 10, 3]: erros.append("vogais: contagem inesperada " + str([(v["tipo"], v["grafemas"]) for v in vogais]))
+
+# frases de regra: cada chave leva o começo da frase; a frase inteira (até o ponto final) tem de aparecer uma vez só na página
+def frase(linhas, comeco, fim=None, nome=""):
+    ach = [l for l in linhas if comeco in l]
+    if len(ach) != 1: erros.append("frase não encontrada (ou repetida %dx): %s" % (len(ach), comeco)); return None
+    l = ach[0]; i = l.index(comeco)
+    if fim:
+        j = l.find(fim, i)
+        if j < 0: erros.append("fim da frase não encontrado: " + comeco); return None
+        v = l[i:j + len(fim)]
+    else:
+        m = re.search(r"\.(?= [A-Z⟨]|$)", l[i:]); v = l[i:i + m.end()] if m else l[i:]
+    return {"valor": v, "trecho": l[:600]}
+notas = {}
+def nota(chave, linhas, url, comeco, fim=None):
+    f = frase(linhas, comeco, fim)
+    if f: f["url"] = url; notas[chave] = f
+nota("alf_26_4", ort, U_ORT, "The modern German alphabet consists of")
+nota("alf_especiais", ort, U_ORT, "German has four special letters;", "scharfes S \"sharp s\").")
+nota("alf_contagem", ort, U_ORT, "While the Council for German Orthography considers", "(counting all special letters separately).")
+nota("eszett_maiusculo", ort, U_ORT, "Capital ẞ was declared an official letter")
+nota("umlaut_o_que", ort, U_ORT, "The accented letters ⟨ä, ö, ü⟩ are used to indicate the presence of umlauts", "(fronting of back vowels).")
+nota("umlaut_ae", ort, U_ORT, "When it is not possible to use the umlauts", "postvocalic-⟨e⟩ convention;")
+nota("umlaut_neue", ort, U_ORT, "Consider, for example, das neue Buch", "das neü Buch,")
+nota("eszett_uso", ort, U_ORT, "Eszett or scharfes S (⟨ß⟩) represents the \"s\" sound.")
+nota("eszett_longa", ort, U_ORT, "In the current orthography, the letter is used only after long vowels and diphthongs.")
+nota("eszett_suica", ort, U_ORT, "It is not used in Switzerland and Liechtenstein.")
+nota("eszett_ss", ort, U_ORT, "The proper transcription when it cannot be used is ⟨ss⟩", "⟨ss⟩")
+nota("eszett_massen", ort, U_ORT, "one such case is in Maßen", "\"in large amounts\".")
+nota("eszett_vogal", ort, U_ORT, "⟨ß⟩ indicates that the preceding vowel is long, e.g. Straße", "'host'/'lot'.")
+nota("maiuscula", ort, U_ORT, "A typical feature of German spelling is the general capitalization of nouns")
+nota("compostos", ort, U_ORT, "Compound words, including nouns, are usually written together", "'table lamp')")
+nota("longa_nao_regular", ort, U_ORT, "Even though vowel length is phonemic in German, it is not consistently represented.")
+nota("longa_aberta", ort, U_ORT, "A vowel in an open syllable (a free vowel) is long", "sa-gen ('to say').")
+nota("longa_ie", ort, U_ORT, "Mostly, the long vowel /iː/ is represented in writing by the digraph ⟨ie⟩", "hier ('here').")
+nota("longa_h", ort, U_ORT, "A silent ⟨h⟩ indicates the vowel length in certain cases.")
+nota("longa_dobrada", ort, U_ORT, "The letters ⟨a, e, o⟩ are doubled in a few words that have long vowels", "Moor ('moor').")
+nota("curta_dupla", ort, U_ORT, "A doubled consonant after a vowel indicates that the vowel is short", "/kaːm/.")
+nota("curta_ck_tz", ort, U_ORT, "Two consonants are not doubled: ⟨k⟩, which is replaced by ⟨ck⟩", "replaced by ⟨tz⟩.")
+nota("dupla_som", ort, U_ORT, "Double consonants are pronounced as single consonants, except in compound words.")
+nota("t_ei", ort, U_ORT, "⟨ei⟩: This digraph represents the diphthong /aɪ̯/.")
+nota("t_eu", ort, U_ORT, "⟨eu⟩: This digraph represents the diphthong [ɔʏ̯]", "it is spelled ⟨äu⟩.")
+nota("t_st_sp", ort, U_ORT, "⟨st, sp⟩: At the beginning of a word or syllable, these digraphs are pronounced [ʃt, ʃp].")
+nota("t_v", ort, U_ORT, "⟨v⟩: The letter ⟨v⟩ occurs only in a few native words, and then it represents /f/.")
+nota("t_w", ort, U_ORT, "⟨w⟩: The letter ⟨w⟩ represents the sound /v/.")
+nota("t_z", ort, U_ORT, "⟨z⟩: The letter ⟨z⟩ represents the sound /t͡s/.")
+nota("t_qu", ort, U_ORT, "The letter ⟨q⟩ in German appears only in the sequence ⟨qu⟩ (/kv/)", "(/kv/)")
+nota("t_c", ort, U_ORT, "Except for the common sequences sch (/ʃ/), ch ([x] or [ç]) and ck (/k/), the letter ⟨c⟩ appears only in loanwords or in proper nouns.")
+nota("t_ph_y", ort, U_ORT, "For technical terms, the foreign spelling is often retained such as ⟨ph⟩ /f/ or ⟨y⟩ /yː/ in the word Physik", "of Greek origin.")
+nota("ordem_dic", ort, U_ORT, "Treat them like their base characters, as if the umlaut were not present", "(Fuß \"foot\").")
+nota("ordem_eszett", ort, U_ORT, "Eszett is sorted as though it were ⟨ss⟩.")
+nota("e_final", ort, U_ORT, "⟨e⟩: [ə] as in Ochse 'ox'", "'ox'")
+nota("er_final", ort, U_ORT, "⟨er⟩ [ɐ] or [ɛɐ̯], as in Wasser 'water'", "'water'")
+nota("artigo_longo", ort, U_ORT, "The German definite article is pronounced with long vowels in the forms der, dem, den, die, but with short vowels in the forms das and des.")
+nota("monossilabo", ort, U_ORT, "Most one-syllable words that end in a single consonant are pronounced with long vowels, but there are some exceptions such as an, das, es, in, mit, and von.")
+
+nota("passaporte", ort, U_ORT, "German names containing umlauts (⟨ä, ö, ü⟩) and/or ⟨ß⟩ are spelled in the correct way", "⟨Weiß⟩ becomes ⟨WEISS⟩")
+fon = pagina("Standard_German_phonology"); U_FON = WP + "Standard_German_phonology"
+nota("ich_ach", fon, U_FON, "Ich-Laut is the voiceless palatal fricative [ç]", "'alas').")
+nota("ich_ach_dist", fon, U_FON, "In German, these two sounds are allophones occurring in complementary distribution.")
+nota("ich_ach_onde", fon, U_FON, "The allophone [x] occurs after back vowels and /a aː/", "(for instance in Furcht [fʊʁçt] 'fear'")
+nota("chen", fon, U_FON, "The diminutive suffix -chen is always pronounced with an ich-Laut [-çən].")
+nota("final_sul", fon, U_FON, "However, in Southern Standard German, in Swiss Standard German and Austrian Standard German, final-obstruent devoicing does not occur", "does not occur")
+
+# ================= sons e exemplos (Wikipedia: Help:IPA/Standard German) =================
+U_IPA = WP + "Help:IPA/Standard_German"; sons = []
+for l in pagina("Help_IPA_Standard_German"):
+    c = cel(l)
+    if len(c) == 5 and c[0] and c[0] == c[1] == c[2] and c[3] != c[0] and "{" not in l and "\"" not in l and "[" not in c[3]:
+        sons.append({"ipa": c[0], "exemplos": c[3], "ingles": c[4], "fonte": "Wikipedia (en): Help:IPA/Standard German", "url": U_IPA, "trecho": l})
+if len(sons) < 30: erros.append("Help:IPA: poucas linhas limpas (%d)" % len(sons))
+
+# ================= palavras (Wiktionary) =================
+CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
+limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
+def secao_de(t):
+    i = t.find('id="German"')
+    if i < 0: return None
+    i = t.rfind("<div", 0, i); m = re.search(r'<div class="mw-heading mw-heading2"', t[i + 5:])
+    return re.sub(r"<style\b.*?</style>", "", t[i:i + 5 + m.start()] if m else t[i:], flags=re.S)
+def itens_ol(h):
+    """itens de primeiro nível da primeira <ol> de h: (definição sem exemplos nem subitens, [(exemplo, tradução)])"""
+    i = h.find("<ol");
+    if i < 0: return []
+    prof = 0; itens = []; atual = None; pula = 0; pos = i
+    for m in re.finditer(r"<(/?)(ol|ul|dl|li|div|span)\b([^>]*)>", h[i:]):
+        a, b = i + m.start(), i + m.end(); fecha, tag, attr = m.group(1) == "/", m.group(2), m.group(3)
+        if atual is not None and not pula: atual[0].append(h[pos:a])
+        pos = b
+        if tag == "ol":
+            prof += -1 if fecha else 1
+            if prof == 0: break
+            if prof >= 2 and not fecha and atual is not None and not pula: pula = ("ol", prof)
+            elif fecha and pula and pula == ("ol", prof + 1): pula = 0
+        elif tag == "li" and prof == 1 and not pula:
+            if not fecha: atual = [[], h[b:]]; itens.append(atual)
+            else: atual = None
+        elif tag in ("ul", "dl") and atual is not None:
+            if not fecha and not pula: pula = (tag, 0, [1])
+            elif pula and pula[0] == tag:
+                pula[2][0] += -1 if fecha else 1
+                if pula[2][0] == 0: pula = 0
+        elif tag in ("span", "div") and atual is not None and not pula and not fecha and re.search(r'class="[^"]*(nyms|citation-whole|HQToggle|h-usage-example|maintenance-line)', attr):
+            pula = (tag + "x", 0, [1], tag)
+        elif pula and len(pula) == 4 and tag == pula[3]:
+            pula[2][0] += -1 if fecha else 1
+            if pula[2][0] == 0: pula = 0
+    sai = []
+    for partes, resto in itens:
+        d = limpa("".join(partes)); fim = resto.find("</ol>") if False else len(resto)
+        exs = []
+        sai.append([d, resto])
+    # exemplos: procurados no trecho de cada item até o começo do item seguinte de primeiro nível
+    return sai
+def exemplos(h):
+    r = []
+    for m in re.finditer(r'<i class="[^"]*e-example[^"]*"[^>]*>(.*?)</i>(.{0,400}?)<span class="e-translation">(.*?)</span>', h, flags=re.S):
+        if "e-example" not in m.group(2): r.append([limpa(m.group(1)), limpa(m.group(3))])
+    return r
+def tabela_decl(sec_html):
+    """tabela de declinação de substantivo logo depois do cabeçalho de classe: {caso: {sg: [...], pl: [...]}} e as notas"""
+    m = re.search(r"<table[^>]*>(?:(?!</table>).)*?nominative.*?</table>", sec_html, flags=re.S)
+    if not m: return None
+    txt = converte("<div id=\"mw-content-text\">" + m.group(0)).split("\n"); d = {}
+    for l in txt:
+        c = cel(l)
+        if c and c[0] in ("nominative", "genitive", "dative", "accusative"):
+            if len(c) == 6: d[c[0]] = {"sg": c[3], "pl": c[5], "art_sg": c[2], "art_pl": c[4]}
+            elif len(c) == 4: d[c[0]] = {"sg": c[3], "art_sg": c[2]}   # só singular
+            else: d[c[0]] = {"bruto": c[1:]}
+    return d if len(d) == 4 else None
+palavras = {}
+for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
+    w = os.path.basename(f)[:-5]; t = open(f, encoding="utf-8").read(); s = secao_de(t)
+    if not s: erros.append("verbete sem seção German: " + w); continue
+    ipas = []
+    for li in re.findall(r"<li>((?:(?!</li>).)*?IPA<sup>(?:(?!</li>).)*?)</li>", s, flags=re.S) or re.findall(r"<li>((?:(?!</li>).)*?title=\"Appendix:German pronunciation\"(?:(?!</li>).)*?)</li>", s, flags=re.S):
+        tx = limpa(li); vals = [limpa(x) for x in re.findall(r'<span class="IPA[^"]*"[^>]*>(.*?)</span>', li, flags=re.S)]
+        if vals: ipas.append({"valores": vals, "trecho": tx[:300]})
+    entradas = []
+    cab = list(re.finditer(r'<div class="mw-heading mw-heading[34]"><h[34] id="([^"]+)">([^<]+)</h[34]>', s))
+    for k, m in enumerate(cab):
+        if m.group(2) not in CLASSES: continue
+        fim = len(s)
+        for m2 in cab[k + 1:]:
+            if m2.group(2) in CLASSES or m2.group(2).startswith("Etymology"): fim = m2.start(); break
+        corpo = s[m.end():fim]
+        hw = re.search(r'<span class="headword-line">(.*?)</p>', corpo, flags=re.S)
+        if not hw: continue
+        h = hw.group(1); cabeca = limpa(h)
+        gen = re.search(r'<strong[^>]*headword[^>]*>.*?</strong>(?:&#160;|\s)*<span class="gender">(.*?)</span>', h, flags=re.S)
+        generos = re.findall(r'<abbr title="([^"]+)"', gen.group(1)) if gen else []
+        def formas(rot):
+            mm = re.search(r"<i>(?:<a [^>]*>)?%s(?:</a>)?</i>((?:\s*(?:<i>or</i>|<span class=\"ib-[^>]*>[^<]*</span>)*\s*<b[^>]*>.*?</b>)+)" % rot, h, flags=re.S)
+            return [limpa(x) for x in re.findall(r"<b[^>]*>(.*?)</b>", mm.group(1), flags=re.S)] if mm else []
+        its = itens_ol(corpo)
+        defs = [d for d, _ in its if d]
+        # subsentidos (listas numeradas dentro de um sentido): entram depois dos sentidos principais
+        i1 = corpo.find("<ol"); f1 = corpo.find("\n</ol>", i1) if i1 >= 0 else -1
+        for mo in re.finditer(r"<ol", corpo[i1 + 3:] if i1 >= 0 else ""):
+            pos = i1 + 3 + mo.start()
+            defs += [d for d, _ in itens_ol(corpo[pos:]) if d and d not in defs]
+            if len(defs) > 30: break
+        exs = exemplos(corpo[:corpo.find("</ol>", corpo.find("<ol")) + 5] if "<ol" in corpo else "")
+        e = {"classe": m.group(2), "cabeca": cabeca[:400], "generos": generos, "genitivo": formas("genitive"), "plural": formas("plural"), "defs": defs[:24], "exemplos": [x for x in exs if len(x[0]) <= 90][:6]}
+        if m.group(2) == "Verb":
+            e["verbo"] = {k2: formas(k2) for k2 in ("third-person singular present", "past tense", "past participle", "auxiliary")}; e["classe_verbo"] = re.findall(r"\((class [^,)]*|weak|strong|irregular[^,)]*|preterite-present)", cabeca)[:2]
+        if m.group(2) == "Adjective": e["adj"] = {k2: formas(k2) for k2 in ("comparative", "superlative")}
+        if m.group(2) in ("Noun", "Proper noun"):
+            d = tabela_decl(corpo)
+            if d: e["decl"] = d; nt = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,80})$", converte("<div id=\"mw-content-text\">" + corpo)); e["decl_notas"] = {a: b for a, b in nt}
+        entradas.append(e)
+    if not entradas: erros.append("verbete sem classe reconhecida: " + w); continue
+    if not ipas: erros.append("verbete sem pronúncia: " + w)
+    palavras[w] = {"url": WT + w, "fonte": "Wiktionary (en): " + w, "pronuncia": ipas, "entradas": entradas}
+
+if erros:
+    print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "notas": notas, "palavras": palavras}
+json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
+print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

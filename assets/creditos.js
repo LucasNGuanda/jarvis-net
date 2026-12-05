@@ -25,6 +25,10 @@
       ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR (algumas frases em CC0)", "frases dos temas de leitura; o autor e o número de cada frase aparecem na página que a usa"],
       ["Wikisource (russo e inglês)", "https://wikisource.org/", "textos em domínio público", "fábulas na versão de L. Tolstói e a tradução inglesa de Leo Wiener (1904)"],
     ] },
+    { parte: "Alemão", itens: [
+      ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "alfabeto, tabelas de sons, regras de ortografia e de gramática"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras"],
+    ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas de declinação e de conjugação, definições e o apêndice de sandhi"],
@@ -49,13 +53,13 @@
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;
-    if (info.mat === "russo" || info.mat === "sanscrito") return "wiki";
+    if (info.mat === "russo" || info.mat === "sanscrito" || info.mat === "alemao") return "wiki";
     if (info.mat === "quimica") { if (/^[F-J]\d/.test(info.cod) || C.EQ_OPENSTAX.includes(info.cod)) return "ncsa"; if (/^E\d/.test(info.cod) || /^EQ\d/.test(info.cod)) return "wiki"; }
     return null;
   };
   C.linha = (info) => {
     const t = C.tipo(info); if (!t) return "";
-    const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "russo" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
+    const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "russo" || info.mat === "alemao" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
     const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : info.mat === "russo" && C.TATOEBA.includes(info.cod) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
     return `<p class="cred-linha" data-cred="${t}">Este tema usa dados adaptados ${de} (${a(BYSA, "CC BY-SA 4.0")})${mais}. <a href="#/creditos">Créditos e licenças</a></p>`;
   };

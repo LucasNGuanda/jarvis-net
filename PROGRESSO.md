@@ -1,5 +1,9 @@
 # PROGRESSO — Jarvis (sistema de estudo do autor)
 
+> **SESSÃO DE 05/12/2026: ALEMÃO (branch `claude/affectionate-volta-pgsek8`, ainda fora do `main`; versão continua α 7.7). ONDE PAROU: DG01 fechado; o próximo é o DG02.**
+> - **DG01 Alfabeto, pronúncia e ortografia:** 8 laboratórios (as 30 letras; leitura com as regras; as 20 regras contra o dicionário; sem trema e sem ß; escrever; pares; vogal longa ou curta; voz alemã), 3 demonstrações, 3 exemplos, 16 exercícios com sorteio e figura (resposta escrita com maiúsculas contando) e chefão. Dados: 129 palavras do Wiktionary e 44 frases de regra da Wikipedia, todas com trecho. Regras de leitura medidas: 180 de 184. Bateria completa sem falha (15 verificações do `tlabsDE`, `tmec`, `tchaves`, `texemp` ×3, `tfigtexto` ×2, `tvaria`, `tbusca`, `tmaterias`, `tcreditos`, `thome`, `tacesso`).
+> - **Não feito / não testado:** o SOM do botão "ouvir" (o navegador de teste não tem voz alemã; o autor precisa ouvir no computador e no celular); regressão completa do site (só a bateria do tema); as páginas baixadas ficam no scratchpad e somem com a sessão (o que importa está em `tools/alemao/dadosD.json`).
+
 > **SESSÃO DE 03/12/2026: ABA OLIMPÍADA E DEMONSTRAÇÕES (branch `claude/affectionate-volta-pgsek8`, ainda fora do `main`; versão continua α 7.7).**
 > **Ordem do resto do projeto (autor, 03/12/2026):** 1) Olimpíada da Matemática (31 temas), 2) créditos, 3) Alemão (29 temas), 4) simulados (ele explica depois), 5) ideias extras dele (manda depois).
 > **Ordem dos 31 temas (a do catálogo):** DM01 a DM07, TNO01 a TNO06, DES01 a DES04, CBO01 a CBO04, GEO01 a GEO04, FUN01 a FUN03, PRI01 a PRI03.
