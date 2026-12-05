@@ -186,6 +186,52 @@ for l in pagina("Help_IPA_Standard_German"):
         sons.append({"ipa": c[0], "exemplos": c[3], "ingles": c[4], "fonte": "Wikipedia (en): Help:IPA/Standard German", "url": U_IPA, "trecho": l})
 if len(sons) < 30: erros.append("Help:IPA: poucas linhas limpas (%d)" % len(sons))
 
+# ================= artigos (Wikipedia: German declension, German articles) =================
+gd = pagina("German_declension"); U_GD = WP + "German_declension"; ga = pagina("German_articles"); U_GA = WP + "German_articles"
+CASO4 = {"Nominative": "nom", "Accusative": "acc", "Dative": "dat", "Genitive": "gen"}
+def tabelas4(linhas, url):
+    """todas as tabelas de quatro linhas (nominativo, acusativo, dativo, genitivo) e quatro colunas (m, f, n, plural), na ordem da página"""
+    sai = []; k = 0
+    while k < len(linhas):
+        c = cel(linhas[k])
+        if c and c[0] == "Nominative" and len(c) == 5:
+            t = {"url": url, "trecho": " / ".join(linhas[k:k + 4])[:400]}; bom = True
+            for j, nome in enumerate(("Nominative", "Accusative", "Dative", "Genitive")):
+                cj = cel(linhas[k + j]) if k + j < len(linhas) else []
+                if len(cj) != 5 or cj[0] != nome: bom = False; break
+                t[CASO4[nome]] = cj[1:]
+            if bom: sai.append(t); k += 4; continue
+        k += 1
+    return sai
+i_art = [k for k, l in enumerate(gd) if l == "== Articles =="]; i_nou = [k for k, l in enumerate(gd) if l == "== Nouns =="]
+artigos = {"fonte": "Wikipedia (en): German declension", "url": U_GD}
+if len(i_art) != 1 or len(i_nou) != 1: erros.append("German declension: seções Articles / Nouns não encontradas")
+else:
+    tg = tabelas4(gd[i_art[0]:i_nou[0]], U_GD); por = {t["nom"][0]: t for t in tg}
+    for chave, nom in (("def", "der"), ("indef", "ein"), ("termDer", "-er"), ("dieser", "dieser"), ("jeder", "jeder"), ("termEin", "–"), ("kein", "kein"), ("dein", "dein"), ("ihr", "ihr"), ("euer", "euer")):
+        if nom not in por: erros.append("German declension: tabela que começa em %s não encontrada" % nom)
+        else: artigos[chave] = por[nom]
+    if len(tg) != 10: erros.append("German declension: esperava 10 tabelas de artigos e determinantes, achei %d" % len(tg))
+ta = tabelas4(ga, U_GA); artigos["outra"] = {t["nom"][0]: t for t in ta}
+if sorted(artigos["outra"]) != ["-er", "der", "ein"]: erros.append("German articles: esperava as tabelas de ein, der e das terminações, achei %s" % sorted(artigos["outra"]))
+nota("art_formas", gd, U_GD, "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc.")
+nota("art_quatro_casos", gd, U_GD, "Modern High German distinguishes between four cases", "feminine, masculine, and neuter.")
+nota("art_plural_quarto", gd, U_GD, "Nouns may also be either singular or plural; in the plural, one declension is used regardless of gender", "for the purposes of declining articles and adjectives.")
+nota("art_def_the", gd, U_GD, "The definite articles (der, die, etc.) correspond to the English \"the\".")
+nota("art_indef_a", gd, U_GD, "The indefinite articles (ein, eine, etc.) correspond to English \"a\", \"an\".")
+nota("art_ein_numeral", gd, U_GD, "Note: ein is also a numeral which corresponds to English \"one\" (i.e. 1).")
+nota("art_ein_sem_plural", gd, U_GD, "Ein has no plural; as in English, the plural indefinite article is null", "which follows the plural paradigm.")
+nota("art_der_palavras", gd, U_GD, "Certain adjectival pronouns also decline like der: all-, dies-, jed-, jen-, manch-, solch-, welch-.")
+nota("art_ein_palavras", gd, U_GD, "Adjectival possessive pronouns (or possessive determiners) and kein decline similarly to the article ein.")
+nota("art_euer", gd, U_GD, "Euer is slightly irregular: when it has an ending, its stem may be reduced to eur-", "(also euerem).")
+nota("art_usados", ga, U_GA, "German articles are used similarly to the English articles, a and the.")
+nota("art_dependem", ga, U_GA, "The inflected forms depend on the number, the case and the gender of the corresponding noun.")
+nota("art_plural_igual", ga, U_GA, "German articles – like adjectives and pronouns – have the same plural forms for all three genders.")
+nota("art_einige", ga, U_GA, "Like its English equivalent (though unlike Spanish), it has no direct form for a plural; in this situation a range of alternatives such as einige (some; several) or manche (some) would be used.")
+nota("art_possessivos", ga, U_GA, "The same endings are used for the negative indefinite article-like word (kein-), and the adjectival possessive pronouns", "euer/eur- (your (plural))")
+nota("art_quase_igual", ga, U_GA, "This is essentially the same as the indefinite article table, but with the masculine nominative -er, and the neuter nominative and accusative -es.")
+gram = pagina("German_grammar"); nota("art_contracao", gram, WP + "German_grammar", "In addition, some prepositions combine with some of the articles", "Im).")
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -245,6 +291,15 @@ def tabela_decl(sec_html):
             elif len(c) == 4: d[c[0]] = {"sg": c[3], "art_sg": c[2]}   # só singular
             else: d[c[0]] = {"bruto": c[1:]}
     return d if len(d) == 4 else None
+def tabela_det(sec_html):
+    """primeira tabela de artigo ou determinante (colunas m, f, n e plural): {caso: [m, f, n, pl]}; None se não houver ou se não tiver essa forma"""
+    for m in re.finditer(r"<table[^>]*>(?:(?!</table>).)*?nominative.*?</table>", sec_html, flags=re.S):
+        d = {}
+        for l in converte("<div id=\"mw-content-text\">" + m.group(0)).split("\n"):
+            c = cel(l)
+            if c and c[0] in ("nominative", "genitive", "dative", "accusative") and len(c) == 5: d[c[0]] = c[1:]
+        if len(d) == 4: return d
+    return None
 palavras = {}; avisos = []
 for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
     w = os.path.basename(f)[:-5]; t = open(f, encoding="utf-8").read(); s = secao_de(t)
@@ -285,6 +340,9 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
         if m.group(2) in ("Noun", "Proper noun"):
             d = tabela_decl(corpo)
             if d: e["decl"] = d; nt = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,80})$", converte("<div id=\"mw-content-text\">" + corpo)); e["decl_notas"] = {a: b for a, b in nt}
+        if m.group(2) in ("Article", "Determiner", "Pronoun"):
+            d = tabela_det(corpo)
+            if d: e["det"] = d
         entradas.append(e)
     if not entradas: erros.append("verbete sem classe reconhecida: " + w); continue
     if not ipas: avisos.append("verbete sem pronúncia (só serve a bancos que não a exigem): " + w)
@@ -295,7 +353,7 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

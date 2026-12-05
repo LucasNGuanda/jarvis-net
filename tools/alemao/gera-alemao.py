@@ -285,12 +285,80 @@ for c in D["classes_decl"]:
 # (5) composto: a última parte, quando está no banco, é mesmo o fim da palavra (garantido acima) e é substantivo
 for w, c in COMP.items():
     if c["ult"] in BANCO: conf.append(("composto %s: última parte %s é substantivo do banco" % (w, c["ult"]), BANCO[c["ult"]].get("cl") == "substantivo"))
+# ================= artigos e determinantes (DG03) =================
+# [palavra, classes aceitas, palavra em inglês que tem de estar numa definição, tradução, tipo]. A tabela é a do verbete (Wiktionary).
+DET_PT = [
+    ["der", ["Article"], "the", "o, a, os, as (artigo definido)", "def"],
+    ["ein", ["Article"], "a", "um, uma (artigo indefinido)", "indef"],
+    ["kein", ["Pronoun", "Determiner"], "no", "nenhum, nenhuma", "ein"],
+    ["mein", ["Determiner"], "my", "meu, minha", "ein"],
+    ["dein", ["Determiner"], "your", "teu, tua (de uma pessoa, informal)", "ein"],
+    ["sein", ["Determiner"], "his", "dele", "ein"],
+    ["ihr", ["Determiner"], "her", "dela; deles, delas", "ein"],
+    ["unser", ["Determiner"], "our", "nosso, nossa", "ein"],
+    ["euer", ["Determiner"], "your", "de vocês (informal)", "ein"],
+    ["dieser", ["Pronoun", "Determiner"], "this", "este, esta", "der"],
+    ["jener", ["Pronoun", "Determiner"], "that", "aquele, aquela", "der"],
+    ["welcher", ["Pronoun", "Determiner"], "which", "qual", "der"],
+]
+K4 = (("nominative", "nom"), ("accusative", "acc"), ("dative", "dat"), ("genitive", "gen"))
+def celula(v):
+    """uma casa da tabela do dicionário: a primeira forma e as variantes ("unsere unsre"); travessão = sem forma"""
+    fs = [f for f in re.sub(r"\([^)]*\)", "", v).replace(",", " ").split() if f not in ("or", "also")]
+    return (None, []) if not fs or fs[0] in ("–", "-", "—") else (fs[0], fs[1:])
+DET = {}
+for w, cls, en, pt, tipo in DET_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("determinante sem verbete baixado: " + w); continue
+    es = [e for e in p["entradas"] if e["classe"] in cls]
+    com_def = [e for e in es if palavra_en(e["defs"], en)]; com_tab = [e for e in es if e.get("det")]
+    if not com_def: erros.append("%s: nenhuma entrada %s com '%s' na definição" % (w, cls, en)); continue
+    if not com_tab: erros.append("%s: verbete sem tabela de quatro colunas" % w); continue
+    t = {}; var = {}
+    for k_en, k in K4:
+        linha = [celula(v) for v in com_tab[0]["det"][k_en]]; t[k] = [c[0] for c in linha]
+        for i, c in enumerate(linha):
+            if c[1]: var[k + "." + "mfnp"[i]] = c[1]
+    x = {"tipo": tipo, "pt": pt, "en": next(d for d in com_def[0]["defs"] if palavra_en([d], en))[:80], "t": t}
+    if var: x["var"] = var
+    if p["pronuncia"]: x["ipa"] = p["pronuncia"][0]["valores"][0]
+    DET[w] = x
+AW = D["artigos"]; limpaT = lambda t: {k: [None if v in ("–", "-", "—") else v for v in t[k]] for k in ("nom", "acc", "dat", "gen")}
+ART = {"tab": {k: limpaT(AW[k]) for k in ("def", "indef", "termDer", "termEin", "dieser", "jeder", "kein", "dein", "ihr", "euer")}, "outra": {k: limpaT(v) for k, v in AW["outra"].items()}}
+# a tabela do indefinido da página "German declension" traz, na coluna do plural, as formas de kein (a própria página avisa): aqui a coluna fica vazia
+indef_pl = [ART["tab"]["indef"][k][3] for k in ("nom", "acc", "dat", "gen")]
+conf.append(("a coluna do plural da tabela de ein na fonte é a de kein: %s" % indef_pl, indef_pl == [ART["tab"]["kein"][k][3] for k in ("nom", "acc", "dat", "gen")]))
+for k in ("nom", "acc", "dat", "gen"): ART["tab"]["indef"][k][3] = None
+# (6) as duas páginas da Wikipedia e o dicionário dão as mesmas tabelas
+def mesma(nome, a, b, cols=4):
+    for k in ("nom", "acc", "dat", "gen"):
+        for i in range(cols): conf.append(("%s, %s %s: %s × %s" % (nome, k, "mfnp"[i], a[k][i], b[k][i]), a[k][i] == b[k][i]))
+if "der" in DET and "ein" in DET:
+    mesma("artigo definido (German declension × German articles)", ART["tab"]["def"], ART["outra"]["der"]); mesma("artigo definido (Wikipedia × Wiktionary)", ART["tab"]["def"], DET["der"]["t"])
+    mesma("artigo indefinido (German declension × German articles)", ART["tab"]["indef"], ART["outra"]["ein"], 3); mesma("artigo indefinido (Wikipedia × Wiktionary)", ART["tab"]["indef"], DET["ein"]["t"])
+    mesma("terminações de der (German declension × German articles)", ART["tab"]["termDer"], ART["outra"]["-er"])
+    for w in ("kein", "dieser", "dein", "ihr", "euer"):
+        if w in DET: mesma(w + " (Wikipedia × Wiktionary)", ART["tab"][w], DET[w]["t"])
+# (7) em toda tabela de declinação de substantivo do dicionário, o artigo de cada caso é o da tabela do artigo definido
+n_art = [0, 0]
+for w, x in BANCO.items():
+    if x.get("cl") != "substantivo" or x.get("g") not in ("m", "f", "n") or x.get("gs"): continue
+    e = next((e for e in D["palavras"][w]["entradas"] if e["classe"] in ("Noun", "Proper noun") and e.get("decl") and all("art_sg" in e["decl"][k] for k, _ in K4) and x["g"] in [G_PT.get(g) for g in e["generos"]]), None)
+    if not e: continue
+    n_art[0] += 1
+    for k_en, k in K4:
+        c = e["decl"][k_en]; esp = ART["tab"]["def"][k]["mfn".index(x["g"])]
+        ach = [a for a in re.split(r"[,\s]+", c["art_sg"]) if a]
+        conf.append(("%s (%s), %s singular: o dicionário escreve %s; a tabela dá %s" % (w, x["g"], k, c["art_sg"], esp), esp in ach)); n_art[1] += 1
+        if c.get("art_pl"): conf.append(("%s, %s plural: o dicionário escreve %s; a tabela dá %s" % (w, k, c["art_pl"], ART["tab"]["def"][k][3]), ART["tab"]["def"][k][3] in re.split(r"[,\s]+", c["art_pl"]))); n_art[1] += 1
+ART["cruzNomes"] = {"nomes": n_art[0], "casas": n_art[1]}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

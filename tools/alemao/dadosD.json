@@ -2069,6 +2069,376 @@
    "trecho": "| -, -s | Kamera | Kamera | Kamera | Kamera | Kameras | Kameras | die Kamera, der Kamera, die Kameras"
   }
  ],
+ "artigos": {
+  "fonte": "Wikipedia (en): German declension",
+  "url": "https://en.wikipedia.org/wiki/German_declension",
+  "def": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | der | die | das | die / | Accusative | den | die | das | die / | Dative | dem | der | dem | den / | Genitive | des | der | des | der",
+   "nom": [
+    "der",
+    "die",
+    "das",
+    "die"
+   ],
+   "acc": [
+    "den",
+    "die",
+    "das",
+    "die"
+   ],
+   "dat": [
+    "dem",
+    "der",
+    "dem",
+    "den"
+   ],
+   "gen": [
+    "des",
+    "der",
+    "des",
+    "der"
+   ]
+  },
+  "indef": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | ein | eine | ein | keine / | Accusative | einen | eine | ein | keine / | Dative | einem | einer | einem | keinen / | Genitive | eines | einer | eines | keiner",
+   "nom": [
+    "ein",
+    "eine",
+    "ein",
+    "keine"
+   ],
+   "acc": [
+    "einen",
+    "eine",
+    "ein",
+    "keine"
+   ],
+   "dat": [
+    "einem",
+    "einer",
+    "einem",
+    "keinen"
+   ],
+   "gen": [
+    "eines",
+    "einer",
+    "eines",
+    "keiner"
+   ]
+  },
+  "termDer": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | -er | -e | -es | -e / | Accusative | -en | -e | -es | -e / | Dative | -em | -er | -em | -en / | Genitive | -es | -er | -es | -er",
+   "nom": [
+    "-er",
+    "-e",
+    "-es",
+    "-e"
+   ],
+   "acc": [
+    "-en",
+    "-e",
+    "-es",
+    "-e"
+   ],
+   "dat": [
+    "-em",
+    "-er",
+    "-em",
+    "-en"
+   ],
+   "gen": [
+    "-es",
+    "-er",
+    "-es",
+    "-er"
+   ]
+  },
+  "dieser": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | dieser | diese | dieses | diese / | Accusative | diesen | diese | dieses | diese / | Dative | diesem | dieser | diesem | diesen / | Genitive | dieses | dieser | dieses | dieser",
+   "nom": [
+    "dieser",
+    "diese",
+    "dieses",
+    "diese"
+   ],
+   "acc": [
+    "diesen",
+    "diese",
+    "dieses",
+    "diese"
+   ],
+   "dat": [
+    "diesem",
+    "dieser",
+    "diesem",
+    "diesen"
+   ],
+   "gen": [
+    "dieses",
+    "dieser",
+    "dieses",
+    "dieser"
+   ]
+  },
+  "jeder": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | jeder | jede | jedes | alle / | Accusative | jeden | jede | jedes | alle / | Dative | jedem | jeder | jedem | allen / | Genitive | jedes | jeder | jedes | aller",
+   "nom": [
+    "jeder",
+    "jede",
+    "jedes",
+    "alle"
+   ],
+   "acc": [
+    "jeden",
+    "jede",
+    "jedes",
+    "alle"
+   ],
+   "dat": [
+    "jedem",
+    "jeder",
+    "jedem",
+    "allen"
+   ],
+   "gen": [
+    "jedes",
+    "jeder",
+    "jedes",
+    "aller"
+   ]
+  },
+  "termEin": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | – | -e | – | -e / | Accusative | -en | -e | – | -e / | Dative | -em | -er | -em | -en / | Genitive | -es | -er | -es | -er",
+   "nom": [
+    "–",
+    "-e",
+    "–",
+    "-e"
+   ],
+   "acc": [
+    "-en",
+    "-e",
+    "–",
+    "-e"
+   ],
+   "dat": [
+    "-em",
+    "-er",
+    "-em",
+    "-en"
+   ],
+   "gen": [
+    "-es",
+    "-er",
+    "-es",
+    "-er"
+   ]
+  },
+  "kein": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | kein | keine | kein | keine / | Accusative | keinen | keine | kein | keine / | Dative | keinem | keiner | keinem | keinen / | Genitive | keines | keiner | keines | keiner",
+   "nom": [
+    "kein",
+    "keine",
+    "kein",
+    "keine"
+   ],
+   "acc": [
+    "keinen",
+    "keine",
+    "kein",
+    "keine"
+   ],
+   "dat": [
+    "keinem",
+    "keiner",
+    "keinem",
+    "keinen"
+   ],
+   "gen": [
+    "keines",
+    "keiner",
+    "keines",
+    "keiner"
+   ]
+  },
+  "dein": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | dein | deine | dein | deine / | Accusative | deinen | deine | dein | deine / | Dative | deinem | deiner | deinem | deinen / | Genitive | deines | deiner | deines | deiner",
+   "nom": [
+    "dein",
+    "deine",
+    "dein",
+    "deine"
+   ],
+   "acc": [
+    "deinen",
+    "deine",
+    "dein",
+    "deine"
+   ],
+   "dat": [
+    "deinem",
+    "deiner",
+    "deinem",
+    "deinen"
+   ],
+   "gen": [
+    "deines",
+    "deiner",
+    "deines",
+    "deiner"
+   ]
+  },
+  "ihr": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | ihr | ihre | ihr | ihre / | Accusative | ihren | ihre | ihr | ihre / | Dative | ihrem | ihrer | ihrem | ihren / | Genitive | ihres | ihrer | ihres | ihrer",
+   "nom": [
+    "ihr",
+    "ihre",
+    "ihr",
+    "ihre"
+   ],
+   "acc": [
+    "ihren",
+    "ihre",
+    "ihr",
+    "ihre"
+   ],
+   "dat": [
+    "ihrem",
+    "ihrer",
+    "ihrem",
+    "ihren"
+   ],
+   "gen": [
+    "ihres",
+    "ihrer",
+    "ihres",
+    "ihrer"
+   ]
+  },
+  "euer": {
+   "url": "https://en.wikipedia.org/wiki/German_declension",
+   "trecho": "| Nominative | euer | eure | euer | eure / | Accusative | euren | eure | euer | eure / | Dative | eurem | eurer | eurem | euren / | Genitive | eures | eurer | eures | eurer",
+   "nom": [
+    "euer",
+    "eure",
+    "euer",
+    "eure"
+   ],
+   "acc": [
+    "euren",
+    "eure",
+    "euer",
+    "eure"
+   ],
+   "dat": [
+    "eurem",
+    "eurer",
+    "eurem",
+    "euren"
+   ],
+   "gen": [
+    "eures",
+    "eurer",
+    "eures",
+    "eurer"
+   ]
+  },
+  "outra": {
+   "ein": {
+    "url": "https://en.wikipedia.org/wiki/German_articles",
+    "trecho": "| Nominative | ein | eine | ein | - / | Accusative | einen | eine | ein | - / | Dative | einem | einer | einem | - / | Genitive | eines | einer | eines | -",
+    "nom": [
+     "ein",
+     "eine",
+     "ein",
+     "-"
+    ],
+    "acc": [
+     "einen",
+     "eine",
+     "ein",
+     "-"
+    ],
+    "dat": [
+     "einem",
+     "einer",
+     "einem",
+     "-"
+    ],
+    "gen": [
+     "eines",
+     "einer",
+     "eines",
+     "-"
+    ]
+   },
+   "der": {
+    "url": "https://en.wikipedia.org/wiki/German_articles",
+    "trecho": "| Nominative | der | die | das | die / | Accusative | den | die | das | die / | Dative | dem | der | dem | den / | Genitive | des | der | des | der",
+    "nom": [
+     "der",
+     "die",
+     "das",
+     "die"
+    ],
+    "acc": [
+     "den",
+     "die",
+     "das",
+     "die"
+    ],
+    "dat": [
+     "dem",
+     "der",
+     "dem",
+     "den"
+    ],
+    "gen": [
+     "des",
+     "der",
+     "des",
+     "der"
+    ]
+   },
+   "-er": {
+    "url": "https://en.wikipedia.org/wiki/German_articles",
+    "trecho": "| Nominative | -er | -e | -es | -e / | Accusative | -en | -e | -es | -e / | Dative | -em | -er | -em | -en / | Genitive | -es | -er | -es | -er",
+    "nom": [
+     "-er",
+     "-e",
+     "-es",
+     "-e"
+    ],
+    "acc": [
+     "-en",
+     "-e",
+     "-es",
+     "-e"
+    ],
+    "dat": [
+     "-em",
+     "-er",
+     "-em",
+     "-en"
+    ],
+    "gen": [
+     "-es",
+     "-er",
+     "-es",
+     "-er"
+    ]
+   }
+  }
+ },
  "notas": {
   "alf_26_4": {
    "valor": "The modern German alphabet consists of the twenty-six letters of the ISO basic Latin alphabet plus four special letters.",
@@ -2424,6 +2794,91 @@
    "valor": "Given the nominative singular, genitive singular, and nominative plural of a noun, it is possible to determine its declension.",
    "trecho": "Given the nominative singular, genitive singular, and nominative plural of a noun, it is possible to determine its declension.",
    "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "art_formas": {
+   "valor": "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc.",
+   "trecho": "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc. Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French). As a result, German can take a much more fluid approach to word order without the meaning being obscured. In English, a s",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_quatro_casos": {
+   "valor": "Modern High German distinguishes between four cases—nominative, accusative, genitive, and dative—and three grammatical genders—feminine, masculine, and neuter.",
+   "trecho": "Modern High German distinguishes between four cases—nominative, accusative, genitive, and dative—and three grammatical genders—feminine, masculine, and neuter. Nouns may also be either singular or plural; in the plural, one declension is used regardless of gender – meaning that plural can be treated as a fourth \"gender\" for the purposes of declining articles and adjectives. However, the nouns themselves retain several ways of forming plurals which often, but not always, correspond with the word's gender and structure in the singular. For example, many feminine nouns which, in the singular, end",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_plural_quarto": {
+   "valor": "Nouns may also be either singular or plural; in the plural, one declension is used regardless of gender – meaning that plural can be treated as a fourth \"gender\" for the purposes of declining articles and adjectives.",
+   "trecho": "Modern High German distinguishes between four cases—nominative, accusative, genitive, and dative—and three grammatical genders—feminine, masculine, and neuter. Nouns may also be either singular or plural; in the plural, one declension is used regardless of gender – meaning that plural can be treated as a fourth \"gender\" for the purposes of declining articles and adjectives. However, the nouns themselves retain several ways of forming plurals which often, but not always, correspond with the word's gender and structure in the singular. For example, many feminine nouns which, in the singular, end",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_def_the": {
+   "valor": "The definite articles (der, die, etc.) correspond to the English \"the\".",
+   "trecho": "The definite articles (der, die, etc.) correspond to the English \"the\".",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_indef_a": {
+   "valor": "The indefinite articles (ein, eine, etc.) correspond to English \"a\", \"an\".",
+   "trecho": "The indefinite articles (ein, eine, etc.) correspond to English \"a\", \"an\". Note: ein is also a numeral which corresponds to English \"one\" (i.e. 1).",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_ein_numeral": {
+   "valor": "Note: ein is also a numeral which corresponds to English \"one\" (i.e. 1).",
+   "trecho": "The indefinite articles (ein, eine, etc.) correspond to English \"a\", \"an\". Note: ein is also a numeral which corresponds to English \"one\" (i.e. 1).",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_ein_sem_plural": {
+   "valor": "Ein has no plural; as in English, the plural indefinite article is null, as in \"There are cows in the field\" (Es gibt Kühe auf dem Felde). Instead, the declension of the pronoun kein ('no, not any, not one') is given, which follows the plural paradigm.",
+   "trecho": "Ein has no plural; as in English, the plural indefinite article is null, as in \"There are cows in the field\" (Es gibt Kühe auf dem Felde). Instead, the declension of the pronoun kein ('no, not any, not one') is given, which follows the plural paradigm.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_der_palavras": {
+   "valor": "Certain adjectival pronouns also decline like der: all-, dies-, jed-, jen-, manch-, solch-, welch-.",
+   "trecho": "Certain adjectival pronouns also decline like der: all-, dies-, jed-, jen-, manch-, solch-, welch-. These are called der-words (Der-Wort).",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_ein_palavras": {
+   "valor": "Adjectival possessive pronouns (or possessive determiners) and kein decline similarly to the article ein.",
+   "trecho": "Adjectival possessive pronouns (or possessive determiners) and kein decline similarly to the article ein.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_euer": {
+   "valor": "Euer is slightly irregular: when it has an ending, its stem may be reduced to eur-, e.g. dative masculine eurem (also euerem).",
+   "trecho": "Euer is slightly irregular: when it has an ending, its stem may be reduced to eur-, e.g. dative masculine eurem (also euerem).",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "art_usados": {
+   "valor": "German articles are used similarly to the English articles, a and the.",
+   "trecho": "German articles are used similarly to the English articles, a and the. However, they are declined differently according to the number, gender and case of their nouns.",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_dependem": {
+   "valor": "The inflected forms depend on the number, the case and the gender of the corresponding noun.",
+   "trecho": "The inflected forms depend on the number, the case and the gender of the corresponding noun. German articles – like adjectives and pronouns – have the same plural forms for all three genders.",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_plural_igual": {
+   "valor": "German articles – like adjectives and pronouns – have the same plural forms for all three genders.",
+   "trecho": "The inflected forms depend on the number, the case and the gender of the corresponding noun. German articles – like adjectives and pronouns – have the same plural forms for all three genders.",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_einige": {
+   "valor": "Like its English equivalent (though unlike Spanish), it has no direct form for a plural; in this situation a range of alternatives such as einige (some; several) or manche (some) would be used.",
+   "trecho": "This article, ein-, is used equivalently to the word a in English. Like its English equivalent (though unlike Spanish), it has no direct form for a plural; in this situation a range of alternatives such as einige (some; several) or manche (some) would be used.",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_possessivos": {
+   "valor": "The same endings are used for the negative indefinite article-like word (kein-), and the adjectival possessive pronouns (alias: possessive adjectives, possessive determiners), mein- (my), dein- (your (singular)), sein- (his), ihr- (her and their), unser- (our), euer/eur- (your (plural))",
+   "trecho": "The same endings are used for the negative indefinite article-like word (kein-), and the adjectival possessive pronouns (alias: possessive adjectives, possessive determiners), mein- (my), dein- (your (singular)), sein- (his), ihr- (her and their), unser- (our), euer/eur- (your (plural)), Ihr- (your if addressing an authority figure, always capitalised).",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_quase_igual": {
+   "valor": "This is essentially the same as the indefinite article table, but with the masculine nominative -er, and the neuter nominative and accusative -es.",
+   "trecho": "This is essentially the same as the indefinite article table, but with the masculine nominative -er, and the neuter nominative and accusative -es.",
+   "url": "https://en.wikipedia.org/wiki/German_articles"
+  },
+  "art_contracao": {
+   "valor": "In addition, some prepositions combine with some of the articles (e.g. In dem ---> Im).",
+   "trecho": "Owing to the gender and case distinctions, the articles have more possible forms. In addition, some prepositions combine with some of the articles (e.g. In dem ---> Im).",
+   "url": "https://en.wikipedia.org/wiki/German_grammar"
   }
  },
  "palavras": {
@@ -28755,6 +29210,1098 @@
     }
    ]
   },
+  "das": {
+   "url": "https://en.wiktionary.org/wiki/das",
+   "fonte": "Wiktionary (en): das",
+   "pronuncia": [
+    {
+     "valores": [
+      "/das/",
+      "/dɑs/"
+     ],
+     "trecho": "IPA(key): /das/, /dɑs/ (standard)"
+    },
+    {
+     "valores": [
+      "/daːs/"
+     ],
+     "trecho": "IPA(key): /daːs/ (some speakers in south-western Germany; when stressed)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German daȥ, from Old High German daȥ, from Proto-Germanic *þat. Compare Silesian East Central German doas, Dutch dat, English that. Doublet of dass. Distinction from dass is purely orthographical convention."
+   ],
+   "entradas": [
+    {
+     "classe": "Article",
+     "cabeca": "das n (definite)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative neuter singular of der: the"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "des",
+       "der",
+       "des",
+       "der"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "das",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative neuter singular of der",
+      "(relative) who, that, which",
+      "(demonstrative) this, that, it, these, those",
+      "(regional, Northern Germany) it (subject of an impersonal verb)"
+     ],
+     "exemplos": [
+      [
+       "Ich kenne ein Mädchen, das das kann.",
+       "I know a girl who can do that."
+      ],
+      [
+       "Gib mir mal das Buch, das da liegt.",
+       "Please give me the book that's lying there."
+      ],
+      [
+       "Das ist mein Haus.",
+       "This is my house."
+      ],
+      [
+       "Das sind meine Freunde.",
+       "These are my friends."
+      ],
+      [
+       "Er weiß das bereits.",
+       "He knows that already."
+      ],
+      [
+       "Das kann es nicht geben.",
+       "This is nothing that could possibly exist."
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "dessen",
+       "deren derer",
+       "dessen",
+       "deren derer"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "das",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "obsolete spelling of dass"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "dein": {
+   "url": "https://en.wiktionary.org/wiki/dein",
+   "fonte": "Wiktionary (en): dein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/daɪ̯n/"
+     ],
+     "trecho": "IPA(key): /daɪ̯n/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dīn, from Old High German dīn. Akin to Old Saxon thīn, English thine, thy."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "dein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic) genitive singular of du"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "dein m or n (feminine deine, plural deine)",
+     "generos": [
+      "masculine gender",
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [
+      "deine"
+     ],
+     "defs": [
+      "(informal) your, thy (esp. to friends, relatives, children, etc.)."
+     ],
+     "exemplos": [
+      [
+       "dein Sohn",
+       "your son"
+      ],
+      [
+       "dein Auto",
+       "your car"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "dein",
+       "deine",
+       "dein",
+       "deine"
+      ],
+      "genitive": [
+       "deines",
+       "deiner",
+       "deines",
+       "deiner"
+      ],
+      "dative": [
+       "deinem",
+       "deiner",
+       "deinem",
+       "deinen"
+      ],
+      "accusative": [
+       "deinen",
+       "deine",
+       "dein",
+       "deine"
+      ]
+     }
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "dein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative neuter singular of dein"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "dein",
+       "deine",
+       "dein",
+       "deine"
+      ],
+      "genitive": [
+       "deines",
+       "deiner",
+       "deines",
+       "deiner"
+      ],
+      "dative": [
+       "deinem",
+       "deiner",
+       "deinem",
+       "deinen"
+      ],
+      "accusative": [
+       "deinen",
+       "deine",
+       "dein",
+       "deine"
+      ]
+     }
+    }
+   ]
+  },
+  "der": {
+   "url": "https://en.wiktionary.org/wiki/der",
+   "fonte": "Wiktionary (en): der",
+   "pronuncia": [
+    {
+     "valores": [
+      "/deːr/",
+      "[deːɐ̯]",
+      "[dɛɐ̯]",
+      "[dɐ]"
+     ],
+     "trecho": "IPA(key): /deːr/, [deːɐ̯], [dɛɐ̯], [dɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dër, from Old High German dër, replacing the original masculine and feminine nominative forms from Proto-Germanic *sa, by analogy with the adjective inflection. Compare also Old Dutch thie and Old English sē where the same process occurred. Cognate with Yiddish דער (der)."
+   ],
+   "entradas": [
+    {
+     "classe": "Article",
+     "cabeca": "der",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative masculine singular definite article, the"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "des",
+       "der",
+       "des",
+       "der"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Article",
+     "cabeca": "der",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of der:",
+      "nominative masculine singular",
+      "genitive/dative feminine singular",
+      "genitive plural"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "der m (relative)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "who; that; which"
+     ],
+     "exemplos": [
+      [
+       "Ich kenne einen Mann, der das kann.",
+       "I know a man who can do that."
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "dessen",
+       "deren derer",
+       "dessen",
+       "deren derer"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "der f (relative)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "dative feminine singular of der: (to) whom, which, that"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "der (demonstrative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(attributive, stressed) that",
+      "(indicative) him, he (in informal speech not necessarily emphasizing anything)",
+      "(differential) the one, him"
+     ],
+     "exemplos": [
+      [
+       "Der Mann war es!",
+       "It was that man!"
+      ],
+      [
+       "Der hat es getan!",
+       "It was him who did it!"
+      ],
+      [
+       "Ich schreib mit dem nur wenn er mir schreibt.",
+       "I only text him when he texts me."
+      ],
+      [
+       "Der mit dem Mantel",
+       "The one with the coat"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "dessen",
+       "deren derer",
+       "dessen",
+       "deren derer"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "der f (demonstrative)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "dative feminine singular of der: (to) that, (to) her"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "die": {
+   "url": "https://en.wiktionary.org/wiki/die",
+   "fonte": "Wiktionary (en): die",
+   "pronuncia": [
+    {
+     "valores": [
+      "/diː/"
+     ],
+     "trecho": "IPA(key): /diː/ (stressed) Audio:(file)"
+    },
+    {
+     "valores": [
+      "/dɪ/"
+     ],
+     "trecho": "IPA(key): /dɪ/ (unstressed)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German die (acc. f. sg. & nom./acc. m./f. pl.), originally distinguished from diu (nom. f. sg. & nom./acc. n. pl.). This distinction was lost early on in Central German, by the end of the Middle High German period also in Upper German. Ultimately from inflections of Proto-Germanic *"
+   ],
+   "entradas": [
+    {
+     "classe": "Article",
+     "cabeca": "die (definite)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative singular feminine of der",
+      "nominative/accusative plural of der"
+     ],
+     "exemplos": [
+      [
+       "die Frau",
+       "the woman"
+      ],
+      [
+       "die Männer",
+       "the men"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "des",
+       "der",
+       "des",
+       "der"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "die (relative or demonstrative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of der:",
+      "nominative/accusative singular feminine",
+      "nominative/accusative plural",
+      "(in a subordinate clause as a relative pronoun) that; which; who; whom; whose",
+      "(as a demonstrative pronoun) this one; that one; these ones; those ones; she; her; it; they; them"
+     ],
+     "exemplos": [
+      [
+       "Ich kenne eine Frau, die das kann.",
+       "I know a woman who can do that."
+      ],
+      [
+       "die da",
+       "that one/she/they there"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "dessen",
+       "deren derer",
+       "dessen",
+       "deren derer"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    }
+   ]
+  },
+  "dieser": {
+   "url": "https://en.wiktionary.org/wiki/dieser",
+   "fonte": "Wiktionary (en): dieser",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdiːzər/",
+      "[ˈdiːzɐ]",
+      "[ˈd̥iːz̥ɐ]",
+      "[ˈd̥iːz̥ər]"
+     ],
+     "trecho": "IPA(key): /ˈdiːzər/, (northern and central Germany) [ˈdiːzɐ], (southern Germany, Austria) [ˈd̥iːz̥ɐ], (Switzerland) [ˈd̥iːz̥ər] Audio (Germany (Berlin)):(file)"
+    },
+    {
+     "valores": [
+      "/ˈdɪzər/",
+      "[ˈdɪzɐ]"
+     ],
+     "trecho": "IPA(key): /ˈdɪzər/, [ˈdɪzɐ] (western Germany, chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German diser/dirre, disiu, diz, from Old High German dësēr, disiu, diz, from the Old High German demonstrative pronoun dër, from Proto-Germanic *sa, from Proto-Indo-European *tód. Akin to Old Saxon these."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "dieser (demonstrative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "this one, this",
+      "that one, that"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "dieser",
+       "diese",
+       "dieses",
+       "diese"
+      ],
+      "genitive": [
+       "dieses",
+       "dieser",
+       "dieses",
+       "dieser"
+      ],
+      "dative": [
+       "diesem",
+       "dieser",
+       "diesem",
+       "diesen"
+      ],
+      "accusative": [
+       "diesen",
+       "diese",
+       "dieses",
+       "diese"
+      ]
+     }
+    }
+   ]
+  },
+  "du": {
+   "url": "https://en.wiktionary.org/wiki/du",
+   "fonte": "Wiktionary (en): du",
+   "pronuncia": [
+    {
+     "valores": [
+      "/duː/"
+     ],
+     "trecho": "(stressed) IPA(key): /duː/"
+    },
+    {
+     "valores": [
+      "/du/"
+     ],
+     "trecho": "(unstressed, standard) IPA(key): /du/"
+    },
+    {
+     "valores": [
+      "/də/"
+     ],
+     "trecho": "(unstressed, colloquial) IPA(key): /də/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German du, duo, dū, from Old High German dū (akin to Old Saxon thū and English thou), itself from Proto-West Germanic *þū, from Proto-Germanic *þū, from Proto-Indo-European *túh₂."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "du",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "you (singular familiar), thou"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "ein": {
+   "url": "https://en.wiktionary.org/wiki/ein",
+   "fonte": "Wiktionary (en): ein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aɪ̯n/"
+     ],
+     "trecho": "IPA(key): /aɪ̯n/ (standard)"
+    },
+    {
+     "valores": [
+      "/ən/",
+      "/n̩/"
+     ],
+     "trecho": "IPA(key): /ən/, /n̩/ (for the article, chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/aɛ̯n/"
+     ],
+     "trecho": "IPA(key): /aɛ̯n/ (Austria)"
+    },
+    {
+     "valores": [
+      "/aɪ̯n/"
+     ],
+     "trecho": "IPA(key): /aɪ̯n/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ein, from Old High German ein.",
+    "Related to in, from Old High German in, from Proto-Germanic *in, from Proto-Indo-European *h₁én. Compare ein- and English in-."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "ein m or n",
+     "generos": [
+      "masculine gender",
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) one",
+      "the same"
+     ],
+     "exemplos": [
+      [
+       "Ich hatte nur ein Bier bestellt.",
+       "I had ordered just one beer."
+      ],
+      [
+       "Als wir klein waren, schliefen mein Bruder und ich in einem Bett.",
+       "When we were little, my brother and I slept in the same bed."
+      ]
+     ]
+    },
+    {
+     "classe": "Article",
+     "cabeca": "ein m or n",
+     "generos": [
+      "masculine gender",
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "a, an"
+     ],
+     "exemplos": [
+      [
+       "ein Mann",
+       "a man"
+      ],
+      [
+       "eine Frau",
+       "a woman"
+      ],
+      [
+       "ein Kind",
+       "a child"
+      ]
+     ]
+    },
+    {
+     "classe": "Article",
+     "cabeca": "ein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative neuter singular of ein",
+      "(nonstandard, fast speech) misconstruction of einen"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "ein",
+       "eine",
+       "ein",
+       "–"
+      ],
+      "genitive": [
+       "eines",
+       "einer",
+       "eines",
+       "–"
+      ],
+      "dative": [
+       "einem",
+       "einer",
+       "einem",
+       "–"
+      ],
+      "accusative": [
+       "einen",
+       "eine",
+       "ein",
+       "–"
+      ]
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "ein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(now chiefly in compounds) indicating (concrete or abstract/metaphorical) motion into something"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "ein (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(predicative only) on"
+     ],
+     "exemplos": [
+      [
+       "Ist der Schalter ein oder aus? (d. h., Ist der Schalter ein- oder ausgeschaltet?)",
+       "Is the switch on or off? (meaning “Is the switch turned on or off?”)"
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    }
+   ]
+  },
+  "einige": {
+   "url": "https://en.wiktionary.org/wiki/einige",
+   "fonte": "Wiktionary (en): einige",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaɪ̯nɪɡə/"
+     ],
+     "trecho": "IPA(key): /ˈaɪ̯nɪɡə/"
+    }
+   ],
+   "etimologia": [
+    "See the etymology of the corresponding lemma form."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "einige",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of einig:",
+      "strong nominative/accusative feminine singular",
+      "strong nominative/accusative plural"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "einige",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of einig:",
+      "strong/mixed nominative/accusative feminine singular",
+      "strong nominative/accusative plural",
+      "weak nominative all-gender singular",
+      "weak accusative feminine/neuter singular"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "einige",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of einigen:",
+      "first-person singular present",
+      "first/third-person singular subjunctive I",
+      "singular imperative"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
+  "er": {
+   "url": "https://en.wiktionary.org/wiki/er",
+   "fonte": "Wiktionary (en): er",
+   "pronuncia": [
+    {
+     "valores": [
+      "/eːr/",
+      "[ʔeːɐ̯]",
+      "[ʔɛɐ̯]"
+     ],
+     "trecho": "(standard) IPA(key): /eːr/, [ʔeːɐ̯], [ʔɛɐ̯]"
+    },
+    {
+     "valores": [
+      "/ɐ/"
+     ],
+     "trecho": "(colloquially in unstressed position) IPA(key): /ɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ër, from Old High German ër, from Proto-West Germanic *iʀ, from Proto-Germanic *iz. In northern Middle High German and Old High German there also existed forms with initial h-, namely Middle High German hër, Old High German hër, from Proto-Germanic *hiz, whence Central Franco"
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "er",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(personal) he",
+      "(personal) it (when the grammatical gender of the object/article/thing/animal etc., being referred to, is masculine (der))",
+      "(personal) she (when the grammatical gender of the noun being referred to and designating a female person, is masculine (der))",
+      "(colloquial) Used in reference to a computer or other machine when personifying it; it",
+      "(personal, archaic) alternative spelling of Er (you (polite))"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "es": {
+   "url": "https://en.wiktionary.org/wiki/es",
+   "fonte": "Wiktionary (en): es",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛs/"
+     ],
+     "trecho": "(stressed) IPA(key): /ɛs/"
+    },
+    {
+     "valores": [
+      "/əs/"
+     ],
+     "trecho": "(unstressed) IPA(key): /əs/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ëȥ, from Old High German iȥ, from Proto-Germanic *it (“it”). Compare English it, which instead descends from Proto-Germanic *hit (“it”). Cognate with Yiddish עס (es).",
+    "es n",
+    "es"
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "es n sg",
+     "generos": [
+      "neuter gender",
+      "singular number"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(personal) Refers to a neuter noun (person, animal, thing or abstract)",
+      "(impersonal) it, that, there (used to refer to statements, activities, the environment etc., or as a placeholder/dummy pronoun)",
+      "it, they",
+      "he (when the grammatical gender of the noun being referred to and designating a male person, is neuter [das])",
+      "she (when the grammatical gender of the noun being referred to and designating a feminine person, is neuter [das])"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Article",
+     "cabeca": "es n",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(regional, colloquial) alternative form of das"
+     ],
+     "exemplos": [
+      [
+       "Soll ich es Fenster zumachen?",
+       "Should I close the window?"
+      ]
+     ]
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "es",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "plural of e"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "euer": {
+   "url": "https://en.wiktionary.org/wiki/euer",
+   "fonte": "Wiktionary (en): euer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɔʏ̯ɐ/"
+     ],
+     "trecho": "IPA(key): /ˈɔʏ̯ɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German iuwer, from Old High German iuwar. Compare English your, Dutch jouw, uw."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "euer",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(personal, now uncommon) genitive singular of ihr"
+     ],
+     "exemplos": [
+      [
+       "Die Macht ist euer!",
+       "The power is yours."
+      ]
+     ]
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "euer",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(informal) your (addressing two or more people informally)",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Eure Zeit ist um.",
+       "Your time is up."
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "euer",
+       "eure euere",
+       "euer",
+       "eure euere"
+      ],
+      "genitive": [
+       "eures eueres euers",
+       "eurer euerer",
+       "eures eueres euers",
+       "eurer euerer"
+      ],
+      "dative": [
+       "eurem euerem euerm",
+       "eurer euerer",
+       "eurem euerem euerm",
+       "euren eueren euern"
+      ],
+      "accusative": [
+       "euren eueren euern",
+       "eure euere",
+       "euer",
+       "eure euere"
+      ]
+     }
+    }
+   ]
+  },
   "gehen": {
    "url": "https://en.wiktionary.org/wiki/gehen",
    "fonte": "Wiktionary (en): gehen",
@@ -28922,6 +30469,485 @@
        "Tomorrow, I am going to school."
       ]
      ]
+    }
+   ]
+  },
+  "ihr": {
+   "url": "https://en.wiktionary.org/wiki/ihr",
+   "fonte": "Wiktionary (en): ihr",
+   "pronuncia": [
+    {
+     "valores": [
+      "/iːr/",
+      "[iːɐ̯]"
+     ],
+     "trecho": "IPA(key): /iːr/, [iːɐ̯] (standard)"
+    },
+    {
+     "valores": [
+      "[ɐ]"
+     ],
+     "trecho": "IPA(key): [ɐ] (colloquially in unstressed position)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ir, from Old High German ir, from Proto-West Germanic *jiʀ, from Proto-Germanic *jīz. Cognate with Low German ji, jie, Yiddish איר (ir), Dutch jij, gij, je, Middle Dutch ir, English ye, Gothic 𐌾𐌿𐍃 (jūs).",
+    "From Old High German iru, iro.",
+    "From Old High German ira, from Proto-Germanic *hezōi.",
+    "From Old High German iro."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "ihr pl",
+     "generos": [
+      "plural number"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(informal) you, ye (plural, familiar)"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "ihr",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "dative of sie"
+     ],
+     "exemplos": [
+      [
+       "Hast du ihr das Buch gegeben?",
+       "Did you give her the book?"
+      ]
+     ]
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "ihr",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "her (possessive)",
+      "its (when the owning object/article/thing/animal etc., referred to, is feminine)"
+     ],
+     "exemplos": [
+      [
+       "Laura hat mir ihr neues Auto gezeigt.",
+       "Laura showed me her new car."
+      ],
+      [
+       "Die Katze spielt oft mit ihren Spielsachen.",
+       "The cat often plays with her toys."
+      ],
+      [
+       "die Sonne und ihre Wärme",
+       "the sun and its warmth"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "ihr",
+       "ihre",
+       "ihr",
+       "ihre"
+      ],
+      "genitive": [
+       "ihres",
+       "ihrer",
+       "ihres",
+       "ihrer"
+      ],
+      "dative": [
+       "ihrem",
+       "ihrer",
+       "ihrem",
+       "ihren"
+      ],
+      "accusative": [
+       "ihren",
+       "ihre",
+       "ihr",
+       "ihre"
+      ]
+     }
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "ihr",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "their",
+      "^ Karl Ferdinand Becker: Schulgrammatik der deutschen Sprache. Vierte neubearbeitete Ausgabe. Frankfurt am Main, 1839, p. 143.",
+      "^ Johann Wolfgang von Goethe, in Götz von Berlichingen: „Götz. Ich erinnere mich eurer nicht.“",
+      "^ Shakspeare, translated by Aug. Wilh. v. Schlegel and Ludwig Tieck, in Maaß für Maaß: „Herzog. Ich erinnere mich eurer, Herr, an dem Ton eurer Stimme[.]“",
+      "^ Konrad Duden: Vollständiges Orthographisches Wörterbuch der deutschen Sprache. Sechste, verbesserte und vermehrte Auflage. Leipzig and Wien, 1900, p. 102: „euer (Genitiv von ihr); euer (nicht: eurer) sind drei; ich erinnere mich euer (nicht: eurer)“",
+      "^ Wahrig: Die deutsche Rechtschreibung. Band 1: A–K. Bertelsmann Lexikon Institut, 2007, p. 529: „ich gedenke euer, ich erinnere mich euer (falsch: eurer)“"
+     ],
+     "exemplos": [
+      [
+       "Die Kinder spielen mit ihrem Hund.",
+       "The kids are playing with their dog."
+      ],
+      [
+       "die Wolken und ihre Schönheit",
+       "the clouds and their beauty"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "ihr",
+       "ihre",
+       "ihr",
+       "ihre"
+      ],
+      "genitive": [
+       "ihres",
+       "ihrer",
+       "ihres",
+       "ihrer"
+      ],
+      "dative": [
+       "ihrem",
+       "ihrer",
+       "ihrem",
+       "ihren"
+      ],
+      "accusative": [
+       "ihren",
+       "ihre",
+       "ihr",
+       "ihre"
+      ]
+     }
+    }
+   ]
+  },
+  "jeder": {
+   "url": "https://en.wiktionary.org/wiki/jeder",
+   "fonte": "Wiktionary (en): jeder",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈjeːdɐ/"
+     ],
+     "trecho": "IPA(key): /ˈjeːdɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ieweder, from Old High German ioweder, from io + wedar. Compare English either, Dutch ieder."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "jeder",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "each"
+     ],
+     "exemplos": [
+      [
+       "jedem das Seine",
+       "to each their own"
+      ]
+     ]
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "jeder",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "each, every"
+     ],
+     "exemplos": [
+      [
+       "jedes Mal",
+       "every time"
+      ]
+     ]
+    }
+   ]
+  },
+  "jener": {
+   "url": "https://en.wiktionary.org/wiki/jener",
+   "fonte": "Wiktionary (en): jener",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈjeːnɐ/"
+     ],
+     "trecho": "IPA(key): /ˈjeːnɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German jener, from Old High German jenēr, from Proto-West Germanic *jain, from Proto-Germanic *jainaz. Cognate with English yon."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "jener (demonstrative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(formal) that, that one"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "jener",
+       "jene",
+       "jenes",
+       "jene"
+      ],
+      "genitive": [
+       "jenes",
+       "jener",
+       "jenes",
+       "jener"
+      ],
+      "dative": [
+       "jenem",
+       "jener",
+       "jenem",
+       "jenen"
+      ],
+      "accusative": [
+       "jenen",
+       "jene",
+       "jenes",
+       "jene"
+      ]
+     }
+    }
+   ]
+  },
+  "kein": {
+   "url": "https://en.wiktionary.org/wiki/kein",
+   "fonte": "Wiktionary (en): kein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/kaɪ̯n/"
+     ],
+     "trecho": "(Standard German) IPA(key): /kaɪ̯n/"
+    },
+    {
+     "valores": [
+      "/kɔɪ̯/"
+     ],
+     "trecho": "(Swabian) IPA(key): /kɔɪ̯/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German kein, back-formation of original nekein (“not any”), from Old High German nihein. Compare Dutch geen, Yiddish קיין (keyn). More at none."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "kein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "no; not a(n); not one; not any"
+     ],
+     "exemplos": [
+      [
+       "Das ist kein Bett.",
+       "That is not a bed."
+      ],
+      [
+       "Es gibt kein Brot.",
+       "There is no bread."
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "kein",
+       "keine",
+       "kein",
+       "keine"
+      ],
+      "genitive": [
+       "keines",
+       "keiner",
+       "keines",
+       "keiner"
+      ],
+      "dative": [
+       "keinem",
+       "keiner",
+       "keinem",
+       "keinen"
+      ],
+      "accusative": [
+       "keinen",
+       "keine",
+       "kein",
+       "keine"
+      ]
+     }
+    }
+   ]
+  },
+  "man": {
+   "url": "https://en.wiktionary.org/wiki/man",
+   "fonte": "Wiktionary (en): man",
+   "pronuncia": [
+    {
+     "valores": [
+      "/man/"
+     ],
+     "trecho": "IPA(key): /man/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German man, from Old High German man, from Proto-West Germanic *mann, from Proto-Germanic *mann- (“person”). Doublet of Mann. Cognate with English man, Dutch man, among many others (see the English entry for more).",
+    "From Middle Low German man, a contracting alteration of Old Saxon newan (“none other than”). Compare the similar case of Dutch maar (“only”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "man",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "one, you, they (indefinite pronoun, referring to people at large; construed as a third-person singular)"
+     ],
+     "exemplos": [
+      [
+       "Man kann nicht immer kriegen, was man will.",
+       "You can’t always get what you want."
+      ],
+      [
+       "Manchmal muss man Kompromisse machen.",
+       "Sometimes one must compromise."
+      ],
+      [
+       "Zumindest sagt man das so...",
+       "At least that’s what they say..."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "man",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial, regional, Northern Germany) just; only"
+     ],
+     "exemplos": [
+      [
+       "Komm man hier rüber!",
+       "Just come over here!"
+      ],
+      [
+       "Das sind man dreißig Stück oder so.",
+       "These are only thirty or so."
+      ]
+     ]
+    }
+   ]
+  },
+  "mancher": {
+   "url": "https://en.wiktionary.org/wiki/mancher",
+   "fonte": "Wiktionary (en): mancher",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "mancher",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of manch:",
+      "nominative masculine singular",
+      "genitive/dative feminine singular",
+      "genitive plural"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "mein": {
+   "url": "https://en.wiktionary.org/wiki/mein",
+   "fonte": "Wiktionary (en): mein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/maɪ̯n/"
+     ],
+     "trecho": "IPA(key): /maɪ̯n/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German and Old High German mīn, from Proto-West Germanic *mīn. Compare English my and mine."
+   ],
+   "entradas": [
+    {
+     "classe": "Determiner",
+     "cabeca": "mein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(possessive) my"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "mein",
+       "meine",
+       "mein",
+       "meine"
+      ],
+      "genitive": [
+       "meines",
+       "meiner",
+       "meines",
+       "meiner"
+      ],
+      "dative": [
+       "meinem",
+       "meiner",
+       "meinem",
+       "meinen"
+      ],
+      "accusative": [
+       "meinen",
+       "meine",
+       "mein",
+       "meine"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "mein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic) genitive of ich"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -29133,6 +31159,676 @@
      "classe_verbo": [
       "class 5 strong"
      ]
+    }
+   ]
+  },
+  "sein": {
+   "url": "https://en.wiktionary.org/wiki/sein",
+   "fonte": "Wiktionary (en): sein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zaɪ̯n/"
+     ],
+     "trecho": "IPA(key): /zaɪ̯n/ (Germany) Audio (Germany):(file)"
+    },
+    {
+     "valores": [
+      "/saɪ̯n/",
+      "[saɛ̯n]"
+     ],
+     "trecho": "IPA(key): /saɪ̯n/, [saɛ̯n] (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German sīn, from Old High German sīn (“to be”), from Proto-West Germanic *sīn, an analogical infinitive formed within the suppletive paradigm of “to be” from forms ultimately derived from Proto-Indo-European *h₁es- (“to be, exist”).",
+    "From Middle High German sein, sīn, from Old High German sīn, from Proto-West Germanic *sīn, from Proto-Germanic *sīnaz (“his own, her own, its own, their own”) (a reflexive possessive), from genitive of Proto-Indo-European *swé with denominative suffix Proto-Indo-European *-nós, equivalent to the ge"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "sein (irregular, third-person singular present ist, past tense war, past participle gewesen, past subjunctive wäre, auxiliary sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(auxiliary) forms the present perfect and past perfect tenses of certain verbs",
+      "(copulative) As a copulative verb:",
+      "(intransitive) As an intransitive verb:",
+      "(with a predicate adjective or predicate nominative) to be",
+      "(with dummy subject es) Used to indicate dates, times of day, time periods, etc., be",
+      "(with dummy subject es, conjugated according to the number of degrees) Used to indicate temperatures in degrees, be",
+      "(with dummy subject es) Used to indicate ambient conditions such as temperature, weather, light, noise or air quality, be",
+      "(with dummy subject es, regional, only widespread in \"es war einmal\") there be",
+      "(impersonal, without es, see usage notes) translated with to feel (to experience a condition) [with dative ‘someone’ and adjective ‘in some way’ (only for certain adjectives)]",
+      "(impersonal, without es, see usage notes) translated with to feel like, to be in the mood for [with dative ‘someone’, along with nach (+ dative) ‘something desired’ or danach ‘that thing’, (sometimes) along with zumute]",
+      "to exist, be, be alive",
+      "(colloquial) to have the next turn (in a game, in a queue, etc.)",
+      "(childish) to be \"it\"; to be the tagger in a game of tag"
+     ],
+     "exemplos": [
+      [
+       "Er ist alt geworden.",
+       "He has become old."
+      ],
+      [
+       "Das ist schön.",
+       "That is beautiful."
+      ],
+      [
+       "Das ist ein Auto.",
+       "That is a car."
+      ],
+      [
+       "(Es) ist mir egal.",
+       "I don't care."
+      ],
+      [
+       "Es ist Freitag.",
+       "It's Friday."
+      ],
+      [
+       "Es ist der 30. (dreißigste) April.",
+       "It's April 30."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "ist"
+      ],
+      "past tense": [
+       "war"
+      ],
+      "past participle": [
+       "gewesen"
+      ],
+      "auxiliary": [
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "irregular"
+     ]
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "sein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "his",
+      "its (agreeing with a masculine or neuter noun)",
+      "one's",
+      "(informal) Used to express an approximate number, often with so."
+     ],
+     "exemplos": [
+      [
+       "Daniel schickt seiner Schwester eine SMS.",
+       "Daniel is sending a text to his sister."
+      ],
+      [
+       "Der Kater spielt oft mit seinen Spielsachen.",
+       "The cat often plays with his toys."
+      ],
+      [
+       "der Mond und sein Licht",
+       "the moon and its light"
+      ],
+      [
+       "das Schaf und seine Lämmer",
+       "the sheep and its lambs"
+      ],
+      [
+       "Der kostet so seine zweihundert Euro.",
+       "That one costs around two hundred euros."
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "sein",
+       "seine",
+       "sein",
+       "seine"
+      ],
+      "genitive": [
+       "seines",
+       "seiner",
+       "seines",
+       "seiner"
+      ],
+      "dative": [
+       "seinem",
+       "seiner",
+       "seinem",
+       "seinen"
+      ],
+      "accusative": [
+       "seinen",
+       "seine",
+       "sein",
+       "seine"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "sein",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic) genitive of er and es"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "sich": {
+   "url": "https://en.wiktionary.org/wiki/sich",
+   "fonte": "Wiktionary (en): sich",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zɪç/"
+     ],
+     "trecho": "IPA(key): /zɪç/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sich, from Old High German sih, from Proto-Germanic *sek. Compare Yiddish זיך (zikh), Dutch zich. Unrelated to sicher."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "sich (both accusative and dative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(reflexive pronoun) Reflexive pronoun of the third person singular or plural: herself, himself, itself, oneself, themselves (in both dative and accusative)",
+      "Reciprocal pronoun of the third person plural: each other (in both dative and accusative)"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "sie": {
+   "url": "https://en.wiktionary.org/wiki/sie",
+   "fonte": "Wiktionary (en): sie",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ziː/"
+     ],
+     "trecho": "(standard) IPA(key): /ziː/"
+    },
+    {
+     "valores": [
+      "/zə/"
+     ],
+     "trecho": "(colloquially in unstressed position) IPA(key): /zə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German siu, si, from Old High German siu, si, from Proto-West Germanic *si(j)u, *sī, from Proto-Germanic *sī (see Proto-Germanic *iz). Cognate with Gothic 𐍃𐌹 (si) and Old English sēo f (“that one”).",
+    "From Middle High German sie, si (neuter siu), from Old High German sie (masculine plural), sio (feminine plural), siu (neuter plural).",
+    "sie"
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "sie f",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "she; her",
+      "it (with grammatically feminine antecedents, i.e. those for which the article die is used)",
+      "(formal, pedantic or strictly) he (when a grammatically feminine word is used to refer to a person, regardless of their sex)"
+     ],
+     "exemplos": [
+      [
+       "Ist sie noch krank? (file)",
+       "Is she still sick?"
+      ],
+      [
+       "Das ist meine Katze. Sie heißt Lili. (file)",
+       "This is my cat. She's called Lili."
+      ],
+      [
+       "Ich suche Vanessa. Hast du sie gesehen? (file)",
+       "I am looking for Vanessa. Have you seen her?"
+      ],
+      [
+       "Scheint die Sonne noch? Nein, sie ist schon untergegangen. (file)",
+       "Is the sun still shining? No, it ("
+      ],
+      [
+       "Ich suche meine Brieftasche. Hast du sie gesehen? (file)",
+       "I'm looking for my wallet; have you seen it ("
+      ],
+      [
+       "Die Geisel",
+       "The hostage, Richard Meier, tried to break free, but he didn’t succeed."
+      ]
+     ]
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "sie pl",
+     "generos": [
+      "plural number"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "they; them"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "sie",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "misspelling of Sie"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "solcher": {
+   "url": "https://en.wiktionary.org/wiki/solcher",
+   "fonte": "Wiktionary (en): solcher",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "solcher",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of solch:",
+      "strong/mixed nominative masculine singular",
+      "strong genitive/dative feminine singular",
+      "strong genitive plural"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "unser": {
+   "url": "https://en.wiktionary.org/wiki/unser",
+   "fonte": "Wiktionary (en): unser",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔʊnzɐ/"
+     ],
+     "trecho": "IPA(key): /ˈʔʊnzɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German unser, from Old High German unsēr, from Proto-West Germanic *unsar."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "unser",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(now uncommon) genitive of wir"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "unser",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "our"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "unser",
+       "unsere unsre",
+       "unser",
+       "unsere unsre"
+      ],
+      "genitive": [
+       "unseres unsers unsres",
+       "unserer unsrer",
+       "unseres unsers unsres",
+       "unserer unsrer"
+      ],
+      "dative": [
+       "unserem unserm unsrem",
+       "unserer unsrer",
+       "unserem unserm unsrem",
+       "unseren unsern unsren"
+      ],
+      "accusative": [
+       "unseren unsern unsren",
+       "unsere unsre",
+       "unser",
+       "unsere unsre"
+      ]
+     }
+    }
+   ]
+  },
+  "was": {
+   "url": "https://en.wiktionary.org/wiki/was",
+   "fonte": "Wiktionary (en): was",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vas/",
+      "[väs ~ ʋäs]"
+     ],
+     "trecho": "IPA(key): /vas/ (standard) Audio (Germany (Berlin)); [väs ~ ʋäs]:(file)"
+    },
+    {
+     "valores": [
+      "/vaːs/",
+      "[ʋɒːs]"
+     ],
+     "trecho": "IPA(key): /vaːs/ (parts of southern Germany, when stressed) Audio (Bavaria, dialect-near); [ʋɒːs]:(file)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German waȥ, from Old High German waȥ, from Proto-West Germanic *hwat, from Proto-Germanic *hwat, from Proto-Indo-European *kʷod. Cognate with Dutch wat, Low German wat, English what, Danish hvad, Icelandic hvað."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "was",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative) what",
+      "(relative) which; referring to the entire preceding clause",
+      "(relative) that, which; referring to das, alles, etwas, nichts, and neuter substantival adjectives",
+      "(relative, colloquial) that, which; referring to neuter singular nouns, instead of standard das",
+      "(indefinite, colloquial) something, anything; instead of standard etwas"
+     ],
+     "exemplos": [
+      [
+       "Was machst du heute?",
+       "What are you doing today?"
+      ],
+      [
+       "Sie tanzte gut, was er bewunderte.",
+       "She was a good dancer, which he admired."
+      ],
+      [
+       "Das ist alles, was ich weiß.",
+       "That's all that I know."
+      ],
+      [
+       "Das ist das Beste, was mir passieren konnte.",
+       "That's the best that could have happened to me."
+      ],
+      [
+       "Siehst du das weiße Haus, was renoviert wird?",
+       "Do you see that white house, which is being renovated?"
+      ],
+      [
+       "Ich hab was gefunden.",
+       "I've found something."
+      ]
+     ]
+    },
+    {
+     "classe": "Determiner",
+     "cabeca": "was",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic) what; what kind of"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "was",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial, regional, including Rhineland, Ruhr Area, Münsterland) clipping of etwas: a bit, somewhat",
+      "(interrogative, chiefly colloquial or poetic) why, what for; often expressing a personal concern about the matter"
+     ],
+     "exemplos": [
+      [
+       "Ich komm was später.",
+       "I'll arrive a little later."
+      ],
+      [
+       "Was bist du heute so stumm?",
+       "Why are you so silent today?"
+      ],
+      [
+       "Was kuckt der hier so komisch rüber?",
+       "Why’s that guy looking over here so strangely?"
+      ],
+      [
+       "Was birgst du so bang dein Gesicht?",
+       "Why are you hiding your face so fearfully?"
+      ]
+     ]
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "was?",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "eh?, huh? (tag question)",
+      "^ https://dict.leo.org/grammatik/deutsch/Satz/Komplex/Funktion/Attribut/Relativ/Einleitung.xml?lang=de#id=3.6.3.4.1.1"
+     ],
+     "exemplos": [
+      [
+       "Ganz schön kalt, was?",
+       "Pretty cold, eh?"
+      ]
+     ]
+    }
+   ]
+  },
+  "welcher": {
+   "url": "https://en.wiktionary.org/wiki/welcher",
+   "fonte": "Wiktionary (en): welcher",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛlçər/",
+      "[ˈvɛl.çɐ]",
+      "[ˈvɛʎ-]",
+      "[ˈvɛɪ̯-]",
+      "[ʋ-]"
+     ],
+     "trecho": "IPA(key): /ˈvɛlçər/, [ˈvɛl.çɐ], [ˈvɛʎ-], [ˈvɛɪ̯-], [ʋ-]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German welich, from Old High German welih, wilih, from Proto-Germanic *hwilīkaz. Compare English which."
+   ],
+   "entradas": [
+    {
+     "classe": "Determiner",
+     "cabeca": "welcher",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative) which; what",
+      "(relative, literary) which"
+     ],
+     "exemplos": [
+      [
+       "Welche Farbe hat dein Kleid?",
+       "What colour is your dress?"
+      ],
+      [
+       "Welches Buch in diesem Regal hast du am öftesten gelesen?",
+       "Which book on this shelf have you read most often?"
+      ]
+     ]
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "welcher",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative) which (one)",
+      "(relative, literary) that; which; who; whom",
+      "(indefinite) some (an unspecified amount of)",
+      "↑ 1.0 1.1 https://www.deutschplus.net/pages/Fragepronomen_welcher"
+     ],
+     "exemplos": [
+      [
+       "Hier sind zwei Jacken, welche ist deine?",
+       "There are two jackets here, which one is yours?"
+      ],
+      [
+       "Der Mann, welchen sie als ihren Nachbarn erkannte, lag tot auf dem Bürgersteig.",
+       "The man, whom she recognized to be her neighbour, was lying dead on the pavement."
+      ],
+      [
+       "Soll ich Butter mitbringen oder ist noch welche im Kühlschrank?",
+       "Shall I bring butter or is there still some in the fridge?"
+      ]
+     ],
+     "det": {
+      "nominative": [
+       "welcher",
+       "welche",
+       "welches",
+       "welche"
+      ],
+      "genitive": [
+       "welches welchen",
+       "welcher",
+       "welches welchen",
+       "welcher"
+      ],
+      "dative": [
+       "welchem",
+       "welcher",
+       "welchem",
+       "welchen"
+      ],
+      "accusative": [
+       "welchen",
+       "welche",
+       "welches",
+       "welche"
+      ]
+     }
+    }
+   ]
+  },
+  "wer": {
+   "url": "https://en.wiktionary.org/wiki/wer",
+   "fonte": "Wiktionary (en): wer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/veːr/",
+      "[veːɐ̯]",
+      "[vɛɐ̯]",
+      "[ʋ-]"
+     ],
+     "trecho": "IPA(key): /veːr/, [veːɐ̯], [vɛɐ̯], [ʋ-]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wër, from Old High German wër, from Proto-West Germanic *hwaʀ. Related to wo."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "wer",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative) who (what person or people)",
+      "(interrogative, colloquial) what, which (one) (see usage notes)",
+      "(relative) whoever, he who, someone who, the person who, anyone who (whatever person or persons)",
+      "(indefinite, colloquial) somebody, someone; anybody, anyone (an unspecified person)"
+     ],
+     "exemplos": [
+      [
+       "Wer hat das gesagt?",
+       "Who said that?"
+      ],
+      [
+       "Wer eine Frage hat, kann sich jetzt melden.",
+       "Whoever has a question, put up their hands now."
+      ],
+      [
+       "Wer im Glashaus sitzt, soll nicht mit Steinen werfen.",
+       "People who live in glass houses shouldn't throw stones."
+      ],
+      [
+       "Da ist wer an der Tür.",
+       "There's someone at the door."
+      ]
+     ]
+    }
+   ]
+  },
+  "wir": {
+   "url": "https://en.wiktionary.org/wiki/wir",
+   "fonte": "Wiktionary (en): wir",
+   "pronuncia": [
+    {
+     "valores": [
+      "/viːɐ̯/"
+     ],
+     "trecho": "(standard) IPA(key): /viːɐ̯/"
+    },
+    {
+     "valores": [
+      "/vɐ/",
+      "/mɐ/"
+     ],
+     "trecho": "(colloquially in unstressed position) IPA(key): /vɐ/, /mɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wir, from Old High German wir, from Proto-West Germanic *wiʀ, from Proto-Germanic *wīz, from Proto-Indo-European *wéy. Compare Low German wi, Dutch wij, English we, Danish vi, Icelandic vér, Gothic 𐍅𐌴𐌹𐍃 (weis)."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "wir",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "we"
+     ],
+     "exemplos": []
     }
    ]
   },
