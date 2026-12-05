@@ -794,4 +794,90 @@
       q("[data-v=st]").innerHTML = s < 0 ? (e.nPrimo ? (e.primo ? `n = ${n} é primo e 2ⁿ − 1 também: é um primo de Mersenne.` : `n = ${n} é primo, mas 2ⁿ − 1 <b>não</b> é: a condição "n primo" é necessária, não suficiente.`) : n === 1 ? `Com n = 1 o valor é 1, que não é primo.` : `n = ${n} é composto, então 2ⁿ − 1 é composto: se d divide n, 2ᵈ − 1 divide 2ⁿ − 1. Veja os fatores ${O.fatora(n).filter((p, i, a) => a.indexOf(p) === i).map((p) => `2${sup(p)} − 1 = ${Math.pow(2, p) - 1}`).join(" e ")} dentro da fatoração.`) + ` Na faixa de cima, todos os expoentes verdes são primos; nem todo primo é verde.` : (e.nPot2 ? (e.primo ? `n = ${n} é potência de 2 e 2ⁿ + 1 é primo: é um número de Fermat primo.` : `n = ${n} é potência de 2, mas 2ⁿ + 1 <b>não</b> é primo: 2³² + 1 = 641 · 6.700.417. A condição "n potência de 2" é necessária, não suficiente.`) : `n = ${n} tem um fator ímpar maior que um, então 2ⁿ + 1 é composto: se n = k · m com m ímpar, 2ᵏ + 1 divide 2ⁿ + 1.`) + ` Na faixa de cima, os expoentes verdes são 1, 2, 4, 8, 16: potências de 2.`; };
     el.querySelectorAll("[data-s]").forEach((bt) => bt.addEventListener("click", () => poe({ s: +bt.dataset.s }))); q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
     SIM.olPotDois._ult = { poe, est }; desenha(); };
+
+  /* ---------- PRI03: caderno de investigação ---------- */
+  // testa uma fórmula em n (texto) nos inteiros n0, …, n0 + K − 1. Usa o leitor da aba Gráficos (window.GRAF): sem eval.
+  O.GRANDE = 1e12;
+  O.testaFormula = (txt, n0, K) => { const G = window.GRAF, o = { txt, n0, K, erro: null, vals: [], tipos: [], primos: 0, distintos: 0, fila: 0, falha: null, suspeitas: [] };
+    if (!G) { o.erro = "O leitor de fórmulas não carregou."; return o; }
+    if (/=/.test(txt)) { o.erro = "Escreva só a expressão em n, sem o sinal de igual."; return o; }
+    let f; try { f = G.funcao(G.le("a(n)=" + txt)); } catch (e) { o.erro = (e && e.message) || "Não entendi a fórmula."; return o; }
+    const vistos = new Set(); let naFila = true;
+    for (let i = 0; i < K; i++) { const n = n0 + i; let v; try { v = f(n, {}); } catch (e) { v = NaN; }
+      let t; if (!Number.isFinite(v)) t = "sem valor"; else if (Math.abs(v - Math.round(v)) > 1e-9) t = "não inteiro"; else { v = Math.round(v); t = Math.abs(v) > O.GRANDE ? "grande" : O.primo(v) ? "primo" : "não primo"; }
+      o.vals.push(v); o.tipos.push(t);
+      if (t === "primo") { o.primos++; vistos.add(v); if (naFila) o.fila++; } else if (naFila) { naFila = false; o.falha = { n, v, tipo: t, fat: t === "não primo" && v > 1 ? O.fatora(v) : [] }; } }
+    o.distintos = vistos.size;
+    // arma dos restos: classe n ≡ r (mod m) em que todos os valores testáveis (pelo menos 3) são múltiplos de um primo q, sem ser o próprio q
+    const testavel = (i) => o.tipos[i] === "primo" || o.tipos[i] === "não primo";
+    for (const q of [2, 3, 5, 7, 11, 13]) for (let m = 1; m <= 12; m++) for (let r = 0; r < m; r++) { const idx = []; let limpo = true; for (let i = 0; i < K; i++) if ((n0 + i) % m === r) { if (testavel(i)) idx.push(i); else if (o.tipos[i] !== "grande") limpo = false; }
+      if (!limpo || idx.length < 3 || !idx.every((i) => o.vals[i] % q === 0) || !idx.some((i) => Math.abs(o.vals[i]) !== q)) continue;
+      if (o.suspeitas.some((s) => s.q === q && m % s.m === 0 && r % s.m === s.r)) continue;
+      o.suspeitas.push({ q, m, r }); }
+    return o; };
+  // espiral: N ímpar, começa em s no centro; devolve as casas {x, y, v}
+  O.espiral = (N, s) => { const cs = [{ x: 0, y: 0, v: s }]; let x = 0, y = 0, v = s, passo = 1, d = 0; const D4 = [[1, 0], [0, -1], [-1, 0], [0, 1]];
+    while (cs.length < N * N) { for (let rep = 0; rep < 2 && cs.length < N * N; rep++) { for (let k = 0; k < passo && cs.length < N * N; k++) { x += D4[d][0]; y += D4[d][1]; v++; cs.push({ x, y, v }); } d = (d + 1) % 4; } passo++; }
+    return cs; };
+  const ESTILO_CAMPO = "flex:none;width:350px;max-width:60vw;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit";
+
+  /* nome: "Bancada de testes: a sua fórmula contra os primos" · matéria: Matemática · tema: PRI03 */
+  SIM.olBancada = (el, F) => { let txt = "n^2 + n + 41", n0 = 0; const K = 60, PRE = ["n^2 + n + 41", "n^2 - 79n + 1601", "6n + 1", "2^n + 3", "n^4 + 4", "n^2 + n + 7"];
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts" style="align-items:center"><span style="color:var(--ink2)">f(n) =</span><input type="text" data-v="txt" spellcheck="false" autocomplete="off" maxlength="120" style="${ESTILO_CAMPO}"><button class="bt peq" data-v="vai">testar</button></div><div class="bts">${PRE.map((t, i) => `<button class="bt peq" data-b="${i}" aria-pressed="false">${t.replace(/\^(\d)/g, (m, d) => sup(d)).replace("2^n", "2ⁿ").replace(/-/g, "−")}</button>`).join("")}</div><div class="bts">${sl("n0", "começar em n =", 0, 40, n0, 170)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s), campo = q("[data-v=txt]");
+    const est = () => O.testaFormula(txt, n0, K);
+    const poe = (o) => { if (o.txt != null) txt = String(o.txt).slice(0, 120); if (o.n0 != null) n0 = Math.max(0, Math.min(40, Math.round(+o.n0))); desenha(); };
+    const desenha = () => { const e = est(); if (campo.value !== txt) campo.value = txt; q("[data-v=n0]").value = String(n0); q("[data-r=n0]").textContent = n0; el.querySelectorAll("[data-b]").forEach((bt) => bt.setAttribute("aria-pressed", String(PRE[+bt.dataset.b] === txt)));
+      if (e.erro) { q("[data-v=pal]").innerHTML = svg(560, 60, T(280, 34, "não deu para ler a fórmula", { f: 14, c: "var(--bad)" })); q("[data-v=lt]").innerHTML = vis("fórmula", "—"); q("[data-v=st]").textContent = e.erro + " Exemplos de escrita: n^2 + n + 41; 6n + 1; 2^n − 1; (n^3 − n)/6."; return; }
+      const col = 10, w = 54, h = 30, x0 = 10; let g = "";
+      e.vals.forEach((v, i) => { const y = 4 + Math.floor(i / col) * h, x = x0 + (i % col) * w, t = e.tipos[i], pr = t === "primo", prim = e.falha && n0 + i === e.falha.n, s = t === "sem valor" ? "—" : t === "não inteiro" ? dec(v, 2).replace("-", "−") : t === "grande" ? "grande" : mn2(v);
+        g += `<rect data-i="${i}" data-t="${t}" x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" rx="5" style="fill:${pr ? "var(--card2)" : "transparent"};stroke:${prim ? "var(--bad)" : pr ? "var(--ok)" : "var(--line)"};stroke-width:${prim ? 2.2 : pr ? 1.4 : 1}"/>` + T(x + 5, y + 11, n0 + i, { f: 8, c: "var(--ink3)", a: "start" }) + T(x + w / 2, y + 22, s, { f: s.length > 7 ? 8 : s.length > 5 ? 9.5 : 11.5, c: pr ? "var(--ok)" : prim ? "var(--bad)" : "var(--ink2)", w: pr ? 700 : 400 }); });
+      q("[data-v=pal]").innerHTML = svg(560, 8 + (K / col) * h, g);
+      const f = e.falha, oque = !f ? "" : f.tipo === "não primo" ? (f.v > 1 ? `${milhar(f.v)} = ${fatTxt(f.fat)}` : `${mn2(f.v)} (não é primo)`) : f.tipo === "grande" ? "valor grande demais para testar aqui" : f.tipo;
+      q("[data-v=lt]").innerHTML = vis("primos nos 60 valores", e.primos) + vis("primos diferentes", e.distintos) + vis("fila inicial de primos", e.fila) + vis("primeira falha", f ? `n = ${f.n}: ${oque}` : "nenhuma nesta faixa");
+      const sus = e.suspeitas.slice(0, 3).map((s) => (s.m === 1 ? `todo n testado` : `n ≡ ${s.r} (mod ${s.m})`) + ` dá múltiplo de ${s.q}`), grandes = e.tipos.filter((t) => t === "grande").length, frac = e.tipos.filter((t) => t === "não inteiro" || t === "sem valor").length;
+      q("[data-v=st]").innerHTML = `Testados n de ${n0} a ${n0 + K - 1}. ` + (e.primos === K ? `Todos os ${K} valores são primos <b>nesta faixa</b>: isso é um bom sinal e não é uma demonstração. ` : `${e.primos} de ${K} valores são primos. `) + (e.distintos < e.primos ? `<b>Atenção:</b> só ${e.distintos} são primos diferentes (há valores repetidos). ` : "") + (sus.length ? `<b>Arma dos restos:</b> nos valores testados, ${sus.join("; ")}. Quando a fórmula é um polinômio de coeficientes inteiros e o módulo da classe é o próprio primo, isso vale para sempre (tema PRI02) e a fórmula falha infinitas vezes; nos outros casos é um padrão que ainda pede demonstração. ` : `A arma dos restos (primos até 13, classes de n com módulo até 12) não achou uma classe que dê sempre múltiplo. `) + (grandes ? `${grandes} ${grandes === 1 ? "valor passou" : "valores passaram"} de um trilhão e não ${grandes === 1 ? "foi testado" : "foram testados"}. ` : "") + (frac ? `${frac} ${frac === 1 ? "valor não é inteiro" : "valores não são inteiros"}. ` : "") + `As contas usam números de máquina: acima de 9 · 10¹⁵ perdem exatidão, por isso o corte em um trilhão.`; };
+    const vai = () => poe({ txt: campo.value }); q("[data-v=vai]").addEventListener("click", vai); campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter") vai(); });
+    el.querySelectorAll("[data-b]").forEach((bt) => bt.addEventListener("click", () => poe({ txt: PRE[+bt.dataset.b] }))); q("[data-v=n0]").addEventListener("input", (ev) => poe({ n0: ev.target.value }));
+    SIM.olBancada._ult = { poe, est }; desenha(); };
+
+  /* nome: "Espiral dos primos: mude o número do centro" · matéria: Matemática · tema: PRI03 */
+  SIM.olEspiral = (el, F) => { let N = 21, s = 1;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${sl("N", "lado (casas)", 5, 20, (N - 1) / 2, 170)}${sl("s", "número do centro", 1, 60, s, 190)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x);
+    const est = () => { const cs = O.espiral(N, s), d1 = cs.filter((c) => c.x === c.y), d2 = cs.filter((c) => c.x === -c.y), cont = (l) => l.filter((c) => O.primo(c.v)).length; return { N, s, casas: cs, total: cs.length, primos: cont(cs), d1: { n: d1.length, primos: cont(d1), vals: d1.map((c) => c.v).sort((a, b) => a - b) }, d2: { n: d2.length, primos: cont(d2), vals: d2.map((c) => c.v).sort((a, b) => a - b) } }; };
+    const poe = (o) => { if (o.h != null) N = 2 * Math.max(5, Math.min(20, Math.round(+o.h))) + 1; if (o.N != null) N = 2 * Math.max(5, Math.min(20, Math.round((+o.N - 1) / 2))) + 1; if (o.s != null) s = Math.max(1, Math.min(60, Math.round(+o.s))); desenha(); };
+    const desenha = () => { const e = est(), c = Math.min(22, 330 / N), x0 = 280 - (N * c) / 2, h = (N - 1) / 2, melhor = e.d1.primos >= e.d2.primos ? 1 : 2; q("[data-v=N]").value = String(h); q("[data-r=N]").textContent = N; q("[data-v=s]").value = String(s); q("[data-r=s]").textContent = s;
+      let g = ""; e.casas.forEach((k) => { const pr = O.primo(k.v), dg = melhor === 1 ? k.x === k.y : k.x === -k.y, x = x0 + (k.x + h) * c, y = 4 + (k.y + h) * c;
+        g += `<rect data-c="${k.v}" data-p="${pr ? 1 : 0}" x="${(x + 0.5).toFixed(1)}" y="${(y + 0.5).toFixed(1)}" width="${(c - 1).toFixed(1)}" height="${(c - 1).toFixed(1)}" rx="${c > 12 ? 3 : 1.5}" style="fill:${pr ? "var(--ok)" : "transparent"};opacity:${pr ? (dg ? 1 : 0.55) : 1};stroke:${dg ? "var(--warn)" : "var(--line)"};stroke-width:${dg ? 1.3 : 0.5}"/>` + (N <= 13 ? T(x + c / 2, y + c / 2 + 3.5, k.v, { f: 8.5, c: pr ? "var(--bg)" : "var(--ink3)", w: pr ? 700 : 400 }) : ""); });
+      q("[data-v=pal]").innerHTML = svg(560, 8 + N * c, g);
+      const dm = melhor === 1 ? e.d1 : e.d2;
+      q("[data-v=lt]").innerHTML = vis("casas", `${N} × ${N} = ${e.total}`) + vis("primos na espiral", e.primos) + vis("diagonal destacada", `${dm.primos} primos em ${dm.n}`) + vis("a outra diagonal", `${(melhor === 1 ? e.d2 : e.d1).primos} em ${dm.n}`);
+      q("[data-v=st]").innerHTML = `Os números de ${s} a ${s + e.total - 1} foram escritos em espiral a partir do centro; em verde, os primos. Ao longo de uma diagonal, os números seguem um polinômio do 2º grau em relação à distância ao centro: diagonais ricas em primos são polinômios ricos em primos. Na diagonal destacada (contorno amarelo) estão ${dm.vals.slice(0, 6).join(", ")}${dm.vals.length > 6 ? ", …" : ""}: <b>${dm.primos} de ${dm.n}</b> são primos` + (dm.primos === dm.n ? ` (todos nesta janela; não é demonstração de que continue assim, e o tema PRI02 prova que não continua).` : `.`) + ` Experimente o centro 41 e o centro 17.`; };
+    q("[data-v=N]").addEventListener("input", (ev) => poe({ h: ev.target.value })); q("[data-v=s]").addEventListener("input", (ev) => poe({ s: ev.target.value }));
+    SIM.olEspiral._ult = { poe, est }; desenha(); };
+
+  /* nome: "Caderno de conjecturas (fica salvo neste navegador)" · matéria: Matemática · tema: PRI03 */
+  SIM.olCaderno = (el, F) => { const CH = "mat:caderno-primos", EST = ["em teste", "derrubada", "demonstrada"], MAX = 60; let itens = [];
+    const le = () => { try { const v = JSON.parse(localStorage.getItem(CH) || "[]"); return Array.isArray(v) ? v.filter((x) => x && typeof x.t === "string").slice(0, MAX).map((x) => ({ t: x.t.slice(0, 400), s: EST.includes(x.s) ? x.s : EST[0], o: typeof x.o === "string" ? x.o.slice(0, 400) : "" })) : []; } catch (e) { return []; } };
+    const grava = () => { try { localStorage.setItem(CH, JSON.stringify(itens)); return true; } catch (e) { return false; } };
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts" style="align-items:center"><input type="text" data-v="nova" maxlength="400" placeholder="Escreva a conjectura, com o para todo ou o para infinitos" spellcheck="false" autocomplete="off" style="${ESTILO_CAMPO}"><button class="bt peq" data-v="add">anotar</button></div></div></div><div data-v="lista" style="padding:4px 14px 8px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => ({ itens: itens.map((x) => ({ ...x })), n: itens.length, cont: EST.map((s) => itens.filter((x) => x.s === s).length), chave: CH });
+    const COR = { "em teste": "var(--warn)", derrubada: "var(--bad)", demonstrada: "var(--ok)" };
+    const desenha = () => { const L = q("[data-v=lista]"); L.textContent = "";
+      if (!itens.length) { const p = document.createElement("p"); p.style.color = "var(--ink2)"; p.textContent = "O caderno está vazio. Anote a primeira conjectura no campo acima."; L.appendChild(p); }
+      itens.forEach((it, i) => { const d = document.createElement("div"); d.dataset.item = String(i); d.style.cssText = "border:1px solid var(--line);border-left:4px solid " + COR[it.s] + ";border-radius:8px;padding:8px 10px;margin:6px 0";
+        const t = document.createElement("div"); t.style.fontWeight = "600"; t.textContent = (i + 1) + ". " + it.t; d.appendChild(t);
+        const ob = document.createElement("input"); ob.type = "text"; ob.maxLength = 400; ob.value = it.o; ob.placeholder = "observação: contraexemplo, até onde testei, ideia de demonstração…"; ob.dataset.obs = String(i); ob.spellcheck = false; ob.style.cssText = ESTILO_CAMPO + ";width:100%;max-width:100%;margin:6px 0;font-size:.92em"; ob.addEventListener("change", () => { itens[i].o = ob.value.slice(0, 400); grava(); }); d.appendChild(ob);
+        const b = document.createElement("div"); b.className = "bts";
+        EST.forEach((s) => { const bt = document.createElement("button"); bt.className = "bt peq"; bt.textContent = s; bt.dataset.est = s; bt.setAttribute("aria-pressed", String(it.s === s)); bt.addEventListener("click", () => { itens[i].s = s; grava(); desenha(); }); b.appendChild(bt); });
+        const ap = document.createElement("button"); ap.className = "bt peq"; ap.textContent = "apagar"; ap.dataset.apaga = String(i); ap.addEventListener("click", () => { if (ap.dataset.certeza) { itens.splice(i, 1); grava(); desenha(); } else { ap.dataset.certeza = "1"; ap.textContent = "apagar mesmo?"; } }); b.appendChild(ap);
+        d.appendChild(b); L.appendChild(d); });
+      const c = est().cont;
+      q("[data-v=lt]").innerHTML = vis("anotações", itens.length) + vis("em teste", c[0]) + vis("derrubadas", c[1]) + vis("demonstradas", c[2]);
+      q("[data-v=st]").textContent = `As anotações ficam guardadas só neste navegador (entram no exportar e importar do site, junto com o progresso). Limite: ${MAX} anotações. "Demonstrada" quer dizer que você tem a demonstração escrita, não que os testes passaram.`; };
+    const poe = (o) => { if (o.limpa) itens = []; if (o.add) { const t = String(o.add).trim().slice(0, 400); if (t && itens.length < MAX) itens.push({ t, s: EST.includes(o.s) ? o.s : EST[0], o: "" }); } grava(); desenha(); };
+    const add = () => { const c = q("[data-v=nova]"); if (c.value.trim()) { poe({ add: c.value }); c.value = ""; } }; q("[data-v=add]").addEventListener("click", add); q("[data-v=nova]").addEventListener("keydown", (ev) => { if (ev.key === "Enter") add(); });
+    itens = le(); SIM.olCaderno._ult = { poe, est, recarrega: () => { itens = le(); desenha(); } }; desenha(); };
 })();

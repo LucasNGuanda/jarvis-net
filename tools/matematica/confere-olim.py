@@ -2305,6 +2305,64 @@ def PRI02():
     assert len(str(factorial(30))) == 33 and 7 // 4 == 6 // 4 and 25 // 5 - 24 // 5 == 1 and 121 // 6 == 20 == 120 // 6
     return r
 
+def PRI03():
+    """Menores contraexemplos por busca; identidades com inteiros grandes; a afirmação do chefão testada em massa."""
+    from math import factorial
+    def primo(n):
+        if n < 2: return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0: return False
+            d += 1
+        return True
+    falha = lambda f, a=0: next(n for n in range(a, 10 ** 4) if not primo(f(n)))
+    r = {}
+    r[1] = falha(lambda n: n * n + n + 11); assert [n * n + n + 11 for n in range(11)] == [11, 13, 17, 23, 31, 41, 53, 67, 83, 101, 121]
+    r[2] = falha(lambda n: 6 * n - 1, 1); assert 6 * 6 - 1 == 35
+    r[3] = falha(lambda n: 6 * n + 1, 1); assert 6 * 4 + 1 == 25
+    r[4] = falha(lambda n: 2 ** n + 3, 1); assert [2 ** n + 3 for n in range(1, 6)] == [5, 7, 11, 19, 35]
+    # P5: A, B, C, E só dão primo em casos isolados (n até 300); D dá muitos
+    assert [n for n in range(300) if primo(n * n + n + 2)] == [0] and [n for n in range(300) if primo(9 * n + 6)] == [] and [n for n in range(300) if primo(n ** 3 - n + 3)] == [0, 1]
+    assert [n for n in range(1, 300) if primo(n ** 4 + 4)] == [1] and sum(1 for n in range(300) if primo(4 * n + 3)) > 80
+    assert all((n ** 3 - n) % 3 == 0 and n ** 3 - n == (n - 1) * n * (n + 1) for n in range(-20, 50)); r[5] = ("conceito", "D")
+    assert all(n ** 4 + 4 == (n * n + 2 * n + 2) * (n * n - 2 * n + 2) and n * n - 2 * n + 2 == (n - 1) ** 2 + 1 for n in range(-50, 200)); r[6] = 1 ** 4 + 4
+    assert 5 ** 4 + 4 == 629 == 17 * 37 and 3 ** 4 + 4 == 85 == 17 * 5
+    g = lambda n: n * n - 79 * n + 1601
+    assert all(primo(g(n)) for n in range(80)) and all(g(n) == g(79 - n) for n in range(80)) and all(g(n) == (n - 40) ** 2 + (n - 40) + 41 for n in range(-10, 200)) and g(80) == 1681 and g(0) == 1601 and g(40) == 41
+    r[7] = len({g(n) for n in range(80)})
+    r[8] = falha(lambda n: factorial(n) + 1, 1); assert factorial(4) + 1 == 25
+    r[9] = next(p for p in range(2, 100) if primo(p) and not primo(2 * p + 1))
+    r[10] = ("conceito", "A")
+    h = lambda n: n * n + n + 7
+    assert [h(n) for n in range(8)] == [7, 9, 13, 19, 27, 37, 49, 63] and [h(n) for n in (4, 7, 10)] == [27, 63, 117]
+    m3 = [n for n in range(100) if h(n) % 3 == 0]; assert m3 == list(range(1, 100, 3)); r[11] = len(m3)
+    p13 = [p for p in range(101, 121) if primo(p)]; assert p13 == [101, 103, 107, 109, 113] and 111 == 3 * 37 and 117 == 9 * 13 and 119 == 7 * 17
+    assert all(any(primo(k) for k in range(n * n + 1, (n + 1) ** 2)) for n in range(1, 2001)); r[13] = len(p13)
+    # P14 em massa e P15 por busca
+    fila = lambda c: next(n for n in range(10 ** 4) if not primo(n * n + n + c))
+    assert all((c - 1) ** 2 + (c - 1) + c == c * c and fila(c) <= c - 1 for c in range(2, 300))
+    maxs = [c for c in range(2, 61) if fila(c) == c - 1]; assert maxs == [2, 3, 5, 11, 17, 41] and fila(7) == 1 and fila(13) == 1 and fila(19) == 1; r[15] = len(maxs)
+    # P16: identidade e fatores maiores que um
+    for n in range(2, 60):
+        v = 4 ** n + n ** 4
+        if n % 2 == 0: assert v % 2 == 0 and v > 2
+        else:
+            b = 2 ** ((n - 1) // 2); A = n * n + 2 * n * b + 2 * b * b; B = n * n - 2 * n * b + 2 * b * b
+            assert A * B == v and B == (n - b) ** 2 + b * b and B > 1 and A > 1
+    assert 4 + 1 == 5
+    # exemplos: 2^n + 3
+    assert all((2 ** n + 3) % 5 == 0 for n in range(1, 200, 4)) and all((2 ** n + 3) % 7 == 0 for n in range(2, 200, 3)) and 2 ** 9 + 3 == 515 == 5 * 103 and [pow(2, k, 5) for k in range(1, 5)] == [2, 4, 3, 1]
+    # chefão: n primos em PA com primeiro termo > n ⇒ razão múltipla de todo primo ≤ n
+    assert [5 + 6 * k for k in range(5)] == [5, 11, 17, 23, 29] and all(primo(5 + 6 * k) for k in range(5)) and all(primo(7 + 30 * k) for k in range(6)) and not primo(7 + 180)
+    for a in range(2, 150):
+        for d in range(1, 150):
+            n = 0
+            while primo(a + n * d): n += 1
+            for m in range(2, n + 1):       # qualquer começo de comprimento m também é uma PA de m primos
+                if a > m: assert all(d % q == 0 for q in range(2, m + 1) if primo(q)), (a, d, m)
+    assert all((a + a * d) == a * (1 + d) for a in range(2, 30) for d in range(1, 30))
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
