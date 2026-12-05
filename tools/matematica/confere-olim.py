@@ -2228,6 +2228,83 @@ def PRI01():
     assert 4.3 < log2(log2(10 ** 6)) < 4.4
     return r
 
+def PRI02():
+    """Valores, primalidade e fatorações por divisão por tentativa; identidades conferidas com inteiros grandes; as demonstrações testadas em massa."""
+    from math import factorial, gcd
+    def primo(n):
+        if n < 2: return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0: return False
+            d += 1
+        return True
+    def fat(n):
+        f = []; d = 2
+        while d * d <= n:
+            while n % d == 0: f.append(d); n //= d
+            d += 1
+        if n > 1: f.append(n)
+        return f
+    r = {}
+    f = lambda n: n * n + n + 41
+    assert all(primo(f(n)) for n in range(40)) and f(39) == 1601 and f(40) == 41 ** 2 == 1681 and fat(f(41)) == [41, 43] and fat(f(44)) == [43, 47] and f(82) == 6847 == 41 * 167
+    r[1] = min(n for n in range(200) if not primo(f(n)))
+    g = lambda n: n * n - n + 41
+    assert all(primo(g(n)) for n in range(1, 41)) and all(g(n) == f(n - 1) for n in range(1, 60)); r[2] = int(round(g(41) ** 0.5)); assert r[2] ** 2 == g(41)
+    h = lambda n: n * n + n + 17
+    assert [h(n) for n in range(16)] == [17, 19, 23, 29, 37, 47, 59, 73, 89, 107, 127, 149, 173, 199, 227, 257] and all(primo(h(n)) for n in range(16))
+    assert h(16) == 289 == 17 ** 2 and h(17) == 323 == 17 * 19 and h(20) == 437 == 19 * 23
+    r[3] = min(n for n in range(200) if not primo(h(n)))
+    # P4: 2^n − 1 primo ⇒ n primo (n até 40); contraexemplos das outras
+    assert all(primo(n) for n in range(2, 41) if primo(2 ** n - 1)) and primo(2 ** 2 - 1); r[4] = ("conceito", "C")
+    assert [n for n in range(2, 32) if primo(2 ** n - 1)] == [2, 3, 5, 7, 13, 17, 19, 31]
+    r[5] = min(n for n in range(2, 40) if primo(n) and not primo(2 ** n - 1))
+    assert 2 ** 11 - 1 == 2047 and fat(2047) == [23, 89] and 45 ** 2 == 2025; r[6] = fat(2047)[0]
+    assert fat(2 ** 15 - 1) == [7, 31, 151] and 32767 // 217 == 151 and 2 ** 6 - 1 == 63 == 3 * 21 and 2 ** 6 + 1 == 65 == 5 * 13 and 2 ** 12 + 1 == 4097 == 17 * 241 and 2 ** 9 - 1 == 511 == 7 * 73
+    F_ = [2 ** (2 ** n) + 1 for n in range(12)]
+    assert F_[:5] == [3, 5, 17, 257, 65537] and all(primo(x) for x in F_[:5]) and F_[5] == 4294967297 == 641 * 6700417 and primo(641) and primo(6700417)
+    assert 641 == 5 * 2 ** 7 + 1 == 5 ** 4 + 2 ** 4 and pow(2, 32, 641) == 640
+    prod = 1
+    for n in range(11):
+        prod *= F_[n]; assert prod + 2 == F_[n + 1]
+        assert all(gcd(F_[n], F_[k]) == 1 for k in range(n))
+    r[7] = F_[0] * F_[1] * F_[2] * F_[3] + 2; assert 3 * 5 * 17 * 257 == 65535
+    ms = [m for m in range(1, 21) if primo(2 ** m + 1)]; assert ms == [1, 2, 4, 8, 16]; r[8] = len(ms)
+    # P12 em massa: fator ímpar q > 1 em m = kq ⇒ 2^k + 1 divide 2^m + 1
+    for m in range(1, 80):
+        for q in range(3, m + 1, 2):
+            if m % q == 0: assert (2 ** m + 1) % (2 ** (m // q) + 1) == 0
+    PR = [p for p in range(2, 60) if primo(p)]; pp = 1; menos = []
+    for p in PR[:7]: pp *= p; menos.append(pp - 1)
+    assert menos[:4] == [1, 5, 29, 209] and fat(209) == [11, 19]; r[9] = min(k for k in range(2, 8) if not primo(menos[k - 1]))
+    mais = []; pp = 1
+    for p in PR[:6]: pp *= p; mais.append(pp + 1)
+    assert mais == [3, 7, 31, 211, 2311, 30031] and all(primo(x) for x in mais[:5]) and fat(30031) == [59, 509]
+    # P10: f(n) = n + 4 derruba as outras; a certa vale para polinômios sorteados com f(3) = 7
+    import random
+    rnd = random.Random(11)
+    for _ in range(300):
+        cs = [rnd.randint(-9, 9) for _ in range(rnd.randint(1, 5))]; pol = lambda x: sum(c * x ** i for i, c in enumerate(cs)) ; aj = 7 - pol(3)
+        assert (pol(10) + aj) % 7 == 0
+    assert [n + 4 for n in (7, 4, 21, 0)] == [11, 8, 25, 4]; r[10] = ("conceito", "E")
+    m41 = [n for n in range(101) if f(n) % 41 == 0]; assert m41 == [0, 40, 41, 81, 82] and [primo(f(n)) for n in m41] == [True, False, False, False, False]; r[11] = len(m41)
+    r[13] = F_[10] % F_[3]; assert pow(2, 1024, 257) == 1 and 1024 == 8 * 128
+    # P14 em massa
+    for a in range(2, 30):
+        for n in range(2, 14):
+            if primo(a ** n - 1) if a ** n - 1 < 10 ** 9 else False: assert a == 2 and primo(n)
+    l15 = [n for n in range(1, 21) if primo(n * n + 1)]; assert l15 == [1, 2, 4, 6, 10, 14, 16, 20] and [n * n + 1 for n in (8, 12, 18)] == [65, 145, 325]; r[15] = len(l15)
+    # nenhum polinômio dá só primos: f(kp) múltiplo de p = f(0), em polinômios sorteados
+    for _ in range(200):
+        cs = [rnd.randint(-6, 6) for _ in range(rnd.randint(2, 5))]; p0 = cs[0]
+        if p0 > 1 and primo(p0): assert all(sum(c * (k * p0) ** i for i, c in enumerate(cs)) % p0 == 0 for k in range(6))
+    # chefão
+    c = lambda j: (factorial(j - 1) + 1) // j - factorial(j - 1) // j
+    assert all(c(j) == (1 if primo(j) else 0) for j in range(2, 201))
+    assert all(sum(c(j) for j in range(2, n + 1)) == sum(1 for k in range(2, n + 1) if primo(k)) for n in range(2, 120))
+    assert len(str(factorial(30))) == 33 and 7 // 4 == 6 // 4 and 25 // 5 - 24 // 5 == 1 and 121 // 6 == 20 == 120 // 6
+    return r
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():

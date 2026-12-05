@@ -1,0 +1,35 @@
+// PRI02: valores, primalidade e fatorações dos dois laboratórios refeitos por divisão por tentativa escrita aqui (e com BigInt nas potências de 2).
+module.exports = async (p, ok) => {
+  const r = await p.evaluate(() => { const primo = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    const u = SIM.olCacaPrimos._ult, ruins = []; let n = 0;
+    for (let b = -9; b <= 9; b++) for (let c = 1; c <= 60; c++) { u.poe({ b, c }); const s = u.est(); n++; const vals = [], eh = []; for (let k = 0; k < 60; k++) { vals.push(k * k + b * k + c); eh.push(primo(vals[k])); }
+      const i = eh.indexOf(false);
+      if (s.vals.join() !== vals.join() || s.ehP.join() !== eh.join() || s.primos !== eh.filter(Boolean).length || s.fila !== (i < 0 ? 60 : i) || (i >= 0 && (s.falha.n !== i || s.falha.v !== vals[i] || (vals[i] > 1 && s.falha.fat.reduce((a, x) => a * x, 1) !== vals[i]) || s.falha.fat.some((x) => !primo(x))))) ruins.push(`${b},${c}`);
+      if (/1n|\+ −|n² \+ 0/.test(s.txt)) ruins.push(`texto ${s.txt}`); }
+    u.poe({ b: 1, c: 41 }); const e = u.est(), verdes = document.querySelectorAll('#lab-caca rect[data-p="1"]').length, lt = document.querySelector('#lab-caca .leitor').textContent, st = document.querySelector('#lab-caca .status').textContent, ap = [...document.querySelectorAll('#lab-caca [data-b]')].map((x) => x.getAttribute('aria-pressed')).join();
+    const cl = (i) => document.querySelector(`#lab-caca [data-b="${i}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })); cl(1); const e17 = u.est(); cl(3); const e1 = u.est(), lt1 = document.querySelector('#lab-caca .leitor').textContent; cl(4); const em = u.est();
+    u.poe({ b: 1, c: 2 }); const par = u.est(), stP = document.querySelector('#lab-caca .status').textContent;
+    const sb = document.querySelector('#lab-caca [data-v=b]'); sb.value = '-3'; sb.dispatchEvent(new Event('input', { bubbles: true })); const d = u.est(); u.poe({ b: 1, c: 41 });
+    return { ruins, n, e: [e.txt, e.primos, e.fila, e.falha.n, e.falha.v, e.falha.fat.join('·')], verdes, lt, st, ap, e17: [e17.txt, e17.fila, e17.falha.v], e1: [e1.txt, e1.fila, e1.primos], lt1, em: [em.txt, em.fila, em.falha.n], par: [par.primos, par.fila], stP, d: [d.b, d.txt] }; });
+  // conferido em Python: n² + n + 41 acerta 40 seguidos e falha em 40 (1681 = 41²); entre os 60 primeiros valores há 60 − 9 = 51 primos? (compostos de 0 a 59: 40, 41, 44, 49, 56) → 55 primos
+  ok(r.ruins.length === 0 && r.n === 1140 && r.e.join('|') === 'n² + n + 41|55|40|40|1681|41·41' && r.verdes === 55 && /n = 40: 1681 = 41²/.test(r.lt) && /40 primeiros valores são primos/.test(r.st) && r.ap === 'true,false,false,false,false' && r.e17.join('|') === 'n² + n + 17|16|289' && r.e1[0] === 'n² + 1' && r.e1[1] === 0 && /n = 0: 1 \(não é primo\)/.test(r.lt1) && r.em.join('|') === 'n² − n + 41|41|41' && r.par.join() === '1,1' && /todo valor é par/.test(r.stP) && r.d.join('|') === '-3|n² − 3n + 2',
+    `laboratório dos polinômios: nas ${r.n} combinações de b e c, os 60 valores, quais são primos, a fila inicial e a primeira falha (com a fatoração) batem com a divisão por tentativa feita à parte; n² + n + 41 mostra 40 primos seguidos e a falha 1681 = 41²; os botões de exemplo e os controles funcionam; o polinômio é escrito sem "1n" e sem "+ −"` + (r.ruins.length ? ' → ' + r.ruins.slice(0, 5).join('; ') : ''));
+  const t = await p.evaluate(() => { const u = SIM.olPotDois._ult, ruins = []; let n = 0; const primoB = (N) => { if (N < 2n) return false; for (let d = 2n; d * d <= N; d++) if (N % d === 0n) return false; return true; };
+    const listas = { '-1': [], '1': [] };
+    for (const s of [-1, 1]) for (let k = 1; k <= 40; k++) { u.poe({ n: k, s }); const e = u.est(); n++; const N = (1n << BigInt(k)) + BigInt(s);
+      // à parte, com inteiros grandes: o valor, o produto dos fatores e cada fator primo
+      const prod = e.fat.reduce((a, x) => a * BigInt(x), 1n);
+      if (BigInt(e.v) !== N || (N > 1n && prod !== N) || e.fat.some((x) => x > 1e7 ? false : !primoB(BigInt(x))) || e.primo !== (e.fat.length === 1)) ruins.push(`${k},${s}`);
+      if (k <= 34 && e.primo !== primoB(N)) ruins.push(`primo ${k},${s}`);
+      if (e.primo) listas[s].push(k); }
+    u.poe({ n: 11, s: -1 }); const e = u.est(), pal = document.querySelector('#lab-pot .palco').textContent, st = document.querySelector('#lab-pot .status').textContent, verdes = document.querySelectorAll('#lab-pot rect[data-p="1"]').length;
+    u.poe({ n: 12 }); const st12 = document.querySelector('#lab-pot .status').textContent; u.poe({ n: 13 }); const st13 = document.querySelector('#lab-pot .status').textContent;
+    document.querySelector('#lab-pot [data-s="1"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); u.poe({ n: 32 }); const e32 = u.est(), pal32 = document.querySelector('#lab-pot .palco').textContent, st32 = document.querySelector('#lab-pot .status').textContent, ap = [...document.querySelectorAll('#lab-pot [data-s]')].map((x) => x.getAttribute('aria-pressed')).join();
+    u.poe({ n: 12 }); const st12m = document.querySelector('#lab-pot .status').textContent, e12 = u.est();
+    document.querySelector('#lab-pot rect[data-k="16"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); const e16 = u.est();
+    const sn = document.querySelector('#lab-pot [data-v=n]'); sn.value = '7'; sn.dispatchEvent(new Event('input', { bubbles: true })); const d = u.est(); u.poe({ n: 11, s: -1 });
+    return { ruins, n, listas, e: [e.v, e.fat.join('·'), e.primo, e.nPrimo], pal, st, verdes, st12, st13, e32: [e32.v, e32.fat.join('·'), e32.nPot2], pal32, st32, ap, st12m, e12: e12.fat.join('·'), e16: [e16.n, e16.v, e16.primo], d: [d.n, d.s, d.v] }; });
+  // conferido em Python e aqui com inteiros grandes: 2ⁿ − 1 primo (n até 40): 2, 3, 5, 7, 13, 17, 19, 31; 2ⁿ + 1 primo: 1, 2, 4, 8, 16
+  ok(t.ruins.length === 0 && t.n === 80 && t.listas['-1'].join() === '2,3,5,7,13,17,19,31' && t.listas['1'].join() === '1,2,4,8,16' && t.e.join('|') === '2047|23·89|false|true' && /2¹¹ − 1 = 2\.047/.test(t.pal) && /= 23 · 89/.test(t.pal) && /necessária, não suficiente/.test(t.st) && t.verdes === 8 && /2² − 1 = 3 e 2³ − 1 = 7/.test(t.st12) && /primo de Mersenne/.test(t.st13) && t.e32.join('|') === '4294967297|641·6700417|true' && /641 · 6\.700\.417/.test(t.pal32) && /necessária, não suficiente/.test(t.st32) && t.ap === 'false,true' && /fator ímpar/.test(t.st12m) && t.e12 === '17·241' && t.e16.join() === '16,65537,true' && t.d.join() === '7,1,129',
+    `laboratório das potências de 2: nos ${t.n} casos (n de 1 a 40, menos um e mais um), o valor e a fatoração batem com a conta feita à parte com inteiros grandes; os expoentes que dão primo são 2, 3, 5, 7, 13, 17, 19, 31 (menos um) e 1, 2, 4, 8, 16 (mais um); 2¹¹ − 1 = 23 · 89 e 2³² + 1 = 641 · 6.700.417 aparecem com o aviso de que a condição não basta; botões, faixa clicável e controle funcionam` + (t.ruins.length ? ' → ' + t.ruins.slice(0, 5).join('; ') : ''));
+};

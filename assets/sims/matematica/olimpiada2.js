@@ -749,4 +749,49 @@
       q("[data-v=st]").innerHTML = `Até ${milhar(X)} há <b>${e.pi}</b> primos; a conta x / ln x dá ${dec(e.aprox, 1)}. O teorema dos números primos (enunciado no texto, não demonstrado aqui) diz que a razão entre as duas tende a 1; nesta faixa ela ainda está em ${dec(e.razao, 3)}: a aproximação é lenta. À direita: nas classes de resto <b>sem fator comum</b> com ${m} (${e.coprimos.join(", ")}) os primos se repartem quase por igual; nas outras cabem, ao todo, só ${e.foraCop} ${e.foraCop === 1 ? "primo" : "primos"} (os que dividem ${m}).`; };
     q("[data-v=c]").addEventListener("input", (ev) => poe({ c: ev.target.value })); q("[data-v=m]").addEventListener("input", (ev) => poe({ m: ev.target.value }));
     SIM.olContaPrimos._ult = { poe, est }; desenha(); };
+
+  /* ---------- PRI02: fórmulas clássicas ---------- */
+  // n² + bn + c: valores de n = 0 a K − 1, quantos são primos, a fila inicial de primos e a primeira falha
+  O.polTxt2 = (b, c) => "n²" + (b === 0 ? "" : (b < 0 ? " − " : " + ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "n") + (c === 0 ? "" : (c < 0 ? " − " : " + ") + Math.abs(c));
+  O.polPrimos = (b, c, K) => { const vals = [], ehP = []; for (let n = 0; n < K; n++) { const v = n * n + b * n + c; vals.push(v); ehP.push(O.primo(v)); } const i = ehP.indexOf(false); return { vals, ehP, primos: ehP.filter(Boolean).length, fila: i < 0 ? K : i, falha: i < 0 ? null : { n: i, v: vals[i], fat: vals[i] > 1 ? O.fatora(vals[i]) : [] } }; };
+  O.potDois = (n, s) => { const v = Math.pow(2, n) + s, fat = v > 1 ? O.fatora(v) : []; return { n, s, v, fat, primo: fat.length === 1 }; };
+  const fatTxt = (f) => { const m = []; f.forEach((p) => { const u = m[m.length - 1]; if (u && u[0] === p) u[1]++; else m.push([p, 1]); }); return m.map(([p, e]) => milhar(p) + (e > 1 ? sup(e) : "")).join(" · "); };
+  const sup = (n) => String(n).split("").map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(+d)).join("");
+  const mn2 = (v) => String(v).replace("-", "−");
+
+  /* nome: "Polinômio caça-primos: n² + bn + c" · matéria: Matemática · tema: PRI02 */
+  SIM.olCacaPrimos = (el, F) => { let b = 1, c = 41; const K = 60, PRE = [["41", 1, 41], ["17", 1, 17], ["11", 1, 11], ["n² + 1", 0, 1], ["n² − n + 41", -1, 41]];
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${PRE.map(([r, pb, pc], i) => `<button class="bt peq" data-b="${i}" aria-pressed="false">${i < 3 ? "n² + n + " + r : r}</button>`).join("")}</div><div class="bts">${sl("b", "b", -9, 9, b, 150)}${sl("c", "c", 1, 60, c, 190)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (s) => el.querySelector(s);
+    const est = () => { const r = O.polPrimos(b, c, K); return { b, c, K, txt: O.polTxt2(b, c), ...r }; };
+    const poe = (o) => { if (o.b != null) b = Math.max(-9, Math.min(9, Math.round(+o.b))); if (o.c != null) c = Math.max(1, Math.min(60, Math.round(+o.c))); desenha(); };
+    const desenha = () => { const e = est(); q("[data-v=b]").value = String(b); q("[data-r=b]").textContent = mn2(b); q("[data-v=c]").value = String(c); q("[data-r=c]").textContent = c;
+      el.querySelectorAll("[data-b]").forEach((bt) => { const [, pb, pc] = PRE[+bt.dataset.b]; bt.setAttribute("aria-pressed", String(pb === b && pc === c)); });
+      const col = 10, w = 54, h = 30, x0 = 10; let g = "";
+      e.vals.forEach((v, n) => { const i = Math.floor(n / col), j = n % col, x = x0 + j * w, y = 4 + i * h, pr = e.ehP[n], prim = e.falha && n === e.falha.n;
+        g += `<rect data-n="${n}" data-p="${pr ? 1 : 0}" x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" rx="5" style="fill:${pr ? "var(--card2)" : "transparent"};stroke:${prim ? "var(--bad)" : pr ? "var(--ok)" : "var(--line)"};stroke-width:${prim ? 2.2 : pr ? 1.4 : 1}"/>` + T(x + 5, y + 11, n, { f: 8, c: "var(--ink3)", a: "start" }) + T(x + w / 2, y + 22, mn2(v), { f: 11.5, c: pr ? "var(--ok)" : prim ? "var(--bad)" : "var(--ink2)", w: pr ? 700 : 400 }); });
+      q("[data-v=pal]").innerHTML = svg(560, 8 + (K / col) * h, g);
+      const f = e.falha, oque = !f ? "" : f.v <= 1 ? `${mn2(f.v)} (não é primo)` : `${f.v} = ${fatTxt(f.fat)}`;
+      q("[data-v=lt]").innerHTML = vis("polinômio", e.txt) + vis("primos entre os 60 valores", e.primos) + vis("fila inicial de primos", e.fila) + vis("primeira falha", f ? `n = ${f.n}: ${oque}` : "nenhuma até 59");
+      const sempreP = [0, 1, 2, 3].every((n) => (n * n + b * n + c) % 2 === 0);
+      q("[data-v=st]").innerHTML = `Cada casa mostra n (pequeno) e o valor de ${e.txt}; em verde, os valores primos. ` + (f ? `Os ${e.fila === 0 ? "valores já começam falhando" : e.fila + " primeiros valores são primos"}${e.fila === 0 ? "" : ", e a fila quebra"} em n = ${f.n}. ` : `Nenhuma falha até n = 59, mas isso não prova nada sobre os seguintes. `) + (sempreP ? `Aqui todo valor é par (b ímpar e c par dão sempre n² + bn par): depois do 2 não sobra primo. ` : "") + `Nenhum polinômio desses escapa: quando o valor em n = 0 é c, o valor em n = c é c² + bc + c, múltiplo de c (demonstração geral no texto).`; };
+    el.querySelectorAll("[data-b]").forEach((bt) => bt.addEventListener("click", () => { const [, pb, pc] = PRE[+bt.dataset.b]; poe({ b: pb, c: pc }); }));
+    q("[data-v=b]").addEventListener("input", (ev) => poe({ b: ev.target.value })); q("[data-v=c]").addEventListener("input", (ev) => poe({ c: ev.target.value }));
+    SIM.olCacaPrimos._ult = { poe, est }; desenha(); };
+
+  /* nome: "2ⁿ − 1 e 2ⁿ + 1: quando dá primo?" · matéria: Matemática · tema: PRI02 */
+  SIM.olPotDois = (el, F) => { let n = 11, s = -1; const NM = 40;
+    el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts"><button class="bt peq" data-s="-1" aria-pressed="true">2ⁿ − 1</button><button class="bt peq" data-s="1" aria-pressed="false">2ⁿ + 1</button>${sl("n", "n", 1, NM, n, 230)}</div></div></div><div class="palco" data-v="pal" style="padding:6px 0"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
+    const q = (x) => el.querySelector(x);
+    const est = () => { const r = O.potDois(n, s), lista = []; for (let k = 1; k <= NM; k++) if (O.potDois(k, s).primo) lista.push(k); const fn = O.fatora(n), pot2 = (n & (n - 1)) === 0; return { ...r, lista, nPrimo: O.primo(n), nPot2: pot2, fn }; };
+    const poe = (o) => { if (o.n != null) n = Math.max(1, Math.min(NM, Math.round(+o.n))); if (o.s != null) s = +o.s < 0 ? -1 : 1; desenha(); };
+    const desenha = () => { const e = est(), sg = s < 0 ? "−" : "+"; q("[data-v=n]").value = String(n); q("[data-r=n]").textContent = n; el.querySelectorAll("[data-s]").forEach((bt) => bt.setAttribute("aria-pressed", String(+bt.dataset.s === s)));
+      const w = 13.4, x0 = 12; let g = T(280, 16, `expoentes n de 1 a ${NM}: em verde, os que dão 2ⁿ ${sg} 1 primo`, { f: 11, c: "var(--ink2)" });
+      for (let k = 1; k <= NM; k++) { const pr = e.lista.includes(k), at = k === n, x = x0 + (k - 1) * w; g += `<rect data-k="${k}" data-p="${pr ? 1 : 0}" x="${(x + 1).toFixed(1)}" y="26" width="${(w - 2).toFixed(1)}" height="22" rx="3" style="cursor:pointer;fill:${pr ? "var(--card2)" : "transparent"};stroke:${at ? "var(--warn)" : pr ? "var(--ok)" : "var(--line)"};stroke-width:${at ? 2.2 : 1}"/>` + T(x + w / 2, 41, k, { f: 8.5, c: pr ? "var(--ok)" : "var(--ink2)", w: pr ? 700 : 400 }); }
+      g += T(280, 78, `2${sup(n)} ${sg} 1 = ${milhar(e.v)}`, { f: 16, c: "var(--ink)", w: 700 }) + T(280, 102, e.v <= 1 ? "o número um não é primo nem composto" : e.primo ? "primo" : "= " + fatTxt(e.fat), { f: 14, c: e.primo ? "var(--ok)" : "var(--ink2)" });
+      q("[data-v=pal]").innerHTML = svg(560, 114, g); q("[data-v=pal]").querySelectorAll("[data-k]").forEach((r) => r.addEventListener("click", () => poe({ n: +r.dataset.k })));
+      q("[data-v=lt]").innerHTML = vis("n", n + (e.nPrimo ? " (primo)" : n === 1 ? "" : " = " + fatTxt(e.fn))) + vis(`2ⁿ ${sg} 1`, milhar(e.v)) + vis("é primo?", e.primo ? "sim" : "não") + vis(`expoentes até ${NM} que dão primo`, e.lista.join(", "));
+      q("[data-v=st]").innerHTML = s < 0 ? (e.nPrimo ? (e.primo ? `n = ${n} é primo e 2ⁿ − 1 também: é um primo de Mersenne.` : `n = ${n} é primo, mas 2ⁿ − 1 <b>não</b> é: a condição "n primo" é necessária, não suficiente.`) : n === 1 ? `Com n = 1 o valor é 1, que não é primo.` : `n = ${n} é composto, então 2ⁿ − 1 é composto: se d divide n, 2ᵈ − 1 divide 2ⁿ − 1. Veja os fatores ${O.fatora(n).filter((p, i, a) => a.indexOf(p) === i).map((p) => `2${sup(p)} − 1 = ${Math.pow(2, p) - 1}`).join(" e ")} dentro da fatoração.`) + ` Na faixa de cima, todos os expoentes verdes são primos; nem todo primo é verde.` : (e.nPot2 ? (e.primo ? `n = ${n} é potência de 2 e 2ⁿ + 1 é primo: é um número de Fermat primo.` : `n = ${n} é potência de 2, mas 2ⁿ + 1 <b>não</b> é primo: 2³² + 1 = 641 · 6.700.417. A condição "n potência de 2" é necessária, não suficiente.`) : `n = ${n} tem um fator ímpar maior que um, então 2ⁿ + 1 é composto: se n = k · m com m ímpar, 2ᵏ + 1 divide 2ⁿ + 1.`) + ` Na faixa de cima, os expoentes verdes são 1, 2, 4, 8, 16: potências de 2.`; };
+    el.querySelectorAll("[data-s]").forEach((bt) => bt.addEventListener("click", () => poe({ s: +bt.dataset.s }))); q("[data-v=n]").addEventListener("input", (ev) => poe({ n: ev.target.value }));
+    SIM.olPotDois._ult = { poe, est }; desenha(); };
 })();
