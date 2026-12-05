@@ -2050,6 +2050,105 @@ def FUN02():
         assert e1 == 2 * x * Fv + 2 * Fv / x ** 3 - c * x * x - c / x ** 2 + 2 * c and e2 == 2 * x * Fv + 4 * Fv / x + 2 * Fv / x ** 3 - c * x * x - 2 * c - c / x ** 2
     return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
 
+def FUN03():
+    """Enumeração de todas as funções em conjuntos pequenos; cadeias seguidas passo a passo; buscas em grades de coeficientes."""
+    from fractions import Fraction as Fr
+    from itertools import product
+    import random
+    rnd = random.Random(5); r = {}
+    qs = [Fr(rnd.randint(-30, 30), rnd.randint(1, 9)) for _ in range(30)]
+    def afins(a, b):   # funções afins de coeficientes inteiros numa grade com f(f(x)) = ax + b
+        return [(m, n) for m in range(-6, 7) for n in range(-15, 16) if all(m * (m * x + n) + n == a * x + b for x in range(-5, 6))]
+    # P1: duas afins, só uma crescente
+    ach = afins(4, 9); assert ach == [(-2, -9), (2, 3)]; m, n = [t for t in ach if t[0] > 0][0]; r[1] = m * 5 + n
+    r[2] = ("conceito", "C")
+    # f(f(x)) = x + 1 nos reais tem solução (x + 1/2), injetora e sobrejetora
+    assert all((x + Fr(1, 2)) + Fr(1, 2) == x + 1 for x in qs)
+    # P3
+    sol = [x for x in range(-100, 101) if 2 * x + 1 == x + 7]; assert sol == [6]; r[3] = 6
+    # P4, P11, P15: todas as funções de {1..n} nele mesmo
+    def conta(n, cond):
+        return sum(1 for f in product(range(n), repeat=n) if all(cond(f, x) for x in range(n)))
+    inv = lambda f, x: f[f[x]] == x; idem = lambda f, x: f[f[x]] == f[x]
+    r[4] = conta(4, inv); r[11] = conta(6, inv); r[15] = conta(5, idem)
+    a = [1, 1]
+    for k in range(2, 7): a.append(a[k - 1] + (k - 1) * a[k - 2])
+    assert [conta(k, inv) for k in range(1, 6)] == a[1:6] == [1, 2, 4, 10, 26] and a[6] == r[11] == 1 + 15 + 45 + 15
+    from math import comb
+    assert r[15] == sum(comb(5, k) * k ** (5 - k) for k in range(1, 6)) and conta(2, idem) == 3
+    # em conjunto finito, injetora ⇔ sobrejetora (todas as 3125 funções de 5 elementos)
+    assert all((len(set(f)) == 5) == (set(f) == set(range(5))) for f in product(range(5), repeat=5))
+    # P5: segue a cadeia
+    v = {0: 2}; n = 0
+    while 20 not in v:
+        b = v[n]; v[b] = n + 6; n = b
+    r[5] = v[20]; assert [k for k in sorted(v)] == [0, 2, 6, 8, 12, 14, 18, 20]
+    # uma função inteira com esses dados existe: par 6k → 6k + 2, 6k + 2 → 6k + 6; os outros resíduos emparelhados do mesmo jeito (1 ↔ 3, 4 ↔ 5: +2 e +4; +1 e +5)
+    def f5(n):
+        q, s = divmod(n, 6); return 6 * q + {0: 2, 2: 6, 1: 3, 3: 7, 4: 5, 5: 10}[s]
+    assert all(f5(f5(n)) == n + 6 for n in range(-60, 61)) and f5(0) == 2 and f5(20) == 24
+    # P6
+    r[6] = [x for x in range(-50, 51) if 3 * x - 8 == x][0]
+    r[7] = ("conceito", "D")
+    # P8: entre as funções estritamente crescentes de {1..7} em {1..9}, a única com f(f(n)) = n (onde definido) é a identidade
+    cres = [f for f in product(range(1, 10), repeat=7) if all(f[i] < f[i + 1] for i in range(6))]
+    bo = [f for f in cres if all(f[i] <= 7 and f[f[i] - 1] == i + 1 for i in range(7))]; assert bo == [tuple(range(1, 8))]; r[8] = 10
+    # P9
+    f = lambda y: 5 * y - 6; assert all(f(f(x)) == 5 * f(x) - 6 for x in qs) and Fr(3, 2) == 5 * Fr(3, 2) - 6; r[9] = f(4)
+    # P10 e o problema completo da teoria: entre as afins de coeficientes racionais numa grade, só x e −x cumprem f(x + f(y)) = f(x) + y
+    gr = [Fr(a, b) for a in range(-4, 5) for b in (1, 2, 3)]; ach = set()
+    for m in gr:
+        for n in gr:
+            if all(m * (x + m * y + n) + n == m * x + n + y for x in qs[:8] for y in qs[8:16]): ach.add((m, n))
+    assert ach == {(Fr(1), Fr(0)), (Fr(-1), Fr(0))}; r[10] = 8
+    for m in (1, -1): assert all(m * (m * Fr(8)) == 8 for _ in [0])
+    # P12: involuções não crescentes existem (−x, 5 − x, 2/x)
+    assert all(-(-x) == x and 5 - (5 - x) == x for x in qs) and all(2 / (2 / x) == x for x in qs if x != 0)
+    # P13: busca: funções estritamente crescentes em {1..16} com valores até 40, multiplicativas onde o produto cabe, f(2) = 2
+    def busca(N, teto):
+        sols = []
+        def rec(f):
+            n = len(f) + 1
+            if n > N: sols.append(tuple(f)); return
+            lo = f[-1] + 1 if f else 1
+            for val in range(lo, teto + 1):
+                if n == 2 and val != 2: continue
+                okk = True
+                for d in range(2, n):
+                    if n % d == 0 and d * d <= n * n and f[d - 1] * f[n // d - 1] != val: okk = False; break
+                if n == 1 and val != 1: okk = False   # f(1) = f(1)²
+                if okk: f.append(val); rec(f); f.pop()
+        rec([]); return sols
+    s13 = busca(16, 40); assert s13 == [tuple(range(1, 17))]; r[13] = 30
+    # P14: nenhuma f(n) = n + c inteira; e f(n + 1) = f(n) + 1 segue de f∘f∘f
+    assert all(2 * c != 1 for c in range(-50, 51))
+    # P16: entre as afins x·m + k numa grade, só x + 1; e ela cumpre
+    ach = set()
+    for m in gr:
+        for k in gr:
+            if m != 0 and all(m * (m * x + k + y) + k == m * (x + y) + k + 1 for x in qs[:8] for y in qs[8:16]): ach.add((m, k))
+    assert ach == {(Fr(1), Fr(1))}
+    # exemplos
+    assert afins(9, 8) == [(-3, -4), (3, 2)]
+    v = {0: 1}; n = 0
+    while 4 not in v:
+        b = v[n]; v[b] = n + 2; n = b
+    assert (v[3], v[4]) == (4, 5) and all(v[k] == k + 1 for k in v)
+    # teoria: f(f(x)) = m²x + n(m + 1); monótona composta com ela mesma não decresce
+    for _ in range(100):
+        m, n, x = (Fr(rnd.randint(-9, 9), rnd.randint(1, 4)) for _ in range(3)); assert m * (m * x + n) + n == m * m * x + n * (m + 1)
+    for g in (lambda t: -t ** 3, lambda t: 2 * t + 1, lambda t: -t, lambda t: min(t, 3)):
+        ts = sorted(qs); assert all(g(g(ts[i])) <= g(g(ts[i + 1])) for i in range(len(ts) - 1))
+    # chefão: entre as afins de coeficientes racionais numa grade, só x e −x cumprem f(f(x) + f(y)) = x + y
+    ach = set()
+    for m in gr:
+        for n in gr:
+            if all(m * (m * x + n + m * y + n) + n == x + y for x in qs[:8] for y in qs[8:16]): ach.add((m, n))
+    assert ach == {(Fr(1), Fr(0)), (Fr(-1), Fr(0))}
+    for _ in range(100):   # passo (6): k²(x + y) + 2kc + c
+        k, c, x, y = (Fr(rnd.randint(-9, 9), rnd.randint(1, 4)) for _ in range(4)); assert k * (k * x + c + k * y + c) + c == k * k * (x + y) + 2 * k * c + c
+    return {k: (v if isinstance(v, tuple) else round(float(v), 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
