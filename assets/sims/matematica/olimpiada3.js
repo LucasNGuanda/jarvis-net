@@ -86,9 +86,9 @@
       status: (P) => { const e = est(P); return e.ok ? `As três retas vermelhas são os eixos radicais dos círculos tomados dois a dois (a tracejada é a do par 2 e 3). Elas passam pelo mesmo ponto Z, o centro radical: a potência de Z é a mesma nos três círculos.` + (e.tang != null ? ` Z está fora dos três, e as tangentes de Z a eles têm o mesmo comprimento.` : ` Z está dentro dos círculos: a potência é negativa e não há tangente.`) + ` Arraste os centros.` : `Centros alinhados (ou quase): os três eixos são paralelos e não há centro radical. Tire um centro da reta.`; } });
     SIM.olCentroRadical._ult = { poe: (o) => { ks.forEach((k) => { if (o[k]) pa.P[k] = o[k].slice(); }); pa.redesenha(); }, est }; };
   /* ---------- GEO03: inversão ---------- */
-  O.inv = (P, C, k) => { const u = G.sub(P, C), d2 = G.pint(u, u); return d2 < 1e-18 ? null : G.soma(C, G.esc(u, (k * k) / d2)); };
+  O.invPt = (P, C, k) => { const u = G.sub(P, C), d2 = G.pint(u, u); return d2 < 1e-18 ? null : G.soma(C, G.esc(u, (k * k) / d2)); };
   /* imagem da reta AB: ela mesma (se passa pelo centro) ou um círculo pelo centro */
-  O.invReta = (Pa, Pb, C, k) => { const H = G.pe(C, Pa, Pb), u = G.sub(Pb, Pa), n = Math.hypot(u[0], u[1]), dir = [u[0] / n, u[1] / n]; if (G.dist(H, C) < 0.03) return { tipo: "reta", M: C.slice(), dir, mesma: true }; const Hl = O.inv(H, C, k); return { tipo: "circ", C: G.medio(C, Hl), r: G.dist(C, Hl) / 2 }; };
+  O.invReta = (Pa, Pb, C, k) => { const H = G.pe(C, Pa, Pb), u = G.sub(Pb, Pa), n = Math.hypot(u[0], u[1]), dir = [u[0] / n, u[1] / n]; if (G.dist(H, C) < 0.03) return { tipo: "reta", M: C.slice(), dir, mesma: true }; const Hl = O.invPt(H, C, k); return { tipo: "circ", C: G.medio(C, Hl), r: G.dist(C, Hl) / 2 }; };
   /* imagem do círculo (C0, r0): uma reta (se passa pelo centro) ou outro círculo */
   O.invCirc = (C0, r0, C, k) => { const u = G.sub(C0, C), d2 = G.pint(u, u), pot = d2 - r0 * r0; if (Math.abs(Math.sqrt(d2) - r0) < 0.03) { const d = Math.sqrt(d2); return { tipo: "reta", M: G.soma(C, G.esc(u, (k * k) / (2 * d2))), dir: [-u[1] / d, u[0] / d] }; } return { tipo: "circ", C: G.soma(C, G.esc(u, (k * k) / pot)), r: (k * k * r0) / Math.abs(pot), pot }; };
 
@@ -96,7 +96,7 @@
   const longa = (Mm, dir, o) => [G.soma(Mm, G.esc(dir, -16)), G.soma(Mm, G.esc(dir, 16)), o];
   /* nome: "Inversão: retas viram círculos" · matéria: Matemática · tema: GEO03 */
   SIM.olInversao = (el, F) => { const C = [5, 3.5], k = 1.7, st = { modo: "reta" };
-    function est(P) { P = P || pa.P; const Ai = O.inv(P.A, C, k), Bi = O.inv(P.B, C, k), obj = st.modo === "reta" ? { tipo: "reta" } : { tipo: "circ", C: P.A.slice(), r: G.dist(P.A, P.B) }, img = st.modo === "reta" ? O.invReta(P.A, P.B, C, k) : O.invCirc(P.A, obj.r, C, k);
+    function est(P) { P = P || pa.P; const Ai = O.invPt(P.A, C, k), Bi = O.invPt(P.B, C, k), obj = st.modo === "reta" ? { tipo: "reta" } : { tipo: "circ", C: P.A.slice(), r: G.dist(P.A, P.B) }, img = st.modo === "reta" ? O.invReta(P.A, P.B, C, k) : O.invCirc(P.A, obj.r, C, k);
       return { modo: st.modo, A: P.A.slice(), B: P.B.slice(), Ai, Bi, obj, img, C, k, OA: G.dist(P.A, C), OB: G.dist(P.B, C), OAi: G.dist(Ai, C), OBi: G.dist(Bi, C) }; }
     const longe = (pos) => (G.dist(pos, C) < 0.3 ? null : pos);
     const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 380, pts: { A: [7.6, 5.2], B: [8.3, 2.2] }, limita: (q, pos, P) => (!longe(pos) || G.dist(pos, P[q === "A" ? "B" : "A"]) < 0.3 ? P[q] : pos),
@@ -114,7 +114,7 @@
 
   /* nome: "Inversão: o que acontece com as distâncias" · matéria: Matemática · tema: GEO03 */
   SIM.olInvDist = (el, F) => { const C = [5, 3.5], k = 1.9;
-    function est(P) { P = P || pa.P; const Ai = O.inv(P.A, C, k), Bi = O.inv(P.B, C, k), OA = G.dist(P.A, C), OB = G.dist(P.B, C), AB = G.dist(P.A, P.B); return { A: P.A.slice(), B: P.B.slice(), Ai, Bi, OA, OB, AB, AiBi: G.dist(Ai, Bi), formula: (k * k * AB) / (OA * OB), angA: G.ang(C, P.A, P.B), angBi: G.ang(C, Bi, Ai), angB: G.ang(C, P.B, P.A), angAi: G.ang(C, Ai, Bi), C, k }; }
+    function est(P) { P = P || pa.P; const Ai = O.invPt(P.A, C, k), Bi = O.invPt(P.B, C, k), OA = G.dist(P.A, C), OB = G.dist(P.B, C), AB = G.dist(P.A, P.B); return { A: P.A.slice(), B: P.B.slice(), Ai, Bi, OA, OB, AB, AiBi: G.dist(Ai, Bi), formula: (k * k * AB) / (OA * OB), angA: G.ang(C, P.A, P.B), angBi: G.ang(C, Bi, Ai), angB: G.ang(C, P.B, P.A), angAi: G.ang(C, Ai, Bi), C, k }; }
     const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 380, pts: { A: [7.4, 5.3], B: [8.2, 2.9] }, limita: (q, pos, P) => (G.dist(pos, C) < 0.45 || G.dist(pos, P[q === "A" ? "B" : "A"]) < 0.3 ? P[q] : pos),
       cena: (P) => { const e = est(P), c = invCena(C, k); return { circs: c.circs, pols: [{ pts: [C, P.A, P.B], cor: AZ, op: 0.1, larg: 1.6 }, { pts: [C, e.Bi, e.Ai], cor: VM, op: 0.16, larg: 1.6 }], segs: [[C, e.OA > G.dist(C, e.Ai) ? P.A : e.Ai, { cor: "var(--ink3)", larg: 1, trac: true }], [C, e.OB > G.dist(C, e.Bi) ? P.B : e.Bi, { cor: "var(--ink3)", larg: 1, trac: true }]], pts: c.pts.concat([[e.Ai, "A'", { pos: [0, -14], r: 4, cor: VM }], [e.Bi, "B'", { pos: [0, -14], r: 4, cor: VM }]]) }; },
       posRot: () => [14, -12],
