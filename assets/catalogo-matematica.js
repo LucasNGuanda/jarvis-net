@@ -192,7 +192,7 @@ window.CATALOGO.push(
     ["GEO01","Pontos notáveis e retas especiais",[],true],
     ["GEO02","Potência de ponto e eixo radical",[],true],
     ["GEO03","Inversão",[],true],
-    ["GEO04","Projetiva básica",[]],
+    ["GEO04","Projetiva básica",[],true],
   ] },
   { id:"FUN", area:"olim", letra:"FUN", cor:"--mK1", nome:"Equações funcionais", desc:"Substituições, injetividade e Cauchy.", temas:[
     ["FUN01","Técnicas básicas de substituição",[]],

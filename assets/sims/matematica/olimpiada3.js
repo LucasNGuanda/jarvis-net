@@ -121,4 +121,40 @@
       leitor: (P) => { const e = est(P); return vis("AB", dec(e.AB)) + vis("OA · OB", dec(e.OA * e.OB)) + vis("A'B' medido", dec(e.AiBi, 3)) + vis("k² · AB / (OA · OB)", dec(e.formula, 3)) + vis("ângulo em A", dec(e.angA, 1) + "°") + vis("ângulo em B'", dec(e.angBi, 1) + "°"); },
       status: () => `Os triângulos OAB (azul) e OB'A' (vermelho) são semelhantes, com os vértices trocados: o ângulo em A é igual ao ângulo em B', e o ângulo em B é igual ao ângulo em A'. Por isso A'B' = k² · AB / (OA · OB): a inversão não mantém distâncias, mas diz exatamente como elas mudam. Arraste A e B.` });
     SIM.olInvDist._ult = { poe: (o) => { ["A", "B"].forEach((q) => { if (o[q]) pa.P[q] = o[q].slice(); }); pa.redesenha(); }, est }; };
+  /* ---------- GEO04: razão dupla e divisão harmônica ---------- */
+  /* razão dupla de quatro números (posições numa reta): (a, b; c, d) = (c − a)(d − b) / ((c − b)(d − a)) */
+  O.rd = (a, b, c, d) => ((c - a) * (d - b)) / ((c - b) * (d - a));
+  /* a mesma, para quatro pontos alinhados: posições medidas ao longo da reta */
+  O.rdPts = (Pa, Pb, Pc, Pd) => { const far = [Pb, Pc, Pd].reduce((m, X) => (G.dist(Pa, X) > G.dist(Pa, m) ? X : m), Pb), u = G.sub(far, Pa), n2 = G.pint(u, u), t = (X) => G.pint(G.sub(X, Pa), u) / n2; return O.rd(0, t(Pb), t(Pc), t(Pd)); };
+  /* conjugado harmônico de c em relação a a e b (null se c é o ponto médio) */
+  O.conjHarm = (a, b, c) => { const den = 2 * c - a - b; return Math.abs(den) < 1e-12 ? null : (c * (a + b) - 2 * a * b) / den; };
+  /* construção só com régua: V fora da reta AB, E em VC; devolve F, G e D */
+  O.quadCompleto = (Pa, Pb, Pc, V, t) => { const E = G.em(V, Pc, t), Ff = G.inter(Pa, E, V, Pb), Gg = G.inter(Pb, E, V, Pa), Dd = Ff && Gg ? G.inter(Ff, Gg, Pa, Pb) : null; return { E, F: Ff, G: Gg, D: Dd }; };
+
+  /* nome: "Razão dupla: mude o ponto de vista e a reta" · matéria: Matemática · tema: GEO04 */
+  SIM.olRazaoDupla = (el, F) => { const Y = 1.2, ks = ["A", "B", "C", "D"], cores = [AZ, AZ, "var(--warn)", "var(--warn)"];
+    function est(P) { P = P || pa.P; const xs = ks.map((q) => P[q][0]), im = ks.map((q) => G.inter(P.V, P[q], P.P, P.Q)), okk = im.every(Boolean); return { xs, V: P.V.slice(), P: P.P.slice(), Q: P.Q.slice(), rd: O.rd(...xs), im, rd2: okk ? O.rdPts(...im) : null }; }
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 390, pts: { A: [1.4, Y], B: [5.6, Y], C: [3.2, Y], D: [8.4, Y], V: [4.6, 6.3], P: [1, 3.6], Q: [9, 2.6] },
+      limita: (q, pos, P) => { if (ks.includes(q)) { const x = Math.max(0.4, Math.min(9.6, pos[0])); return ks.some((o) => o !== q && Math.abs(P[o][0] - x) < 0.25) ? P[q] : [x, Y]; } if (q === "V") return pos[1] < Y + 0.6 ? P.V : pos; return pos[1] < Y + 0.3 || G.dist(pos, P[q === "P" ? "Q" : "P"]) < 0.6 ? P[q] : pos; },
+      cena: (P) => { const e = est(P), segs = [[[0, Y], [10, Y], { cor: "var(--ink3)", larg: 1.6 }], [G.em(P.P, P.Q, -3), G.em(P.P, P.Q, 4), { cor: VD, larg: 1.6 }]], pts = []; ks.forEach((q, i) => { const dir = G.sub(P[q], P.V); segs.push([G.soma(P.V, G.esc(dir, -0.6)), G.soma(P.V, G.esc(dir, 1.25)), { cor: cores[i], larg: 1.1 }]); if (e.im[i]) pts.push([e.im[i], q + "'", { pos: [12, -9], r: 4, cor: VD }]); }); return { segs, pts }; },
+      posRot: (q) => (ks.includes(q) ? [0, 18] : q === "V" ? [14, -10] : [0, -16]),
+      leitor: (P) => { const e = est(P); return vis("(A, B; C, D) na reta de baixo", dec(e.rd, 3)) + vis("(A', B'; C', D') na reta verde", e.rd2 == null ? "—" : dec(e.rd2, 3)) + vis("C e D separam A e B?", e.rd < 0 ? "sim" : "não"); },
+      status: (P) => { const e = est(P); return `As quatro retas que saem de V cortam a reta de baixo em A, B, C, D e a reta verde em A', B', C', D'. Arraste V, ou gire a reta verde (pontos P e Q): os comprimentos mudam todos, mas a razão dupla é a mesma nas duas retas. Ela só muda quando você mexe em A, B, C ou D.` + (Math.abs(e.rd + 1) < 0.03 ? ` Agora a razão dupla é (quase) −1: divisão harmônica.` : ``); } });
+    SIM.olRazaoDupla._ult = { poe: (o) => { ks.forEach((q, i) => { if (o.xs) pa.P[q] = [o.xs[i], Y]; }); ["V", "P", "Q"].forEach((q) => { if (o[q]) pa.P[q] = o[q].slice(); }); pa.redesenha(); }, est }; };
+
+  /* nome: "Conjugado harmônico só com régua" · matéria: Matemática · tema: GEO04 */
+  SIM.olHarmonico = (el, F) => { const Y = 1.3, Pa = [2.6, Y], Pb = [6.2, Y], st = { t: 0.5 };
+    function est(P) { P = P || pa.P; const q = O.quadCompleto(Pa, Pb, P.C, P.V, st.t), c = P.C[0], dEsp = O.conjHarm(Pa[0], Pb[0], c); return Object.assign({ A: Pa, B: Pb, C: P.C.slice(), V: P.V.slice(), t: st.t, infinito: !q.D || Math.abs(q.D[0]) > 1e6, rd: q.D ? O.rd(Pa[0], Pb[0], c, q.D[0]) : null, rC: Math.abs(c - Pa[0]) / Math.abs(c - Pb[0]), rD: q.D ? Math.abs(q.D[0] - Pa[0]) / Math.abs(q.D[0] - Pb[0]) : null, dEsp }, q); }
+    const pa = G.arrasta(el, { vista: [0, 10, 0, 7], hmax: 390, pts: { C: [5, Y], V: [4.2, 6.2] },
+      limita: (q, pos, P) => { if (q === "C") { const x = Math.max(0.4, Math.min(9.6, pos[0])); return Math.abs(x - Pa[0]) < 0.25 || Math.abs(x - Pb[0]) < 0.25 ? P.C : [x, Y]; } return pos[1] < Y + 1.2 ? P.V : pos; },
+      ctrls: `<div class="ctrls"><div><div class="bts"><button class="bt peq" data-b="cima">E para perto de V</button><button class="bt peq" data-b="baixo">E para perto de C</button><button class="bt peq" data-b="meio">C no ponto médio de AB</button></div></div></div>`,
+      cena: (P) => { const e = est(P), segs = [[[0, Y], [10, Y], { cor: "var(--ink3)", larg: 1.6 }], [P.V, Pa, { cor: AZ, larg: 1.3 }], [P.V, Pb, { cor: AZ, larg: 1.3 }], [P.V, P.C, { cor: "var(--ink3)", larg: 1.1, trac: true }]], pts = [[Pa, "A", { pos: [0, 16], r: 4, cor: AZ }], [Pb, "B", { pos: [0, 16], r: 4, cor: AZ }], [e.E, "E", { pos: [13, 0], r: 3.5, cor: "var(--warn)" }]];
+        if (e.F && e.G) { segs.push([Pa, e.F, { cor: "var(--warn)", larg: 1.3 }], [Pb, e.G, { cor: "var(--warn)", larg: 1.3 }], [G.em(e.G, e.F, -8), G.em(e.G, e.F, 9), { cor: VM, larg: 1.6 }]); pts.push([e.F, "F", { pos: [13, -4], r: 3.5, cor: "var(--warn)" }], [e.G, "G", { pos: [-13, -4], r: 3.5, cor: "var(--warn)" }]); }
+        if (e.D && !e.infinito && e.D[0] > -1 && e.D[0] < 11) pts.push([e.D, "D", { pos: [0, 16], r: 5, cor: VM }]); return { segs, pts }; },
+      posRot: (q) => (q === "C" ? [0, 18] : [14, -10]),
+      leitor: (P) => { const e = est(P); return vis("CA / CB", dec(e.rC, 3)) + vis("DA / DB", e.infinito ? "—" : dec(e.rD, 3)) + vis("(A, B; C, D)", e.infinito ? "—" : dec(e.rd, 3)) + vis("abscissa de D", e.infinito ? "no infinito" : dec(e.D[0])); },
+      status: (P) => { const e = est(P); return `Construção: escolha V fora da reta e E no segmento VC. A reta AE corta VB em F; a reta BE corta VA em G; a reta FG (vermelha) corta a reta AB em D. ` + (e.infinito ? `Com C no ponto médio de AB, a reta FG fica paralela a AB: D foi para o infinito.` : `D é o conjugado harmônico de C: divide AB na mesma razão que C, do outro lado` + (e.D[0] < 0 || e.D[0] > 10 ? ` (agora D está fora da janela).` : `.`)) + ` Mova V ou E: F e G mudam, D não.`; } });
+    const muda = (dv) => { st.t = Math.max(0.2, Math.min(0.8, Math.round((st.t + dv) * 10) / 10)); pa.redesenha(); };
+    el.querySelector("[data-b=cima]").addEventListener("click", () => muda(-0.1)); el.querySelector("[data-b=baixo]").addEventListener("click", () => muda(0.1)); el.querySelector("[data-b=meio]").addEventListener("click", () => { pa.P.C = [(Pa[0] + Pb[0]) / 2, Y]; pa.redesenha(); });
+    SIM.olHarmonico._ult = { poe: (o) => { if (o.t != null) st.t = o.t; if (o.c != null) pa.P.C = [o.c, Y]; if (o.V) pa.P.V = o.V.slice(); pa.redesenha(); }, est }; };
 })();

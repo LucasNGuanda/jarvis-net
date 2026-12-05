@@ -1765,6 +1765,128 @@ def GEO03():
     cc, R_ = imagem_circ((10.0, 0.0), 6.0, 8); assert perto(cc[0], 10) and perto(R_, 6)
     return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
 
+def GEO04():
+    """Tudo por coordenadas: as figuras são montadas com pontos e retas e os comprimentos são medidos."""
+    import random
+    from math import hypot, sqrt, cos, sin, pi, atan2
+    r = {}
+    d = lambda p, q: hypot(p[0] - q[0], p[1] - q[1])
+    perto = lambda a, b, t=1e-7: abs(a - b) <= t * max(1, abs(a), abs(b))
+    def inter(a, b, c, e):
+        x1, y1 = b[0] - a[0], b[1] - a[1]; x2, y2 = e[0] - c[0], e[1] - c[1]; den = x1 * y2 - y1 * x2
+        if abs(den) < 1e-12: return None
+        t = ((c[0] - a[0]) * y2 - (c[1] - a[1]) * x2) / den; return (a[0] + t * x1, a[1] + t * y1)
+    rd = lambda a, b, c, e: ((c - a) * (e - b)) / ((c - b) * (e - a))
+    def rdp(A, B, C, E):  # razão dupla de quatro pontos alinhados, pela posição ao longo da reta
+        u = (B[0] - A[0], B[1] - A[1]); n = hypot(*u); pos = lambda X: ((X[0] - A[0]) * u[0] + (X[1] - A[1]) * u[1]) / n
+        return rd(0, pos(B), pos(C), pos(E))
+    em = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    # P1 a P3, P8: direto na reta numerada (o conjugado é achado pela razão das distâncias, não pela fórmula da razão dupla)
+    r[1] = rd(0, 6, 2, 3)
+    def conj(a, b, c):  # ponto fora do segmento com a mesma razão de distâncias: procura por bisseção
+        k = abs(c - a) / abs(c - b); f = lambda x: abs(x - a) / abs(x - b) - k
+        lo, hi = ((b + 1e-9, b + 1e6) if k > 1 else (a - 1e6, a - 1e-9)) if a < b else None
+        for _ in range(200):
+            m = (lo + hi) / 2
+            if (f(lo) > 0) == (f(m) > 0): lo = m
+            else: hi = m
+        return (lo + hi) / 2
+    D2 = conj(0, 6, 4); r[2] = D2; assert perto(rd(0, 6, 4, D2), -1, 1e-6)
+    D3 = conj(0, 12, 3); r[3] = abs(D3 - 0); assert perto(rd(0, 12, 3, D3), -1, 1e-6)
+    r[4] = ("conceito", "D")
+    for c in (3.0001, 3.00001): assert abs(conj(0, 6, c)) > 1e4   # perto do ponto médio, o conjugado foge
+    # P5: triângulo com AB = 6, AC = 4, BC = 5; bissetrizes por vetores unitários
+    B, C = (0.0, 0.0), (5.0, 0.0); x = (36 + 25 - 16) / 10; A = (x, sqrt(36 - x * x)); assert perto(d(A, B), 6) and perto(d(A, C), 4)
+    ub = ((B[0] - A[0]) / 6, (B[1] - A[1]) / 6); uc = ((C[0] - A[0]) / 4, (C[1] - A[1]) / 4)
+    Di = inter(A, (A[0] + ub[0] + uc[0], A[1] + ub[1] + uc[1]), B, C); E = inter(A, (A[0] + ub[0] - uc[0], A[1] + ub[1] - uc[1]), B, C)
+    r[5] = d(E, C); assert perto(d(Di, B) / d(Di, C), 1.5) and perto(d(E, B) / d(E, C), 1.5) and perto(rdp(B, C, Di, E), -1)
+    assert perto((Di[0] - A[0]) * (E[0] - A[0]) + (Di[1] - A[1]) * (E[1] - A[1]), 0)
+    # P6 e P15: monta o feixe de verdade. Na reta s: A', B', C' dados; acha a reta r por um ponto de VA' que corta com a razão pedida
+    rnd = random.Random(41)
+    def feixe(xs, razao, quarto):
+        """xs = posições de A', B', C' em s (eixo x). Acha r com AB : BC = razao. quarto(A, B, C, V) devolve um segundo ponto da quarta reta por V."""
+        V = (rnd.uniform(-3, 9), rnd.uniform(2, 8)); As, Bs, Cs = [(x, 0.0) for x in xs]; A = em(V, As, rnd.uniform(.3, .8))
+        # C = V + u (Cs − V), B = V + w (Bs − V), com B = A + (C − A) · razao/(1 + razao): sistema linear 2 × 2 em u, w
+        lam = razao / (1 + razao); a11, a12 = lam * (Cs[0] - V[0]), -(Bs[0] - V[0]); a21, a22 = lam * (Cs[1] - V[1]), -(Bs[1] - V[1])
+        b1 = V[0] - A[0] - lam * (V[0] - A[0]); b2 = V[1] - A[1] - lam * (V[1] - A[1]); den = a11 * a22 - a12 * a21
+        u = (b1 * a22 - a12 * b2) / den; w = (a11 * b2 - b1 * a21) / den; Cc = em(V, Cs, u); Bb = em(V, Bs, w)
+        assert perto(d(A, Bb) / d(Bb, Cc), razao, 1e-6) and perto(d(A, Bb) + d(Bb, Cc), d(A, Cc), 1e-6)
+        Dp = inter(V, quarto(A, Bb, Cc, V), As, Cs); return Dp[0] - xs[2]
+    v6 = [feixe([0, 2, 6], 1, lambda A, B, C, V: (C[0] + (C[0] - B[0]), C[1] + (C[1] - B[1]))) for _ in range(60)]
+    assert all(perto(v, 12, 1e-6) for v in v6); r[6] = v6[0]
+    v15 = [feixe([0, 3, 7], .5, lambda A, B, C, V: (V[0] + C[0] - A[0], V[1] + C[1] - A[1])) for _ in range(60)]
+    assert all(perto(v, 14, 1e-6) for v in v15); r[15] = v15[0]
+    # P8
+    D8 = conj(0, 10, 7); r[8] = abs(D8 - 5); assert perto(2 * abs(D8 - 5), 25, 1e-6)
+    # P9: pontos de tangência (PT ⊥ OT) achados por varredura fina do ângulo
+    rr, p = 6.0, 9.0; lo, hi = 0.0, pi / 2
+    f = lambda t: (rr * cos(t)) * (rr * cos(t) - p) + (rr * sin(t)) ** 2
+    for _ in range(100):
+        m = (lo + hi) / 2
+        if (f(lo) > 0) == (f(m) > 0): lo = m
+        else: hi = m
+    r[9] = rr * cos(lo)
+    r[10] = ("conceito", "A")
+    # P11: cevianas concorrentes num ponto qualquer de AD
+    vs = []
+    for _ in range(60):
+        B, C = (0.0, 0.0), (10.0, 0.0); A = (rnd.uniform(-2, 12), rnd.uniform(3, 9)); Dd = (4.0, 0.0); K = em(A, Dd, rnd.uniform(.2, .8))
+        E = inter(B, K, C, A); Ff = inter(C, K, A, B); T = inter(E, Ff, B, C); vs.append(d(T, B)); assert T[0] < 0
+    assert all(perto(v, 20, 1e-6) for v in vs); r[11] = vs[0]
+    # P13: círculo de raio √52 e P a 10 do centro (potência 48 = 4 · 12); secante com PC = 4 e PD = 12
+    rr = sqrt(52); p = 10.0; cs = -16 / (2 * p); sn = sqrt(1 - cs * cs); Cc = (p + 4 * cs, 4 * sn); Dd = (p + 12 * cs, 12 * sn)
+    assert perto(hypot(*Cc), rr) and perto(hypot(*Dd), rr)
+    xT = None; lo, hi = 0.0, pi / 2
+    f = lambda t: (rr * cos(t)) * (rr * cos(t) - p) + (rr * sin(t)) ** 2
+    for _ in range(100):
+        m = (lo + hi) / 2
+        if (f(lo) > 0) == (f(m) > 0): lo = m
+        else: hi = m
+    T, S = (rr * cos(lo), rr * sin(lo)), (rr * cos(lo), -rr * sin(lo)); Q = inter((p, 0.0), Cc, T, S); r[13] = d((p, 0.0), Q)
+    assert perto(d(Q, Cc), 2, 1e-6) and perto(d(Q, Dd), 6, 1e-6)
+    # ---- teoremas, com sorteio de semente fixa ----
+    n = 0
+    for _ in range(300):
+        # razão dupla: igual em duas transversais e igual à dos senos
+        V = (rnd.uniform(-4, 4), rnd.uniform(3, 8)); xs = sorted(rnd.uniform(-8, 8) for _ in range(4))
+        if min(xs[i + 1] - xs[i] for i in range(3)) < .3: continue
+        rnd.shuffle(xs); ps = [(x, 0.0) for x in xs]; P1 = (rnd.uniform(-9, -5), rnd.uniform(.5, 2.5)); P2 = (rnd.uniform(5, 9), rnd.uniform(.5, 2.5)); im = [inter(V, q, P1, P2) for q in ps]
+        v1 = rd(*xs); assert perto(rdp(*im), v1, 1e-6)
+        an = [atan2(q[1] - V[1], q[0] - V[0]) for q in ps]; s = lambda i, j: sin(an[j] - an[i]); assert perto(s(0, 2) * s(1, 3) / (s(1, 2) * s(0, 3)), v1, 1e-6)
+        # quadrilátero completo
+        a, b = -3.0, 4.0; c = rnd.uniform(-2.7, 3.7)
+        if abs(c - .5) > .05:
+            A, B, C = (a, 0.0), (b, 0.0), (c, 0.0); E = em(V, C, rnd.uniform(.2, .8)); Ff = inter(A, E, V, B); Gg = inter(B, E, V, A); Dd = inter(Ff, Gg, A, B)
+            assert perto(rd(a, b, c, Dd[0]), -1, 1e-6); m = (a + b) / 2; assert perto((c - m) * (Dd[0] - m), (a - m) ** 2, 1e-6)
+            if c > a + .2 and Dd[0] > a: assert perto(2 / (b - a), 1 / (c - a) + 1 / (Dd[0] - a), 1e-6)   # só quando B, C, D estão do mesmo lado de A
+            # P14: X com ângulo reto em CXD (no círculo de diâmetro CD): XC é bissetriz de AXB
+            mc = ((c + Dd[0]) / 2, 0.0); rc = abs(Dd[0] - c) / 2; t = rnd.uniform(.3, pi - .3); X = (mc[0] + rc * cos(t), rc * sin(t))
+            ang = lambda P_, Q_: atan2(P_[1] - X[1], P_[0] - X[0]) - atan2(Q_[1] - X[1], Q_[0] - X[0])
+            assert perto(abs(sin(ang(A, C))), abs(sin(ang(C, B))), 1e-6) and perto(cos(ang(A, C)), cos(ang(C, B)), 1e-6)
+        # polar: secante qualquer por P (dentro ou fora)
+        rr = rnd.uniform(1, 4); p = rnd.choice([rnd.uniform(.3, .9), rnd.uniform(1.2, 3)]) * rr; th = rnd.uniform(0, pi); cs, sn = cos(th), sin(th); disc = (p * cs) ** 2 - (p * p - rr * rr)
+        if disc > .05 and abs(cs) > .1:
+            t1, t2 = -p * cs + sqrt(disc), -p * cs - sqrt(disc); tq = (rr * rr / p - p) / cs; assert perto(rd(0, tq, t1, t2), -1, 1e-6)
+        # Desargues
+        dirs = [(cos(t), sin(t)) for t in sorted(rnd.uniform(0, pi) for _ in range(3))]; k1 = [rnd.uniform(1, 4) for _ in range(3)]; k2 = [rnd.uniform(5, 9) * rnd.choice([1, -1]) for _ in range(3)]
+        T1 = [(dirs[i][0] * k1[i], dirs[i][1] * k1[i]) for i in range(3)]; T2 = [(dirs[i][0] * k2[i], dirs[i][1] * k2[i]) for i in range(3)]
+        X3 = [inter(T1[i], T1[(i + 1) % 3], T2[i], T2[(i + 1) % 3]) for i in range(3)]
+        if all(X3) and max(abs(v) for q in X3 for v in q) < 1e4:
+            ar = (X3[1][0] - X3[0][0]) * (X3[2][1] - X3[0][1]) - (X3[1][1] - X3[0][1]) * (X3[2][0] - X3[0][0]); assert abs(ar) < 1e-5 * max(1, d(X3[0], X3[1]) * d(X3[0], X3[2]))
+        # Pappus
+        l1 = [(t, 0.0) for t in sorted(rnd.uniform(-6, 6) for _ in range(3))]; l2 = [(t, 3 + .4 * t) for t in sorted(rnd.uniform(-6, 6) for _ in range(3))]
+        X3 = [inter(l1[i], l2[j], l1[j], l2[i]) for i, j in ((0, 1), (1, 2), (2, 0))]
+        if all(X3) and max(abs(v) for q in X3 for v in q) < 1e4:
+            ar = (X3[1][0] - X3[0][0]) * (X3[2][1] - X3[0][1]) - (X3[1][1] - X3[0][1]) * (X3[2][0] - X3[0][0]); assert abs(ar) < 1e-5 * max(1, d(X3[0], X3[1]) * d(X3[0], X3[2]))
+        # P16: trapézio
+        A, B = (0.0, 0.0), (rnd.uniform(4, 9), 0.0); k = rnd.uniform(.2, .8); Dd, Cc = em(V, A, k), em(V, B, k); E = inter(A, Cc, B, Dd); M = inter(V, E, A, B); N = inter(V, E, Dd, Cc)
+        assert perto(M[0], B[0] / 2, 1e-6) and perto(d(N, Dd), d(N, Cc), 1e-6); n += 1
+    assert n > 200
+    # exemplos e a conta "com números primeiro"
+    assert perto(rd(0, 4, 1, 2), 1 / 3) and perto(conj(0, 8, 2), -4, 1e-6) and perto(rd(8, 2, 4, -4), -1)
+    V = (0.0, 4.0); im = [inter(V, (x, 0.0), (4.0, 0.0), (0.0, 2.0)) for x in (0, 1, 2, 4)]; assert all(perto(q[0], e) for q, e in zip(im, (0, 4 / 7, 4 / 3, 4))) and perto(rd(im[0][0], im[3][0], im[1][0], im[2][0]), 1 / 3)
+    return {k: (v if isinstance(v, tuple) else round(v, 6)) for k, v in r.items()}
+
 TEMAS = {k: v for k, v in list(globals().items()) if callable(v) and k[:2] in ("DM", "TN", "DE", "CB", "GE", "FU", "PR") and k[-1].isdigit()}
 
 def main():
