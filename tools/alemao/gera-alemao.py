@@ -45,14 +45,16 @@ FORMAS = {"Väter": "Vater", "Hände": "Hand", "Bücher": "Buch", "Häuser": "Ha
 
 def palavra_en(defs, chave):
     return any(re.search(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(chave), d) for d in defs)
-PAL = {}
-for w, cl, en, pt in PAL_PT:
+def faz(w, cl, en, pt, exige_ipa=True):
+    """uma entrada do banco, copiada do verbete; None (e um erro anotado) se algo faltar"""
     p = D["palavras"].get(w)
-    if not p: erros.append("palavra sem verbete baixado: " + w); continue
+    if not p: erros.append("palavra sem verbete baixado: " + w); return None
     es = [e for e in p["entradas"] if e["classe"] == cl and palavra_en(e["defs"], en)]
-    if not es: erros.append("%s: nenhuma entrada '%s' com '%s' na definição (%s)" % (w, cl, en, [(e["classe"], e["defs"][:2]) for e in p["entradas"]][:3])); continue
+    if not es: erros.append("%s: nenhuma entrada '%s' com '%s' na definição (%s)" % (w, cl, en, [(e["classe"], e["defs"][:2]) for e in p["entradas"]][:3])); return None
     e = es[0]
-    if not p["pronuncia"]: erros.append(w + ": sem pronúncia"); continue
+    if not p["pronuncia"]:
+        if exige_ipa: erros.append(w + ": sem pronúncia"); return None
+        p = dict(p, pronuncia=[{"valores": [""]}])
     um = lambda v: (re.match(r"^(/[^/]+/|\[[^\]]+\])", v) or re.match(r"^(.*)$", v)).group(1)   # um valor pode trazer duas transcrições coladas: fica a primeira
     ipas = [um(v) for v in p["pronuncia"][0]["valores"]]
     x = {"ipa": ipas[0], "cl": CL_PT[cl], "en": next(d for d in e["defs"] if palavra_en([d], en))[:80], "pt": pt}
@@ -75,7 +77,140 @@ for w, cl, en, pt in PAL_PT:
     if cl == "Verb": x["v"] = e["verbo"]
     if cl == "Adjective" and e.get("adj"): x["adj"] = e["adj"]
     if e["exemplos"]: x["ex"] = e["exemplos"][:2]
-    PAL[w] = x
+    return x
+
+PAL = {}
+for w, cl, en, pt in PAL_PT:
+    x = faz(w, cl, en, pt)
+    if x: PAL[w] = x
+
+# ---- banco de substantivos do DG02 (fica FORA de PAL, para não mexer nas regras de leitura medidas no DG01) ----
+# [palavra, classe, palavra em inglês que tem de estar numa definição, tradução]
+N_PT = [
+ ["Abitur", "Noun", "final exams", "exame final do ensino médio"], ["Affe", "Noun", "monkey", "macaco"], ["Altar", "Noun", "altar", "altar"],
+ ["Apfelbaum", "Noun", "apple tree", "macieira"], ["Apparat", "Noun", "apparatus", "aparelho"], ["Arzt", "Noun", "doctor", "médico"], ["Atlantik", "Proper noun", "Atlantic", "Atlântico"],
+ ["Autor", "Noun", "author", "autor"], ["Baby", "Noun", "baby", "bebê"], ["Bahn", "Noun", "railway", "ferrovia; via"], ["Bahnhof", "Noun", "station", "estação de trem"],
+ ["Benzin", "Noun", "gasoline", "gasolina"], ["Bett", "Noun", "bed", "cama"], ["Bild", "Noun", "picture", "imagem, quadro"], ["Bildschirm", "Noun", "screen", "tela (de computador)"],
+ ["Bildung", "Noun", "education", "formação, educação"], ["Birne", "Noun", "pear", "pera"], ["Bote", "Noun", "messenger", "mensageiro"], ["Brötchen", "Noun", "sandwich", "pãozinho"],
+ ["Buchstabe", "Noun", "letter", "letra"], ["Bäckerei", "Noun", "bakery", "padaria"], ["Büro", "Noun", "office", "escritório"], ["Café", "Noun", "café", "café (o lugar)"],
+ ["Charme", "Noun", "charm", "charme"], ["Chemie", "Noun", "chemistry", "química"], ["Datum", "Noun", "date", "data"], ["Dienst", "Noun", "service", "serviço"],
+ ["Diskussion", "Noun", "discussion", "discussão"], ["Dokument", "Noun", "document", "documento"], ["Dollar", "Noun", "dollar", "dólar"], ["Donau", "Proper noun", "Danube", "Danúbio"],
+ ["Drache", "Noun", "dragon", "dragão"], ["Durst", "Noun", "thirst", "sede"], ["Eiche", "Noun", "oak", "carvalho"], ["Eisen", "Noun", "iron", "ferro"],
+ ["Element", "Noun", "element", "elemento"], ["Ende", "Noun", "end", "fim"], ["Erde", "Noun", "earth", "terra"], ["Ergebnis", "Noun", "result", "resultado"],
+ ["Erlaubnis", "Noun", "permission", "permissão"], ["Euro", "Noun", "euro", "euro"], ["Fahrer", "Noun", "driver", "motorista"], ["Fahrrad", "Noun", "bicycle", "bicicleta"],
+ ["Firma", "Noun", "company", "empresa"], ["Flugzeug", "Noun", "aeroplane", "avião"], ["Freundschaft", "Noun", "friendship", "amizade"], ["Frost", "Noun", "frost", "geada"],
+ ["Fräulein", "Noun", "Frau", "senhorita"], ["Frühling", "Noun", "spring", "primavera"], ["Funke", "Noun", "spark", "faísca"], ["Funktion", "Noun", "role", "função"],
+ ["Futur", "Noun", "future tense", "futuro (tempo verbal)"], ["Garten", "Noun", "garden", "jardim"], ["Gebirge", "Noun", "mountains", "serra, cordilheira"],
+ ["Gebrauch", "Noun", "use", "uso"], ["Geburt", "Noun", "birth", "nascimento"], ["Gebäude", "Noun", "building", "prédio"], ["Gedanke", "Noun", "thought", "pensamento"],
+ ["Geduld", "Noun", "patience", "paciência"], ["Gefahr", "Noun", "danger", "perigo"], ["Gehalt", "Noun", "content", "teor"], ["Gemeinde", "Noun", "municipality", "município; comunidade"],
+ ["Genie", "Noun", "genius", "gênio"], ["Genus", "Noun", "gender", "gênero (gramatical)"], ["Geruch", "Noun", "smell", "cheiro"], ["Gesang", "Noun", "singing", "canto"],
+ ["Geschichte", "Noun", "history", "história"], ["Geschmack", "Noun", "taste", "gosto, sabor"], ["Gespräch", "Noun", "conversation", "conversa"],
+ ["Gewalt", "Noun", "violence", "violência; poder"], ["Gewinn", "Noun", "profit", "lucro, ganho"], ["Gewitter", "Noun", "thunderstorm", "tempestade com trovões"],
+ ["Gift", "Noun", "poison", "veneno"], ["Giraffe", "Noun", "giraffe", "girafa"], ["Glaube", "Noun", "belief", "fé, crença"], ["Gold", "Noun", "gold", "ouro"],
+ ["Gott", "Noun", "god", "deus"], ["Grab", "Noun", "grave", "túmulo"], ["Halt", "Noun", "hold", "apoio; parada"], ["Handbuch", "Noun", "handbook", "manual"],
+ ["Handschuh", "Noun", "glove", "luva"], ["Hase", "Noun", "hare", "lebre"], ["Hauptbahnhof", "Noun", "station", "estação central"], ["Hauptstadt", "Noun", "capital", "capital"],
+ ["Hausaufgabe", "Noun", "homework", "lição de casa"], ["Haustür", "Noun", "front door", "porta de entrada"], ["Hemd", "Noun", "shirt", "camisa"], ["Herr", "Noun", "gentleman", "senhor"],
+ ["Hobby", "Noun", "hobby", "hobby"], ["Hof", "Noun", "yard", "pátio"], ["Honig", "Noun", "honey", "mel"], ["Hotel", "Noun", "hotel", "hotel"],
+ ["Image", "Noun", "image", "imagem (reputação)"], ["Insel", "Noun", "island", "ilha"], ["Instrument", "Noun", "instrument", "instrumento"], ["Interesse", "Noun", "interest", "interesse"],
+ ["Iran", "Proper noun", "Iran", "Irã"], ["Irrtum", "Noun", "error", "erro, engano"], ["Jahreszeit", "Noun", "season", "estação do ano"], ["Januar", "Noun", "January", "janeiro"],
+ ["Kaffee", "Noun", "coffee", "café (a bebida)"], ["Kamera", "Noun", "camera", "câmera"], ["Kanal", "Noun", "canal", "canal"], ["Kapitalismus", "Noun", "capitalism", "capitalismo"],
+ ["Kenntnis", "Noun", "knowledge", "conhecimento"], ["Kindergarten", "Noun", "kindergarten", "jardim de infância"], ["Kinderzimmer", "Noun", "room", "quarto de criança"],
+ ["Kino", "Noun", "cinema", "cinema"], ["Klima", "Noun", "climate", "clima"], ["Kochen", "Noun", "cooking", "o cozinhar, culinária"], ["Kohlenstoff", "Noun", "carbon", "carbono"],
+ ["Kommentar", "Noun", "comment", "comentário"], ["Konsum", "Noun", "consumption", "consumo"], ["Korpus", "Noun", "corpus", "corpus (coleção de textos)"],
+ ["Krankheit", "Noun", "illness", "doença"], ["Kultur", "Noun", "culture", "cultura"], ["Kupfer", "Noun", "copper", "cobre"], ["König", "Noun", "king", "rei"],
+ ["Labor", "Noun", "laboratory", "laboratório"], ["Lampe", "Noun", "lamp", "lâmpada, luminária"], ["Lehrling", "Noun", "apprentice", "aprendiz"], ["Lied", "Noun", "song", "canção"],
+ ["Liter", "Noun", "liter", "litro"], ["Löwe", "Noun", "lion", "leão"], ["Mannschaft", "Noun", "team", "equipe, time"], ["Mark", "Noun", "mark", "marco (moeda)"],
+ ["Maß", "Noun", "measure", "medida"], ["Meinung", "Noun", "opinion", "opinião"], ["Metall", "Noun", "metal", "metal"], ["Meter", "Noun", "meter", "metro"],
+ ["Mittwoch", "Noun", "Wednesday", "quarta-feira"], ["Moment", "Noun", "moment", "momento"], ["Montag", "Noun", "Monday", "segunda-feira"], ["Moral", "Noun", "morality", "moral"],
+ ["Mosaik", "Noun", "mosaic", "mosaico"], ["Motor", "Noun", "engine", "motor"], ["Motorrad", "Noun", "motorcycle", "motocicleta"], ["Musik", "Noun", "music", "música"],
+ ["Nation", "Noun", "nation", "nação"], ["Natur", "Noun", "nature", "natureza"], ["Norden", "Noun", "north", "norte"], ["Note", "Noun", "note", "nota"], ["Onkel", "Noun", "uncle", "tio"],
+ ["Optimismus", "Noun", "optimism", "otimismo"], ["Palast", "Noun", "palace", "palácio"], ["Park", "Noun", "park", "parque"], ["Party", "Noun", "party", "festa"],
+ ["Person", "Noun", "person", "pessoa"], ["Pfund", "Noun", "pound", "libra"], ["Planet", "Noun", "planet", "planeta"], ["Polizei", "Noun", "police", "polícia"],
+ ["Prinz", "Noun", "prince", "príncipe"], ["Protein", "Noun", "protein", "proteína"], ["Qualität", "Noun", "quality", "qualidade"], ["Rad", "Noun", "wheel", "roda"],
+ ["Radio", "Noun", "radio", "rádio"], ["Raum", "Noun", "space", "espaço; sala"], ["Regen", "Noun", "rain", "chuva"], ["Reichtum", "Noun", "wealth", "riqueza"],
+ ["Restaurant", "Noun", "restaurant", "restaurante"], ["Rhein", "Proper noun", "Rhine", "Reno"], ["Rose", "Noun", "rose", "rosa"], ["Rätsel", "Noun", "riddle", "enigma, charada"],
+ ["Saft", "Noun", "juice", "suco"], ["Salat", "Noun", "salad", "salada"], ["Satellit", "Noun", "satellite", "satélite"], ["Sauerstoff", "Noun", "oxygen", "oxigênio"],
+ ["Schicksal", "Noun", "destiny", "destino"], ["Schiff", "Noun", "ship", "navio"], ["Schirm", "Noun", "screen", "guarda-chuva; anteparo"], ["Schloss", "Noun", "lock", "fechadura; castelo"],
+ ["Schnee", "Noun", "snow", "neve"], ["Schuh", "Noun", "shoe", "sapato"], ["Schulbuch", "Noun", "textbook", "livro escolar"], ["Schweiz", "Proper noun", "Switzerland", "Suíça"],
+ ["Schwung", "Noun", "swinging", "impulso, balanço"], ["Schönheit", "Noun", "beauty", "beleza"], ["Silber", "Noun", "silver", "prata"], ["Skandal", "Noun", "scandal", "escândalo"],
+ ["Sofa", "Noun", "sofa", "sofá"], ["Sommer", "Noun", "summer", "verão"], ["Sonnenlicht", "Noun", "sunlight", "luz do sol"], ["Spalt", "Noun", "crack", "fenda"],
+ ["Sprung", "Noun", "jump", "salto"], ["Staat", "Noun", "state", "Estado"], ["Stickstoff", "Noun", "nitrogen", "nitrogênio"], ["Stoff", "Noun", "substance", "substância; tecido"],
+ ["Streusel", "Noun", "streusel", "farofa doce"], ["Studium", "Noun", "study", "estudo (universitário)"], ["Säugling", "Noun", "infant", "bebê de colo"], ["Tante", "Noun", "aunt", "tia"],
+ ["Tasche", "Noun", "bag", "bolsa; bolso"], ["Taxi", "Noun", "taxi", "táxi"], ["Team", "Noun", "team", "equipe"], ["Technik", "Noun", "technology", "técnica"],
+ ["Tee", "Noun", "tea", "chá"], ["Tempus", "Noun", "tense", "tempo verbal"], ["Tendenz", "Noun", "tendency", "tendência"], ["Teppich", "Noun", "carpet", "tapete"],
+ ["Theorie", "Noun", "theory", "teoria"], ["Tor", "Noun", "gate", "portão"], ["Trost", "Noun", "consolation", "consolo"], ["Venus", "Proper noun", "Venus", "Vênus"],
+ ["Verbot", "Noun", "prohibition", "proibição"], ["Verdienst", "Noun", "wages", "salário, ganho"], ["Verlust", "Noun", "loss", "perda"], ["Viertel", "Noun", "quarter", "um quarto; bairro"],
+ ["Virus", "Noun", "virus", "vírus"], ["Wachstum", "Noun", "growth", "crescimento"], ["Wagen", "Noun", "vehicle", "carro, vagão"], ["Wasserstoff", "Noun", "hydrogen", "hidrogênio"],
+ ["Wetter", "Noun", "weather", "tempo (clima do dia)"], ["Wille", "Noun", "will", "vontade"], ["Winter", "Noun", "winter", "inverno"], ["Wochenende", "Noun", "weekend", "fim de semana"],
+ ["Wohnung", "Noun", "apartment", "apartamento, moradia"], ["Wörterbuch", "Noun", "dictionary", "dicionário"], ["Zeitraum", "Noun", "period", "período"],
+ ["Zement", "Noun", "cement", "cimento"], ["Zeug", "Noun", "stuff", "coisas, material"], ["Zirkus", "Noun", "circus", "circo"], ["Ärztin", "Noun", "doctor", "médica"],
+]
+NOM = {}
+for w, cl, en, pt in N_PT:
+    if w in PAL: erros.append("N_PT: %s já está em PAL_PT" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if cl == "Proper noun": x["prop"] = True
+    if not x["ipa"]: del x["ipa"]
+    NOM[w] = x
+BANCO = dict(PAL); BANCO.update(NOM)
+def genero1(w):
+    """gênero único de um substantivo do banco (None se não está, ou se o dicionário dá dois)"""
+    x = BANCO.get(w)
+    return x["g"] if x and x.get("cl") == "substantivo" and x.get("g") in ("m", "f", "n") and "gs" not in x else None
+
+# ---- gênero: terminações e sentidos (tabelas da Wikipedia "Grammatical gender in German") ----
+GG = D["genero"]
+# tradução das linhas da tabela de sentidos (a frase em inglês segue junto)
+SENT_PT = {
+ "Male human beings and animals.": "seres humanos e animais do sexo masculino", "Seasons, months and days of the week.": "estações do ano, meses e dias da semana",
+ "Compass points, words about winds and types of weather.": "pontos cardeais, ventos e tipos de tempo", "Rocks and minerals.": "rochas e minerais", "Alcoholic and plant-based drinks.": "bebidas alcoólicas e de origem vegetal",
+ "Car brands.": "marcas de carro", "Rivers outside Germany.": "rios de fora da Alemanha", "Names of currencies.": "nomes de moedas", "Names of the planets of the Solar System.": "nomes dos planetas do Sistema Solar",
+ "Mountains and mountain ranges.": "montanhas e cordilheiras", "Rain and Precipitation": "chuva e precipitação", "Female human beings and animals.": "seres humanos e animais do sexo feminino",
+ "Fruits, trees, and many flowers.": "frutas, árvores e muitas flores", "Planes, ships and motorbikes.": "aviões, navios e motos", "Names of numerals.": "nomes dos numerais",
+ "Young human beings and animals.": "filhotes: seres humanos e animais jovens", "Metals and chemical elements.": "metais e elementos químicos", "Scientific units.": "unidades científicas",
+ "Letters and musical notes.": "letras e notas musicais", "Cafés, cinemas, hotels and restaurants.": "cafés, cinemas, hotéis e restaurantes", "Names of companies with no article.": "nomes de empresas sem artigo",
+ "Cities, towns, countries, provinces and continents.": "cidades, países, províncias e continentes",
+ "Different parts of speech used as nouns (most importantly, this category contains verb substantivisations, but also languages, colours and so on).": "outras classes de palavra usadas como substantivo (verbos substantivados, línguas, cores)",
+ "Fractions.": "frações",
+}
+# palavras do banco postas em cada linha de sentido: a ESCOLHA da linha é do site (o gênero de cada uma é o do dicionário)
+SENT_EX = {
+ "Male human beings and animals.": ["Mann", "Vater", "Bruder", "Sohn", "Onkel", "Junge", "Herr", "König", "Löwe", "Giraffe"], "Seasons, months and days of the week.": ["Sommer", "Winter", "Frühling", "Januar", "Montag", "Mittwoch"],
+ "Compass points, words about winds and types of weather.": ["Norden", "Frost", "Schnee", "Wetter", "Gewitter"], "Alcoholic and plant-based drinks.": ["Wein", "Kaffee", "Tee", "Saft", "Bier"],
+ "Names of currencies.": ["Euro", "Dollar", "Mark", "Pfund"], "Mountains and mountain ranges.": ["Berg", "Gebirge"], "Rain and Precipitation": ["Regen", "Schnee"],
+ "Female human beings and animals.": ["Frau", "Mutter", "Schwester", "Tochter", "Tante", "Lehrerin", "Ärztin", "Mädchen", "Fräulein"], "Fruits, trees, and many flowers.": ["Birne", "Eiche", "Rose", "Blume", "Apfel", "Apfelbaum"],
+ "Planes, ships and motorbikes.": ["Flugzeug", "Schiff", "Motorrad"], "Young human beings and animals.": ["Kind", "Baby", "Säugling"],
+ "Metals and chemical elements.": ["Gold", "Silber", "Eisen", "Kupfer", "Metall", "Sauerstoff", "Wasserstoff", "Kohlenstoff", "Stickstoff"], "Scientific units.": ["Meter"], "Letters and musical notes.": ["Buchstabe", "Note"],
+ "Cafés, cinemas, hotels and restaurants.": ["Café", "Kino", "Hotel", "Restaurant"],
+ "Different parts of speech used as nouns (most importantly, this category contains verb substantivisations, but also languages, colours and so on).": ["Leben", "Kochen", "Deutsch"],
+}
+SENT = []
+for l in GG["sentidos"]:
+    if l["en"] not in SENT_PT: erros.append("sentidos: linha sem tradução: " + l["en"]); continue
+    ex = SENT_EX.get(l["en"], [])
+    for w in ex:
+        if w not in BANCO or BANCO[w].get("g") not in ("m", "f", "n"): erros.append("sentidos: exemplo fora do banco ou sem gênero: " + w)
+    SENT.append({"g": l["g"], "en": l["en"], "pt": SENT_PT[l["en"]], "mas": l["mas"], "ex": ex})
+for k in list(SENT_PT) + list(SENT_EX):
+    if k not in [l["en"] for l in GG["sentidos"]]: erros.append("sentidos: linha que a fonte não tem: " + k)
+GENERO = {"suf": {g: GG["sufixos"][g]["valores"] for g in "mfn"}, "ind": GG["indicacoes"], "sent": SENT}
+CLASSES = [{k: c[k] for k in ("classe", "nom", "acc", "dat", "gen", "pl", "plDat", "exemplo")} for c in D["classes_decl"]]
+
+# ---- compostos e derivados: pela etimologia do verbete ("Haus +‎ Tür"; "Lehrer +‎ -in") ----
+COMP = {}; DERIV = {}
+for w, x in BANCO.items():
+    if x.get("cl") != "substantivo": continue
+    for et in D["palavras"][w].get("etimologia", []):
+        m = re.search(r"([A-Za-zÄÖÜäöüß-]+(?: \([^)]*\))?(?: \+\u200e [A-Za-zÄÖÜäöüß-]+(?: \([^)]*\))?)+)", et)
+        if not m: continue
+        partes = [re.sub(r" \(.*$", "", t).strip() for t in m.group(1).split(" +\u200e ")]
+        ult = partes[-1]
+        if ult.startswith("-"):
+            if w.lower().endswith(ult[1:].lower()): DERIV[w] = ult
+        elif ult[0].isupper() and w.lower().endswith(ult.lower()) and len(w) > len(ult) + 1 and ult != w:
+            COMP[w] = {"partes": partes, "ult": ult}
+        break
 for w, base in FORMAS.items():
     p = D["palavras"].get(w)
     if not p: erros.append("forma sem verbete baixado: " + w); continue
@@ -131,12 +266,31 @@ for w, x in PAL.items():
 # (2) o nome de cada letra de vogal é a própria vogal longa
 for a in ALF:
     if a["m"] in "aeiouäöü": conf.append(("nome da vogal %s = vogal longa (%s)" % (a["m"], a["ipa"]), a["ipa"].endswith("ː/")))
+# (3) toda palavra que a fonte cita com artigo (nas listas de exceções e na tabela de sentidos) e que está no banco tem, no dicionário, o gênero desse artigo
+ART_G = {"der": "m", "die": "f", "das": "n"}; vistos = set()
+textos = [v["valor"] for k, v in D["notas"].items() if k.startswith("gen_")] + [l["mas"] for l in GG["sentidos"]]
+for t in textos:
+    t = re.sub(r"der/\(?das\)? ", "", t)
+    for art, lista in re.findall(r"\b(der|die|das) ((?:\([^)]*\) )?[A-ZÄÖÜ][a-zäöüß]+(?:, [A-ZÄÖÜ][a-zäöüß]+)*)", t):
+        for w in re.sub(r"\([^)]*\) ", "", lista).split(", "):
+            if (art, w) in vistos or genero1(w) is None: continue
+            vistos.add((art, w)); conf.append(("a fonte escreve %s %s; o dicionário dá %s" % (art, w, BANCO[w]["g"]), BANCO[w]["g"] == ART_G[art]))
+# (4) os exemplos da tabela de classes de declinação ("der Berg, des Berg(e)s, die Berge") batem com o gênero e o plural do dicionário
+for c in D["classes_decl"]:
+    m = re.match(r"^(der|die|das) (\S+), \S+ \S+, die (\S+)$", c["exemplo"])
+    if not m: erros.append("classes: exemplo fora do formato: " + c["exemplo"]); continue
+    w = m.group(2)
+    if genero1(w) is None: continue
+    conf.append(("classe %s: %s; dicionário: %s, plural %s" % (c["classe"], c["exemplo"], BANCO[w]["g"], BANCO[w].get("pl")), BANCO[w]["g"] == ART_G[m.group(1)] and m.group(3) in BANCO[w].get("pl", [])))
+# (5) composto: a última parte, quando está no banco, é mesmo o fim da palavra (garantido acima) e é substantivo
+for w, c in COMP.items():
+    if c["ult"] in BANCO: conf.append(("composto %s: última parte %s é substantivo do banco" % (w, c["ult"]), BANCO[c["ult"]].get("cl") == "substantivo"))
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "FORMAS": FORMAS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
-print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras; %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(conf)))
+print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

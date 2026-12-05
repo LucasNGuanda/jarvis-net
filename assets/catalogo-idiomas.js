@@ -14,7 +14,7 @@ window.AREAS.push(
 window.CATALOGO.push(
   { id:"DG", area:"deu", letra:"DG", cor:"--mDE", nome:"Gramática alemã", desc:"Do alfabeto aos casos, à declinação dos adjetivos, à posição do verbo e ao discurso indireto.", temas:[
     ["DG01","Alfabeto, pronúncia e ortografia (umlauts e ß)",[],true],
-    ["DG02","Substantivos: gênero, plural e a letra maiúscula",[]],
+    ["DG02","Substantivos: gênero, plural e a letra maiúscula",[],true],
     ["DG03","Artigos definidos e indefinidos",[]],
     ["DG04","Nominativo e acusativo",[]],
     ["DG05","Dativo",[]],

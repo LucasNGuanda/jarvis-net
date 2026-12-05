@@ -116,6 +116,68 @@ nota("ich_ach_onde", fon, U_FON, "The allophone [x] occurs after back vowels and
 nota("chen", fon, U_FON, "The diminutive suffix -chen is always pronounced with an ich-Laut [-çən].")
 nota("final_sul", fon, U_FON, "However, in Southern Standard German, in Swiss Standard German and Austrian Standard German, final-obstruent devoicing does not occur", "does not occur")
 
+# ================= gênero e plural (Wikipedia: Grammatical gender in German; German nouns) =================
+gg = pagina("Grammatical_gender_in_German"); U_GG = WP + "Grammatical_gender_in_German"
+G3 = (("Masculine", "m"), ("Feminine", "f"), ("Neuter", "n"))
+genero = {"sufixos": {}, "indicacoes": {}, "sentidos": [], "fonte": "Wikipedia (en): Grammatical gender in German", "url": U_GG}
+for nome, g in G3:
+    i = [k for k, l in enumerate(gg) if l.startswith("| %s endings | %s gender indications" % (nome, nome))]
+    if len(i) != 1: erros.append("gênero: cabeçalho das terminações não encontrado: " + nome); continue
+    c = cel(gg[i[0] + 1])
+    if len(c) != 2 or not c[0].startswith("-"): erros.append("gênero: linha das terminações fora do formato: " + gg[i[0] + 1][:80]); continue
+    genero["sufixos"][g] = {"valores": [x.strip() for x in c[0].split(",")], "trecho": gg[i[0] + 1][:300]}
+    ind = [c[1]]; k = i[0] + 2
+    while k < len(gg) and gg[k].startswith("| ") and " endings | " not in gg[k] and len(cel(gg[k])) == 1: ind.append(cel(gg[k])[0]); k += 1
+    genero["indicacoes"][g] = ind
+i = [k for k, l in enumerate(gg) if l.startswith("| Masculine (der) | ")]
+if len(i) != 1: erros.append("gênero: tabela dos sentidos não encontrada")
+else:
+    k = i[0]; g = None
+    while k < len(gg) and gg[k].startswith("| "):
+        c = cel(gg[k]); m = re.match(r"^(Masculine|Feminine|Neuter) \((der|die|das)\)$", c[0])
+        if m: g = dict(G3)[m.group(1)]; c = c[1:]
+        if c and c[0]: genero["sentidos"].append({"g": g, "en": c[0], "mas": c[1] if len(c) > 1 else "", "trecho": gg[k][:300]})
+        k += 1
+    if len(genero["sentidos"]) < 20: erros.append("gênero: poucas linhas de sentido (%d)" % len(genero["sentidos"]))
+nota("gen_tres", gg, U_GG, "All German nouns are included in one of three genders: masculine, feminine or neuter.")
+nota("gen_artigo", gg, U_GG, "In German, it is useful to memorize nouns with their accompanying definite article in order to remember their gender.")
+nota("gen_80", gg, U_GG, "However, for about 80% of nouns, the grammatical gender can be deduced from their singular and plural forms and their meaning.")
+nota("gen_sufixos", gg, U_GG, "Derivational suffixes in particular, together with most noun endings, consistently relate with specific genders", "(as reflected in the first column).")
+nota("gen_nao_regra", gg, U_GG, "Nevertheless, the details in the second column are not solid rules, and their irregularities should be noted.")
+nota("gen_sentido", gg, U_GG, "The gender of many nouns can be seen by their meaning.")
+nota("gen_sentido_perde", gg, U_GG, "However, in almost all circumstances, the rules in the paragraph above override those given here.")
+nota("gen_composto", gg, U_GG, "Compound words usually carry the gender of their last element.")
+nota("gen_ung", gg, U_GG, "When -ung is used as a suffix to create a noun from a verb, the result is always feminine, e.g. die Bildung (from bilden).")
+nota("gen_ung_exc", gg, U_GG, "A few exceptions exist where -ung derives from the verb's stem, such as der Sprung (from springen) and der Schwung (from schwingen)", "(from schwingen)")
+nota("gen_in_quimica", gg, U_GG, "Chemical terms which end in -in (pronounced [iːn]) are neuter (das Benzin, das Protein).")
+nota("gen_e_neutros", gg, U_GG, "A few neuter nouns, the most common of which are: das Auge, das Ende", "das Regime.")
+nota("gen_e_masc", gg, U_GG, "Nine exceptional masculines: der Buchstabe, der Friede", "der Wille")
+nota("gen_e_fracos", gg, U_GG, "The weak masculines which are names of male persons and animals: der Affe, der Bote, der Hase, der Junge, der Löwe", "der Löwe")
+nota("gen_us_exc", gg, U_GG, "Except das Genus (gender), das Korpus", "das Tor (gate).")
+nota("gen_ma_exc", gg, U_GG, "Excluding die Firma, die Insel", "der Zement.")
+nota("gen_a_exc", gg, U_GG, "Apart from das Sofa, das Genie", "das Purpur.")
+nota("gen_dois", gg, U_GG, "There are a number of words with two meanings distinguished by gender.")
+nota("gen_mono", gg, U_GG, "Monosyllabic nouns from verbs are often masculine", "mainly masculine.")
+gn = pagina("German_nouns"); U_GN = WP + "German_nouns"
+nota("nom_propriedades", gn, U_GN, "As in many related Indo-European languages, German nouns possess a grammatical gender; the three genders are masculine, feminine, and neuter.")
+nota("nom_objetos", gn, U_GN, "Words for objects without obvious masculine or feminine characteristics like 'bridge' or 'rock' can be masculine, feminine, or neuter.")
+nota("nom_maiuscula", gn, U_GN, "German is unusual among languages using the Latin alphabet in that all nouns are always capitalized", "\"das Buch\").")
+nota("nom_compostos", gn, U_GN, "Noun compounds are written together with no spacing", "\"Spionagesatellit\").")
+nota("pl_formas", gn, U_GN, "Plurals are normally formed by adding -e, -en, -er (or nothing) to the noun, and sometimes a vowel is also changed (the umlaut).")
+nota("pl_s", gn, U_GN, "Moreover, recent loanwords from French and English often keep the -s plural ending.")
+nota("pl_dativo", gn, U_GN, "I: In the dative case, all nouns which do not already have an -n or -s ending add -n.")
+nota("nom_tres_formas", gn, U_GN, "Given the nominative singular, genitive singular, and nominative plural of a noun, it is possible to determine its declension.")
+classes_decl = []
+i = [k for k, l in enumerate(gn) if l.startswith("| Class / Case | Nominative")]
+if len(i) != 1: erros.append("German nouns: tabela das classes de declinação não encontrada")
+else:
+    k = i[0] + 2
+    while k < len(gn) and gn[k].startswith("| "):
+        c = cel(gn[k])
+        if len(c) == 8: classes_decl.append({"classe": c[0], "nom": c[1], "acc": c[2], "dat": c[3], "gen": c[4], "pl": c[5], "plDat": c[6], "exemplo": c[7], "url": U_GN, "trecho": gn[k][:300]})
+        k += 1
+    if len(classes_decl) != 13: erros.append("German nouns: esperava 12+1 classes de declinação, achei %d" % len(classes_decl))
+
 # ================= sons e exemplos (Wikipedia: Help:IPA/Standard German) =================
 U_IPA = WP + "Help:IPA/Standard_German"; sons = []
 for l in pagina("Help_IPA_Standard_German"):
@@ -183,10 +245,10 @@ def tabela_decl(sec_html):
             elif len(c) == 4: d[c[0]] = {"sg": c[3], "art_sg": c[2]}   # só singular
             else: d[c[0]] = {"bruto": c[1:]}
     return d if len(d) == 4 else None
-palavras = {}
+palavras = {}; avisos = []
 for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
     w = os.path.basename(f)[:-5]; t = open(f, encoding="utf-8").read(); s = secao_de(t)
-    if not s: erros.append("verbete sem seção German: " + w); continue
+    if not s: avisos.append("verbete sem seção German (fica fora): " + w); continue
     ipas = []
     for li in re.findall(r"<li>((?:(?!</li>).)*?IPA<sup>(?:(?!</li>).)*?)</li>", s, flags=re.S) or re.findall(r"<li>((?:(?!</li>).)*?title=\"Appendix:German pronunciation\"(?:(?!</li>).)*?)</li>", s, flags=re.S):
         tx = limpa(li); vals = [limpa(x) for x in re.findall(r'<span class="IPA[^"]*"[^>]*>(.*?)</span>', li, flags=re.S)]
@@ -225,12 +287,15 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
             if d: e["decl"] = d; nt = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,80})$", converte("<div id=\"mw-content-text\">" + corpo)); e["decl_notas"] = {a: b for a, b in nt}
         entradas.append(e)
     if not entradas: erros.append("verbete sem classe reconhecida: " + w); continue
-    if not ipas: erros.append("verbete sem pronúncia: " + w)
-    palavras[w] = {"url": WT + w, "fonte": "Wiktionary (en): " + w, "pronuncia": ipas, "entradas": entradas}
+    if not ipas: avisos.append("verbete sem pronúncia (só serve a bancos que não a exigem): " + w)
+    # etimologia: o primeiro parágrafo de cada seção "Etymology" do alemão (serve para reconhecer palavra composta: "Haus + Tür")
+    etim = [limpa(x)[:300] for x in re.findall(r'<h[34] id="Etymology[^"]*">[^<]*</h[34]>.*?<p>(.*?)</p>', s, flags=re.S)]
+    palavras[w] = {"url": WT + w, "fonte": "Wiktionary (en): " + w, "pronuncia": ipas, "etimologia": etim, "entradas": entradas}
 
+print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

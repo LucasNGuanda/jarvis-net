@@ -179,7 +179,7 @@
     liga(el, "m", (m) => { modo = m; prox(); }); q("[data-v=conf]").addEventListener("click", confere); q("[data-v=prox]").addEventListener("click", prox); inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); confere(); } }); F.ligaTecladoRu(el, inp); SIM.deBotaoOuvir(el, () => w);
     SIM.deDigita._ult = { semente: (n) => { r = rng(n); fila = []; certos = feitos = 0; prox(); }, modo: (m) => { modo = m; prox(); }, responde: (t) => { inp.value = t; confere(); }, est: () => ({ w, modo, res, certos, feitos }) }; prox(); };
 
-  /* nome: "Jogo de pares: palavra e sentido" · matéria: Alemão · tema: DG01 */
+  /* nome: "Jogo de pares: palavra e sentido" · matéria: Alemão · tema: DG01, DG02 */
   SIM.dePares = (el, F, o) => { const N = 6, banco = () => (o && o.lista) || Z.todas(); let r = rng(1), esq = [], dir = [], selE = null, selD = null, feitos = new Set(), tent = 0, erro = null;
     el.insertAdjacentHTML("beforeend", `<div data-v="jogo" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;max-width:640px;margin:0 auto"></div><div class="bts" style="justify-content:center;margin-top:10px"><button class="bt peq" data-v="novo">novas palavras</button></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
