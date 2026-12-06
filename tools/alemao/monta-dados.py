@@ -482,6 +482,77 @@ pr_int_lista = [{"valor": l, "trecho": l, "url": U_GP} for l in secao(gp, "Inter
 _i0 = next(k for k, l in enumerate(gp) if l == "== Classification and usage =="); _i1 = next(k for k, l in enumerate(gp) if l == "== References ==")
 pronomes = {"grupos": pr_grupos, "pes": pr_pes, "poss": pr_poss, "mein": pr_mein, "rel": pr_rel, "art": pr_art, "dem": pr_dem, "dem_lista": pr_dem_lista, "int_lista": pr_int_lista, "linhas": gp[_i0:_i1]}
 
+# ================= verbos (Wikipedia: German conjugation) — DG09 em diante =================
+gv = pagina("German_conjugation"); U_GV = WP + "German_conjugation"
+for ch, com, fim in [
+    ("vb_def", "German verbs are conjugated depending on their usage as in English.", None),
+    ("vb_pessoa", "Verbs in German are modified depending on the persons (identity) and number of the subject", None),
+    ("vb_citacao", "The citation form of German verbs is the infinitive form", None),
+    ("vb_troca", "To conjugate regular verbs, this is removed and replaced with alternative endings", "alternative endings"),
+    ("vb_irregular", "In general, irregular forms of German verbs exist to make for easier and clearer pronunciation", None),
+    ("vb_sujeito", "The subject does not have to be one of these pronouns", None),
+    ("vb_ball", "For example, in the sentences Der Ball ist rund.", "third-person singular."),
+    ("vb_iguais", "In German, the first-person and third-person plural and second-person plural-polite forms are identical", None),
+    ("vb_presente_uso", "The German present tense matches both the English present", "no direct equivalent."),
+    ("vb_presente_forma", "It is formed similarly to the English present tense, by directly conjugating", None),
+    ("vb_futuro_coloquial", "A colloquial method to express future actions is to use present tense", None),
+    ("vb_e_ich", "The ending -e in the first-person singular of the present is always kept in normal written style", "(ich lieb', ich sag')."),
+    ("vb_sibilante", "For verbs whose roots end in a sibilant sound (s, ß, z, ss, x), the -st ending is changed to -t.", None),
+    ("vb_el_er", "When a verb stem ends in -el or -er, the ending -en is dropped in favor of -n.", None),
+    ("vb_t", "When a verb stem ends in -t, an intermediate -e- is added before most endings", None),
+    ("vb_vogal", "Certain verbs change their stem vowel for the second-person and third-person singular forms.", None),
+    ("vb_tres", "These usually follow one of three patterns:", "three patterns:"),
+    ("vb_modal", "In modal verbs, the stem vowel will change for all conjugations of the singular simple present.", None),
+    ("vb_modal_fim", "In addition, the ending will be missing for the first and third person conjugations", None)]:
+    nota(ch, gv, U_GV, com, fim)
+vb_padroes = [{"valor": l, "trecho": l, "url": U_GV} for l in gv if re.match(r"^[ae] → (ie|i|ä)$", l)]
+if len(vb_padroes) != 3: erros.append("verbos: os três padrões de troca de vogal não foram achados (%d)" % len(vb_padroes))
+vb_pessoas = [{"valor": l, "trecho": l, "url": U_GV} for l in secao(gv, "German tenses and moods") if re.match(r"^(First-person|Second-person|Third person|Third-person)", l)]
+vb_ex = [{"valor": l, "trecho": l, "url": U_GV} for l in gv[:40] if re.match(r"^(To do|I do|He does|I did|He did|To know|I know|I knew|To sing|I sing|I sang|I buy the book|I will buy the book|She will buy the book|I have bought the book|She has bought the book); ", l)]
+vb_modelos = {}
+for k, l in enumerate(gv):
+    m = re.match(r"^== (.*) ==$", l)
+    if not m: continue
+    j = k + 1; linhas_m = {}; ind = False; bloco_m = None
+    while j < len(gv) and not gv[j].startswith("== "):
+        c = cel(gv[j])
+        if c and c[0] in ("Indikativ", "Konditional", "Konjunktiv", "Imperativ"): bloco_m = c[0]; cab = c[1:]
+        elif c and bloco_m == "Indikativ" and c[0] in ("Präsens", "Present") and len(c) == 7: linhas_m["pres"] = {"celulas": c[1:], "trecho": gv[j], "url": U_GV}
+        elif c and bloco_m == "Indikativ" and c[0].startswith("Präteritum") and len(c) == 7: linhas_m["pret"] = {"celulas": c[1:], "trecho": gv[j], "url": U_GV}
+        elif c and bloco_m == "Konjunktiv" and c[0] in ("Konjunktiv I", "Konjunktiv II") and len(c) == 7: linhas_m["sub1" if c[0].endswith(" I") else "sub2"] = {"celulas": c[1:], "trecho": gv[j], "url": U_GV}
+        elif bloco_m == "Imperativ" and gv[j].startswith("|") and "imp" not in linhas_m:
+            c2 = [x.strip() for x in gv[j].split("|")[1:]]
+            if len(c2) >= 6: linhas_m["imp"] = {"celulas": c2, "trecho": gv[j], "url": U_GV, "cab": cab}
+        j += 1
+    if "pres" in linhas_m:
+        mv = re.search(r"\(([a-zäöüß]+), ", m.group(1)) or re.search(r"(?:verbs )?([a-zäöüß]+) \(to ", m.group(1)) or re.search(r"^([a-zäöüß]+) \(", m.group(1))
+        if not mv: erros.append("verbos: seção-modelo sem verbo reconhecido: " + m.group(1)); continue
+        vb_modelos[mv.group(1)] = {"titulo": m.group(1), "linhas": linhas_m}
+if sorted(vb_modelos) != sorted(["lieben", "handeln", "arbeiten", "fahren", "geben", "gehen", "dürfen", "werden", "sein", "haben", "tun"]): erros.append("verbos: modelos da Wikipedia diferentes do esperado: %s" % sorted(vb_modelos))
+_v0 = next(k for k, l in enumerate(gv) if l.startswith("German verbs are conjugated")); _v1 = next(k for k, l in enumerate(gv) if l == "== Notes ==")
+verbos_wp = {"padroes": vb_padroes, "pessoas": vb_pessoas, "ex": vb_ex, "modelos": vb_modelos, "linhas": [l for l in gv[_v0:_v1] if not l.startswith("|")]}
+
+def tabela_conj(sec_html):
+    """tabela "Conjugation of …" do verbete de um verbo: cada casa traz na classe a etiqueta (1|s|pres, 2|p|sub:I, s|imp, past|part…).
+    Devolve {"titulo", "formas": {etiqueta: [formas, na ordem da casa]}, "marcas": {etiqueta: [índices das formas com nota]}, "notas"}."""
+    for m in re.finditer(r'<table[^>]*inflection-table-de[^>]*>(?:(?!</table>).)*</table>', sec_html, flags=re.S):
+        t = m.group(0); cap = re.search(r"<caption[^>]*>(.*?)</caption>", t, flags=re.S); cap = limpa(cap.group(1)) if cap else ""
+        if not cap.startswith("Conjugation of"): continue
+        d = {}; marcas = {}
+        for td in re.finditer(r"<td[^>]*>(.*?)</td>", t, flags=re.S):
+            c = td.group(1); tags = sorted(set(html.unescape(x) for x in re.findall(r'lang-de ([^" ]+)-form-of', c)))
+            if len(tags) != 1: continue
+            for k, ped in enumerate(re.split(r"<br\s*/?>", c)):
+                tem = bool(re.search(r"<sup", ped)); f = limpa(re.sub(r"<sup.*?</sup>", "", ped, flags=re.S))
+                if not f: continue
+                d.setdefault(tags[0], []).append(f)
+                if tem: marcas.setdefault(tags[0], []).append(len(d[tags[0]]) - 1)
+        aux = re.search(r"auxiliary</span>\s*</th>\s*<td[^>]*>(.*?)</td>", t, flags=re.S)
+        resto = sec_html[m.end():m.end() + 1500]
+        notas = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,160})$", converte('<div id="mw-content-text">' + t + resto[:600]))
+        return {"titulo": cap, "formas": d, "marcas": marcas, "notas": {a: b for a, b in notas}, "aux": limpa(aux.group(1)) if aux else ""}
+    return None
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -600,6 +671,8 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
         e = {"classe": m.group(2), "cabeca": cabeca[:400], "generos": generos, "genitivo": formas("genitive"), "plural": formas("plural"), "defs": defs[:24], "exemplos": [x for x in exs if len(x[0]) <= 90][:6]}
         if m.group(2) == "Verb":
             e["verbo"] = {k2: formas(k2) for k2 in ("third-person singular present", "past tense", "past participle", "auxiliary")}; e["classe_verbo"] = re.findall(r"\((class [^,)]*|weak|strong|irregular[^,)]*|preterite-present)", cabeca)[:2]
+            d = tabela_conj(corpo)
+            if d: e["conj"] = d
         if m.group(2) == "Adjective": e["adj"] = {k2: formas(k2) for k2 in ("comparative", "superlative")}
         if m.group(2) == "Adjective":
             d = tabela_adj(corpo)
@@ -634,7 +707,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

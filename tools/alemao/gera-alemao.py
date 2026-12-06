@@ -1130,12 +1130,166 @@ er_def = [d for e in D["palavras"]["er"]["entradas"] if e["classe"] == "Pronoun"
 if len(er_def) != 1: erros.append("verbete er: não achei a definição 'it (when the grammatical gender … is masculine (der))'")
 PRONS = {"erEn": (er_def or [""])[0], "intLista": [x["valor"] for x in PW["int_lista"]], "grupos": GRUPOS, "poss": POSS, "ihr": IHR, "meinWp": mw, "refl": REFL, "dem": DEMX, "int": INT, "ind": IND, "frases": FRP, "demLista": [x["valor"] for x in PW["dem_lista"]]}
 
+# ================= verbos (DG09 em diante) =================
+# Cada verbo: tabela "Conjugation of …" do verbete (presente, pretérito, os dois subjuntivos, imperativo, particípios, auxiliar).
+# À mão: a palavra em inglês que tem de estar numa definição do verbete e a tradução. Verbo novo entra por esta lista.
+V_PT = [["sein", "be", "ser, estar"], ["haben", "have", "ter"], ["werden", "become", "tornar-se, ficar"], ["machen", "make", "fazer"], ["sagen", "say", "dizer"], ["gehen", "go", "ir, andar"],
+ ["kommen", "come", "vir"], ["sehen", "see", "ver"], ["geben", "give", "dar"], ["nehmen", "take", "pegar, tomar"], ["sprechen", "speak", "falar"], ["essen", "eat", "comer"], ["lesen", "read", "ler"],
+ ["fahren", "go", "ir (de veículo), dirigir"], ["schlafen", "sleep", "dormir"], ["laufen", "run", "correr, andar"], ["tragen", "carry", "carregar, usar (roupa)"], ["helfen", "help", "ajudar"], ["wissen", "know", "saber"],
+ ["arbeiten", "work", "trabalhar"], ["lernen", "learn", "aprender, estudar"], ["wohnen", "live", "morar"], ["spielen", "play", "brincar, jogar, tocar"], ["kaufen", "buy", "comprar"], ["fragen", "ask", "perguntar"],
+ ["antworten", "answer", "responder"], ["finden", "find", "achar, encontrar"], ["trinken", "drink", "beber"], ["schreiben", "write", "escrever"], ["bleiben", "remain", "ficar, permanecer"], ["heißen", "called", "chamar-se"],
+ ["leben", "live", "viver"], ["lieben", "love", "amar"], ["hören", "hear", "ouvir"], ["öffnen", "open", "abrir"], ["warten", "wait", "esperar"], ["reisen", "travel", "viajar"], ["tanzen", "dance", "dançar"],
+ ["sitzen", "sit", "estar sentado"], ["stehen", "stand", "estar de pé, ficar"], ["denken", "think", "pensar"], ["bringen", "bring", "trazer, levar"], ["kennen", "know", "conhecer"], ["treffen", "meet", "encontrar (alguém), acertar"],
+ ["vergessen", "forget", "esquecer"], ["fallen", "fall", "cair"], ["halten", "hold", "segurar, manter"], ["lassen", "let", "deixar"], ["tun", "do", "fazer"], ["brauchen", "need", "precisar de"], ["suchen", "search", "procurar"],
+ ["zeigen", "show", "mostrar"], ["glauben", "believe", "acreditar"], ["danken", "thank", "agradecer"], ["folgen", "follow", "seguir"], ["gefallen", "please", "agradar"], ["raten", "advise", "aconselhar; adivinhar"],
+ ["rechnen", "calculate", "calcular, fazer contas"], ["zeichnen", "draw", "desenhar"], ["studieren", "study", "estudar (na faculdade)"], ["können", "can", "poder, saber (fazer)"], ["müssen", "must", "ter de"],
+ ["wollen", "want", "querer"], ["sollen", "should", "dever"], ["dürfen", "allowed", "poder (ter permissão)"], ["mögen", "like", "gostar de"], ["anfangen", "begin", "começar"], ["aufstehen", "get up", "levantar-se"],
+ ["einkaufen", "shop", "fazer compras"], ["anrufen", "call", "telefonar para"], ["mitkommen", "come along", "vir junto"], ["ankommen", "arrive", "chegar"], ["fernsehen", "watch", "ver televisão"], ["zumachen", "close", "fechar"],
+ ["aufmachen", "open", "abrir"], ["verstehen", "understand", "entender"], ["bekommen", "receive", "receber, ganhar"], ["beginnen", "begin", "começar"], ["besuchen", "visit", "visitar"], ["erzählen", "tell", "contar (uma história)"],
+ ["verkaufen", "sell", "vender"], ["gehören", "belong", "pertencer"], ["entdecken", "discover", "descobrir"], ["waschen", "wash", "lavar"], ["backen", "bake", "assar (pão, bolo)"], ["atmen", "breathe", "respirar"],
+ ["sammeln", "collect", "colecionar, juntar"], ["wandern", "hike", "fazer caminhada"], ["handeln", "act", "agir; negociar"], ["singen", "sing", "cantar"]]
+VW = D["verbos"]; CW["paginas"]["German_conjugation"] = VW["linhas"]
+PESV = ["1|s", "2|s", "3|s", "1|p", "2|p", "3|p"]; PRONV = ["ich", "du", "er", "wir", "ihr", "sie"]
+VERB = {}; cab_div = []
+def v_formas(c, tag, pron=None, w=""):
+    r = []
+    for f in c["formas"].get(tag, []):
+        if pron:
+            if not f.startswith(pron + " "): erros.append("verbo %s: a forma '%s' (%s) não começa pelo pronome %s" % (w, f, tag, pron)); continue
+            f = f[len(pron) + 1:]
+        f = re.sub(r"\s*\((du|ihr)\)$", "", f).strip()
+        if f and f not in r: r.append(f)
+    return r
+for w, en, pt in V_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("verbo sem verbete baixado: " + w); continue
+    es = [e for e in p["entradas"] if e["classe"] == "Verb" and e.get("conj") and palavra_en(e["defs"], en)]
+    if not es: erros.append("verbo %s: nenhuma entrada Verb com tabela e com '%s' na definição (%s)" % (w, en, [e["defs"][:3] for e in p["entradas"] if e["classe"] == "Verb"][:2])); continue
+    e = es[0]; c = e["conj"]
+    mt = re.match(r"^Conjugation of (\S+) \((.*), auxiliary (.*)\)$", c["titulo"])
+    if not mt or mt.group(1) != w: erros.append("verbo %s: título da tabela fora do formato: %s" % (w, c["titulo"])); continue
+    x = {"pt": pt, "en": next(d for d in e["defs"] if palavra_en([d], en))[:110], "ipa": (p["pronuncia"][0]["valores"][0] if p["pronuncia"] else ""), "classe": mt.group(2), "aux": [a.strip() for a in mt.group(3).split(" or ")]}
+    for nome, suf in (("pres", "pres"), ("pret", "pret"), ("sub1", "sub:I"), ("sub2", "sub:II")):
+        x[nome] = [v_formas(c, PESV[i] + "|" + suf, PRONV[i], w) for i in range(6)]
+        if any(not f for f in x[nome]): erros.append("verbo %s: casa vazia em %s" % (w, nome))
+    x["imp"] = {"s": v_formas(c, "s|imp"), "p": v_formas(c, "p|imp")}; x["part1"] = v_formas(c, "pres|part"); x["part2"] = v_formas(c, "past|part")
+    if not x["imp"]["s"] or not x["imp"]["p"] or not x["part2"]:
+        if mt.group(2) != "preterite-present": erros.append("verbo %s: sem imperativo ou particípio na tabela" % w)
+    x["sep"] = any(" " in f for l in x["pres"] for f in l)
+    if x["sep"] and not all(len(f.split(" ")) == 2 and w == f.split(" ")[1] + w[len(f.split(" ")[1]):] and w.startswith(f.split(" ")[1]) for l in x["pres"] for f in l): erros.append("verbo separável %s: a partícula das formas não é o começo do infinitivo" % w)
+    x["nota2"] = c["notas"].get("1", "")
+    # cruzamento: o cabeçalho do verbete (3ª do singular do presente, pretérito, particípio) × a tabela do mesmo verbete
+    hv = e.get("verbo", {})
+    for rot, lst, onde in (("third-person singular present", hv.get("third-person singular present", []), x["pres"][2]), ("past tense", hv.get("past tense", []), x["pret"][0]), ("past participle", hv.get("past participle", []), x["part2"])):
+        junta = lambda f: f if not x["sep"] or " " not in f else f.split(" ")[1] + f.split(" ")[0]
+        for f in lst:
+            if f not in onde and f not in [junta(g) for g in onde]: cab_div.append([w, rot, f, onde])
+    VERB[w] = x
+conf.append(("verbos: 3ª do singular do presente do cabeçalho de cada verbete × tabela do mesmo verbete (%s)" % [d for d in cab_div if d[1].startswith("third")], not [d for d in cab_div if d[1].startswith("third")]))
+# os modelos da Wikipedia (11 verbos) × as tabelas do dicionário: cada forma escrita na Wikipedia tem de ser uma das que o dicionário dá na mesma casa
+def wp_vars(v):
+    v = re.sub(r"\s*\(archaic [^)]*\)", "", v); r = []
+    for q in v.split("/"):
+        m = re.match(r"^(.*)\((\w+)\)(.*)$", q.strip())
+        r += [m.group(1) + m.group(3), m.group(1) + m.group(2) + m.group(3)] if m else [q.strip()]
+    return [q for q in r if q]
+MODELOS = {}; cruz_mod = {"pres": [0, 0, []], "pret": [0, 0, []], "sub1": [0, 0, []], "sub2": [0, 0, []]}
+for w, mdl in VW["modelos"].items():
+    if w not in VERB: erros.append("modelo da Wikipedia sem verbo no banco: " + w); continue
+    MODELOS[w] = {"titulo": mdl["titulo"], "pres": mdl["linhas"]["pres"]["celulas"]}
+    for t in cruz_mod:
+        if t not in mdl["linhas"]: continue
+        for i, cel_ in enumerate(mdl["linhas"][t]["celulas"]):
+            for f in wp_vars(cel_):
+                cruz_mod[t][0] += 1
+                if f in VERB[w][t][i]: cruz_mod[t][1] += 1
+                else: cruz_mod[t][2].append("%s %s %d: %s × %s" % (w, t, i, f, VERB[w][t][i]))
+conf.append(("verbos-modelo da Wikipedia × dicionário, presente: %d de %d (%s)" % (cruz_mod["pres"][1], cruz_mod["pres"][0], cruz_mod["pres"][2]), cruz_mod["pres"][0] >= 66 and cruz_mod["pres"][1] == cruz_mod["pres"][0]))
+PES_PT = ["1ª do singular", "2ª do singular, informal", "2ª do singular, informal (em cartas)", "2ª de cortesia", "3ª do singular", "1ª do plural", "2ª do plural", "3ª do plural"]
+if len(VW["pessoas"]) != len(PES_PT): erros.append("verbos: a lista de pessoas da Wikipedia tem %d linhas, e não %d" % (len(VW["pessoas"]), len(PES_PT)))
+# frases das fontes com o verbo no presente marcado: [frase, fonte, [[pedaço, infinitivo, pessoa (0 = ich … 5 = sie/Sie)]], tradução do site]
+FRV_PT = [
+ ["Ich gehe jetzt.", "wt:gehen", [["gehe", "gehen", 0]], "Eu vou embora agora."],
+ ["Wann geht dein Zug?", "wt:gehen", [["geht", "gehen", 2]], "Quando parte o seu trem?"],
+ ["Wie geht es dir?", "wt:gehen", [["geht", "gehen", 2]], "Como vai você?"],
+ ["Er sieht nicht gut.", "wt:sehen", [["sieht", "sehen", 2]], "Ele não enxerga bem."],
+ ["Es gibt kein Wasser in dieser Wüste.", "wt:geben", [["gibt", "geben", 2]], "Não há água neste deserto."],
+ ["Die Polizei nimmt die Angriffe ernst.", "wt:nehmen", [["nimmt", "nehmen", 2]], "A polícia leva os ataques a sério."],
+ ["Ich spreche Deutsch.", "wt:sprechen", [["spreche", "sprechen", 0]], "Eu falo alemão."],
+ ["Er isst gern Schokolade.", "wt:essen", [["isst", "essen", 2]], "Ele gosta de comer chocolate."],
+ ["Ich esse einen Apfel.", "wt:essen", [["esse", "essen", 0]], "Eu estou comendo uma maçã."],
+ ["Ich lese gerne Autobiographien.", "wt:lesen", [["lese", "lesen", 0]], "Eu gosto de ler autobiografias."],
+ ["Der Fuchs fährt aus dem Bau.", "wt:fahren", [["fährt", "fahren", 2]], "A raposa sai disparada da toca."],
+ ["Das Projekt läuft erfolgreich.", "wt:laufen", [["läuft", "laufen", 2]], "O projeto anda com sucesso."],
+ ["Vorsicht, er trägt eine Waffe!", "wt:tragen", [["trägt", "tragen", 2]], "Cuidado, ele está carregando uma arma!"],
+ ["Die Bäume tragen im Herbst Früchte.", "wt:tragen", [["tragen", "tragen", 5]], "As árvores dão frutos no outono."],
+ ["Ich weiß, wo du bist.", "wt:wissen", [["weiß", "wissen", 0], ["bist", "sein", 1]], "Eu sei onde você está."],
+ ["Ich lerne Spanisch.", "wt:lernen", [["lerne", "lernen", 0]], "Eu estou aprendendo espanhol."],
+ ["Ich wohne in Berlin.", "wt:wohnen", [["wohne", "wohnen", 0]], "Eu moro em Berlim."],
+ ["Die Kinder spielen draußen.", "wt:spielen", [["spielen", "spielen", 5]], "As crianças estão brincando lá fora."],
+ ["Die Katze spielt mit einer Schnur.", "wt:spielen", [["spielt", "spielen", 2]], "A gata brinca com um barbante."],
+ ["Sie kauft ein Auto.", "wt:kaufen", [["kauft", "kaufen", 2]], "Ela está comprando um carro."],
+ ["Ich kaufe meinem Sohn einen Computer.", "wt:kaufen", [["kaufe", "kaufen", 0]], "Eu estou comprando um computador para o meu filho."],
+ ["Findest du mich interessant?", "wt:finden", [["Findest", "finden", 1]], "Você me acha interessante?"],
+ ["Sie schreibt ihren Namen an die Tafel.", "wt:schreiben", [["schreibt", "schreiben", 2]], "Ela escreve o nome dela na lousa."],
+ ["Wie schreibt man das?", "wt:schreiben", [["schreibt", "schreiben", 2]], "Como se escreve isso?"],
+ ["Lebt dein Uropa noch?", "wt:leben", [["Lebt", "leben", 2]], "O seu bisavô ainda está vivo?"],
+ ["Ich liebe dich.", "wt:lieben", [["liebe", "lieben", 0]], "Eu te amo."],
+ ["Liebst du mich?", "wt:lieben", [["Liebst", "lieben", 1]], "Você me ama?"],
+ ["Ich stehe an der Ecke.", "wt:stehen", [["stehe", "stehen", 0]], "Eu estou parado na esquina."],
+ ["Die Waschmaschine steht im Bad.", "wt:stehen", [["steht", "stehen", 2]], "A máquina de lavar fica no banheiro."],
+ ["Ich denke, also bin ich.", "wt:denken", [["denke", "denken", 0], ["bin", "sein", 0]], "Penso, logo existo."],
+ ["Diese Münze bringt mir Glück.", "wt:bringen", [["bringt", "bringen", 2]], "Esta moeda me traz sorte."],
+ ["Ich treffe eine Entscheidung.", "wt:treffen", [["treffe", "treffen", 0]], "Eu tomo uma decisão."],
+ ["Neujahr fällt dieses Jahr auf einen Montag.", "wt:fallen", [["fällt", "fallen", 2]], "O Ano-Novo cai numa segunda-feira este ano."],
+ ["Der Wein hält mich jung.", "wt:halten", [["hält", "halten", 2]], "O vinho me mantém jovem."],
+ ["Ich brauche deine Hilfe.", "wt:brauchen", [["brauche", "brauchen", 0]], "Eu preciso da sua ajuda."],
+ ["Glaubst du an Engel?", "wt:glauben", [["Glaubst", "glauben", 1]], "Você acredita em anjos?"],
+ ["Diese Hose gefällt mir.", "wt:gefallen", [["gefällt", "gefallen", 2]], "Gosto desta calça (ao pé da letra: esta calça me agrada)."],
+ ["Das rätst du nie.", "wt:raten", [["rätst", "raten", 1]], "Isso você nunca vai adivinhar."],
+ ["Sie studiert Chemie.", "wt:studieren", [["studiert", "studieren", 2]], "Ela estuda química (na faculdade)."],
+ ["Seit wann studierst du?", "wt:studieren", [["studierst", "studieren", 1]], "Desde quando você estuda (na faculdade)?"],
+ ["Das Buch gehört mir.", "wt:gehören", [["gehört", "gehören", 2]], "O livro me pertence."],
+ ["Es ist Freitag.", "wt:sein", [["ist", "sein", 2]], "É sexta-feira."],
+ ["Ich habe ein Auto.", "wt:haben", [["habe", "haben", 0]], "Eu tenho um carro."],
+ ["Sie hat braune Haare.", "wt:haben", [["hat", "haben", 2]], "Ela tem cabelo castanho."],
+ ["Es wird heißer.", "wt:werden", [["wird", "werden", 2]], "Está ficando mais quente."],
+ ["Wir müssen es machen.", "wt:müssen", [["müssen", "müssen", 3]], "Nós temos de fazer isso."],
+ ["Ich mag keinen Käse.", "wt:mögen", [["mag", "mögen", 0]], "Eu não gosto de queijo."],
+ ["Ich will doch nur das Beste.", "wt:wollen", [["will", "wollen", 0]], "Eu só quero o melhor."],
+ ["Ja, du darfst.", "wt:dürfen", [["darfst", "dürfen", 1]], "Sim, você pode."],
+ ["Er versteht viel von Autos.", "wt:verstehen", [["versteht", "verstehen", 2]], "Ele entende muito de carros."],
+ ["Die Kollegin erzählt von ihrem Urlaub.", "wt:erzählen", [["erzählt", "erzählen", 2]], "A colega conta das férias dela."],
+ ["Der Ball ist rund.", "wp:German_conjugation", [["ist", "sein", 2]], "A bola é redonda."],
+ ["Ich kaufe das Buch.", "wp:German_conjugation", [["kaufe", "kaufen", 0]], "Eu compro o livro."],
+ ["Morgen kaufe ich Lebensmittel.", "wp:German_conjugation", [["kaufe", "kaufen", 0]], "Amanhã eu compro mantimentos."],
+ ["Er nimmt das Buch", "wp:German_conjugation", [["nimmt", "nehmen", 2]], "Ele pega o livro."],
+ ["Sie sprechen Deutsch.", "wp:German_pronouns", [["sprechen", "sprechen", 5]], "Eles falam alemão (ou: o senhor fala alemão)."],
+]
+FRV = []
+for frase, fonte, partes, pt in FRV_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de verbo que não está na fonte %s: %s" % (fonte, frase)); continue
+    ps = []; bom = True
+    for ped, inf, pes in partes:
+        ii = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(ped), frase)]
+        if len(ii) != 1: erros.append("frase '%s': pedaço '%s' aparece %d vezes como palavra inteira" % (frase, ped, len(ii))); bom = False; continue
+        if inf not in VERB: erros.append("frase '%s': verbo fora do banco: %s" % (frase, inf)); bom = False; continue
+        ini = ii[0] == 0 or frase[:ii[0]].rstrip()[-1:] in ".!?"; cands = [ped, ped[0].lower() + ped[1:]] if ini else [ped]
+        f = next((c for c in cands if c in VERB[inf]["pres"][pes]), None)
+        if not f: erros.append("frase '%s': '%s' não é o presente de %s na pessoa %d (%s)" % (frase, ped, inf, pes, VERB[inf]["pres"][pes])); bom = False; continue
+        ps.append({"t": ped, "i": ii[0], "v": inf, "p": pes, "f": f, "pessoas": [k for k in range(6) if f in VERB[inf]["pres"][k]]})
+    if not bom: continue
+    FRV.append({"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"]), **({"en": en} if en else {})})
+VERBS = {"modelos": MODELOS, "padroes": [x["valor"] for x in VW["padroes"]], "pessoas": [[x["valor"], PES_PT[i]] for i, x in enumerate(VW["pessoas"])], "ex": [x["valor"] for x in VW["ex"]], "frases": FRV,
+         "cruz": {k: [v[0], v[1], v[2]] for k, v in cruz_mod.items()}, "cabDiv": cab_div}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
