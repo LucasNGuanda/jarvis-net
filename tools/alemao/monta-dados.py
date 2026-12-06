@@ -327,7 +327,42 @@ for l in secao(gp, "Personal pronouns"):
     c = cel(l)
     if c and c[0].startswith("Dative"): pron_wp["dat"] = {"formas": c[1:], "trecho": l, "url": U_GP}
 if "dat" not in pron_wp: erros.append("German pronouns: linha do dativo não encontrada")
-casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns"), "Dative_case": dc_de}, "dat_art": dat_art}
+# ---- genitivo (Wikipedia: Genitive case, do título German até Greek; German nouns; German declension; German pronouns; Dative case) ----
+gcx = pagina("Genitive_case"); U_GE = WP + "Genitive_case"
+try: ge_de = gcx[gcx.index("== German =="):gcx.index("== Greek ==")]
+except ValueError: ge_de = []; erros.append("Genitive case: trecho do alemão não encontrado")
+nota("cs_gen_nomes", ge_de, U_GE, "The genitive is one of the four cases found in German.")
+nota("cs_gen_artigos", ge_de, U_GE, "The genitive forms of the definite article are des", "all-gender plural).")
+nota("cs_gen_s", ge_de, U_GE, "German uses -s/-es for masculine and neutral nouns to label genitive case.")
+nota("cs_gen_fem", ge_de, U_GE, "For feminine, the noun itself does not change.")
+nota("cs_gen_fracos", ge_de, U_GE, "Singular masculine nouns (and one neuter noun) of the weak declension are marked with", "in the genitive case:")
+nota("cs_gen_pron", ge_de, U_GE, "The genitive personal pronouns are quite rare and either very formal, literary or outdated.")
+nota("cs_gen_rel", ge_de, U_GE, "Unlike the personal ones, the genitive relative pronouns are in regular use")
+nota("cs_gen_es_s", gn_sg, U_GN, "normally -es if one syllable long, -s if more.")
+nota("cs_gen_proprios", gn_sg, U_GN, "Proper nouns which have two genitive forms like Brunhilds Speer", "(“the spear of Brunhild”).")
+nota("cs_gen_bild", gd, U_GD, "The genitive case of other nouns of masculine or neuter gender is formed by adding either -s or -es, e.g. das Bild, des Bildes.")
+nota("cs_gen_name", gd, U_GD, "A handful of masculine \"mixed\" nouns, the most common of which is der Name (the name), gain an -ns at the end in the singular genitive", "exactly like weak nouns.")
+nota("cs_gen_pron_arcaico", gd, U_GD, "The genitive case for personal pronouns is currently considered archaic", "('I need him').")
+nota("cs_gen_pron_poss", gd, U_GD, "This is not to be confused with possessive adjectives.")
+nota("cs_gen_mein_buch", gp, U_GP, "For example, my book translates to \"mein Buch\"", "\"das Buch meiner\".")
+nota("cs_gen_dativ_tod", gp, U_GP, "There is a well-known German saying \"Der Dativ ist dem Genitiv sein Tod\"", "instead of \"statt meiner\").")
+nota("cs_gen_objeto", gp, U_GP, "There are also genitive direct objects.")
+nota("cs_gen_objeto2", gp, U_GP, "But the genitive object, other than accusative or dative objects, is somewhat outdated:")
+nota("cs_gen_prep", dc_de, U_DC, "In addition the four prepositions [an]statt (in place of)", "colloquial German.")
+nota("cs_gen_wetter", dc_de, U_DC, "For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters.")
+nota("cs_gen_von", dc_de, U_DC, "Other prepositions requiring the genitive in formal language, are combined with von", "(\"outside the garden\").")
+# exemplos de forma da página do genitivo: "des Beitrags (of the contribution) – masculine"
+gen_ex = []
+for l in ge_de:
+    m = re.match(r"^(des|der) (\S+) \(([^)]+)\) [–-] (masculine|feminine|neuter|plural)$", l)
+    if m: gen_ex.append({"art": m.group(1), "forma": m.group(2), "en": m.group(3), "g": m.group(4), "url": U_GE, "trecho": l})
+if len(gen_ex) != 6: erros.append("Genitive case: esperava 6 exemplos de forma, achei %d" % len(gen_ex))
+gen_pron = []
+for l in ge_de:
+    c = cel(l)
+    if len(c) == 2 and re.match(r"^\w+ \(", c[0]) and c[1] != "Genitive": gen_pron.append({"nom": c[0], "gen": c[1], "trecho": l, "url": U_GE})
+if len(gen_pron) < 6: erros.append("Genitive case: tabela dos pronomes pessoais incompleta (%d linhas)" % len(gen_pron))
+casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns"), "Dative_case": dc_de, "Genitive_case": ge_de}, "dat_art": dat_art, "gen_ex": gen_ex, "gen_pron": gen_pron}
 
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]

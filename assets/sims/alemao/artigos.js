@@ -37,6 +37,8 @@
     const todas = bruto.split(",").map((s) => s.trim().replace(/\d+$/, "")).filter(Boolean); return { f: todas[0], todas }; };
   Z.sintagma = (id, w, caso, num) => { const col = num === "pl" ? 3 : "mfn".indexOf(Z.pal(w).g), a = Z.detForma(id, caso, col), n = Z.formaCaso(w, caso, num); if (!a || !n) return null;
     return { det: a, nome: n.f, txt: a + " " + n.f, aceitas: n.todas.map((f) => a + " " + f), col }; };
+  /* palavra em que o próprio verbete diverge no genitivo singular (cabeçalho × tabela): fica fora dos sorteios do genitivo; a lista vem do gerador */
+  Z.genConflito = (w, caso) => caso === "gen" && (((DE().CASOS || {}).genConflito || {}).lista || []).some((c) => c.w === w);
   const DETQ = ["der", "ein", "kein", "dieser", "mein"];
 
   /* nome: "A tabela de cada artigo" · matéria: Alemão · tema: DG03 */
@@ -59,7 +61,7 @@
 
   /* sorteio comum: palavra do banco com tabela, caso, número e determinante (cs = lista de casos, para os temas que treinam só alguns) */
   const sorteia = (r, dq, cs) => { const ws = Z.nomesDecl(), CS = cs || Z.CASOS.map((c) => c[0]); for (let t = 0; t < 200; t++) { const w = ws[Math.floor(r() * ws.length)], caso = CS[Math.floor(r() * CS.length)], id = dq === "todos" ? DETQ[Math.floor(r() * DETQ.length)] : dq, num = r() < 0.25 ? "pl" : "sg";
-      if (Z.sintagma(id, w, caso, num) && (caso !== "nom" || num === "pl" || id !== "der")) return { w, caso, num, id }; } return { w: "Tisch", caso: "acc", num: "sg", id: "der" }; };
+      if (Z.sintagma(id, w, caso, num) && !Z.genConflito(w, caso) && (caso !== "nom" || num === "pl" || id !== "der")) return { w, caso, num, id }; } return { w: "Tisch", caso: "acc", num: "sg", id: "der" }; };
   const MODQ = [["der", "der, die, das"], ["ein", "ein, eine"], ["kein", "kein, keine"], ["todos", "misturado"]];
   const pede = (it) => { const p = Z.pal(it.w); return `<div lang="de" style="${GRANDE};text-align:center">${esc(Z.derDieDas(it.w))}</div><p style="text-align:center;margin:8px 0;color:var(--ink2)">${p.pt} · ${Z.GEN[p.g]}</p><p style="text-align:center;margin:8px 0;font-size:18px">Com <b lang="de">${esc(it.id)}</b>, no <b>${Z.casoNome(it.caso)}</b> ${it.num === "pl" ? "<b>plural</b>" : "singular"}:</p>`; };
 
@@ -89,7 +91,7 @@
       q("[data-v=st]").innerHTML = `Somando as ${tot.por.length} palavras: a regra acerta <b>${tot.ok} de ${tot.n}</b> casas. Contado agora. Onde falha, vale a tabela: o artigo definido não se monta com "d" mais terminação, e euer encurta o radical (a fonte avisa). Além disso, o gerador do site conferiu o artigo escrito em ${DE().ART.cruzNomes.casas} casas das tabelas de ${DE().ART.cruzNomes.nomes} substantivos do dicionário: todas trazem o artigo da tabela.`; };
     SIM.deArtRegra._ult = { escolhe: (k) => { id = k; desenha(); }, est: () => ({ id, placar: Z.placarDet(id), total: Z.placarDetTotal() }) }; desenha(); };
 
-  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03, DG04, DG05 */
+  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03, DG04, DG05, DG06 */
   SIM.deArtEscreve = (el, F, o) => { const CSQ = o && o.casos; let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><p style="margin:0 0 4px;font-size:13px;color:var(--ink2)">artigo</p><div class="bts">${botoes(MODQ, "m", dq)}</div></div></div><div class="leitor" data-v="lt"></div>
       <div class="ctrls" style="justify-content:center"><input type="text" data-v="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="sua resposta" style="font-size:20px;padding:6px 10px;min-width:280px"><button class="bt" data-v="conf">conferir</button><button class="bt peq" data-v="prox">outra</button></div>

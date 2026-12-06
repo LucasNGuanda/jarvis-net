@@ -18,7 +18,7 @@ window.CATALOGO.push(
     ["DG03","Artigos definidos e indefinidos",[],true],
     ["DG04","Nominativo e acusativo",[],true],
     ["DG05","Dativo",[],true],
-    ["DG06","Genitivo",[]],
+    ["DG06","Genitivo",[],true],
     ["DG07","Adjetivos: declinação forte, fraca e mista",[]],
     ["DG08","Pronomes",[]],
     ["DG09","Presente e verbos irregulares",[]],

@@ -2981,6 +2981,51 @@
     "| Weak inflection | -en | -en | -en | -en",
     "| Mixed inflection | -en | -en | -en | -en",
     "| Strong inflection | -em | -er | -em | -en"
+   ],
+   "Genitive_case": [
+    "== German ==",
+    "The genitive is one of the four cases found in German. It is known as Genitiv, Wessenfall/Wesfall (after the genitive-case interrogative pronoun wessen/wes), and zweiter Fall (lit. \"second case\", according to the German-language traditional case ordering) .",
+    "== Formation ==",
+    "== Articles ==",
+    "The genitive forms of the definite article are des (masculine and neuter singular) and der (feminine singular, all-gender plural). See German articles.",
+    "== Nouns ==",
+    "German uses -s/-es for masculine and neutral nouns to label genitive case. For feminine, the noun itself does not change.",
+    "des Beitrags (of the contribution) – masculine",
+    "der Blume (of the flower) – feminine",
+    "des Bundeslandes (of the state) – neuter",
+    "der Bäume (of the trees) – plural",
+    "Singular masculine nouns (and one neuter noun) of the weak declension are marked with an -(e)n (or rarely -(e)ns) ending in the genitive case:",
+    "des Raben (of the raven) – masculine",
+    "des Herzens (of the heart) – neuter",
+    "== Adjectives ==",
+    "The declension of adjectives in the genitive case is as follows:",
+    "|  | Masculine & Neuter | Feminine & Plural",
+    "| With article | -en | -en",
+    "| With no article | -er",
+    "== Personal pronouns ==",
+    "The genitive personal pronouns are quite rare and either very formal, literary or outdated. They are as follows (with comparison to the nominative pronouns):",
+    "| Nominative | Genitive",
+    "| ich (I) | meiner",
+    "| du (you sg.) | deiner",
+    "| er (he) | seiner",
+    "| es (it)",
+    "| wir (we) | unser",
+    "| ihr (you pl.) | euer",
+    "| Sie (you formal sg./pl.) | Ihrer",
+    "| sie (she/they) | ihrer",
+    "Some examples:",
+    "Würden Sie statt meiner gehen? (Would you go instead of me?)",
+    "Wir sind ihrer nicht würdig (We are not worthy of her/them)",
+    "Ich werde euer gedenken (I will commemorate you)",
+    "== Relative pronouns ==",
+    "Unlike the personal ones, the genitive relative pronouns are in regular use and are as follows (with comparison to the nominative relative pronouns):",
+    "|  | Nominative | Genitive",
+    "| Masculine | der | dessen",
+    "| Neuter | das",
+    "| Feminine & Plural | die | deren",
+    "Some examples:",
+    "Kennst du den Schüler, dessen Mutter eine Hexe ist? (Do you know the student whose mother is a witch?) – masculine",
+    "Sie ist die Frau, deren Mann Rennfahrer ist (She is the woman whose husband is a racer) – feminine"
    ]
   },
   "dat_art": {
@@ -3015,6 +3060,100 @@
     "url": "https://en.wikipedia.org/wiki/Dative_case"
    }
   },
+  "gen_ex": [
+   {
+    "art": "des",
+    "forma": "Beitrags",
+    "en": "of the contribution",
+    "g": "masculine",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "des Beitrags (of the contribution) – masculine"
+   },
+   {
+    "art": "der",
+    "forma": "Blume",
+    "en": "of the flower",
+    "g": "feminine",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "der Blume (of the flower) – feminine"
+   },
+   {
+    "art": "des",
+    "forma": "Bundeslandes",
+    "en": "of the state",
+    "g": "neuter",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "des Bundeslandes (of the state) – neuter"
+   },
+   {
+    "art": "der",
+    "forma": "Bäume",
+    "en": "of the trees",
+    "g": "plural",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "der Bäume (of the trees) – plural"
+   },
+   {
+    "art": "des",
+    "forma": "Raben",
+    "en": "of the raven",
+    "g": "masculine",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "des Raben (of the raven) – masculine"
+   },
+   {
+    "art": "des",
+    "forma": "Herzens",
+    "en": "of the heart",
+    "g": "neuter",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case",
+    "trecho": "des Herzens (of the heart) – neuter"
+   }
+  ],
+  "gen_pron": [
+   {
+    "nom": "ich (I)",
+    "gen": "meiner",
+    "trecho": "| ich (I) | meiner",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "du (you sg.)",
+    "gen": "deiner",
+    "trecho": "| du (you sg.) | deiner",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "er (he)",
+    "gen": "seiner",
+    "trecho": "| er (he) | seiner",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "wir (we)",
+    "gen": "unser",
+    "trecho": "| wir (we) | unser",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "ihr (you pl.)",
+    "gen": "euer",
+    "trecho": "| ihr (you pl.) | euer",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "Sie (you formal sg./pl.)",
+    "gen": "Ihrer",
+    "trecho": "| Sie (you formal sg./pl.) | Ihrer",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   },
+   {
+    "nom": "sie (she/they)",
+    "gen": "ihrer",
+    "trecho": "| sie (she/they) | ihrer",
+    "url": "https://en.wikipedia.org/wiki/Genitive_case"
+   }
+  ],
   "pron": {
    "nom": {
     "celulas": [
@@ -3760,6 +3899,106 @@
   "cs_dat_wasche2": {
    "valor": "Ich wasche mir die Hände. – dative (I wash my hands, literally \"I wash for myself the hands\")",
    "trecho": "Ich wasche mir die Hände. – dative (I wash my hands, literally \"I wash for myself the hands\")",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_gen_nomes": {
+   "valor": "The genitive is one of the four cases found in German.",
+   "trecho": "The genitive is one of the four cases found in German. It is known as Genitiv, Wessenfall/Wesfall (after the genitive-case interrogative pronoun wessen/wes), and zweiter Fall (lit. \"second case\", according to the German-language traditional case ordering) .",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_artigos": {
+   "valor": "The genitive forms of the definite article are des (masculine and neuter singular) and der (feminine singular, all-gender plural).",
+   "trecho": "The genitive forms of the definite article are des (masculine and neuter singular) and der (feminine singular, all-gender plural). See German articles.",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_s": {
+   "valor": "German uses -s/-es for masculine and neutral nouns to label genitive case.",
+   "trecho": "German uses -s/-es for masculine and neutral nouns to label genitive case. For feminine, the noun itself does not change.",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_fem": {
+   "valor": "For feminine, the noun itself does not change.",
+   "trecho": "German uses -s/-es for masculine and neutral nouns to label genitive case. For feminine, the noun itself does not change.",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_fracos": {
+   "valor": "Singular masculine nouns (and one neuter noun) of the weak declension are marked with an -(e)n (or rarely -(e)ns) ending in the genitive case:",
+   "trecho": "Singular masculine nouns (and one neuter noun) of the weak declension are marked with an -(e)n (or rarely -(e)ns) ending in the genitive case:",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_pron": {
+   "valor": "The genitive personal pronouns are quite rare and either very formal, literary or outdated.",
+   "trecho": "The genitive personal pronouns are quite rare and either very formal, literary or outdated. They are as follows (with comparison to the nominative pronouns):",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_rel": {
+   "valor": "Unlike the personal ones, the genitive relative pronouns are in regular use and are as follows (with comparison to the nominative relative pronouns):",
+   "trecho": "Unlike the personal ones, the genitive relative pronouns are in regular use and are as follows (with comparison to the nominative relative pronouns):",
+   "url": "https://en.wikipedia.org/wiki/Genitive_case"
+  },
+  "cs_gen_es_s": {
+   "valor": "normally -es if one syllable long, -s if more.",
+   "trecho": "II: Personal names, all neuter and most masculine nouns have genitive case -(e)s endings: normally -es if one syllable long, -s if more. Traditionally the nouns in this group also add -e in the dative case, but this is now often ignored.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_gen_proprios": {
+   "valor": "Proper nouns which have two genitive forms like Brunhilds Speer (“Brunhild's spear”) and der Speer der Brunhild (“the spear of Brunhild”).",
+   "trecho": "Proper nouns which have two genitive forms like Brunhilds Speer (“Brunhild's spear”) and der Speer der Brunhild (“the spear of Brunhild”).",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_gen_bild": {
+   "valor": "The genitive case of other nouns of masculine or neuter gender is formed by adding either -s or -es, e.g. das Bild, des Bildes.",
+   "trecho": "The genitive case of other nouns of masculine or neuter gender is formed by adding either -s or -es, e.g. das Bild, des Bildes.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_gen_name": {
+   "valor": "A handful of masculine \"mixed\" nouns, the most common of which is der Name (the name), gain an -ns at the end in the singular genitive, e.g. der Name, des Namens, and otherwise behave exactly like weak nouns.",
+   "trecho": "A handful of masculine \"mixed\" nouns, the most common of which is der Name (the name), gain an -ns at the end in the singular genitive, e.g. der Name, des Namens, and otherwise behave exactly like weak nouns.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_gen_pron_arcaico": {
+   "valor": "The genitive case for personal pronouns is currently considered archaic and is used only in certain archaic expressions like ich bedarf seiner ('I need him').",
+   "trecho": "The genitive case for personal pronouns is currently considered archaic and is used only in certain archaic expressions like ich bedarf seiner ('I need him'). This is not to be confused with possessive adjectives.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_gen_pron_poss": {
+   "valor": "This is not to be confused with possessive adjectives.",
+   "trecho": "The genitive case for personal pronouns is currently considered archaic and is used only in certain archaic expressions like ich bedarf seiner ('I need him'). This is not to be confused with possessive adjectives.",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_gen_mein_buch": {
+   "valor": "For example, my book translates to \"mein Buch\", or \"das Buch von mir\" (the latter an alternate formulation translated literally as the book from/of me), and never \"das Buch meiner\".",
+   "trecho": "Genitive personal pronouns (not to be confused with other instances of the genitive case such as \"des\"—see below) are sometimes explained as indicating possession; however, this is incorrect and redundant, as the definition of a possessive pronoun (mein) is already to indicate possession. For example, my book translates to \"mein Buch\", or \"das Buch von mir\" (the latter an alternate formulation translated literally as the book from/of me), and never \"das Buch meiner\".",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_gen_dativ_tod": {
+   "valor": "There is a well-known German saying \"Der Dativ ist dem Genitiv sein Tod\" (The dative case is the death of the genitive case), referring to the frequent colloquial replacement of traditionally genitive formulations with dative formulations (e.g. \"statt mir\" instead of \"statt meiner\").",
+   "trecho": "The genitive personal pronouns in the table above seldom find use in modern German and are nearly always made obsolete by modern formulations. There is a well-known German saying \"Der Dativ ist dem Genitiv sein Tod\" (The dative case is the death of the genitive case), referring to the frequent colloquial replacement of traditionally genitive formulations with dative formulations (e.g. \"statt mir\" instead of \"statt meiner\"). Genitive personal pronouns may be used for the genitive object (\"gedenke meiner\": commemorate me). Archaically, the pronoun form without -er can be used, e.g. Vergissmeinni",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_gen_objeto": {
+   "valor": "There are also genitive direct objects.",
+   "trecho": "There are also genitive direct objects. But the genitive object, other than accusative or dative objects, is somewhat outdated:",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_gen_objeto2": {
+   "valor": "But the genitive object, other than accusative or dative objects, is somewhat outdated:",
+   "trecho": "There are also genitive direct objects. But the genitive object, other than accusative or dative objects, is somewhat outdated:",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_gen_prep": {
+   "valor": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German.",
+   "trecho": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German. For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters. Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_gen_wetter": {
+   "valor": "For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters.",
+   "trecho": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German. For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters. Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_gen_von": {
+   "valor": "Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
+   "trecho": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German. For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters. Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
    "url": "https://en.wikipedia.org/wiki/Dative_case"
   }
  },
@@ -5395,6 +5634,98 @@
     }
    ]
   },
+  "Beitrag": {
+   "url": "https://en.wiktionary.org/wiki/Beitrag",
+   "fonte": "Wiktionary (en): Beitrag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbaɪ̯ˌtʁaːk/"
+     ],
+     "trecho": "IPA(key): /ˈbaɪ̯ˌtʁaːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈbaɪ̯ˌtʁax/"
+     ],
+     "trecho": "IPA(key): /ˈbaɪ̯ˌtʁax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈbaɪ̯ˌtʁaːx/"
+     ],
+     "trecho": "IPA(key): /ˈbaɪ̯ˌtʁaːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "Deverbal from beitragen (“contribute”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Beitrag m (strong, genitive Beitrages or Beitrags, plural Beiträge)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Beitrages",
+      "Beitrags"
+     ],
+     "plural": [
+      "Beiträge"
+     ],
+     "defs": [
+      "contribution (something given or offered that adds to a larger whole) [with zu ‘to’]",
+      "fee, dues (membership in a club or union)",
+      "(journalism) article",
+      "(Internet) post"
+     ],
+     "exemplos": [
+      [
+       "einen Beitrag leisten.",
+       "to make a contribution."
+      ],
+      [
+       "einen Beitrag liefern.",
+       "to provide a contribution."
+      ],
+      [
+       "wesentliche Beiträge.",
+       "significant contributions."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Beitrag",
+       "pl": "Beiträge",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Beitrages, Beitrags",
+       "pl": "Beiträge",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Beitrag, Beitrage1",
+       "pl": "Beiträgen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Beitrag",
+       "pl": "Beiträge",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Benzin": {
    "url": "https://en.wiktionary.org/wiki/Benzin",
    "fonte": "Wiktionary (en): Benzin",
@@ -5998,6 +6329,82 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Blatt": {
+   "url": "https://en.wiktionary.org/wiki/Blatt",
+   "fonte": "Wiktionary (en): Blatt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/blat/",
+      "[blät]"
+     ],
+     "trecho": "IPA(key): /blat/, [blät]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German blat, plat, from Old High German blat, from Proto-West Germanic *blad (“leaf”), from Proto-Germanic *bladą (“leaf”); akin to Low German Blatt, Dutch blad, English blade, Danish and Swedish blad. Indo-European cognates include Ancient Greek φύλλον (phúllon), Latin folium."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Blatt n (strong, genitive Blattes or Blatts, plural Blätter, diminutive Blättchen n or Blättlein n or Blatterl n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Blattes",
+      "Blatts"
+     ],
+     "plural": [
+      "Blätter"
+     ],
+     "defs": [
+      "(botany) leaf (green and flat organ of a plant)",
+      "sheet, piece of paper (piece of paper (usually rectangular) that has not been cut, torn, or folded)",
+      "hand, cards (set of cards held by a player)",
+      "(colloquial) paper, newspaper (publication containing news and other articles)",
+      "blade (flat functional end of an oar, rudder, propeller, etc.)",
+      "blade (sharp cutting edge of a saw or other tool)",
+      "thin plate; foil (very thin sheet of metal)",
+      "(figurative, in set phrases) a short distance; (emotional) closeness, intimacy",
+      "(botany) petal (one of the parts of the whorl of a flower)",
+      "sheet (full sheet of paper in a newspaper or similar periodical, representing four pages)",
+      "(colloquial, sometimes derogatory) magazine (a printed and published informative periodical)",
+      "(dated) (scientific) journal"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Blatt",
+       "pl": "Blätter",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Blattes, Blatts",
+       "pl": "Blätter",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Blatt, Blatte1",
+       "pl": "Blättern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Blatt",
+       "pl": "Blätter",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -6640,6 +7047,65 @@
      },
      "decl_notas": {
       "1": "Less common."
+     }
+    }
+   ]
+  },
+  "Bundesland": {
+   "url": "https://en.wiktionary.org/wiki/Bundesland",
+   "fonte": "Wiktionary (en): Bundesland",
+   "pronuncia": [],
+   "etimologia": [
+    "From Bund (“federation”) +‎ -es- +‎ Land (“country, state”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Bundesland n (strong, genitive Bundeslandes or Bundeslands, plural Bundesländer)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Bundeslandes",
+      "Bundeslands"
+     ],
+     "plural": [
+      "Bundesländer"
+     ],
+     "defs": [
+      "federal state (non-sovereign state)",
+      "(specifically) One of the 16 federal states of Germany",
+      "(specifically) One of the 9 federal states of Austria"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Bundesland",
+       "pl": "Bundesländer",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bundeslandes, Bundeslands",
+       "pl": "Bundesländer",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bundesland, Bundeslande1",
+       "pl": "Bundesländern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bundesland",
+       "pl": "Bundesländer",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -9003,6 +9469,72 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Film": {
+   "url": "https://en.wiktionary.org/wiki/Film",
+   "fonte": "Wiktionary (en): Film",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfɪlm/"
+     ],
+     "trecho": "IPA(key): /ˈfɪlm/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from English film."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Film m (strong, genitive Filmes or Films, plural Filme, diminutive Filmchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Filmes",
+      "Films"
+     ],
+     "plural": [
+      "Filme"
+     ],
+     "defs": [
+      "film (a thin layer of some substance)",
+      "(photography) photographic film",
+      "motion picture"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Film",
+       "pl": "Filme",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Filmes, Films",
+       "pl": "Filme",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Film, Filme1",
+       "pl": "Filmen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Film",
+       "pl": "Filme",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -12967,6 +13499,70 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Handlung": {
+   "url": "https://en.wiktionary.org/wiki/Handlung",
+   "fonte": "Wiktionary (en): Handlung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhandlʊŋ/"
+     ],
+     "trecho": "IPA(key): /ˈhandlʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German handelunge, from Old High German hantalunga. By surface analysis, handeln +‎ -ung."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Handlung f (genitive Handlung, plural Handlungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Handlung"
+     ],
+     "plural": [
+      "Handlungen"
+     ],
+     "defs": [
+      "plot (e.g. of a play)",
+      "deed (result of an act)",
+      "action, act",
+      "store, shop"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Handlung",
+       "pl": "Handlungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Handlung",
+       "pl": "Handlungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Handlung",
+       "pl": "Handlungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Handlung",
+       "pl": "Handlungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -22186,6 +22782,68 @@
     }
    ]
   },
+  "Rabe": {
+   "url": "https://en.wiktionary.org/wiki/Rabe",
+   "fonte": "Wiktionary (en): Rabe",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁaːbə/"
+     ],
+     "trecho": "IPA(key): /ˈʁaːbə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German rabe, from Old High German rabo, from Proto-West Germanic *hrabō, from Proto-Germanic *hrabô, ultimately from Proto-Indo-European *ḱorh₂-. See also Proto-Germanic *hrabnaz."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Rabe m (weak, genitive Raben, plural Raben, diminutive Räbchen n or Räblein n, feminine (for the animal) Räbin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Raben"
+     ],
+     "plural": [
+      "Raben"
+     ],
+     "defs": [
+      "raven",
+      "(astronomy) the constellation Corvus"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Rabe",
+       "pl": "Raben",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Raben",
+       "pl": "Raben",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Raben",
+       "pl": "Raben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Raben",
+       "pl": "Raben",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Rad": {
    "url": "https://en.wiktionary.org/wiki/Rad",
    "fonte": "Wiktionary (en): Rad",
@@ -22648,6 +23306,67 @@
       "1": "Rare.",
       "2": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Reparatur": {
+   "url": "https://en.wiktionary.org/wiki/Reparatur",
+   "fonte": "Wiktionary (en): Reparatur",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʁepaʁaˈtuːɐ̯/"
+     ],
+     "trecho": "IPA(key): /ʁepaʁaˈtuːɐ̯/"
+    }
+   ],
+   "etimologia": [
+    "Beginning of the 18th century, from Latin reparātūra (literally “things about to be repaired”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Reparatur f (genitive Reparatur, plural Reparaturen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Reparatur"
+     ],
+     "plural": [
+      "Reparaturen"
+     ],
+     "defs": [
+      "repair, mending"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Reparatur",
+       "pl": "Reparaturen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Reparatur",
+       "pl": "Reparaturen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Reparatur",
+       "pl": "Reparaturen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Reparatur",
+       "pl": "Reparaturen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -25241,6 +25960,82 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Sonnensystem": {
+   "url": "https://en.wiktionary.org/wiki/Sonnensystem",
+   "fonte": "Wiktionary (en): Sonnensystem",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɔnənzʏsˈteːm/"
+     ],
+     "trecho": "IPA(key): /ˈzɔnənzʏsˈteːm/"
+    }
+   ],
+   "etimologia": [
+    "Compound of Sonne (“sun”) +‎ -n- +‎ System (“system”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Proper noun",
+     "cabeca": "Sonnensystem n (proper noun, strong, genitive Sonnensystems)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Sonnensystems"
+     ],
+     "plural": [],
+     "defs": [
+      "(astronomy) The Solar System with its set of celestial bodies"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Sonnensystem n (strong, genitive Sonnensystems, plural Sonnensysteme)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Sonnensystems"
+     ],
+     "plural": [
+      "Sonnensysteme"
+     ],
+     "defs": [
+      "(astronomy) Any other solar system with its set of celestial bodies"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Sonnensystem",
+       "pl": "Sonnensysteme",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Sonnensystems",
+       "pl": "Sonnensysteme",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Sonnensystem",
+       "pl": "Sonnensystemen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Sonnensystem",
+       "pl": "Sonnensysteme",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -28771,6 +29566,77 @@
     }
    ]
   },
+  "Verein": {
+   "url": "https://en.wiktionary.org/wiki/Verein",
+   "fonte": "Wiktionary (en): Verein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fɛɐ̯ˈʔaɪ̯n/",
+      "/fɛˈʁaɪ̯n/"
+     ],
+     "trecho": "IPA(key): /fɛɐ̯ˈʔaɪ̯n/, /fɛˈʁaɪ̯n/ (Germany) Audio:(file)(Germany (Berlin))"
+    },
+    {
+     "valores": [
+      "/fɛɐ̯ˈʁaɪ̯n/"
+     ],
+     "trecho": "IPA(key): /fɛɐ̯ˈʁaɪ̯n/ (Austria, Southern Germany, Switzerland) Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vereine, synchronically analyzed as a deverbal from vereinen."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Verein m (strong, genitive Vereines or Vereins, plural Vereine)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Vereines",
+      "Vereins"
+     ],
+     "plural": [
+      "Vereine"
+     ],
+     "defs": [
+      "association, club, society"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Verein",
+       "pl": "Vereine",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Vereines, Vereins",
+       "pl": "Vereine",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Verein, Vereine1",
+       "pl": "Vereinen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Verein",
+       "pl": "Vereine",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Verleger": {
    "url": "https://en.wiktionary.org/wiki/Verleger",
    "fonte": "Wiktionary (en): Verleger",
@@ -29224,6 +30090,74 @@
       "a common surname transferred from the nickname originating as a nickname, or as an occupational name for a catcher of birds"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Volk": {
+   "url": "https://en.wiktionary.org/wiki/Volk",
+   "fonte": "Wiktionary (en): Volk",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fɔlk/"
+     ],
+     "trecho": "IPA(key): /fɔlk/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German volc, from Old High German folc, from Proto-West Germanic *folk, Proto-Germanic *fulką."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Volk n (strong, genitive Volkes or Volks, plural Völker, diminutive Völkchen n or Völklein n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Volkes",
+      "Volks"
+     ],
+     "plural": [
+      "Völker"
+     ],
+     "defs": [
+      "(collective) people, nation, folk, tribe, race (group united by culture, history, descent, and/or language)",
+      "people, population, citizens",
+      "(possibly dated) common people, the lower classes, the working classes",
+      "folk, crowd (large group of people gathered somewhere)",
+      "(biology) herd, covey, swarm, colony; chiefly of insects"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Volk",
+       "pl": "Völker",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Volkes, Volks",
+       "pl": "Völker",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Volk, Volke1",
+       "pl": "Völkern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Volk",
+       "pl": "Völker",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -32046,6 +32980,78 @@
       [
        "Außer dich hab ich noch keinen gefragt.",
        "Except for you I haven’t asked anyone so far."
+      ]
+     ]
+    }
+   ]
+  },
+  "außerhalb": {
+   "url": "https://en.wiktionary.org/wiki/außerhalb",
+   "fonte": "Wiktionary (en): außerhalb",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʊ̯sɐhalp/"
+     ],
+     "trecho": "IPA(key): /ˈaʊ̯sɐhalp/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German ūȥerhalp, from Old High German ūȥarhalb. By surface analysis, außer- +‎ halb."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "außerhalb [with genitive]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(spatial) outside (of), beyond",
+      "(temporal) outside"
+     ],
+     "exemplos": [
+      [
+       "außerhalb der Stadt",
+       "outside of the city"
+      ],
+      [
+       "außerhalb des Hauses",
+       "outside of the house"
+      ],
+      [
+       "außerhalb Europas",
+       "outside of Europe"
+      ],
+      [
+       "außerhalb der Sprechstunden",
+       "outside consultation hours"
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "außerhalb (+ von)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(spatial) outside, beyond",
+      "(temporal) outside",
+      "out of town"
+     ],
+     "exemplos": [
+      [
+       "außerhalb von München",
+       "outside of Munich."
+      ],
+      [
+       "außerhalb von der Kirche",
+       "outside of the church."
+      ],
+      [
+       "Er kommt von außerhalb",
+       "He's from out of town."
       ]
      ]
     }
@@ -35384,6 +36390,103 @@
     }
    ]
   },
+  "statt": {
+   "url": "https://en.wiktionary.org/wiki/statt",
+   "fonte": "Wiktionary (en): statt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtat/"
+     ],
+     "trecho": "IPA(key): /ʃtat/"
+    }
+   ],
+   "etimologia": [
+    "From anstatt (“instead of”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "statt",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "instead of"
+     ],
+     "exemplos": [
+      [
+       "Statt mich anzurufen, ging er mit seinen Freunden ins Kino.",
+       "Instead of calling me, he went to the movies with his friends."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "statt [with genitive or (colloquially or in certain circumstances in formal German) dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "instead of, in one's stead"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "trotz": {
+   "url": "https://en.wiktionary.org/wiki/trotz",
+   "fonte": "Wiktionary (en): trotz",
+   "pronuncia": [
+    {
+     "valores": [
+      "/trɔts/",
+      "[ˈtʰʁ̞̊ɔt͡sʰ]",
+      "[ˈtrots]"
+     ],
+     "trecho": "IPA(key): /trɔts/, [ˈtʰʁ̞̊ɔt͡sʰ], [ˈtrots]"
+    }
+   ],
+   "etimologia": [
+    "Ellipsis of zum Trotz (dem) or from constructions with the dative verb trotzen. Compare trotzdem."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "trotz [with (standard) genitive or (now colloquial) dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "in spite of, despite"
+     ],
+     "exemplos": [
+      [
+       "Trotz aller Bemühungen ist es uns nicht gelungen, die Ziele des Projekts zu erreichen.",
+       "Despite our best efforts, we were unable to succeed in achieving the project's objectives."
+      ]
+     ]
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "trotz",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "second-person singular imperative of trotzen"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
   "unser": {
    "url": "https://en.wiktionary.org/wiki/unser",
    "fonte": "Wiktionary (en): unser",
@@ -35629,6 +36732,41 @@
     }
    ]
   },
+  "wegen": {
+   "url": "https://en.wiktionary.org/wiki/wegen",
+   "fonte": "Wiktionary (en): wegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈveːɡən/",
+      "/ˈveːɡŋ̩/"
+     ],
+     "trecho": "IPA(key): /ˈveːɡən/, /ˈveːɡŋ̩/"
+    }
+   ],
+   "etimologia": [
+    "Shortened version of von + [genitive object] + wegen, from Middle High German von + [genitive object] + wegen, with wegen being the dative plural of wec, modern-day Weg, but with a meaning similar to Ort, Stelle, Seite."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "wegen [with genitive (standard) or dative (informal, or standardly in certain circumstances)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "for, because of",
+      "concerning, regarding"
+     ],
+     "exemplos": [
+      [
+       "Wegen des schlechten Wetters werden wir zu Hause bleiben.",
+       "Because of the bad weather, we will stay at home."
+      ]
+     ]
+    }
+   ]
+  },
   "welcher": {
    "url": "https://en.wiktionary.org/wiki/welcher",
    "fonte": "Wiktionary (en): welcher",
@@ -35807,6 +36945,66 @@
       "we"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "während": {
+   "url": "https://en.wiktionary.org/wiki/während",
+   "fonte": "Wiktionary (en): während",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛːʁənt/"
+     ],
+     "trecho": "IPA(key): /ˈvɛːʁənt/ (standard; used naturally in western Germany and Switzerland)"
+    },
+    {
+     "valores": [
+      "/ˈveːʁənt/"
+     ],
+     "trecho": "IPA(key): /ˈveːʁənt/ (overall more common; particularly northern and eastern regions)"
+    }
+   ],
+   "etimologia": [
+    "From the present participle of währen (“to last, persist”), with rebracketing of währendes [noun], währender [noun], währendem [noun] as während des [noun], während der [noun], während dem [noun]."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "während",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "while (at the same time as)",
+      "whereas, while (in contrast to)"
+     ],
+     "exemplos": [
+      [
+       "Sie sieht immer fern während sie isst.",
+       "She always watches TV while eating."
+      ],
+      [
+       "Er mag Senf überhaupt nicht, während ich ihn sehr gerne esse.",
+       "He doesn't like mustard at all, whereas I really like eating it."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "während [with genitive (standard) or dative (colloquial, or standardly in certain circumstances)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "during, at the time of"
+     ],
+     "exemplos": [
+      [
+       "Man darf nicht während des Unterrichts essen.",
+       "One must not eat during class."
+      ]
+     ]
     }
    ]
   },

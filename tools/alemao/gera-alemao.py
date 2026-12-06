@@ -381,6 +381,20 @@ for w, cl, en, pt in N3_PT:
     if not x["ipa"]: del x["ipa"]
     NOM3[w] = x
 BANCO2.update(NOM3)
+# substantivos que só o tema do genitivo usa (DG06): ficam fora de NOM, NOM2 e NOM3, para não mexer nas medidas do DG02 ao DG05
+N4_PT = [
+ ["Sonnensystem", "Noun", "solar system", "sistema solar"], ["Blatt", "Noun", "sheet", "folha"], ["Volk", "Noun", "people", "povo"], ["Film", "Noun", "motion picture", "filme"],
+ ["Handlung", "Noun", "plot", "enredo; ação"], ["Reparatur", "Noun", "repair", "conserto"], ["Verein", "Noun", "club", "clube, associação"],
+ ["Beitrag", "Noun", "contribution", "contribuição"], ["Bundesland", "Noun", "federal state", "estado federado"], ["Rabe", "Noun", "raven", "corvo"],
+]
+NOM4 = {}
+for w, cl, en, pt in N4_PT:
+    if w in BANCO2: erros.append("N4_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM4[w] = x
+BANCO2.update(NOM4)
 CW = D["casos"]
 def variantes(v):
     """formas escritas numa casa: "Mann(e)" = Mann e Manne; "Herrn, Herren" = as duas"""
@@ -467,7 +481,7 @@ FRN_PT = [
  ["Ich sah ihn arbeiten.", "wt:sehen", [["Ich", "suj"], ["ihn", "obj"]], "Eu o vi trabalhar."],
  ["Er weiß das bereits.", "wt:das", [["Er", "suj"], ["das", "obj"]], "Ele já sabe disso."],
 ]
-CASO_PAPEL = {"suj": "nom", "pred": "nom", "obj": "acc", "tempo": "acc", "ind": "dat", "vdat": "dat", "prepd": "dat", "prepa": "acc"}
+CASO_PAPEL = {"suj": "nom", "pred": "nom", "obj": "acc", "tempo": "acc", "ind": "dat", "vdat": "dat", "prepd": "dat", "prepa": "acc", "gen": "gen", "prepg": "gen"}
 def analisa(pedaco, caso):
     """confere um pedaço marcado contra as tabelas; devolve a descrição ou None"""
     ps = pedaco.split(); p0 = ps[0]; baixo = p0[0].lower() + p0[1:]
@@ -509,7 +523,13 @@ def marca_frases(lista, extra=None):
                 a["cols"] = [parte[2]]
             elif len(parte) > 2:
                 if not extra or not extra(frase, parte, a, i[0]): bom = False; continue
-            elif papel in ("prepd", "prepa", "vdat"): erros.append("frase '%s': '%s' é %s e precisa dizer a preposição ou o verbo" % (frase, pedaco, papel)); bom = False; continue
+            elif papel == "gen":   # o genitivo que completa um substantivo: a palavra logo antes do pedaço tem de ser um substantivo do banco, numa forma das tabelas
+                antes = re.sub(r"\W+$", "", frase[:i[0]]).split()
+                dono = antes[-1] if antes else ""
+                if not any(dono in casa_nome(l, k, n) for l, y in BANCO2.items() if y.get("decl") for k in ("nom", "acc", "dat", "gen") for n in ("sg", "pl")):
+                    erros.append("frase '%s': antes de '%s' não vem um substantivo do banco (%s)" % (frase, pedaco, dono)); bom = False; continue
+                a["de"] = dono
+            elif papel in ("prepd", "prepa", "vdat", "prepg"): erros.append("frase '%s': '%s' é %s e precisa dizer a preposição ou o verbo" % (frase, pedaco, papel)); bom = False; continue
             ps.append(dict(a, t=pedaco, i=i[0], papel=papel, caso=CASO_PAPEL[papel]))
         if not bom: continue
         x = {"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"])}
@@ -614,14 +634,103 @@ def extra_dat(frase, parte, a, pos):
     if x not in perm: erros.append("frase '%s': a preposição %s não está nas listas da fonte para %s" % (frase, x, papel)); return False
     a["prep"] = x; a["duas"] = x in duasD; return True
 FRD = marca_frases(FRD_PT, extra_dat)
-CASOS = {"papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": PREP_ACC, "prepDuas": PREP_DUAS_A, "frasesDat": FRD, "prepDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DAT], "prepDuasDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DUAS_D], "verbosDat": [[v, en, VDAT_PT.get(v, "")] for v, en in VERBOS_DAT], "prepDic": PREP_DIC, "verboDic": VERBO_DIC}
+
+# ================= genitivo (DG06) =================
+# preposições: a frase da página "Dative case" dá quatro que pedem o genitivo na língua formal; "außerhalb" vem do exemplo da frase seguinte
+PREPG_PT = {"statt": "em vez de", "trotz": "apesar de", "während": "durante", "wegen": "por causa de", "außerhalb": "fora de"}
+g_txt = NOTAS.get("cs_gen_prep", "").split("which require")[0]
+PREP_GEN = lista_gloss(g_txt.replace("[an]statt", "statt"), "cs_gen_prep")
+PREP_GEN_ALT = {"statt": "anstatt"} if "[an]statt" in g_txt else {}
+m_fora = re.search(r"(\w+) vom Garten instead of (\w+) des Gartens \(\"([^\"]+)\"\)", NOTAS.get("cs_gen_von", ""))
+if not m_fora or m_fora.group(1) != m_fora.group(2): erros.append("genitivo: exemplo de außerhalb fora do formato")
+else: PREP_GEN.append([m_fora.group(1), "outside"])
+for p, en in PREP_GEN:
+    if p not in PREPG_PT: erros.append("preposição de genitivo sem tradução: " + p)
+conf.append(("genitivo: quatro preposições na frase da fonte e mais a do exemplo: %s" % [p for p, e in PREP_GEN], [p for p, e in PREP_GEN] == ["statt", "trotz", "während", "wegen", "außerhalb"]))
+# (13) a marca "[with ...]" do dicionário em cada preposição de genitivo
+PREPG_DIC = {}
+for p, en in PREP_GEN:
+    cs = cabecas(p, "Preposition")
+    marcas = re.findall(r"\[with ([^\]]+)\]", " ".join(cs))
+    if not marcas: erros.append("genitivo: %s sem marca de caso no dicionário" % p); continue
+    PREPG_DIC[p] = marcas[0]
+    conf.append(("dicionário: %s traz a marca de genitivo: %s" % (p, marcas[0]), "genitive" in marcas[0]))
+conf.append(("dicionário: só außerhalb não cita o dativo: %s" % PREPG_DIC, [p for p in PREPG_DIC if "dative" not in PREPG_DIC[p]] == ["außerhalb"]))
+# (14) os artigos da frase da página "Genitive case" × o dicionário
+m_art = re.search(r"are (\w+) \(masculine and neuter singular\) and (\w+) \(feminine singular, all-gender plural\)", NOTAS.get("cs_gen_artigos", ""))
+if not m_art: erros.append("genitivo: frase dos artigos fora do formato")
+else: conf.append(("Genitive case × dicionário: artigo definido %s × %s" % (m_art.groups(), DET["der"]["t"]["gen"]), DET["der"]["t"]["gen"] == [m_art.group(1), m_art.group(2), m_art.group(1), m_art.group(2)]))
+# (15) os seis exemplos de forma da página × a tabela do dicionário (artigo e substantivo)
+GEN_EX = []
+for e in CW["gen_ex"]:
+    num = "pl" if e["g"] == "plural" else "sg"
+    lema = next((l for l, y in BANCO2.items() if y.get("decl") and y.get("g") in ("m", "f", "n") and e["forma"] in casa_nome(l, "gen", num) and (num == "pl" or y["g"] == e["g"][0])), None)
+    if not lema: erros.append("Genitive case: %s %s não é genitivo %s de nenhuma palavra do banco" % (e["art"], e["forma"], e["g"])); continue
+    col = 3 if num == "pl" else "mfn".index(BANCO2[lema]["g"])
+    conf.append(("Genitive case × dicionário: %s %s (%s)" % (e["art"], e["forma"], lema), DET["der"]["t"]["gen"][col] == e["art"]))
+    GEN_EX.append({"art": e["art"], "f": e["forma"], "lema": lema, "num": num, "g": BANCO2[lema]["g"], "en": e["en"], "prim": casa_nome(lema, "gen", num)[0] == e["forma"]})
+conf.append(("Genitive case: seis exemplos de forma", len(GEN_EX) == 6))
+# (16) pronomes pessoais no genitivo: tabela da página × tabela do dicionário (verbete ich)
+GEN_PRON = []
+for l in CW["gen_pron"]:
+    n0 = l["nom"].split()[0]
+    cols = [i for i, c in enumerate(PRON_COLS) if c[0] == n0]
+    if not cols: erros.append("Genitive case: pronome %s fora da tabela do dicionário" % n0); continue
+    conf.append(("Genitive case × dicionário: genitivo de %s = %s (%s)" % (n0, l["gen"], [PRON["gen"][i] for i in cols]), all(PRON["gen"][i] == l["gen"] for i in cols)))
+    GEN_PRON.append([n0, l["gen"]])
+# (17) os exemplos escritos nas frases de regra
+for forma, lema in (("Bildes", "Bild"), ("Namens", "Name"), ("Wetters", "Wetter"), ("Gartens", "Garten")):
+    conf.append(("frase de regra × dicionário: %s é genitivo singular de %s" % (forma, lema), forma in casa_nome(lema, "gen", "sg")))
+# frases do genitivo. papel: gen = genitivo que completa o substantivo que vem logo antes (o gerador confere que a palavra de antes é um substantivo do banco);
+# prepg = depois de preposição de genitivo (3º item: a preposição, que tem de vir logo antes do pedaço e estar na lista da fonte); os outros papéis são os do DG04 e do DG05
+FRG_PT = [
+ ["Der Name des Seemannes ist Otto", "wp:Grammatical_case", [["Der Name", "suj"], ["des Seemannes", "gen"]], "O nome do marinheiro é Otto."],
+ ["Die Katze der Frau ist weiß", "wp:Grammatical_case", [["Die Katze", "suj"], ["der Frau", "gen"]], "O gato da mulher é branco."],
+ ["Die Seiten des Buchs sind grün", "wp:Grammatical_case", [["Die Seiten", "suj"], ["des Buchs", "gen"]], "As páginas do livro são verdes."],
+ ["Das ist das Auto meines Vaters.", "wt:Auto", [["das Auto", "pred"], ["meines Vaters", "gen"]], "Este é o carro do meu pai."],
+ ["Die Bildung des Staates wurde verpfuscht.", "wt:Bildung", [["Die Bildung", "suj"], ["des Staates", "gen"]], "A formação do Estado foi malfeita."],
+ ["Frau des Hauses", "wt:Frau", [["des Hauses", "gen"]], "Senhora da casa."],
+ ["Am Hof des Königs gab es ständige Intrigen.", "wt:Hof", [["des Königs", "gen"]], "Na corte do rei havia intrigas constantes."],
+ ["Ehrlichkeit ist das wahre Maß eines Mannes.", "wt:Maß", [["das wahre Maß", "pred"], ["eines Mannes", "gen"]], "A honestidade é a verdadeira medida de um homem."],
+ ["bis zum Ende des Monats", "wt:Monat", [["des Monats", "gen"]], "Até o fim do mês."],
+ ["Ganymed ist der größte Mond des Sonnensystems.", "wt:Mond", [["der größte Mond", "pred"], ["des Sonnensystems", "gen"]], "Ganimedes é a maior lua do Sistema Solar."],
+ ["Der Schnee schmilzt wegen des heißen Wetters.", "wt:Schnee", [["Der Schnee", "suj"], ["des heißen Wetters", "prepg", "wegen"]], "A neve derrete por causa do tempo quente."],
+ ["Du kannst auf beide Seiten des Blattes schreiben.", "wt:Seite", [["Du", "suj"], ["des Blattes", "gen"]], "Você pode escrever nos dois lados da folha."],
+ ["Die eine Seite des Gebäudes brannte.", "wt:Seite", [["Die eine Seite", "suj"], ["des Gebäudes", "gen"]], "Um dos lados do prédio estava em chamas."],
+ ["Wir haben den Willen unseres Volkes geschützt.", "wt:Wille", [["Wir", "suj"], ["den Willen", "obj"], ["unseres Volkes", "gen"]], "Nós defendemos a vontade do nosso povo."],
+ ["Keiner wagte dem Wort des Königs zu widersprechen.", "wt:Wort", [["des Königs", "gen"]], "Ninguém ousava contradizer a palavra do rei."],
+ ["außerhalb der Stadt", "wt:außerhalb", [["der Stadt", "prepg", "außerhalb"]], "Fora da cidade."],
+ ["außerhalb des Hauses", "wt:außerhalb", [["des Hauses", "prepg", "außerhalb"]], "Fora da casa."],
+ ["Ich konnte der Handlung des Films nicht folgen.", "wt:folgen", [["Ich", "suj"], ["der Handlung", "vdat", "folgen"], ["des Films", "gen"]], "Eu não consegui acompanhar o enredo do filme."],
+ ["Ich habe ihnen bei der Reparatur des Wagens geholfen.", "wt:helfen", [["Ich", "suj"], ["der Reparatur", "prepd", "bei"], ["des Wagens", "gen"]], "Eu os ajudei no conserto do carro."],
+ ["Wegen des schlechten Wetters werden wir zu Hause bleiben.", "wt:wegen", [["des schlechten Wetters", "prepg", "wegen"], ["wir", "suj"]], "Por causa do tempo ruim, vamos ficar em casa."],
+ ["wegen des Wetters", "wp:Dative_case", [["des Wetters", "prepg", "wegen"]], "Por causa do tempo (a forma correta na língua formal)."],
+ ["außerhalb des Gartens", "wp:Dative_case", [["des Gartens", "prepg", "außerhalb"]], "Fora do jardim."],
+]
+def extra_gen(frase, parte, a, pos):
+    pedaco, papel, x = parte[0], parte[1], parte[2]
+    if papel != "prepg": return extra_dat(frase, parte, a, pos)
+    antes = frase[:pos].split()
+    if not antes or antes[-1].lower() != x: erros.append("frase '%s': '%s' não vem logo depois de %s" % (frase, pedaco, x)); return False
+    if x not in [p for p, en in PREP_GEN]: erros.append("frase '%s': a preposição %s não está na lista de genitivo da fonte" % (frase, x)); return False
+    a["prep"] = x; return True
+FRG = marca_frases(FRG_PT, extra_gen)
+conf.append(("genitivo: toda frase tem pelo menos um pedaço no genitivo", all(any(p["caso"] == "gen" for p in f["p"]) for f in FRG)))
+# (18) o genitivo singular escrito no cabeçalho do verbete × o da tabela de declinação do mesmo verbete, em todo o banco
+GEN_CONF = []; n_cab = 0
+for w, x in BANCO2.items():
+    if not x.get("decl") or x.get("g") not in ("m", "f", "n") or not x.get("gen"): continue
+    n_cab += 1; tab = casa_nome(w, "gen", "sg"); tab = [re.sub(r"\d+$", "", t) for t in tab]
+    if not (set(tab) & set(x["gen"])): GEN_CONF.append({"w": w, "cab": x["gen"], "tab": tab})
+conf.append(("genitivo: cabeçalho × tabela do verbete: só Eis diverge (%s)" % GEN_CONF, [c["w"] for c in GEN_CONF] == ["Eis"]))
+CASOS = {"genConflito": {"n": n_cab, "lista": GEN_CONF}, "frasesGen": FRG, "prepGen": [[p, en, PREPG_PT.get(p, ""), PREPG_DIC.get(p, ""), PREP_GEN_ALT.get(p, "")] for p, en in PREP_GEN], "genEx": GEN_EX, "genPron": GEN_PRON, "papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": PREP_ACC, "prepDuas": PREP_DUAS_A, "frasesDat": FRD, "prepDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DAT], "prepDuasDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DUAS_D], "verbosDat": [[v, en, VDAT_PT.get(v, "")] for v, en in VERBOS_DAT], "prepDic": PREP_DIC, "verboDic": VERBO_DIC}
 
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
