@@ -502,7 +502,7 @@ def na_fonte(frase, fonte):
     tipo, nome = fonte.split(":")
     if tipo == "wp": return any(frase in l or frase in l.replace("(e)", "") for l in CW["paginas"][nome]), WP + nome, None   # a página escreve "dem Mann(e)": o -e antigo do dativo fica fora da frase mostrada
     p = D["palavras"].get(nome)
-    ex = next((x for e in (p["entradas"] if p else []) for x in e["exemplos"] if x[0] == frase), None)
+    ex = next((x for e in (p["entradas"] if p else []) for x in e["exemplos"] if x[0] == frase or re.sub(r"\s*\((?:Audio:\(file\)|file)\)$", "", x[0]) == frase), None)   # o verbete cola "(file)" do botão de áudio no fim do exemplo
     return bool(ex), WT + nome, ex[1] if ex else None
 WP = "https://en.wikipedia.org/wiki/"; WT = "https://en.wiktionary.org/wiki/"
 def marca_frases(lista, extra=None):
@@ -955,12 +955,187 @@ for frase, fonte, partes, pt in FRA_PT:
 conf.append(("adjetivos: as frases cobrem as três declinações", {p["tipo"] for f in FRA for p in f["p"]} == set(TIPOS3)))
 ADJS = {"fins": FINS, "rot": {k: AJ["fins"][k]["rotulo"] for k in AJ["fins"]}, "wpNeu": {k: {c: AJ["tabs"][k][c] for c in ("nom", "acc", "dat", "gen")} for k in TIPOS3}, "ex": EX_ADJ, "listas": LISTAS, "quando": QUANDO, "comp": COMP_WP, "frases": FRA, "cruz": {"artigos": n_art_adj, "fins": n_fim, "adjs": len(ADJ)}}
 
+# ================= pronomes (DG08) =================
+# Fontes: Wikipedia "German pronouns" (grupos, tabelas, frases de regra) e os verbetes do Wiktionary de cada pronome.
+PW = D["pronomes"]
+CW["paginas"]["German_pronouns"] = PW["linhas"]   # a página inteira (antes só a seção dos pessoais): as frases da seção dos reflexivos também são conferidas nela
+GRUPO_PT = [("Personal", "pes", "pessoais", "aplicam-se a uma entidade, como quem fala ou terceiros"), ("Possessive", "poss", "possessivos", "descrevem a posse de objetos, instituições etc."), ("Demonstrative", "dem", "demonstrativos", ""), ("Determinative", "det", "determinativos", ""),
+            ("Reflexive", "refl", "reflexivos", "o sujeito é também um dos objetos"), ("Relative", "rel", "relativos", "ligam orações"), ("Interrogative", "int", "interrogativos", "usados em perguntas, como \"quem?\""), ("Indefinite", "ind", "indefinidos", "denotam entidades de quantidades")]
+GRUPOS = []
+for (en, gid, pt, desc), g in zip(GRUPO_PT, PW["grupos"]):
+    if not g["valor"].startswith(en + " pronouns"): erros.append("pronomes: grupo fora de ordem: " + g["valor"]); continue
+    GRUPOS.append([gid, pt, g["valor"].rstrip(";."), desc])
+# (24) pronomes pessoais: nominativo e genitivo da tabela da Wikipedia (ordem er, es, sie) × tabela do dicionário (ordem er, sie, es)
+WPMAP = [0, 1, 2, 4, 3, 5, 6, 7, 8]
+for k in ("nom", "gen"):
+    cw = [tira(c) for c in PW["pes"][k]["celulas"]]
+    conf.append(("pronomes pessoais, %s: Wikipedia %s × dicionário %s" % (k, cw, PRON[k]), len(cw) == 9 and all(cw[j] == PRON[k][WPMAP[j]] for j in range(9))))
+# possessivo de cada pessoa: tabela "Uninflected forms" da Wikipedia (linhas = pessoa; colunas = m. e n. sg., f. sg., pl., cortesia)
+PP = {k: PW["poss"][k]["celulas"] for k in "123"}
+conf.append(("possessivos: na 1ª e na 2ª pessoa a tabela não separa gênero (%s, %s)" % (PP["1"][:2], PP["2"][:2]), PP["1"][0] == PP["1"][1] and PP["2"][0] == PP["2"][1]))
+DONO = [PP["1"][0], PP["2"][0], PP["3"][0], PP["3"][1], PP["3"][0], PP["1"][2], PP["2"][2], PP["3"][2], PP["2"][3]]
+DONO_EN = ["my", "your", "his", "her", "its", "our", "your", "their", "your"]
+DONO_PT = ["meu, minha", "teu, tua; seu, sua (de você)", "dele (seu, sua)", "dela (seu, sua)", "dele, dela (de um neutro)", "nosso, nossa", "de vocês (seu, sua)", "deles, delas (seu, sua)", "do senhor, da senhora (seu, sua)"]
+# o possessivo de cortesia Ihr tem tabela própria no dicionário; fica FORA de DET, para não mexer nas medidas do tema dos artigos
+def tab_det(w, cls, en):
+    p = D["palavras"].get(w)
+    es = [e for e in (p["entradas"] if p else []) if e["classe"] in cls and e.get("det") and palavra_en(e["defs"], en)]
+    if not es: erros.append("%s: sem entrada %s com tabela e '%s' na definição" % (w, cls, en)); return None
+    t = {}; var = {}
+    for k_en, k in K4:
+        linha = [celula(v) for v in es[0]["det"][k_en]]; t[k] = [c[0] for c in linha]
+        for i, c in enumerate(linha):
+            if c[1]: var[k + "." + "mfnp"[i]] = c[1]
+    x = {"tipo": "ein", "t": t, "en": next(d for d in es[0]["defs"] if palavra_en([d], en))[:110]}
+    if var: x["var"] = var
+    return x
+IHR = tab_det("Ihr", ["Determiner"], "your")
+if IHR: IHR["pt"] = "do senhor, da senhora (seu, sua)"
+def poss_tab(w): return IHR if w == "Ihr" else DET.get(w)
+POSS = []
+for i, w in enumerate(DONO):
+    x = poss_tab(w)
+    if not x or x["tipo"] != "ein": erros.append("possessivo %s (de %s) sem tabela do tipo de ein" % (w, PRON_COLS[i][0])); continue
+    es = [e for e in D["palavras"][w]["entradas"] if e["classe"] == "Determiner" and palavra_en(e["defs"], DONO_EN[i])]
+    if not es: erros.append("possessivo %s: nenhuma entrada Determiner com '%s' na definição" % (w, DONO_EN[i])); continue
+    POSS.append({"dono": PRON_COLS[i][0], "col": i, "poss": w, "en": DONO_EN[i], "pt": DONO_PT[i]})
+# (25) a tabela de mein da Wikipedia (ordem m, n, f, pl) × dicionário
+mw = {k: [PW["mein"][k]["celulas"][j] for j in (0, 2, 1, 3)] for k in ("nom", "acc", "dat", "gen")}
+conf.append(("mein: Wikipedia %s × dicionário %s" % (mw, DET["mein"]["t"]), mw == DET["mein"]["t"]))
+# reflexivos: pela frase da fonte, na 1ª e na 2ª pessoa são os pronomes comuns (acusativo e dativo) e na 3ª é sich; a fonte não fala do Sie de cortesia (casa vazia)
+def diz_refl(f):
+    p = D["palavras"].get(f)
+    return bool(p) and any(re.search(r"reflexive|sel(f|ves)\b", d) for e in p["entradas"] if e["classe"] == "Pronoun" for d in e["defs"])
+REFL = {"acc": [], "dat": [], "dic": {"acc": [], "dat": []}}
+for i in range(9):
+    for k in ("acc", "dat"):
+        f = None if i == 8 else "sich" if i in (2, 3, 4, 7) else PRON[k][i]
+        REFL[k].append(f); REFL["dic"][k].append(bool(f) and diz_refl(f))
+sd = [d for e in D["palavras"]["sich"]["entradas"] for d in e["defs"]]
+conf.append(("sich: o dicionário diz terceira pessoa, acusativo e dativo", any("third person singular or plural" in d and "in both dative and accusative" in d for d in sd)))
+REFL["sichEn"] = sd[0][:160]
+# demonstrativo der (e o relativo): tabelas da Wikipedia (ordem m, n, f, pl); a do artigo, da mesma seção, tem de ser a do dicionário
+def reord(t): return {k: [t[k]["celulas"][j] for j in (0, 2, 1, 3)] for k in ("nom", "acc", "dat", "gen")}
+conf.append(("artigo definido na seção de comparação × dicionário", reord(PW["art"]) == DET["der"]["t"]))
+DEMT = reord(PW["dem"]); DEM_VAR = {}
+for k in DEMT:
+    for j, v in enumerate(DEMT[k]):
+        if "/" in v: a, b = v.split("/"); DEMT[k][j] = a; DEM_VAR[k + "." + "mfnp"[j]] = [b]
+RELT = reord(PW["rel"])
+conf.append(("relativo = demonstrativo (menos a variante derer)", RELT == DEMT and DEM_VAR == {"gen.p": ["derer"]}))
+def tem_def(w, padrao): return any(re.search(padrao, d) for e in D["palavras"].get(w, {"entradas": []})["entradas"] for d in e["defs"])
+conf.append(("denen: dicionário diz dativo plural de der", tem_def("denen", r"dative plural of der") and DEMT["dat"][3] == "denen"))
+conf.append(("dessen: dicionário diz genitivo masculino/neutro de der", tem_def("dessen", r"genitive masculine/neuter singular of der") and DEMT["gen"][0] == DEMT["gen"][2] == "dessen"))
+conf.append(("deren: dicionário diz genitivo feminino e genitivo plural", tem_def("deren", r"genitive feminine singular") and tem_def("deren", r"genitive plural") and DEMT["gen"][1] == DEMT["gen"][3] == "deren"))
+# interrogativos: wer e was (lista da Wikipedia); as outras formas vêm das definições dos verbetes ("accusative of wer" etc.)
+conf.append(("interrogativos: a lista da fonte é Wer e Was", [re.match(r'^"(\w+)\?"', x["valor"]).group(1) for x in PW["int_lista"]] == ["Wer", "Was"]))
+INT = {"wer": {"pt": "quem", "nom": "wer", "acc": "wen" if tem_def("wen", r"accusative of wer") else None, "dat": "wem" if tem_def("wem", r"dative of wer") else None, "gen": "wessen" if tem_def("wessen", r"genitive of wer") else None},
+       "was": {"pt": "o quê, que", "nom": "was", "acc": None, "dat": None, "gen": "wessen" if tem_def("wessen", r"genitive of was") else None}}
+conf.append(("wer: as quatro formas têm definição no dicionário", all(INT["wer"][k] for k in ("acc", "dat", "gen")) and tem_def("wer", r"\(interrogative\) who") and tem_def("was", r"\(interrogative\) what")))
+# indefinidos: palavra, palavra em inglês que tem de estar numa definição de Pronoun, tradução
+IND_PT = [["man", "one", "se; a gente (as pessoas em geral)"], ["jemand", "someone", "alguém"], ["niemand", "nobody", "ninguém"], ["etwas", "something", "algo, alguma coisa"], ["nichts", "nothing", "nada"], ["alles", "everything", "tudo"]]
+IND = []
+for w, en, pt in IND_PT:
+    p = D["palavras"].get(w); es = [e for e in (p["entradas"] if p else []) if e["classe"] == "Pronoun" and palavra_en(e["defs"], en)]
+    if not es: erros.append("indefinido %s: nenhuma entrada Pronoun com '%s'" % (w, en)); continue
+    IND.append({"w": w, "pt": pt, "en": next(d for d in es[0]["defs"] if palavra_en([d], en))[:150], "ipa": p["pronuncia"][0]["valores"][0] if p["pronuncia"] else ""})
+# frases das fontes com os pronomes marcados: [frase, fonte, [[pedaço, tipo, …]], tradução do site]
+#   pes: [pedaço, "pes", caso, coluna]   refl: [pedaço, "refl", caso, coluna]   poss: [pedaço, "poss", possessivo]   dem / int / ind: [pedaço, tipo]
+FRP_PT = [
+ ["Morgen gehe ich zur Schule.", "wt:ich", [["ich", "pes", "nom", 0]], "Amanhã eu vou à escola."],
+ ["Ist sie noch krank?", "wt:sie", [["sie", "pes", "nom", 3]], "Ela ainda está doente?"],
+ ["Das ist meine Katze. Sie heißt Lili.", "wt:sie", [["Das", "dem"], ["meine", "poss", "mein"], ["Sie", "pes", "nom", 3]], "Esta é a minha gata. Ela se chama Lili."],
+ ["Ich suche Vanessa. Hast du sie gesehen?", "wt:sie", [["Ich", "pes", "nom", 0], ["du", "pes", "nom", 1], ["sie", "pes", "acc", 3]], "Estou procurando a Vanessa. Você a viu?"],
+ ["Ich suche meine Brieftasche. Hast du sie gesehen?", "wt:sie", [["Ich", "pes", "nom", 0], ["meine", "poss", "mein"], ["du", "pes", "nom", 1], ["sie", "pes", "acc", 3]], "Estou procurando a minha carteira. Você a viu?"],
+ ["Hast du ihr das Buch gegeben?", "wt:ihr", [["du", "pes", "nom", 1], ["ihr", "pes", "dat", 3]], "Você deu o livro a ela?"],
+ ["Laura hat mir ihr neues Auto gezeigt.", "wt:ihr", [["mir", "pes", "dat", 0], ["ihr", "poss", "ihr"]], "A Laura me mostrou o carro novo dela."],
+ ["Die Kinder spielen mit ihrem Hund.", "wt:ihr", [["ihrem", "poss", "ihr"]], "As crianças brincam com o cachorro delas."],
+ ["Die Katze spielt oft mit ihren Spielsachen.", "wt:ihr", [["ihren", "poss", "ihr"]], "A gata brinca muitas vezes com os brinquedos dela."],
+ ["Der Kater spielt oft mit seinen Spielsachen.", "wt:sein", [["seinen", "poss", "sein"]], "O gato brinca muitas vezes com os brinquedos dele."],
+ ["Daniel schickt seiner Schwester eine SMS.", "wt:sein", [["seiner", "poss", "sein"]], "O Daniel manda uma mensagem à irmã dele."],
+ ["Wer hat das gesagt?", "wt:wer", [["Wer", "int"], ["das", "dem"]], "Quem disse isso?"],
+ ["Was machst du heute?", "wt:was", [["Was", "int"], ["du", "pes", "nom", 1]], "O que você vai fazer hoje?"],
+ ["Wen hast du gefragt?", "wt:wen", [["Wen", "int"], ["du", "pes", "nom", 1]], "A quem você perguntou?"],
+ ["Welche Farbe hat dein Kleid?", "wt:welcher", [["Welche", "int"], ["dein", "poss", "dein"]], "De que cor é o seu vestido?"],
+ ["Manchmal muss man Kompromisse machen.", "wt:man", [["man", "ind"]], "Às vezes é preciso fazer concessões."],
+ ["Zumindest sagt man das so...", "wt:man", [["man", "ind"], ["das", "dem"]], "Pelo menos é assim que se diz..."],
+ ["Liebst du mich?", "wt:mich", [["du", "pes", "nom", 1], ["mich", "pes", "acc", 0]], "Você me ama?"],
+ ["Ich frage mich warum.", "wt:mich", [["Ich", "pes", "nom", 0], ["mich", "refl", "acc", 0]], "Eu me pergunto por quê."],
+ ["Ich liebe dich nicht, wenn du mich nicht liebst.", "wt:dich", [["Ich", "pes", "nom", 0], ["dich", "pes", "acc", 1], ["du", "pes", "nom", 1], ["mich", "pes", "acc", 0]], "Eu não te amo se você não me ama."],
+ ["Er gab es mir.", "wt:mir", [["Er", "pes", "nom", 2], ["es", "pes", "acc", 4], ["mir", "pes", "dat", 0]], "Ele o deu a mim."],
+ ["Mir ist kalt.", "wt:mir", [["Mir", "pes", "dat", 0]], "Estou com frio."],
+ ["Ich suche Matthias. Hast du ihn gesehen?", "wt:ihn", [["Ich", "pes", "nom", 0], ["du", "pes", "nom", 1], ["ihn", "pes", "acc", 2]], "Estou procurando o Matthias. Você o viu?"],
+ ["Ich suche den Dosenöffner. Hast du ihn gesehen?", "wt:ihn", [["Ich", "pes", "nom", 0], ["du", "pes", "nom", 1], ["ihn", "pes", "acc", 2]], "Estou procurando o abridor de latas. Você o viu?"],
+ ["Könntest du ihm deinen Stift geben?", "wt:ihm", [["du", "pes", "nom", 1], ["ihm", "pes", "dat", 2], ["deinen", "poss", "dein"]], "Você poderia dar a sua caneta a ele?"],
+ ["Schnell! Gib ihm das!", "wt:ihm", [["ihm", "pes", "dat", 2], ["das", "dem"]], "Rápido! Dê isso a ele!"],
+ ["Was möchten Sie, Frau Wagner?", "wt:Sie", [["Was", "int"], ["Sie", "pes", "nom", 8]], "O que a senhora deseja, senhora Wagner?"],
+ ["Wo ist Ihr Wagen, Frau Wagner?", "wt:Ihr", [["Ihr", "poss", "Ihr"]], "Onde está o seu carro, senhora Wagner?"],
+ ["Es ist gar niemand da.", "wt:niemand", [["niemand", "ind"]], "Não há absolutamente ninguém aí."],
+ ["Ich weiß, dass ich nichts weiß.", "wt:nichts", [["Ich", "pes", "nom", 0], ["ich", "pes", "nom", 0], ["nichts", "ind"]], "Eu sei que nada sei."],
+ ["Alles ist gut.", "wt:alles", [["Alles", "ind"]], "Tudo está bem."],
+ ["Das ist mein Haus.", "wt:das", [["Das", "dem"], ["mein", "poss", "mein"]], "Esta é a minha casa."],
+ ["Das sind meine Freunde.", "wt:das", [["Das", "dem"], ["meine", "poss", "mein"]], "Estes são os meus amigos."],
+ ["Er weiß das bereits.", "wt:das", [["Er", "pes", "nom", 2], ["das", "dem"]], "Ele já sabe disso."],
+ ["Du hast es selbst zugegeben.", "wt:selbst", [["Du", "pes", "nom", 1], ["es", "pes", "acc", 4]], "Você mesmo o admitiu."],
+ ["Eure Zeit ist um.", "wt:euer", [["Eure", "poss", "euer"]], "O tempo de vocês acabou."],
+ ["Er liebt sich", "wp:German_pronouns", [["Er", "pes", "nom", 2], ["sich", "refl", "acc", 2]], "Ele se ama (ama a si mesmo)."],
+ ["Sie verstecken sich", "wp:German_pronouns", [["Sie", "pes", "nom", 7], ["sich", "refl", "acc", 7]], "Eles se escondem."],
+ ["Sie hat sich ein Bild gekauft.", "wp:German_pronouns", [["Sie", "pes", "nom", 3], ["sich", "refl", "dat", 3]], "Ela comprou um quadro para si."],
+ ["Wann ist dein Geburtstag?", "wp:German_pronouns", [["dein", "poss", "dein"]], "Quando é o seu aniversário?"],
+ ["Er ist morgen.", "wp:German_pronouns", [["Er", "pes", "nom", 2]], "É amanhã (ao pé da letra: ele é amanhã)."],
+ ["Ich rufe ihn.", "wp:German_pronouns", [["Ich", "pes", "nom", 0], ["ihn", "pes", "acc", 2]], "Eu o chamo."],
+]
+def formas_tab(x): return {f for k in ("nom", "acc", "dat", "gen") for f in x["t"][k] if f} | {f for v in x.get("var", {}).values() for f in v}
+def casas_tab(x, f): return [[k, j] for k in ("nom", "acc", "dat", "gen") for j in range(4) if x["t"][k][j] == f or f in x.get("var", {}).get(k + "." + "mfnp"[j], [])]
+DEMX = {"t": DEMT, "var": DEM_VAR}
+FRP = []
+for frase, fonte, partes, pt in FRP_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de pronome que não está na fonte %s: %s" % (fonte, frase)); continue
+    ps = []; bom = True
+    for parte in partes:
+        ped, tipo = parte[0], parte[1]; ii = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(ped), frase)]
+        if len(ii) != 1: erros.append("frase '%s': pedaço '%s' aparece %d vezes como palavra inteira" % (frase, ped, len(ii))); bom = False; continue
+        ini = ii[0] == 0 or frase[:ii[0]].rstrip()[-1:] in ".!?"   # começo de frase: a maiúscula pode ser só da posição
+        cands = [ped, ped[0].lower() + ped[1:]] if ini else [ped]
+        x = {"t": ped, "i": ii[0], "tipo": tipo}
+        if tipo in ("pes", "refl"):
+            caso, col = parte[2], parte[3]; tab = PRON if tipo == "pes" else REFL
+            if tab[caso][col] not in cands: erros.append("frase '%s': '%s' não é %s %s da coluna %d (%s)" % (frase, ped, tipo, caso, col, tab[caso][col])); bom = False; continue
+            x.update(caso=caso, col=col, f=tab[caso][col])
+        elif tipo == "poss":
+            tb = poss_tab(parte[2]); f = next((c for c in cands if tb and c in formas_tab(tb)), None)
+            if not f or parte[2] not in DONO: erros.append("frase '%s': '%s' não é forma do possessivo %s" % (frase, ped, parte[2])); bom = False; continue
+            x.update(id=parte[2], f=f, casas=casas_tab(tb, f))
+        elif tipo == "dem":
+            f = next((c for c in cands if c in formas_tab(DEMX)), None)
+            if not f: erros.append("frase '%s': '%s' não é forma do demonstrativo der" % (frase, ped)); bom = False; continue
+            x.update(f=f, casas=casas_tab(DEMX, f))
+        elif tipo == "int":
+            f = next((c for c in cands if c in [INT[q][k] for q in INT for k in ("nom", "acc", "dat", "gen")] or c in formas_tab(DET["welcher"])), None)
+            if not f: erros.append("frase '%s': '%s' não é interrogativo das tabelas" % (frase, ped)); bom = False; continue
+            x.update(f=f, id=next((q for q in ("wer", "was") if f in [INT[q][k] for k in ("nom", "acc", "dat")]), "welcher"))
+        elif tipo == "ind":
+            f = next((c for c in cands if c in [y["w"] for y in IND]), None)
+            if not f: erros.append("frase '%s': '%s' não é indefinido da lista" % (frase, ped)); bom = False; continue
+            x.update(f=f)
+        else: erros.append("frase '%s': tipo desconhecido %s" % (frase, tipo)); bom = False; continue
+        ps.append(x)
+    if not bom: continue
+    y = {"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"])}
+    if en: y["en"] = en
+    FRP.append(y)
+conf.append(("pronomes: as frases cobrem pessoal, possessivo, reflexivo, demonstrativo, interrogativo e indefinido", {q["tipo"] for f in FRP for q in f["p"]} == {"pes", "poss", "refl", "dem", "int", "ind"}))
+er_def = [d for e in D["palavras"]["er"]["entradas"] if e["classe"] == "Pronoun" for d in e["defs"] if "is masculine (der)" in d and d.startswith("(personal) it")]
+if len(er_def) != 1: erros.append("verbete er: não achei a definição 'it (when the grammatical gender … is masculine (der))'")
+PRONS = {"erEn": (er_def or [""])[0], "intLista": [x["valor"] for x in PW["int_lista"]], "grupos": GRUPOS, "poss": POSS, "ihr": IHR, "meinWp": mw, "refl": REFL, "dem": DEMX, "int": INT, "ind": IND, "frases": FRP, "demLista": [x["valor"] for x in PW["dem_lista"]]}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

@@ -20,7 +20,7 @@ window.CATALOGO.push(
     ["DG05","Dativo",[],true],
     ["DG06","Genitivo",[],true],
     ["DG07","Adjetivos: declinação forte, fraca e mista",[],true],
-    ["DG08","Pronomes",[]],
+    ["DG08","Pronomes",[],true],
     ["DG09","Presente e verbos irregulares",[]],
     ["DG10","Verbos separáveis e inseparáveis",[]],
     ["DG11","Perfekt e Präteritum",[]],

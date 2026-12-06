@@ -424,6 +424,64 @@ adj_comp = [{"valor": l, "trecho": l, "url": U_GJ} for sec in ("Positive form", 
 if len(adj_comp) != 8: erros.append("German adjectives: exemplos da comparação: esperava 8, achei %d" % len(adj_comp))
 adjetivos = {"fins": adj_fins, "tabs": adj_tabs, "ex": adj_ex, "listas": adj_listas, "comp": adj_comp}
 
+# ================= pronomes (Wikipedia: German pronouns) — DG08 =================
+for ch, com, fim in [
+    ("pr_def", "German pronouns are German words that function as pronouns.", None),
+    ("pr_uso", "As with pronouns in other languages, they are frequently employed", None),
+    ("pr_concorda", "With few exceptions, German pronouns must always have the same gender", None),
+    ("pr_sie_formal", "The verbs following the formal form of \"you\"", "third-person plurals."),
+    ("pr_sie_ex", "For example, \"Sie sprechen Deutsch.\"", "to determine which one it is."),
+    ("pr_genero_it", "The first of these is an example of gender-based pronoun usage", "by the pronoun \"it.\""),
+    ("pr_geburtstag", "\"Wann ist dein Geburtstag?\" – \"Er ist morgen.\"", "He is tomorrow.)"),
+    ("pr_poss_forma", "Possessive pronouns are formed by adding endings to the genitive case of the personal pronoun", None),
+    ("pr_poss_ein", "The endings are identical to those of the indefinite article ein.", None),
+    ("pr_euer", "Note: when euer gets a suffix", "eure, eurem etc."),
+    ("pr_refl", "There are also reflexive pronouns for the dative case and the accusative case", "following after them)."),
+    ("pr_refl_12", "In the first and second person, they are the same as the normal pronouns", "third person singular and plural."),
+    ("pr_refl_sich", "The third person reflexive pronoun for both plural and singular is:", "\"sich\":"),
+    ("pr_art_dif", "Although the pronoun form and the define article form are the same in most cases", None),
+    ("pr_derer", "Derer is to be used only for remarking an antecedent it follows.", None),
+    ("pr_dem", "Demonstrative pronouns are used to refer to something already defined.", None),
+    ("pr_int", "In German, there are the interrogative pronouns.", "English equivalent:"),
+    ("pr_welch", "\"Welch\" (which) is declined by gender and case.", None),
+    ("pr_rel", "A relative clause contains a relative pronoun.", None),
+    ("pr_selbst", "The two noun and pronoun emphasizers selber and selbst", None)]:
+    nota(ch, gp, U_GP, com, fim)
+_cl = secao(gp, "Classification and usage")
+pr_grupos = [{"valor": l, "trecho": l, "url": U_GP} for l in _cl if re.match(r"^\w+ pronouns\b", l) and not l.startswith("Germanic")]
+if len(pr_grupos) != 8: erros.append("pronomes: esperava 8 grupos na lista, achei %d" % len(pr_grupos))
+def _tab4(linhas, titulo_antes):
+    """tabela de quatro casos com as colunas Masculine, Neuter, Feminine, Plural(s) que vem depois da linha que contém titulo_antes"""
+    i = next((k for k, l in enumerate(linhas) if titulo_antes in l), None)
+    if i is None: erros.append("pronomes: não achei a linha '%s'" % titulo_antes); return None
+    d = {}; cab = None
+    for l in linhas[i + 1:i + 8]:
+        c = cel(l)
+        if c and len(c) == 4 and c[0].startswith("Masc"): cab = c
+        if c and c[0] in ("Nominative", "Accusative", "Dative", "Genitive") and len(c) == 5: d[c[0][:3].lower()] = {"celulas": c[1:], "trecho": l, "url": U_GP}
+    if len(d) != 4 or not cab or [x[:4] for x in cab] != ["Masc", "Neut", "Femi", "Plur"]: erros.append("pronomes: tabela depois de '%s' fora do formato (%s)" % (titulo_antes, cab)); return None
+    return d
+pr_rel = _tab4(secao(gp, "Relative pronouns"), "The relative pronouns are as follows:")
+_cp = secao(gp, "Comparison to the definite article")
+pr_art = _tab4(_cp, "The German definite article:"); pr_dem = _tab4(_cp, "The German indicative pronouns derived from the definite articles:")
+_ps = secao(gp, "Possessive pronouns")
+pr_mein = _tab4(_ps, "Example: mein (my)")
+pr_poss = {}
+for l in _ps:
+    c = cel(l)
+    if c and c[0] in ("1st person", "2nd person", "3rd person") and len(c) == 5: pr_poss[c[0][0]] = {"celulas": c[1:], "trecho": l, "url": U_GP}
+if len(pr_poss) != 3: erros.append("pronomes: tabela 'Uninflected forms' fora do formato")
+pr_pes = {}
+for l in secao(gp, "Personal pronouns"):
+    c = cel(l)
+    if c and c[0].split(" ")[0] in ("Nominative", "Accusative", "Dative", "Genitive"): pr_pes[c[0][:3].lower()] = {"celulas": c[1:], "trecho": l, "url": U_GP}
+    if c and c[0] == "(English nominative)": pr_pes["en"] = {"celulas": c[1:], "trecho": l, "url": U_GP}
+_dm = secao(gp, "Demonstrative pronouns")
+pr_dem_lista = [{"valor": l, "trecho": l, "url": U_GP} for l in _dm if re.match(r"^(jener|dieser|ersterer|letzterer|derjenige|derselbe)\b", l)]
+pr_int_lista = [{"valor": l, "trecho": l, "url": U_GP} for l in secao(gp, "Interrogative pronouns") if re.match(r'^"(Wer|Was)\?"', l)]
+_i0 = next(k for k, l in enumerate(gp) if l == "== Classification and usage =="); _i1 = next(k for k, l in enumerate(gp) if l == "== References ==")
+pronomes = {"grupos": pr_grupos, "pes": pr_pes, "poss": pr_poss, "mein": pr_mein, "rel": pr_rel, "art": pr_art, "dem": pr_dem, "dem_lista": pr_dem_lista, "int_lista": pr_int_lista, "linhas": gp[_i0:_i1]}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -576,7 +634,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

@@ -45,7 +45,7 @@
   /* nome: "Do nominativo ao genitivo: o que muda" · matéria: Alemão · tema: DG06 */
   SIM.deGenTroca = (el, F) => { SIM.deCasoTroca(el, F, { caso: "gen" }); SIM.deGenTroca._ult = SIM.deCasoTroca._ult; };
 
-  /* nome: "Pronomes pessoais: os quatro casos" · matéria: Alemão · tema: DG06 */
+  /* nome: "Pronomes pessoais: os quatro casos" · matéria: Alemão · tema: DG06, DG08 */
   SIM.dePronGen = (el, F) => { SIM.dePronCasos(el, F, { casos: ["nom", "acc", "dat", "gen"] }); SIM.dePronGen._ult = SIM.dePronCasos._ult; };
 
   /* nome: "De quem é? Ache o genitivo na frase" · matéria: Alemão · tema: DG06 */
