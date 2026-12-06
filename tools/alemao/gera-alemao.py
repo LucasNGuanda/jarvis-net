@@ -368,6 +368,19 @@ for w, cl, en, pt in N2_PT:
     if not x["ipa"]: del x["ipa"]
     NOM2[w] = x
 BANCO2 = dict(BANCO); BANCO2.update(NOM2)
+# substantivos que só as frases do dativo usam (DG05): ficam fora de NOM e de NOM2, para não mexer nas medidas do DG02 ao DG04
+N3_PT = [
+ ["Stift", "Noun", "pen", "caneta, lápis"], ["Tod", "Noun", "death", "morte"], ["Sonntag", "Noun", "Sunday", "domingo"], ["Wald", "Noun", "forest", "floresta"],
+ ["Himmel", "Noun", "sky", "céu"], ["Bleistift", "Noun", "pencil", "lápis"], ["Bus", "Noun", "bus", "ônibus"],
+]
+NOM3 = {}
+for w, cl, en, pt in N3_PT:
+    if w in BANCO or w in NOM2: erros.append("N3_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM3[w] = x
+BANCO2.update(NOM3)
 CW = D["casos"]
 def variantes(v):
     """formas escritas numa casa: "Mann(e)" = Mann e Manne; "Herrn, Herren" = as duas"""
@@ -454,7 +467,7 @@ FRN_PT = [
  ["Ich sah ihn arbeiten.", "wt:sehen", [["Ich", "suj"], ["ihn", "obj"]], "Eu o vi trabalhar."],
  ["Er weiß das bereits.", "wt:das", [["Er", "suj"], ["das", "obj"]], "Ele já sabe disso."],
 ]
-CASO_PAPEL = {"suj": "nom", "pred": "nom", "obj": "acc", "tempo": "acc"}
+CASO_PAPEL = {"suj": "nom", "pred": "nom", "obj": "acc", "tempo": "acc", "ind": "dat", "vdat": "dat", "prepd": "dat", "prepa": "acc"}
 def analisa(pedaco, caso):
     """confere um pedaço marcado contra as tabelas; devolve a descrição ou None"""
     ps = pedaco.split(); p0 = ps[0]; baixo = p0[0].lower() + p0[1:]
@@ -473,44 +486,142 @@ def analisa(pedaco, caso):
     return None
 def na_fonte(frase, fonte):
     tipo, nome = fonte.split(":")
-    if tipo == "wp": return any(frase in l for l in CW["paginas"][nome]), WP + nome, None
+    if tipo == "wp": return any(frase in l or frase in l.replace("(e)", "") for l in CW["paginas"][nome]), WP + nome, None   # a página escreve "dem Mann(e)": o -e antigo do dativo fica fora da frase mostrada
     p = D["palavras"].get(nome)
     ex = next((x for e in (p["entradas"] if p else []) for x in e["exemplos"] if x[0] == frase), None)
     return bool(ex), WT + nome, ex[1] if ex else None
 WP = "https://en.wikipedia.org/wiki/"; WT = "https://en.wiktionary.org/wiki/"
-FRN = []
-for frase, fonte, partes, pt in FRN_PT:
-    achou, url, en = na_fonte(frase, fonte)
-    if not achou: erros.append("frase que não está na fonte %s: %s" % (fonte, frase)); continue
-    ps = []; pos = 0; bom = True
-    for parte in partes:
-        pedaco, papel = parte[0], parte[1]
-        if frase.count(pedaco) < 1: erros.append("frase '%s': pedaço '%s' não está nela" % (frase, pedaco)); bom = False; continue
-        i = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(pedaco), frase)]
-        if len(i) != 1: erros.append("frase '%s': pedaço '%s' aparece %d vezes como palavra inteira" % (frase, pedaco, len(i))); bom = False; continue
-        a = analisa(pedaco, CASO_PAPEL[papel])
-        if not a: erros.append("frase '%s': '%s' não é %s pelas tabelas" % (frase, pedaco, CASO_PAPEL[papel])); bom = False; continue
-        if len(parte) > 2:   # coluna escolhida à mão entre as que a tabela permite (ex.: "Sie ist": o verbo no singular mostra que é sie = ela)
-            if parte[2] not in a.get("cols", []): erros.append("frase '%s': coluna %s de '%s' não está entre as possíveis %s" % (frase, parte[2], pedaco, a.get("cols"))); bom = False; continue
-            a["cols"] = [parte[2]]
-        ps.append(dict(a, t=pedaco, i=i[0], papel=papel, caso=CASO_PAPEL[papel]))
-    if not bom: continue
-    x = {"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"])}
-    if en: x["en"] = en
-    else:
-        e2 = next((e for e in CASOS_EX if e["f"] == frase), None)
-        if e2: x["en"] = e2["en"]
-    FRN.append(x)
+def marca_frases(lista, extra=None):
+    """confere cada frase e cada pedaço marcado; extra(frase, parte, a) faz as conferências do terceiro item que não é coluna"""
+    saida = []
+    for frase, fonte, partes, pt in lista:
+        achou, url, en = na_fonte(frase, fonte)
+        if not achou: erros.append("frase que não está na fonte %s: %s" % (fonte, frase)); continue
+        ps = []; bom = True
+        for parte in partes:
+            pedaco, papel = parte[0], parte[1]
+            i = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(pedaco), frase)]
+            if len(i) != 1: erros.append("frase '%s': pedaço '%s' aparece %d vezes como palavra inteira" % (frase, pedaco, len(i))); bom = False; continue
+            a = analisa(pedaco, CASO_PAPEL[papel])
+            if not a: erros.append("frase '%s': '%s' não é %s pelas tabelas" % (frase, pedaco, CASO_PAPEL[papel])); bom = False; continue
+            if len(parte) > 2 and isinstance(parte[2], int):   # coluna escolhida à mão entre as que a tabela permite (ex.: "Sie ist": o verbo no singular mostra que é sie = ela)
+                if parte[2] not in a.get("cols", []): erros.append("frase '%s': coluna %s de '%s' não está entre as possíveis %s" % (frase, parte[2], pedaco, a.get("cols"))); bom = False; continue
+                a["cols"] = [parte[2]]
+            elif len(parte) > 2:
+                if not extra or not extra(frase, parte, a, i[0]): bom = False; continue
+            elif papel in ("prepd", "prepa", "vdat"): erros.append("frase '%s': '%s' é %s e precisa dizer a preposição ou o verbo" % (frase, pedaco, papel)); bom = False; continue
+            ps.append(dict(a, t=pedaco, i=i[0], papel=papel, caso=CASO_PAPEL[papel]))
+        if not bom: continue
+        x = {"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"])}
+        if en: x["en"] = en
+        else:
+            e2 = next((e for e in CASOS_EX if e["f"] == frase), None)
+            if e2: x["en"] = e2["en"]
+        saida.append(x)
+    return saida
+FRN = marca_frases(FRN_PT)
 m_prep = re.match(r"^These include (.+?), after which the accusative case is always used, and (.+?) which can govern either", NOTAS.get("cs_acc_prep_lista", ""))
 if not m_prep: erros.append("lista de preposições do acusativo: frase fora do formato")
-CASOS = {"papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": m_prep.group(1).split(", ") if m_prep else [], "prepDuas": m_prep.group(2).split(", ") if m_prep else []}
+
+# ================= dativo (DG05) =================
+def lista_gloss(txt, chave):
+    """'aus (from), außer (out of)' ou 'an [at], auf [on]' -> [[palavra, glosa em inglês]]"""
+    r = re.findall(r"(\[?\w+\]?\w*) [\[(]([^\])]+)[\])]", txt)
+    if not r: erros.append("lista sem itens: " + chave)
+    return [[a.replace("[", "").replace("]", ""), b] for a, b in r]
+PREPD_PT = {"aus": "de (de dentro de)", "außer": "fora de, exceto", "bei": "junto de, na casa de", "entgegen": "contra, ao encontro de", "gegenüber": "em frente a", "mit": "com", "nach": "depois de; para", "seit": "desde", "von": "de", "zu": "a, para, em",
+            "an": "em, junto a", "auf": "sobre, em cima de", "entlang": "ao longo de", "hinter": "atrás de", "in": "em, dentro de", "neben": "ao lado de", "über": "sobre, por cima de", "unter": "sob, embaixo de", "vor": "diante de", "zwischen": "entre"}
+VDAT_PT = {"antworten": "responder", "danken": "agradecer", "gefallen": "agradar", "folgen": "seguir", "glauben": "acreditar", "helfen": "ajudar", "raten": "aconselhar"}
+PREP_DAT = lista_gloss(NOTAS.get("cs_dat_prep", "").split(":", 1)[-1], "cs_dat_prep")
+PREP_DUAS_D = lista_gloss(NOTAS.get("cs_dat_duas", "").split("may be used")[0].split("prepositions (", 1)[-1], "cs_dat_duas")
+VERBOS_DAT = lista_gloss(NOTAS.get("cs_dat_verbos_lista", ""), "cs_dat_verbos_lista")
+for p, en in PREP_DAT + PREP_DUAS_D:
+    if p not in PREPD_PT: erros.append("preposição sem tradução: " + p)
+for v, en in VERBOS_DAT:
+    if v not in VDAT_PT: erros.append("verbo de dativo sem tradução: " + v)
+PREP_ACC = m_prep.group(1).split(", ") if m_prep else []; PREP_DUAS_A = m_prep.group(2).split(", ") if m_prep else []
+# cruzamentos: (10) as duas páginas da Wikipedia entre si; (11) a marca "[with ...]" do cabeçalho do verbete do dicionário
+duasD = [p for p, en in PREP_DUAS_D]
+conf.append(("preposições de dois casos: as da página do acusativo %s estão na lista da página do dativo %s" % (PREP_DUAS_A, duasD), all(p in duasD for p in PREP_DUAS_A)))
+conf.append(("nenhuma preposição está em duas listas", not (set(p for p, e in PREP_DAT) & set(duasD)) and not (set(PREP_ACC) & set(duasD)) and not (set(PREP_ACC) & set(p for p, e in PREP_DAT))))
+def cabecas(w, classe):
+    p = D["palavras"].get(w)
+    return [e["cabeca"] for e in (p["entradas"] if p else []) if e["classe"] == classe]
+PREP_DIC = {}
+for p, en in PREP_DAT + PREP_DUAS_D:
+    cs = cabecas(p, "Preposition") + [d for e in (D["palavras"].get(p, {}).get("entradas", [])) if e["classe"] == "Preposition" for d in e["defs"]]
+    marcas = sorted(set(re.findall(r"\[with ([^\]]+)\]", " ".join(cs))))
+    if marcas: PREP_DIC[p] = marcas
+for p, en in PREP_DAT:
+    if p in PREP_DIC: conf.append(("dicionário: %s traz a marca de dativo: %s" % (p, PREP_DIC[p]), any("dative" in m for m in PREP_DIC[p])))
+for p in duasD:
+    if p in PREP_DIC: conf.append(("dicionário: %s traz acusativo e dativo: %s" % (p, PREP_DIC[p]), any("dative" in m for m in PREP_DIC[p]) and any("accusative" in m for m in PREP_DIC[p])))
+VERBO_DIC = {}
+for v, en in VERBOS_DAT:
+    p = D["palavras"].get(v)
+    txt = " ".join(e["cabeca"] + " " + " ".join(e["defs"]) for e in (p["entradas"] if p else []) if e["classe"] == "Verb")
+    if p: VERBO_DIC[v] = "dative" in txt
+# (12) a tabela de artigos no dativo da página "Dative case" × as tabelas do dicionário
+for rot, idd in (("Definite article", "der"), ("Indefinite article", "ein"), ("Negative articles", "kein")):
+    fs = CW["dat_art"][rot]["formas"]
+    for i in range(4):
+        if idd == "ein" and i == 3: continue
+        conf.append(("Dative case × dicionário: %s, coluna %d: %s × %s" % (idd, i, fs[i], DET[idd]["t"]["dat"][i]), fs[i] == DET[idd]["t"]["dat"][i]))
+conf.append(("pronomes, dativo: as formas da Wikipedia %s estão no dicionário %s" % (CW["pron_wp"]["dat"]["formas"], PRON["dat"]), all(tira(f) in PRON["dat"] for f in CW["pron_wp"]["dat"]["formas"])))
+# frases do dativo. papel: ind = objeto indireto; vdat = objeto de um verbo que pede dativo (3º item: o verbo, que tem de estar na lista da fonte);
+# prepd / prepa = depois de preposição, no dativo / no acusativo (3º item: a preposição, que tem de vir logo antes do pedaço e estar na lista certa da fonte)
+FRD_PT = [
+ ["Ich gab der Frau den Stift zurück.", "wp:Dative_case", [["Ich", "suj"], ["der Frau", "ind"], ["den Stift", "obj"]], "Eu devolvi a caneta à mulher."],
+ ["Ich schickte dem Mann das Buch.", "wp:Dative_case", [["Ich", "suj"], ["dem Mann", "ind"], ["das Buch", "obj"]], "Eu mandei o livro ao homem."],
+ ["Ich überreiche dem Kind ein Geschenk.", "wp:Dative_case", [["Ich", "suj"], ["dem Kind", "ind"], ["ein Geschenk", "obj"]], "Eu entrego um presente à criança."],
+ ["Ich schickte das Buch dem Mann.", "wp:Dative_case", [["Ich", "suj"], ["das Buch", "obj"], ["dem Mann", "ind"]], "Eu mandei o livro ao homem (o dativo depois do acusativo)."],
+ ["Ich gab dem Seemann ein Geschenk", "wp:Grammatical_case", [["Ich", "suj"], ["dem Seemann", "ind"], ["ein Geschenk", "obj"]], "Eu dei um presente ao marinheiro."],
+ ["Ich gab der Frau ein Geschenk", "wp:Grammatical_case", [["Ich", "suj"], ["der Frau", "ind"], ["ein Geschenk", "obj"]], "Eu dei um presente à mulher."],
+ ["Ich gab dem Buch einen Titel", "wp:Grammatical_case", [["Ich", "suj"], ["dem Buch", "ind"], ["einen Titel", "obj"]], "Eu dei um título ao livro."],
+ ["Das Buch liegt auf dem Tisch", "wp:Dative_case", [["Das Buch", "suj"], ["dem Tisch", "prepd", "auf"]], "O livro está em cima da mesa."],
+ ["Ich lege das Buch auf den Tisch", "wp:Dative_case", [["Ich", "suj"], ["das Buch", "obj"], ["den Tisch", "prepa", "auf"]], "Eu ponho o livro em cima da mesa."],
+ ["Meine Freunde helfen mir.", "wp:Dative_case", [["Meine Freunde", "suj"], ["mir", "vdat", "helfen"]], "Meus amigos me ajudam."],
+ ["Seine Arbeit macht ihm Spaß.", "wt:Arbeit", [["Seine Arbeit", "suj"], ["ihm", "ind"]], "O trabalho dele lhe dá prazer (ele gosta do trabalho)."],
+ ["Er war auf dem Weg zur Arbeit.", "wt:Arbeit", [["Er", "suj"], ["dem Weg", "prepd", "auf"]], "Ele estava a caminho do trabalho."],
+ ["In dem Haus haben wir mal gewohnt.", "wt:Haus", [["dem Haus", "prepd", "in"], ["wir", "suj"]], "Nós já moramos nessa casa."],
+ ["Das Leben beginnt mit der Geburt und endet mit dem Tod.", "wt:Leben", [["Das Leben", "suj"], ["der Geburt", "prepd", "mit"], ["dem Tod", "prepd", "mit"]], "A vida começa com o nascimento e termina com a morte."],
+ ["Mein Vater erklärt mir jeden Sonntag unsere neun Planeten.", "wt:Vater", [["Mein Vater", "suj"], ["mir", "ind"]], "Meu pai me explica todo domingo os nossos nove planetas."],
+ ["Ich habe die ganze Zeit auf meinem Stuhl gesessen!", "wt:Stuhl", [["Ich", "suj"], ["meinem Stuhl", "prepd", "auf"]], "Eu fiquei o tempo todo sentado na minha cadeira!"],
+ ["Der Wald kann gefährlich sein, also bleib auf dem Weg.", "wt:Weg", [["Der Wald", "suj"], ["dem Weg", "prepd", "auf"]], "A floresta pode ser perigosa, então fique no caminho."],
+ ["Ich gebe dir mein Wort, dass ich pünktlich da bin.", "wt:Wort", [["Ich", "suj"], ["dir", "ind"], ["mein Wort", "obj"]], "Eu te dou minha palavra de que chego na hora."],
+ ["Gib mir mal das Buch, das da liegt.", "wt:das", [["mir", "ind"], ["das Buch", "obj"]], "Me dá o livro que está ali."],
+ ["Lass uns beide mit dem Hund gehen.", "wt:gehen", [["dem Hund", "prepd", "mit"]], "Vamos nós dois passear com o cachorro."],
+ ["Laura hat mir ihr neues Auto gezeigt.", "wt:ihr", [["mir", "ind"], ["ihr neues Auto", "obj"]], "A Laura me mostrou o carro novo dela."],
+ ["Hast du in letzter Zeit nach dem Baby gesehen?", "wt:sehen", [["du", "suj"], ["dem Baby", "prepd", "nach"]], "Você tem dado uma olhada no bebê ultimamente?"],
+ ["Über dem Wald ist der Himmel blau.", "wt:über", [["dem Wald", "prepd", "über"], ["der Himmel", "suj"]], "Sobre a floresta, o céu é azul."],
+ ["Sie knallte mir einen Schwung Akten auf den Tisch.", "wt:Schwung", [["Sie", "suj", 3], ["mir", "ind"], ["einen Schwung", "obj"], ["den Tisch", "prepa", "auf"]], "Ela jogou uma pilha de pastas na minha mesa."],
+ ["Mit einem Schwung warf er alle Akten vom Tisch.", "wt:Schwung", [["einem Schwung", "prepd", "mit"], ["er", "suj"]], "Com um só impulso, ele jogou todas as pastas para fora da mesa."],
+ ["Würden Sie mir kurz helfen, junges Fräulein!", "wt:Fräulein", [["Sie", "suj", 8], ["mir", "vdat", "helfen"]], "A senhorita poderia me ajudar um instante?"],
+ ["Ich spiele mit meinen Freunden.", "wt:mit", [["Ich", "suj"], ["meinen Freunden", "prepd", "mit"]], "Eu brinco com meus amigos."],
+ ["Ich schreibe mit einem Bleistift.", "wt:mit", [["Ich", "suj"], ["einem Bleistift", "prepd", "mit"]], "Eu escrevo com um lápis."],
+ ["Ich fahre mit dem Bus.", "wt:mit", [["Ich", "suj"], ["dem Bus", "prepd", "mit"]], "Eu vou de ônibus."],
+ ["Ich hab’s von meiner Schwester gehört.", "wt:von", [["Ich", "suj"], ["meiner Schwester", "prepd", "von"]], "Eu soube disso pela minha irmã."],
+]
+def extra_dat(frase, parte, a, pos):
+    pedaco, papel, x = parte[0], parte[1], parte[2]
+    if papel == "vdat":
+        if x not in [v for v, en in VERBOS_DAT]: erros.append("frase '%s': %s não está na lista de verbos de dativo da fonte" % (frase, x)); return False
+        if x not in frase: erros.append("frase '%s': o verbo %s não aparece nela" % (frase, x)); return False
+        a["verbo"] = x; return True
+    antes = frase[:pos].split()
+    if not antes or antes[-1].lower() != x: erros.append("frase '%s': '%s' não vem logo depois de %s" % (frase, pedaco, x)); return False
+    perm = ([p for p, en in PREP_DAT] if papel == "prepd" else PREP_ACC) + duasD
+    if x not in perm: erros.append("frase '%s': a preposição %s não está nas listas da fonte para %s" % (frase, x, papel)); return False
+    a["prep"] = x; a["duas"] = x in duasD; return True
+FRD = marca_frases(FRD_PT, extra_dat)
+CASOS = {"papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": PREP_ACC, "prepDuas": PREP_DUAS_A, "frasesDat": FRD, "prepDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DAT], "prepDuasDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DUAS_D], "verbosDat": [[v, en, VDAT_PT.get(v, "")] for v, en in VERBOS_DAT], "prepDic": PREP_DIC, "verboDic": VERBO_DIC}
 
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

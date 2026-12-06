@@ -294,7 +294,40 @@ for l in secao(gp, "Personal pronouns"):
     if c and c[0].startswith("Nominative"): pron_wp["nom"] = {"formas": c[1:], "trecho": l, "url": U_GP}
     if c and c[0].startswith("Accusative"): pron_wp["acc"] = {"formas": c[1:], "trecho": l, "url": U_GP}
 if sorted(pron_wp) != ["acc", "nom"]: erros.append("German pronouns: linhas do nominativo e do acusativo não encontradas")
-casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns")}}
+# ---- dativo (Wikipedia: Dative case, seção German) ----
+dc = pagina("Dative_case"); U_DC = WP + "Dative_case"; dc_de = secao(dc, "German")
+nota("cs_dat_ind", dc_de, U_DC, "In general, the dative (German: Dativ) is used to mark the indirect object of a German sentence.")
+nota("cs_dat_ordem", dc_de, U_DC, "The normal word order in German is to put the dative in front of the accusative", "(as in the example above).")
+nota("cs_dat_depois", dc_de, U_DC, "However, since the German dative is marked in form, it can also be put after the accusative", "Ich schickte das Buch dem Mann(e).")
+nota("cs_dat_e", dc_de, U_DC, "The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative.")
+nota("cs_dat_e2", dc_de, U_DC, "It survives today almost exclusively in set phrases such as zu Hause", "song lyrics.")
+nota("cs_dat_fracos", dc_de, U_DC, "Some masculine nouns (and one neuter noun, Herz [heart])", "in the dative singular and plural.")
+nota("cs_dat_fracos2", dc_de, U_DC, "Many are masculine nouns ending in -e in the nominative", "follow this rule.")
+nota("cs_dat_prep", dc_de, U_DC, "Certain German prepositions require the dative:", "and zu (at, in, to).")
+nota("cs_dat_duas", dc_de, U_DC, "Some other prepositions (an [at]", "(indicating direction toward something).")
+nota("cs_dat_tisch", dc_de, U_DC, "Das Buch liegt auf dem Tisch(e)", "onto the table).")
+nota("cs_dat_coloq", dc_de, U_DC, "In addition the four prepositions", "colloquial German.")
+nota("cs_dat_prepfunc", dc_de, U_DC, "In this case, the noun's or pronoun's case is determined by the preposition, not by its function in the sentence.")
+nota("cs_dat_zum", dc_de, U_DC, "Here, the subject, Ich, is in the nominative case", "zu + dem).")
+nota("cs_dat_an", dc_de, U_DC, "In this sentence, Freund is the indirect object", "not the dative.")
+nota("cs_dat_artigos", dc_de, U_DC, "All of the articles change in the dative case.")
+nota("cs_dat_verbos", dc_de, U_DC, "Some German verbs require the dative for their direct objects.")
+nota("cs_dat_verbos_lista", dc_de, U_DC, "Common examples are antworten", "and raten (to advise).")
+nota("cs_dat_verbos2", dc_de, U_DC, "In each case, the direct object of the verb is rendered in the dative.")
+nota("cs_dat_helfen", dc_de, U_DC, "Meine Freunde helfen mir.", "(My friends help me.)")
+nota("cs_dat_refl", dc_de, U_DC, "The dative case is also used with reflexive (sich) verbs when specifying what part of the self the verb is being done to:")
+nota("cs_dat_wasche1", dc_de, U_DC, "Ich wasche mich.", "(I wash myself.)")
+nota("cs_dat_wasche2", dc_de, U_DC, "Ich wasche mir die Hände.", "the hands\")")
+dat_art = {}
+for l in dc_de:
+    c = cel(l)
+    if len(c) == 5 and c[0] in ("Definite article", "Indefinite article", "Negative articles") and c[0] not in dat_art: dat_art[c[0]] = {"formas": c[1:], "trecho": l, "url": U_DC}
+if len(dat_art) != 3: erros.append("Dative case: tabela dos artigos no dativo incompleta: %s" % sorted(dat_art))
+for l in secao(gp, "Personal pronouns"):
+    c = cel(l)
+    if c and c[0].startswith("Dative"): pron_wp["dat"] = {"formas": c[1:], "trecho": l, "url": U_GP}
+if "dat" not in pron_wp: erros.append("German pronouns: linha do dativo não encontrada")
+casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns"), "Dative_case": dc_de}, "dat_art": dat_art}
 
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]

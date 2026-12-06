@@ -15,7 +15,7 @@
   const Mai = (s) => s[0].toUpperCase() + s.slice(1);
 
   /* ---------- núcleo ---------- */
-  Z.pal = (w) => DE().PAL[w] || (DE().NOM || {})[w] || (DE().NOM2 || {})[w];
+  Z.pal = (w) => DE().PAL[w] || (DE().NOM || {})[w] || (DE().NOM2 || {})[w] || (DE().NOM3 || {})[w];
   /* substantivos com tabela completa: os do DG03 e os que só os temas dos casos usam */
   Z.nomesCaso = () => Z.nomesDecl().concat(Object.keys(DE().NOM2 || {}).filter((w) => { const p = Z.pal(w); return p.decl && "mfn".includes(p.g) && !p.gs; }));
   Z.mudaNome = (w, caso, num) => { const b = Z.formaCaso(w, caso, num || "sg"), a = Z.formaCaso(w, "nom", num || "sg"); return a && b ? !b.todas.includes(a.f) : null; };
@@ -32,17 +32,21 @@
   Z.pronTab = () => DE().CASOS.pron;
   Z.pronMuda = (caso) => Z.pronTab().cols.map((c, i) => i).filter((i) => Z.pronTab()[caso][i] !== Z.pronTab().nom[i]);
   /* frases marcadas */
-  Z.PAPEL = { suj: ["sujeito", "quem faz, ou de quem se fala", "nom"], pred: ["predicativo", "o que se diz que o sujeito é, depois de sein", "nom"], obj: ["objeto direto", "quem ou o que recebe a ação", "acc"], tempo: ["expressão de tempo", "quando", "acc"] };
-  Z.frasesCaso = (papeis) => DE().CASOS.frases.filter((f) => !papeis || f.p.some((p) => papeis.includes(p.papel)));
+  Z.PAPEL = { suj: ["sujeito", "quem faz, ou de quem se fala", "nom"], pred: ["predicativo", "o que se diz que o sujeito é, depois de sein", "nom"], obj: ["objeto direto", "quem ou o que recebe a ação", "acc"], tempo: ["expressão de tempo", "quando", "acc"],
+    ind: ["objeto indireto", "a quem, ou para quem", "dat"], vdat: ["objeto de um verbo que pede dativo", "quem o verbo atinge", "dat"], prepd: ["pedaço depois de preposição, no dativo", "o caso vem da preposição", "dat"], prepa: ["pedaço depois de preposição, no acusativo", "o caso vem da preposição", "acc"] };
+  Z.frasesCaso = (papeis, banco) => DE().CASOS[banco || "frases"].filter((f) => !papeis || f.p.some((p) => papeis.includes(p.papel)));
   /* corta a frase em palavras (com a posição de cada uma) e diz a que pedaço marcado cada palavra pertence */
   Z.palavrasDe = (f) => { const l = []; const re = /\S+/g; let m; while ((m = re.exec(f.f))) { const i = m.index, j = i + m[0].length, pi = f.p.findIndex((p) => i < p.i + p.t.length && j > p.i); l.push({ t: m[0], i, pi }); } return l; };
-  Z.COR_PAPEL = { suj: "var(--ok)", pred: "var(--ok)", obj: "var(--warn)", tempo: "var(--materia)" };
+  /* a cor é a do caso: nominativo, acusativo, dativo */
+  Z.COR_PAPEL = { suj: "var(--ok)", pred: "var(--ok)", obj: "var(--warn)", tempo: "var(--warn)", prepa: "var(--warn)", ind: "var(--materia)", vdat: "var(--materia)", prepd: "var(--materia)" };
   Z.fraseMarcada = (f, t) => { let h = "", pos = 0; for (const p of f.p) { h += esc(f.f.slice(pos, p.i)) + `<span style="border-bottom:3px solid ${Z.COR_PAPEL[p.papel]};padding-bottom:1px">${esc(p.t)}</span>`; pos = p.i + p.t.length; }
     return `<span lang="de" style="font-size:${t || 19}px;font-weight:600">${h + esc(f.f.slice(pos))}</span>`; };
   Z.pedacoTxt = (p) => { const caso = Z.casoNome(p.caso);
     if (p.tipo === "pron") return `pronome pessoal no ${caso} (${p.cols.map((i) => Z.pronTab().cols[i][1]).join(" / ")})`;
     if (p.tipo === "dem") return `a forma ${p.t.toLowerCase()} usada sozinha, como pronome: ${caso} ${p.cols.map((i) => Z.COLS[i][1]).join(" ou ")}`;
     return `${Z.derDieDas(p.lema)} é ${Z.GEN[p.g]}; ${caso} ${p.num === "pl" ? "plural" : Z.GEN[p.g]} de ${p.det}`; };
+  /* de onde vem o caso do pedaço: do papel na frase, da preposição ou do verbo */
+  Z.pedacoPorque = (p) => (p.prep ? `vem depois de ${p.prep}, que ${p.duas ? "aceita dativo ou acusativo" : "pede sempre o " + Z.casoNome(p.caso)}` : p.verbo ? `o verbo ${p.verbo} pede o dativo` : Z.PAPEL[p.papel][1]);
   /* as formas que disputam a lacuna de um pedaço: as do nominativo, do acusativo e do dativo, na coluna da palavra */
   Z.opcoesLacuna = (p) => { const ks = ["nom", "acc", "dat"]; let fs;
     if (p.tipo === "pron") fs = ks.map((k) => Z.pronTab()[k][p.cols[0]]);
@@ -50,17 +54,17 @@
     const prim = p.t.split(" ")[0], mai = prim[0] !== prim[0].toLowerCase() && (p.tipo !== "pron" || p.i === 0 || prim === "Sie");
     return { certa: prim, ops: [...new Set(fs.filter(Boolean).map((f) => (mai && p.i === 0 ? Mai(f) : f)))] }; };
 
-  /* nome: "Quem faz e quem recebe" · matéria: Alemão · tema: DG04 */
-  SIM.deCasoFrase = (el, F, o) => { const FR = Z.frasesCaso(o && o.papeis); let r = rng(1), fi = 0, pi = 0, res = null, certos = 0, feitos = 0;
+  /* nome: "Quem faz e quem recebe" · matéria: Alemão · tema: DG04, DG05 */
+  SIM.deCasoFrase = (el, F, o) => { const FR = Z.frasesCaso(o && o.papeis, o && o.banco); let r = rng(1), fi = 0, pi = 0, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="leitor" data-v="lt"></div><div class="bts" style="justify-content:center"><button class="bt peq" data-v="prox">outra frase</button></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
     const prox = () => { fi = Math.floor(r() * FR.length); pi = Math.floor(r() * FR[fi].p.length); res = null; desenha(); };
     const clica = (k) => { if (res !== null) return; const ws = Z.palavrasDe(FR[fi]); res = k; feitos++; if (ws[k].pi === pi) certos++; desenha(); };
     const desenha = () => { const f = FR[fi], p = f.p[pi], ws = Z.palavrasDe(f), PP = Z.PAPEL[p.papel], certo = res !== null && ws[res].pi === pi;
-      q("[data-v=lt]").innerHTML = `<div style="width:100%"><p style="text-align:center;margin:6px 0;font-size:17px">Clique numa palavra do <b>${PP[0]}</b> (${PP[1]}).</p>
+      q("[data-v=lt]").innerHTML = `<div style="width:100%"><p style="text-align:center;margin:6px 0;font-size:17px">Clique numa palavra do <b>${PP[0]}</b> (${Z.pedacoPorque(p)}).</p>
         <div class="bts" style="justify-content:center;gap:6px;margin:10px 0">${ws.map((w, k) => `<button class="bt" lang="de" data-w="${k}" ${res !== null ? "disabled" : ""} style="font-size:20px;${res !== null && w.pi >= 0 ? "border-color:" + Z.COR_PAPEL[f.p[w.pi].papel] : ""}">${esc(w.t)}</button>`).join("")}</div>
         ${res === null ? "" : fb(certo, `o ${PP[0]} é <span lang="de">${esc(p.t)}</span>`) + `<p style="text-align:center;margin:6px 0">${Z.fraseMarcada(f, 20)}</p><p style="text-align:center;margin:4px 0;color:var(--ink2)">${esc(f.pt)}</p>
-          <ul style="margin:8px auto;max-width:640px">${f.p.map((x) => `<li><b lang="de">${esc(x.t)}</b>: ${Z.PAPEL[x.papel][0]}, no <b>${Z.casoNome(x.caso)}</b>. ${Mai(Z.pedacoTxt(x))}.</li>`).join("")}</ul>
+          <ul style="margin:8px auto;max-width:640px">${f.p.map((x) => `<li><b lang="de">${esc(x.t)}</b>: ${Z.PAPEL[x.papel][0]}${x.prep || x.verbo ? " (" + Z.pedacoPorque(x) + ")" : ""}, no <b>${Z.casoNome(x.caso)}</b>. ${Mai(Z.pedacoTxt(x))}.</li>`).join("")}</ul>
           <p style="text-align:center;margin:4px 0;font-size:13px;color:var(--ink3)">Frase da fonte: ${esc(f.fonte)}.${f.en ? ` Tradução da fonte: <span lang="en">${esc(f.en)}</span>` : ""} A tradução para o português é do site.</p>`}</div>`;
       el.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => clica(+b.dataset.w)));
       q("[data-v=st]").textContent = `Acertos nesta sessão: ${certos} de ${feitos}. São ${FR.length} frases copiadas das fontes; o papel de cada pedaço foi marcado pelo site e conferido, pelo gerador, contra as tabelas do artigo, dos pronomes e do substantivo.`; };
@@ -84,8 +88,8 @@
     liga(el, "d", (k) => { id = k; desenha(); }); liga(el, "g", (k) => { col = k; prox(); }); q("[data-v=prox]").addEventListener("click", prox);
     SIM.deCasoTroca._ult = { semente: (n) => { r = rng(n); prox(); }, poe: (i2, c2, w2) => { id = i2; col = c2; w = w2; desenha(); }, est: () => ({ id, col, w, caso, ...par(), pool: pool().length, placar: Z.placarMuda(caso, "sg") }) }; desenha(); };
 
-  /* nome: "Complete a frase: que forma entra?" · matéria: Alemão · tema: DG04 */
-  SIM.deCasoLacuna = (el, F, o) => { const FR = Z.frasesCaso(o && o.papeis); const ITENS = []; FR.forEach((f, fi) => f.p.forEach((p, pi) => { if (Z.opcoesLacuna(p).ops.length > 1) ITENS.push([fi, pi]); }));
+  /* nome: "Complete a frase: que forma entra?" · matéria: Alemão · tema: DG04, DG05 */
+  SIM.deCasoLacuna = (el, F, o) => { const FR = Z.frasesCaso(o && o.papeis, o && o.banco); const ITENS = []; FR.forEach((f, fi) => f.p.forEach((p, pi) => { if (Z.opcoesLacuna(p).ops.length > 1) ITENS.push([fi, pi]); }));
     let r = rng(1), k = 0, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="leitor" data-v="lt"></div><div class="bts" data-v="ops" style="justify-content:center"></div><div class="bts" style="justify-content:center"><button class="bt peq" data-v="prox">outra</button></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), it = () => { const [fi, pi] = ITENS[k]; return { f: FR[fi], p: FR[fi].p[pi] }; };
@@ -94,7 +98,7 @@
     const responde = (v) => { if (res !== null) return; res = v; feitos++; if (v === Z.opcoesLacuna(it().p).certa) certos++; desenha(); };
     const desenha = () => { const { f, p } = it(), op = Z.opcoesLacuna(p), PP = Z.PAPEL[p.papel];
       q("[data-v=lt]").innerHTML = `<div style="width:100%"><div lang="de" style="${GRANDE};text-align:center">${comLacuna()}</div><p style="text-align:center;margin:8px 0;color:var(--ink2)">${esc(f.pt)}</p>
-        ${res === null ? `<p style="text-align:center;margin:6px 0">${p.tipo === "det" ? `O substantivo é ${Z.derDieDas(p.lema)} (${Z.GEN[p.g]}).` : "Falta um pronome."} Que forma entra na lacuna?</p>` : fb(res === op.certa, `<span lang="de">${esc(op.certa)}</span>`) + `<p style="text-align:center;margin:4px 0">O pedaço <b lang="de">${esc(p.t)}</b> é o ${PP[0]} (${PP[1]}): <b>${Z.casoNome(p.caso)}</b>. ${Mai(Z.pedacoTxt(p))}.</p><p style="text-align:center;margin:4px 0;font-size:13px;color:var(--ink3)">Frase da fonte: ${esc(f.fonte)}.</p>`}</div>`;
+        ${res === null ? `<p style="text-align:center;margin:6px 0">${p.tipo === "det" ? `O substantivo é ${Z.derDieDas(p.lema)} (${Z.GEN[p.g]}).` : "Falta um pronome."} Que forma entra na lacuna?</p>` : fb(res === op.certa, `<span lang="de">${esc(op.certa)}</span>`) + `<p style="text-align:center;margin:4px 0">O pedaço <b lang="de">${esc(p.t)}</b> é o ${PP[0]} (${Z.pedacoPorque(p)}): <b>${Z.casoNome(p.caso)}</b>. ${Mai(Z.pedacoTxt(p))}.</p><p style="text-align:center;margin:4px 0;font-size:13px;color:var(--ink3)">Frase da fonte: ${esc(f.fonte)}.</p>`}</div>`;
       q("[data-v=ops]").innerHTML = op.ops.map((x) => `<button class="bt" lang="de" data-o="${esc(x)}" ${res !== null ? "disabled" : ""} style="font-size:18px;min-width:84px;${res !== null && x === op.certa ? "border-color:var(--ok)" : ""}">${esc(x)}</button>`).join("");
       el.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => responde(b.dataset.o)));
       q("[data-v=st]").textContent = `Acertos nesta sessão: ${certos} de ${feitos}. ${ITENS.length} lacunas em ${FR.length} frases das fontes. As opções são as formas da mesma palavra em outros casos.`; };

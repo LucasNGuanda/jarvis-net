@@ -89,7 +89,7 @@
       q("[data-v=st]").innerHTML = `Somando as ${tot.por.length} palavras: a regra acerta <b>${tot.ok} de ${tot.n}</b> casas. Contado agora. Onde falha, vale a tabela: o artigo definido não se monta com "d" mais terminação, e euer encurta o radical (a fonte avisa). Além disso, o gerador do site conferiu o artigo escrito em ${DE().ART.cruzNomes.casas} casas das tabelas de ${DE().ART.cruzNomes.nomes} substantivos do dicionário: todas trazem o artigo da tabela.`; };
     SIM.deArtRegra._ult = { escolhe: (k) => { id = k; desenha(); }, est: () => ({ id, placar: Z.placarDet(id), total: Z.placarDetTotal() }) }; desenha(); };
 
-  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03, DG04 */
+  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03, DG04, DG05 */
   SIM.deArtEscreve = (el, F, o) => { const CSQ = o && o.casos; let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><p style="margin:0 0 4px;font-size:13px;color:var(--ink2)">artigo</p><div class="bts">${botoes(MODQ, "m", dq)}</div></div></div><div class="leitor" data-v="lt"></div>
       <div class="ctrls" style="justify-content:center"><input type="text" data-v="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="sua resposta" style="font-size:20px;padding:6px 10px;min-width:280px"><button class="bt" data-v="conf">conferir</button><button class="bt peq" data-v="prox">outra</button></div>

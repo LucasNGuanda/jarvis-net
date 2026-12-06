@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-05",
+ "gerado": "2026-12-06",
  "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)",
  "alfabeto": [
   {
@@ -2817,6 +2817,19 @@
     ],
     "trecho": "| Accusative (direct object) | mich | dich | ihn | uns | euch",
     "url": "https://en.wikipedia.org/wiki/German_pronouns"
+   },
+   "dat": {
+    "formas": [
+     "mir",
+     "dir",
+     "ihm",
+     "ihm",
+     "ihr",
+     "ihnen",
+     "Ihnen"
+    ],
+    "trecho": "| Dative (indirect object) | mir | dir | ihm | ihm | ihr | ihnen | Ihnen",
+    "url": "https://en.wikipedia.org/wiki/German_pronouns"
    }
   },
   "paginas": {
@@ -2934,7 +2947,73 @@
     "The first of these is an example of gender-based pronoun usage that may not be intuitive to an English speaker because in English an inanimate object is almost always referenced by the pronoun \"it.\" In German, nouns always have a relevant gender to consider. In the above examples, both birthday and dog are masculine, so \"it\" becomes \"er\" in the nominative case and \"ihn\" in accusative.",
     "Genitive personal pronouns (not to be confused with other instances of the genitive case such as \"des\"—see below) are sometimes explained as indicating possession; however, this is incorrect and redundant, as the definition of a possessive pronoun (mein) is already to indicate possession. For example, my book translates to \"mein Buch\", or \"das Buch von mir\" (the latter an alternate formulation translated literally as the book from/of me), and never \"das Buch meiner\".",
     "The genitive personal pronouns in the table above seldom find use in modern German and are nearly always made obsolete by modern formulations. There is a well-known German saying \"Der Dativ ist dem Genitiv sein Tod\" (The dative case is the death of the genitive case), referring to the frequent colloquial replacement of traditionally genitive formulations with dative formulations (e.g. \"statt mir\" instead of \"statt meiner\"). Genitive personal pronouns may be used for the genitive object (\"gedenke meiner\": commemorate me). Archaically, the pronoun form without -er can be used, e.g. Vergissmeinnicht (instead of: \"vergiss meiner nicht\" or—vergessen takes the accusative as well—\"vergiss mich nicht\" in more modern form). Another use is after prepositions requiring the genitive case, e.g. \"seitens meiner\" (\"on my part\", more typically \"meinerseits\")."
+   ],
+   "Dative_case": [
+    "In general, the dative (German: Dativ) is used to mark the indirect object of a German sentence.",
+    "For example:",
+    "Ich schickte dem Mann(e) das Buch. (literally: I sent \"to the man\" the book.) – Masculine",
+    "Ich gab der Frau den Stift zurück. (literally: I gave \"to the woman\" the pencil back.) – Feminine",
+    "Ich überreiche dem Kind(e) ein Geschenk. (literally: I hand \"to the child\" a present.) – Neuter",
+    "In English, the first sentence can be rendered as \"I sent the book to the man\" and as \"I sent the man the book\", where the indirect object is identified in English by standing in front of the direct object. The normal word order in German is to put the dative in front of the accusative (as in the example above). However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e). The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative. It survives today almost exclusively in set phrases such as zu Hause (at home, lit. to house), im Zuge (in the course of), and am Tage (during the day, lit. at the day), as well as in occasional usage in formal prose, poetry, and song lyrics.",
+    "Some masculine nouns (and one neuter noun, Herz [heart]), referred to as weak nouns or n-nouns, take an -n or -en in the dative singular and plural. Many are masculine nouns ending in -e in the nominative (such as Name [name], Beamte [officer], and Junge [boy]), although not all such nouns follow this rule. Many also, whether or not they fall into the former category, refer to people, animals, professions, or titles; exceptions to this include the aforementioned Herz and Name, as well as Buchstabe (letter), Friede (peace), Obelisk (obelisk), Planet (planet), and others.",
+    "Certain German prepositions require the dative: aus (from), außer (out of), bei (at, near), entgegen (against), gegenüber (opposite), mit (with), nach (after, to), seit (since), von (from), and zu (at, in, to). Some other prepositions (an [at], auf [on], entlang [along], hinter [behind], in [in, into], neben (beside, next to), über [over, across], unter [under, below], vor [in front of], and zwischen [among, between]) may be used with dative (indicating current location), or accusative (indicating direction toward something). Das Buch liegt auf dem Tisch(e) (dative: The book is lying on the table), but Ich lege das Buch auf den Tisch (accusative: I put the book onto the table).",
+    "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German. For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters. Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
+    "The concept of an indirect object may be rendered by a prepositional phrase. In this case, the noun's or pronoun's case is determined by the preposition, not by its function in the sentence. Consider this sentence:",
+    "Ich sandte das Buch zum Verleger. 'I sent the book to the editor.'",
+    "Here, the subject, Ich, is in the nominative case, the direct object, das Buch, is in the accusative case, and zum Verleger is in the dative case, since zu always requires the dative (zum is a contraction of zu + dem). However:",
+    "Ich habe das Buch an meinen Freund (accusative) weitergegeben. 'I forwarded the book to my friend.' (weitergeben = lit.: to give further).",
+    "In this sentence, Freund is the indirect object, but, because it follows an (direction), the accusative is required, not the dative.",
+    "All of the articles change in the dative case.",
+    "|  | Masculine | Feminine | Neuter | Plural",
+    "| Definite article | dem | der | dem | den",
+    "| Indefinite article | einem | einer | einem | Ø (the semantically closest word would be einigen, dative plural of einig)",
+    "| Negative articles | keinem | keiner | keinem | keinen",
+    "Some German verbs require the dative for their direct objects. Common examples are antworten (to answer), danken (to thank), gefallen (to please), folgen (to follow), glauben (to believe), helfen (to help), and raten (to advise). In each case, the direct object of the verb is rendered in the dative. For example:",
+    "Meine Freunde helfen mir. (My friends help me.)",
+    "These verbs cannot be used in normal passive constructions, because German allows these only for verbs with accusative objects. It is therefore ungrammatical to say: *Ich werde geholfen. \"I am helped.\" Instead a special construction called \"impersonal passive\" must be used: Mir wird geholfen, literally: \"To me is helped.\" A colloquial (non-standard) way to form the passive voice for dative verbs is the following: Ich kriege geholfen, or: Ich bekomme geholfen, literally: \"I get helped\". The use of the verb \"to get\" here reminds us that the dative case has something to do with giving and receiving. In German, help is not something you perform on somebody, but rather something you offer them.",
+    "The dative case is also used with reflexive (sich) verbs when specifying what part of the self the verb is being done to:",
+    "Ich wasche mich. – accusative (I wash myself.)",
+    "Ich wasche mir die Hände. – dative (I wash my hands, literally \"I wash for myself the hands\")",
+    "Cf. the respective accord in French: \"Les enfants se sont lavés\" (\"The children have washed themselves\") vs. \"Les enfants se sont lavé [uninflected] les mains\" (\"... their hands\").",
+    "German can use two datives to make sentences like: Sei mir meinem Sohn(e) gnädig! \"For my sake, have mercy on my son!\" Literally: \"Be for me to my son merciful.\" The first dative mir (\"for me\") expresses the speaker's commiseration (much like the dativus ethicus in Latin, see below). The second dative meinem Sohn(e) (\"to my son\") names the actual object of the plea. Mercy is to be given to the son for or on behalf of his mother/father.",
+    "Adjective endings also change in the dative case. There are three inflection possibilities depending on what precedes the adjective. They most commonly use weak inflection when preceded by a definite article (the), mixed inflection after an indefinite article (a/an), and strong inflection when a quantity is indicated (many green apples).",
+    "| Adj. in dative case | Masculine | Feminine | Neuter | Plural",
+    "| Weak inflection | -en | -en | -en | -en",
+    "| Mixed inflection | -en | -en | -en | -en",
+    "| Strong inflection | -em | -er | -em | -en"
    ]
+  },
+  "dat_art": {
+   "Definite article": {
+    "formas": [
+     "dem",
+     "der",
+     "dem",
+     "den"
+    ],
+    "trecho": "| Definite article | dem | der | dem | den",
+    "url": "https://en.wikipedia.org/wiki/Dative_case"
+   },
+   "Indefinite article": {
+    "formas": [
+     "einem",
+     "einer",
+     "einem",
+     "Ø (the semantically closest word would be einigen, dative plural of einig)"
+    ],
+    "trecho": "| Indefinite article | einem | einer | einem | Ø (the semantically closest word would be einigen, dative plural of einig)",
+    "url": "https://en.wikipedia.org/wiki/Dative_case"
+   },
+   "Negative articles": {
+    "formas": [
+     "keinem",
+     "keiner",
+     "keinem",
+     "keinen"
+    ],
+    "trecho": "| Negative articles | keinem | keiner | keinem | keinen",
+    "url": "https://en.wikipedia.org/wiki/Dative_case"
+   }
   },
   "pron": {
    "nom": {
@@ -3572,6 +3651,116 @@
    "valor": "A masculine or neuter noun with genitive singular and nominative plural ending in -(e)n is called an n-noun or weak noun (German: schwaches Substantiv).",
    "trecho": "A masculine or neuter noun with genitive singular and nominative plural ending in -(e)n is called an n-noun or weak noun (German: schwaches Substantiv). Sometimes these terms are extended to feminine nouns with genitive singular and nominative plural -en.",
    "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_dat_ind": {
+   "valor": "In general, the dative (German: Dativ) is used to mark the indirect object of a German sentence.",
+   "trecho": "In general, the dative (German: Dativ) is used to mark the indirect object of a German sentence.",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_ordem": {
+   "valor": "The normal word order in German is to put the dative in front of the accusative (as in the example above).",
+   "trecho": "In English, the first sentence can be rendered as \"I sent the book to the man\" and as \"I sent the man the book\", where the indirect object is identified in English by standing in front of the direct object. The normal word order in German is to put the dative in front of the accusative (as in the example above). However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e). The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative. It survives today almost exclusively in set phrases suc",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_depois": {
+   "valor": "However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e).",
+   "trecho": "In English, the first sentence can be rendered as \"I sent the book to the man\" and as \"I sent the man the book\", where the indirect object is identified in English by standing in front of the direct object. The normal word order in German is to put the dative in front of the accusative (as in the example above). However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e). The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative. It survives today almost exclusively in set phrases suc",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_e": {
+   "valor": "The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative.",
+   "trecho": "In English, the first sentence can be rendered as \"I sent the book to the man\" and as \"I sent the man the book\", where the indirect object is identified in English by standing in front of the direct object. The normal word order in German is to put the dative in front of the accusative (as in the example above). However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e). The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative. It survives today almost exclusively in set phrases suc",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_e2": {
+   "valor": "It survives today almost exclusively in set phrases such as zu Hause (at home, lit. to house), im Zuge (in the course of), and am Tage (during the day, lit. at the day), as well as in occasional usage in formal prose, poetry, and song lyrics.",
+   "trecho": "In English, the first sentence can be rendered as \"I sent the book to the man\" and as \"I sent the man the book\", where the indirect object is identified in English by standing in front of the direct object. The normal word order in German is to put the dative in front of the accusative (as in the example above). However, since the German dative is marked in form, it can also be put after the accusative: Ich schickte das Buch dem Mann(e). The (e) after Mann and Kind signifies a now largely archaic -e ending for certain nouns in the dative. It survives today almost exclusively in set phrases suc",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_fracos": {
+   "valor": "Some masculine nouns (and one neuter noun, Herz [heart]), referred to as weak nouns or n-nouns, take an -n or -en in the dative singular and plural.",
+   "trecho": "Some masculine nouns (and one neuter noun, Herz [heart]), referred to as weak nouns or n-nouns, take an -n or -en in the dative singular and plural. Many are masculine nouns ending in -e in the nominative (such as Name [name], Beamte [officer], and Junge [boy]), although not all such nouns follow this rule. Many also, whether or not they fall into the former category, refer to people, animals, professions, or titles; exceptions to this include the aforementioned Herz and Name, as well as Buchstabe (letter), Friede (peace), Obelisk (obelisk), Planet (planet), and others.",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_fracos2": {
+   "valor": "Many are masculine nouns ending in -e in the nominative (such as Name [name], Beamte [officer], and Junge [boy]), although not all such nouns follow this rule.",
+   "trecho": "Some masculine nouns (and one neuter noun, Herz [heart]), referred to as weak nouns or n-nouns, take an -n or -en in the dative singular and plural. Many are masculine nouns ending in -e in the nominative (such as Name [name], Beamte [officer], and Junge [boy]), although not all such nouns follow this rule. Many also, whether or not they fall into the former category, refer to people, animals, professions, or titles; exceptions to this include the aforementioned Herz and Name, as well as Buchstabe (letter), Friede (peace), Obelisk (obelisk), Planet (planet), and others.",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_prep": {
+   "valor": "Certain German prepositions require the dative: aus (from), außer (out of), bei (at, near), entgegen (against), gegenüber (opposite), mit (with), nach (after, to), seit (since), von (from), and zu (at, in, to).",
+   "trecho": "Certain German prepositions require the dative: aus (from), außer (out of), bei (at, near), entgegen (against), gegenüber (opposite), mit (with), nach (after, to), seit (since), von (from), and zu (at, in, to). Some other prepositions (an [at], auf [on], entlang [along], hinter [behind], in [in, into], neben (beside, next to), über [over, across], unter [under, below], vor [in front of], and zwischen [among, between]) may be used with dative (indicating current location), or accusative (indicating direction toward something). Das Buch liegt auf dem Tisch(e) (dative: The book is lying on the ta",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_duas": {
+   "valor": "Some other prepositions (an [at], auf [on], entlang [along], hinter [behind], in [in, into], neben (beside, next to), über [over, across], unter [under, below], vor [in front of], and zwischen [among, between]) may be used with dative (indicating current location), or accusative (indicating direction toward something).",
+   "trecho": "Certain German prepositions require the dative: aus (from), außer (out of), bei (at, near), entgegen (against), gegenüber (opposite), mit (with), nach (after, to), seit (since), von (from), and zu (at, in, to). Some other prepositions (an [at], auf [on], entlang [along], hinter [behind], in [in, into], neben (beside, next to), über [over, across], unter [under, below], vor [in front of], and zwischen [among, between]) may be used with dative (indicating current location), or accusative (indicating direction toward something). Das Buch liegt auf dem Tisch(e) (dative: The book is lying on the ta",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_tisch": {
+   "valor": "Das Buch liegt auf dem Tisch(e) (dative: The book is lying on the table), but Ich lege das Buch auf den Tisch (accusative: I put the book onto the table).",
+   "trecho": "Certain German prepositions require the dative: aus (from), außer (out of), bei (at, near), entgegen (against), gegenüber (opposite), mit (with), nach (after, to), seit (since), von (from), and zu (at, in, to). Some other prepositions (an [at], auf [on], entlang [along], hinter [behind], in [in, into], neben (beside, next to), über [over, across], unter [under, below], vor [in front of], and zwischen [among, between]) may be used with dative (indicating current location), or accusative (indicating direction toward something). Das Buch liegt auf dem Tisch(e) (dative: The book is lying on the ta",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_coloq": {
+   "valor": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German.",
+   "trecho": "In addition the four prepositions [an]statt (in place of), trotz (in spite of), während (during), and wegen (because of) which require the genitive in modern formal language, are most commonly used with the dative in colloquial German. For example, \"because of the weather\" is expressed as wegen dem Wetter instead of the formally correct wegen des Wetters. Other prepositions requiring the genitive in formal language, are combined with von (\"of\") in colloquial style, e.g. außerhalb vom Garten instead of außerhalb des Gartens (\"outside the garden\").",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_prepfunc": {
+   "valor": "In this case, the noun's or pronoun's case is determined by the preposition, not by its function in the sentence.",
+   "trecho": "The concept of an indirect object may be rendered by a prepositional phrase. In this case, the noun's or pronoun's case is determined by the preposition, not by its function in the sentence. Consider this sentence:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_zum": {
+   "valor": "Here, the subject, Ich, is in the nominative case, the direct object, das Buch, is in the accusative case, and zum Verleger is in the dative case, since zu always requires the dative (zum is a contraction of zu + dem).",
+   "trecho": "Here, the subject, Ich, is in the nominative case, the direct object, das Buch, is in the accusative case, and zum Verleger is in the dative case, since zu always requires the dative (zum is a contraction of zu + dem). However:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_an": {
+   "valor": "In this sentence, Freund is the indirect object, but, because it follows an (direction), the accusative is required, not the dative.",
+   "trecho": "In this sentence, Freund is the indirect object, but, because it follows an (direction), the accusative is required, not the dative.",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_artigos": {
+   "valor": "All of the articles change in the dative case.",
+   "trecho": "All of the articles change in the dative case.",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_verbos": {
+   "valor": "Some German verbs require the dative for their direct objects.",
+   "trecho": "Some German verbs require the dative for their direct objects. Common examples are antworten (to answer), danken (to thank), gefallen (to please), folgen (to follow), glauben (to believe), helfen (to help), and raten (to advise). In each case, the direct object of the verb is rendered in the dative. For example:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_verbos_lista": {
+   "valor": "Common examples are antworten (to answer), danken (to thank), gefallen (to please), folgen (to follow), glauben (to believe), helfen (to help), and raten (to advise).",
+   "trecho": "Some German verbs require the dative for their direct objects. Common examples are antworten (to answer), danken (to thank), gefallen (to please), folgen (to follow), glauben (to believe), helfen (to help), and raten (to advise). In each case, the direct object of the verb is rendered in the dative. For example:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_verbos2": {
+   "valor": "In each case, the direct object of the verb is rendered in the dative.",
+   "trecho": "Some German verbs require the dative for their direct objects. Common examples are antworten (to answer), danken (to thank), gefallen (to please), folgen (to follow), glauben (to believe), helfen (to help), and raten (to advise). In each case, the direct object of the verb is rendered in the dative. For example:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_helfen": {
+   "valor": "Meine Freunde helfen mir. (My friends help me.)",
+   "trecho": "Meine Freunde helfen mir. (My friends help me.)",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_refl": {
+   "valor": "The dative case is also used with reflexive (sich) verbs when specifying what part of the self the verb is being done to:",
+   "trecho": "The dative case is also used with reflexive (sich) verbs when specifying what part of the self the verb is being done to:",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_wasche1": {
+   "valor": "Ich wasche mich. – accusative (I wash myself.)",
+   "trecho": "Ich wasche mich. – accusative (I wash myself.)",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
+  },
+  "cs_dat_wasche2": {
+   "valor": "Ich wasche mir die Hände. – dative (I wash my hands, literally \"I wash for myself the hands\")",
+   "trecho": "Ich wasche mir die Hände. – dative (I wash my hands, literally \"I wash for myself the hands\")",
+   "url": "https://en.wikipedia.org/wiki/Dative_case"
   }
  },
  "palavras": {
@@ -5812,6 +6001,70 @@
     }
    ]
   },
+  "Bleistift": {
+   "url": "https://en.wiktionary.org/wiki/Bleistift",
+   "fonte": "Wiktionary (en): Bleistift",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈblaɪ̯ʃtɪft/"
+     ],
+     "trecho": "IPA(key): /ˈblaɪ̯ʃtɪft/"
+    }
+   ],
+   "etimologia": [
+    "From Blei (“lead”) +‎ Stift (“pen”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Bleistift m (strong, genitive Bleistiftes or Bleistifts, plural Bleistifte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Bleistiftes",
+      "Bleistifts"
+     ],
+     "plural": [
+      "Bleistifte"
+     ],
+     "defs": [
+      "pencil (writing utensil with a graphite shaft)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Bleistift",
+       "pl": "Bleistifte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bleistiftes, Bleistifts",
+       "pl": "Bleistifte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bleistift, Bleistifte1",
+       "pl": "Bleistiften",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bleistift",
+       "pl": "Bleistifte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Blume": {
    "url": "https://en.wiktionary.org/wiki/Blume",
    "fonte": "Wiktionary (en): Blume",
@@ -6387,6 +6640,70 @@
      },
      "decl_notas": {
       "1": "Less common."
+     }
+    }
+   ]
+  },
+  "Bus": {
+   "url": "https://en.wiktionary.org/wiki/Bus",
+   "fonte": "Wiktionary (en): Bus",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bʊs/"
+     ],
+     "trecho": "IPA(key): /bʊs/"
+    }
+   ],
+   "etimologia": [
+    "From Omnibus, with influence from English bus."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Bus m (strong, genitive Busses, plural Busse)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Busses"
+     ],
+     "plural": [
+      "Busse"
+     ],
+     "defs": [
+      "bus (public transport)",
+      "(computing) bus (on a computer mainboard)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Bus",
+       "pl": "Busse",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Busses",
+       "pl": "Busse",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bus, Busse1",
+       "pl": "Bussen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bus",
+       "pl": "Busse",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -13457,6 +13774,71 @@
       "1": "Rare.",
       "2": "As a card suit or term of endearment, otherwise informal."
      }
+    }
+   ]
+  },
+  "Himmel": {
+   "url": "https://en.wiktionary.org/wiki/Himmel",
+   "fonte": "Wiktionary (en): Himmel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɪməl/",
+      "[ˈhɪ.ml̩]"
+     ],
+     "trecho": "IPA(key): /ˈhɪməl/, [ˈhɪ.ml̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German himel, from Old High German himil, from Proto-West Germanic *himil."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Himmel m (strong, genitive Himmels, plural Himmel)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Himmels"
+     ],
+     "plural": [
+      "Himmel"
+     ],
+     "defs": [
+      "sky",
+      "heaven",
+      "(bed) canopy",
+      "(automotive) headliner (interior fabric covering the roof of a vehicle)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Himmel",
+       "pl": "Himmel",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Himmels",
+       "pl": "Himmel",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Himmel",
+       "pl": "Himmeln",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Himmel",
+       "pl": "Himmel",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -21600,6 +21982,73 @@
     }
    ]
   },
+  "Präsident": {
+   "url": "https://en.wiktionary.org/wiki/Präsident",
+   "fonte": "Wiktionary (en): Präsident",
+   "pronuncia": [
+    {
+     "valores": [
+      "[pʁɛziˈdɛnt]"
+     ],
+     "trecho": "IPA(key): [pʁɛziˈdɛnt] (standard; used naturally in western Germany and Switzerland)"
+    },
+    {
+     "valores": [
+      "[pʁeziˈdɛnt]"
+     ],
+     "trecho": "IPA(key): [pʁeziˈdɛnt] (overall more common; particularly in northern and eastern regions)"
+    }
+   ],
+   "etimologia": [
+    "From French président, from Old French president, itself from Latin praesidens. First attested in the 16th century."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Präsident m (weak, genitive Präsidenten, plural Präsidenten, feminine Präsidentin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Präsidenten"
+     ],
+     "plural": [
+      "Präsidenten"
+     ],
+     "defs": [
+      "president; chairman, chairperson, chair (male or of unspecified gender)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Präsident",
+       "pl": "Präsidenten",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Präsidenten",
+       "pl": "Präsidenten",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Präsidenten",
+       "pl": "Präsidenten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Präsidenten",
+       "pl": "Präsidenten",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Qualität": {
    "url": "https://en.wiktionary.org/wiki/Qualität",
    "fonte": "Wiktionary (en): Qualität",
@@ -24795,6 +25244,106 @@
     }
    ]
   },
+  "Sonntag": {
+   "url": "https://en.wiktionary.org/wiki/Sonntag",
+   "fonte": "Wiktionary (en): Sonntag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɔntaːk/",
+      "[ˈzɔntʰaˑkʰ]"
+     ],
+     "trecho": "IPA(key): /ˈzɔntaːk/, [ˈzɔntʰaˑkʰ] (standard)"
+    },
+    {
+     "valores": [
+      "/ˈzɔntax/"
+     ],
+     "trecho": "IPA(key): /ˈzɔntax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈzɔntaːx/"
+     ],
+     "trecho": "IPA(key): /ˈzɔntaːx/ (parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈsɔntak/",
+      "[-d̥ɑɡ̥]"
+     ],
+     "trecho": "IPA(key): /ˈsɔntak/, [-d̥ɑɡ̥] (Southern Germany, Austria, Bavaria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sunne(n)tac, sun(n)tac, from Old High German sunnūntag (9th c.), from late Proto-West Germanic *sunnōn dag (“day of the sun”), a calque of Latin diēs Sōlis (4th c.), equivalent to Sonne +‎ Tag. Compare Low German Sünndag, Dutch zondag, West Frisian snein, English Sunday, Dani"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Sonntag m (strong, genitive Sonntages or Sonntags, plural Sonntage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Sonntages",
+      "Sonntags"
+     ],
+     "plural": [
+      "Sonntage"
+     ],
+     "defs": [
+      "Sunday (the first day of the week in many religious traditions, and the seventh day of the week in systems using the ISO 8601 standard)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Sonntag",
+       "pl": "Sonntage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Sonntages, Sonntags",
+       "pl": "Sonntage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Sonntag, Sonntage1",
+       "pl": "Sonntagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Sonntag",
+       "pl": "Sonntage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Sonntag n (proper noun, genitive Sonntags or (optionally with an article) Sonntag)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Sonntags"
+     ],
+     "plural": [],
+     "defs": [
+      "a municipality of Vorarlberg, Austria",
+      "(historical) Zyndaki (a village in Mrągowo County, Warmian-Masurian Voivodeship, Poland)"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "Spalt": {
    "url": "https://en.wiktionary.org/wiki/Spalt",
    "fonte": "Wiktionary (en): Spalt",
@@ -24850,6 +25399,94 @@
       "accusative": {
        "sg": "Spalt",
        "pl": "Spalte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Spaß": {
+   "url": "https://en.wiktionary.org/wiki/Spaß",
+   "fonte": "Wiktionary (en): Spaß",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃpaːs/"
+     ],
+     "trecho": "IPA(key): /ʃpaːs/ (standard)"
+    },
+    {
+     "valores": [
+      "/ʃpas/"
+     ],
+     "trecho": "IPA(key): /ʃpas/ (regional, e.g. western Germany)"
+    }
+   ],
+   "etimologia": [
+    "From earlier Spasso, borrowed from Italian spasso, deverbal from spassare or spassarsela, from Vulgar Latin *expassāre, from expandō (“to stretch out”). Compare Saterland Frisian Spoas."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Spaß m (strong, genitive Spaßes, plural Späße, diminutive Späßchen n or Späßlein n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Spaßes"
+     ],
+     "plural": [
+      "Späße"
+     ],
+     "defs": [
+      "(uncountable) fun",
+      "(countable) joke",
+      "(colloquial, humorous or derogatory) Stands in for an often well-delimited or well-established process or transaction, often sarcastically to imply that the price or effort outweighs the fun or positive effect"
+     ],
+     "exemplos": [
+      [
+       "Spaß haben",
+       "to have fun"
+      ],
+      [
+       "Spaß machen",
+       "to be fun"
+      ],
+      [
+       "sich einen Spaß erlauben",
+       "to make a joke, to play a prank"
+      ],
+      [
+       "der ganze Spaß",
+       "all of that, the whole thing"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Spaß",
+       "pl": "Späße",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Spaßes",
+       "pl": "Späße",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Spaß, Spaße1",
+       "pl": "Späßen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Spaß",
+       "pl": "Späße",
        "art_sg": "den",
        "art_pl": "die"
       }
@@ -25473,6 +26110,124 @@
       "accusative": {
        "sg": "Stickstoff",
        "art_sg": "den"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Stift": {
+   "url": "https://en.wiktionary.org/wiki/Stift",
+   "fonte": "Wiktionary (en): Stift",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtɪft/"
+     ],
+     "trecho": "IPA(key): /ˈʃtɪft/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German stift / steft, from Old High German stift / steft, from Proto-West Germanic *stift, from Proto-Germanic *stiftaz (“pin, nail”); likely derived from the Proto-Indo-European root *steyp- (“stiff, erect”), whence also German steif (“stiff”). Cognate with German Low German Stift.",
+    "Back-formation from stiften; compare Dutch sticht."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stift m (strong, genitive Stiftes or Stifts, plural Stifte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Stiftes",
+      "Stifts"
+     ],
+     "plural": [
+      "Stifte"
+     ],
+     "defs": [
+      "pin (short rod of metal, wood etc., used e.g. for fastening)",
+      "pencil, pen, stylus (includes all rod-shaped writing implements other than fountain pens, though even these may be included informally)",
+      "(informal, dated) a boy, especially an apprentice"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stift",
+       "pl": "Stifte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stiftes, Stifts",
+       "pl": "Stifte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stift, Stifte1",
+       "pl": "Stiften",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stift",
+       "pl": "Stifte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Stift n (strong, genitive Stiftes or Stifts, plural Stifte or Stifter)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Stiftes",
+      "Stifts"
+     ],
+     "plural": [
+      "Stifte",
+      "Stifter"
+     ],
+     "defs": [
+      "endowed monastery",
+      "secular convent",
+      "collegial body",
+      "ecclesiastical donation (fund of estates)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stift",
+       "pl": "Stifte, Stifter",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stiftes, Stifts",
+       "pl": "Stifte, Stifter",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stift, Stifte1",
+       "pl": "Stiften, Stiftern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stift",
+       "pl": "Stifte, Stifter",
+       "art_sg": "das",
+       "art_pl": "die"
       }
      },
      "decl_notas": {
@@ -27147,6 +27902,75 @@
     }
    ]
   },
+  "Tod": {
+   "url": "https://en.wiktionary.org/wiki/Tod",
+   "fonte": "Wiktionary (en): Tod",
+   "pronuncia": [
+    {
+     "valores": [
+      "/toːt/"
+     ],
+     "trecho": "IPA(key): /toːt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German tōt, from Old High German tōd, from Proto-West Germanic *dauþu, from Proto-Germanic *dauþuz. Compare Old Saxon dōth, Dutch dood, English death, Danish død."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Tod m (strong, genitive Todes or Tods, plural Tode)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Todes",
+      "Tods"
+     ],
+     "plural": [
+      "Tode"
+     ],
+     "defs": [
+      "death"
+     ],
+     "exemplos": [
+      [
+       "Der Tod kam endlich zu ihm her.",
+       "Death finally came to him."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Tod",
+       "pl": "Tode",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Todes, Tods",
+       "pl": "Tode",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Tod, Tode1",
+       "pl": "Toden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Tod",
+       "pl": "Tode",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Tor": {
    "url": "https://en.wiktionary.org/wiki/Tor",
    "fonte": "Wiktionary (en): Tor",
@@ -27947,6 +28771,66 @@
     }
    ]
   },
+  "Verleger": {
+   "url": "https://en.wiktionary.org/wiki/Verleger",
+   "fonte": "Wiktionary (en): Verleger",
+   "pronuncia": [
+    {
+     "valores": [
+      "[fɛɐ̯ˈleːɡɐ]"
+     ],
+     "trecho": "IPA(key): [fɛɐ̯ˈleːɡɐ]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Verleger m (strong, genitive Verlegers, plural Verleger)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Verlegers"
+     ],
+     "plural": [
+      "Verleger"
+     ],
+     "defs": [
+      "publisher",
+      "(archaic) capitalist, entrepreneur, trader, anyone who invests assets for the expenses of a business; an employer"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Verleger",
+       "pl": "Verleger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Verlegers",
+       "pl": "Verleger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Verleger",
+       "pl": "Verlegern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Verleger",
+       "pl": "Verleger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Verlust": {
    "url": "https://en.wiktionary.org/wiki/Verlust",
    "fonte": "Wiktionary (en): Verlust",
@@ -28523,6 +29407,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Wald": {
+   "url": "https://en.wiktionary.org/wiki/Wald",
+   "fonte": "Wiktionary (en): Wald",
+   "pronuncia": [
+    {
+     "valores": [
+      "/valt/"
+     ],
+     "trecho": "IPA(key): /valt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German walt, from Old High German wald, from Proto-West Germanic *walþu."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wald m (strong, genitive Waldes or Walds, plural Wälder, diminutive Wäldchen n or Wäldlein n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Waldes",
+      "Walds"
+     ],
+     "plural": [
+      "Wälder"
+     ],
+     "defs": [
+      "forest; woods; woodland"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wald",
+       "pl": "Wälder",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Waldes, Walds",
+       "pl": "Wälder",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wald, Walde1",
+       "pl": "Wäldern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wald",
+       "pl": "Wälder",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -30509,6 +31457,207 @@
     }
    ]
   },
+  "an": {
+   "url": "https://en.wiktionary.org/wiki/an",
+   "fonte": "Wiktionary (en): an",
+   "pronuncia": [
+    {
+     "valores": [
+      "/an/",
+      "[ʔan]"
+     ],
+     "trecho": "IPA(key): /an/, [ʔan] Audio (Germany (Berlin)):(file)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German an(e), from Old High German ana, from Proto-West Germanic *ana, from Proto-Germanic *ana."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "an [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(local) on, upon, at, in, against",
+      "by, near, close to, next to",
+      "(temporal, with days or times of day) on; in; at",
+      "(temporal) a, per, only used with the word Tag (“day”), otherwise use in"
+     ],
+     "exemplos": [
+      [
+       "Das Bild hängt an der Wand.",
+       "The picture hangs on the wall."
+      ],
+      [
+       "Wir treffen uns am (an dem) Dienstag.",
+       "We're meeting on Tuesday."
+      ],
+      [
+       "Ich werde sie am (an dem) Abend sehen.",
+       "I will see her in the evening."
+      ],
+      [
+       "zweimal am Tag",
+       "twice a day"
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "an [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "on, onto",
+      "at, against",
+      "to, for"
+     ],
+     "exemplos": [
+      [
+       "Ich hänge das Bild an die Wand.",
+       "I hang the picture on the wall."
+      ],
+      [
+       "Schauen Sie an die Tafel.",
+       "Look at the blackboard."
+      ],
+      [
+       "Ein Brief an Anna.",
+       "A letter for Anna."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "an [with dative or accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(any relation to an object or attribute regardless of time and space) of, on, in, for, about"
+     ],
+     "exemplos": [
+      [
+       "an einem Roman schreiben",
+       "to write on a novel"
+      ],
+      [
+       "Mangel an Lebensmitteln",
+       "lack of food"
+      ],
+      [
+       "Alle Menschen sind frei und gleich an Würde und Rechten geboren",
+       "All human beings are born free and equal in dignity and rights."
+      ],
+      [
+       "Er ist schuld an dem Unglück",
+       "He is responsible for the misfortune"
+      ],
+      [
+       "Das mag ich nicht an ihm",
+       "I don't like that about him"
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "an",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "onward; on"
+     ],
+     "exemplos": [
+      [
+       "von heute an",
+       "from today on"
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "an (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(predicative only) on"
+     ],
+     "exemplos": [
+      [
+       "Ist der Schalter an oder aus? [= Ist der Schalter an- oder ausgeschaltet?]",
+       "Is the switch on or off? [Is the switch switched on or off?]"
+      ],
+      [
+       "Dein Mikro ist nicht an.",
+       "Your microphone is not on."
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    }
+   ]
+  },
+  "antworten": {
+   "url": "https://en.wiktionary.org/wiki/antworten",
+   "fonte": "Wiktionary (en): antworten",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈantvɔʁtn̩/"
+     ],
+     "trecho": "IPA(key): /ˈantvɔʁtn̩/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German antwürten, from Old High German antwurten, from Proto-Germanic *andawurdijaną. By surface analysis, Antwort +‎ -en."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "antworten (weak, third-person singular present antwortet, past tense antwortete, past participle geantwortet, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to answer, to reply [with auf (+ accusative) ‘to a letter, question, etc.’ or dative ‘to someone’]"
+     ],
+     "exemplos": [
+      [
+       "Der König antwortete: „Wenn es einen solchen Menschen gibt, dann muss er verrückt sein.”",
+       "The King answered, \"If such a man exists, he must be mad.\""
+      ],
+      [
+       "Du hast nicht auf meinen Brief geantwortet.",
+       "You haven't answered my letter."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "antwortet"
+      ],
+      "past tense": [
+       "antwortete"
+      ],
+      "past participle": [
+       "geantwortet"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ]
+    }
+   ]
+  },
   "auch": {
    "url": "https://en.wiktionary.org/wiki/auch",
    "fonte": "Wiktionary (en): auch",
@@ -30586,6 +31735,432 @@
        "Ach, du bist Bauingenieur. Dann baust du Brücken? — Auch.",
        "Oh, you’re a construction engineer. So you build bridges? — Yeah. And other things, too."
       ]
+     ]
+    }
+   ]
+  },
+  "auf": {
+   "url": "https://en.wiktionary.org/wiki/auf",
+   "fonte": "Wiktionary (en): auf",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aʊ̯f/",
+      "[ʔaʊ̯f]"
+     ],
+     "trecho": "IPA(key): /aʊ̯f/, [ʔaʊ̯f]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ūf, from Old High German ūf, from Proto-Germanic *upp. This form with a lengthened vowel is originally Upper German. Central German forms were Middle High German uf and (western) up. Compare Dutch op, Low German op, Luxembourgish op, English up."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "auf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "[with dative] on, upon (positioned at the top of)",
+      "[with accusative] on, onto, up (moving to the top of)",
+      "[with accusative] on (indicating responsibility)",
+      "(slang) Introduces a word, usually an adjective, acting as context or a condition for the whole sentence.",
+      "[with dative] in, at; used with certain nouns instead of bei or in",
+      "[with accusative] to; used with certain nouns instead of zu or in",
+      "(with a language name) in (see usage note below)",
+      "(linguistics) in (of a word: ending with some sound or syllable)",
+      "(archaic or colloquial, regional, northern and western Germany) on (a day; usually of the week)",
+      "[with accusative] for (during the continuation of)",
+      "[with accusative] to, for (indicating purpose, goal or wish)",
+      "[with accusative] by (used to separate dimensions when describing the size of something)",
+      "[with accusative] in (in a way or manner)"
+     ],
+     "exemplos": [
+      [
+       "Das Buch liegt auf dem Tisch.",
+       "The book is lying on the table."
+      ],
+      [
+       "Ich lege das Buch auf den Tisch.",
+       "I’m putting the book on the table."
+      ],
+      [
+       "Das erste Getränk geht aufs Haus.",
+       "The first drink is on the house."
+      ],
+      [
+       "Das fällt nicht auf dich zurück, sondern auf mich. Ich hab's vermasselt.",
+       "That's not on you but on me. I messed up."
+      ],
+      [
+       "auf süß",
+       "all sweet, all nicely"
+      ],
+      [
+       "auf lock",
+       "casually"
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "auf (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(somewhat informal) open"
+     ],
+     "exemplos": [
+      [
+       "Die Tür ist auf.",
+       "The door is open."
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "auf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial) finished; gone (food)",
+      "(colloquial) up; awake; out of bed"
+     ],
+     "exemplos": [
+      [
+       "Hast du deine Suppe auf?",
+       "Have you finished your soup?"
+      ],
+      [
+       "Die Milch is’ auf.",
+       "The milk is gone. (consumed)"
+      ],
+      [
+       "Ich war um sechs Uhr auf.",
+       "I was up at six o'clock."
+      ]
+     ]
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "auf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "carry on (continue or proceed as before)",
+      "have a go"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "aus": {
+   "url": "https://en.wiktionary.org/wiki/aus",
+   "fonte": "Wiktionary (en): aus",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aʊ̯s/",
+      "/aɔ̯s/"
+     ],
+     "trecho": "IPA(key): /aʊ̯s/, /aɔ̯s/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ūȥ, from Old High German ūȥ (“out”) from Proto-West Germanic *ūt. Compare Dutch uit, Low German ut, English out, Danish ud. Doublet of out."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "aus",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "out",
+      "(especially Austria) ago"
+     ],
+     "exemplos": [
+      [
+       "Das ist schon zwei Jahre aus.",
+       "That was two years ago."
+      ],
+      [
+       "Es ist schon eine Weile aus, dass wir im Kino waren.",
+       "It's been a while since we went to the cinema."
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "aus (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "over; finished; done; up",
+      "(of a device) off",
+      "(Austria, informal) gone, sold out, out of"
+     ],
+     "exemplos": [
+      [
+       "Das Spiel ist aus!",
+       "The game is over!"
+      ],
+      [
+       "Zwischen uns ist es aus.",
+       "It's over between us."
+      ],
+      [
+       "Der Fernseher ist aus.",
+       "The TV is off."
+      ],
+      [
+       "Tut mir leid, Brot ist heute aus.",
+       "Sorry, we're out of bread today."
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "aus [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "out of; from (from the inside of something)",
+      "from (a place; see usage notes below)",
+      "of; made of; out of",
+      "for; out of (because of a feeling or inner quality)"
+     ],
+     "exemplos": [
+      [
+       "Hole das Besteck aus der Schublade!",
+       "Get the cutlery from the drawer!"
+      ],
+      [
+       "Er kommt aus demselben Dorf wie ich.",
+       "He’s from the same village as I am."
+      ],
+      [
+       "ein Haus aus Eis",
+       "a house made of ice"
+      ],
+      [
+       "etwas aus Freundschaft tun",
+       "to do something out of friendship (i.e. a sense of friendship)"
+      ],
+      [
+       "etwas aus Feigheit unterlassen",
+       "to neglect something out of cowardice"
+      ]
+     ]
+    }
+   ]
+  },
+  "außer": {
+   "url": "https://en.wiktionary.org/wiki/außer",
+   "fonte": "Wiktionary (en): außer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʊ̯sɐ/",
+      "[ˈʔaʊ̯sɐ]"
+     ],
+     "trecho": "IPA(key): /ˈaʊ̯sɐ/, [ˈʔaʊ̯sɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ūȥer, from Old High German ūȥar. More at aus. Cf. English outer, Norwegian uten-, ytre."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "außer [with dative or (rarely) genitive]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "except; besides; apart from",
+      "out of",
+      "(with reflexive pronoun) beside oneself [with vor (+ dative) ‘with an emotion’]"
+     ],
+     "exemplos": [
+      [
+       "Alle außer dir sind schon unterwegs.",
+       "Everyone except for you is already on their way."
+      ],
+      [
+       "außer Atem",
+       "out of breath"
+      ],
+      [
+       "außer Betrieb",
+       "out of order"
+      ],
+      [
+       "außer Frage",
+       "out of the question"
+      ],
+      [
+       "außer Gefecht",
+       "out of action"
+      ],
+      [
+       "außer Kontrolle",
+       "out of control"
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "außer",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(standard) except; referring to a following clause or adverb",
+      "(colloquial, otherwise nonstandard) except; referring to a noun phrase, which follows in the case suggested by the syntax of the clause"
+     ],
+     "exemplos": [
+      [
+       "Sie können das Spiel nicht mehr gewinnen, außer wenn sie ein Wunder schaffen.",
+       "They can’t win the match anymore, except if they produce a miracle."
+      ],
+      [
+       "Keiner wollte mithelfen außer du und ich.",
+       "Nobody wanted to help except you and me."
+      ],
+      [
+       "Außer dich hab ich noch keinen gefragt.",
+       "Except for you I haven’t asked anyone so far."
+      ]
+     ]
+    }
+   ]
+  },
+  "bei": {
+   "url": "https://en.wiktionary.org/wiki/bei",
+   "fonte": "Wiktionary (en): bei",
+   "pronuncia": [
+    {
+     "valores": [
+      "/baɪ̯/"
+     ],
+     "trecho": "IPA(key): /baɪ̯/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bī, from Old High German bī, from Proto-West Germanic *bī, from Proto-Germanic *bi. More at by."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "bei [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(locative) by, near",
+      "(with a person, family, shop) at",
+      "(with an organization or company) for, at, in",
+      "(formal, reflexive) with, on",
+      "(with an event considered certain) upon, at the time of",
+      "(with an event considered theoretical) in case of, in the event of",
+      "(with a continuing activity or condition) during; while; during the existence of",
+      "(with an item that implies an activity) over; during",
+      "(dated, in a postal address) care of; via",
+      "(now dialectal, nonstandard, northern and central Germany) with, to, towards [with accusative]"
+     ],
+     "exemplos": [
+      [
+       "die Bank bei der Kirche",
+       "the bench/bank by the church"
+      ],
+      [
+       "die Bäckerei beim Bahnhof",
+       "the bakery near the train station"
+      ],
+      [
+       "Ich schlafe bei Peter.",
+       "I’m sleeping at Peter’s [place]."
+      ],
+      [
+       "Ich bin beim Metzger.",
+       "I'm at the butcher’s."
+      ],
+      [
+       "bei der Firma arbeiten",
+       "to work for the firm"
+      ],
+      [
+       "das Arbeitsklima bei Schmidt & Co.",
+       "the working atmosphere at Schmidt & Co."
+      ]
+     ]
+    }
+   ]
+  },
+  "danken": {
+   "url": "https://en.wiktionary.org/wiki/danken",
+   "fonte": "Wiktionary (en): danken",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈdaŋkn̩]",
+      "[ˈdaŋkŋ̩]",
+      "[ˈdaŋkən]"
+     ],
+     "trecho": "IPA(key): [ˈdaŋkn̩], [ˈdaŋkŋ̩], [ˈdaŋkən]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German danken, from Old High German dankōn. Compare Dutch danken, English thank, Danish takke."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "danken (weak, third-person singular present dankt, past tense dankte, past participle gedankt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to thank [with dative ‘someone’]"
+     ],
+     "exemplos": [
+      [
+       "Peter hat Michaela mit einem großen Blumenstrauß gedankt.",
+       "Peter thanked Michaela with a big bouquet."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "dankt"
+      ],
+      "past tense": [
+       "dankte"
+      ],
+      "past participle": [
+       "gedankt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
      ]
     }
    ]
@@ -31227,6 +32802,42 @@
     }
    ]
   },
+  "dir": {
+   "url": "https://en.wiktionary.org/wiki/dir",
+   "fonte": "Wiktionary (en): dir",
+   "pronuncia": [
+    {
+     "valores": [
+      "/diːɐ̯/"
+     ],
+     "trecho": "(standard) IPA(key): /diːɐ̯/"
+    },
+    {
+     "valores": [
+      "/dɐ/",
+      "/də/"
+     ],
+     "trecho": "(colloquially in unstressed position) IPA(key): /dɐ/, /də/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dir, from Old High German dir, from Proto-West Germanic *þiʀ, from Proto-Germanic *þiz."
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "dir",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(personal) dative of du; you, to you.",
+      "(reflexive pronoun) dative of du; yourself, to yourself."
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "du": {
    "url": "https://en.wiktionary.org/wiki/du",
    "fonte": "Wiktionary (en): du",
@@ -31494,6 +33105,46 @@
     }
    ]
   },
+  "entgegen": {
+   "url": "https://en.wiktionary.org/wiki/entgegen",
+   "fonte": "Wiktionary (en): entgegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ʔɛntˈɡeːɡŋ̩]",
+      "[ʔɛntˈɡeːɡən]"
+     ],
+     "trecho": "IPA(key): [ʔɛntˈɡeːɡŋ̩], [ʔɛntˈɡeːɡən]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German engegen, from Old High German ingegin, ingagan, from Proto-West Germanic *andagagin. Compare Old English onġean (English again), Middle Dutch entegen (Dutch entegen), Old Saxon angegin, Yiddish אַנטקעגן (antkegn)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "entgegen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "against"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Postposition",
+     "cabeca": "entgegen [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "toward"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "er": {
    "url": "https://en.wiktionary.org/wiki/er",
    "fonte": "Wiktionary (en): er",
@@ -31682,6 +33333,309 @@
     }
    ]
   },
+  "folgen": {
+   "url": "https://en.wiktionary.org/wiki/folgen",
+   "fonte": "Wiktionary (en): folgen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfɔlɡŋ̩/",
+      "/ˈfɔlɡən/"
+     ],
+     "trecho": "IPA(key): /ˈfɔlɡŋ̩/, /ˈfɔlɡən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German volgen, from Old High German folgēn, from Proto-West Germanic *folgēn, from Proto-Germanic *fulgāną. Doublet of followen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "folgen (weak, third-person singular present folgt, past tense folgte, past participle gefolgt, auxiliary sein) (intransitive)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to follow (on the same path or in a sequence) [with dative ‘someone’]",
+      "to understand, to be attentive to [with dative ‘something, e.g. a book, film plot, etc.’]",
+      "to follow (as a consequence), to result [with aus (+ dative) ‘from something’]",
+      "to obey, to follow, to accede, to comply with [with dative ‘instructions, advice, a request, rules, the law, etc.’]",
+      "(social media) to follow (to subscribe to see content from an account on a social media platform) [with dative ‘someone, an account, etc.’]"
+     ],
+     "exemplos": [
+      [
+       "Der Held folgte dem Drachen zu seiner Höhle.",
+       "The hero followed the dragon to its cave."
+      ],
+      [
+       "Drei Jahre später folgte eine Fortsetzung des ersten Films.",
+       "Three years later a sequel followed the first film."
+      ],
+      [
+       "Ich konnte der Handlung des Films nicht folgen.",
+       "I couldn't follow the plot of the film."
+      ],
+      [
+       "Daraus folgt, dass der Butler es getan hat.",
+       "It follows that the butler did it."
+      ],
+      [
+       "Ich habe entschieden, Ihrem Rat zu folgen.",
+       "I've decided to follow your advice."
+      ],
+      [
+       "Das Gericht ist dem Antrag nicht gefolgt.",
+       "The court has not acceded to the request."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "folgt"
+      ],
+      "past tense": [
+       "folgte"
+      ],
+      "past participle": [
+       "gefolgt"
+      ],
+      "auxiliary": [
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ]
+    }
+   ]
+  },
+  "geben": {
+   "url": "https://en.wiktionary.org/wiki/geben",
+   "fonte": "Wiktionary (en): geben",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈɡeːb(ə)n]",
+      "[ˈɡeːbm̩]"
+     ],
+     "trecho": "IPA(key): [ˈɡeːb(ə)n], [ˈɡeːbm̩] (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "[ˈɡ̊eːb̥ɛn]",
+      "[ˈɡ̊eːbm̩]"
+     ],
+     "trecho": "IPA(key): [ˈɡ̊eːb̥ɛn], [ˈɡ̊eːbm̩] (Austria) Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German gëben, from Old High German gëban, from Proto-West Germanic *geban, from Proto-Germanic *gebaną, from Proto-Indo-European *gʰebʰ-."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "geben (class 5 strong, third-person singular present gibt, past tense gab, past participle gegeben, past subjunctive gäbe, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ditransitive) to give (changing ownership) [with dative ‘someone’ and accusative ‘something’]",
+      "(ditransitive) to hand, to pass, to put within reach [with dative ‘someone’ and accusative ‘something’]",
+      "(impersonal, transitive) Used to indicate that something exists (often with a certain property and/or in a certain location). Usually translated as there is/are or there exist(s) [with accusative]",
+      "(ditransitive, transitive) to communicate (helpful information such as a hint or advice), to signal (in a certain way such as a sign)",
+      "(transitive) to present; to put",
+      "(transitive) to result in",
+      "(reflexive, often impersonal) to stop, to pass, to sort itself out (of difficulties, problems, pain, etc.)",
+      "(reflexive) to present oneself to be, to pretend to be [with adjectival]",
+      "(uncommon) to think",
+      "Used to indicate that something is on offer or being handed out, e.g. food for a meal or items sold in a shop"
+     ],
+     "exemplos": [
+      [
+       "Meine Frau hat mir eine neue Uhr gegeben.",
+       "My wife gave me a new watch."
+      ],
+      [
+       "Gib mir das!",
+       "Give me that!"
+      ],
+      [
+       "Gib mir deine Hand.",
+       "Give me your hand (to hold)."
+      ],
+      [
+       "Könnten Sie mir den Stift geben?",
+       "Could you hand me that pen?"
+      ],
+      [
+       "Gibt es gute Schulen in der Nähe?",
+       "Are there good schools in the neighborhood?"
+      ],
+      [
+       "Es gibt kein Wasser in dieser Wüste.",
+       "There is no water in this desert."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "gibt"
+      ],
+      "past tense": [
+       "gab"
+      ],
+      "past participle": [
+       "gegeben"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 5 strong"
+     ]
+    }
+   ]
+  },
+  "gefallen": {
+   "url": "https://en.wiktionary.org/wiki/gefallen",
+   "fonte": "Wiktionary (en): gefallen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈfaln̩/",
+      "/ɡəˈfalən/"
+     ],
+     "trecho": "IPA(key): /ɡəˈfaln̩/, /ɡəˈfalən/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ɡeˈfalɛn/",
+      "/ɡeˈfaln̩/",
+      "[ɡ̊e-]"
+     ],
+     "trecho": "IPA(key): /ɡeˈfalɛn/, /ɡeˈfaln̩/, [ɡ̊e-] (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gevallen, from Old High German gifallan.[1] Equivalent to ge- (expressing the terminative aspect) +‎ fallen.",
+    "gefallen",
+    "gefallen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "gefallen (class 7 strong, third-person singular present gefällt, past tense gefiel, past participle gefallen, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to please; to appeal to [with dative ‘someone’] (idiomatically translated by English like with the dative object as the subject)"
+     ],
+     "exemplos": [
+      [
+       "Diese Hose gefällt mir.",
+       "I like these trousers."
+      ],
+      [
+       "Dir wird es hier gefallen.",
+       "You'll like it here."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "gefällt"
+      ],
+      "past tense": [
+       "gefiel"
+      ],
+      "past participle": [
+       "gefallen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 7 strong"
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "gefallen (strong nominative masculine singular gefallener, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "fallen, dropped"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    }
+   ]
+  },
+  "gegenüber": {
+   "url": "https://en.wiktionary.org/wiki/gegenüber",
+   "fonte": "Wiktionary (en): gegenüber",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ɡeːɡŋ̍ˈʔyːbɐ]"
+     ],
+     "trecho": "IPA(key): [ɡeːɡŋ̍ˈʔyːbɐ]"
+    }
+   ],
+   "etimologia": [
+    "gegen +‎ über"
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "gegenüber [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "opposite",
+      "to, toward, towards",
+      "compared to",
+      "vis-à-vis, in dealings with, in dealing with, towards"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Postposition",
+     "cabeca": "gegenüber [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "opposite",
+      "to, toward, towards",
+      "compared to",
+      "vis-à-vis, in dealings with, in dealing with, towards"
+     ],
+     "exemplos": [
+      [
+       "Die Bank liegt dem Bahnhof gegenüber.",
+       "The bank is located across from the railroad station."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "gegenüber",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "on the opposite side"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "gehen": {
    "url": "https://en.wiktionary.org/wiki/gehen",
    "fonte": "Wiktionary (en): gehen",
@@ -31773,6 +33727,139 @@
      },
      "classe_verbo": [
       "class 7 strong"
+     ]
+    }
+   ]
+  },
+  "glauben": {
+   "url": "https://en.wiktionary.org/wiki/glauben",
+   "fonte": "Wiktionary (en): glauben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡlaʊ̯bən/",
+      "[ˈɡlaʊ̯.bm̩]",
+      "[-bən]"
+     ],
+     "trecho": "IPA(key): /ˈɡlaʊ̯bən/, [ˈɡlaʊ̯.bm̩], [-bən]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gelouben, gelöuben, from Old High German gilouben, from Proto-West Germanic *galaubijan, from Proto-Germanic *galaubijaną. The form with -au- is Upper German; it was reinforced by the related noun Glaube against the Central German variant with umlaut. Compare however gläubig "
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "glauben (weak, third-person singular present glaubt, past tense glaubte, past participle geglaubt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to believe something (to consider true)",
+      "(intransitive) to believe in (to think something exists, or have confidence in someone’s ability) [with an (+ accusative) ‘someone/something’]",
+      "(transitive or intransitive) to believe (to trust in someone's statement) [with dative ‘someone’ (optional) and accusative ‘something’]",
+      "(intransitive) to think, to believe [with clause or dass (+ clause) or zu (+ infinitive) ‘that ...’]"
+     ],
+     "exemplos": [
+      [
+       "Glaubst du diese Geschichte?",
+       "Do you believe this story?"
+      ],
+      [
+       "Glaubst du an Engel?",
+       "Do you believe in angels?"
+      ],
+      [
+       "Woran glaubst du?",
+       "What do you believe in?"
+      ],
+      [
+       "Ich glaube an dich! Du kannst es schaffen!",
+       "I believe in you! You can do it!"
+      ],
+      [
+       "Niemand kann ihm glauben.",
+       "No one can believe him."
+      ],
+      [
+       "Das glaube ich dir nicht.",
+       "I don’t believe what you’re saying."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "glaubt"
+      ],
+      "past tense": [
+       "glaubte"
+      ],
+      "past participle": [
+       "geglaubt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ]
+    }
+   ]
+  },
+  "helfen": {
+   "url": "https://en.wiktionary.org/wiki/helfen",
+   "fonte": "Wiktionary (en): helfen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɛlfn̩/"
+     ],
+     "trecho": "IPA(key): /ˈhɛlfn̩/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German hëlfen, from Old High German hëlfan, from Proto-West Germanic *helpan, from Proto-Germanic *helpaną, from Proto-Indo-European *ḱelb-, *ḱelp-. Cognate with Low German helpen, Dutch helpen, English help, Danish hjælpe, Norwegian Bokmål hjelpe."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "helfen (class 3 strong, third-person singular present hilft, past tense half, past participle geholfen, past subjunctive hülfe, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to help (someone); to assist; to aid [with dative ‘someone’ and bei (+ dative) ‘with’]"
+     ],
+     "exemplos": [
+      [
+       "Ich habe ihnen bei der Reparatur des Wagens geholfen.",
+       "I helped them with the repair of the car."
+      ],
+      [
+       "Dieses Mittel hilft dabei, Probleme beim Wasserlassen und Inkontinenz zu reduzieren.",
+       "This product helps to reduce urinary problems and incontinence."
+      ],
+      [
+       "Hat der Krieg diese drei Hauptschäden bekämpfen helfen?",
+       "Did the war help combat these three main harms?"
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "hilft"
+      ],
+      "past tense": [
+       "half"
+      ],
+      "past participle": [
+       "geholfen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 3 strong"
      ]
     }
    ]
@@ -32006,6 +34093,90 @@
        "ihr",
        "ihre"
       ]
+     }
+    }
+   ]
+  },
+  "in": {
+   "url": "https://en.wiktionary.org/wiki/in",
+   "fonte": "Wiktionary (en): in",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʔɪn/"
+     ],
+     "trecho": "IPA(key): /ʔɪn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German in, from Old High German in.",
+    "in",
+    "Borrowed from English in."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "in",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "[with dative] in, inside, within, at (inside a building)",
+      "[with dative] in (pertaining to)",
+      "[with dative] in, at, by (at the end of or during a period of time)",
+      "[with accusative] into, to (going inside (of))"
+     ],
+     "exemplos": [
+      [
+       "Es ist im (in dem) Haus.",
+       "It is in the house."
+      ],
+      [
+       "Ich habe die Schlüssel im (in dem) Kühlschrank gefunden.",
+       "I found the keys in the refrigerator."
+      ],
+      [
+       "Unsere Kinder sind in der Schule.",
+       "Our kids are at school."
+      ],
+      [
+       "Er ist in einem Café.",
+       "He is at a coffee shop."
+      ],
+      [
+       "Letzte Nacht waren sie im (in dem) Club.",
+       "They were at the club last night."
+      ],
+      [
+       "in diesem Sinne",
+       "in this/that sense"
+      ]
+     ]
+    },
+    {
+     "classe": "Contraction",
+     "cabeca": "in",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(dated) contraction of in +‎ den"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "in (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "in, popular (in fashion)"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
      }
     }
    ]
@@ -32331,6 +34502,246 @@
     }
    ]
   },
+  "mir": {
+   "url": "https://en.wiktionary.org/wiki/mir",
+   "fonte": "Wiktionary (en): mir",
+   "pronuncia": [
+    {
+     "valores": [
+      "/miːɐ̯/"
+     ],
+     "trecho": "(standard) IPA(key): /miːɐ̯/"
+    },
+    {
+     "valores": [
+      "/mɐ/",
+      "/mə/"
+     ],
+     "trecho": "(colloquially in unstressed position) IPA(key): /mɐ/, /mə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German mir (“me”), from Old High German mir (“me”), from Proto-West Germanic *miʀ, from Proto-Germanic *miz (“me”), from Proto-Indo-European *(e)me-, *(e)me-n- (“me”). Cognate with Old English mē (“me”). More at me.",
+    "From Middle High German mir (“we”). The form originated through assimilation of wir with a preceding verb form and subsequent unetymological segmentation. This is possibly already an Old High German development, since a common Old High German ending of the 1st person plural was -em, thus bittēm wir "
+   ],
+   "entradas": [
+    {
+     "classe": "Pronoun",
+     "cabeca": "mir",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(personal) dative of ich: me, to me:"
+     ],
+     "exemplos": [
+      [
+       "Er gab es mir.",
+       "He gave it to me."
+      ],
+      [
+       "Mir ist kalt.",
+       "I am cold."
+      ]
+     ]
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "mir",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(dialectal or colloquial) alternative form of wir (“we”)"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "mit": {
+   "url": "https://en.wiktionary.org/wiki/mit",
+   "fonte": "Wiktionary (en): mit",
+   "pronuncia": [
+    {
+     "valores": [
+      "/mɪt/"
+     ],
+     "trecho": "IPA(key): /mɪt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German mite, mit, from Old High German miti, mit, from Proto-West Germanic *midi. Cognate with German Low German met, mihe- (separable part of verbs) (Paderbornisch) and Middle English mid (“with”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "mit [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "with (in the company of, alongside)",
+      "with, by (using as an instrument, by means of)",
+      "with (having a property, accessory or possession)",
+      "with, at (coinciding with a specific condition or event)",
+      "(chiefly informal) regarding, having to do with",
+      "including, with ... included",
+      "at (with the age of)",
+      "with (accompanied by a certain behavior)",
+      "Used to describe the current activity or occupation with certain verbs."
+     ],
+     "exemplos": [
+      [
+       "Ich spiele mit meinen Freunden.",
+       "I'm playing with my friends."
+      ],
+      [
+       "Ich schreibe mit einem Bleistift.",
+       "I'm writing with a pencil."
+      ],
+      [
+       "Ich fahre mit dem Bus.",
+       "I'm going by bus."
+      ],
+      [
+       "Siehst du den Mann mit der Brille da drüben?",
+       "Do you see the man with the glasses over there?"
+      ],
+      [
+       "Mit ausreichend Übung passiert dir das nicht mehr.",
+       "With enough practice, that won't happen to you anymore."
+      ],
+      [
+       "Er hat mit fünf Jahren lesen gelernt.",
+       "He learned how to read at five years old."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "mit",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "among; denotes a belonging of a person or a thing to a group",
+      "also, too (in addition; besides; as well)",
+      "(somewhat informal) with (something), with it"
+     ],
+     "exemplos": [
+      [
+       "Hier gibt es mit das beste Essen in der Stadt.",
+       "Here they have some of the best food in town."
+      ],
+      [
+       "Ich war mit der erste, der hier war.",
+       "I was one of the very first who arrived."
+      ],
+      [
+       "Ich brauch nicht unbedingt Mayonnaise zu den Fritten, aber mit sind sie natürlich besser.",
+       "I don't necessarily need mayonnaise with the chips, but they taste better with it, of course."
+      ]
+     ]
+    }
+   ]
+  },
+  "nach": {
+   "url": "https://en.wiktionary.org/wiki/nach",
+   "fonte": "Wiktionary (en): nach",
+   "pronuncia": [
+    {
+     "valores": [
+      "/naːx/"
+     ],
+     "trecho": "IPA(key): /naːx/ (generally)"
+    },
+    {
+     "valores": [
+      "/nax/"
+     ],
+     "trecho": "IPA(key): /nax/ (sometimes alternatively as a preposition, unless stressed)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German nāh, from Old High German nāh with preservation of word-final -h as -ch; thus pertaining to modern nah (“near”) (from Old High German inflected nāh-), from Proto-West Germanic *nāhw, from Proto-Germanic *nēhw. Cognate with Dutch na, English nigh."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "nach [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "after, past (later in time)",
+      "after, behind (in sequence)",
+      "to, towards (with geographical names, directions etc.; see usage notes below)",
+      "according to, in accordance with (following the lead of a preference, order, etc.) (also as a postposition, see below)",
+      "by the authority of; following (a school of thought)",
+      "(with verbs of sensual perception) like (see usage notes below)",
+      "for (indicating desire for an object)",
+      "according to (quoting claims made by another)"
+     ],
+     "exemplos": [
+      [
+       "Viertel nach sechs",
+       "a quarter past six"
+      ],
+      [
+       "nach einer Woche",
+       "after a week"
+      ],
+      [
+       "B kommt nach A.",
+       "B comes after A."
+      ],
+      [
+       "die Flucht nach Ägypten",
+       "the flight into Egypt"
+      ],
+      [
+       "nach draußen",
+       "[towards] outside"
+      ],
+      [
+       "nach bestem Wissen und Gewissen",
+       "in all conscience, to the best of knowledge and belief"
+      ]
+     ]
+    },
+    {
+     "classe": "Postposition",
+     "cabeca": "nach [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "according to"
+     ],
+     "exemplos": [
+      [
+       "meiner Meinung nach",
+       "in my opinion"
+      ],
+      [
+       "meinem Urteil nach",
+       "in my judgement"
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "nach",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "Separated form of nach-"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "neu": {
    "url": "https://en.wiktionary.org/wiki/neu",
    "fonte": "Wiktionary (en): neu",
@@ -32387,6 +34798,80 @@
        "am neusten"
       ]
      }
+    }
+   ]
+  },
+  "raten": {
+   "url": "https://en.wiktionary.org/wiki/raten",
+   "fonte": "Wiktionary (en): raten",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁaːtn̩/",
+      "/ˈʁaːtən/"
+     ],
+     "trecho": "IPA(key): /ˈʁaːtn̩/, /ˈʁaːtən/"
+    },
+    {
+     "valores": [
+      "[ˈɣɑːʔn̩]"
+     ],
+     "trecho": "IPA(key): [ˈɣɑːʔn̩] (some natives in southern Germany)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German rāten, from Old High German rātan, from Proto-West Germanic *rādan, from Proto-Germanic *rēdaną."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "raten (class 7 strong, third-person singular present rät, past tense riet, past participle geraten, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to advise; to recommend",
+      "(transitive) to guess"
+     ],
+     "exemplos": [
+      [
+       "jemandem etwas zu tun raten",
+       "to advise someone to do something"
+      ],
+      [
+       "Ich rate dir dazu, die Chance zu ergreifen.",
+       "I advise you to take the chance."
+      ],
+      [
+       "Das rätst du nie.",
+       "You will never guess that."
+      ],
+      [
+       "Lass mich raten!",
+       "Let me guess!"
+      ],
+      [
+       "Rate(t) mal!",
+       "Guess what!"
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "rät"
+      ],
+      "past tense": [
+       "riet"
+      ],
+      "past participle": [
+       "geraten"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 7 strong"
+     ]
     }
    ]
   },
@@ -32704,6 +35189,61 @@
     }
    ]
   },
+  "seit": {
+   "url": "https://en.wiktionary.org/wiki/seit",
+   "fonte": "Wiktionary (en): seit",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zaɪ̯t/",
+      "[saɛ̯t]"
+     ],
+     "trecho": "IPA(key): /zaɪ̯t/, (Austria) [saɛ̯t]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sīt, from Old High German sīd, from Proto-Germanic *sīþuz. Akin to Old Saxon sīd, Old English sīþ. Related to Dutch sedert and sinds."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "seit",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "since"
+     ],
+     "exemplos": [
+      [
+       "Seit mich diese Spinne gebissen hat, brauche ich keine Brille mehr.",
+       "Ever since this spider bit me, I don't need glasses anymore."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "seit [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "since",
+      "for (some past period of time)"
+     ],
+     "exemplos": [
+      [
+       "Ich bin seit letzter Woche krank.",
+       "I’ve been ill since last week."
+      ],
+      [
+       "Ich bin seit einer Woche krank.",
+       "I’ve been ill for a week now."
+      ]
+     ]
+    }
+   ]
+  },
   "sich": {
    "url": "https://en.wiktionary.org/wiki/sich",
    "fonte": "Wiktionary (en): sich",
@@ -32906,6 +35446,64 @@
        "unsere unsre"
       ]
      }
+    }
+   ]
+  },
+  "von": {
+   "url": "https://en.wiktionary.org/wiki/von",
+   "fonte": "Wiktionary (en): von",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fɔn/",
+      "[fɔn]"
+     ],
+     "trecho": "IPA(key): /fɔn/, [fɔn]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German von(e) (“from”), from Old High German fon(a), alongside rarer northern fan(a). It is uncertain whether the High German o-vocalism continues an original Proto-Germanic *funē, comparable with Sanskrit पुनः- (punaḥ-), or whether it is an atonic alteration of Proto-West Germanic "
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "von [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "from",
+      "of, belonging to (often replacing genitive; see usage note below)",
+      "by; denotes the agent in passive voice",
+      "about, of (a topic)",
+      "on, with (a resource)"
+     ],
+     "exemplos": [
+      [
+       "Ich fahre von Köln nach Hamburg.",
+       "I’m travelling from Cologne to Hamburg."
+      ],
+      [
+       "Ich hab’s von meiner Schwester gehört.",
+       "I heard it from my sister."
+      ],
+      [
+       "Das Hotel wird von der Firma bezahlt.",
+       "The hotel is paid for by the company."
+      ],
+      [
+       "Er hat von seiner Jugend erzählt.",
+       "He told about his youth."
+      ],
+      [
+       "Von welchem Geld soll ich als Arbeitsloser in Urlaub fahren?",
+       "Being unemployed, on what money should I go on holidays?"
+      ],
+      [
+       "Man kann nicht nur von Luft und Liebe leben.",
+       "You can’t live on air and love alone. ("
+      ]
+     ]
     }
    ]
   },
@@ -33209,6 +35807,165 @@
       "we"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "zu": {
+   "url": "https://en.wiktionary.org/wiki/zu",
+   "fonte": "Wiktionary (en): zu",
+   "pronuncia": [
+    {
+     "valores": [
+      "/t͡suː/"
+     ],
+     "trecho": "IPA(key): /t͡suː/ (standard)"
+    },
+    {
+     "valores": [
+      "/t͡sə/"
+     ],
+     "trecho": "IPA(key): /t͡sə/ (variant in colloquial speech; chiefly with infinitives (particle) and adjectives (meaning “too”))"
+    }
+   ],
+   "etimologia": [
+    "From a spelling merger of two interrelated adpreps: 1.) Middle High German ze, from Old High German za, zi, from Proto-Germanic *ta; and 2.) Middle High German zuo, from Old High German zuo, from Proto-West Germanic *tō, from Proto-Germanic *tō."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "zu [with dative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to, towards (indicates directionality)",
+      "with respect to; regarding",
+      "along with; with (accompanying (the main thing in question))",
+      "at, on (indicates location)",
+      "at (indicates time)",
+      "by, in, on, at (indicates mode (of transportation, speech, etc.))",
+      "(with a verb) for; (with a noun) as, by way of (for the purpose of)",
+      "for (in honor of, or directed towards the celebration or event of)",
+      "into (indicates transition into another form or substance)",
+      "as, for, to be (to take on the role of)",
+      "to (used to indicate ratios)",
+      "at (denotes a price or rate)"
+     ],
+     "exemplos": [
+      [
+       "zum (zu dem) Bahnhof",
+       "to the train station"
+      ],
+      [
+       "Zu mir oder zu dir?",
+       "Your place or mine?"
+      ],
+      [
+       "Zu Punkt 1 möchte ich bemerken, dass…",
+       "With respect to item 1, let me remark that…"
+      ],
+      [
+       "Wasser zum (zu dem) Essen trinken",
+       "to drink water with one’s meal"
+      ],
+      [
+       "zu Hause",
+       "at home"
+      ],
+      [
+       "zu Bethlehem geboren",
+       "born in/at Bethlehem"
+      ]
+     ]
+    },
+    {
+     "classe": "Particle",
+     "cabeca": "zu",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(with infinitives of verbs) to",
+      "(with uninflected ordinals) in a group of (a certain head count)"
+     ],
+     "exemplos": [
+      [
+       "etwas zu essen",
+       "something to eat"
+      ],
+      [
+       "nichts zu tun haben",
+       "to have nothing to do"
+      ],
+      [
+       "zu zweit",
+       "as a pair, in a group of two"
+      ],
+      [
+       "Wir waren zu zehnt.",
+       "We were a group of ten. / There were ten of us."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "zu",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(with adjectives and adverbs) too (excessively)",
+      "(by extension, slang) An intensifier.",
+      "towards; at",
+      "(somewhat informal) shut; closed; locked",
+      "ahead, on (along, forwards (continuing an action))",
+      "(colloquial) As a separated part of dazu or wozu"
+     ],
+     "exemplos": [
+      [
+       "zu schnell",
+       "too fast"
+      ],
+      [
+       "Dieses Essen ist zu lecker!",
+       "This food tastes so good!"
+      ],
+      [
+       "\"Wann willst du denn los?\"\"Um 10? Nur wenn du da Lust zu hast.\"",
+       "\"When did you wanna go?\"\"At 10? Only if you're up for it.\""
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "zu (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(somewhat informal) shut, closed (made inaccessible or impassable; not open)",
+      "closed (not operating or conducting trade)",
+      "done up (fastened)",
+      "(slang) hammered; very drunk"
+     ],
+     "exemplos": [
+      [
+       "Das Geschäft war zu.",
+       "The shop was closed."
+      ],
+      [
+       "Die Tür muss aus Brandschutzgründen immer zu sein.",
+       "This door must be shut at all times for reasons of fire safety."
+      ],
+      [
+       "Die Tür ist zu, ich komm nicht rein.",
+       "The door is locked, I can’t get in there."
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
     }
    ]
   },
