@@ -725,12 +725,242 @@ for w, x in BANCO2.items():
 conf.append(("genitivo: cabeçalho × tabela do verbete: só Eis diverge (%s)" % GEN_CONF, [c["w"] for c in GEN_CONF] == ["Eis"]))
 CASOS = {"genConflito": {"n": n_cab, "lista": GEN_CONF}, "frasesGen": FRG, "prepGen": [[p, en, PREPG_PT.get(p, ""), PREPG_DIC.get(p, ""), PREP_GEN_ALT.get(p, "")] for p, en in PREP_GEN], "genEx": GEN_EX, "genPron": GEN_PRON, "papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": PREP_ACC, "prepDuas": PREP_DUAS_A, "frasesDat": FRD, "prepDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DAT], "prepDuasDat": [[p, en, PREPD_PT.get(p, "")] for p, en in PREP_DUAS_D], "verbosDat": [[v, en, VDAT_PT.get(v, "")] for v, en in VERBOS_DAT], "prepDic": PREP_DIC, "verboDic": VERBO_DIC}
 
+# ================= adjetivos (DG07) =================
+# substantivos só das frases de adjetivo (fora dos bancos medidos nos temas anteriores)
+N5_PT = [
+ ["Entscheidung", "Noun", "decision", "decisão"], ["Problem", "Noun", "problem", "problema"], ["Plan", "Noun", "plan", "plano"], ["Stunde", "Noun", "hour", "hora"],
+ ["Freude", "Noun", "joy", "alegria"], ["Pause", "Noun", "break", "pausa, intervalo"], ["Unterschied", "Noun", "difference", "diferença"], ["Zukunft", "Noun", "future", "futuro"],
+ ["Mode", "Noun", "fashion", "moda"], ["Fehler", "Noun", "mistake", "erro"], ["Stück", "Noun", "piece", "pedaço, peça"], ["Termin", "Noun", "appointment", "compromisso, hora marcada"],
+ ["Stimme", "Noun", "voice", "voz"], ["Herkunft", "Noun", "origin", "origem"], ["Fleck", "Noun", "spot", "mancha"], ["Geldschein", "Noun", "banknote", "cédula, nota de dinheiro"],
+ ["Verstand", "Noun", "intellect", "intelecto, entendimento"], ["Zusammenfassung", "Noun", "summary", "resumo"],
+]
+NOM5 = {}
+for w, cl, en, pt in N5_PT:
+    if w in BANCO2: erros.append("N5_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM5[w] = x
+BANCO3 = dict(BANCO2); BANCO3.update(NOM5)
+def casa3(w, caso, num):
+    x = BANCO3.get(w)
+    return [re.sub(r"\d+$", "", t) for t in variantes(x["decl"][caso][0 if num == "sg" else 1])] if x and x.get("decl") else []
+# [adjetivo, palavra em inglês que tem de estar numa definição, tradução]. A tabela é a "Positive forms" do verbete (Wiktionary).
+ADJ_PT = [
+ ["alt", "old", "velho; antigo"], ["arm", "poor", "pobre"], ["billig", "cheap", "barato"], ["blau", "blue", "azul"], ["breit", "wide", "largo"], ["deutsch", "German", "alemão"],
+ ["dumm", "stupid", "burro, tolo"], ["dunkel", "dark", "escuro"], ["edel", "noble", "nobre"], ["falsch", "wrong", "errado; falso"], ["frei", "free", "livre"], ["gelb", "yellow", "amarelo"],
+ ["gesund", "healthy", "saudável"], ["groß", "big", "grande"], ["grün", "green", "verde"], ["gut", "good", "bom"], ["heiß", "hot", "quente (muito)"], ["hell", "bright", "claro"],
+ ["hoch", "high", "alto"], ["jung", "young", "jovem"], ["kalt", "cold", "frio"], ["klein", "small", "pequeno"], ["klug", "clever", "inteligente, esperto"], ["krank", "ill", "doente"],
+ ["kurz", "short", "curto"], ["lang", "long", "longo, comprido"], ["langsam", "slow", "lento"], ["leer", "empty", "vazio"], ["leicht", "light", "leve; fácil"], ["müde", "tired", "cansado"],
+ ["nah", "near", "próximo, perto"], ["neu", "new", "novo"], ["reich", "rich", "rico"], ["richtig", "correct", "certo, correto"], ["rot", "red", "vermelho"], ["sauber", "clean", "limpo"],
+ ["schnell", "fast", "rápido"], ["schwach", "weak", "fraco"], ["schwarz", "black", "preto"], ["schwer", "heavy", "pesado; difícil"], ["schön", "beautiful", "bonito"], ["stark", "strong", "forte"],
+ ["teuer", "expensive", "caro"], ["tief", "deep", "fundo, profundo"], ["trocken", "dry", "seco"], ["voll", "full", "cheio"], ["warm", "warm", "morno, quente"], ["weiß", "white", "branco"],
+ ["wichtig", "important", "importante"],
+]
+AJ = D["adjetivos"]; TIPOS3 = ("forte", "fraca", "mista")
+ADJ = {}; n_art_adj = 0
+PRED_ESP = ["er ist %s", "sie ist %s", "es ist %s", "sie sind %s"]
+for w, en, pt in ADJ_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("adjetivo sem verbete baixado: " + w); continue
+    es = [e for e in p["entradas"] if e["classe"] == "Adjective" and e.get("adj_decl") and palavra_en(e["defs"], en)]
+    if not es: erros.append("%s: nenhuma entrada de adjetivo com tabela e com '%s' na definição" % (w, en)); continue
+    e = es[0]; ad = e["adj_decl"]; t = {}; bom = True
+    if ad["pred"] != [x % w for x in PRED_ESP]: erros.append("%s: linha do predicativo inesperada: %s" % (w, ad["pred"])); continue
+    for tipo in TIPOS3:
+        t[tipo] = {}
+        for k_en, k in K4:
+            linha = []
+            for i, c in enumerate(ad[tipo][k_en]):
+                ps = c.split()
+                if tipo == "forte":
+                    if len(ps) != 1 or not re.match(r"^[a-zäöüß]+$", ps[0]): bom = False; erros.append("%s: casa forte estranha: %s" % (w, c)); break
+                    linha.append(ps[0]); continue
+                if len(ps) != 2 or not re.match(r"^[a-zäöüß]+$", ps[1]): bom = False; erros.append("%s: casa %s estranha: %s" % (w, tipo, c)); break
+                # (19) o artigo escrito em cada casa da tabela do adjetivo é o da tabela do artigo (der; ein; no plural, kein entre parênteses)
+                esp = DET["der"]["t"][k][i] if tipo == "fraca" else (DET["ein"]["t"][k][i] if i < 3 else "(" + DET["kein"]["t"][k][3] + ")")
+                conf.append(("%s, %s %s %s: o dicionário escreve '%s'; a tabela do artigo dá '%s'" % (w, tipo, k, "mfnp"[i], ps[0], esp), ps[0] == esp)); n_art_adj += 1
+                linha.append(ps[1])
+            if not bom: break
+            t[tipo][k] = linha
+        if not bom: break
+    if not bom: continue
+    x = {"pt": pt, "en": next(d for d in e["defs"] if palavra_en([d], en))[:80], "comp": e["adj"]["comparative"], "sup": e["adj"]["superlative"], "t": t}
+    if p["pronuncia"]: x["ipa"] = p["pronuncia"][0]["valores"][0]
+    ADJ[w] = x
+# (20) as três tabelas de neu da Wikipedia × o dicionário
+if "neu" in ADJ:
+    for tipo in TIPOS3:
+        for k in ("nom", "acc", "dat", "gen"):
+            for i in range(4):
+                c = AJ["tabs"][tipo][k][i].split(); esp = ADJ["neu"]["t"][tipo][k][i]
+                conf.append(("neu, %s %s %s: a Wikipedia escreve '%s'; o dicionário dá '%s'" % (tipo, k, "mfnp"[i], " ".join(c), esp), c[-1] == esp))
+                if tipo == "fraca": conf.append(("neu fraca: artigo %s" % c[0], c[0] == DET["der"]["t"][k][i]))
+                if tipo == "mista": conf.append(("neu mista: palavra da frente %s" % c[0], c[0] == (DET["ein"]["t"][k][i] if i < 3 else DET["mein"]["t"][k][3])))
+# (21) a tabela das terminações da Wikipedia (uma letra por casa) × o fim de cada forma de cada adjetivo e de cada palavra da frente
+FINS = {k: {c: AJ["fins"][k][c] for c in ("nom", "acc", "dat", "gen")} for k in AJ["fins"]}
+n_fim = 0
+for w, x in ADJ.items():
+    for tipo in TIPOS3:
+        for k in ("nom", "acc", "dat", "gen"):
+            for i in range(4):
+                conf.append(("%s %s %s %s: '%s' termina em -%s" % (w, tipo, k, "mfnp"[i], x["t"][tipo][k][i], FINS[tipo][k][i]), x["t"][tipo][k][i].endswith(FINS[tipo][k][i]))); n_fim += 1
+for k in ("nom", "acc", "dat", "gen"):
+    for i in range(4):
+        conf.append(("terminações de der na página dos adjetivos, %s %s" % (k, "mfnp"[i]), DET["der"]["t"][k][i].endswith(FINS["der"][k][i])))
+        f_ein = DET["ein"]["t"][k][i] if i < 3 else DET["kein"]["t"][k][3]; base = "ein" if i < 3 else "kein"
+        conf.append(("terminações de ein na página dos adjetivos, %s %s: %s" % (k, "mfnp"[i], f_ein), (f_ein == base) if FINS["ein"][k][i] == "X" else (f_ein != base and f_ein.endswith(FINS["ein"][k][i]))))
+# quando se usa cada declinação: linhas literais das listas da fonte, com a tradução do site
+ADJL_PT = {
+ "When no article is used": "Quando não há artigo.",
+ "When a quantity is indicated by": "Quando uma quantidade é indicada por:",
+ "etwas (some; somewhat), mehr (more)": "etwas (algum, um pouco de), mehr (mais);",
+ "wenig- (few), viel- (much; many), mehrer- (several; many), einig- (some)": "wenig- (pouco), viel- (muito), mehrer- (vários), einig- (alguns);",
+ "a number (greater than one, i.e. with no endings), without a definite article before it": "um número (maior que um, isto é, sem terminação), sem artigo definido antes;",
+ "non-inflectable phrases: ein paar (a couple of; a few), ein bisschen (a bit; a little bit)": "expressões que não se flexionam: ein paar (alguns, uns poucos), ein bisschen (um pouquinho).",
+ "indefinite article ein-, kein-, eine, keine": "artigo indefinido ein-, kein-, eine, keine;",
+ "possessive determiners \"mein-\", \"dein-\", \"sein-\", \"ihr-\" etc.": "possessivos mein-, dein-, sein-, ihr- etc.",
+ "definite article (der, die, das, etc.)": "artigo definido (der, die, das etc.);",
+ "derselb- (the same), derjenig- (the one)": "derselb- (o mesmo), derjenig- (aquele que);",
+ "dies- (this), jen- (that), jeglich- (any), jed- (every), which decline similarly to the definite article": "dies- (este), jen- (aquele), jeglich- (qualquer), jed- (cada), que se declinam como o artigo definido;",
+ "manch- (some), solch- (such), welch- (which), which decline similarly to the definite article": "manch- (alguns), solch- (tal), welch- (qual), que se declinam como o artigo definido;",
+ "alle (all)": "alle (todos);", "beide (both)": "beide (ambos).",
+ "Several quantifying words are not (always) inflected:": "Várias palavras de quantidade não são (sempre) flexionadas:",
+ "nichts, wenig, etwas, viel, and genug": "nichts, wenig, etwas, viel e genug;",
+ "\"wenig\" and \"viel\" can be put in the plural, where they take endings as normal: viele/wenige Kinder": "wenig e viel podem ir para o plural, e aí levam terminação normalmente: viele/wenige Kinder.",
+}
+LISTAS = {}
+for k, L in AJ["listas"].items():
+    LISTAS[k] = []
+    for l in L:
+        if l["valor"] not in ADJL_PT: erros.append("lista de uso sem tradução: " + l["valor"]); continue
+        LISTAS[k].append([l["valor"], ADJL_PT[l["valor"]]])
+# palavras da frente para o laboratório "forte, fraca ou mista?": [palavra, tipo, sentido]; a palavra tem de estar numa linha da lista da fonte (ou na frase de regra) daquele tipo
+QUANDO_PT = [
+ ["etwas", "forte", "algum, um pouco de"], ["mehr", "forte", "mais"], ["wenig-", "forte", "pouco"], ["viel-", "forte", "muito"], ["mehrer-", "forte", "vários"], ["einig-", "forte", "alguns"],
+ ["ein paar", "forte", "alguns, uns poucos"], ["ein bisschen", "forte", "um pouquinho"],
+ ["ein-", "mista", "um, uma"], ["kein-", "mista", "nenhum"], ["mein-", "mista", "meu"], ["dein-", "mista", "teu"], ["sein-", "mista", "dele"], ["ihr-", "mista", "dela; deles"],
+ ["der", "fraca", "o (artigo definido)"], ["die", "fraca", "a; os, as (artigo definido)"], ["das", "fraca", "o, a (neutro; artigo definido)"], ["derselb-", "fraca", "o mesmo"], ["dies-", "fraca", "este"],
+ ["jen-", "fraca", "aquele"], ["jed-", "fraca", "cada"], ["manch-", "fraca", "alguns"], ["solch-", "fraca", "tal"], ["welch-", "fraca", "qual"], ["alle", "fraca", "todos"], ["beide", "fraca", "ambos"],
+]
+QUANDO = [["(sem artigo)", "forte", "nenhuma palavra antes do adjetivo", "When no article is used"]]
+for pal, tipo, pt in QUANDO_PT:
+    l = next((v for v, _ in LISTAS.get(tipo, []) if re.search(r"(?<![\w-])%s(?![\w])" % re.escape(pal), v)), None)
+    if not l: erros.append("QUANDO_PT: '%s' não está em nenhuma linha da lista da declinação %s" % (pal, tipo)); continue
+    QUANDO.append([pal, tipo, pt, l])
+# análise de um pedaço "(palavra da frente) adjetivo substantivo" num caso, só pelas tabelas
+def baixo(tk): return tk[0].lower() + tk[1:]
+def analisa_adj(pedaco, caso=None):
+    """devolve as leituras possíveis {det, adj, forma, lema, g, num, col, tipo, caso}; com caso, só as desse caso"""
+    ps = pedaco.split(); sai_ = []
+    if len(ps) not in (2, 3): return []
+    nome = ps[-1]; forma = baixo(ps[-2]); frente = baixo(ps[0]) if len(ps) == 3 else None
+    for k in ([caso] if caso else ["nom", "acc", "dat", "gen"]):
+        for lema, y in BANCO3.items():
+            if not y.get("decl") or y.get("g") not in ("m", "f", "n"): continue
+            for num in ("sg", "pl"):
+                if nome not in casa3(lema, k, num): continue
+                col = 3 if num == "pl" else "mfn".index(y["g"])
+                if frente is None: ids = [None]
+                else: ids = [d for d, dd in DET.items() if dd["t"][k][col] == frente or frente in dd.get("var", {}).get(k + "." + "mfnp"[col], [])]
+                for d in ids[:1]:
+                    tipo = "forte" if d is None else ("fraca" if DET[d]["tipo"] in ("def", "der") else "mista")
+                    for a, ax in ADJ.items():
+                        if ax["t"][tipo][k][col] == forma: sai_.append({"det": d, "adj": a, "forma": forma, "lema": lema, "g": y["g"], "num": num, "col": col, "tipo": tipo, "caso": k})
+    return sai_
+# (22) os exemplos por extenso da Wikipedia (gut, com Mann, Kind, Frau, Menschen), pedaço por pedaço
+EX_ADJ_PT = {"forte": "Bom homem, boa criança, boa mulher e boas pessoas.", "mista": "Ele é um bom homem, ela é uma boa criança, ela é uma boa mulher e eles não são boas pessoas.", "fraca": "O bom homem, a boa criança, a boa mulher e as boas pessoas.", "pred": "O homem é bom, a criança é boa, a mulher é boa e as pessoas são boas."}
+EX_ADJ = []
+for e in AJ["ex"]:
+    x = {"tipo": e["tipo"], "f": e["f"], "en": e["en"], "pt": EX_ADJ_PT[e["tipo"]], "porque": e["porque"], "p": []}
+    if e["tipo"] == "pred":
+        conf.append(("exemplo sem flexão da Wikipedia: 'gut' aparece 4 vezes, sem terminação", len(re.findall(r"\bist gut\b|\bsind gut\b", e["f"])) == 4))
+    else:
+        achados = re.findall(r"(?:(?:[Ee]ine?|[Dd]er|[Dd]as|[Dd]ie|keine) )?[Gg]ute[rsn]? (?:Mann|Kind|Frau|Menschen)", e["f"])
+        conf.append(("exemplo %s da Wikipedia: quatro pedaços com gut" % e["tipo"], len(achados) == 4))
+        for ped in achados:
+            ls = [a for a in analisa_adj(ped, "nom") if a["adj"] == "gut" and a["tipo"] == e["tipo"]]
+            conf.append(("exemplo %s da Wikipedia: '%s' é nominativo %s de gut pelas tabelas" % (e["tipo"], ped, e["tipo"]), len(ls) >= 1))
+            if ls: x["p"].append(dict(ls[0], t=ped, i=e["f"].index(ped)))
+    EX_ADJ.append(x)
+# (23) os exemplos da comparação × o cabeçalho do verbete schön
+COMP_WP = [l["valor"] for l in AJ["comp"]]
+if "schön" in ADJ:
+    conf.append(("comparativo da fonte: schöner × dicionário %s" % ADJ["schön"]["comp"], any(l.startswith("schöner ") for l in COMP_WP) and ADJ["schön"]["comp"] == ["schöner"]))
+    conf.append(("superlativo da fonte: am schönsten × dicionário %s" % ADJ["schön"]["sup"], any(l.startswith("am schönsten ") for l in COMP_WP) and ADJ["schön"]["sup"] == ["am schönsten"]))
+    conf.append(("'das schöne Lied' é fraca, nominativo ou acusativo neutro", any(a["adj"] == "schön" and a["tipo"] == "fraca" for a in analisa_adj("das schöne Lied"))))
+# frases das fontes com adjetivo antes de substantivo: [frase, fonte, [[pedaço, caso]], tradução do site]
+FRA_PT = [
+ ["eine breite Straße", "wt:breit", [["eine breite Straße", "nom"]], "Uma rua larga."],
+ ["eine falsche Antwort", "wt:falsch", [["eine falsche Antwort", "nom"]], "Uma resposta errada."],
+ ["eine falsche Entscheidung", "wt:falsch", [["eine falsche Entscheidung", "nom"]], "Uma decisão errada."],
+ ["ein falscher Geldschein", "wt:falsch", [["ein falscher Geldschein", "nom"]], "Uma nota falsa."],
+ ["Das ist ein großes Problem.", "wt:groß", [["ein großes Problem", "nom"]], "Isso é um grande problema."],
+ ["Ich lebe in einem großen Haus.", "wt:groß", [["einem großen Haus", "dat"]], "Eu moro numa casa grande."],
+ ["ein guter Plan", "wt:gut", [["ein guter Plan", "nom"]], "Um bom plano."],
+ ["Eine gute Stunde", "wt:gut", [["Eine gute Stunde", "nom"]], "Uma boa hora (pelo menos uma hora)."],
+ ["ein heller Kopf", "wt:hell", [["ein heller Kopf", "nom"]], "Uma cabeça brilhante."],
+ ["ein heller Verstand", "wt:hell", [["ein heller Verstand", "nom"]], "Um intelecto brilhante."],
+ ["helle Freude", "wt:hell", [["helle Freude", "nom"]], "Grande alegria."],
+ ["der kleine Mann", "wt:klein", [["der kleine Mann", "nom"]], "O homem pequeno (o homem comum)."],
+ ["Wir haben eine kurze Pause gemacht.", "wt:kurz", [["eine kurze Pause", "acc"]], "Nós fizemos uma pausa curta."],
+ ["eine kurze Zusammenfassung", "wt:kurz", [["eine kurze Zusammenfassung", "nom"]], "Um resumo curto."],
+ ["Nur leichte Autos sollten diese Brücke befahren.", "wt:leicht", [["leichte Autos", "nom"]], "Só carros leves deveriam passar por esta ponte."],
+ ["eine leichte Aufgabe", "wt:leicht", [["eine leichte Aufgabe", "nom"]], "Uma tarefa fácil."],
+ ["ein leichter Unterschied", "wt:leicht", [["ein leichter Unterschied", "nom"]], "Uma leve diferença."],
+ ["Die müden Kinder gingen ins Bett.", "wt:müde", [["Die müden Kinder", "nom"]], "As crianças cansadas foram para a cama."],
+ ["Ich plane in naher Zukunft eine Reise nach Deutschland.", "wt:nah", [["naher Zukunft", "dat"]], "Eu planejo uma viagem à Alemanha num futuro próximo."],
+ ["neue Mode", "wt:neu", [["neue Mode", "nom"]], "Moda nova."],
+ ["die neue Geschichte", "wt:neu", [["die neue Geschichte", "nom"]], "A história recente."],
+ ["eine richtige Antwort", "wt:richtig", [["eine richtige Antwort", "nom"]], "Uma resposta certa."],
+ ["die richtige Entscheidung", "wt:richtig", [["die richtige Entscheidung", "nom"]], "A decisão certa."],
+ ["der richtige Mann für den Job", "wt:richtig", [["der richtige Mann", "nom"]], "O homem certo para o trabalho."],
+ ["ihr richtiger Name", "wt:richtig", [["ihr richtiger Name", "nom"]], "O nome verdadeiro dela."],
+ ["schwerer Regen", "wt:schwer", [["schwerer Regen", "nom"]], "Chuva forte."],
+ ["ein schwerer Fehler", "wt:schwer", [["ein schwerer Fehler", "nom"]], "Um erro grave."],
+ ["eine schwere Aufgabe", "wt:schwer", [["eine schwere Aufgabe", "nom"]], "Uma tarefa difícil."],
+ ["Er fährt ein schnelles Auto.", "wt:schnell", [["ein schnelles Auto", "acc"]], "Ele dirige um carro rápido."],
+ ["Ich brauche eine schnelle Antwort.", "wt:schnell", [["eine schnelle Antwort", "acc"]], "Eu preciso de uma resposta rápida."],
+ ["ein starkes Stück", "wt:stark", [["ein starkes Stück", "nom"]], "Uma peça forte (um feito impressionante)."],
+ ["Meine teuren Freunde!", "wt:teuer", [["Meine teuren Freunde", "nom"]], "Meus caros amigos!"],
+ ["Ich habe gleich einen wichtigen Termin.", "wt:wichtig", [["einen wichtigen Termin", "acc"]], "Eu tenho já, já um compromisso importante."],
+ ["Er hat schon eine ganz dunkle Stimme.", "wt:dunkel", [["dunkle Stimme", "acc", "eine"]], "Ele já tem uma voz bem grave."],
+ ["Meine Mutter ist deutscher Herkunft, aber mein Vater ist Schwede.", "wt:deutsch", [["deutscher Herkunft", "gen"]], "Minha mãe é de origem alemã, mas meu pai é sueco."],
+ ["blauer Fleck", "wt:blau", [["blauer Fleck", "nom"]], "Mancha azul (hematoma)."],
+ ["blaues Auge", "wt:blau", [["blaues Auge", "nom"]], "Olho azul (olho roxo)."],
+ ["Der Schnee schmilzt wegen des heißen Wetters.", "wt:Schnee", [["des heißen Wetters", "gen"]], "A neve derrete por causa do tempo quente."],
+]
+FRA = []
+for frase, fonte, partes, pt in FRA_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de adjetivo que não está na fonte %s: %s" % (fonte, frase)); continue
+    ps = []; bom = True
+    for parte in partes:
+        ped, caso = parte[0], parte[1]
+        if frase.count(ped) != 1: erros.append("frase '%s': pedaço '%s' não aparece uma vez" % (frase, ped)); bom = False; continue
+        if len(parte) > 2:   # a palavra da frente está separada do adjetivo por outra palavra ("eine ganz dunkle Stimme"): ela é dita à mão e conferida na frase e nas tabelas
+            ls = analisa_adj(parte[2] + " " + ped, caso)
+            if not re.search(r"(?<!\w)%s \w+ %s" % (re.escape(parte[2]), re.escape(ped)), frase): erros.append("frase '%s': '%s' não vem antes de '%s' com uma palavra no meio" % (frase, parte[2], ped)); bom = False; continue
+        else: ls = analisa_adj(ped, caso)
+        if len(ls) != 1 and len({(a["adj"], a["tipo"], a["col"]) for a in ls}) != 1: erros.append("frase '%s': '%s' tem %d leituras no %s pelas tabelas: %s" % (frase, ped, len(ls), caso, ls)); bom = False; continue
+        a = dict(ls[0]); todos = analisa_adj((parte[2] + " " + ped) if len(parte) > 2 else ped)
+        a["casos"] = sorted({b["caso"] for b in todos if (b["adj"], b["tipo"], b["lema"], b["num"]) == (a["adj"], a["tipo"], a["lema"], a["num"])}, key=["nom", "acc", "dat", "gen"].index)
+        a["t"] = ped; a["i"] = frase.index(ped)
+        if len(parte) > 2: a["frente"] = parte[2]
+        ps.append(a)
+    if not bom: continue
+    x = {"f": frase, "fonte": "Wiktionary (en): " + fonte[3:], "url": url, "pt": pt, "p": ps}
+    if en: x["en"] = en
+    FRA.append(x)
+conf.append(("adjetivos: as frases cobrem as três declinações", {p["tipo"] for f in FRA for p in f["p"]} == set(TIPOS3)))
+ADJS = {"fins": FINS, "rot": {k: AJ["fins"][k]["rotulo"] for k in AJ["fins"]}, "wpNeu": {k: {c: AJ["tabs"][k][c] for c in ("nom", "acc", "dat", "gen")} for k in TIPOS3}, "ex": EX_ADJ, "listas": LISTAS, "quando": QUANDO, "comp": COMP_WP, "frases": FRA, "cruz": {"artigos": n_art_adj, "fins": n_fim, "adjs": len(ADJ)}}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

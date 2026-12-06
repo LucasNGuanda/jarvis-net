@@ -364,6 +364,66 @@ for l in ge_de:
 if len(gen_pron) < 6: erros.append("Genitive case: tabela dos pronomes pessoais incompleta (%d linhas)" % len(gen_pron))
 casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns"), "Dative_case": dc_de, "Genitive_case": ge_de}, "dat_art": dat_art, "gen_ex": gen_ex, "gen_pron": gen_pron}
 
+# ================= adjetivos (Wikipedia: German adjectives) =================
+gj = pagina("German_adjectives"); U_GJ = WP + "German_adjectives"
+nota("adj_antes", gj, U_GJ, "German adjectives come before the noun, as in English, and are usually not capitalized.")
+nota("adj_flexao", gj, U_GJ, "However, as in French and other Indo-European languages, they are inflected when they come before a noun.")
+nota("adj_informacao", gj, U_GJ, "Essentially, the adjectives must provide case, gender and number information if the articles do not.")
+nota("adj_tabela_ordem", gj, U_GJ, "This table lists the various endings, in order masculine, feminine, neuter, plural, for the different inflection cases.")
+nota("adj_forte_quando", gj, U_GJ, "The strong inflection is used when there is no article at all,", "(\"a little, some, a lot of/much\").")
+nota("adj_forte_outro", gj, U_GJ, "It is also used when the adjective is preceded merely by another regular (i.e. non-article) adjective.")
+nota("adj_forte_fins", gj, U_GJ, "The adjective endings are similar to the definite article endings, apart from the adjectival ending", "genitive singular.")
+nota("adj_mista_quando", gj, U_GJ, "The mixed inflection is used when the adjective is preceded by an indefinite article (ein-, kein-) or a possessive determiner.")
+nota("adj_mista_fins", gj, U_GJ, "Nominative and accusative singular endings are the same as in the strong inflection; all other forms end with", "\"-en\".")
+nota("adj_fraca_quando", gj, U_GJ, "The weak inflection is used when there is a definite word in place", "solch- and welch-).")
+nota("adj_fraca_porque", gj, U_GJ, "The definite word has provided most of the necessary information, so the adjective endings are simpler.")
+nota("adj_fraca_graus", gj, U_GJ, "The endings are applicable to every degree of comparison (positive, comparative, and superlative).")
+nota("adj_fraca_fins", gj, U_GJ, "Five endings in the nominative and accusative cases end with -e, all others with -en.")
+nota("adj_positivo", gj, U_GJ, "The basic form of the adjective is the positive form: the adjective stem with the appropriate ending.")
+nota("adj_comparativo", gj, U_GJ, "The basic comparative form consists of the stem and the suffix -er.")
+nota("adj_comparativo_flex", gj, U_GJ, "Inflected, the corresponding adjective ending is attached.")
+nota("adj_superlativo", gj, U_GJ, "A predicate form of the superlative is actually a prepositional phrase.")
+nota("adj_superlativo_am", gj, U_GJ, "One attaches the suffixes -st and the adjective ending -en to the root, and the word am is put before it.")
+nota("adj_superlativo_atr", gj, U_GJ, "The attributive superlative form adds the \"st\" to the comparative root and then the conventional adjective ending.")
+nota("adj_nota_rodape", gj, U_GJ, "If there is a definite article, one uses the weak inflection, as in", "Männer\".")
+# tabela das terminações: cinco linhas, quatro casos, quatro letras por casa (m, f, n, plural)
+adj_fins = {}
+for l in secao(gj, "Adjective inflection"):
+    c = cel(l)
+    if len(c) == 5 and re.match(r"^(Strong|Mixed|Weak|Indefinite|Definite)", c[0]):
+        k = {"Strong": "forte", "Mixed": "mista", "Weak": "fraca", "Indefinite": "ein", "Definite": "der"}[c[0].split()[0]]
+        if not all(re.match(r"^[a-zX]( [a-zX]){3}$", x) for x in c[1:]): erros.append("German adjectives: linha de terminações estranha: " + l); continue
+        adj_fins[k] = {"rotulo": c[0], "nom": c[1].split(), "acc": c[2].split(), "dat": c[3].split(), "gen": c[4].split(), "trecho": l, "url": U_GJ}
+if len(adj_fins) != 5: erros.append("German adjectives: esperava 5 linhas na tabela de terminações, achei %d" % len(adj_fins))
+# as três tabelas de neu (forte, mista, fraca), na ordem das seções
+adj_tabs = {}
+for sec, k in (("Strong inflection", "forte"), ("Mixed inflection", "mista"), ("Weak inflection", "fraca")):
+    t = tabelas4(secao(gj, sec), U_GJ)
+    if len(t) != 1: erros.append("German adjectives: tabela de neu não encontrada em " + sec)
+    else: adj_tabs[k] = t[0]
+# os quatro exemplos por extenso (rótulo, frase alemã, tradução inglesa da fonte)
+adj_ex = []
+sa = secao(gj, "Adjective inflection")
+for k, l in enumerate(sa):
+    m = re.match(r"^(Strong inflection|Mixed inflected|Weak inflection|No inflection), since (.*):$", l)
+    if m and k + 2 < len(sa): adj_ex.append({"tipo": {"Strong inflection": "forte", "Mixed inflected": "mista", "Weak inflection": "fraca", "No inflection": "pred"}[m.group(1)], "porque": m.group(2), "f": sa[k + 1], "en": sa[k + 2], "trecho": " / ".join(sa[k:k + 3]), "url": U_GJ})
+if [e["tipo"] for e in adj_ex] != ["forte", "mista", "fraca", "pred"]: erros.append("German adjectives: os quatro exemplos por extenso não foram achados")
+# listas "usa-se depois de": linhas literais da página
+def linhas_entre(sec, de, ate):
+    L = secao(gj, sec); a = [k for k, l in enumerate(L) if l.startswith(de)]; b = [k for k, l in enumerate(L) if l.startswith(ate)]
+    if len(a) != 1 or len(b) != 1 or b[0] <= a[0]: erros.append("German adjectives: lista não delimitada em " + sec); return []
+    return [{"valor": l, "trecho": l, "url": U_GJ} for l in L[a[0] + 1:b[0]]]
+Ls = secao(gj, "Strong inflection"); a = [k for k, l in enumerate(Ls) if l.startswith("The strong inflection is used when")]; b = [k for k, l in enumerate(Ls) if l.startswith("The adjective endings are similar")]
+adj_listas = {"forte": [{"valor": l, "trecho": l, "url": U_GJ} for l in Ls[a[0] + 1:b[0]]] if len(a) == 1 and len(b) == 1 else [],
+              "mista": linhas_entre("Mixed inflection", "Mixed inflection is used after:", "Nominative and accusative singular endings"),
+              "fraca": linhas_entre("Weak inflection", "Weak inflection is used after:", "Five endings in the nominative"),
+              "sem": [{"valor": l, "trecho": l, "url": U_GJ} for l in secao(gj, "No inflection")]}
+if [len(adj_listas[k]) for k in ("forte", "mista", "fraca", "sem")] != [6, 2, 6, 3]: erros.append("German adjectives: listas de uso com tamanho inesperado " + str({k: len(v) for k, v in adj_listas.items()}))
+# exemplos da comparação (linhas literais)
+adj_comp = [{"valor": l, "trecho": l, "url": U_GJ} for sec in ("Positive form", "Comparative form", "Superlative form") for l in secao(gj, sec) if re.match(r"^(schön|das schön|am schön|Ich finde|Dieses Haus)", l)]
+if len(adj_comp) != 8: erros.append("German adjectives: exemplos da comparação: esperava 8, achei %d" % len(adj_comp))
+adjetivos = {"fins": adj_fins, "tabs": adj_tabs, "ex": adj_ex, "listas": adj_listas, "comp": adj_comp}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -423,6 +483,20 @@ def tabela_decl(sec_html):
             elif len(c) == 4: d[c[0]] = {"sg": c[3], "art_sg": c[2]}   # só singular
             else: d[c[0]] = {"bruto": c[1:]}
     return d if len(d) == 4 else None
+def tabela_adj(sec_html):
+    """tabela "Positive forms of …" do adjetivo: predicativo e as três declinações (strong, weak, mixed), cada uma com quatro casos por m, f, n, plural"""
+    m = re.search(r'<table class="inflection-table[^>]*>\s*<caption[^>]*>Positive forms of(?:(?!</table>).)*</table>', sec_html, flags=re.S)
+    if not m: return None
+    d = {}; sec = None
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), flags=re.S):
+        ths = [limpa(x) for x in re.findall(r"<th[^>]*>(.*?)</th>", tr, flags=re.S)]; tds = [limpa(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
+        for t in ths:
+            mm = re.match(r"^(strong|weak|mixed) declension", t)
+            if mm: sec = {"strong": "forte", "weak": "fraca", "mixed": "mista"}[mm.group(1)]; d[sec] = {"rotulo": t}
+        if "predicative" in ths and len(tds) == 4: d["pred"] = tds
+        for t in ths:
+            if t in ("nominative", "genitive", "dative", "accusative") and sec and len(tds) == 4: d[sec][t] = tds
+    return d if "pred" in d and all(k in d and len(d[k]) == 5 for k in ("forte", "fraca", "mista")) else None
 def tabela_det(sec_html):
     """primeira tabela de artigo ou determinante (colunas m, f, n e plural): {caso: [m, f, n, pl]}; None se não houver ou se não tiver essa forma"""
     for m in re.finditer(r"<table[^>]*>(?:(?!</table>).)*?nominative.*?</table>", sec_html, flags=re.S):
@@ -469,6 +543,9 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
         if m.group(2) == "Verb":
             e["verbo"] = {k2: formas(k2) for k2 in ("third-person singular present", "past tense", "past participle", "auxiliary")}; e["classe_verbo"] = re.findall(r"\((class [^,)]*|weak|strong|irregular[^,)]*|preterite-present)", cabeca)[:2]
         if m.group(2) == "Adjective": e["adj"] = {k2: formas(k2) for k2 in ("comparative", "superlative")}
+        if m.group(2) == "Adjective":
+            d = tabela_adj(corpo)
+            if d: e["adj_decl"] = d
         if m.group(2) in ("Noun", "Proper noun"):
             d = tabela_decl(corpo)
             if d: e["decl"] = d; nt = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,80})$", converte("<div id=\"mw-content-text\">" + corpo)); e["decl_notas"] = {a: b for a, b in nt}
@@ -499,7 +576,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

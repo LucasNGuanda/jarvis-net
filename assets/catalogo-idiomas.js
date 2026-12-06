@@ -19,7 +19,7 @@ window.CATALOGO.push(
     ["DG04","Nominativo e acusativo",[],true],
     ["DG05","Dativo",[],true],
     ["DG06","Genitivo",[],true],
-    ["DG07","Adjetivos: declinação forte, fraca e mista",[]],
+    ["DG07","Adjetivos: declinação forte, fraca e mista",[],true],
     ["DG08","Pronomes",[]],
     ["DG09","Presente e verbos irregulares",[]],
     ["DG10","Verbos separáveis e inseparáveis",[]],
