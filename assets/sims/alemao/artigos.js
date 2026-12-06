@@ -57,17 +57,17 @@
     q("[data-v=ver]").addEventListener("click", () => { Z.detCasas(id).forEach((c) => vistos.add(c.caso + c.col)); desenha(); });
     SIM.deArtTabela._ult = { poe: (k) => { id = k; sel = null; vistos = new Set(); desenha(); }, clica, esconde: (v) => { escondido = v; vistos = new Set(); sel = null; desenha(); }, est: () => ({ id, sel, escondido, vistos: vistos.size, distintas: Z.detDistintas(id), iguais: sel ? Z.ondeForma(id, sel.f).length : 0 }) }; desenha(); };
 
-  /* sorteio comum: palavra do banco com tabela, caso, número e determinante */
-  const sorteia = (r, dq) => { const ws = Z.nomesDecl(); for (let t = 0; t < 200; t++) { const w = ws[Math.floor(r() * ws.length)], caso = Z.CASOS[Math.floor(r() * 4)][0], id = dq === "todos" ? DETQ[Math.floor(r() * DETQ.length)] : dq, num = r() < 0.25 ? "pl" : "sg";
+  /* sorteio comum: palavra do banco com tabela, caso, número e determinante (cs = lista de casos, para os temas que treinam só alguns) */
+  const sorteia = (r, dq, cs) => { const ws = Z.nomesDecl(), CS = cs || Z.CASOS.map((c) => c[0]); for (let t = 0; t < 200; t++) { const w = ws[Math.floor(r() * ws.length)], caso = CS[Math.floor(r() * CS.length)], id = dq === "todos" ? DETQ[Math.floor(r() * DETQ.length)] : dq, num = r() < 0.25 ? "pl" : "sg";
       if (Z.sintagma(id, w, caso, num) && (caso !== "nom" || num === "pl" || id !== "der")) return { w, caso, num, id }; } return { w: "Tisch", caso: "acc", num: "sg", id: "der" }; };
   const MODQ = [["der", "der, die, das"], ["ein", "ein, eine"], ["kein", "kein, keine"], ["todos", "misturado"]];
   const pede = (it) => { const p = Z.pal(it.w); return `<div lang="de" style="${GRANDE};text-align:center">${esc(Z.derDieDas(it.w))}</div><p style="text-align:center;margin:8px 0;color:var(--ink2)">${p.pt} · ${Z.GEN[p.g]}</p><p style="text-align:center;margin:8px 0;font-size:18px">Com <b lang="de">${esc(it.id)}</b>, no <b>${Z.casoNome(it.caso)}</b> ${it.num === "pl" ? "<b>plural</b>" : "singular"}:</p>`; };
 
   /* nome: "Qual é a forma do artigo?" · matéria: Alemão · tema: DG03 */
-  SIM.deArtQuiz = (el, F) => { let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
+  SIM.deArtQuiz = (el, F, o) => { const CSQ = o && o.casos; let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><p style="margin:0 0 4px;font-size:13px;color:var(--ink2)">artigo</p><div class="bts">${botoes(MODQ, "m", dq)}</div></div></div><div class="leitor" data-v="lt"></div><div class="bts" data-v="ops" style="justify-content:center"></div><div class="bts" style="justify-content:center"><button class="bt peq" data-v="prox">outra</button></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), certa = () => Z.sintagma(it.id, it.w, it.caso, it.num);
-    const prox = () => { it = sorteia(r, dq); res = null; desenha(); };
+    const prox = () => { it = sorteia(r, dq, CSQ); res = null; desenha(); };
     const responde = (f) => { if (res !== null) return; res = f; feitos++; if (f === certa().det) certos++; desenha(); };
     const desenha = () => { const c = certa();
       q("[data-v=lt]").innerHTML = `<div style="width:100%">${pede(it)}${res === null ? "" : fb(res === c.det, `<span lang="de">${esc(c.txt)}</span>`) + `<p style="text-align:center;margin:4px 0">Na tabela de ${esc(it.id)}: ${Z.casoNome(it.caso)}, coluna do ${Z.COLS[c.col][1]} → <b lang="de">${esc(c.det)}</b>. A forma do substantivo é a do dicionário.</p>`}</div>`;
@@ -89,13 +89,13 @@
       q("[data-v=st]").innerHTML = `Somando as ${tot.por.length} palavras: a regra acerta <b>${tot.ok} de ${tot.n}</b> casas. Contado agora. Onde falha, vale a tabela: o artigo definido não se monta com "d" mais terminação, e euer encurta o radical (a fonte avisa). Além disso, o gerador do site conferiu o artigo escrito em ${DE().ART.cruzNomes.casas} casas das tabelas de ${DE().ART.cruzNomes.nomes} substantivos do dicionário: todas trazem o artigo da tabela.`; };
     SIM.deArtRegra._ult = { escolhe: (k) => { id = k; desenha(); }, est: () => ({ id, placar: Z.placarDet(id), total: Z.placarDetTotal() }) }; desenha(); };
 
-  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03 */
-  SIM.deArtEscreve = (el, F) => { let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
+  /* nome: "Escreva o artigo e o substantivo" · matéria: Alemão · tema: DG03, DG04 */
+  SIM.deArtEscreve = (el, F, o) => { const CSQ = o && o.casos; let dq = "der", r = rng(1), it = null, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><p style="margin:0 0 4px;font-size:13px;color:var(--ink2)">artigo</p><div class="bts">${botoes(MODQ, "m", dq)}</div></div></div><div class="leitor" data-v="lt"></div>
       <div class="ctrls" style="justify-content:center"><input type="text" data-v="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="sua resposta" style="font-size:20px;padding:6px 10px;min-width:280px"><button class="bt" data-v="conf">conferir</button><button class="bt peq" data-v="prox">outra</button></div>
       <div style="display:flex;justify-content:center">${F.tecladoDe()}</div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"), certa = () => Z.sintagma(it.id, it.w, it.caso, it.num);
-    const prox = () => { it = sorteia(r, dq); res = null; inp.value = ""; desenha(); };
+    const prox = () => { it = sorteia(r, dq, CSQ); res = null; inp.value = ""; desenha(); };
     const confere = () => { if (res !== null || !inp.value.trim()) return; res = certa().aceitas.includes(inp.value.trim().replace(/\s+/g, " ").normalize("NFC")); feitos++; if (res) certos++; desenha(); };
     const desenha = () => { const c = certa();
       q("[data-v=lt]").innerHTML = `<div style="width:100%">${pede(it)}<p style="text-align:center;margin:4px 0;color:var(--ink2)">Escreva as duas palavras; as maiúsculas contam.</p>${res === null ? "" : fb(res, `<span lang="de">${esc(c.aceitas.join(" ou "))}</span>`)}</div>`;

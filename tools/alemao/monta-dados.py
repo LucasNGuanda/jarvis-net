@@ -232,6 +232,70 @@ nota("art_possessivos", ga, U_GA, "The same endings are used for the negative in
 nota("art_quase_igual", ga, U_GA, "This is essentially the same as the indefinite article table, but with the masculine nominative -er, and the neuter nominative and accusative -es.")
 gram = pagina("German_grammar"); nota("art_contracao", gram, WP + "German_grammar", "In addition, some prepositions combine with some of the articles", "Im).")
 
+# ================= casos: nominativo e acusativo (Wikipedia: Nominative case, Accusative case, Grammatical case, German nouns, German pronouns) =================
+nc = pagina("Nominative_case"); U_NC = WP + "Nominative_case"; ac = pagina("Accusative_case"); U_AC = WP + "Accusative_case"
+gc = pagina("Grammatical_case"); U_GC = WP + "Grammatical_case"; gn = pagina("German_nouns"); U_GN = WP + "German_nouns"; gp = pagina("German_pronouns"); U_GP = WP + "German_pronouns"
+nota("cs_nom_sujeito", nc, U_NC, "The nominative case marks the subject of a verb.")
+nota("cs_nom_agente", nc, U_NC, "When the verb is active, the nominative is the person or thing doing the action (agent)", "receiving the action.")
+nota("cs_nom_copula", nc, U_NC, "In copular sentences, the nominative is used for both subject and predicate.")
+nota("cs_nom_dicionario", nc, U_NC, "Generally, the noun \"that is doing something\" is in the nominative, and the nominative is often the form listed in dictionaries.")
+ac_de = secao(ac, "German")
+nota("cs_acc_objeto", ac_de, U_AC, "The accusative case is used for the direct object in a sentence.")
+nota("cs_acc_en", ac_de, U_AC, "The masculine forms for German articles", "they always end in -en.")
+nota("cs_acc_nao_muda", ac_de, U_AC, "The feminine, neutral and plural forms do not change.")
+nota("cs_acc_hund", ac_de, U_AC, "For example, Hund (dog) is a masculine (der) word, so the article changes when used in the accusative case:")
+nota("cs_acc_hund2", ac_de, U_AC, "Ich habe einen Hund.", "(the object) of the sentence.")
+nota("cs_acc_pron", ac_de, U_AC, "Some German pronouns also change in the accusative case.")
+nota("cs_acc_prep", ac_de, U_AC, "The accusative case is also used after particular German prepositions.")
+nota("cs_acc_prep_lista", ac_de, U_AC, "These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used", "the accusative or the dative.")
+nota("cs_acc_tempo", ac_de, U_AC, "In German, the accusative case is also used for some adverbial expressions", "although not a direct object.")
+gc_de = secao(gc, "German")
+nota("cs_de_artigos", gc_de, U_GC, "In German, grammatical case is largely preserved in the articles and adjectives, but nouns have lost many of their original endings.")
+nota("cs_ordem", gd, U_GD, "Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives", "(e.g. English, Spanish, French).")
+nota("cs_ordem_livre", gd, U_GD, "As a result, German can take a much more fluid approach to word order without the meaning being obscured.")
+nota("cs_apfel", gd, U_GD, "(ex. Ein Mann isst einen Apfel", "with little or no change in meaning.")
+nota("cs_pron_hund", gp, U_GP, "\"Ich rufe den Hund\" – \"Ich rufe ihn.\"", "I am calling him.)")
+nota("cs_pron_genero", gp, U_GP, "In the above examples, both birthday and dog are masculine", "\"ihn\" in accusative.")
+nota("cs_den_sehe", gd, U_GD, "These may be used in place of personal pronouns to provide emphasis, as in the sentence \"Den sehe ich\" (\"I see that\").")
+nota("cs_objeto_frente", gd, U_GD, "Placing the object at the beginning of the sentence places emphasis on it.")
+gn_sg = secao(gn, "For singular nouns"); gn_pl = secao(gn, "For plural nouns")
+nota("cs_nn_fem", gn_sg, U_GN, "I: Feminine nouns usually have the same form in all four cases.")
+nota("cs_nn_s", gn_sg, U_GN, "II: Personal names, all neuter and most masculine nouns have genitive case -(e)s endings", "but this is now often ignored.")
+nota("cs_nn_n", gn_sg, U_GN, "III: Masculine n-nouns take -(e)n for genitive, dative and accusative", "(mostly animate nouns).")
+nota("cs_nn_ns", gn_sg, U_GN, "IV: A few masculine nouns take -(e)n for accusative and dative, and -(e)ns for genitive.")
+nota("cs_nn_pl", gn_pl, U_GN, "I: In the dative case, all nouns which do not already have an -n or -s ending add -n.")
+nota("cs_nn_def", gn, U_GN, "A masculine or neuter noun with genitive singular and nominative plural ending in -(e)n is called an n-noun or weak noun")
+# exemplos de declinação que a página "German nouns" escreve por extenso: "a) nom. der Mann, acc. den Mann, dat. dem Mann(e), gen. des Mann(e)s"
+casos_nomes = []
+for l in gn_sg + gn_pl:
+    m = re.match(r"^[ab]\) (.+?)\.?$", l)
+    if not m or "nom." not in l: continue
+    d = {"trecho": l, "url": U_GN, "pl": l in gn_pl}
+    for parte in re.findall(r"((?:(?:nom|acc|dat|gen)\., )*(?:nom|acc|dat|gen)\.) (\S+) ([^,]+)", m.group(1)):
+        for k in re.findall(r"nom|acc|dat|gen", parte[0]): d[k] = [parte[1], parte[2].strip()]
+    if all(k in d for k in ("nom", "acc", "dat", "gen")): casos_nomes.append(d)
+if len(casos_nomes) != 9: erros.append("German nouns: esperava 9 exemplos de declinação por extenso, achei %d" % len(casos_nomes))
+# as doze linhas de exemplo da seção German de "Grammatical case": forma, caso, tradução, papel e uma frase
+casos_ex = []
+for l in gc_de:
+    m = re.match(r'^(\S+) (\S+) \((nominative|genitive|dative|accusative)\) "([^"]+)"(?: or "[^"]+")? \[as an? ([^\]]+)\] \(e\.g\. (.+?) [–-] (.+?)\)$', l) or re.match(r'^(\S+) (\S+) \((genitive)\) "([^"]+)" or "[^"]+"() \(e\.g\. (.+?) [–-] (.+?)\)$', l)
+    if m: casos_ex.append({"art": m.group(1), "nome": m.group(2), "caso": CASO4[m.group(3).capitalize()], "en": m.group(4), "papel": m.group(5), "frase": m.group(6), "frase_en": m.group(7), "url": U_GC, "trecho": l})
+if len(casos_ex) != 12: erros.append("Grammatical case: esperava 12 linhas de exemplo em alemão, achei %d" % len(casos_ex))
+# o que cada caso indica e a pergunta (tabela dos casos indo-europeus da página "Grammatical case")
+papeis = {}
+for l in gc:
+    c = cel(l)
+    if len(c) >= 5 and c[0] in CASO4 and CASO4[c[0]] not in papeis: papeis[CASO4[c[0]]] = {"indica": c[1], "pergunta": c[4], "url": U_GC, "trecho": l[:400]}
+if sorted(papeis) != ["acc", "dat", "gen", "nom"]: erros.append("Grammatical case: tabela dos casos incompleta: %s" % sorted(papeis))
+# linha do nominativo e do acusativo da tabela de pronomes pessoais da Wikipedia (células mescladas: serve só para cruzar)
+pron_wp = {}
+for l in secao(gp, "Personal pronouns"):
+    c = cel(l)
+    if c and c[0].startswith("Nominative"): pron_wp["nom"] = {"formas": c[1:], "trecho": l, "url": U_GP}
+    if c and c[0].startswith("Accusative"): pron_wp["acc"] = {"formas": c[1:], "trecho": l, "url": U_GP}
+if sorted(pron_wp) != ["acc", "nom"]: erros.append("German pronouns: linhas do nominativo e do acusativo não encontradas")
+casos = {"exemplos": casos_ex, "nomes": casos_nomes, "papeis": papeis, "pron_wp": pron_wp, "paginas": {"Nominative_case": nc, "Accusative_case": ac_de, "Grammatical_case": gc_de, "German_declension": [l for l in gd if "Ein Mann isst" in l or "Den sehe ich" in l], "German_pronouns": secao(gp, "Personal pronouns")}}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -350,10 +414,24 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
     etim = [limpa(x)[:300] for x in re.findall(r'<h[34] id="Etymology[^"]*">[^<]*</h[34]>.*?<p>(.*?)</p>', s, flags=re.S)]
     palavras[w] = {"url": WT + w, "fonte": "Wiktionary (en): " + w, "pronuncia": ipas, "etimologia": etim, "entradas": entradas}
 
+# tabela "German personal pronouns" do verbete ich (Wiktionary): nove colunas (ich, du, er, sie, es, wir, ihr, sie, Sie)
+t_ich = secao_de(open(os.path.join(P, "wt", "ich.html"), encoding="utf-8").read()) or ""
+pron_tab = None
+for m in re.finditer(r"<table[^>]*>.*?</table>", t_ich, flags=re.S):
+    tx = converte("<div id=\"mw-content-text\">" + m.group(0)).split("\n")
+    if not any(l.strip() == "German personal pronouns" for l in tx): continue
+    d = {}
+    for l in tx:
+        c = cel(l)
+        if c and c[0] in ("nominative", "genitive", "dative", "accusative") and len(c) == 10: d[CASO4[c[0].capitalize()]] = {"celulas": c[1:], "trecho": l}
+    if len(d) == 4: pron_tab = dict(d, url=WT + "ich", fonte="Wiktionary (en): ich, tabela 'German personal pronouns'"); break
+if not pron_tab: erros.append("verbete ich: tabela 'German personal pronouns' não encontrada")
+casos["pron"] = pron_tab
+
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

@@ -2439,6 +2439,564 @@
    }
   }
  },
+ "casos": {
+  "exemplos": [
+   {
+    "art": "der",
+    "nome": "Seemann",
+    "caso": "nom",
+    "en": "the sailor",
+    "papel": "subject",
+    "frase": "Der Seemann steht da",
+    "frase_en": "the sailor is standing there",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "der Seemann (nominative) \"the sailor\" [as a subject] (e.g. Der Seemann steht da – the sailor is standing there)"
+   },
+   {
+    "art": "des",
+    "nome": "Seemann(e)s",
+    "caso": "gen",
+    "en": "the sailor's",
+    "papel": "",
+    "frase": "Der Name des Seemannes ist Otto",
+    "frase_en": "the name of the sailor is Otto",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "des Seemann(e)s (genitive) \"the sailor's\" or \"[of] the sailor\" (e.g. Der Name des Seemannes ist Otto – the name of the sailor is Otto)"
+   },
+   {
+    "art": "dem",
+    "nome": "Seemann(e)",
+    "caso": "dat",
+    "en": "[to/for] the sailor",
+    "papel": "indirect object",
+    "frase": "Ich gab dem Seemann ein Geschenk",
+    "frase_en": "I gave a present to the sailor",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "dem Seemann(e) (dative) \"[to/for] the sailor\" [as an indirect object] (e.g. Ich gab dem Seemann ein Geschenk – I gave a present to the sailor)"
+   },
+   {
+    "art": "den",
+    "nome": "Seemann",
+    "caso": "acc",
+    "en": "the sailor",
+    "papel": "direct object",
+    "frase": "Ich sah den Seemann",
+    "frase_en": "I saw the sailor",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "den Seemann (accusative) \"the sailor\" [as a direct object] (e.g. Ich sah den Seemann – I saw the sailor)"
+   },
+   {
+    "art": "die",
+    "nome": "Frau",
+    "caso": "nom",
+    "en": "the woman",
+    "papel": "subject",
+    "frase": "Die Frau isst",
+    "frase_en": "the woman is eating",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "die Frau (nominative) \"the woman\" [as a subject] (e.g. Die Frau isst - the woman is eating)"
+   },
+   {
+    "art": "der",
+    "nome": "Frau",
+    "caso": "gen",
+    "en": "the woman's",
+    "papel": "",
+    "frase": "Die Katze der Frau ist weiß",
+    "frase_en": "the cat of the woman is white",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "der Frau (genitive) \"the woman's\" or \"[of] the woman\" (e.g. Die Katze der Frau ist weiß - the cat of the woman is white)"
+   },
+   {
+    "art": "der",
+    "nome": "Frau",
+    "caso": "dat",
+    "en": "[to/for] the woman",
+    "papel": "indirect object",
+    "frase": "Ich gab der Frau ein Geschenk",
+    "frase_en": "I gave a present to the woman",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "der Frau (dative) \"[to/for] the woman\" [as an indirect object] (e.g. Ich gab der Frau ein Geschenk - I gave a present to the woman)"
+   },
+   {
+    "art": "die",
+    "nome": "Frau",
+    "caso": "acc",
+    "en": "the woman",
+    "papel": "direct object",
+    "frase": "Ich sah die Frau",
+    "frase_en": "I saw the woman",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "die Frau (accusative) \"the woman\" [as a direct object] (e.g. Ich sah die Frau - I saw the woman)"
+   },
+   {
+    "art": "das",
+    "nome": "Buch",
+    "caso": "nom",
+    "en": "the book",
+    "papel": "subject",
+    "frase": "Das Buch ist gut",
+    "frase_en": "the book is good",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "das Buch (nominative) \"the book\" [as a subject] (e.g. Das Buch ist gut - the book is good)"
+   },
+   {
+    "art": "des",
+    "nome": "Buch(e)s",
+    "caso": "gen",
+    "en": "the book's",
+    "papel": "",
+    "frase": "Die Seiten des Buchs sind grün",
+    "frase_en": "the pages of the book are green",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "des Buch(e)s (genitive) \"the book's\" or \"[of] the book\" (e.g. Die Seiten des Buchs sind grün - the pages of the book are green)"
+   },
+   {
+    "art": "dem",
+    "nome": "Buch(e)",
+    "caso": "dat",
+    "en": "[to/for] the book",
+    "papel": "indirect object",
+    "frase": "Ich gab dem Buch einen Titel",
+    "frase_en": "I gave the book a title",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "dem Buch(e) (dative) \"[to/for] the book\" [as an indirect object] (e.g. Ich gab dem Buch einen Titel - I gave the book a title)"
+   },
+   {
+    "art": "das",
+    "nome": "Buch",
+    "caso": "acc",
+    "en": "the book",
+    "papel": "direct object",
+    "frase": "Ich sah das Buch",
+    "frase_en": "I saw the book",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "das Buch (accusative) \"the book\" [as a direct object] (e.g. Ich sah das Buch - I saw the book)"
+   }
+  ],
+  "nomes": [
+   {
+    "trecho": "a) nom., acc. die Frau, dat., gen. der Frau",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "die",
+     "Frau"
+    ],
+    "acc": [
+     "die",
+     "Frau"
+    ],
+    "dat": [
+     "der",
+     "Frau"
+    ],
+    "gen": [
+     "der",
+     "Frau"
+    ]
+   },
+   {
+    "trecho": "a) nom. der Mann, acc. den Mann, dat. dem Mann(e), gen. des Mann(e)s",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "der",
+     "Mann"
+    ],
+    "acc": [
+     "den",
+     "Mann"
+    ],
+    "dat": [
+     "dem",
+     "Mann(e)"
+    ],
+    "gen": [
+     "des",
+     "Mann(e)s"
+    ]
+   },
+   {
+    "trecho": "b) nom. das Kind, acc. das Kind, dat. dem Kind(e), gen. des Kind(e)s.",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "das",
+     "Kind"
+    ],
+    "acc": [
+     "das",
+     "Kind"
+    ],
+    "dat": [
+     "dem",
+     "Kind(e)"
+    ],
+    "gen": [
+     "des",
+     "Kind(e)s"
+    ]
+   },
+   {
+    "trecho": "a) nom. der Drache, acc. den Drachen, dat. dem Drachen, gen. des Drachen",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "der",
+     "Drache"
+    ],
+    "acc": [
+     "den",
+     "Drachen"
+    ],
+    "dat": [
+     "dem",
+     "Drachen"
+    ],
+    "gen": [
+     "des",
+     "Drachen"
+    ]
+   },
+   {
+    "trecho": "b) nom. der Prinz, acc. den Prinzen, dat. dem Prinzen, gen. des Prinzen.",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "der",
+     "Prinz"
+    ],
+    "acc": [
+     "den",
+     "Prinzen"
+    ],
+    "dat": [
+     "dem",
+     "Prinzen"
+    ],
+    "gen": [
+     "des",
+     "Prinzen"
+    ]
+   },
+   {
+    "trecho": "a) nom. der Buchstabe, acc. den Buchstaben, dat. dem Buchstaben, gen. des Buchstabens",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "der",
+     "Buchstabe"
+    ],
+    "acc": [
+     "den",
+     "Buchstaben"
+    ],
+    "dat": [
+     "dem",
+     "Buchstaben"
+    ],
+    "gen": [
+     "des",
+     "Buchstabens"
+    ]
+   },
+   {
+    "trecho": "b) nom. der Glaube, acc. den Glauben, dat. dem Glauben, gen. des Glaubens.",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": false,
+    "nom": [
+     "der",
+     "Glaube"
+    ],
+    "acc": [
+     "den",
+     "Glauben"
+    ],
+    "dat": [
+     "dem",
+     "Glauben"
+    ],
+    "gen": [
+     "des",
+     "Glaubens"
+    ]
+   },
+   {
+    "trecho": "a) nom., acc. die Kinder, dat. den Kindern, gen. der Kinder",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": true,
+    "nom": [
+     "die",
+     "Kinder"
+    ],
+    "acc": [
+     "die",
+     "Kinder"
+    ],
+    "dat": [
+     "den",
+     "Kindern"
+    ],
+    "gen": [
+     "der",
+     "Kinder"
+    ]
+   },
+   {
+    "trecho": "b) nom., acc. die Frauen, dat. den Frauen, gen. der Frauen.",
+    "url": "https://en.wikipedia.org/wiki/German_nouns",
+    "pl": true,
+    "nom": [
+     "die",
+     "Frauen"
+    ],
+    "acc": [
+     "die",
+     "Frauen"
+    ],
+    "dat": [
+     "den",
+     "Frauen"
+    ],
+    "gen": [
+     "der",
+     "Frauen"
+    ]
+   }
+  ],
+  "papeis": {
+   "nom": {
+    "indica": "Subject of a finite verb",
+    "pergunta": "Who or what?",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "| Nominative | Subject of a finite verb | we, John, dodo | We went to the store. John is an avid reader. The dodo is an extinct species. | Who or what? | Corresponds to English's subject pronouns."
+   },
+   "acc": {
+    "indica": "Direct object of a transitive verb",
+    "pergunta": "Whom or what?",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "| Accusative | Direct object of a transitive verb | us, for us, the (object) | The clerk remembered us. John ate the apple at the bus stop. John waited for us at the parking lot. Obey the law. | Whom or what? | Corresponds to English's object pronouns. Together with dative, it forms modern English's oblique case."
+   },
+   "dat": {
+    "indica": "Indirect object of a verb",
+    "pergunta": "To whom or what?",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "| Dative | Indirect object of a verb | us, to us, to the (object) | The clerk gave us a discount. The clerk gave a discount to us. According to the law, this is illegal. | To whom or what? | Corresponds to English's object pronouns and preposition to and for constructions before the object, both often marked by a definite article the. Together with accusative, it forms modern English's oblique cas"
+   },
+   "gen": {
+    "indica": "Possessor of another noun",
+    "pergunta": "Whose? From what or what of?",
+    "url": "https://en.wikipedia.org/wiki/Grammatical_case",
+    "trecho": "| Genitive | Possessor of another noun | of (the) | John's book was on the table. The pages of the book turned yellow. The table is made out of wood. | Whose? From what or what of? | Roughly corresponds to English's possessive (possessive determiners and pronouns) and preposition of construction."
+   }
+  },
+  "pron_wp": {
+   "nom": {
+    "formas": [
+     "ich",
+     "du",
+     "er",
+     "es",
+     "sie",
+     "wir",
+     "ihr",
+     "sie",
+     "Sie"
+    ],
+    "trecho": "| Nominative (subject) | ich | du | er | es | sie | wir | ihr | sie | Sie",
+    "url": "https://en.wikipedia.org/wiki/German_pronouns"
+   },
+   "acc": {
+    "formas": [
+     "mich",
+     "dich",
+     "ihn",
+     "uns",
+     "euch"
+    ],
+    "trecho": "| Accusative (direct object) | mich | dich | ihn | uns | euch",
+    "url": "https://en.wikipedia.org/wiki/German_pronouns"
+   }
+  },
+  "paginas": {
+   "Nominative_case": [
+    "id=\"mw-content-text\" class=\"mw-body-content\">Grammatical case",
+    "| Grammatical features",
+    "| Related to nouns Animacy Case Dative construction Dative shift Quirky subject Nominative Comitative Instrumental Classifier Measure word Construct state Countability Count noun Mass noun Collective noun Definiteness Gender Genitive construction Possession Suffixaufnahme (case stacking) Noun class Number Singular Dual Plural Singulative–Collective–Plurative Specificity Universal grinder",
+    "| Related to verbs Associated motion Clusivity Conjugation Evidentiality Modality Person Telicity Mirativity Tense–aspect–mood Grammatical aspect Lexical aspect (Aktionsart) Mood Tense Voice",
+    "| General features Affect Boundedness Comparison (degree) Egophoricity Pluractionality (verbal number) Honorifics (politeness) Polarity Reciprocity Reflexive pronoun Reflexive verb",
+    "| Syntax relationships Argument Transitivity Valency Branching Serial verb construction Traditional grammar Predicate Subject Object Adjunct Predicative",
+    "| Semantics Contrast Mirativity Thematic relation Agent Patient Topic and Comment Focus Volition Veridicality",
+    "| Phenomena Agreement Polypersonal agreement Declension Empty category Incorporation Inflection Markedness",
+    "| v t e",
+    "In grammar, the nominative case (abbreviated nom), subjective case, straight case, or upright case is one of the grammatical cases of a noun or other part of speech, which generally marks the subject of a verb, or (in Latin and formal variants of English) a predicative nominal or adjective, as opposed to its object, or other verb arguments. Generally, the noun \"that is doing something\" is in the nominative, and the nominative is often the form listed in dictionaries.",
+    "== Etymology ==",
+    "Look up nominative or nominative case in Wiktionary, the free dictionary.",
+    "The English word nominative comes from Latin cāsus nominātīvus \"case for naming\", which was translated from Ancient Greek ὀνομαστικὴ πτῶσις, onomastikḗ ptôsis \"inflection for naming\", from onomázō \"call by name\", from ónoma \"name\". Dionysius Thrax in his The Art of Grammar refers to it as orthḗ or eutheîa \"straight\", in contrast to the oblique or \"bent\" cases.",
+    "== Characteristics ==",
+    "|  | This section needs more citations. Please help improve this section by adding citations to reliable sources. Unsourced material may be challenged and removed. (July 2019) (Learn how and when to remove this message)",
+    "The reference form (more technically, the least marked) of certain parts of speech is normally in the nominative case, but that is often not a complete specification of the reference form, as the number and the gender may need to be specified. Thus, the reference or least marked form of an adjective might be the nominative masculine singular.",
+    "The parts of speech that are often declined and therefore may have a nominative case are nouns, adjectives, pronouns and (less frequently) numerals and participles. The nominative case often indicates the subject of a verb but sometimes does not indicate any particular relationship with the other parts of a sentence. In some languages, the nominative case is unmarked, and it may then be said to be marked by a null morpheme. Moreover, in most languages with a nominative case, the nominative form is the lemma; that is, it is the reference form used to cite a word, to list it as a dictionary entry etc.",
+    "Nominative cases are found in Albanian, Arabic, Estonian, Sanskrit, Slovak, Ukrainian, Hungarian, Lithuanian, Georgian, German, Latin, Greek, Icelandic, Old English, Old French, Polish, Serbian, Czech, Romanian, Russian and Pashto, among other languages. English still retains some nominative pronouns, which are contrasted with the accusative (comparable to the oblique or disjunctive in some other languages): I (having the accusative me), we (having the accusative us), he (having the accusative him), she (having the accusative her), they (having the accusative them) and who (having the accusative whom). A usage that is archaic in most current English dialects is the singular second-person pronoun thou (accusative thee). A special case is the word you: originally, ye was its nominative form and you the accusative, but over time, you has come to be used for the nominative as well.",
+    "The term \"nominative case\" is most properly used in the discussion of nominative–accusative languages, such as Latin, Greek and most modern Western European languages.",
+    "In active–stative languages, there is a case, sometimes called nominative, that is the most marked case and is used for the subject of a transitive verb or a voluntary subject of an intransitive verb but not for an involuntary subject of an intransitive verb. Since such languages are a relatively new field of study, there is no standard name for this case.",
+    "== Subjective case ==",
+    "English is now often described as having a subjective case, instead of a nominative, to draw attention to the differences between the \"standard\" generic nominative and the way that it is used in English. The term objective case is then used for the oblique case, which covers the roles of accusative, dative and objects of a preposition. The genitive case is then usually called the possessive form, rather than a noun case per se. English is then said to have two cases: the subjective and the objective.",
+    "== Examples ==",
+    "== Subject ==",
+    "The nominative case marks the subject of a verb. When the verb is active, the nominative is the person or thing doing the action (agent); when the verb is passive, the nominative is the person or thing receiving the action.",
+    "The boy saw her.",
+    "She was seen by the boy.",
+    "== Predicate noun or adjective ==",
+    "In copular sentences, the nominative is used for both subject and predicate.",
+    "Socrates was a wise man.",
+    "Socrates was wise.",
+    "== References ==",
+    "↑ nominativus. Charlton T. Lewis and Charles Short. A Latin Dictionary on Perseus Project.",
+    "↑ ὀνομαστικός. Liddell, Henry George; Scott, Robert; A Greek–English Lexicon at the Perseus Project",
+    "↑ ὀνομάζω",
+    "↑ ὄνομα",
+    "↑ Dionysius Thrax. τέχνη γραμματική (Art of Grammar), section ιβ´ (#12): περὶ ὀνόματος (On the noun). Bibliotheca Augustana.",
+    "↑ \"Personal pronoun\". Oxford Dictionaries. Oxford University Press. Archived from the original on June 30, 2013. Retrieved 2016-01-29.",
+    "↑ \"Grammar Handbook « Writers Workshop: Writer Resources « The Center for Writing Studies, Illinois\". www.cws.illinois.edu. Retrieved 2015-09-23.",
+    "↑ Shrives, Craig. \"What Is the Subjective Case? (grammar lesson)\". www.grammar-monster.com. Retrieved 2015-09-23.",
+    "↑ \"What Is the Subjective (or Nominative) Case?\". Archived from the original on 2015-09-23. Retrieved 2015-09-23.",
+    "↑ \"Subjective and Objective Case @ The Internet Grammar of English\". www.ucl.ac.uk. Retrieved 2015-09-23.",
+    "| v t e Grammatical cases | v t e Grammatical cases",
+    "| List of cases Declension Morphosyntactic alignment | List of cases Declension Morphosyntactic alignment",
+    "| Cases | ",
+    "| Morphosyntactic alignment | Absolutive Accusative Direct Ergative Intransitive Nominative Oblique Partitive Pegative",
+    "| Location, time, direction | Ablative Adessive Allative Antessive Apudessive Approximative Delative Distributive -temporal Egressive Elative Illative Inelative Inessive Intrative Lative Limitative Locative -qualitative Medial Perlative Pertingent Postelative Postessive Prolative Subessive Sublative Superessive Superlative Temporal Terminative",
+    "| Possession, companion, instrument | Abessive Caritive Comitative Dative Genitive Instrumental -comitative Ornative Possessed Possessive Privative Sociative",
+    "| State, manner | Adverbial Comparative Equative Essive -formal -modal Exessive Instructive Modal Multiplicative Orientative Semblative Translative",
+    "| Cause, purpose | Aversive Benefactive Causal -final Final",
+    "| Other | Postpositional/Prepositional Vocative",
+    "\u0004",
+    "| Declensions | Classical Arabic Czech Archaic Dutch English Middle English Old English Finnish Georgian German Old High German Gothic Hindi Hungarian Irish Latin Latvian Lithuanian Russian Serbo-Croatian Slovak",
+    "| Authority control databases | Authority control databases",
+    "| International | GND",
+    "| National | nominativ</span>\"}]]}'>Czech Republic",
+    "Retrieved from \"https://en.wikipedia.org/w/index.php?title=Nominative_case&oldid=1371614081\"",
+    "<div"
+   ],
+   "Accusative_case": [
+    "The accusative case is used for the direct object in a sentence. The masculine forms for German articles, e.g., \"the\", \"a/an\", \"my\", etc., change in the accusative case: they always end in -en. The feminine, neutral and plural forms do not change.",
+    "|  | Masculine | Feminine | Neuter | Plural",
+    "| Definite article (the) | den | die | das | die",
+    "| Indefinite article (a/an) | einen | eine | ein | ",
+    "For example, Hund (dog) is a masculine (der) word, so the article changes when used in the accusative case:",
+    "Ich habe einen Hund. (lit., I have a dog.) In the sentence, \"a dog\" is in the accusative case as it is the second idea (the object) of the sentence.",
+    "Some German pronouns also change in the accusative case.",
+    "The accusative case is also used after particular German prepositions. These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used, and an, auf, hinter, in, neben, über, unter, vor, zwischen which can govern either the accusative or the dative. The latter prepositions take the accusative when motion or action is specified (being done into/onto the space), but take the dative when location is specified (being done in/on that space). These prepositions are also used in conjunction with certain verbs, in which case it is the verb in question which governs whether the accusative or dative should be used.",
+    "Adjective endings also change in the accusative case. Another factor that determines the endings of adjectives is whether the adjective is being used after a definite article (the), after an indefinite article (a/an) or without any article before the adjective (many green apples).",
+    "|  | Masculine | Feminine | Neuter | Plural",
+    "| Definite article | -en | -e | -e | -en",
+    "| Indefinite article | -es",
+    "| No article | -e",
+    "In German, the accusative case is also used for some adverbial expressions, mostly temporal ones, as in Diesen Abend bleibe ich daheim (This evening I'm staying at home), where diesen Abend is marked as accusative, although not a direct object."
+   ],
+   "Grammatical_case": [
+    "In German, grammatical case is largely preserved in the articles and adjectives, but nouns have lost many of their original endings. Below is an example of case inflection in German using the masculine definite article and one of the German words for \"sailor\".",
+    "der Seemann (nominative) \"the sailor\" [as a subject] (e.g. Der Seemann steht da – the sailor is standing there)",
+    "des Seemann(e)s (genitive) \"the sailor's\" or \"[of] the sailor\" (e.g. Der Name des Seemannes ist Otto – the name of the sailor is Otto)",
+    "dem Seemann(e) (dative) \"[to/for] the sailor\" [as an indirect object] (e.g. Ich gab dem Seemann ein Geschenk – I gave a present to the sailor)",
+    "den Seemann (accusative) \"the sailor\" [as a direct object] (e.g. Ich sah den Seemann – I saw the sailor)",
+    "An example with the feminine definite article with the German word for \"woman\".",
+    "die Frau (nominative) \"the woman\" [as a subject] (e.g. Die Frau isst - the woman is eating)",
+    "der Frau (genitive) \"the woman's\" or \"[of] the woman\" (e.g. Die Katze der Frau ist weiß - the cat of the woman is white)",
+    "der Frau (dative) \"[to/for] the woman\" [as an indirect object] (e.g. Ich gab der Frau ein Geschenk - I gave a present to the woman)",
+    "die Frau (accusative) \"the woman\" [as a direct object] (e.g. Ich sah die Frau - I saw the woman)",
+    "An example with the neuter definite article with the German word for \"book\".",
+    "das Buch (nominative) \"the book\" [as a subject] (e.g. Das Buch ist gut - the book is good)",
+    "des Buch(e)s (genitive) \"the book's\" or \"[of] the book\" (e.g. Die Seiten des Buchs sind grün - the pages of the book are green)",
+    "dem Buch(e) (dative) \"[to/for] the book\" [as an indirect object] (e.g. Ich gab dem Buch einen Titel - I gave the book a title)",
+    "das Buch (accusative) \"the book\" [as a direct object] (e.g. Ich sah das Buch - I saw the book)",
+    "Proper names for cities have two genitive nouns:",
+    "der Hauptbahnhof Berlins (primary genitive) \"the main train station of Berlin\"",
+    "der Berliner Hauptbahnhof (secondary genitive) \"Berlin's main train station\""
+   ],
+   "German_declension": [
+    "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc. Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French). As a result, German can take a much more fluid approach to word order without the meaning being obscured. In English, a simple sentence must be written in strict word order (ex. A man eats an apple). This sentence cannot be expressed in any other word order than how it is written here without changing the meaning. A translation of the same sentence from German to English would appear rather different (ex. Ein Mann isst einen Apfel (a man)-subject eats (an apple)-direct object) and can be expressed with a variety of word order (ex. Einen Apfel isst ein Mann (an apple)-direct object is eaten by (a man)-subject) with little or no change in meaning.",
+    "These may be used in place of personal pronouns to provide emphasis, as in the sentence \"Den sehe ich\" (\"I see that\"). Also note the word ordering: den corresponds to \"that\", and ich corresponds to \"I\". Placing the object at the beginning of the sentence places emphasis on it. English, as a generally non-declined language, does not normally show similar behavior, although it is sometimes possible to place the object at the front of a sentence for similar emphasis, as in: \"Him I see, but I don't see John\"."
+   ],
+   "German_pronouns": [
+    "|  | Singular | Singular | Singular | Singular | Singular | Plural | Plural | Plural | Formal (singular and plural)",
+    "| Case | First Person | Second Person | Third Person | Third Person | Third Person | First Person | Second Person | Third Person | Second Person",
+    "| (English nominative) | I | you (thou) | he | it (null) | she | we | you (ye) | they | you",
+    "| Nominative (subject) | ich | du | er | es | sie | wir | ihr | sie | Sie",
+    "| Accusative (direct object) | mich | dich | ihn | uns | euch",
+    "| Dative (indirect object) | mir | dir | ihm | ihm | ihr | ihnen | Ihnen",
+    "| Genitive | meiner (mein) | deiner (dein) | seiner (sein) | seiner (sein) | ihrer | unser | euer | ihrer | Ihrer",
+    "The verbs following the formal form of \"you\"—\"Sie\"—are conjugated identically as in the third-person plurals. For example, \"Sie sprechen Deutsch.\" This means either \"You speak German\" or \"They speak German\", and it is completely up to the context to determine which one it is. \"Sie spricht Deutsch.\" is third person female; this is shown by the change of \"en\" to \"t\" in the action (i.e., \"sprechen\" vs. \"spricht\"), not context.",
+    "\"Wann ist dein Geburtstag?\" – \"Er ist morgen.\" (When is your birthday? – It is tomorrow. Overliterally: He is tomorrow.)",
+    "\"Ich rufe den Hund\" – \"Ich rufe ihn.\" (I am calling the dog – I am calling it. Overliterally: I am calling him.)",
+    "The first of these is an example of gender-based pronoun usage that may not be intuitive to an English speaker because in English an inanimate object is almost always referenced by the pronoun \"it.\" In German, nouns always have a relevant gender to consider. In the above examples, both birthday and dog are masculine, so \"it\" becomes \"er\" in the nominative case and \"ihn\" in accusative.",
+    "Genitive personal pronouns (not to be confused with other instances of the genitive case such as \"des\"—see below) are sometimes explained as indicating possession; however, this is incorrect and redundant, as the definition of a possessive pronoun (mein) is already to indicate possession. For example, my book translates to \"mein Buch\", or \"das Buch von mir\" (the latter an alternate formulation translated literally as the book from/of me), and never \"das Buch meiner\".",
+    "The genitive personal pronouns in the table above seldom find use in modern German and are nearly always made obsolete by modern formulations. There is a well-known German saying \"Der Dativ ist dem Genitiv sein Tod\" (The dative case is the death of the genitive case), referring to the frequent colloquial replacement of traditionally genitive formulations with dative formulations (e.g. \"statt mir\" instead of \"statt meiner\"). Genitive personal pronouns may be used for the genitive object (\"gedenke meiner\": commemorate me). Archaically, the pronoun form without -er can be used, e.g. Vergissmeinnicht (instead of: \"vergiss meiner nicht\" or—vergessen takes the accusative as well—\"vergiss mich nicht\" in more modern form). Another use is after prepositions requiring the genitive case, e.g. \"seitens meiner\" (\"on my part\", more typically \"meinerseits\")."
+   ]
+  },
+  "pron": {
+   "nom": {
+    "celulas": [
+     "ich",
+     "du -e2",
+     "er",
+     "sie -se2",
+     "es",
+     "wir",
+     "ihr",
+     "sie -se2",
+     "Sie Ihr3"
+    ],
+    "trecho": "| nominative | ich | du -e2 | er | sie -se2 | es | wir | ihr | sie -se2 | Sie Ihr3"
+   },
+   "gen": {
+    "celulas": [
+     "meiner mein3",
+     "deiner dein3",
+     "seiner sein3",
+     "ihrer",
+     "seiner sein3",
+     "unser",
+     "euer",
+     "ihrer",
+     "Ihrer Euer3"
+    ],
+    "trecho": "| genitive | meiner mein3 | deiner dein3 | seiner sein3 | ihrer | seiner sein3 | unser | euer | ihrer | Ihrer Euer3"
+   },
+   "dat": {
+    "celulas": [
+     "mir",
+     "dir",
+     "ihm",
+     "ihr",
+     "ihm",
+     "uns",
+     "euch",
+     "ihnen",
+     "Ihnen Euch3"
+    ],
+    "trecho": "| dative | mir | dir | ihm | ihr | ihm | uns | euch | ihnen | Ihnen Euch3"
+   },
+   "acc": {
+    "celulas": [
+     "mich",
+     "dich",
+     "ihn",
+     "sie -se2",
+     "es",
+     "uns",
+     "euch",
+     "sie -se2",
+     "Sie Euch3"
+    ],
+    "trecho": "| accusative | mich | dich | ihn | sie -se2 | es | uns | euch | sie -se2 | Sie Euch3"
+   },
+   "url": "https://en.wiktionary.org/wiki/ich",
+   "fonte": "Wiktionary (en): ich, tabela 'German personal pronouns'"
+  }
+ },
  "notas": {
   "alf_26_4": {
    "valor": "The modern German alphabet consists of the twenty-six letters of the ISO basic Latin alphabet plus four special letters.",
@@ -2879,6 +3437,141 @@
    "valor": "In addition, some prepositions combine with some of the articles (e.g. In dem ---> Im).",
    "trecho": "Owing to the gender and case distinctions, the articles have more possible forms. In addition, some prepositions combine with some of the articles (e.g. In dem ---> Im).",
    "url": "https://en.wikipedia.org/wiki/German_grammar"
+  },
+  "cs_nom_sujeito": {
+   "valor": "The nominative case marks the subject of a verb.",
+   "trecho": "The nominative case marks the subject of a verb. When the verb is active, the nominative is the person or thing doing the action (agent); when the verb is passive, the nominative is the person or thing receiving the action.",
+   "url": "https://en.wikipedia.org/wiki/Nominative_case"
+  },
+  "cs_nom_agente": {
+   "valor": "When the verb is active, the nominative is the person or thing doing the action (agent); when the verb is passive, the nominative is the person or thing receiving the action.",
+   "trecho": "The nominative case marks the subject of a verb. When the verb is active, the nominative is the person or thing doing the action (agent); when the verb is passive, the nominative is the person or thing receiving the action.",
+   "url": "https://en.wikipedia.org/wiki/Nominative_case"
+  },
+  "cs_nom_copula": {
+   "valor": "In copular sentences, the nominative is used for both subject and predicate.",
+   "trecho": "In copular sentences, the nominative is used for both subject and predicate.",
+   "url": "https://en.wikipedia.org/wiki/Nominative_case"
+  },
+  "cs_nom_dicionario": {
+   "valor": "Generally, the noun \"that is doing something\" is in the nominative, and the nominative is often the form listed in dictionaries.",
+   "trecho": "In grammar, the nominative case (abbreviated nom), subjective case, straight case, or upright case is one of the grammatical cases of a noun or other part of speech, which generally marks the subject of a verb, or (in Latin and formal variants of English) a predicative nominal or adjective, as opposed to its object, or other verb arguments. Generally, the noun \"that is doing something\" is in the nominative, and the nominative is often the form listed in dictionaries.",
+   "url": "https://en.wikipedia.org/wiki/Nominative_case"
+  },
+  "cs_acc_objeto": {
+   "valor": "The accusative case is used for the direct object in a sentence.",
+   "trecho": "The accusative case is used for the direct object in a sentence. The masculine forms for German articles, e.g., \"the\", \"a/an\", \"my\", etc., change in the accusative case: they always end in -en. The feminine, neutral and plural forms do not change.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_en": {
+   "valor": "The masculine forms for German articles, e.g., \"the\", \"a/an\", \"my\", etc., change in the accusative case: they always end in -en.",
+   "trecho": "The accusative case is used for the direct object in a sentence. The masculine forms for German articles, e.g., \"the\", \"a/an\", \"my\", etc., change in the accusative case: they always end in -en. The feminine, neutral and plural forms do not change.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_nao_muda": {
+   "valor": "The feminine, neutral and plural forms do not change.",
+   "trecho": "The accusative case is used for the direct object in a sentence. The masculine forms for German articles, e.g., \"the\", \"a/an\", \"my\", etc., change in the accusative case: they always end in -en. The feminine, neutral and plural forms do not change.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_hund": {
+   "valor": "For example, Hund (dog) is a masculine (der) word, so the article changes when used in the accusative case:",
+   "trecho": "For example, Hund (dog) is a masculine (der) word, so the article changes when used in the accusative case:",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_hund2": {
+   "valor": "Ich habe einen Hund. (lit., I have a dog.) In the sentence, \"a dog\" is in the accusative case as it is the second idea (the object) of the sentence.",
+   "trecho": "Ich habe einen Hund. (lit., I have a dog.) In the sentence, \"a dog\" is in the accusative case as it is the second idea (the object) of the sentence.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_pron": {
+   "valor": "Some German pronouns also change in the accusative case.",
+   "trecho": "Some German pronouns also change in the accusative case.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_prep": {
+   "valor": "The accusative case is also used after particular German prepositions.",
+   "trecho": "The accusative case is also used after particular German prepositions. These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used, and an, auf, hinter, in, neben, über, unter, vor, zwischen which can govern either the accusative or the dative. The latter prepositions take the accusative when motion or action is specified (being done into/onto the space), but take the dative when location is specified (being done in/on that space). These prepositions are also used in conjunction with certain verbs, in which case it is the verb in question which governs whethe",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_prep_lista": {
+   "valor": "These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used, and an, auf, hinter, in, neben, über, unter, vor, zwischen which can govern either the accusative or the dative.",
+   "trecho": "The accusative case is also used after particular German prepositions. These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used, and an, auf, hinter, in, neben, über, unter, vor, zwischen which can govern either the accusative or the dative. The latter prepositions take the accusative when motion or action is specified (being done into/onto the space), but take the dative when location is specified (being done in/on that space). These prepositions are also used in conjunction with certain verbs, in which case it is the verb in question which governs whethe",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_acc_tempo": {
+   "valor": "In German, the accusative case is also used for some adverbial expressions, mostly temporal ones, as in Diesen Abend bleibe ich daheim (This evening I'm staying at home), where diesen Abend is marked as accusative, although not a direct object.",
+   "trecho": "In German, the accusative case is also used for some adverbial expressions, mostly temporal ones, as in Diesen Abend bleibe ich daheim (This evening I'm staying at home), where diesen Abend is marked as accusative, although not a direct object.",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
+  },
+  "cs_de_artigos": {
+   "valor": "In German, grammatical case is largely preserved in the articles and adjectives, but nouns have lost many of their original endings.",
+   "trecho": "In German, grammatical case is largely preserved in the articles and adjectives, but nouns have lost many of their original endings. Below is an example of case inflection in German using the masculine definite article and one of the German words for \"sailor\".",
+   "url": "https://en.wikipedia.org/wiki/Grammatical_case"
+  },
+  "cs_ordem": {
+   "valor": "Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French).",
+   "trecho": "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc. Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French). As a result, German can take a much more fluid approach to word order without the meaning being obscured. In English, a s",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_ordem_livre": {
+   "valor": "As a result, German can take a much more fluid approach to word order without the meaning being obscured.",
+   "trecho": "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc. Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French). As a result, German can take a much more fluid approach to word order without the meaning being obscured. In English, a s",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_apfel": {
+   "valor": "(ex. Ein Mann isst einen Apfel (a man)-subject eats (an apple)-direct object) and can be expressed with a variety of word order (ex. Einen Apfel isst ein Mann (an apple)-direct object is eaten by (a man)-subject) with little or no change in meaning.",
+   "trecho": "German declension is the paradigm that German uses to define all the ways articles, adjectives and sometimes nouns can change their form to reflect their role in the sentence: subject, object, etc. Declension allows speakers to mark a difference between subjects, direct objects, indirect objects and possessives by changing the form of the word—and/or its associated article—instead of indicating this meaning through word order or prepositions (e.g. English, Spanish, French). As a result, German can take a much more fluid approach to word order without the meaning being obscured. In English, a s",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_pron_hund": {
+   "valor": "\"Ich rufe den Hund\" – \"Ich rufe ihn.\" (I am calling the dog – I am calling it. Overliterally: I am calling him.)",
+   "trecho": "\"Ich rufe den Hund\" – \"Ich rufe ihn.\" (I am calling the dog – I am calling it. Overliterally: I am calling him.)",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_pron_genero": {
+   "valor": "In the above examples, both birthday and dog are masculine, so \"it\" becomes \"er\" in the nominative case and \"ihn\" in accusative.",
+   "trecho": "The first of these is an example of gender-based pronoun usage that may not be intuitive to an English speaker because in English an inanimate object is almost always referenced by the pronoun \"it.\" In German, nouns always have a relevant gender to consider. In the above examples, both birthday and dog are masculine, so \"it\" becomes \"er\" in the nominative case and \"ihn\" in accusative.",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "cs_den_sehe": {
+   "valor": "These may be used in place of personal pronouns to provide emphasis, as in the sentence \"Den sehe ich\" (\"I see that\").",
+   "trecho": "These may be used in place of personal pronouns to provide emphasis, as in the sentence \"Den sehe ich\" (\"I see that\"). Also note the word ordering: den corresponds to \"that\", and ich corresponds to \"I\". Placing the object at the beginning of the sentence places emphasis on it. English, as a generally non-declined language, does not normally show similar behavior, although it is sometimes possible to place the object at the front of a sentence for similar emphasis, as in: \"Him I see, but I don't see John\".",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_objeto_frente": {
+   "valor": "Placing the object at the beginning of the sentence places emphasis on it.",
+   "trecho": "These may be used in place of personal pronouns to provide emphasis, as in the sentence \"Den sehe ich\" (\"I see that\"). Also note the word ordering: den corresponds to \"that\", and ich corresponds to \"I\". Placing the object at the beginning of the sentence places emphasis on it. English, as a generally non-declined language, does not normally show similar behavior, although it is sometimes possible to place the object at the front of a sentence for similar emphasis, as in: \"Him I see, but I don't see John\".",
+   "url": "https://en.wikipedia.org/wiki/German_declension"
+  },
+  "cs_nn_fem": {
+   "valor": "I: Feminine nouns usually have the same form in all four cases.",
+   "trecho": "I: Feminine nouns usually have the same form in all four cases.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_nn_s": {
+   "valor": "II: Personal names, all neuter and most masculine nouns have genitive case -(e)s endings: normally -es if one syllable long, -s if more. Traditionally the nouns in this group also add -e in the dative case, but this is now often ignored.",
+   "trecho": "II: Personal names, all neuter and most masculine nouns have genitive case -(e)s endings: normally -es if one syllable long, -s if more. Traditionally the nouns in this group also add -e in the dative case, but this is now often ignored.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_nn_n": {
+   "valor": "III: Masculine n-nouns take -(e)n for genitive, dative and accusative: this is used for masculine nouns ending with -e denoting people and animals, masculine nouns ending with -and, -ant, -ent, -ist (mostly denoting people), and a few others (mostly animate nouns).",
+   "trecho": "III: Masculine n-nouns take -(e)n for genitive, dative and accusative: this is used for masculine nouns ending with -e denoting people and animals, masculine nouns ending with -and, -ant, -ent, -ist (mostly denoting people), and a few others (mostly animate nouns).",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_nn_ns": {
+   "valor": "IV: A few masculine nouns take -(e)n for accusative and dative, and -(e)ns for genitive.",
+   "trecho": "IV: A few masculine nouns take -(e)n for accusative and dative, and -(e)ns for genitive.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_nn_pl": {
+   "valor": "I: In the dative case, all nouns which do not already have an -n or -s ending add -n.",
+   "trecho": "I: In the dative case, all nouns which do not already have an -n or -s ending add -n.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cs_nn_def": {
+   "valor": "A masculine or neuter noun with genitive singular and nominative plural ending in -(e)n is called an n-noun or weak noun (German: schwaches Substantiv).",
+   "trecho": "A masculine or neuter noun with genitive singular and nominative plural ending in -(e)n is called an n-noun or weak noun (German: schwaches Substantiv). Sometimes these terms are extended to feminine nouns with genitive singular and nominative plural -en.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
   }
  },
  "palavras": {
@@ -5264,6 +5957,72 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Brief": {
+   "url": "https://en.wiktionary.org/wiki/Brief",
+   "fonte": "Wiktionary (en): Brief",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbʁiːf/"
+     ],
+     "trecho": "IPA(key): /ˈbʁiːf/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German brief, from Old High German briaf, which is borrowed from Latin breve, a neuter form of brevis (“short”). Cognates include Middle Dutch brief, Dutch brief, Old Norse bréf, Old Saxon brēf (all of them borrowed from Latin)[1][2] and English brief."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Brief m (strong, genitive Briefes or Briefs, plural Briefe, diminutive Briefchen n or Brieflein n or Brieferl n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Briefes",
+      "Briefs"
+     ],
+     "plural": [
+      "Briefe"
+     ],
+     "defs": [
+      "letter (written message)",
+      "^",
+      "^ brief; in: J. de Vries & F. de Tollenaere, \"Etymologisch Woordenboek\", Uitgeverij Het Spectrum, Utrecht, 1986 (14de druk)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Brief",
+       "pl": "Briefe",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Briefes, Briefs",
+       "pl": "Briefe",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Brief, Briefe1",
+       "pl": "Briefen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Brief",
+       "pl": "Briefe",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -10464,6 +11223,70 @@
     }
    ]
   },
+  "Geschenk": {
+   "url": "https://en.wiktionary.org/wiki/Geschenk",
+   "fonte": "Wiktionary (en): Geschenk",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈʃɛŋk/"
+     ],
+     "trecho": "IPA(key): /ɡəˈʃɛŋk/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German geschenke, equivalent to ge- +‎ schenken."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Geschenk n (strong, genitive Geschenkes or Geschenks, plural Geschenke)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Geschenkes",
+      "Geschenks"
+     ],
+     "plural": [
+      "Geschenke"
+     ],
+     "defs": [
+      "present, gift"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Geschenk",
+       "pl": "Geschenke",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Geschenkes, Geschenks",
+       "pl": "Geschenke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Geschenk, Geschenke1",
+       "pl": "Geschenken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Geschenk",
+       "pl": "Geschenke",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Geschichte": {
    "url": "https://en.wiktionary.org/wiki/Geschichte",
    "fonte": "Wiktionary (en): Geschichte",
@@ -11891,6 +12714,70 @@
      "decl_notas": {
       "1": "Now rare, see notes.",
       "2": "Archaic in writing, still common in speech."
+     }
+    }
+   ]
+  },
+  "Handy": {
+   "url": "https://en.wiktionary.org/wiki/Handy",
+   "fonte": "Wiktionary (en): Handy",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɛndi/"
+     ],
+     "trecho": "IPA(key): /ˈhɛndi/"
+    }
+   ],
+   "etimologia": [
+    "Some sources claim the existence of an early English preform. Perhaps from English handie-talkie, apparently used as a Motorola product name based on walkie-talkie. Or perhaps derived from English handheld transceiver, coined by CB radio users, later informally applied to the first mobile phones, an"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Handy n (strong, genitive Handys, plural Handys or (now nonstandard) Handies)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Handys"
+     ],
+     "plural": [
+      "Handys"
+     ],
+     "defs": [
+      "(mobile telephony) mobile phone, mobile, cell phone, phone (portable, wireless telephone)",
+      "^ Elizabeth M Christopher, International Management: Explorations Across Cultures, Kogan Page Publishers, 2012, p. 272."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Handy",
+       "pl": "Handys, Handies1",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Handys",
+       "pl": "Handys, Handies1",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Handy",
+       "pl": "Handys, Handies1",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Handy",
+       "pl": "Handys, Handies1",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Proscribed."
      }
     }
    ]
@@ -14574,6 +15461,70 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Kollege": {
+   "url": "https://en.wiktionary.org/wiki/Kollege",
+   "fonte": "Wiktionary (en): Kollege",
+   "pronuncia": [
+    {
+     "valores": [
+      "/kɔˈleːɡə/",
+      "[kɔ-]",
+      "[ko-]"
+     ],
+     "trecho": "IPA(key): /kɔˈleːɡə/, [kɔ-], [ko-]"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from Latin collēga."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kollege m (weak, genitive Kollegen, plural Kollegen, feminine Kollegin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Kollegen"
+     ],
+     "plural": [
+      "Kollegen"
+     ],
+     "defs": [
+      "colleague, coworker, workmate, fellow worker or member",
+      "(colloquial) buddy, mate, homie (usually male, sense is rare in the feminine form)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kollege",
+       "pl": "Kollegen",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Kollegen",
+       "pl": "Kollegen",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Kollegen",
+       "pl": "Kollegen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Kollegen",
+       "pl": "Kollegen",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -22853,6 +23804,76 @@
     }
    ]
   },
+  "Schüssel": {
+   "url": "https://en.wiktionary.org/wiki/Schüssel",
+   "fonte": "Wiktionary (en): Schüssel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃʏsəl/"
+     ],
+     "trecho": "IPA(key): /ˈʃʏsəl/ (prescriptive standard)"
+    },
+    {
+     "valores": [
+      "/ˈʃʏsl̩/"
+     ],
+     "trecho": "IPA(key): /ˈʃʏsl̩/ (most common)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German schüȥȥel, from Old High German scuȥȥila, from Proto-West Germanic *skutilu (“small bowl, dish”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Schüssel f (genitive Schüssel, plural Schüsseln, diminutive Schüsselchen n or Schüsselein n or Schüsserl n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Schüssel"
+     ],
+     "plural": [
+      "Schüsseln"
+     ],
+     "defs": [
+      "bowl, platter",
+      "basin",
+      "(colloquial, derogatory) car",
+      "(colloquial, telecommunications) (satellite) dish"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Schüssel",
+       "pl": "Schüsseln",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Schüssel",
+       "pl": "Schüsseln",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Schüssel",
+       "pl": "Schüsseln",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Schüssel",
+       "pl": "Schüsseln",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "See": {
    "url": "https://en.wiktionary.org/wiki/See",
    "fonte": "Wiktionary (en): See",
@@ -22991,6 +24012,241 @@
       "a municipality of Tyrol, Austria"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Seemann": {
+   "url": "https://en.wiktionary.org/wiki/Seemann",
+   "fonte": "Wiktionary (en): Seemann",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzeːman/"
+     ],
+     "trecho": "IPA(key): /ˈzeːman/"
+    }
+   ],
+   "etimologia": [
+    "See (“sea”) +‎ Mann (“man”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Seemann m (strong, genitive Seemanns or Seemannes, plural Seeleute or Seemänner, feminine (rare) Seefrau or (very rare) Seemännin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Seemanns",
+      "Seemannes"
+     ],
+     "plural": [
+      "Seeleute",
+      "Seemänner"
+     ],
+     "defs": [
+      "sailor (worker on a ship)",
+      "seaman"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Seemann",
+       "pl": "Seeleute, Seemänner",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Seemanns, Seemannes",
+       "pl": "Seeleute, Seemänner",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Seemann, Seemanne1",
+       "pl": "Seeleuten, Seemännern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Seemann",
+       "pl": "Seeleute, Seemänner",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Seite": {
+   "url": "https://en.wiktionary.org/wiki/Seite",
+   "fonte": "Wiktionary (en): Seite",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzaɪ̯tə/"
+     ],
+     "trecho": "IPA(key): /ˈzaɪ̯tə/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsaɪ̯tɛ/",
+      "[saɛ̯-]"
+     ],
+     "trecho": "IPA(key): /ˈsaɪ̯tɛ/, [saɛ̯-] (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sîte, from Old High German sīta, from Proto-Germanic *sīdǭ. Cognate with Dutch zijde, Low German Siede, English side, Swedish sida."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Seite f (genitive Seite, plural Seiten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Seite"
+     ],
+     "plural": [
+      "Seiten"
+     ],
+     "defs": [
+      "(geometry, and in general) side (a bounding straight edge of a two-dimensional shape)",
+      "(geometry) face, side, surface of any three-dimensional object",
+      "page (single leaf of any manuscript or book)",
+      "side (one of the two surfaces of a sheet of paper)",
+      "one side or half of something or someone",
+      "(figuratively) a certain aspect of a concept",
+      "(figuratively) side, faction or group of competitors in a war, game, conflict or any other competitive situation in opposite to their opponents",
+      "face of a coin or die",
+      "(computing) website"
+     ],
+     "exemplos": [
+      [
+       "Ein Dreieck hat drei Seiten.",
+       "A triangle has three sides."
+      ],
+      [
+       "Ein Würfel hat sechs identische Seiten.",
+       "A cube has six identical sides."
+      ],
+      [
+       "Du kannst auf beide Seiten des Blattes schreiben.",
+       "You can write on both sides of the paper."
+      ],
+      [
+       "Auf der rechten Seite findest du nützliche Info. Die andere Seite ist nutzlos.",
+       "On the right side you will find useful information. The other side is useless."
+      ],
+      [
+       "Beide Seiten sind unleserlich.",
+       "Both sides are illegible."
+      ],
+      [
+       "Die eine Seite des Gebäudes brannte.",
+       "One side of the building was aflame."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Seite",
+       "pl": "Seiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Seite",
+       "pl": "Seiten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Seite",
+       "pl": "Seiten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Seite",
+       "pl": "Seiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Semmel": {
+   "url": "https://en.wiktionary.org/wiki/Semmel",
+   "fonte": "Wiktionary (en): Semmel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɛml̩/",
+      "/ˈzɛməl/"
+     ],
+     "trecho": "IPA(key): /ˈzɛml̩/, /ˈzɛməl/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsɛml̩/"
+     ],
+     "trecho": "IPA(key): /ˈsɛml̩/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sëmele, Old High German sëmala, from Proto-West Germanic *similā (“wheat flour”). Compare Yiddish זעמל (zeml)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Semmel f (genitive Semmel, plural Semmeln, diminutive Semmelchen n or Semmerl n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Semmel"
+     ],
+     "plural": [
+      "Semmeln"
+     ],
+     "defs": [
+      "(regional, chiefly Bavaria and Austria) bread roll"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Semmel",
+       "pl": "Semmeln",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Semmel",
+       "pl": "Semmeln",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Semmel",
+       "pl": "Semmeln",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Semmel",
+       "pl": "Semmeln",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -24995,6 +26251,68 @@
     }
    ]
   },
+  "Taschendieb": {
+   "url": "https://en.wiktionary.org/wiki/Taschendieb",
+   "fonte": "Wiktionary (en): Taschendieb",
+   "pronuncia": [],
+   "etimologia": [
+    "From Tasche (“bag, pocket”) +‎ Dieb (“thief”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Taschendieb m (strong, genitive Taschendiebes or Taschendiebs, plural Taschendiebe, feminine Taschendiebin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Taschendiebes",
+      "Taschendiebs"
+     ],
+     "plural": [
+      "Taschendiebe"
+     ],
+     "defs": [
+      "pickpocket"
+     ],
+     "exemplos": [
+      [
+       "Die Polizei erwischte den Taschendieb auf frischer Tat.",
+       "The police caught the pickpocket in the act."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Taschendieb",
+       "pl": "Taschendiebe",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Taschendiebes, Taschendiebs",
+       "pl": "Taschendiebe",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Taschendieb, Taschendiebe1",
+       "pl": "Taschendieben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Taschendieb",
+       "pl": "Taschendiebe",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Taxi": {
    "url": "https://en.wiktionary.org/wiki/Taxi",
    "fonte": "Wiktionary (en): Taxi",
@@ -25700,6 +27018,68 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Titel": {
+   "url": "https://en.wiktionary.org/wiki/Titel",
+   "fonte": "Wiktionary (en): Titel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtiːtl/",
+      "/ˈtɪtl/"
+     ],
+     "trecho": "IPA(key): /ˈtiːtl/, /ˈtɪtl/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German titel, tittel, from Old High German titul, titulo, found as early as the 8th century, a borrowing from Latin titulus."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Titel m (strong, genitive Titels, plural Titel)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Titels"
+     ],
+     "plural": [
+      "Titel"
+     ],
+     "defs": [
+      "title"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Titel",
+       "pl": "Titel",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Titels",
+       "pl": "Titel",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Titel",
+       "pl": "Titeln",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Titel",
+       "pl": "Titel",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },

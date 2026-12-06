@@ -353,12 +353,164 @@ for w, x in BANCO.items():
         if c.get("art_pl"): conf.append(("%s, %s plural: o dicionário escreve %s; a tabela dá %s" % (w, k, c["art_pl"], ART["tab"]["def"][k][3]), ART["tab"]["def"][k][3] in re.split(r"[,\s]+", c["art_pl"]))); n_art[1] += 1
 ART["cruzNomes"] = {"nomes": n_art[0], "casas": n_art[1]}
 
+# ================= casos: nominativo e acusativo (DG04) =================
+# substantivos que só os temas dos casos usam: ficam FORA de NOM, para não mexer nas medidas do DG02 e do DG03
+N2_PT = [
+ ["Seemann", "Noun", "sailor", "marinheiro"], ["Geschenk", "Noun", "present", "presente"], ["Titel", "Noun", "title", "título"], ["Seite", "Noun", "side", "lado; página"],
+ ["Kollege", "Noun", "colleague", "colega"], ["Taschendieb", "Noun", "pickpocket", "batedor de carteiras"], ["Handy", "Noun", "mobile phone", "celular"],
+ ["Schüssel", "Noun", "bowl", "tigela"], ["Brief", "Noun", "letter", "carta"],
+]
+NOM2 = {}
+for w, cl, en, pt in N2_PT:
+    if w in BANCO: erros.append("N2_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM2[w] = x
+BANCO2 = dict(BANCO); BANCO2.update(NOM2)
+CW = D["casos"]
+def variantes(v):
+    """formas escritas numa casa: "Mann(e)" = Mann e Manne; "Herrn, Herren" = as duas"""
+    r = []
+    for p in re.split(r",\s*|\s+or\s+", v or ""):
+        p = p.strip()
+        if not p: continue
+        m = re.match(r"^(.*)\((\w+)\)(.*)$", p)
+        r += [m.group(1) + m.group(3), m.group(1) + m.group(2) + m.group(3)] if m else [p]
+    return r
+def casa_nome(w, caso, num):
+    x = BANCO2.get(w)
+    return variantes(x["decl"][caso][0 if num == "sg" else 1]) if x and x.get("decl") else []
+# pronomes pessoais: tabela do verbete ich (nove colunas); a primeira forma de cada casa, sem o número da nota
+PRON_COLS = [["ich", "eu"], ["du", "tu, você (informal)"], ["er", "ele"], ["sie", "ela"], ["es", "ele, ela (neutro)"], ["wir", "nós"], ["ihr", "vocês (informal)"], ["sie", "eles, elas"], ["Sie", "o senhor, a senhora (formal)"]]
+PRON = {"cols": PRON_COLS}
+for k in ("nom", "acc", "dat", "gen"):
+    PRON[k] = [re.sub(r"\d+$", "", c.split()[0]) for c in CW["pron"][k]["celulas"]]
+if PRON["nom"] != [c[0] for c in PRON_COLS]: erros.append("pronomes: a linha do nominativo não é a esperada: %s" % PRON["nom"])
+tira = lambda v: re.sub(r"\s*\(.*$", "", v)
+conf.append(("pronomes, nominativo: Wikipedia %s × dicionário %s" % (CW["pron_wp"]["nom"]["formas"], PRON["nom"]), sorted(set(CW["pron_wp"]["nom"]["formas"])) == sorted(set(PRON["nom"]))))
+conf.append(("pronomes, acusativo: as formas da Wikipedia %s estão no dicionário %s" % (CW["pron_wp"]["acc"]["formas"], PRON["acc"]), all(f in PRON["acc"] for f in CW["pron_wp"]["acc"]["formas"])))
+# (8) os exemplos de declinação por extenso da página "German nouns" batem com a tabela do dicionário e com a do artigo
+CASOS_NOMES = []
+for e in CW["nomes"]:
+    num = "pl" if e["pl"] else "sg"; lema = e["nom"][1] if num == "sg" else next((w for w, x in BANCO2.items() if x.get("decl") and e["nom"][1] in variantes(x["decl"]["nom"][1])), None)
+    if lema not in BANCO2: erros.append("German nouns: exemplo com palavra fora do banco: %s" % e["nom"]); continue
+    g = BANCO2[lema]["g"]; linha = {"lema": lema, "num": num}
+    for k in ("nom", "acc", "dat", "gen"):
+        art, forma = e[k]; linha[k] = [art, forma]
+        conf.append(("German nouns × dicionário: %s %s (%s %s de %s): %s" % (art, forma, k, num, lema, casa_nome(lema, k, num)), bool(set(variantes(forma)) & set(casa_nome(lema, k, num)))))
+        conf.append(("German nouns × tabela do artigo: %s %s (%s %s, %s)" % (art, forma, k, num, g), ART["tab"]["def"][k][3 if num == "pl" else "mfn".index(g)] == art))
+    CASOS_NOMES.append(linha)
+# (9) as doze linhas de exemplo da página "Grammatical case"
+EX_PT = {"Der Seemann steht da": "O marinheiro está parado ali.", "Der Name des Seemannes ist Otto": "O nome do marinheiro é Otto.", "Ich gab dem Seemann ein Geschenk": "Eu dei um presente ao marinheiro.", "Ich sah den Seemann": "Eu vi o marinheiro.",
+         "Die Frau isst": "A mulher está comendo.", "Die Katze der Frau ist weiß": "O gato da mulher é branco.", "Ich gab der Frau ein Geschenk": "Eu dei um presente à mulher.", "Ich sah die Frau": "Eu vi a mulher.",
+         "Das Buch ist gut": "O livro é bom.", "Die Seiten des Buchs sind grün": "As páginas do livro são verdes.", "Ich gab dem Buch einen Titel": "Eu dei um título ao livro.", "Ich sah das Buch": "Eu vi o livro."}
+CASOS_EX = []
+for e in CW["exemplos"]:
+    w = e["nome"].replace("(e)", ""); lema = next((x for x in BANCO2 if BANCO2[x].get("decl") and (e["nome"] == x or set(variantes(e["nome"])) & set(casa_nome(x, e["caso"], "sg")))), None) if w not in BANCO2 else w
+    if w in BANCO2 and not (set(variantes(e["nome"])) & set(casa_nome(w, e["caso"], "sg"))): lema = next((x for x in BANCO2 if BANCO2[x].get("decl") and set(variantes(e["nome"])) & set(casa_nome(x, e["caso"], "sg"))), None)
+    if not lema: erros.append("Grammatical case: exemplo com palavra fora do banco: " + e["nome"]); continue
+    if e["frase"] not in EX_PT: erros.append("Grammatical case: frase sem tradução: " + e["frase"]); continue
+    g = BANCO2[lema]["g"]
+    conf.append(("Grammatical case × tabela do artigo: %s %s (%s, %s)" % (e["art"], e["nome"], e["caso"], g), ART["tab"]["def"][e["caso"]]["mfn".index(g)] == e["art"]))
+    conf.append(("Grammatical case × dicionário: %s (%s de %s): %s" % (e["nome"], e["caso"], lema, casa_nome(lema, e["caso"], "sg")), bool(set(variantes(e["nome"])) & set(casa_nome(lema, e["caso"], "sg")))))
+    conf.append(("Grammatical case: a frase traz a forma: " + e["frase"], any((e["art"] + " " + v).lower() in e["frase"].lower() for v in variantes(e["nome"]))))
+    CASOS_EX.append({"art": e["art"], "nome": e["nome"], "lema": lema, "g": g, "caso": e["caso"], "papel": e["papel"], "f": e["frase"], "en": e["frase_en"], "pt": EX_PT[e["frase"]]})
+PAPEL_PT = {"nom": ["sujeito de um verbo conjugado", "Quem ou o quê?"], "acc": ["objeto direto de um verbo transitivo", "Quem ou o quê? (em inglês, whom: a pessoa ou a coisa que recebe a ação)"],
+            "dat": ["objeto indireto de um verbo", "A quem ou a quê?"], "gen": ["possuidor de outro substantivo", "De quem? De quê?"]}
+PAPEIS = {k: {"en": CW["papeis"][k]["indica"], "perguntaEn": CW["papeis"][k]["pergunta"], "pt": PAPEL_PT[k][0], "perguntaPt": PAPEL_PT[k][1]} for k in ("nom", "acc", "dat", "gen")}
+# frases com o papel de cada pedaço marcado: [frase literal da fonte, fonte, [[pedaço, papel]], tradução do site]
+# um terceiro item no pedaço escolhe a coluna do pronome quando a forma serve a mais de uma (conferido: tem de ser uma das possíveis)
+# papel: suj = sujeito (nominativo); pred = predicativo depois de sein (nominativo); obj = objeto direto (acusativo); tempo = expressão de tempo (acusativo)
+# fonte: "wp:<página>" (a frase tem de estar no texto da página) ou "wt:<verbete>" (tem de ser exemplo do verbete)
+FRN_PT = [
+ ["Der Seemann steht da", "wp:Grammatical_case", [["Der Seemann", "suj"]], "O marinheiro está parado ali."],
+ ["Ich sah den Seemann", "wp:Grammatical_case", [["Ich", "suj"], ["den Seemann", "obj"]], "Eu vi o marinheiro."],
+ ["Die Frau isst", "wp:Grammatical_case", [["Die Frau", "suj"]], "A mulher está comendo."],
+ ["Ich sah die Frau", "wp:Grammatical_case", [["Ich", "suj"], ["die Frau", "obj"]], "Eu vi a mulher."],
+ ["Das Buch ist gut", "wp:Grammatical_case", [["Das Buch", "suj"]], "O livro é bom."],
+ ["Ich sah das Buch", "wp:Grammatical_case", [["Ich", "suj"], ["das Buch", "obj"]], "Eu vi o livro."],
+ ["Ich habe einen Hund.", "wp:Accusative_case", [["Ich", "suj"], ["einen Hund", "obj"]], "Eu tenho um cachorro."],
+ ["Ein Mann isst einen Apfel", "wp:German_declension", [["Ein Mann", "suj"], ["einen Apfel", "obj"]], "Um homem come uma maçã."],
+ ["Einen Apfel isst ein Mann", "wp:German_declension", [["Einen Apfel", "obj"], ["ein Mann", "suj"]], "Uma maçã, come-a um homem (o mesmo sentido, com a maçã na frente)."],
+ ["Den sehe ich", "wp:German_declension", [["Den", "obj"], ["ich", "suj"]], "Esse eu vejo."],
+ ["Ich rufe den Hund", "wp:German_pronouns", [["Ich", "suj"], ["den Hund", "obj"]], "Eu chamo o cachorro."],
+ ["Ich rufe ihn.", "wp:German_pronouns", [["Ich", "suj"], ["ihn", "obj"]], "Eu o chamo."],
+ ["Diesen Abend bleibe ich daheim", "wp:Accusative_case", [["Diesen Abend", "tempo"], ["ich", "suj"]], "Esta noite eu fico em casa."],
+ ["Hast du einen Freund?", "wt:Freund", [["du", "suj"], ["einen Freund", "obj"]], "Você tem namorado?"],
+ ["Die Polizei erwischte den Taschendieb auf frischer Tat.", "wt:Polizei", [["Die Polizei", "suj"], ["den Taschendieb", "obj"]], "A polícia pegou o batedor de carteiras em flagrante."],
+ ["Das Handy hat keinen Saft mehr.", "wt:Saft", [["Das Handy", "suj"], ["keinen Saft", "obj"]], "O celular está sem bateria (ao pé da letra: não tem mais suco)."],
+ ["Die Schüssel hat einen Sprung.", "wt:Sprung", [["Die Schüssel", "suj"], ["einen Sprung", "obj"]], "A tigela tem uma rachadura."],
+ ["Kennst du den Weg nach Schönebeck?", "wt:Weg", [["du", "suj"], ["den Weg", "obj"]], "Você conhece o caminho para Schönebeck?"],
+ ["Er hat keine Kraft mehr.", "wt:Kraft", [["Er", "suj"], ["keine Kraft", "obj"]], "Ele não tem mais força."],
+ ["Er hat kein Ohr für Musik.", "wt:Ohr", [["Er", "suj"], ["kein Ohr", "obj"]], "Ele não tem ouvido para música."],
+ ["Das ist kein Bett.", "wt:kein", [["Das", "suj"], ["kein Bett", "pred"]], "Isso não é uma cama."],
+ ["Das ist ein Auto.", "wt:sein", [["Das", "suj"], ["ein Auto", "pred"]], "Isso é um carro."],
+ ["Sie ist ein ganz toller Mensch.", "wt:Mensch", [["Sie", "suj", 3], ["ein ganz toller Mensch", "pred"]], "Ela é uma pessoa muito legal."],
+ ["Er ist ein heller Kopf.", "wt:Kopf", [["Er", "suj"], ["ein heller Kopf", "pred"]], "Ele é uma cabeça brilhante."],
+ ["Ich kenne einen Mann, der das kann.", "wt:der", [["Ich", "suj"], ["einen Mann", "obj"]], "Eu conheço um homem que sabe fazer isso."],
+ ["Ich kenne eine Frau, die das kann.", "wt:die", [["Ich", "suj"], ["eine Frau", "obj"]], "Eu conheço uma mulher que sabe fazer isso."],
+ ["Ich kenne ein Mädchen, das das kann.", "wt:das", [["Ich", "suj"], ["ein Mädchen", "obj"]], "Eu conheço uma menina que sabe fazer isso."],
+ ["Ich sah ihn arbeiten.", "wt:sehen", [["Ich", "suj"], ["ihn", "obj"]], "Eu o vi trabalhar."],
+ ["Er weiß das bereits.", "wt:das", [["Er", "suj"], ["das", "obj"]], "Ele já sabe disso."],
+]
+CASO_PAPEL = {"suj": "nom", "pred": "nom", "obj": "acc", "tempo": "acc"}
+def analisa(pedaco, caso):
+    """confere um pedaço marcado contra as tabelas; devolve a descrição ou None"""
+    ps = pedaco.split(); p0 = ps[0]; baixo = p0[0].lower() + p0[1:]
+    if len(ps) == 1:
+        cols = sorted({i for f in (p0, baixo) for i, x in enumerate(PRON[caso]) if x == f})   # no começo da frase, "Sie" pode ser sie (ela, eles) ou Sie (formal)
+        if cols: return {"tipo": "pron", "cols": cols}
+        cols = [i for i in range(4) if DET["der"]["t"][caso][i] == baixo]
+        return {"tipo": "dem", "cols": cols} if cols else None
+    w = ps[-1]; x = BANCO2.get(w)
+    for num in ("sg", "pl"):
+        lema = w if x and x.get("decl") and w in casa_nome(w, caso, num) else next((l for l, y in BANCO2.items() if y.get("decl") and y.get("g") in ("m", "f", "n") and w in casa_nome(l, caso, num)), None)
+        if not lema: continue
+        g = BANCO2[lema]["g"]; col = 3 if num == "pl" else "mfn".index(g)
+        ids = [d for d, y in DET.items() if y["t"][caso][col] == baixo or baixo in y.get("var", {}).get(caso + "." + "mfnp"[col], [])]
+        if ids: return {"tipo": "det", "det": ids[0], "lema": lema, "g": g, "num": num}
+    return None
+def na_fonte(frase, fonte):
+    tipo, nome = fonte.split(":")
+    if tipo == "wp": return any(frase in l for l in CW["paginas"][nome]), WP + nome, None
+    p = D["palavras"].get(nome)
+    ex = next((x for e in (p["entradas"] if p else []) for x in e["exemplos"] if x[0] == frase), None)
+    return bool(ex), WT + nome, ex[1] if ex else None
+WP = "https://en.wikipedia.org/wiki/"; WT = "https://en.wiktionary.org/wiki/"
+FRN = []
+for frase, fonte, partes, pt in FRN_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase que não está na fonte %s: %s" % (fonte, frase)); continue
+    ps = []; pos = 0; bom = True
+    for parte in partes:
+        pedaco, papel = parte[0], parte[1]
+        if frase.count(pedaco) < 1: erros.append("frase '%s': pedaço '%s' não está nela" % (frase, pedaco)); bom = False; continue
+        i = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(pedaco), frase)]
+        if len(i) != 1: erros.append("frase '%s': pedaço '%s' aparece %d vezes como palavra inteira" % (frase, pedaco, len(i))); bom = False; continue
+        a = analisa(pedaco, CASO_PAPEL[papel])
+        if not a: erros.append("frase '%s': '%s' não é %s pelas tabelas" % (frase, pedaco, CASO_PAPEL[papel])); bom = False; continue
+        if len(parte) > 2:   # coluna escolhida à mão entre as que a tabela permite (ex.: "Sie ist": o verbo no singular mostra que é sie = ela)
+            if parte[2] not in a.get("cols", []): erros.append("frase '%s': coluna %s de '%s' não está entre as possíveis %s" % (frase, parte[2], pedaco, a.get("cols"))); bom = False; continue
+            a["cols"] = [parte[2]]
+        ps.append(dict(a, t=pedaco, i=i[0], papel=papel, caso=CASO_PAPEL[papel]))
+    if not bom: continue
+    x = {"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "p": sorted(ps, key=lambda q: q["i"])}
+    if en: x["en"] = en
+    else:
+        e2 = next((e for e in CASOS_EX if e["f"] == frase), None)
+        if e2: x["en"] = e2["en"]
+    FRN.append(x)
+m_prep = re.match(r"^These include (.+?), after which the accusative case is always used, and (.+?) which can govern either", NOTAS.get("cs_acc_prep_lista", ""))
+if not m_prep: erros.append("lista de preposições do acusativo: frase fora do formato")
+CASOS = {"papeis": PAPEIS, "ex": CASOS_EX, "nomes": CASOS_NOMES, "pron": PRON, "frases": FRN, "prepAcc": m_prep.group(1).split(", ") if m_prep else [], "prepDuas": m_prep.group(2).split(", ") if m_prep else []}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

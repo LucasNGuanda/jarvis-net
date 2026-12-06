@@ -16,7 +16,7 @@ window.CATALOGO.push(
     ["DG01","Alfabeto, pronúncia e ortografia (umlauts e ß)",[],true],
     ["DG02","Substantivos: gênero, plural e a letra maiúscula",[],true],
     ["DG03","Artigos definidos e indefinidos",[],true],
-    ["DG04","Nominativo e acusativo",[]],
+    ["DG04","Nominativo e acusativo",[],true],
     ["DG05","Dativo",[]],
     ["DG06","Genitivo",[]],
     ["DG07","Adjetivos: declinação forte, fraca e mista",[]],
