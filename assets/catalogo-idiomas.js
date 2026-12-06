@@ -22,7 +22,7 @@ window.CATALOGO.push(
     ["DG07","Adjetivos: declinação forte, fraca e mista",[],true],
     ["DG08","Pronomes",[],true],
     ["DG09","Presente e verbos irregulares",[],true],
-    ["DG10","Verbos separáveis e inseparáveis",[]],
+    ["DG10","Verbos separáveis e inseparáveis",[],true],
     ["DG11","Perfekt e Präteritum",[]],
     ["DG12","Futuro e Konjunktiv II",[]],
     ["DG13","Verbos modais",[]],

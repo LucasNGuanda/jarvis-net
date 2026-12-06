@@ -1160,14 +1160,16 @@ def v_formas(c, tag, pron=None, w=""):
         f = re.sub(r"\s*\((du|ihr)\)$", "", f).strip()
         if f and f not in r: r.append(f)
     return r
-for w, en, pt in V_PT:
+def faz_verbo(w, en, pt, tipo=None):
+    """uma entrada de verbo copiada da tabela do verbete; tipo "sep" ou "ins" escolhe, num verbete com as duas, a entrada separável ou a inseparável"""
     p = D["palavras"].get(w)
-    if not p: erros.append("verbo sem verbete baixado: " + w); continue
+    if not p: erros.append("verbo sem verbete baixado: " + w); return None
     es = [e for e in p["entradas"] if e["classe"] == "Verb" and e.get("conj") and palavra_en(e["defs"], en)]
-    if not es: erros.append("verbo %s: nenhuma entrada Verb com tabela e com '%s' na definição (%s)" % (w, en, [e["defs"][:3] for e in p["entradas"] if e["classe"] == "Verb"][:2])); continue
+    if tipo: es = [e for e in es if any(f.count(" ") >= 2 for f in e["conj"]["formas"].get("3|s|pres", [])) == (tipo == "sep")]
+    if not es: erros.append("verbo %s: nenhuma entrada Verb com tabela e com '%s' na definição (%s)" % (w, en, [e["defs"][:3] for e in p["entradas"] if e["classe"] == "Verb"][:2])); return None
     e = es[0]; c = e["conj"]
     mt = re.match(r"^Conjugation of (\S+) \((.*), auxiliary (.*)\)$", c["titulo"])
-    if not mt or mt.group(1) != w: erros.append("verbo %s: título da tabela fora do formato: %s" % (w, c["titulo"])); continue
+    if not mt or mt.group(1) != w: erros.append("verbo %s: título da tabela fora do formato: %s" % (w, c["titulo"])); return None
     x = {"pt": pt, "en": next(d for d in e["defs"] if palavra_en([d], en))[:110], "ipa": (p["pronuncia"][0]["valores"][0] if p["pronuncia"] else ""), "classe": mt.group(2), "aux": [a.strip() for a in mt.group(3).split(" or ")]}
     for nome, suf in (("pres", "pres"), ("pret", "pret"), ("sub1", "sub:I"), ("sub2", "sub:II")):
         x[nome] = [v_formas(c, PESV[i] + "|" + suf, PRONV[i], w) for i in range(6)]
@@ -1178,13 +1180,40 @@ for w, en, pt in V_PT:
     x["sep"] = any(" " in f for l in x["pres"] for f in l)
     if x["sep"] and not all(len(f.split(" ")) == 2 and w == f.split(" ")[1] + w[len(f.split(" ")[1]):] and w.startswith(f.split(" ")[1]) for l in x["pres"] for f in l): erros.append("verbo separável %s: a partícula das formas não é o começo do infinitivo" % w)
     x["nota2"] = c["notas"].get("1", "")
+    # DG10: o infinitivo com zu, as formas de fim de oração (tabela "Subordinate-clause forms") e o prefixo
+    x["zu"] = [f for f in c["formas"].get("zu", [])]
+    ets = [(m.group(1), m.group(2)) for et in p.get("etimologia", []) for m in re.finditer(r"(?<![A-Za-zäöüß])([a-zäöüß]+)-? (?:\([^)]*\) )?\+\u200e ([a-zäöüß]+)", et) if m.group(1) + m.group(2) == w]
+    x["et"] = {"pre": ets[0][0], "base": ets[0][1]} if ets else None
+    if x["sep"]:
+        part = x["pres"][0][0].split(" ")[1]; x["pre"] = part; x["base"] = w[len(part):]
+        if x["et"] and x["et"]["pre"] != part: erros.append("verbo %s: a partícula das formas (%s) não é o prefixo da etimologia (%s)" % (w, part, x["et"]["pre"]))
+        dep = c.get("dep") or {}
+        x["dep"] = []
+        for i in range(6):
+            fs = [re.sub(r"^dass %s " % PRONV[i], "", f) for f in dep.get(PESV[i] + "|dep|pres", []) if f.startswith("dass %s " % PRONV[i])]
+            if not fs: erros.append("verbo separável %s: sem forma de fim de oração na pessoa %d" % (w, i))
+            x["dep"].append(fs)
+        if not x["zu"]: erros.append("verbo separável %s: sem infinitivo com zu na tabela" % w)
+    else:
+        x["pre"] = x["et"]["pre"] if x["et"] else None; x["base"] = x["et"]["base"] if x["et"] else None
+    if tipo: x["ipa"] = ""   # verbete com duas entradas: a lista de pronúncias da página não diz de qual entrada é cada uma
     # cruzamento: o cabeçalho do verbete (3ª do singular do presente, pretérito, particípio) × a tabela do mesmo verbete
     hv = e.get("verbo", {})
     for rot, lst, onde in (("third-person singular present", hv.get("third-person singular present", []), x["pres"][2]), ("past tense", hv.get("past tense", []), x["pret"][0]), ("past participle", hv.get("past participle", []), x["part2"])):
         junta = lambda f: f if not x["sep"] or " " not in f else f.split(" ")[1] + f.split(" ")[0]
         for f in lst:
             if f not in onde and f not in [junta(g) for g in onde]: cab_div.append([w, rot, f, onde])
-    VERB[w] = x
+    return x
+V2_PT = [["aufhören", "stop", "parar, cessar"], ["mitnehmen", "take", "levar junto"], ["zurückkommen", "return", "voltar"], ["ausgehen", "go", "sair"], ["einladen", "invite", "convidar"],
+ ["zuhören", "listen", "escutar, prestar atenção"], ["abfahren", "depart", "partir"], ["aussehen", "look", "parecer, ter aparência de"], ["mitbringen", "bring", "trazer junto"], ["vorstellen", "introduce", "apresentar"],
+ ["fangen", "catch", "pegar, apanhar"], ["rufen", "call", "chamar, gritar"], ["zählen", "count", "contar"], ["decken", "cover", "cobrir"], ["laden", "load", "carregar"], ["stellen", "put", "pôr (em pé), colocar"],
+ ["verbrauchen", "consume", "consumir, gastar"], ["verraten", "betray", "trair; revelar"], ["empfehlen", "advise", "recomendar"], ["zerstören", "destroy", "destruir"], ["entstehen", "arise", "surgir"],
+ ["erklären", "explain", "explicar"], ["bezahlen", "pay", "pagar"], ["versuchen", "try", "tentar"], ["erfahren", "learn", "ficar sabendo, descobrir"], ["besprechen", "discuss", "discutir, conversar sobre"],
+ ["brennen", "burn", "queimar, arder"], ["verbrennen", "burn", "queimar (algo)"]]
+VERB2 = {}
+for w, en, pt in V_PT + V2_PT:
+    x = faz_verbo(w, en, pt)
+    if x: (VERB if [w, en, pt] in V_PT else VERB2)[w] = x
 conf.append(("verbos: 3ª do singular do presente do cabeçalho de cada verbete × tabela do mesmo verbete (%s)" % [d for d in cab_div if d[1].startswith("third")], not [d for d in cab_div if d[1].startswith("third")]))
 # os modelos da Wikipedia (11 verbos) × as tabelas do dicionário: cada forma escrita na Wikipedia tem de ser uma das que o dicionário dá na mesma casa
 def wp_vars(v):
@@ -1284,12 +1313,187 @@ for frase, fonte, partes, pt in FRV_PT:
 VERBS = {"modelos": MODELOS, "padroes": [x["valor"] for x in VW["padroes"]], "pessoas": [[x["valor"], PES_PT[i]] for i, x in enumerate(VW["pessoas"])], "ex": [x["valor"] for x in VW["ex"]], "frases": FRV,
          "cruz": {k: [v[0], v[1], v[2]] for k, v in cruz_mod.items()}, "cabDiv": cab_div}
 
+# ================= verbos separáveis e inseparáveis (DG10) =================
+SW = D["separaveis"]; TV = dict(VERB); TV.update(VERB2)
+INS_PREF = re.findall(r"(?<![a-z])([a-z]+)-", NOTAS["ins_lista"]["valor"] if isinstance(NOTAS.get("ins_lista"), dict) else NOTAS["ins_lista"])
+if INS_PREF != ["ver", "ge", "be", "er", "ent", "emp", "zer"]: erros.append("separáveis: lista de prefixos inseparáveis da fonte diferente do esperado: %s" % INS_PREF)
+# verbos com as duas entradas no dicionário (separável e inseparável): [verbo, palavra em inglês da definição, tradução, tipo]
+VD_PT = [["umfahren", "around", "contornar, desviar de (dirigindo)", "ins"], ["umfahren", "knock", "atropelar, derrubar (dirigindo)", "sep"],
+         ["übersetzen", "translate", "traduzir", "ins"], ["übersetzen", "cross", "atravessar (de barco)", "sep"]]
+DUPLOS = {}
+for w, en, pt, tipo in VD_PT:
+    x = faz_verbo(w, en, pt, tipo)
+    if x:
+        if x["sep"] != (tipo == "sep"): erros.append("verbo duplo %s: a entrada escolhida não é %s" % (w, tipo))
+        DUPLOS.setdefault(w, {})[tipo] = x
+# pronúncia dos verbos duplos: a página dá um bloco de pronúncia para cada entrada, na ordem das entradas; a primeira metade dos blocos
+# é da primeira entrada. Só vale se a página tiver duas entradas de verbo e um número par de blocos, e se o resultado obedecer às frases
+# da fonte (prefixo fixo: átono; prefixo separável: tônico)
+def tonica_ini(ipa): return bool(re.match(r"^[\[/]ʔ?ˈ", ipa))
+for w, du in DUPLOS.items():
+    pg = D["palavras"][w]; pr = pg["pronuncia"]; vs = [e for e in pg["entradas"] if e["classe"] == "Verb" and e.get("conj")]
+    if len(du) != 2 or len(vs) != 2 or len(pr) % 2 or not pr: erros.append("verbo duplo %s: página sem duas entradas e blocos de pronúncia em pares" % w); continue
+    ordem = ["sep" if any(f.count(" ") >= 2 for f in e["conj"]["formas"].get("3|s|pres", [])) else "ins" for e in vs]
+    if sorted(ordem) != ["ins", "sep"]: erros.append("verbo duplo %s: as duas entradas não são uma separável e uma inseparável" % w); continue
+    for k, tipo in enumerate(ordem): du[tipo]["ipa"] = pr[k * len(pr) // 2]["valores"][0]
+    conf.append(("verbo duplo %s: a entrada inseparável tem a tônica fora do começo (%s) e a separável no começo (%s)" % (w, du["ins"]["ipa"], du["sep"]["ipa"]), "ˈ" in du["ins"]["ipa"] and not tonica_ini(du["ins"]["ipa"]) and tonica_ini(du["sep"]["ipa"])))
+def verbo_de(inf, tipo=None):
+    if inf in DUPLOS: return DUPLOS[inf].get(tipo or "sep")
+    return TV.get(inf)
+# pares "verbo – prefixo + verbo" da seção dos inseparáveis: [verbo com prefixo, tradução da base, tradução do verbo]
+INSP_PT = {"verbrauchen": ["precisar", "consumir, gastar"], "verraten": ["aconselhar; adivinhar", "trair"], "gefallen": ["cair", "agradar"], "gehören": ["ouvir", "pertencer"],
+           "verbrennen": ["queimar, arder", "queimar (algo)"], "beginnen": [None, "começar"]}
+INSP = []
+for it in SW["ins_pares"]:
+    l = it["valor"]; m = re.match(r'^([a-zäöüß]+), "(.*?)".* – ([a-zäöüß]+)-([a-zäöüß]+)[ ,].*?"(.*?)"', l); m2 = re.match(r'^([a-zäöüß]+)-([a-zäöüß]+), "(.*?)" \(no form without the prefix\)', l)
+    if m: base, ben, pre, resto, ven = m.groups()
+    elif m2: pre, resto, ven = m2.groups(); base = None; ben = None
+    else: erros.append("separáveis: linha de par que o gerador não soube ler: " + l); continue
+    v = pre + resto
+    if v not in INSP_PT: erros.append("separáveis: par sem tradução: " + v); continue
+    if pre not in INS_PREF: erros.append("separáveis: prefixo do par %s fora da lista da fonte" % v)
+    if v not in TV or TV[v]["sep"]: erros.append("separáveis: %s não está no banco como verbo não separável" % v)
+    if base and (base not in TV or resto != base): erros.append("separáveis: a base de %s (%s) não está no banco" % (v, base))
+    INSP.append({"v": v, "pre": pre, "base": base, "baseEn": ben, "en": ven, "basePt": INSP_PT[v][0], "pt": INSP_PT[v][1], "linha": l})
+conf.append(("separáveis: 6 pares de prefixo inseparável lidos da fonte (%d)" % len(INSP), len(INSP) == 6))
+# as quatro frases de ankommen (Separable verb)
+ANK_PT = ["Ela chega imediatamente.", "Ela chegou imediatamente.", "Ela vai chegar imediatamente.", "Ela chegou imediatamente."]
+AK = TV["ankommen"]; ANK = []
+for k, it in enumerate(SW["ankommen"]):
+    f = it["valor"]; tok = f.rstrip(".").split(" ")
+    okk = [tok[1] + " " + tok[-1] in AK["pres"][2], tok[1] + " " + tok[-1] in AK["pret"][2], tok[-1] == "ankommen", tok[-1] in AK["part2"]][k]
+    if not okk: erros.append("separáveis: a frase %d de ankommen não bate com a tabela do dicionário: %s" % (k, f))
+    ANK.append({"f": f, "glosa": it["glosa"], "en": it["en"], "pt": ANK_PT[k], "tipo": ["pres", "pret", "inf", "part"][k], "junto": k >= 2})
+# as três linhas de umfahren
+UMF_PT = ["Eu desvio do pedestre (passo em volta dele).", "Eu atropelo o pedestre.", "Devo então desviar do pedestre? ou: Devo então atropelar o pedestre?"]
+UMF = []
+for k, it in enumerate(SW["umfahren"]):
+    m = re.match(r"^(inseparable|separable|either – ambiguous): (.*?) — (.*)$", it["valor"])
+    if not m: erros.append("separáveis: linha de umfahren fora do formato: " + it["valor"]); continue
+    UMF.append({"tipo": {"inseparable": "ins", "separable": "sep"}.get(m.group(1), "amb"), "f": m.group(2), "en": m.group(3), "pt": UMF_PT[k]})
+if len(DUPLOS.get("umfahren", {})) == 2 and len(UMF) == 3:
+    du = DUPLOS["umfahren"]
+    conf.append(("separáveis: 'Ich umfahre' é a forma do umfahren inseparável do dicionário e 'Ich fahre … um' a do separável", "umfahre" in du["ins"]["pres"][0] and "fahre um" in du["sep"]["pres"][0] and " umfahre " in UMF[0]["f"] and UMF[1]["f"].startswith("Ich fahre ") and UMF[1]["f"].endswith(" um.")))
+# exemplos da seção dos separáveis de "German verbs": [frase sem os hifens que a fonte põe para mostrar o prefixo, verbo, tipo, tradução]
+SEPEX_PT = [["Ich fange mit der Arbeit an.", "anfangen", "sep", "Eu começo o trabalho."],
+            ["Morgens trinke ich Schokolade, weil ich dann mit der Arbeit anfange.", "anfangen", "fim", "De manhã eu tomo chocolate, porque depois começo o trabalho."],
+            ["Ich fahre das Verkehrszeichen um.", "umfahren", "sep", "Eu derrubo a placa de trânsito (com o carro)."],
+            ["Ich umfahre das Verkehrszeichen.", "umfahren", "ins", "Eu desvio da placa de trânsito."],
+            ["Ich setze morgen auf die Insel über.", "übersetzen", "sep", "Amanhã eu atravesso para a ilha."],
+            ["Ich übersetze die Geschichte morgen.", "übersetzen", "ins", "Eu traduzo a história amanhã."]]
+sem_hifen = lambda t: re.sub(r"(?<=[a-zäöüß])-(?=[a-zäöüß])", "", t)
+SEPEX = []
+for f, v, tipo, pt in SEPEX_PT:
+    ls = [it["valor"] for it in SW["sep_linhas"] if f in sem_hifen(it["valor"])]
+    if len(ls) != 1: erros.append("separáveis: exemplo que não está na seção da fonte: " + f); continue
+    men = re.search(r'\(?"(.*?)"\)?$', ls[0]); x = verbo_de(v, "ins" if tipo == "ins" else "sep")
+    if not x: erros.append("separáveis: verbo do exemplo fora do banco: " + v); continue
+    if tipo == "sep":
+        vb, part = x["pres"][0][0].split(" ")
+        if not (f.startswith("Ich " + vb + " ") and f.endswith(" " + part + ".")): erros.append("separáveis: no exemplo '%s' o verbo não está em 2º lugar com o prefixo no fim" % f)
+    elif tipo == "fim":
+        if not f.endswith(" " + x["dep"][0][0] + "."): erros.append("separáveis: o exemplo '%s' não termina na forma de fim de oração do dicionário" % f)
+    else:
+        if (" " + x["pres"][0][0] + " ") not in f: erros.append("separáveis: no exemplo '%s' falta a forma inseparável do dicionário" % f)
+    SEPEX.append({"f": f, "v": v, "tipo": tipo, "en": men.group(1) if men else "", "pt": pt, "comHifen": ls[0] != sem_hifen(ls[0])})
+# infinitivo com zu: as seis linhas da fonte
+ZU_PT = ["ler", "Eu aprendo a ler.", "deixar, abandonar", "Eu decidi te deixar.", "jogar fora", "Eu decidi jogar o livro fora."]
+ZU = []
+for k, it in enumerate(SW["zu"]):
+    m = re.match(r"^(.*?) '(.*)'$", it["valor"])
+    if not m or k >= len(ZU_PT): erros.append("separáveis: linha do infinitivo com zu fora do formato: " + it["valor"]); continue
+    ZU.append({"f": m.group(1), "en": m.group(2), "pt": ZU_PT[k]})
+PARTW = [it["valor"] for it in SW["part"]]
+GRUPO_PT = {"Aspect prefixes": "aspecto, resultado, sentido a mais", "Directional / Motion Prefixes": "direção e movimento", "Transformative prefixes": "mudança e transformação"}
+LEGEN = [{"pre": it["celulas"][0], "v": it["celulas"][1], "lit": it["celulas"][2] if len(it["celulas"]) > 3 else "", "en": it["celulas"][-1], "grupo": GRUPO_PT[it["grupo"]], "grupoEn": it["grupo"], "ins": it["celulas"][0].strip("-") in INS_PREF} for it in SW["legen"]]
+CW["paginas"]["German_verbs"] = [sem_hifen(it["valor"]) for it in SW["sep_linhas"] + SW["part"] + SW["zu"]]; CW["paginas"]["Separable_verb"] = [it["valor"] for it in SW["ankommen"] + SW["umfahren"]]
+# frases das fontes: [frase, fonte, verbo, tipo, pessoa (ou None), tradução do site, "sep"/"ins" só para verbo duplo]
+#   tipo: "sep" (presente, verbo e prefixo separados) · "imp" (imperativo, separados) · "fim" (forma junta no fim de oração) · "inf" (infinitivo junto) ·
+#         "part" (particípio) · "zu" (infinitivo com zu) · "ins" (presente de verbo inseparável) · "partins" (particípio de inseparável)
+FRS_PT = [
+ ["Das Konzert fängt gleich an.", "wt:anfangen", "anfangen", "sep", 2, "O concerto começa daqui a pouco."],
+ ["Morgen fangen wir mit dem Projekt an.", "wt:anfangen", "anfangen", "sep", 3, "Amanhã nós começamos o projeto."],
+ ["Er fängt ständig von seinen Hunden an.", "wt:anfangen", "anfangen", "sep", 2, "Ele vive falando dos cachorros dele."],
+ ["Der Regen hört bestimmt gleich auf.", "wt:aufhören", "aufhören", "sep", 2, "A chuva com certeza para logo."],
+ ["Die schattige Bank lädt zum Verweilen ein.", "wt:einladen", "einladen", "sep", 2, "O banco na sombra convida a ficar um pouco."],
+ ["Ihr Zug fährt um fünf Uhr ab.", "wt:abfahren", "abfahren", "sep", 2, "O trem dela parte às cinco horas."],
+ ["Du siehst müde aus.", "wt:aussehen", "aussehen", "sep", 1, "Você parece cansado."],
+ ["Ich bringe meine Freundin mit.", "wt:mitbringen", "mitbringen", "sep", 0, "Eu vou levar a minha namorada."],
+ ["Es kommt darauf an.", "wt:ankommen", "ankommen", "sep", 2, "Depende."],
+ ["Es kommt auf dich an.", "wt:ankommen", "ankommen", "sep", 2, "Depende de você."],
+ ["Sie kommt sofort an.", "wp:Separable_verb", "ankommen", "sep", 2, "Ela chega imediatamente."],
+ ["Ich fange mit der Arbeit an.", "wp:German_verbs", "anfangen", "sep", 0, "Eu começo o trabalho."],
+ ["Einmal täglich setzt eine Fähre auf die Insel über.", "wt:übersetzen", "übersetzen", "sep", 2, "Uma vez por dia, uma balsa atravessa para a ilha.", "sep"],
+ ["Ich fahre den Fußgänger um.", "wp:Separable_verb", "umfahren", "sep", 0, "Eu atropelo o pedestre.", "sep"],
+ ["Hör mir zu.", "wt:zuhören", "zuhören", "imp", None, "Me escuta."],
+ ["Mach mir auf!", "wt:aufmachen", "aufmachen", "imp", None, "Abre (a porta) para mim!"],
+ ["Findest du nicht, dass der Typ wie Mick Jagger aussieht?", "wt:aussehen", "aussehen", "fim", 2, "Você não acha que o cara parece o Mick Jagger?"],
+ ["Wir werden morgen abfahren.", "wt:abfahren", "abfahren", "inf", None, "Nós vamos partir amanhã."],
+ ["Kannst du dieses Glas aufmachen?", "wt:aufmachen", "aufmachen", "inf", None, "Você consegue abrir este pote?"],
+ ["Sie wird sofort ankommen.", "wp:Separable_verb", "ankommen", "inf", None, "Ela vai chegar imediatamente."],
+ ["Ich habe ihn gerade angerufen.", "wt:anrufen", "anrufen", "part", None, "Eu acabei de ligar para ele."],
+ ["Ich habe eine Flasche Wein mitgebracht.", "wt:mitbringen", "mitbringen", "part", None, "Eu trouxe uma garrafa de vinho."],
+ ["Sie hat aufgehört zu rauchen.", "wt:aufhören", "aufhören", "part", None, "Ela parou de fumar."],
+ ["Sie ist sofort angekommen.", "wp:Separable_verb", "ankommen", "part", None, "Ela chegou imediatamente."],
+ ["Ich habe beschlossen, das Buch wegzuwerfen", "wp:German_verbs", None, "zu", None, "Eu decidi jogar o livro fora."],
+ ["Sie bezahlt 30 Euro.", "wt:bezahlen", "bezahlen", "ins", 2, "Ela paga 30 euros."],
+ ["Sie übersetzt Lyrik ins Deutsche.", "wt:übersetzen", "übersetzen", "ins", 2, "Ela traduz poesia para o alemão.", "ins"],
+ ["Ich umfahre den Fußgänger.", "wp:Separable_verb", "umfahren", "ins", 0, "Eu desvio do pedestre.", "ins"],
+ ["Er versteht viel von Autos.", "wt:verstehen", "verstehen", "ins", 2, "Ele entende muito de carros."],
+ ["Die Kollegin erzählt von ihrem Urlaub.", "wt:erzählen", "erzählen", "ins", 2, "A colega conta das férias dela."],
+ ["Das Buch gehört mir.", "wt:gehören", "gehören", "ins", 2, "O livro me pertence."],
+ ["Diese Hose gefällt mir.", "wt:gefallen", "gefallen", "ins", 2, "Gosto desta calça (ao pé da letra: esta calça me agrada)."],
+ ["Bitte sei still, ich versuche zu schlafen.", "wt:versuchen", "versuchen", "ins", 0, "Por favor, fique quieto, eu estou tentando dormir."],
+ ["Er hat das Bier bezahlt.", "wt:bezahlen", "bezahlen", "partins", None, "Ele pagou a cerveja."],
+ ["Deine sogenannten Freunde haben dich verraten.", "wt:verraten", "verraten", "partins", None, "Os seus supostos amigos te traíram."],
+ ["Der Alkohol hat seine Gesundheit zerstört.", "wt:zerstören", "zerstören", "partins", None, "O álcool destruiu a saúde dele."]]
+def acha(frase, ped, depois=-1):
+    ii = [m.start() for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(ped), frase) if m.start() > depois]
+    return ii[0] if ii else None
+FRS = []
+for item in FRS_PT:
+    frase, fonte, inf, tipo, pes, pt = item[:6]; qual = item[6] if len(item) > 6 else None
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de separável que não está na fonte %s: %s" % (fonte, frase)); continue
+    x = verbo_de(inf, qual) if inf else None
+    if inf and not x: erros.append("frase '%s': verbo fora do banco: %s" % (frase, inf)); continue
+    nucleo = frase.rstrip(".!?"); ps = None; fim = None
+    if tipo in ("sep", "imp"):
+        formas = x["pres"][pes] if tipo == "sep" else x["imp"]["s"] + x["imp"]["p"]
+        for fo in formas:
+            vb, part = fo.split(" ")
+            for cand in (vb, vb[0].upper() + vb[1:]):
+                i = acha(frase, cand); j = acha(frase, part, i if i is not None else 10 ** 6)
+                if i is not None and j is not None and (cand == vb or i == 0): ps = [{"t": cand, "i": i, "k": "verbo"}, {"t": part, "i": j, "k": "prefixo"}]; fim = nucleo.endswith(" " + part); break
+            if ps: break
+        if not x["sep"]: ps = None
+    elif tipo == "fim":
+        i = next((acha(frase, fo) for fo in x["dep"][pes] if acha(frase, fo) is not None), None)
+        if i is not None: fo = next(fo for fo in x["dep"][pes] if acha(frase, fo) == i); ps = [{"t": fo, "i": i, "k": "junto"}]; fim = nucleo.endswith(fo)
+    elif tipo == "inf":
+        i = acha(frase, inf)
+        if i is not None and x["sep"]: ps = [{"t": inf, "i": i, "k": "junto"}]; fim = nucleo.endswith(inf)
+    elif tipo in ("part", "partins"):
+        fo = next((f for f in x["part2"] if acha(frase, f) is not None), None)
+        if fo and x["sep"] == (tipo == "part") and (tipo == "part") == (fo.startswith(x["pre"] + "ge") if tipo == "part" else False) or (fo and tipo == "partins" and not x["sep"]): ps = [{"t": fo, "i": acha(frase, fo), "k": "junto"}]; fim = nucleo.endswith(fo)
+    elif tipo == "zu":
+        m = re.search(r"(?<!\w)([a-zäöüß]+)zu([a-zäöüß]+)$", nucleo)
+        if m and any(sem_hifen(z["valor"]).startswith(m.group(0) + " '") for z in SW["zu"]): ps = [{"t": m.group(0), "i": m.start(), "k": "junto"}]; fim = True
+    elif tipo == "ins":
+        fo = next((f for f in x["pres"][pes] if acha(frase, f) is not None), None)
+        if fo and not x["sep"]: ps = [{"t": fo, "i": acha(frase, fo), "k": "junto"}]; fim = False
+    if not ps: erros.append("frase '%s': a marca '%s' de %s não bate com as tabelas do dicionário" % (frase, tipo, inf)); continue
+    FRS.append({"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "v": inf, "tipo": tipo, "pes": pes, "p": ps, "fim": fim, **({"qual": qual} if qual else {}), **({"en": en} if en else {})})
+conf.append(("separáveis: %d frases das fontes com a marca conferida" % len(FRS), len(FRS) == len(FRS_PT)))
+conf.append(("separáveis: nas frases com o verbo separado, o prefixo é a última palavra (%s)" % [f["f"] for f in FRS if f["tipo"] in ("sep", "imp") and not f["fim"]], all(f["fim"] for f in FRS if f["tipo"] in ("sep", "imp"))))
+SEPS = {"insPref": INS_PREF, "insPares": INSP, "ank": ANK, "umf": UMF, "ex": SEPEX, "zu": ZU, "part": PARTW, "legen": LEGEN, "frases": FRS, "duplos": DUPLOS}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

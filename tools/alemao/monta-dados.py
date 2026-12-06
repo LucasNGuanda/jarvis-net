@@ -535,9 +535,19 @@ verbos_wp = {"padroes": vb_padroes, "pessoas": vb_pessoas, "ex": vb_ex, "modelos
 def tabela_conj(sec_html):
     """tabela "Conjugation of …" do verbete de um verbo: cada casa traz na classe a etiqueta (1|s|pres, 2|p|sub:I, s|imp, past|part…).
     Devolve {"titulo", "formas": {etiqueta: [formas, na ordem da casa]}, "marcas": {etiqueta: [índices das formas com nota]}, "notas"}."""
+    res = None
     for m in re.finditer(r'<table[^>]*inflection-table-de[^>]*>(?:(?!</table>).)*</table>', sec_html, flags=re.S):
         t = m.group(0); cap = re.search(r"<caption[^>]*>(.*?)</caption>", t, flags=re.S); cap = limpa(cap.group(1)) if cap else ""
-        if not cap.startswith("Conjugation of"): continue
+        if cap.startswith("Subordinate-clause forms of") and res is not None:
+            dep = {}
+            for td in re.finditer(r"<td[^>]*>(.*?)</td>", t, flags=re.S):
+                c = td.group(1); tags = sorted(set(html.unescape(x) for x in re.findall(r'lang-de ([^" ]+)-form-of', c)))
+                if len(tags) != 1: continue
+                for ped in re.split(r"<br\s*/?>", c):
+                    f = limpa(re.sub(r"<sup.*?</sup>", "", ped, flags=re.S))
+                    if f: dep.setdefault(tags[0], []).append(f)
+            res["dep"] = dep; continue
+        if not cap.startswith("Conjugation of") or res is not None: continue
         d = {}; marcas = {}
         for td in re.finditer(r"<td[^>]*>(.*?)</td>", t, flags=re.S):
             c = td.group(1); tags = sorted(set(html.unescape(x) for x in re.findall(r'lang-de ([^" ]+)-form-of', c)))
@@ -550,8 +560,57 @@ def tabela_conj(sec_html):
         aux = re.search(r"auxiliary</span>\s*</th>\s*<td[^>]*>(.*?)</td>", t, flags=re.S)
         resto = sec_html[m.end():m.end() + 1500]
         notas = re.findall(r"(?m)^(\d)([A-Z][^\n|]{3,160})$", converte('<div id="mw-content-text">' + t + resto[:600]))
-        return {"titulo": cap, "formas": d, "marcas": marcas, "notas": {a: b for a, b in notas}, "aux": limpa(aux.group(1)) if aux else ""}
-    return None
+        res = {"titulo": cap, "formas": d, "marcas": marcas, "notas": {a: b for a, b in notas}, "aux": limpa(aux.group(1)) if aux else ""}
+    return res
+
+# ================= verbos separáveis e inseparáveis (Wikipedia: German verbs, Separable verb) — DG10 =================
+gvb = pagina("German_verbs"); U_GVB = WP + "German_verbs"; sv = pagina("Separable_verb"); U_SV = WP + "Separable_verb"
+for ch, lin, url, com, fim in [
+    ("sp_def", sv, U_SV, "A separable verb is a verb that is composed of a lexical core and a separable particle.", None),
+    ("sp_posicoes", sv, U_SV, "In some sentence positions, the core verb and the particle appear as one word", None),
+    ("sp_nome", sv, U_SV, "The particle is traditionally referred to as a", "\"separable prefix\"."),
+    ("sp_simples", sv, U_SV, "In matrix declarative clauses that lack auxiliary verbs", "clause-final position."),
+    ("sp_complexos", sv, U_SV, "The second two examples, sentences c and d, contain the so-called", None),
+    ("sp_dois_sentidos", sv, U_SV, "In German, among other languages, some verbs can exist as separable and inseparable forms with different meanings.", None),
+    ("sp_umfahren", sv, U_SV, "For the verb umfahren (particle um-) one even gets opposite meanings:", "opposite meanings:"),
+    ("sp_escrita", sv, U_SV, "The infinitive forms of these two verbs umfahren are only identical in written form.", None),
+    ("sp_ingles", sv, U_SV, "English has many phrasal or compound verb forms that are somewhat analogous to separable verbs.", None),
+    ("ins_def", gvb, U_GVB, "There are some verbs which have a permanent prefix at their beginning.", None),
+    ("ins_atono", gvb, U_GVB, "These prefixes are never stressed.", None),
+    ("ins_lista", gvb, U_GVB, "The most common permanent prefixes found in German are", "and zer-."),
+    ("ins_sentido", gvb, U_GVB, "The meaning of the permanent prefixes does not have a real system", "subtle or drastic."),
+    ("ins_be", gvb, U_GVB, "be- often makes a transitive verb from an intransitive verb.", None),
+    ("sep_def", gvb, U_GVB, "Many verbs have a separable prefix that changes the meaning of the root verb", None),
+    ("sep_tonico", gvb, U_GVB, "When attached, these prefixes are always stressed.", None),
+    ("sep_posicao", gvb, U_GVB, "German sentence structure normally places verbs in second position or final position.", None),
+    ("sep_final", gvb, U_GVB, "For separable prefix verbs, the prefix always appears in final position.", None),
+    ("sep_junto", gvb, U_GVB, "If a particular sentence's structure places the entire verb in final position then the prefix and root verb appear together.", None),
+    ("sep_separado", gvb, U_GVB, "If a sentence places the verb in second position", None),
+    ("sep_duas", gvb, U_GVB, "A small number of verbs have a prefix that is separable in some uses and inseparable in others.", None),
+    ("sep_figurado", gvb, U_GVB, "If one of the two meanings is figurative, the inseparable version stands for this figurative meaning:", "figurative meaning:"),
+    ("sep_zu", gvb, U_GVB, "One simply puts the preposition zu before the bare infinitive, before the permanent prefix, but after the separable prefix.", None),
+    ("sep_part_ge", gvb, U_GVB, "Verbs with non-initial stress", "do not have ge- added to the verb."),
+    ("sep_part_fica", gvb, U_GVB, "The separable prefix remains in place.", None)]:
+    nota(ch, lin, url, com, fim)
+_si = secao(gvb, "Inseparable prefixes"); _ss = secao(gvb, "Separable prefixes")
+sp_ins_pares = [{"valor": l, "trecho": l, "url": U_GVB} for l in _si if " – " in l and re.match(r"^[a-zäöüß-]+, \"", l)]
+sp_sep_linhas = [{"valor": l, "trecho": l, "url": U_GVB} for l in _ss[1:] if l.strip()]
+sp_ank = []
+for k, l in enumerate(sv):
+    if re.match(r"^Sie \w+ sofort \w+\.$", l) and k + 2 < len(sv) and sv[k + 2].startswith("'"): sp_ank.append({"valor": l, "glosa": sv[k + 1], "en": sv[k + 2].strip("'"), "trecho": l + " | " + sv[k + 1] + " | " + sv[k + 2], "url": U_SV})
+sp_umf = [{"valor": l, "trecho": l, "url": U_SV} for l in sv if re.match(r"^(inseparable|separable|either – ambiguous): ", l)]
+sp_zu = [{"valor": l, "trecho": l, "url": U_GVB} for l in secao(gvb, "The zu-infinitive")[:12] if re.match(r"^(zu \w+|\w+zu\w+|Ich \w+ .*zu).* '", l)]
+sp_part = [{"valor": l, "trecho": l, "url": U_GVB} for l in gvb if re.match(r"^Note: Ich habe den Baum um", l) or l in ("weggetragen", "umverteilt")]
+sp_legen = []
+for tit in ("Aspect prefixes", "Directional / Motion Prefixes", "Transformative prefixes"):
+    for l in secao(gvb, tit):
+        c = cel(l)
+        if len(c) >= 3 and c[0] not in ("Prefix",) and c[1] in ("legen", "legt"): sp_legen.append({"grupo": tit, "celulas": c, "trecho": l, "url": U_GVB})
+if len(sp_ins_pares) < 5: erros.append("separáveis: pares de prefixo inseparável não achados (%d)" % len(sp_ins_pares))
+if len(sp_ank) != 4: erros.append("separáveis: as quatro frases de ankommen não foram achadas (%d)" % len(sp_ank))
+if len(sp_umf) != 3: erros.append("separáveis: as três linhas de umfahren não foram achadas (%d)" % len(sp_umf))
+if len(sp_legen) < 20: erros.append("separáveis: tabela de prefixos com legen incompleta (%d)" % len(sp_legen))
+if len(sp_zu) < 4: erros.append("separáveis: exemplos do infinitivo com zu não achados (%d)" % len(sp_zu))
 
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
@@ -707,7 +766,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))
