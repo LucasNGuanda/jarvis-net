@@ -6545,6 +6545,315 @@
    }
   ]
  },
+ "ordem": {
+  "linhas": {
+   "German_sentence_structure": [
+    "== Independent clauses ==",
+    "== Declarative sentences ==",
+    "Declarative sentences use V2 (verb in the second position) word order: the finite verb is preceded by one and only one constituent (unlike in English, this does not need to be the subject); in Germanic tradition, the position occupied by this constituent is referred to as the prefield (Vorfeld). Coordinating conjunctions like und ('and') or aber ('but') precede both the prefield and the finite verb, and so do topicalised elements (similarly to \"that\" in English phrases such as \"that I don't know\"). The prefield is often used to convey emphasis.",
+    "Ich sehe den Baum.",
+    "ich",
+    "I.NOM",
+    "seh-e",
+    "see.PRS-1SG",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "ich seh-e den Baum",
+    "I.NOM see.PRS-1SG the.ACC.SG.M tree.ACC.SG",
+    "'I see the tree.'",
+    "Den Baum sehe ich.",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "seh-e",
+    "see.PRS-1SG",
+    "ich",
+    "I.NOM",
+    "den Baum seh-e ich",
+    "the.ACC.SG.M tree.ACC.SG see.PRS-1SG I.NOM",
+    "'I see the tree.'",
+    "Du siehst den Fluss, und ich sehe den Baum.",
+    "du",
+    "you.SG",
+    "siehst",
+    "see.PRS.2SG",
+    "den",
+    "the.ACC.SG.M",
+    "Fluss",
+    "river.ACC.SG",
+    "und",
+    "and",
+    "ich",
+    "I.NOM",
+    "seh-e",
+    "see.PRS.1SG",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "du siehst den Fluss und ich seh-e den Baum",
+    "you.SG see.PRS.2SG the.ACC.SG.M river.ACC.SG and I.NOM see.PRS.1SG the.ACC.SG.M tree.ACC.SG",
+    "'You see the river, and I see the tree.'",
+    "Non-finite verbs as well as separable particles are placed at the end of the sentence:",
+    "Der König ist an der Burg angekommen.",
+    "der",
+    "the.NOM.SG.M",
+    "König",
+    "king.NOM.SG",
+    "ist",
+    "be.PRS.3SG",
+    "an",
+    "at",
+    "der",
+    "the.DAT.SG.F",
+    "Burg",
+    "castle.DAT.SG",
+    "an=ge-komm-en",
+    "on=PST.PTCP1‍-come-PST.PTCP1‍",
+    "der König ist an der Burg an=ge-komm-en",
+    "the.NOM.SG.M king.NOM.SG be.PRS.3SG at the.DAT.SG.F castle.DAT.SG on=PST.PTCP1‍-come-PST.PTCP1‍",
+    "lit. \"is on-come\") at the castle.'",
+    "Der König kam an der Burg an.",
+    "der",
+    "the.NOM.SG.M",
+    "König",
+    "king.NOM.SG",
+    "kam",
+    "come.PST.3SG",
+    "an",
+    "at",
+    "der",
+    "the.DAT.SG.F",
+    "Burg",
+    "castle.DAT.SG",
+    "an",
+    "on",
+    "der König kam an der Burg an",
+    "the.NOM.SG.M king.NOM.SG come.PST.3SG at the.DAT.SG.F castle.DAT.SG on",
+    "'The King arrived (lit. \"on-came\") at the castle.'",
+    "Der König wird an der Burg ankommen.",
+    "der",
+    "the.NOM.SG.M",
+    "König",
+    "king.NOM.SG",
+    "wird",
+    "will.PRS.3SG",
+    "an",
+    "at",
+    "der",
+    "the.DAT.SG.F",
+    "Burg",
+    "castle.DAT.SG",
+    "an=komm-en",
+    "on=come-INF",
+    "der König wird an der Burg an=komm-en",
+    "the.NOM.SG.M king.NOM.SG will.PRS.3SG at the.DAT.SG.F castle.DAT.SG on=come-INF",
+    "lit. \"will on-come\") at the castle.'",
+    "In the midfield (the part of the clause between the position of the finite verb and that of the clause-final verb cluster), German word order is highly variable.",
+    "Conventional German syntax presents information within a declarative sentence in the following order:[citation needed ]",
+    "Wichtigstes (what is the most important thing within all the elements following the finite verb?)",
+    "The word da when taking the meaning of \"then suddenly\" must take the first place. Dann ('then') does so often, but not necessarily; otherwise, the subject of the sentence may take first place.",
+    "If the verb is the most important, the unconjugated (normally second) part of the separable verb is placed here, but still separated from the conjugated (normally first) part. If the verb is not separable or periphrastical, the infinitive is used.",
+    "Was ('what?' - the conjugated verb)",
+    "In this case, a form of tun is inserted for the conjugated verb, as in \"Arbeiten tun wir\" (\"Working, that's what we do\").",
+    "Wer ('who?' - the subject)",
+    "Wem ('to/for whom' – dative object)",
+    "Wann ('when' – time)",
+    "Warum ('why' – reason)",
+    "Wie ('how' – manner)",
+    "Wo ('where' – place)",
+    "Wen ('whom' – accusative object)",
+    "Wohin/Woher ('to/from where')",
+    "Verb, nochmal (first part of the separable verb)",
+    "Wir gehen am Freitag miteinander ins Kino. Literally, 'We go on Friday together to the movies.'",
+    "Wegen ihres Jahrestages bereiten wir unseren Eltern einen Ausflug nach München vor. Literally, 'Because of their anniversary plan we our parents a trip to Munich.'",
+    "In conversational past tense, comparisons can be put after both parts of the verb. So:",
+    "Mein Bernhardiner ist/war größer gewesen als ich. / Mein Bernhardiner war größer als ich.",
+    "OR",
+    "Mein Bernhardiner ist/war größer als ich gewesen.",
+    "'My St. Bernard (dog) has/had been bigger than I. / My St. Bernard was bigger than I.'",
+    "German often structures a sentence according to increasing importance of the phrase towards the conversation. So:",
+    "Wir gehen am Donnerstag ins Kino. 'We're going to the movies on Thursday.'",
+    "BUT",
+    "An welchem Tag gehen wir ins Kino? '(On) What day are we going to the movies?'",
+    "Am Donnerstag gehen wir ins Kino. 'On Thursday we're going to the movies.'",
+    "OR",
+    "Wir gehen am Donnerstag ins Kino. 'We're going on Thursday to the movies.'",
+    "In ditransitive sentences, pronouns usually go between the verb and all other elements of the sentence:",
+    "Maria gibt mir morgen das Hemd. 'Maria is giving me tomorrow the shirt.'",
+    "BUT",
+    "Maria gibt es mir morgen. 'Maria is giving it to me tomorrow.'",
+    "== Inversion ==",
+    "|  | This section does not cite any sources. Please help improve this section by adding citations to reliable sources. Unsourced material may be challenged and removed. (October 2021) (Learn how and when to remove this message)",
+    "An inversion is used to emphasize an adverbial phrase, a predicative, an object, or an inner verbal phrase in a sentence. The subject phrase, at the beginning of an indicative unstressed sentence, is moved directly behind the conjugated verb, and the component to be emphasized is moved to the beginning of the sentence as the conjugated verb is always the second sentence element in such indicative statements.",
+    "Example 1:",
+    "\"Ich fliege schnell.\" 'I fly fast.' – unstressed",
+    "\"Schnell fliege ich.\" 'I fly fast.' – stressed \"schnell\"/'fast' (i.e., \"Fast is how I fly.\")",
+    "Example 2:",
+    "\"Du bist wunderschön.\" 'You are lovely.\" – unstressed",
+    "\"Wunderschön bist du.\" 'You are lovely.' – stressed \"wunderschön\"/'beautiful' (i.e., \"Lovely is what you are.\")",
+    "Example 3:",
+    "\"Ich bin gelaufen.\" 'I ran.' – unstressed",
+    "\"Gelaufen bin ich!\" 'I ran!' – stressed \"gelaufen\"/'ran' (i.e., \"Run is what I did!\")",
+    "== Equal main clauses ==",
+    "Verb-second is retained also in the subsequent elements of equal main clauses which are recognizable by their conjunctions, especially: und ('and'), oder ('or'), aber ('but'), sondern ('but rather'), doch ('though'), jedoch ('however'), denn ('because').",
+    "Auguste Viktoria verlässt uns, denn Wilhelm dankt ab.",
+    "Auguste",
+    "Auguste",
+    "Viktoria",
+    "Viktoria.NOM",
+    "verlässt",
+    "leaves.PRS-3SG",
+    "uns,",
+    "us.1PL.ACC",
+    "denn",
+    "because",
+    "Wilhelm",
+    "Wilhelm.NOM",
+    "dankt",
+    "thanks.PRS.3SG",
+    "ab",
+    "off",
+    "Auguste Viktoria verlässt uns, denn Wilhelm dankt ab",
+    "Auguste Viktoria.NOM leaves.PRS-3SG us.1PL.ACC because Wilhelm.NOM thanks.PRS.3SG off",
+    "lit. \"thanks off\").'",
+    "Unlike the synonymous but (in standard German) subordinating weil/da, denn cannot introduce the entire sentence.",
+    "== Interrogative sentences ==",
+    "Questions are generally divided into yes–no questions and wh-questions.",
+    "Specific questions are similar to inverted statements. They begin with a question word, which is followed by the conjugated verb, followed by the subject (if there is one), and then the rest of the sentence.[citation needed ]",
+    "Was machst du jetzt? (\"What are you doing now?\")",
+    "Wer geht ins Kino? (\"Who is going to the cinema?\" – In this sentence, the interrogative pronoun wer serves as the subject)",
+    "== Yes–no questions ==",
+    "In yes–no questions, the verb-initial word order (V1) is used: the finite verb occupies the first position in the sentence; here, there is no prefield.",
+    "Siehst du den Baum?",
+    "siehst",
+    "see.PRS.2SG",
+    "du",
+    "you.SG",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "siehst du den Baum",
+    "see.PRS.2SG you.SG the.ACC.SG.M tree.ACC.SG",
+    "'Do you see the tree?'",
+    "However, conjunctions and topicalised elements still precede the finite verb:",
+    "Aber hast du den Baum gesehen?",
+    "aber",
+    "but",
+    "hast",
+    "have.PRS.2SG",
+    "du",
+    "you.SG",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "ge-seh-en",
+    "PST.PTCP1‍-see-PST.PTCP1‍",
+    "aber hast du den Baum ge-seh-en",
+    "but have.PRS.2SG you.SG the.ACC.SG.M tree.ACC.SG PST.PTCP1‍-see-PST.PTCP1‍",
+    "'But have you seen the tree?'",
+    "Den Baum, hast du den gesehen?",
+    "den",
+    "the.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "hast",
+    "have.PRS.2SG",
+    "du",
+    "you.SG",
+    "den",
+    "DEM.ACC.SG.M",
+    "ge-seh-en",
+    "PST.PTCP1‍-see-PST.PTCP1‍",
+    "den Baum hast du den ge-seh-en",
+    "the.ACC.SG.M tree.ACC.SG have.PRS.2SG you.SG DEM.ACC.SG.M PST.PTCP1‍-see-PST.PTCP1‍",
+    "'The tree, have you seen it?'",
+    "== Wh questions ==",
+    "Wh questions work in much the same way as they do in English. Like English, German also has Wh-movement:",
+    "Welchen Baum hast du gesehen?",
+    "welchen",
+    "INTERR.DET.ACC.SG.M",
+    "Baum",
+    "tree.ACC.SG",
+    "hast",
+    "have.PRS.2SG",
+    "du",
+    "you.SG",
+    "ge-seh-en",
+    "PST.PTCP1‍-see-PST.PTCP1‍",
+    "welchen Baum hast du ge-seh-en",
+    "INTERR.DET.ACC.SG.M tree.ACC.SG have.PRS.2SG you.SG PST.PTCP1‍-see-PST.PTCP1‍",
+    "'What tree have you seen?'",
+    "Wohin gehen wir?",
+    "wohin",
+    "whither",
+    "geh-en",
+    "go.PRS-1PL",
+    "wir",
+    "we.NOM",
+    "wohin geh-en wir",
+    "whither go.PRS-1PL we.NOM",
+    "'Where are we going?'",
+    "== Commands ==",
+    "For commands, the imperative mood is used. Like questions, commands use V1 word order:",
+    "Reich(e) mir das Salz!",
+    "reich-(e)",
+    "pass-IMP.SG",
+    "mir",
+    "I.DAT",
+    "das",
+    "the.ACC.SG.N",
+    "Salz",
+    "salt.ACC.SG",
+    "reich-(e) mir das Salz",
+    "pass-IMP.SG I.DAT the.ACC.SG.N salt.ACC.SG",
+    "'Pass me the salt!'",
+    "In contemporary German, the imperative singular ending -e is usually omitted. The second-person-singular pronouns du 'you (sg)' and ihr 'you (pl)' are redundant but sometimes used for emphasis:",
+    "Bring(e) [du] mir das Buch!",
+    "bring(e)",
+    "fetch-IMP.SG",
+    "[du]",
+    "[you]",
+    "mir",
+    "I.DAT",
+    "das",
+    "the.ACC.SG.N",
+    "Buch",
+    "book.ACC.SG",
+    "bring(e) [du] mir das Buch",
+    "fetch-IMP.SG [you] I.DAT the.ACC.SG.N book.ACC.SG",
+    "'Fetch me the book!'",
+    "Like in English, nouns or non-finite verb forms can sometimes be used to give commands:",
+    "Achtung Stufe!",
+    "Achtung",
+    "attention.NOM.SG",
+    "Stufe",
+    "step.NOM.SG",
+    "Achtung Stufe",
+    "attention.NOM.SG step.NOM.SG",
+    "'Mind the step!'",
+    "Warm anziehen nicht vergessen!",
+    "warm",
+    "warm.ADJ",
+    "an=zieh-en",
+    "on=pull-INF",
+    "nicht",
+    "not",
+    "vergess-en",
+    "forget-INF",
+    "warm an=zieh-en nicht vergess-en",
+    "warm.ADJ on=pull-INF not forget-INF",
+    "'Don't forget to dress warmly!'"
+   ]
+  },
+  "url": "https://en.wikipedia.org/wiki/German_sentence_structure",
+  "fonte": "Wikipedia (en): German sentence structure, seção 'Independent clauses'"
+ },
  "notas": {
   "alf_26_4": {
    "valor": "The modern German alphabet consists of the twenty-six letters of the ISO basic Latin alphabet plus four special letters.",
@@ -8105,6 +8414,106 @@
    "valor": "\"Inherent\" or \"pronominal\" (inherently or essentially) reflexive verbs lack the corresponding non-reflexive from which they can be synchronically derived.",
    "trecho": "\"Inherent\" or \"pronominal\" (inherently or essentially) reflexive verbs lack the corresponding non-reflexive from which they can be synchronically derived. In other words, the reflexive pronoun \"is an inherent part of an unergative reflexive or reciprocal verb with no meaning of its own, and an obligatory part of the verb's lexical entry\":",
    "url": "https://en.wikipedia.org/wiki/Reflexive_verb"
+  },
+  "or_intro": {
+   "valor": "Additionally, German, like all living Germanic standard languages except English, uses V2 word order (verb second), though generally in independent clauses.",
+   "trecho": "The basic sentence in German can be seen following the (Standard Average European) subject–verb–object word order (SVO). Additionally, German, like all living Germanic standard languages except English, uses V2 word order (verb second), though generally in independent clauses. In normal dependent clauses, the finite verb is placed last, followed by the infinite verb if existing, whereas main clauses including an auxiliary verb reserve the default final position for the infinite verb, keeping the finite verb second. Hence, both of these sentence types apply subject–object–verb word order (SOV),",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_v2": {
+   "valor": "Declarative sentences use V2 (verb in the second position) word order: the finite verb is preceded by one and only one constituent (unlike in English, this does not need to be the subject); in Germanic tradition, the position occupied by this constituent is referred to as the prefield (Vorfeld).",
+   "trecho": "Declarative sentences use V2 (verb in the second position) word order: the finite verb is preceded by one and only one constituent (unlike in English, this does not need to be the subject); in Germanic tradition, the position occupied by this constituent is referred to as the prefield (Vorfeld). Coordinating conjunctions like und ('and') or aber ('but') precede both the prefield and the finite verb, and so do topicalised elements (similarly to \"that\" in English phrases such as \"that I don't know\"). The prefield is often used to convey emphasis.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_conj": {
+   "valor": "Coordinating conjunctions like und ('and') or aber ('but') precede both the prefield and the finite verb",
+   "trecho": "Declarative sentences use V2 (verb in the second position) word order: the finite verb is preceded by one and only one constituent (unlike in English, this does not need to be the subject); in Germanic tradition, the position occupied by this constituent is referred to as the prefield (Vorfeld). Coordinating conjunctions like und ('and') or aber ('but') precede both the prefield and the finite verb, and so do topicalised elements (similarly to \"that\" in English phrases such as \"that I don't know\"). The prefield is often used to convey emphasis.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_enfase": {
+   "valor": "The prefield is often used to convey emphasis.",
+   "trecho": "Declarative sentences use V2 (verb in the second position) word order: the finite verb is preceded by one and only one constituent (unlike in English, this does not need to be the subject); in Germanic tradition, the position occupied by this constituent is referred to as the prefield (Vorfeld). Coordinating conjunctions like und ('and') or aber ('but') precede both the prefield and the finite verb, and so do topicalised elements (similarly to \"that\" in English phrases such as \"that I don't know\"). The prefield is often used to convey emphasis.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_fim": {
+   "valor": "Non-finite verbs as well as separable particles are placed at the end of the sentence:",
+   "trecho": "Non-finite verbs as well as separable particles are placed at the end of the sentence:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_meio": {
+   "valor": "In the midfield (the part of the clause between the position of the finite verb and that of the clause-final verb cluster), German word order is highly variable.",
+   "trecho": "In the midfield (the part of the clause between the position of the finite verb and that of the clause-final verb cluster), German word order is highly variable.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_import": {
+   "valor": "German often structures a sentence according to increasing importance of the phrase towards the conversation.",
+   "trecho": "German often structures a sentence according to increasing importance of the phrase towards the conversation. So:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_pron": {
+   "valor": "In ditransitive sentences, pronouns usually go between the verb and all other elements of the sentence:",
+   "trecho": "In ditransitive sentences, pronouns usually go between the verb and all other elements of the sentence:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_inv": {
+   "valor": "An inversion is used to emphasize an adverbial phrase, a predicative, an object, or an inner verbal phrase in a sentence.",
+   "trecho": "An inversion is used to emphasize an adverbial phrase, a predicative, an object, or an inner verbal phrase in a sentence. The subject phrase, at the beginning of an indicative unstressed sentence, is moved directly behind the conjugated verb, and the component to be emphasized is moved to the beginning of the sentence as the conjugated verb is always the second sentence element in such indicative statements.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_inv2": {
+   "valor": "The subject phrase, at the beginning of an indicative unstressed sentence, is moved directly behind the conjugated verb, and the component to be emphasized is moved to the beginning of the sentence as the conjugated verb is always the second sentence element in such indicative statements.",
+   "trecho": "An inversion is used to emphasize an adverbial phrase, a predicative, an object, or an inner verbal phrase in a sentence. The subject phrase, at the beginning of an indicative unstressed sentence, is moved directly behind the conjugated verb, and the component to be emphasized is moved to the beginning of the sentence as the conjugated verb is always the second sentence element in such indicative statements.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_iguais": {
+   "valor": "Verb-second is retained also in the subsequent elements of equal main clauses which are recognizable by their conjunctions, especially: und ('and'), oder ('or'), aber ('but'), sondern ('but rather'), doch ('though'), jedoch ('however'), denn ('because').",
+   "trecho": "Verb-second is retained also in the subsequent elements of equal main clauses which are recognizable by their conjunctions, especially: und ('and'), oder ('or'), aber ('but'), sondern ('but rather'), doch ('though'), jedoch ('however'), denn ('because').",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_denn": {
+   "valor": "Unlike the synonymous but (in standard German) subordinating weil/da, denn cannot introduce the entire sentence.",
+   "trecho": "Unlike the synonymous but (in standard German) subordinating weil/da, denn cannot introduce the entire sentence.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_perg": {
+   "valor": "Questions are generally divided into yes–no questions and wh-questions.",
+   "trecho": "Questions are generally divided into yes–no questions and wh-questions.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_wh": {
+   "valor": "They begin with a question word, which is followed by the conjugated verb, followed by the subject (if there is one), and then the rest of the sentence.",
+   "trecho": "Specific questions are similar to inverted statements. They begin with a question word, which is followed by the conjugated verb, followed by the subject (if there is one), and then the rest of the sentence.[citation needed ]",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_sn": {
+   "valor": "In yes–no questions, the verb-initial word order (V1) is used: the finite verb occupies the first position in the sentence; here, there is no prefield.",
+   "trecho": "In yes–no questions, the verb-initial word order (V1) is used: the finite verb occupies the first position in the sentence; here, there is no prefield.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_sn2": {
+   "valor": "However, conjunctions and topicalised elements still precede the finite verb:",
+   "trecho": "However, conjunctions and topicalised elements still precede the finite verb:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_imp": {
+   "valor": "Like questions, commands use V1 word order:",
+   "trecho": "For commands, the imperative mood is used. Like questions, commands use V1 word order:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_imp_e": {
+   "valor": "In contemporary German, the imperative singular ending -e is usually omitted.",
+   "trecho": "In contemporary German, the imperative singular ending -e is usually omitted. The second-person-singular pronouns du 'you (sg)' and ihr 'you (pl)' are redundant but sometimes used for emphasis:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_imp_nf": {
+   "valor": "Like in English, nouns or non-finite verb forms can sometimes be used to give commands:",
+   "trecho": "Like in English, nouns or non-finite verb forms can sometimes be used to give commands:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "or_dep": {
+   "valor": "Dependent clauses follow the Vfinal scheme (if applicable, in subject-object-verb word order):",
+   "trecho": "Dependent clauses follow the Vfinal scheme (if applicable, in subject-object-verb word order):",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
   }
  },
  "palavras": {
@@ -59642,6 +60051,224 @@
     }
    ]
   },
+  "fliegen": {
+   "url": "https://en.wiktionary.org/wiki/fliegen",
+   "fonte": "Wiktionary (en): fliegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfliːɡn̩/",
+      "/ˈfliːɡŋ̍/"
+     ],
+     "trecho": "IPA(key): /ˈfliːɡn̩/, /ˈfliːɡŋ̍/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vliegen, Old High German fliogan, from Proto-West Germanic *fleugan, from Proto-Germanic *fleuganą, from Proto-Indo-European *plewk-. Compare Bavarian fliagn, Dutch vliegen, Low German flegen, English fly, Danish flyve."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "fliegen (class 2 strong, third-person singular present fliegt, past tense flog, past participle geflogen, past subjunctive flöge, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to fly; to travel by air [auxiliary sein]",
+      "(intransitive, figuratively) to rush; to fly; to go quickly [auxiliary sein]",
+      "(transitive) to fly; to pilot [auxiliary haben]",
+      "(transitive) to transport by air [auxiliary haben]",
+      "(intransitive, colloquial) to get the axe, to get kicked out [auxiliary sein]",
+      "(intransitive, colloquial) to fall; to fall down [auxiliary sein]"
+     ],
+     "exemplos": [
+      [
+       "Ich fliege morgen in die Vereinigten Staaten.",
+       "I'm flying to the United States tomorrow."
+      ],
+      [
+       "... könnte von der Akademie fliegen.",
+       "... could get kicked out of academy."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(intransitive) to fly; to travel by air [auxiliary sein]",
+       [
+        [
+         "Ich fliege morgen in die Vereinigten Staaten.",
+         "I'm flying to the United States tomorrow."
+        ]
+       ]
+      ],
+      [
+       "(intransitive, figuratively) to rush; to fly; to go quickly [auxiliary sein]",
+       []
+      ],
+      [
+       "(transitive) to fly; to pilot [auxiliary haben]",
+       []
+      ],
+      [
+       "(transitive) to transport by air [auxiliary haben]",
+       []
+      ],
+      [
+       "(intransitive, colloquial) to get the axe, to get kicked out [auxiliary sein]",
+       [
+        [
+         "... könnte von der Akademie fliegen.",
+         "... could get kicked out of academy."
+        ]
+       ]
+      ],
+      [
+       "(intransitive, colloquial) to fall; to fall down [auxiliary sein]",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "fliegt"
+      ],
+      "past tense": [
+       "flog"
+      ],
+      "past participle": [
+       "geflogen"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 2 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of fliegen (class 2 strong, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "fliegen"
+       ],
+       "pres|part": [
+        "fliegend"
+       ],
+       "past|part": [
+        "geflogen"
+       ],
+       "1|s|pres": [
+        "ich fliege"
+       ],
+       "1|p|pres": [
+        "wir fliegen"
+       ],
+       "1|s|sub:I": [
+        "ich fliege"
+       ],
+       "1|p|sub:I": [
+        "wir fliegen"
+       ],
+       "2|s|pres": [
+        "du fliegst"
+       ],
+       "2|p|pres": [
+        "ihr fliegt"
+       ],
+       "2|s|sub:I": [
+        "du fliegest"
+       ],
+       "2|p|sub:I": [
+        "ihr flieget"
+       ],
+       "3|s|pres": [
+        "er fliegt"
+       ],
+       "3|p|pres": [
+        "sie fliegen"
+       ],
+       "3|s|sub:I": [
+        "er fliege"
+       ],
+       "3|p|sub:I": [
+        "sie fliegen"
+       ],
+       "1|s|pret": [
+        "ich flog"
+       ],
+       "1|p|pret": [
+        "wir flogen"
+       ],
+       "1|s|sub:II": [
+        "ich flöge"
+       ],
+       "1|p|sub:II": [
+        "wir flögen"
+       ],
+       "2|s|pret": [
+        "du flogst"
+       ],
+       "2|p|pret": [
+        "ihr flogt"
+       ],
+       "2|s|sub:II": [
+        "du flögest",
+        "du flögst"
+       ],
+       "2|p|sub:II": [
+        "ihr flöget",
+        "ihr flögt"
+       ],
+       "3|s|pret": [
+        "er flog"
+       ],
+       "3|p|pret": [
+        "sie flogen"
+       ],
+       "3|s|sub:II": [
+        "er flöge"
+       ],
+       "3|p|sub:II": [
+        "sie flögen"
+       ],
+       "s|imp": [
+        "flieg (du)",
+        "fliege (du)"
+       ],
+       "p|imp": [
+        "fliegt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben or sein"
+     }
+    }
+   ]
+  },
   "folgen": {
    "url": "https://en.wiktionary.org/wiki/folgen",
    "fonte": "Wiktionary (en): folgen",
@@ -79319,6 +79946,250 @@
     }
    ]
   },
+  "reichen": {
+   "url": "https://en.wiktionary.org/wiki/reichen",
+   "fonte": "Wiktionary (en): reichen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁaɪ̯çn̩/",
+      "/ˈʁaɪ̯çən/"
+     ],
+     "trecho": "IPA(key): /ˈʁaɪ̯çn̩/, /ˈʁaɪ̯çən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German reichen, from Old High German reihhen, reichen, from Proto-West Germanic *raikijan, from Proto-Germanic *raikijaną. Compare Dutch reiken, English reach.",
+    "reichen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "reichen (weak, third-person singular present reicht, past tense reichte, past participle gereicht, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to reach (extend a certain distance)",
+      "(ditransitive) to pass, to hand, to serve, to put within reach",
+      "(intransitive) to suffice, to be enough, to do (for a certain purpose)"
+     ],
+     "exemplos": [
+      [
+       "Der Turm reicht fast bis zum Himmel.",
+       "The tower almost reaches the sky."
+      ],
+      [
+       "Bitte reich mir die Butter.",
+       "Please pass the butter."
+      ],
+      [
+       "Reichen wir uns die Hand.",
+       "Let's shake hands. (Lit. Let's reach our hands out to each other.)"
+      ],
+      [
+       "Vier Äpfel reichen für den Strudel.",
+       "Four apples are enough for the strudel."
+      ],
+      [
+       "Mir reicht's!",
+       "I've had enough!"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(intransitive) to reach (extend a certain distance)",
+       [
+        [
+         "Der Turm reicht fast bis zum Himmel.",
+         "The tower almost reaches the sky."
+        ]
+       ]
+      ],
+      [
+       "(ditransitive) to pass, to hand, to serve, to put within reach",
+       [
+        [
+         "Bitte reich mir die Butter.",
+         "Please pass the butter."
+        ],
+        [
+         "Reichen wir uns die Hand.",
+         "Let's shake hands. (Lit. Let's reach our hands out to each other.)"
+        ]
+       ]
+      ],
+      [
+       "(intransitive) to suffice, to be enough, to do (for a certain purpose)",
+       [
+        [
+         "Vier Äpfel reichen für den Strudel.",
+         "Four apples are enough for the strudel."
+        ],
+        [
+         "Mir reicht's!",
+         "I've had enough!"
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "reicht"
+      ],
+      "past tense": [
+       "reichte"
+      ],
+      "past participle": [
+       "gereicht"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of reichen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "reichen"
+       ],
+       "pres|part": [
+        "reichend"
+       ],
+       "past|part": [
+        "gereicht"
+       ],
+       "1|s|pres": [
+        "ich reiche"
+       ],
+       "1|p|pres": [
+        "wir reichen"
+       ],
+       "1|s|sub:I": [
+        "ich reiche"
+       ],
+       "1|p|sub:I": [
+        "wir reichen"
+       ],
+       "2|s|pres": [
+        "du reichst"
+       ],
+       "2|p|pres": [
+        "ihr reicht"
+       ],
+       "2|s|sub:I": [
+        "du reichest"
+       ],
+       "2|p|sub:I": [
+        "ihr reichet"
+       ],
+       "3|s|pres": [
+        "er reicht"
+       ],
+       "3|p|pres": [
+        "sie reichen"
+       ],
+       "3|s|sub:I": [
+        "er reiche"
+       ],
+       "3|p|sub:I": [
+        "sie reichen"
+       ],
+       "1|s|pret": [
+        "ich reichte"
+       ],
+       "1|p|pret": [
+        "wir reichten"
+       ],
+       "1|s|sub:II": [
+        "ich reichte"
+       ],
+       "1|p|sub:II": [
+        "wir reichten"
+       ],
+       "2|s|pret": [
+        "du reichtest"
+       ],
+       "2|p|pret": [
+        "ihr reichtet"
+       ],
+       "2|s|sub:II": [
+        "du reichtest"
+       ],
+       "2|p|sub:II": [
+        "ihr reichtet"
+       ],
+       "3|s|pret": [
+        "er reichte"
+       ],
+       "3|p|pret": [
+        "sie reichten"
+       ],
+       "3|s|sub:II": [
+        "er reichte"
+       ],
+       "3|p|sub:II": [
+        "sie reichten"
+       ],
+       "s|imp": [
+        "reich (du)",
+        "reiche (du)"
+       ],
+       "p|imp": [
+        "reicht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "reichen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of reich:",
+      "strong genitive masculine/neuter singular",
+      "weak/mixed genitive/dative all-gender singular",
+      "strong/weak/mixed accusative masculine singular",
+      "strong dative plural",
+      "weak/mixed all-case plural"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    }
+   ]
+  },
   "reisen": {
    "url": "https://en.wiktionary.org/wiki/reisen",
    "fonte": "Wiktionary (en): reisen",
@@ -91120,6 +91991,361 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "verlassen": {
+   "url": "https://en.wiktionary.org/wiki/verlassen",
+   "fonte": "Wiktionary (en): verlassen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fərˈlasən/",
+      "/fɛr-/",
+      "[fɐˈlasn̩]",
+      "[fɛɐ̯-]",
+      "[-sən]"
+     ],
+     "trecho": "IPA(key): /fərˈlasən/, /fɛr-/, [fɐˈlasn̩], [fɛɐ̯-], [-sən]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German verlāȥen, Old High German firlāȥan, from Proto-West Germanic *fralātan, from Proto-Germanic *fralētaną. Cognate with Dutch verlaten, archaic and/or dialectal English forlet, and Middle Low German vorlaten. Equivalent to ver- (“for-”) +‎ lassen (“let, leave”).",
+    "verlassen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "verlassen (class 7 strong, third-person singular present verlässt, past tense verließ, past participle verlassen, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to leave, to abandon; to depart, to forsake",
+      "(reflexive) to trust; to rely on [with auf (+ accusative) ‘someone/something’]",
+      "to leave, to desert, to dump (e.g. a partner in a romantic relationship)",
+      "(figuratively) to pass away; to cease; to die (with direct object uns)",
+      "(rare) to exit or close a computer program or app"
+     ],
+     "exemplos": [
+      [
+       "Die Ratten verlassen das sinkende Schiff.",
+       "The rats are abandoning the sinking ship."
+      ],
+      [
+       "Er verließ das Haus um 7 Uhr.",
+       "He left the house at 7 o'clock."
+      ],
+      [
+       "Nach dreijähriger Beziehung verließ sie ihn.",
+       "After three years of an affectionate relationship, she left him."
+      ],
+      [
+       "Es tut mir leid, aber deine Mutter hat uns gestern Nacht verlassen.",
+       "I am sorry, but your mother passed away last night."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to leave, to abandon; to depart, to forsake",
+       [
+        [
+         "Die Ratten verlassen das sinkende Schiff.",
+         "The rats are abandoning the sinking ship."
+        ],
+        [
+         "Er verließ das Haus um 7 Uhr.",
+         "He left the house at 7 o'clock."
+        ],
+        [
+         "Nach dreijähriger Beziehung verließ sie ihn.",
+         "After three years of an affectionate relationship, she left him."
+        ],
+        [
+         "Es tut mir leid, aber deine Mutter hat uns gestern Nacht verlassen.",
+         "I am sorry, but your mother passed away last night."
+        ]
+       ]
+      ],
+      [
+       "(reflexive) to trust; to rely on [with auf (+ accusative) ‘someone/something’]",
+       [
+        [
+         "Ich verlasse mich darauf, dass du morgen da bist.",
+         "I rely on your being there tomorrow."
+        ],
+        [
+         "Ich habe mich auf dich verlassen!",
+         "I've put my trust in you!"
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "verlässt"
+      ],
+      "past tense": [
+       "verließ"
+      ],
+      "past participle": [
+       "verlassen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 7 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of verlassen (class 7 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "verlassen"
+       ],
+       "pres|part": [
+        "verlassend"
+       ],
+       "past|part": [
+        "verlassen"
+       ],
+       "1|s|pres": [
+        "ich verlasse"
+       ],
+       "1|p|pres": [
+        "wir verlassen"
+       ],
+       "1|s|sub:I": [
+        "ich verlasse"
+       ],
+       "1|p|sub:I": [
+        "wir verlassen"
+       ],
+       "2|s|pres": [
+        "du verlässt"
+       ],
+       "2|p|pres": [
+        "ihr verlasst"
+       ],
+       "2|s|sub:I": [
+        "du verlassest"
+       ],
+       "2|p|sub:I": [
+        "ihr verlasset"
+       ],
+       "3|s|pres": [
+        "er verlässt"
+       ],
+       "3|p|pres": [
+        "sie verlassen"
+       ],
+       "3|s|sub:I": [
+        "er verlasse"
+       ],
+       "3|p|sub:I": [
+        "sie verlassen"
+       ],
+       "1|s|pret": [
+        "ich verließ"
+       ],
+       "1|p|pret": [
+        "wir verließen"
+       ],
+       "1|s|sub:II": [
+        "ich verließe"
+       ],
+       "1|p|sub:II": [
+        "wir verließen"
+       ],
+       "2|s|pret": [
+        "du verließest",
+        "du verließt"
+       ],
+       "2|p|pret": [
+        "ihr verließt"
+       ],
+       "2|s|sub:II": [
+        "du verließest",
+        "du verließt"
+       ],
+       "2|p|sub:II": [
+        "ihr verließet",
+        "ihr verließt"
+       ],
+       "3|s|pret": [
+        "er verließ"
+       ],
+       "3|p|pret": [
+        "sie verließen"
+       ],
+       "3|s|sub:II": [
+        "er verließe"
+       ],
+       "3|p|sub:II": [
+        "sie verließen"
+       ],
+       "s|imp": [
+        "verlass (du)",
+        "verlasse (du)"
+       ],
+       "p|imp": [
+        "verlasst (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "verlassen (strong nominative masculine singular verlassener, comparative verlassener, superlative am verlassensten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "lonely, forsaken",
+      "(not comparable) abandoned, deserted"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [
+       "verlassener"
+      ],
+      "superlative": [
+       "am verlassensten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist verlassen",
+       "sie ist verlassen",
+       "es ist verlassen",
+       "sie sind verlassen"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "verlassener",
+        "verlassene",
+        "verlassenes",
+        "verlassene"
+       ],
+       "genitive": [
+        "verlassenen",
+        "verlassener",
+        "verlassenen",
+        "verlassener"
+       ],
+       "dative": [
+        "verlassenem",
+        "verlassener",
+        "verlassenem",
+        "verlassenen"
+       ],
+       "accusative": [
+        "verlassenen",
+        "verlassene",
+        "verlassenes",
+        "verlassene"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der verlassene",
+        "die verlassene",
+        "das verlassene",
+        "die verlassenen"
+       ],
+       "genitive": [
+        "des verlassenen",
+        "der verlassenen",
+        "des verlassenen",
+        "der verlassenen"
+       ],
+       "dative": [
+        "dem verlassenen",
+        "der verlassenen",
+        "dem verlassenen",
+        "den verlassenen"
+       ],
+       "accusative": [
+        "den verlassenen",
+        "die verlassene",
+        "das verlassene",
+        "die verlassenen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein verlassener",
+        "eine verlassene",
+        "ein verlassenes",
+        "(keine) verlassenen"
+       ],
+       "genitive": [
+        "eines verlassenen",
+        "einer verlassenen",
+        "eines verlassenen",
+        "(keiner) verlassenen"
+       ],
+       "dative": [
+        "einem verlassenen",
+        "einer verlassenen",
+        "einem verlassenen",
+        "(keinen) verlassenen"
+       ],
+       "accusative": [
+        "einen verlassenen",
+        "eine verlassene",
+        "ein verlassenes",
+        "(keine) verlassenen"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "verlassen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "forlornly"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "forlornly",
+       []
+      ]
+     ]
     }
    ]
   },

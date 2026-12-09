@@ -2399,12 +2399,215 @@ conf.append(("DG15: as frases cobrem reflexivo, preposição conferida, preposi�
 RFX = {"tipos": TIPOS15, "sent": SENT15, "da": DA15, "daPreps": DAPREPS, "frases": FRX}
 
 
+# ================= DG16: ordem das palavras e a posição do verbo =================
+# Fonte das regras: Wikipedia "German sentence structure", seção "Independent clauses" (notas or_*). As frases vêm dessa página e dos
+# exemplos dos verbetes do Wiktionary. A divisão de cada frase em campos (o que vem antes do verbo, o verbo conjugado, o sujeito, o meio,
+# o fim) é marcada à mão aqui, e o gerador confere o que dá para conferir nas tabelas: o verbo conjugado é forma finita do verbo dito;
+# com sujeito pronome, a pessoa do verbo é a do pronome; o que está marcado como fim é particípio, infinitivo ou partícula separável;
+# em cada tipo de frase a ordem dos campos é a que a fonte descreve; a conjunção de antes do campo inicial é uma das que a fonte lista.
+OW = D["ordem"]; CW["paginas"]["German_sentence_structure"] = OW["linhas"]["German_sentence_structure"]
+# [frase, fonte, tipo (decl | sn | wh | imp), [[trecho, campo, extra, lema]], tradução do site, tradução inglesa (só para a Wikipedia: tem de estar na página)]
+# campo: conj (conjunção coordenativa), top (elemento topicalizado), pre (campo inicial; extra: suj | obj | adv | pred | part | w | wsuj),
+#        v (verbo conjugado; extra: infinitivo), suj (sujeito depois do verbo), meio, fim (extra: part | inf | sep; lema: infinitivo)
+GS = "wp:German_sentence_structure"
+FRO_PT = [
+ ["Ich sehe den Baum.", GS, "decl", [["Ich", "pre", "suj"], ["sehe", "v", "sehen"], ["den Baum", "meio"]], "Eu vejo a árvore.", "'I see the tree.'"],
+ ["Den Baum sehe ich.", GS, "decl", [["Den Baum", "pre", "obj"], ["sehe", "v", "sehen"], ["ich", "suj"]], "A árvore, eu vejo.", "'I see the tree.'"],
+ ["Du siehst den Fluss, und ich sehe den Baum.", GS, "decl", [["Du", "pre", "suj"], ["siehst", "v", "sehen"], ["den Fluss", "meio"], ["und", "conj"], ["ich", "pre", "suj"], ["sehe", "v", "sehen"], ["den Baum", "meio"]], "Você vê o rio, e eu vejo a árvore.", "'You see the river, and I see the tree.'"],
+ ["Der König ist an der Burg angekommen.", GS, "decl", [["Der König", "pre", "suj"], ["ist", "v", "sein"], ["an der Burg", "meio"], ["angekommen", "fim", "part", "ankommen"]], "O rei chegou ao castelo.", 'lit. "is on-come") at the castle.\'', 'The King has arrived (lit. "is on-come") at the castle.'],
+ ["Der König kam an der Burg an.", GS, "decl", [["Der König", "pre", "suj"], ["kam", "v", "ankommen"], ["an der Burg", "meio"], ["an", "fim", "sep", "ankommen"]], "O rei chegou ao castelo.", "'The King arrived (lit. \"on-came\") at the castle.'"],
+ ["Der König wird an der Burg ankommen.", GS, "decl", [["Der König", "pre", "suj"], ["wird", "v", "werden"], ["an der Burg", "meio"], ["ankommen", "fim", "inf", "ankommen"]], "O rei vai chegar ao castelo.", 'lit. "will on-come") at the castle.\'', 'The King will arrive (lit. "will on-come") at the castle.'],
+ ["Wir gehen am Freitag miteinander ins Kino.", GS, "decl", [["Wir", "pre", "suj"], ["gehen", "v", "gehen"], ["am Freitag", "meio"], ["miteinander", "meio"], ["ins Kino", "meio"]], "Nós vamos juntos ao cinema na sexta-feira.", "'We go on Friday together to the movies.'"],
+ ["Wir gehen am Donnerstag ins Kino.", GS, "decl", [["Wir", "pre", "suj"], ["gehen", "v", "gehen"], ["am Donnerstag", "meio"], ["ins Kino", "meio"]], "Nós vamos ao cinema na quinta-feira.", "'We're going to the movies on Thursday.'"],
+ ["Am Donnerstag gehen wir ins Kino.", GS, "decl", [["Am Donnerstag", "pre", "adv"], ["gehen", "v", "gehen"], ["wir", "suj"], ["ins Kino", "meio"]], "Na quinta-feira nós vamos ao cinema.", "'On Thursday we're going to the movies.'"],
+ ["An welchem Tag gehen wir ins Kino?", GS, "wh", [["An welchem Tag", "pre", "w"], ["gehen", "v", "gehen"], ["wir", "suj"], ["ins Kino", "meio"]], "Em que dia nós vamos ao cinema?", "'(On) What day are we going to the movies?'"],
+ ["Maria gibt mir morgen das Hemd.", GS, "decl", [["Maria", "pre", "suj"], ["gibt", "v", "geben"], ["mir", "meio"], ["morgen", "meio"], ["das Hemd", "meio"]], "A Maria me dá a camisa amanhã.", "'Maria is giving me tomorrow the shirt.'"],
+ ["Maria gibt es mir morgen.", GS, "decl", [["Maria", "pre", "suj"], ["gibt", "v", "geben"], ["es", "meio"], ["mir", "meio"], ["morgen", "meio"]], "A Maria me dá isso amanhã.", "'Maria is giving it to me tomorrow.'"],
+ ["Ich fliege schnell.", GS, "decl", [["Ich", "pre", "suj"], ["fliege", "v", "fliegen"], ["schnell", "meio"]], "Eu voo rápido.", "'I fly fast.' – unstressed"],
+ ["Schnell fliege ich.", GS, "decl", [["Schnell", "pre", "adv"], ["fliege", "v", "fliegen"], ["ich", "suj"]], "Rápido é como eu voo.", "'I fly fast.' – stressed"],
+ ["Du bist wunderschön.", GS, "decl", [["Du", "pre", "suj"], ["bist", "v", "sein"], ["wunderschön", "meio"]], "Você é lindo.", "'You are lovely.\" – unstressed"],
+ ["Wunderschön bist du.", GS, "decl", [["Wunderschön", "pre", "pred"], ["bist", "v", "sein"], ["du", "suj"]], "Lindo é o que você é.", "'You are lovely.' – stressed"],
+ ["Ich bin gelaufen.", GS, "decl", [["Ich", "pre", "suj"], ["bin", "v", "sein"], ["gelaufen", "fim", "part", "laufen"]], "Eu corri.", "'I ran.' – unstressed"],
+ ["Gelaufen bin ich!", GS, "decl", [["Gelaufen", "pre", "part", "laufen"], ["bin", "v", "sein"], ["ich", "suj"]], "Correr foi o que eu fiz!", "'I ran!' – stressed"],
+ ["Was machst du jetzt?", GS, "wh", [["Was", "pre", "w"], ["machst", "v", "machen"], ["du", "suj"], ["jetzt", "meio"]], "O que você está fazendo agora?", "(\"What are you doing now?\")"],
+ ["Wer geht ins Kino?", GS, "wh", [["Wer", "pre", "wsuj"], ["geht", "v", "gehen"], ["ins Kino", "meio"]], "Quem vai ao cinema?", "(\"Who is going to the cinema?\""],
+ ["Siehst du den Baum?", GS, "sn", [["Siehst", "v", "sehen"], ["du", "suj"], ["den Baum", "meio"]], "Você vê a árvore?", "'Do you see the tree?'"],
+ ["Aber hast du den Baum gesehen?", GS, "sn", [["Aber", "conj"], ["hast", "v", "haben"], ["du", "suj"], ["den Baum", "meio"], ["gesehen", "fim", "part", "sehen"]], "Mas você viu a árvore?", "'But have you seen the tree?'"],
+ ["Den Baum, hast du den gesehen?", GS, "sn", [["Den Baum", "top"], ["hast", "v", "haben"], ["du", "suj"], ["den", "meio"], ["gesehen", "fim", "part", "sehen"]], "A árvore, você a viu?", "'The tree, have you seen it?'"],
+ ["Welchen Baum hast du gesehen?", GS, "wh", [["Welchen Baum", "pre", "w"], ["hast", "v", "haben"], ["du", "suj"], ["gesehen", "fim", "part", "sehen"]], "Que árvore você viu?", "'What tree have you seen?'"],
+ ["Wohin gehen wir?", GS, "wh", [["Wohin", "pre", "w"], ["gehen", "v", "gehen"], ["wir", "suj"]], "Aonde nós vamos?", "'Where are we going?'"],
+ # dos verbetes do Wiktionary
+ ["Ich gehe jetzt.", "wt:gehen", "decl", [["Ich", "pre", "suj"], ["gehe", "v", "gehen"], ["jetzt", "meio"]], "Eu vou embora agora."],
+ ["Er isst gern Schokolade.", "wt:essen", "decl", [["Er", "pre", "suj"], ["isst", "v", "essen"], ["gern", "meio"], ["Schokolade", "meio"]], "Ele gosta de comer chocolate."],
+ ["Die Kinder spielen draußen.", "wt:spielen", "decl", [["Die Kinder", "pre", "suj"], ["spielen", "v", "spielen"], ["draußen", "meio"]], "As crianças brincam lá fora."],
+ ["Sie kauft ein Auto.", "wt:kaufen", "decl", [["Sie", "pre", "suj"], ["kauft", "v", "kaufen"], ["ein Auto", "meio"]], "Ela compra um carro."],
+ ["Ich wohne in Berlin.", "wt:wohnen", "decl", [["Ich", "pre", "suj"], ["wohne", "v", "wohnen"], ["in Berlin", "meio"]], "Eu moro em Berlim."],
+ ["Die Waschmaschine steht im Bad.", "wt:stehen", "decl", [["Die Waschmaschine", "pre", "suj"], ["steht", "v", "stehen"], ["im Bad", "meio"]], "A máquina de lavar fica no banheiro."],
+ ["Diese Hose gefällt mir.", "wt:gefallen", "decl", [["Diese Hose", "pre", "suj"], ["gefällt", "v", "gefallen"], ["mir", "meio"]], "Esta calça me agrada."],
+ ["Das rätst du nie.", "wt:raten", "decl", [["Das", "pre", "obj"], ["rätst", "v", "raten"], ["du", "suj"], ["nie", "meio"]], "Isso você não adivinha nunca."],
+ ["Dieses Lied mag ich gern.", "wt:gern", "decl", [["Dieses Lied", "pre", "obj"], ["mag", "v", "mögen"], ["ich", "suj"], ["gern", "meio"]], "Desta canção eu gosto muito."],
+ ["Ohne dich bin ich nichts.", "wt:ohne", "decl", [["Ohne dich", "pre", "adv"], ["bin", "v", "sein"], ["ich", "suj"], ["nichts", "meio"]], "Sem você eu não sou nada."],
+ ["Morgen gehe ich zur Schule.", "wt:ich", "decl", [["Morgen", "pre", "adv"], ["gehe", "v", "gehen"], ["ich", "suj"], ["zur Schule", "meio"]], "Amanhã eu vou à escola."],
+ ["Im Winter sind die Tage kürzer.", "wt:Tag", "decl", [["Im Winter", "pre", "adv"], ["sind", "v", "sein"], ["die Tage", "suj"], ["kürzer", "meio"]], "No inverno os dias são mais curtos."],
+ ["Bald ist der Urlaub vorbei.", "wt:bald", "decl", [["Bald", "pre", "adv"], ["ist", "v", "sein"], ["der Urlaub", "suj"], ["vorbei", "meio"]], "Logo as férias acabam."],
+ ["Gestern habe ich zwei Euro gefunden.", "wt:Euro", "decl", [["Gestern", "pre", "adv"], ["habe", "v", "haben"], ["ich", "suj"], ["zwei Euro", "meio"], ["gefunden", "fim", "part", "finden"]], "Ontem eu achei dois euros."],
+ ["Das habe ich nicht gesagt.", "wt:haben", "decl", [["Das", "pre", "obj"], ["habe", "v", "haben"], ["ich", "suj"], ["nicht", "meio"], ["gesagt", "fim", "part", "sagen"]], "Isso eu não disse."],
+ ["Damit habe ich nicht gerechnet.", "wt:rechnen", "decl", [["Damit", "pre", "obj"], ["habe", "v", "haben"], ["ich", "suj"], ["nicht", "meio"], ["gerechnet", "fim", "part", "rechnen"]], "Com isso eu não contava."],
+ ["Das kann ich mir denken.", "wt:denken", "decl", [["Das", "pre", "obj"], ["kann", "v", "können"], ["ich", "suj"], ["mir", "meio"], ["denken", "fim", "inf", "denken"]], "Isso eu posso imaginar."],
+ ["Dir wird es hier gefallen.", "wt:gefallen", "decl", [["Dir", "pre", "obj"], ["wird", "v", "werden"], ["es", "suj"], ["hier", "meio"], ["gefallen", "fim", "inf", "gefallen"]], "Você vai gostar daqui."],
+ ["Im Winter wird es früher dunkel.", "wt:dunkel", "decl", [["Im Winter", "pre", "adv"], ["wird", "v", "werden"], ["es", "suj"], ["früher", "meio"], ["dunkel", "meio"]], "No inverno escurece mais cedo."],
+ ["Draußen wird es langsam heißer.", "wt:langsam", "decl", [["Draußen", "pre", "adv"], ["wird", "v", "werden"], ["es", "suj"], ["langsam", "meio"], ["heißer", "meio"]], "Lá fora está ficando mais quente aos poucos."],
+ ["Das Konzert fängt gleich an.", "wt:anfangen", "decl", [["Das Konzert", "pre", "suj"], ["fängt", "v", "anfangen"], ["gleich", "meio"], ["an", "fim", "sep", "anfangen"]], "O concerto já vai começar."],
+ ["Ihr Zug fährt um fünf Uhr ab.", "wt:abfahren", "decl", [["Ihr Zug", "pre", "suj"], ["fährt", "v", "abfahren"], ["um fünf Uhr", "meio"], ["ab", "fim", "sep", "abfahren"]], "O trem dela parte às cinco horas."],
+ ["Du siehst müde aus.", "wt:aussehen", "decl", [["Du", "pre", "suj"], ["siehst", "v", "aussehen"], ["müde", "meio"], ["aus", "fim", "sep", "aussehen"]], "Você parece cansado."],
+ ["Ich bringe meine Freundin mit.", "wt:mitbringen", "decl", [["Ich", "pre", "suj"], ["bringe", "v", "mitbringen"], ["meine Freundin", "meio"], ["mit", "fim", "sep", "mitbringen"]], "Eu trago a minha namorada comigo."],
+ ["Es hängt vom Wetter ab.", "wt:abhängen", "decl", [["Es", "pre", "suj"], ["hängt", "v", "abhängen"], ["vom Wetter", "meio"], ["ab", "fim", "sep", "abhängen"]], "Depende do tempo."],
+ ["Wir werden morgen abfahren.", "wt:abfahren", "decl", [["Wir", "pre", "suj"], ["werden", "v", "werden"], ["morgen", "meio"], ["abfahren", "fim", "inf", "abfahren"]], "Nós vamos partir amanhã."],
+ ["Ich habe ihn gerade angerufen.", "wt:anrufen", "decl", [["Ich", "pre", "suj"], ["habe", "v", "haben"], ["ihn", "meio"], ["gerade", "meio"], ["angerufen", "fim", "part", "anrufen"]], "Eu acabei de ligar para ele."],
+ ["Du hast einen Fehler gemacht.", "wt:machen", "decl", [["Du", "pre", "suj"], ["hast", "v", "haben"], ["einen Fehler", "meio"], ["gemacht", "fim", "part", "machen"]], "Você cometeu um erro."],
+ ["Wir haben noch nicht gegessen.", "wt:essen", "decl", [["Wir", "pre", "suj"], ["haben", "v", "haben"], ["noch nicht", "meio"], ["gegessen", "fim", "part", "essen"]], "Nós ainda não comemos."],
+ ["Er hat einen Artikel geschrieben.", "wt:schreiben", "decl", [["Er", "pre", "suj"], ["hat", "v", "haben"], ["einen Artikel", "meio"], ["geschrieben", "fim", "part", "schreiben"]], "Ele escreveu um artigo."],
+ ["Wir müssen es machen.", "wt:müssen", "decl", [["Wir", "pre", "suj"], ["müssen", "v", "müssen"], ["es", "meio"], ["machen", "fim", "inf", "machen"]], "Nós temos de fazer isso."],
+ ["Ich werde nach Hause gehen.", "wt:werden", "decl", [["Ich", "pre", "suj"], ["werde", "v", "werden"], ["nach Hause", "meio"], ["gehen", "fim", "inf", "gehen"]], "Eu vou para casa."],
+ ["Er kann nicht lesen.", "wt:lesen", "decl", [["Er", "pre", "suj"], ["kann", "v", "können"], ["nicht", "meio"], ["lesen", "fim", "inf", "lesen"]], "Ele não sabe ler."],
+ ["Ich bin ins Kino gegangen.", "wt:ins", "decl", [["Ich", "pre", "suj"], ["bin", "v", "sein"], ["ins Kino", "meio"], ["gegangen", "fim", "part", "gehen"]], "Eu fui ao cinema."],
+ ["Er ist alt geworden.", "wt:sein", "decl", [["Er", "pre", "suj"], ["ist", "v", "sein"], ["alt", "meio"], ["geworden", "fim", "part", "werden"]], "Ele ficou velho."],
+ ["Findest du mich interessant?", "wt:finden", "sn", [["Findest", "v", "finden"], ["du", "suj"], ["mich", "meio"], ["interessant", "meio"]], "Você me acha interessante?"],
+ ["Lebt dein Uropa noch?", "wt:leben", "sn", [["Lebt", "v", "leben"], ["dein Uropa", "suj"], ["noch", "meio"]], "O seu bisavô ainda vive?"],
+ ["Liebst du mich?", "wt:lieben", "sn", [["Liebst", "v", "lieben"], ["du", "suj"], ["mich", "meio"]], "Você me ama?"],
+ ["Glaubst du an Engel?", "wt:glauben", "sn", [["Glaubst", "v", "glauben"], ["du", "suj"], ["an Engel", "meio"]], "Você acredita em anjos?"],
+ ["Kannst du ihm helfen?", "wt:können", "sn", [["Kannst", "v", "können"], ["du", "suj"], ["ihm", "meio"], ["helfen", "fim", "inf", "helfen"]], "Você pode ajudá-lo?"],
+ ["Darf ich gehen?", "wt:dürfen", "sn", [["Darf", "v", "dürfen"], ["ich", "suj"], ["gehen", "fim", "inf", "gehen"]], "Posso ir?"],
+ ["Hast du ihr das Buch gegeben?", "wt:ihr", "sn", [["Hast", "v", "haben"], ["du", "suj"], ["ihr", "meio"], ["das Buch", "meio"], ["gegeben", "fim", "part", "geben"]], "Você deu o livro a ela?"],
+ ["Kannst du dieses Glas aufmachen?", "wt:aufmachen", "sn", [["Kannst", "v", "können"], ["du", "suj"], ["dieses Glas", "meio"], ["aufmachen", "fim", "inf", "aufmachen"]], "Você consegue abrir este vidro?"],
+ ["Darf ich dich etwas fragen?", "wt:fragen", "sn", [["Darf", "v", "dürfen"], ["ich", "suj"], ["dich", "meio"], ["etwas", "meio"], ["fragen", "fim", "inf", "fragen"]], "Posso te perguntar uma coisa?"],
+ ["Wann geht dein Zug?", "wt:gehen", "wh", [["Wann", "pre", "w"], ["geht", "v", "gehen"], ["dein Zug", "suj"]], "Quando sai o seu trem?"],
+ ["Wie geht es dir?", "wt:gehen", "wh", [["Wie", "pre", "w"], ["geht", "v", "gehen"], ["es", "suj"], ["dir", "meio"]], "Como vai você?"],
+ ["Wie schreibt man das?", "wt:schreiben", "wh", [["Wie", "pre", "w"], ["schreibt", "v", "schreiben"], ["man", "suj"], ["das", "meio"]], "Como se escreve isso?"],
+ ["Seit wann studierst du?", "wt:studieren", "wh", [["Seit wann", "pre", "w"], ["studierst", "v", "studieren"], ["du", "suj"]], "Desde quando você faz faculdade?"],
+ ["Wer hat das gesagt?", "wt:wer", "wh", [["Wer", "pre", "wsuj"], ["hat", "v", "haben"], ["das", "meio"], ["gesagt", "fim", "part", "sagen"]], "Quem disse isso?"],
+ ["Wen hast du gefragt?", "wt:wen", "wh", [["Wen", "pre", "w"], ["hast", "v", "haben"], ["du", "suj"], ["gefragt", "fim", "part", "fragen"]], "A quem você perguntou?"],
+ ["Wer hat meinen Hut genommen?", "wt:nehmen", "wh", [["Wer", "pre", "wsuj"], ["hat", "v", "haben"], ["meinen Hut", "meio"], ["genommen", "fim", "part", "nehmen"]], "Quem pegou o meu chapéu?"],
+ ["Worauf wartest du?", "wt:worauf", "wh", [["Worauf", "pre", "w"], ["wartest", "v", "warten"], ["du", "suj"]], "O que você está esperando?"],
+ ["Woran glaubst du?", "wt:glauben", "wh", [["Woran", "pre", "w"], ["glaubst", "v", "glauben"], ["du", "suj"]], "Em que você acredita?"],
+ ["Worüber habt ihr gesprochen?", "wt:worüber", "wh", [["Worüber", "pre", "w"], ["habt", "v", "haben"], ["ihr", "suj"], ["gesprochen", "fim", "part", "sprechen"]], "Sobre o que vocês falaram?"],
+ ["Hör mir zu.", "wt:zuhören", "imp", [["Hör", "v", "zuhören"], ["mir", "meio"], ["zu", "fim", "sep", "zuhören"]], "Escute-me."],
+ ["Mach mir auf!", "wt:aufmachen", "imp", [["Mach", "v", "aufmachen"], ["mir", "meio"], ["auf", "fim", "sep", "aufmachen"]], "Abra para mim!"],
+ ["Reich mir das Salz!", GS, "imp", [["Reich", "v", "reichen"], ["mir", "meio"], ["das Salz", "meio"]], "Passe-me o sal!", "'Pass me the salt!'"],
+ ["Sorg dich nicht!", "wt:sorgen", "imp", [["Sorg", "v", "sorgen"], ["dich", "meio"], ["nicht", "meio"]], "Não se preocupe!"],
+ ["Denk an den Schlüssel!", "wt:denken", "imp", [["Denk", "v", "denken"], ["an den Schlüssel", "meio"]], "Lembre-se da chave!"],
+ ["Leg deine Sachen auf den Stuhl!", "wt:legen", "imp", [["Leg", "v", "legen"], ["deine Sachen", "meio"], ["auf den Stuhl", "meio"]], "Ponha as suas coisas na cadeira!"],
+]
+# verbos só deste tema (fora dos bancos anteriores, para as medidas deles não mudarem)
+V6_PT = [["legen", "lay", "pôr deitado, colocar"], ["fliegen", "fly", "voar"], ["reichen", "pass", "passar, alcançar"]]
+VERB6 = {}
+for w, en_, pt_ in V6_PT:
+    if w in TV5: erros.append("V6_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERB6[w] = x
+TV6 = dict(TV5); TV6.update(VERB6)
+O_PES = {"ich": [0], "du": [1], "er": [2], "es": [2], "man": [2], "sie": [2, 5], "wir": [3], "ihr": [4]}
+O_W = ["was", "wer", "wen", "wem", "wann", "wie", "wo", "wohin", "woher", "warum", "worauf", "woran", "worüber", "welchen", "welchem"]
+O_PRE = ["suj", "obj", "adv", "pred", "part", "w", "wsuj"]
+m16 = re.search(r"especially: (.*)\.$", NOTAS["or_iguais"]) if "or_iguais" in NOTAS else None
+O_CONJ = [[a, b] for a, b in re.findall(r"(\w+) \('([^']*)'\)", m16.group(1))] if m16 else []
+conf.append(("DG16: a frase da fonte lista sete conjunções que não ocupam o campo inicial (und, oder, aber, sondern, doch, jedoch, denn)", [c[0] for c in O_CONJ] == ["und", "oder", "aber", "sondern", "doch", "jedoch", "denn"]))
+O_CONJ_PT = {"und": "e", "oder": "ou", "aber": "mas", "sondern": "mas sim", "doch": "porém", "jedoch": "no entanto", "denn": "pois"}
+def finitas16(x, imp):
+    """formas finitas do verbo: lista de (forma, pessoas, tempo); nos separáveis a forma vem em duas palavras (kam an)"""
+    out = {}
+    if imp:
+        for k, l in x["imp"].items():
+            for f in l: out.setdefault(re.sub(r"[!(),]", "", f).strip(), []).append(k)
+    else:
+        for nome in ("pres", "pret", "sub1", "sub2"):
+            for i, l in enumerate(x[nome]):
+                for f in l: out.setdefault(f, []).append((nome, i))
+    return out
+ORD = []
+for it in FRO_PT:
+    fr, fonte, tipo, segs, pt = it[:5]; en_wp = it[5] if len(it) > 5 else None
+    okf, url, en = na_fonte(fr, fonte)
+    if not okf and fonte.startswith("wt:") and fonte15(fr, fonte[3:]) is not None: okf, url, en = True, WT + fonte[3:], fonte15(fr, fonte[3:])   # exemplo preso a uma definição
+    if not okf: erros.append("FRO_PT: frase fora da fonte: %s (%s)" % (fr, fonte)); continue
+    if fonte.startswith("wp:"):
+        if not en_wp or not any(en_wp in l for l in CW["paginas"][fonte[3:]]): erros.append("FRO_PT: tradução inglesa fora da página: %s" % fr); continue
+        en = it[6] if len(it) > 6 else en_wp.strip("'()\"").split("' –")[0].rstrip("'\" (")
+    if tipo not in ("decl", "sn", "wh", "imp"): erros.append("FRO_PT: tipo desconhecido em " + fr); continue
+    cur = 0; S16 = []; ruim = False; cl = 0
+    for sg in segs:
+        t, c = sg[0], sg[1]; x = sg[2] if len(sg) > 2 else None; lema = sg[3] if len(sg) > 3 else None
+        i = fr.find(t, cur)
+        if i < 0 or re.search(r"[A-Za-zÄÖÜäöüß]", fr[cur:i]) or (i > 0 and re.match(r"[A-Za-zÄÖÜäöüß]", fr[i - 1])) or re.match(r"[A-Za-zÄÖÜäöüß]", fr[i + len(t):i + len(t) + 1]): erros.append("FRO_PT: trecho '%s' fora de ordem em: %s" % (t, fr)); ruim = True; break
+        if c == "conj": cl += 1
+        S16.append({"t": t, "i": i, "c": c, "x": x, "lema": lema, "cl": cl}); cur = i + len(t)
+    if ruim: continue
+    if re.search(r"[A-Za-zÄÖÜäöüß]", fr[cur:]): erros.append("FRO_PT: sobrou texto sem campo em: " + fr); continue
+    if tipo in ("sn", "wh") and not fr.endswith("?"): erros.append("FRO_PT: pergunta sem '?': " + fr)
+    for k in range(cl + 1):
+        C = [s for s in S16 if s["cl"] == k]
+        if not C: continue
+        nuc = [s for s in C if s["c"] not in ("conj", "top")]; ordm = [s["c"] for s in nuc]
+        for s in C:
+            if s["c"] == "conj" and s["t"].lower() not in [c[0] for c in O_CONJ]: erros.append("FRO_PT: '%s' não está na lista de conjunções da fonte (%s)" % (s["t"], fr))
+            if s["c"] == "pre" and s["x"] not in O_PRE: erros.append("FRO_PT: campo inicial sem tipo em " + fr)
+            if s["c"] not in ("conj", "top", "pre", "v", "suj", "meio", "fim"): erros.append("FRO_PT: campo desconhecido em " + fr)
+        if ordm.count("v") != 1: erros.append("FRO_PT: a oração tem de ter um verbo conjugado só: " + fr); continue
+        iv = ordm.index("v"); V = nuc[iv]; x = TV6.get(V["x"])
+        if not x: erros.append("FRO_PT: verbo %s fora do banco (%s)" % (V["x"], fr)); continue
+        # a ordem dos campos que a fonte descreve para cada tipo
+        esperado = {"decl": iv == 1 and ordm[0] == "pre", "wh": iv == 1 and ordm[0] == "pre" and nuc[0]["x"] in ("w", "wsuj"), "sn": iv == 0, "imp": iv == 0}[tipo]
+        if not esperado: erros.append("FRO_PT: a ordem dos campos não é a do tipo '%s' em: %s" % (tipo, fr))
+        if tipo == "decl" and nuc[0]["x"] in ("w", "wsuj"): erros.append("FRO_PT: declarativa com palavra de pergunta: " + fr)
+        if tipo == "wh" and not any(w.lower() in O_W for w in nuc[0]["t"].split()): erros.append("FRO_PT: campo inicial sem palavra de pergunta: " + fr)
+        if ordm.count("pre") > 1 or "pre" in ordm[1:]: erros.append("FRO_PT: mais de um campo inicial em " + fr)
+        if "fim" in ordm and ordm.index("fim") != len(ordm) - 1 or ordm.count("fim") > 1: erros.append("FRO_PT: o fim tem de ser o último campo: " + fr)
+        fim = nuc[-1] if ordm[-1] == "fim" else None
+        # o verbo conjugado, contra as tabelas
+        fin = finitas16(x, tipo == "imp"); tok = V["t"].lower() if iv == 0 else V["t"]
+        if x.get("sep"):
+            if not fim or fim["x"] != "sep" or fim["lema"] != V["x"]: erros.append("FRO_PT: verbo separável sem a partícula no fim: " + fr); continue
+            chave = tok + " " + fim["t"]
+        else: chave = tok
+        if chave not in fin: erros.append("FRO_PT: '%s' não é forma %s de %s nas tabelas (%s)" % (chave, "do imperativo" if tipo == "imp" else "finita", V["x"], fr)); continue
+        V["formas"] = sorted(set("%s.%d" % p if isinstance(p, tuple) else p for p in fin[chave])); pess = sorted(set(p[1] for p in fin[chave] if isinstance(p, tuple)))
+        # o sujeito
+        sj = [s for s in nuc if s["c"] == "suj" or (s["c"] == "pre" and s["x"] in ("suj", "wsuj"))]
+        if tipo == "imp":
+            if sj: erros.append("FRO_PT: imperativo com sujeito marcado: " + fr)
+        else:
+            if len(sj) != 1: erros.append("FRO_PT: a oração tem de ter um sujeito marcado: " + fr); continue
+            p = O_PES.get(sj[0]["t"].lower()) if sj[0]["t"] != "Sie" or True else None
+            if sj[0]["t"].lower() in O_PES and not set(O_PES[sj[0]["t"].lower()]) & set(pess): erros.append("FRO_PT: o verbo '%s' não é da pessoa do sujeito '%s' (%s)" % (V["t"], sj[0]["t"], fr))
+            if sj[0]["t"].lower() not in O_PES and sj[0]["x"] != "wsuj" and not set(pess) & {2, 5}: erros.append("FRO_PT: sujeito que não é pronome pede verbo de 3ª pessoa: " + fr)
+            if sj[0]["x"] == "wsuj" and 2 not in pess: erros.append("FRO_PT: wer como sujeito pede a 3ª do singular: " + fr)
+        # o fim
+        if fim and fim["x"] != "sep":
+            y = TV6.get(fim["lema"])
+            if not y: erros.append("FRO_PT: verbo do fim fora do banco: %s (%s)" % (fim["lema"], fr)); continue
+            if fim["x"] == "part" and fim["t"] not in y["part2"]: erros.append("FRO_PT: '%s' não é o particípio de %s (%s)" % (fim["t"], fim["lema"], fr))
+            if fim["x"] == "inf" and fim["t"] != fim["lema"]: erros.append("FRO_PT: '%s' não é o infinitivo %s (%s)" % (fim["t"], fim["lema"], fr))
+            if fim["x"] not in ("part", "inf"): erros.append("FRO_PT: fim sem tipo em " + fr)
+        pp = [s for s in nuc if s["c"] == "pre" and s["x"] == "part"]
+        for s in pp:
+            y = TV6.get(s["lema"])
+            if not y or s["t"].lower() not in y["part2"]: erros.append("FRO_PT: campo inicial '%s' não é particípio de %s" % (s["t"], s["lema"]))
+    ORD.append({"f": fr, "fonte": ("Wikipedia (en): German sentence structure" if fonte.startswith("wp:") else "Wiktionary (en): " + fonte[3:]), "url": url, "en": en, "pt": pt, "tipo": tipo, "wp": fonte.startswith("wp:"), "p": S16})
+conf.append(("DG16: as frases cobrem os quatro tipos (declarativa, sim ou não, com palavra de pergunta, ordem) e os três fins (particípio, infinitivo, partícula)",
+             {o["tipo"] for o in ORD} == {"decl", "sn", "wh", "imp"} and {s["x"] for o in ORD for s in o["p"] if s["c"] == "fim"} == {"part", "inf", "sep"}))
+conf.append(("DG16: os pares da fonte (frase neutra e frase invertida) têm os mesmos trechos em outra ordem", all(
+    sorted(s["t"].lower() for s in next(o for o in ORD if o["f"] == a)["p"]) == sorted(s["t"].lower() for s in next(o for o in ORD if o["f"] == b)["p"])
+    for a, b in [["Ich sehe den Baum.", "Den Baum sehe ich."], ["Ich fliege schnell.", "Schnell fliege ich."], ["Du bist wunderschön.", "Wunderschön bist du."], ["Ich bin gelaufen.", "Gelaufen bin ich!"], ["Wir gehen am Donnerstag ins Kino.", "Am Donnerstag gehen wir ins Kino."]]
+    if all(any(o["f"] == z for o in ORD) for z in (a, b)))))
+ORDEM = {"frases": ORD, "conj": [{"w": a, "en": b, "pt": O_CONJ_PT[a]} for a, b in O_CONJ],
+         "pares": [["Ich sehe den Baum.", "Den Baum sehe ich."], ["Ich fliege schnell.", "Schnell fliege ich."], ["Du bist wunderschön.", "Wunderschön bist du."], ["Ich bin gelaufen.", "Gelaufen bin ich!"], ["Wir gehen am Donnerstag ins Kino.", "Am Donnerstag gehen wir ins Kino."], ["Maria gibt mir morgen das Hemd.", "Maria gibt es mir morgen."]]}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

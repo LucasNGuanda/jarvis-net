@@ -781,6 +781,35 @@ for l in rv15:
     if c and c[0] == "German" and sec15: reflexivos["tipos"].append({"secao": sec15, "de": [x for x in c[1:] if x], "en": en15, "trecho": l, "url": WP + "Reflexive_verb", "fonte": "Wikipedia (en): Reflexive verb, seção '%s'" % sec15})
 if len(reflexivos["tipos"]) < 5: erros.append("DG15: esperava as linhas do alemão em 5 tabelas da página Reflexive verb, achei %d" % len(reflexivos["tipos"]))
 
+# ================= DG16: ordem das palavras (Wikipedia: German sentence structure) =================
+# a página traz lixo de modelo antes de alguns exemplos ("…'>Der König ist…") e escreve a vírgula opcional como "[,]"
+gs16 = [l.split("'>")[-1].replace("[,]", ",") for l in pagina("German_sentence_structure")]; U_GS = WP + "German_sentence_structure"
+for ch, com, fim in [
+    ("or_intro", "Additionally, German, like all living Germanic standard languages except English", "in independent clauses."),
+    ("or_v2", "Declarative sentences use V2 (verb in the second position) word order", "(Vorfeld)."),
+    ("or_conj", "Coordinating conjunctions like und", "precede both the prefield and the finite verb"),
+    ("or_enfase", "The prefield is often used to convey emphasis.", None),
+    ("or_fim", "Non-finite verbs as well as separable particles are placed at the end of the sentence", None),
+    ("or_meio", "In the midfield (the part of the clause between", "German word order is highly variable."),
+    ("or_import", "German often structures a sentence according to increasing importance of the phrase towards the conversation.", None),
+    ("or_pron", "In ditransitive sentences, pronouns usually go between the verb and all other elements of the sentence", None),
+    ("or_inv", "An inversion is used to emphasize", "in a sentence."),
+    ("or_inv2", "The subject phrase, at the beginning of an indicative unstressed sentence", "in such indicative statements."),
+    ("or_iguais", "Verb-second is retained also in the subsequent elements of equal main clauses", "denn ('because')."),
+    ("or_denn", "Unlike the synonymous but (in standard German) subordinating weil/da", None),
+    ("or_perg", "Questions are generally divided into yes–no questions and wh-questions.", None),
+    ("or_wh", "They begin with a question word, which is followed by the conjugated verb", "the rest of the sentence."),
+    ("or_sn", "In yes–no questions, the verb-initial word order (V1) is used", "there is no prefield."),
+    ("or_sn2", "However, conjunctions and topicalised elements still precede the finite verb", None),
+    ("or_imp", "Like questions, commands use V1 word order", None),
+    ("or_imp_e", "In contemporary German, the imperative singular ending -e is usually omitted.", None),
+    ("or_imp_nf", "Like in English, nouns or non-finite verb forms can sometimes be used to give commands", None),
+    ("or_dep", "Dependent clauses follow the Vfinal scheme", None),
+]: nota(ch, gs16, U_GS, com, fim)
+i16 = [k for k, l in enumerate(gs16) if l == "== Independent clauses =="]; j16 = [k for k, l in enumerate(gs16) if l == "== Dependent clauses =="]
+if len(i16) != 1 or len(j16) != 1: erros.append("DG16: seções da página German sentence structure não encontradas")
+ordem = {"linhas": {"German_sentence_structure": [l for l in gs16[(i16 or [0])[0]:(j16 or [0])[0]] if l.strip()]}, "url": U_GS, "fonte": "Wikipedia (en): German sentence structure, seção 'Independent clauses'"}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -938,7 +967,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

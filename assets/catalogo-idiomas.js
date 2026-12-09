@@ -28,7 +28,7 @@ window.CATALOGO.push(
     ["DG13","Verbos modais",[],true],
     ["DG14","Preposições com acusativo, dativo e as de dois casos",[],true],
     ["DG15","Verbos reflexivos e verbos com preposição fixa",[],true],
-    ["DG16","Ordem das palavras e a posição do verbo",[]],
+    ["DG16","Ordem das palavras e a posição do verbo",[],true],
     ["DG17","Orações subordinadas e conectores",[]],
     ["DG18","Orações relativas",[]],
     ["DG19","Voz passiva",[]],
