@@ -2611,6 +2611,74 @@
    ]
   }
  },
+ "modais": {
+  "glosas": [
+   {
+    "valor": "dürfen \"to be allowed; may\"",
+    "trecho": "dürfen \"to be allowed; may\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "können \"to be able; can; to be possible\"",
+    "trecho": "können \"to be able; can; to be possible\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "mögen \"to like; to want; may\"",
+    "trecho": "mögen \"to like; to want; may\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "müssen \"to be required; must\"",
+    "trecho": "müssen \"to be required; must\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "sollen \"to be supposed to; should\"",
+    "trecho": "sollen \"to be supposed to; should\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "wollen \"to want (with resolve)\"",
+    "trecho": "wollen \"to want (with resolve)\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "neg": [
+   {
+    "valor": "Ich muss: \"I must\"",
+    "trecho": "Ich muss: \"I must\"",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "Ich muss nicht: \"I don't have to\".",
+    "trecho": "Ich muss nicht: \"I don't have to\".",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "infs": [
+   {
+    "valor": "dorthin fahren können (\"to be able to drive there\")",
+    "trecho": "dorthin fahren können (\"to be able to drive there\")",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "nach Rom fahren lassen (\"let someone drive to Rome\")",
+    "trecho": "nach Rom fahren lassen (\"let someone drive to Rome\")",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "linhas": {
+   "German_verbs": [
+    "The meaning of must not is conveyed in German with the verb dürfen; \"I must not\" is therefore translated as ich darf nicht.",
+    "Ich kann das Auto fahren. (\"I can drive the car.\")",
+    "Ich soll die Karten kaufen. (\"I'm supposed to buy the cards.\")",
+    "Er muss der Mutter danken. (\"He must thank the mother.\")",
+    "Ich habe den Chef besuchen dürfen (Chef = boss) (I was allowed to see the boss)",
+    "Ich habe zum Chef gedurft (unusual) (I was allowed in to the boss)"
+   ]
+  }
+ },
  "separaveis": {
   "ins_pares": [
    {
@@ -7858,6 +7926,61 @@
    "valor": "It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive.",
    "trecho": "The present subjunctive is regular for all verbs except the verb sein ('to be'). It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive. The verb sein has the stem sei- for the present subjunctive declension, but it has no ending for the first and third person singular. While the use of present subjunctive for reported speech is formal and common in newspaper articles, its use in colloquial speech is in decline.",
    "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "md_def": {
+   "valor": "Modal verbs are verbs that modify other verbs, and as such, are never found alone. Examples may include the following: \"may\", \"must\", \"should\", \"want\", or \"can\".",
+   "trecho": "Modal verbs are verbs that modify other verbs, and as such, are never found alone. Examples may include the following: \"may\", \"must\", \"should\", \"want\", or \"can\". Such verbs are utilized by placing the modal infinitive behind the old (passive or perfect) infinitive, without changing any other word. Some modal verbs in German are: können, dürfen, müssen, brauchen, wollen, mögen, lassen.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_uso": {
+   "valor": "Such verbs are utilized by placing the modal infinitive behind the old (passive or perfect) infinitive, without changing any other word.",
+   "trecho": "Modal verbs are verbs that modify other verbs, and as such, are never found alone. Examples may include the following: \"may\", \"must\", \"should\", \"want\", or \"can\". Such verbs are utilized by placing the modal infinitive behind the old (passive or perfect) infinitive, without changing any other word. Some modal verbs in German are: können, dürfen, müssen, brauchen, wollen, mögen, lassen.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_lista": {
+   "valor": "Some modal verbs in German are: können, dürfen, müssen, brauchen, wollen, mögen, lassen.",
+   "trecho": "Modal verbs are verbs that modify other verbs, and as such, are never found alone. Examples may include the following: \"may\", \"must\", \"should\", \"want\", or \"can\". Such verbs are utilized by placing the modal infinitive behind the old (passive or perfect) infinitive, without changing any other word. Some modal verbs in German are: können, dürfen, müssen, brauchen, wollen, mögen, lassen.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_must": {
+   "valor": "A common misunderstanding among English-speakers learning German is caused by a divergence in meaning between English must and German müssen.",
+   "trecho": "A common misunderstanding among English-speakers learning German is caused by a divergence in meaning between English must and German müssen.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_darf": {
+   "valor": "The meaning of must not is conveyed in German with the verb dürfen; \"I must not\" is therefore translated as ich darf nicht.",
+   "trecho": "The meaning of must not is conveyed in German with the verb dürfen; \"I must not\" is therefore translated as ich darf nicht.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_irreg": {
+   "valor": "Modal verbs are inflected irregularly.",
+   "trecho": "Modal verbs are inflected irregularly. In the present tense, they use the preterite endings of the strong verbs. In the past tense, they use the preterite endings of the weak verbs. In addition, most modal verbs have a change of vowel in the singular.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_pres": {
+   "valor": "In the present tense, they use the preterite endings of the strong verbs.",
+   "trecho": "Modal verbs are inflected irregularly. In the present tense, they use the preterite endings of the strong verbs. In the past tense, they use the preterite endings of the weak verbs. In addition, most modal verbs have a change of vowel in the singular.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_vogal": {
+   "valor": "In addition, most modal verbs have a change of vowel in the singular.",
+   "trecho": "Modal verbs are inflected irregularly. In the present tense, they use the preterite endings of the strong verbs. In the past tense, they use the preterite endings of the weak verbs. In addition, most modal verbs have a change of vowel in the singular.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_fim": {
+   "valor": "When a modal verb is in use, the main verb is moved to the end of the sentence.",
+   "trecho": "When a modal verb is in use, the main verb is moved to the end of the sentence.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_part": {
+   "valor": "The past participles of modal and auxiliary verbs have the same form as their infinitives. But if these verbs are used alone, without an infinitive, they have a regular participle.",
+   "trecho": "The past participles of modal and auxiliary verbs have the same form as their infinitives. But if these verbs are used alone, without an infinitive, they have a regular participle.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "md_composto": {
+   "valor": "Compound infinitives can be constructed by the usage of modal verbs or auxiliary verbs. One places a new infinitive behind the main infinitive. Then this outer infinitive will be conjugated instead of the old inner infinitive.",
+   "trecho": "Compound infinitives can be constructed by the usage of modal verbs or auxiliary verbs. One places a new infinitive behind the main infinitive. Then this outer infinitive will be conjugated instead of the old inner infinitive. Sometimes one must turn the old infinitive into a passive participle.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
   }
  },
  "palavras": {

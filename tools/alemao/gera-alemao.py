@@ -1781,12 +1781,147 @@ conf.append(("futuro: %d frases das fontes com a marca conferida" % len(FRF), le
 FUT = {"modelos": FMOD, "lista": FLISTA, "nota2": {v[0]: {"en": k, "pt": v[1]} for k, v in NOTA2_PT.items()}, "frases": FRF, "cruz": {"modelos": fm_tot}}
 for x in TV4.values(): x["k2nota"] = NOTA2_PT.get(x.get("k2en", ""), [""])[0]
 
+# ---- verbos modais (DG13): Wikipedia "German verbs" e os verbetes dos seis modais ----
+MW = D["modais"]
+for k_, ls_ in MW["linhas"].items(): CW["paginas"][k_] = CW["paginas"].get(k_, []) + ls_
+SEIS = ["können", "müssen", "dürfen", "sollen", "wollen", "mögen"]
+GL_PT = {"dürfen": "ter permissão; poder", "können": "ser capaz; poder; ser possível", "mögen": "gostar; querer; pode ser que", "müssen": "ser obrigado; ter de", "sollen": "ser para fazer; dever", "wollen": "querer (com decisão)"}
+MGL = {}
+for it in MW["glosas"]:
+    m = re.match(r'^(\w+) "([^"]+)"$', it["valor"])
+    if m: MGL[m.group(1)] = {"en": m.group(2), "pt": GL_PT.get(m.group(1), "")}
+conf.append(("modais: os seis modais da lista da Wikipedia com glosa e tradução (%s)" % sorted(MGL), sorted(MGL) == sorted(SEIS) and all(v["pt"] for v in MGL.values())))
+conf.append(("modais: os seis estão no banco e o dicionário os chama de preterite-present", all(w in TV4 and TV4[w]["classe"] == "preterite-present" for w in SEIS)))
+m_ = re.search(r"Some modal verbs in German are: (.+)\.$", NOTAS["md_lista"]); MLISTA7 = m_.group(1).split(", ") if m_ else []
+conf.append(("modais: a segunda lista da página (%s) tem sete verbos, todos no banco" % MLISTA7, len(MLISTA7) == 7 and all(w in TV4 for w in MLISTA7)))
+# sentidos: [modal, trecho em inglês que tem de estar numa definição do verbete, rótulo do site]
+MS_PT = [
+ ["können", "to be able (to do or be something)", "ser capaz de, conseguir, poder"], ["können", "to know how to do", "saber fazer"], ["können", "to be allowed (to do something)", "ter permissão (uso informal)"],
+ ["müssen", "to have to (do something)", "ter de, precisar, ser obrigado a"],
+ ["dürfen", "to be allowed (to do something)", "ter permissão, poder"], ["dürfen", "expresses a prediction with mild doubt", "no Konjunktiv II (dürfte): suposição com leve dúvida"],
+ ["sollen", "to be obligated (to do something)", "dever, ter a obrigação de"], ["sollen", "to be recommended (to do something)", "ser aconselhado ou solicitado a"], ["sollen", "to be said (to do something)", "dizem que"],
+ ["wollen", "to want [with bare infinitive", "querer"], ["wollen", "to intend, to mean", "ter a intenção de"], ["wollen", "to be about to", "estar a ponto de (sujeito sem vida)"],
+ ["mögen", "to like (something or someone)", "gostar de"], ["mögen", "to want to; would like to", "no Konjunktiv II (möchte): gostaria de, queria"], ["mögen", "may (as a concession)", "pode ser que (concessão)"],
+]
+MSENT = {w: [] for w in SEIS}
+for w, en, pt in MS_PT:
+    df = next((x for e in D["palavras"][w]["entradas"] if e["classe"] == "Verb" for x in e["defs"] if en in x), None)
+    if not df: erros.append("modais: sentido '%s' não está nas definições do verbete de %s" % (en, w)); continue
+    rot = re.match(r"^\(([^)]*)\)", df)
+    MSENT[w].append({"en": df[:220], "rot": rot.group(1) if rot else "", "pt": pt, "k2": "subjunctive II" in (rot.group(1) if rot else "")})
+conf.append(("modais: %d sentidos com a definição do verbete" % sum(len(v) for v in MSENT.values()), sum(len(v) for v in MSENT.values()) == len(MS_PT)))
+# o que o verbete diz sobre o particípio de cada modal (a definição que fala de "past participle")
+MPARTDEF = {}
+for w in SEIS:
+    MPARTDEF[w] = [x[:200] for e in D["palavras"][w]["entradas"] if e["classe"] == "Verb" for x in e["defs"] if "past participle" in x]
+# a negação: as duas linhas "Ich muss" da página e o "ich darf nicht" da frase de regra
+MNEG = []
+for it in MW["neg"]:
+    m = re.match(r'^(Ich muss(?: nicht)?): "([^"]+)"\.?$', it["valor"])
+    if m: MNEG.append({"de": m.group(1), "en": m.group(2)})
+m_ = re.search(r'"I must not" is therefore translated as (ich darf nicht)\.', NOTAS["md_darf"])
+if m_: MNEG.append({"de": m_.group(1), "en": "I must not"})
+NEG_PT = {"Ich muss": "Eu tenho de.", "Ich muss nicht": "Eu não preciso; não sou obrigado.", "ich darf nicht": "Eu não posso; é proibido."}
+for x in MNEG: x["pt"] = NEG_PT.get(x["de"], "")
+conf.append(("modais: as três linhas da negação (muss, muss nicht, darf nicht), com muss e darf conferidos nas tabelas", len(MNEG) == 3 and all(x["pt"] for x in MNEG) and "muss" in TV4["müssen"]["pres"][0] and "darf" in TV4["dürfen"]["pres"][0]))
+INF_PT = {"dorthin fahren können": "poder ir (de carro) até lá", "nach Rom fahren lassen": "deixar alguém ir (de carro) a Roma"}
+MINFS = []
+for it in MW["infs"]:
+    m = re.match(r'^(.+) \("([^"]+)"\)$', it["valor"])
+    if m and m.group(1) in INF_PT and m.group(1).split(" ")[-2] in TV4: MINFS.append({"de": m.group(1), "en": m.group(2), "pt": INF_PT[m.group(1)]})
+conf.append(("modais: os dois infinitivos compostos de exemplo", len(MINFS) == 2))
+# frases das fontes: [frase, fonte, modal, tempo, pessoa, infinitivo ou None, tipo, tradução do site]
+#   "inf"  = modal conjugado + infinitivo no fim · "so" = modal sem outro verbo
+#   "perf" = haben + … + infinitivo + o modal no infinitivo, no fim (o infinitivo no lugar do particípio)
+#   "part" = haben + particípio regular do modal, no fim (o modal sem outro verbo)
+FRM_PT = [
+ ["Ich kann das Auto fahren.", "wp:German_verbs", "können", "pres", 0, "fahren", "inf", "Eu sei (posso) dirigir o carro."],
+ ["Ich soll die Karten kaufen.", "wp:German_verbs", "sollen", "pres", 0, "kaufen", "inf", "É para eu comprar os ingressos."],
+ ["Er muss der Mutter danken.", "wp:German_verbs", "müssen", "pres", 2, "danken", "inf", "Ele tem de agradecer à mãe."],
+ ["Kannst du ihm helfen?", "wt:können", "können", "pres", 1, "helfen", "inf", "Você consegue ajudá-lo?"],
+ ["Wir müssen es machen.", "wt:müssen", "müssen", "pres", 3, "machen", "inf", "Nós temos de fazer isso."],
+ ["Ich musste es machen.", "wt:müssen", "müssen", "pret", 0, "machen", "inf", "Eu tive de fazer isso."],
+ ["Darf ich gehen?", "wt:dürfen", "dürfen", "pres", 0, "gehen", "inf", "Posso ir?"],
+ ["Der Zug dürfte in ein paar Minuten ankommen.", "wt:dürfen", "dürfen", "sub2", 2, "ankommen", "inf", "O trem deve chegar em alguns minutos (é provável)."],
+ ["Ich soll das machen.", "wt:sollen", "sollen", "pres", 0, "machen", "inf", "Eu devo fazer isso."],
+ ["Ich sollte das nicht tun.", "wt:sollen", "sollen", "sub2", 0, "tun", "inf", "Eu não deveria fazer isso."],
+ ["Es soll da viele Leute geben.", "wt:sollen", "sollen", "pres", 2, "geben", "inf", "Dizem que há muita gente lá."],
+ ["Ich will gehen.", "wt:wollen", "wollen", "pres", 0, "gehen", "inf", "Eu quero ir."],
+ ["Eichen können über tausend Jahre alt werden.", "wt:Eiche", "können", "pres", 5, "werden", "inf", "Carvalhos podem passar de mil anos de idade."],
+ ["Du kannst auf beide Seiten des Blattes schreiben.", "wt:Seite", "können", "pres", 1, "schreiben", "inf", "Você pode escrever nos dois lados da folha."],
+ ["Kannst du dieses Glas aufmachen?", "wt:aufmachen", "können", "pres", 1, "aufmachen", "inf", "Você consegue abrir este vidro?"],
+ ["Die Tonfigur muss mindestens zwei Stunden im Ofen backen.", "wt:backen", "müssen", "pres", 2, "backen", "inf", "A figura de argila tem de ficar pelo menos duas horas no forno."],
+ ["Ich möchte bitte bezahlen.", "wt:bezahlen", "mögen", "sub2", 0, "bezahlen", "inf", "Eu queria pagar, por favor."],
+ ["Das kann ich mir denken.", "wt:denken", "können", "pres", 0, "denken", "inf", "Isso eu consigo imaginar."],
+ ["Darf ich dich auf einen Drink einladen?", "wt:einladen", "dürfen", "pres", 0, "einladen", "inf", "Posso te convidar para um drinque?"],
+ ["Ich konnte der Handlung des Films nicht folgen.", "wt:folgen", "können", "pret", 0, "folgen", "inf", "Eu não consegui acompanhar o enredo do filme."],
+ ["Darf ich dich etwas fragen?", "wt:fragen", "dürfen", "pres", 0, "fragen", "inf", "Posso te perguntar uma coisa?"],
+ ["Könnten Sie mir den Stift geben?", "wt:geben", "können", "sub2", 5, "geben", "inf", "O senhor poderia me dar a caneta?"],
+ ["Niemand kann ihm glauben.", "wt:glauben", "können", "pres", 2, "glauben", "inf", "Ninguém consegue acreditar nele."],
+ ["Du musst auf deine Eltern hören.", "wt:hören", "müssen", "pres", 1, "hören", "inf", "Você tem de escutar os seus pais."],
+ ["Er kann nicht lesen.", "wt:lesen", "können", "pres", 2, "lesen", "inf", "Ele não sabe ler."],
+ ["Manchmal muss man Kompromisse machen.", "wt:man", "müssen", "pres", 2, "machen", "inf", "Às vezes é preciso ceder."],
+ ["Im Sommer wollen wir an das Rote Meer reisen.", "wt:reisen", "wollen", "pres", 3, "reisen", "inf", "No verão queremos viajar para o mar Vermelho."],
+ ["Kann ich dir eine Frage stellen?", "wt:stellen", "können", "pres", 0, "stellen", "inf", "Posso te fazer uma pergunta?"],
+ ["Ohne Versicherung müssen Sie die Kosten leider selbst tragen.", "wt:tragen", "müssen", "pres", 5, "tragen", "inf", "Sem seguro, infelizmente o senhor mesmo tem de arcar com os custos."],
+ ["Währenddessen musste ich in einem Hotel wohnen.", "wt:wohnen", "müssen", "pret", 0, "wohnen", "inf", "Enquanto isso, tive de morar num hotel."],
+ ["Man darf nicht während des Unterrichts essen.", "wt:während", "dürfen", "pres", 2, "essen", "inf", "Não se pode comer durante a aula."],
+ ["Könnten Sie vielleicht das Fenster aufmachen?", "wt:vielleicht", "können", "sub2", 5, "aufmachen", "inf", "O senhor poderia, talvez, abrir a janela?"],
+ ["Ja, du darfst.", "wt:dürfen", "dürfen", "pres", 1, None, "so", "Sim, você pode."],
+ ["Ja, ich muss.", "wt:müssen", "müssen", "pres", 0, None, "so", "Sim, eu tenho de."],
+ ["Ich muss jetzt zur Klavierstunde.", "wt:Stunde", "müssen", "pres", 0, None, "so", "Tenho de ir agora para a aula de piano."],
+ ["Ich mag keinen Käse.", "wt:mögen", "mögen", "pres", 0, None, "so", "Eu não gosto de queijo."],
+ ["Ich möchte Käse.", "wt:mögen", "mögen", "sub2", 0, None, "so", "Eu queria queijo."],
+ ["Sie mochte ihn sehr.", "wt:mögen", "mögen", "pret", 2, None, "so", "Ela gostava muito dele."],
+ ["Ich will auch ein Eis.", "wt:auch", "wollen", "pres", 0, None, "so", "Eu também quero um sorvete."],
+ ["Wie viel Stück wollen Sie?", "wt:Stück", "wollen", "pres", 5, None, "so", "Quantas unidades o senhor quer?"],
+ ["Dieses Lied mag ich gern.", "wt:gern", "mögen", "pres", 0, None, "so", "Desta música eu gosto muito."],
+ ["Ich habe gehen dürfen.", "wt:dürfen", "dürfen", "pres", 0, "gehen", "perf", "Eu tive permissão para ir."],
+ ["Wir haben es nicht machen müssen.", "wt:müssen", "müssen", "pres", 3, "machen", "perf", "Nós não precisamos fazer isso."],
+ ["Ich hätte das machen können.", "wt:können", "können", "sub2", 0, "machen", "perf", "Eu poderia ter feito isso."],
+ ["Ich habe den Chef besuchen dürfen", "wp:German_verbs", "dürfen", "pres", 0, "besuchen", "perf", "Eu tive permissão para visitar o chefe."],
+ ["Ich habe es gedurft.", "wt:dürfen", "dürfen", "pres", 0, None, "part", "Eu tive permissão (para isso)."],
+ ["Ja, ich habe gemusst.", "wt:müssen", "müssen", "pres", 0, None, "part", "Sim, eu tive de."],
+ ["Er hat gekonnt.", "wt:können", "können", "pres", 2, None, "part", "Ele conseguiu."],
+ ["Ich habe zum Chef gedurft", "wp:German_verbs", "dürfen", "pres", 0, None, "part", "Eu tive permissão para ir até o chefe."],
+]
+# palavras em inglês que apontam um só modal (para o treino "que modal?"): a frase só entra no treino se a tradução da fonte apontar um só, e o certo
+MKW = {"können": ["can", "can't", "could", "couldn't", "able"], "müssen": ["must", "have to", "had to", "need"], "dürfen": ["may", "allowed"], "sollen": ["should", "supposed"], "wollen": ["want"], "mögen": ["like"]}
+HB = TV4["haben"]; FRM = []
+for frase, fonte, mod, tempo, pes, inf, tipo, pt in FRM_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de modal que não está na fonte %s: %s" % (fonte, frase)); continue
+    x = TV4[mod]; nucleo = re.sub(r"[.!?]+$", "", frase); ult = nucleo.split(" ")[-1]; iu = len(nucleo) - len(ult); ps = None; extra = {}
+    if inf is not None and inf not in TV4: erros.append("frase '%s': infinitivo fora do banco: %s" % (frase, inf)); continue
+    if tipo == "inf":
+        t_, i = tok_pos(frase, x[tempo][pes])
+        if t_ and ult == inf: ps = [{"t": t_, "i": i, "k": "mod"}, {"t": ult, "i": iu, "k": "inf"}]
+    elif tipo == "so":
+        t_, i = tok_pos(frase, x[tempo][pes])
+        if t_ and ult not in TV4 and ult not in PARTS4: ps = [{"t": t_, "i": i, "k": "mod"}]
+    elif tipo == "perf":
+        t_, i = tok_pos(frase, HB[tempo][pes]); ii = acha(frase, inf)
+        if t_ and ult == mod and ii is not None and nucleo.endswith(inf + " " + mod): ps = [{"t": t_, "i": i, "k": "aux"}, {"t": inf, "i": ii, "k": "inf"}, {"t": ult, "i": iu, "k": "modinf"}]; extra["naTabela"] = mod in x["part2"]
+    elif tipo == "part":
+        t_, i = tok_pos(frase, HB[tempo][pes])
+        if t_ and ult in x["part2"] and ult != mod: ps = [{"t": t_, "i": i, "k": "aux"}, {"t": ult, "i": iu, "k": "part"}]
+    if not ps: erros.append("frase '%s': a marca '%s' de %s (%s, pessoa %s) não bate com as tabelas do dicionário" % (frase, tipo, mod, tempo, pes)); continue
+    if tempo == "sub2" and tipo in ("inf", "so"): extra["igualPret"] = baixo(ps[0]["t"]) in x["pret"][pes]
+    if en:
+        aponta = [w for w, ks in MKW.items() if any(re.search(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(k), en, re.I) for k in ks)]
+        extra["quiz"] = tipo == "inf" and aponta == [mod]
+    else: extra["quiz"] = False
+    FRM.append({"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "m": mod, "v": inf, "tempo": tempo, "tipo": tipo, "pes": pes, "p": ps, **extra, **({"en": en} if en else {})})
+conf.append(("modais: %d frases das fontes com a marca conferida" % len(FRM), len(FRM) == len(FRM_PT)))
+conf.append(("modais: pelo menos 12 frases servem ao treino 'que modal?' (%d)" % sum(1 for f in FRM if f["quiz"]), sum(1 for f in FRM if f["quiz"]) >= 12))
+MODS = {"seis": SEIS, "glosas": MGL, "lista7": MLISTA7, "sent": MSENT, "partDef": MPARTDEF, "neg": MNEG, "infs": MINFS, "frases": FRM, "kw": MKW}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

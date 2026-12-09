@@ -724,6 +724,33 @@ for k, n_ in (("German_conjugation", 8), ("German_verbs", 4), ("Subjunctive_mood
     if len(fk_linhas[k]) < n_: erros.append("futuro: linhas de exemplo de %s não achadas (%d)" % (k, len(fk_linhas[k])))
 futuro = {"lista": fk_lista, "modelos": fk_modelos, "linhas": fk_linhas}
 
+# ================= verbos modais (Wikipedia: German verbs; as formas e os sentidos vêm dos verbetes) — DG13 =================
+for ch, lin, url, com, fim in [
+    ("md_def", gvb, U_GVB, "Modal verbs are verbs that modify other verbs", "or \"can\"."),
+    ("md_uso", gvb, U_GVB, "Such verbs are utilized by placing the modal infinitive behind", "without changing any other word."),
+    ("md_lista", gvb, U_GVB, "Some modal verbs in German are:", "lassen."),
+    ("md_must", gvb, U_GVB, "A common misunderstanding among English-speakers learning German", "German müssen."),
+    ("md_darf", gvb, U_GVB, "The meaning of must not is conveyed in German with the verb dürfen", "ich darf nicht."),
+    ("md_irreg", gvb, U_GVB, "Modal verbs are inflected irregularly.", None),
+    ("md_pres", gvb, U_GVB, "In the present tense, they use the preterite endings of the strong verbs.", None),
+    ("md_vogal", gvb, U_GVB, "In addition, most modal verbs have a change of vowel in the singular.", None),
+    ("md_fim", gvb, U_GVB, "When a modal verb is in use, the main verb is moved to the end of the sentence.", None),
+    ("md_part", gvb, U_GVB, "The past participles of modal and auxiliary verbs have the same form as their infinitives.", "they have a regular participle."),
+    ("md_composto", gvb, U_GVB, "Compound infinitives can be constructed by the usage of modal verbs or auxiliary verbs.", "instead of the old inner infinitive."),
+]: nota(ch, lin, url, com, fim)
+# os seis modais com a glosa da página ("dürfen "to be allowed; may"")
+md_glosas = [{"valor": l, "trecho": l, "url": U_GVB} for l in secao(gvb, "Modal verbs") if re.match(r'^\w+ "[^"]+"$', l)]
+if len(md_glosas) != 6: erros.append("modais: as seis linhas de glosa não achadas (%d)" % len(md_glosas))
+# as linhas "Ich muss: ..." e os infinitivos compostos de exemplo
+md_neg = [{"valor": l, "trecho": l, "url": U_GVB} for l in secao(gvb, "Infinitives with modal verbs") if l.startswith("Ich muss")]
+if len(md_neg) != 2: erros.append("modais: linhas 'Ich muss' não achadas (%d)" % len(md_neg))
+md_infs = [{"valor": l, "trecho": l, "url": U_GVB} for l in secao(gvb, "Infinitives with modal verbs") if re.match(r'^[A-Za-zäöüß ]+ \("[^"]+"\)$', l) and l.split(" (")[0].split(" ")[-1] in ("können", "lassen")]
+if len(md_infs) != 2: erros.append("modais: infinitivos compostos de exemplo não achados (%d)" % len(md_infs))
+_mm = ["Ich kann das Auto fahren.", "Ich soll die Karten kaufen.", "Er muss der Mutter danken.", "Ich habe den Chef besuchen dürfen", "Ich habe zum Chef gedurft", "ich darf nicht"]
+md_linhas = {"German_verbs": [l for l in gvb if any(m in l for m in _mm)]}
+if len(md_linhas["German_verbs"]) < 6: erros.append("modais: linhas de exemplo não achadas (%d)" % len(md_linhas["German_verbs"]))
+modais = {"glosas": md_glosas, "neg": md_neg, "infs": md_infs, "linhas": md_linhas}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -878,7 +905,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))
