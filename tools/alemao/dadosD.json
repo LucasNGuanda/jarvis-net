@@ -1882,6 +1882,328 @@
    "A number of verbs are separable with one meaning and inseparable with another. For example, übersetzen means \"to translate\" as an inseparable verb but \"to ferry\" as a separable verb."
   ]
  },
+ "passado": {
+  "kaufsing": [
+   {
+    "celulas": [
+     "ich",
+     "kaufe",
+     "kaufte",
+     "singe",
+     "sang"
+    ],
+    "trecho": "| ich | kaufe | kaufte | singe | sang",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "du",
+     "kaufst",
+     "kauftest",
+     "singst",
+     "sangst"
+    ],
+    "trecho": "| du | kaufst | kauftest | singst | sangst",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "er",
+     "kauft",
+     "kaufte",
+     "singt",
+     "sang"
+    ],
+    "trecho": "| er | kauft | kaufte | singt | sang",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "wir/sie",
+     "kaufen",
+     "kauften",
+     "singen",
+     "sangen"
+    ],
+    "trecho": "| wir/sie | kaufen | kauften | singen | sangen",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "ihr",
+     "kauft",
+     "kauftet",
+     "singt",
+     "sangt"
+    ],
+    "trecho": "| ihr | kauft | kauftet | singt | sangt",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "modais": [
+   {
+    "celulas": [
+     "Present",
+     "Past",
+     "Present",
+     "Past",
+     "Present",
+     "Past",
+     "Present",
+     "Past",
+     "Present",
+     "Past",
+     "Present",
+     "Past"
+    ],
+    "trecho": "|  | Present | Past | Present | Past | Present | Past | Present | Past | Present | Past | Present | Past",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "ich",
+     "muss muß",
+     "musste mußte",
+     "soll",
+     "sollte",
+     "will",
+     "wollte",
+     "mag",
+     "mochte",
+     "kann",
+     "konnte",
+     "darf",
+     "durfte"
+    ],
+    "trecho": "| ich | muss muß | musste mußte | soll | sollte | will | wollte | mag | mochte | kann | konnte | darf | durfte",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "du",
+     "musst mußt",
+     "musstest mußtest",
+     "sollst",
+     "solltest",
+     "willst",
+     "wolltest",
+     "magst",
+     "mochtest",
+     "kannst",
+     "konntest",
+     "darfst",
+     "durftest"
+    ],
+    "trecho": "| du | musst mußt | musstest mußtest | sollst | solltest | willst | wolltest | magst | mochtest | kannst | konntest | darfst | durftest",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "er",
+     "muss muß",
+     "musste mußte",
+     "soll",
+     "sollte",
+     "will",
+     "wollte",
+     "mag",
+     "mochte",
+     "kann",
+     "konnte",
+     "darf",
+     "durfte"
+    ],
+    "trecho": "| er | muss muß | musste mußte | soll | sollte | will | wollte | mag | mochte | kann | konnte | darf | durfte",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "wir/sie",
+     "müssen",
+     "mussten mußten",
+     "sollen",
+     "sollten",
+     "wollen",
+     "wollten",
+     "mögen",
+     "mochten",
+     "können",
+     "konnten",
+     "dürfen",
+     "durften"
+    ],
+    "trecho": "| wir/sie | müssen | mussten mußten | sollen | sollten | wollen | wollten | mögen | mochten | können | konnten | dürfen | durften",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "celulas": [
+     "ihr",
+     "müsst müßt",
+     "musstet mußtet",
+     "sollt",
+     "solltet",
+     "wollt",
+     "wolltet",
+     "mögt",
+     "mochtet",
+     "könnt",
+     "konntet",
+     "dürft",
+     "durftet"
+    ],
+    "trecho": "| ihr | müsst müßt | musstet mußtet | sollt | solltet | wollt | wolltet | mögt | mochtet | könnt | konntet | dürft | durftet",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "e_lista": [
+   {
+    "valor": "-chn -d, -dn, -fn, -gn, -t, -tm",
+    "trecho": "The (e)s are inserted when the stem of the verb ends in: | -chn -d, -dn, -fn, -gn, -t, -tm",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "sein_quando": [
+   {
+    "valor": "intransitive,",
+    "trecho": "sein is used as an auxiliary verb, when the verb is: | intransitive,",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "indicates a movement from one place to another, or",
+    "trecho": "sein is used as an auxiliary verb, when the verb is: | indicates a movement from one place to another, or",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "describes the alteration of a state",
+    "trecho": "sein is used as an auxiliary verb, when the verb is: | describes the alteration of a state",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "haben_quando": [
+   {
+    "valor": "actually any other case, but could be described more specifically",
+    "trecho": "haben is used, when | actually any other case, but could be described more specifically",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "part_fracos": [
+   {
+    "valor": "fragen (er fragt) → gefragt",
+    "trecho": "fragen (er fragt) → gefragt",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "passen (es passt) → gepasst",
+    "trecho": "passen (es passt) → gepasst",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "antworten (er antwortet) → geantwortet",
+    "trecho": "antworten (er antwortet) → geantwortet",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "hören (er hört) → gehört",
+    "trecho": "hören (er hört) → gehört",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "fühlen (er fühlt) → gefühlt",
+    "trecho": "fühlen (er fühlt) → gefühlt",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "verführen (er verführt) → verführt",
+    "trecho": "verführen (er verführt) → verführt",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "miauen (er miaut) → miaut",
+    "trecho": "miauen (er miaut) → miaut",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "probieren (er probiert) → probiert",
+    "trecho": "probieren (er probiert) → probiert",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "prophezeien (er prophezeit) → prophezeit",
+    "trecho": "prophezeien (er prophezeit) → prophezeit",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "part_fortes": [
+   {
+    "valor": "gelaufen",
+    "trecho": "For irregular verbs, the infinitive ending -en remains. | gelaufen",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "gegeben",
+    "trecho": "For irregular verbs, the infinitive ending -en remains. | gegeben",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "gegangen",
+    "trecho": "For irregular verbs, the infinitive ending -en remains. | gegangen",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   },
+   {
+    "valor": "geworfen",
+    "trecho": "For irregular verbs, the infinitive ending -en remains. | geworfen",
+    "url": "https://en.wikipedia.org/wiki/German_verbs"
+   }
+  ],
+  "tres": [
+   {
+    "v": "beten",
+    "en": "to pray",
+    "tipo": "weak",
+    "trecho": "beten \"to pray\": weak transitive verb | Past Participle: gebetet | Present: bete, betest, betet, beten, betet, | Past: betete, betetest, betete, beteten, betetet,",
+    "url": "https://en.wikipedia.org/wiki/German_verbs",
+    "Past Participle": "gebetet",
+    "Present": "bete, betest, betet, beten, betet,",
+    "Past": "betete, betetest, betete, beteten, betetet,"
+   },
+   {
+    "v": "bitten",
+    "en": "to ask for, to beg",
+    "tipo": "strong",
+    "trecho": "bitten \"to ask for, to beg\": strong transitive verb | Past Participle: gebeten | Present: bitte, bittest, bittet, bitten, bittet, | Past: bat, bat(e)st, bat, baten, batet,",
+    "url": "https://en.wikipedia.org/wiki/German_verbs",
+    "Past Participle": "gebeten",
+    "Present": "bitte, bittest, bittet, bitten, bittet,",
+    "Past": "bat, bat(e)st, bat, baten, batet,"
+   },
+   {
+    "v": "lesen",
+    "en": "to read",
+    "tipo": "strong",
+    "trecho": "lesen \"to read\": strong transitive verb | Past Participle: gelesen | Present: lese, liest, liest, lesen, lest, | Past: las, las(es)t, las, lasen, las(e)t,",
+    "url": "https://en.wikipedia.org/wiki/German_verbs",
+    "Past Participle": "gelesen",
+    "Present": "lese, liest, liest, lesen, lest,",
+    "Past": "las, las(es)t, las, lasen, las(e)t,"
+   }
+  ],
+  "linhas": [
+   "The use of haben and sein may depend on a sentence's meaning. I have driven the car (Ich habe das Auto gefahren.) is transitive and takes haben, but I have driven to Germany (Ich bin nach Deutschland gefahren.) is intransitive and takes sein because of the position change, even though the verb, fahren, is identical.",
+   "Ich habe beschlossen, dich zu verlassen 'I've decided to leave you'",
+   "Ich habe beschlossen, das Buch wegzuwerfen 'I've decided to throw away the book'",
+   "Ich habe ein Meer überquert, um dich zu treffen – \"I have crossed an ocean to meet you.\"",
+   "Note: Ich habe den Baum umgefahren (I drove over – crashed into – the tree)",
+   "Note: Ich habe den Baum umfahren (I drove around the tree)",
+   "Ich habe den Chef besuchen dürfen (Chef = boss) (I was allowed to see the boss)",
+   "Ich habe zum Chef gedurft (unusual) (I was allowed in to the boss)",
+   "Example: Ich kaufe das Auto. (\"I buy the car\")",
+   "Example: Ich kaufte das Auto. (\"I bought the car\")",
+   "Example: Ich habe das Auto gekauft. (\"I (have) bought the car\")",
+   "Example: Ich hatte das Auto gekauft. (\"I had bought the car\")",
+   "Example: Ich werde das Auto kaufen. (\"I will buy the car\")",
+   "Example: Ich werde das Auto gekauft haben. (\"I'll have bought the car\")"
+  ]
+ },
  "separaveis": {
   "ins_pares": [
    {
@@ -6884,6 +7206,126 @@
    "valor": "The separable prefix remains in place.",
    "trecho": "The separable prefix remains in place.",
    "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_fraco_forte": {
+   "valor": "German verbs may be classified as either weak, with a dental consonant inflection, or strong, showing a vowel gradation (ablaut).",
+   "trecho": "German verbs may be classified as either weak, with a dental consonant inflection, or strong, showing a vowel gradation (ablaut). Both of these are regular systems. Most verbs of both types are regular, though various subgroups and anomalies do arise; however, textbooks for learners often class all strong verbs as irregular. The only completely irregular verb in the language is sein (to be). There are more than 200 strong and irregular verbs, but just as in English, there is a gradual tendency for strong verbs to become weak.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_so_sein": {
+   "valor": "The only completely irregular verb in the language is sein (to be).",
+   "trecho": "German verbs may be classified as either weak, with a dental consonant inflection, or strong, showing a vowel gradation (ablaut). Both of these are regular systems. Most verbs of both types are regular, though various subgroups and anomalies do arise; however, textbooks for learners often class all strong verbs as irregular. The only completely irregular verb in the language is sein (to be). There are more than 200 strong and irregular verbs, but just as in English, there is a gradual tendency for strong verbs to become weak.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_categorias": {
+   "valor": "There are two categories of verbs in German: weak and strong.",
+   "trecho": "There are three persons, two numbers and four moods (indicative, conditional, imperative and subjunctive) to consider in conjugation. There are six tenses in German: the present and past are conjugated, and there are four compound tenses. There are two categories of verbs in German: weak and strong. Some grammars use the term mixed verbs to refer to weak verbs with irregularities. For a historical perspective on German verbs, see Germanic weak verb and Germanic strong verb.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_mistos": {
+   "valor": "Some grammars use the term mixed verbs to refer to weak verbs with irregularities.",
+   "trecho": "There are three persons, two numbers and four moods (indicative, conditional, imperative and subjunctive) to consider in conjugation. There are six tenses in German: the present and past are conjugated, and there are four compound tenses. There are two categories of verbs in German: weak and strong. Some grammars use the term mixed verbs to refer to weak verbs with irregularities. For a historical perspective on German verbs, see Germanic weak verb and Germanic strong verb.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_modais": {
+   "valor": "In the past tense, they use the preterite endings of the weak verbs.",
+   "trecho": "Modal verbs are inflected irregularly. In the present tense, they use the preterite endings of the strong verbs. In the past tense, they use the preterite endings of the weak verbs. In addition, most modal verbs have a change of vowel in the singular.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_part_fraco": {
+   "valor": "Weak verbs form their past participles with ge- plus the third person singular form of the verb.",
+   "trecho": "Weak verbs form their past participles with ge- plus the third person singular form of the verb.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_part_irreg": {
+   "valor": "For irregular verbs, the infinitive ending -en remains.",
+   "trecho": "For irregular verbs, the infinitive ending -en remains.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_part_modal": {
+   "valor": "The past participles of modal and auxiliary verbs have the same form as their infinitives. But if these verbs are used alone, without an infinitive, they have a regular participle.",
+   "trecho": "The past participles of modal and auxiliary verbs have the same form as their infinitives. But if these verbs are used alone, without an infinitive, they have a regular participle.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_aux_sentido": {
+   "valor": "The use of haben and sein may depend on a sentence's meaning. I have driven the car (Ich habe das Auto gefahren.) is transitive and takes haben, but I have driven to Germany (Ich bin nach Deutschland gefahren.) is intransitive and takes sein because of the position change, even though the verb, fahren, is identical.",
+   "trecho": "The use of haben and sein may depend on a sentence's meaning. I have driven the car (Ich habe das Auto gefahren.) is transitive and takes haben, but I have driven to Germany (Ich bin nach Deutschland gefahren.) is intransitive and takes sein because of the position change, even though the verb, fahren, is identical.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_pret_uso": {
+   "valor": "This past tense is mainly used in written German and formal speech, except for some frequent verbs whose preterite forms are common colloquially (such as ich war, ich hatte, ich kam).",
+   "trecho": "Preterite (Präteritum, in older works Imperfekt) – It is the past-conjugated form of the infinitive. This past tense is mainly used in written German and formal speech, except for some frequent verbs whose preterite forms are common colloquially (such as ich war, ich hatte, ich kam). It is also used for past progressive. Otherwise, the perfect is much preferred in colloquial language, but in northern regions of Germany it is more frequently used.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_pret_resto": {
+   "valor": "Otherwise, the perfect is much preferred in colloquial language, but in northern regions of Germany it is more frequently used.",
+   "trecho": "Preterite (Präteritum, in older works Imperfekt) – It is the past-conjugated form of the infinitive. This past tense is mainly used in written German and formal speech, except for some frequent verbs whose preterite forms are common colloquially (such as ich war, ich hatte, ich kam). It is also used for past progressive. Otherwise, the perfect is much preferred in colloquial language, but in northern regions of Germany it is more frequently used.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_perf_uso": {
+   "valor": "This tense has (widely) the same meaning as the preterite and very often replaces the latter in colloquial German.",
+   "trecho": "Perfect (Perfekt) – It is the present-conjugated form of the perfect infinitive. This tense has (widely) the same meaning as the preterite and very often replaces the latter in colloquial German. An English perfect tense is often expressed by the present in German. For example, \"I have lived in Germany for three years now.\" → Ich lebe jetzt seit drei Jahren in Deutschland. (Literally \"I live now for three years in Germany.\")",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_perf_presente": {
+   "valor": "An English perfect tense is often expressed by the present in German. For example, \"I have lived in Germany for three years now.\" → Ich lebe jetzt seit drei Jahren in Deutschland.",
+   "trecho": "Perfect (Perfekt) – It is the present-conjugated form of the perfect infinitive. This tense has (widely) the same meaning as the preterite and very often replaces the latter in colloquial German. An English perfect tense is often expressed by the present in German. For example, \"I have lived in Germany for three years now.\" → Ich lebe jetzt seit drei Jahren in Deutschland. (Literally \"I live now for three years in Germany.\")",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_plus": {
+   "valor": "Pluperfect / past perfect (Plusquamperfekt) – It is the past-conjugated form of the perfect infinitive. It can be thought of as the perfect form of the preterite, used to describe what already had happened at a certain point in the past.",
+   "trecho": "Pluperfect / past perfect (Plusquamperfekt) – It is the past-conjugated form of the perfect infinitive. It can be thought of as the perfect form of the preterite, used to describe what already had happened at a certain point in the past. If the context is unambiguous, the perfect or preterite may be used instead (as in English).",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pa_travado": {
+   "valor": "For many German tenses, the verb itself is locked in a non-varying form of the infinitive or past participle (which normally starts with ge-) that is the same regardless of the subject, and then joined to an auxiliary verb that is conjugated.",
+   "trecho": "For many German tenses, the verb itself is locked in a non-varying form of the infinitive or past participle (which normally starts with ge-) that is the same regardless of the subject, and then joined to an auxiliary verb that is conjugated. This is similar to English grammar, though the primary verb is normally placed at the end of the clause. In both the examples shown below the auxiliary verb is irregular.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_fim": {
+   "valor": "This is similar to English grammar, though the primary verb is normally placed at the end of the clause.",
+   "trecho": "For many German tenses, the verb itself is locked in a non-varying form of the infinitive or past participle (which normally starts with ge-) that is the same regardless of the subject, and then joined to an auxiliary verb that is conjugated. This is similar to English grammar, though the primary verb is normally placed at the end of the clause. In both the examples shown below the auxiliary verb is irregular.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_perf_forma": {
+   "valor": "The perfect (I have gone to work; also sometimes called the present perfect) is mostly formed, again as in English, from the appropriate present tense form of 'to have' (haben) and a past participle of the relevant verb placed at the end of the clause.",
+   "trecho": "The perfect (I have gone to work; also sometimes called the present perfect) is mostly formed, again as in English, from the appropriate present tense form of 'to have' (haben) and a past participle of the relevant verb placed at the end of the clause. Some intransitive verbs involving motion or change take 'to be' (sein) instead of haben; this may depend on the exact meaning of the sentence. Both haben and sein are used in the present tense, and are irregular verbs.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_sein": {
+   "valor": "Some intransitive verbs involving motion or change take 'to be' (sein) instead of haben; this may depend on the exact meaning of the sentence.",
+   "trecho": "The perfect (I have gone to work; also sometimes called the present perfect) is mostly formed, again as in English, from the appropriate present tense form of 'to have' (haben) and a past participle of the relevant verb placed at the end of the clause. Some intransitive verbs involving motion or change take 'to be' (sein) instead of haben; this may depend on the exact meaning of the sentence. Both haben and sein are used in the present tense, and are irregular verbs.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_pret_fala": {
+   "valor": "The preterite (I closed the door; usually avoided when speaking) is formed from the verb, as in English.",
+   "trecho": "The preterite (I closed the door; usually avoided when speaking) is formed from the verb, as in English. The verb may be regular or irregular.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_plus_forma": {
+   "valor": "The pluperfect (I had read the book, when...) is formed in the same way as in English: identically to the perfect, except with an preterite form of haben or sein instead of a present tense form.",
+   "trecho": "The pluperfect (I had read the book, when...) is formed in the same way as in English: identically to the perfect, except with an preterite form of haben or sein instead of a present tense form.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_vogal": {
+   "valor": "Certain verbs change their stem vowels for the preterite indicative and subjunctive. These changes are unique for each verb.",
+   "trecho": "Certain verbs change their stem vowels for the preterite indicative and subjunctive. These changes are unique for each verb.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_sep": {
+   "valor": "Separable verbs detach their prefixes in the present, preterite and imperative.",
+   "trecho": "Separable verbs detach their prefixes in the present, preterite and imperative. The prefix is placed at the end of the clause. The past participle is the prefix attached to the normal past participle. The infinitive keeps the prefix where it is used, for example in the conditional and future tenses.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_sep_part": {
+   "valor": "The past participle is the prefix attached to the normal past participle.",
+   "trecho": "Separable verbs detach their prefixes in the present, preterite and imperative. The prefix is placed at the end of the clause. The past participle is the prefix attached to the normal past participle. The infinitive keeps the prefix where it is used, for example in the conditional and future tenses.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "pa_ins_part": {
+   "valor": "The past participle has the prefix in place of ge- but keeps any irregularities of the root verb's past participle.",
+   "trecho": "Inseparable verbs retain the prefix at all times. The past participle has the prefix in place of ge- but keeps any irregularities of the root verb's past participle.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
   }
  },
  "palavras": {
@@ -41886,6 +42328,192 @@
     }
    ]
   },
+  "bestellen": {
+   "url": "https://en.wiktionary.org/wiki/bestellen",
+   "fonte": "Wiktionary (en): bestellen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈʃtɛlən/",
+      "[bəˈʃtɛlən]",
+      "[-ˈʃtɛl̩n]"
+     ],
+     "trecho": "IPA(key): /bəˈʃtɛlən/, [bəˈʃtɛlən], [-ˈʃtɛl̩n]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bestellen, from Old High German bistellen. Equivalent to be- +‎ stellen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "bestellen (weak, third-person singular present bestellt, past tense bestellte, past participle bestellt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(usually transitive) to order (e.g. food at a restaurant, items for delivery)",
+      "(transitive) to order to come, to summon (to a location)",
+      "(usually transitive) to reserve (e.g. a table, hotel room)",
+      "(ditransitive) to convey to, to send to (a message, greetings)",
+      "(transitive) to appoint",
+      "(transitive, agriculture) to cultivate, till (a field, by ploughing, manuring etc.)"
+     ],
+     "exemplos": [
+      [
+       "Ich bestelle Bier für alle.",
+       "I'm ordering beer for everyone."
+      ],
+      [
+       "Die Kanzlerin bestellte mich in ihr Büro.",
+       "The Chancellor summoned me to her office."
+      ],
+      [
+       "Sie wurde zur neuen Pressesprecherin bestellt.",
+       "She was appointed as the new press secretary."
+      ],
+      [
+       "Ein guter Bauer bestellt den Boden, bevor er pflanzt.",
+       "A good farmer cultivates the soil before planting."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bestellt"
+      ],
+      "past tense": [
+       "bestellte"
+      ],
+      "past participle": [
+       "bestellt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of bestellen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "bestellen"
+       ],
+       "pres|part": [
+        "bestellend"
+       ],
+       "past|part": [
+        "bestellt"
+       ],
+       "1|s|pres": [
+        "ich bestelle"
+       ],
+       "1|p|pres": [
+        "wir bestellen"
+       ],
+       "1|s|sub:I": [
+        "ich bestelle"
+       ],
+       "1|p|sub:I": [
+        "wir bestellen"
+       ],
+       "2|s|pres": [
+        "du bestellst"
+       ],
+       "2|p|pres": [
+        "ihr bestellt"
+       ],
+       "2|s|sub:I": [
+        "du bestellest"
+       ],
+       "2|p|sub:I": [
+        "ihr bestellet"
+       ],
+       "3|s|pres": [
+        "er bestellt"
+       ],
+       "3|p|pres": [
+        "sie bestellen"
+       ],
+       "3|s|sub:I": [
+        "er bestelle"
+       ],
+       "3|p|sub:I": [
+        "sie bestellen"
+       ],
+       "1|s|pret": [
+        "ich bestellte"
+       ],
+       "1|p|pret": [
+        "wir bestellten"
+       ],
+       "1|s|sub:II": [
+        "ich bestellte"
+       ],
+       "1|p|sub:II": [
+        "wir bestellten"
+       ],
+       "2|s|pret": [
+        "du bestelltest"
+       ],
+       "2|p|pret": [
+        "ihr bestelltet"
+       ],
+       "2|s|sub:II": [
+        "du bestelltest"
+       ],
+       "2|p|sub:II": [
+        "ihr bestelltet"
+       ],
+       "3|s|pret": [
+        "er bestellte"
+       ],
+       "3|p|pret": [
+        "sie bestellten"
+       ],
+       "3|s|sub:II": [
+        "er bestellte"
+       ],
+       "3|p|sub:II": [
+        "sie bestellten"
+       ],
+       "s|imp": [
+        "bestell (du)",
+        "bestelle (du)"
+       ],
+       "p|imp": [
+        "bestellt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "besuchen": {
    "url": "https://en.wiktionary.org/wiki/besuchen",
    "fonte": "Wiktionary (en): besuchen",
@@ -42029,6 +42657,169 @@
        ],
        "p|imp": [
         "besucht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "beten": {
+   "url": "https://en.wiktionary.org/wiki/beten",
+   "fonte": "Wiktionary (en): beten",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbeːtn̩/",
+      "/ˈbeːtən/"
+     ],
+     "trecho": "IPA(key): /ˈbeːtn̩/, /ˈbeːtən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German beten, from Old High German betōn."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "beten (weak, third-person singular present betet, past tense betete, past participle gebetet, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to pray"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "betet"
+      ],
+      "past tense": [
+       "betete"
+      ],
+      "past participle": [
+       "gebetet"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of beten (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "beten"
+       ],
+       "pres|part": [
+        "betend"
+       ],
+       "past|part": [
+        "gebetet"
+       ],
+       "1|s|pres": [
+        "ich bete"
+       ],
+       "1|p|pres": [
+        "wir beten"
+       ],
+       "1|s|sub:I": [
+        "ich bete"
+       ],
+       "1|p|sub:I": [
+        "wir beten"
+       ],
+       "2|s|pres": [
+        "du betest"
+       ],
+       "2|p|pres": [
+        "ihr betet"
+       ],
+       "2|s|sub:I": [
+        "du betest"
+       ],
+       "2|p|sub:I": [
+        "ihr betet"
+       ],
+       "3|s|pres": [
+        "er betet"
+       ],
+       "3|p|pres": [
+        "sie beten"
+       ],
+       "3|s|sub:I": [
+        "er bete"
+       ],
+       "3|p|sub:I": [
+        "sie beten"
+       ],
+       "1|s|pret": [
+        "ich betete"
+       ],
+       "1|p|pret": [
+        "wir beteten"
+       ],
+       "1|s|sub:II": [
+        "ich betete"
+       ],
+       "1|p|sub:II": [
+        "wir beteten"
+       ],
+       "2|s|pret": [
+        "du betetest"
+       ],
+       "2|p|pret": [
+        "ihr betetet"
+       ],
+       "2|s|sub:II": [
+        "du betetest"
+       ],
+       "2|p|sub:II": [
+        "ihr betetet"
+       ],
+       "3|s|pret": [
+        "er betete"
+       ],
+       "3|p|pret": [
+        "sie beteten"
+       ],
+       "3|s|sub:II": [
+        "er betete"
+       ],
+       "3|p|sub:II": [
+        "sie beteten"
+       ],
+       "s|imp": [
+        "bet (du)",
+        "bete (du)"
+       ],
+       "p|imp": [
+        "betet (ihr)"
        ]
       },
       "marcas": {
@@ -42398,6 +43189,188 @@
         "(keine) billigen"
        ]
       }
+     }
+    }
+   ]
+  },
+  "bitten": {
+   "url": "https://en.wiktionary.org/wiki/bitten",
+   "fonte": "Wiktionary (en): bitten",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbɪtn̩/",
+      "/ˈbɪtən/"
+     ],
+     "trecho": "IPA(key): /ˈbɪtn̩/, /ˈbɪtən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bitten, from Old High German bitten, from Proto-West Germanic *biddjan, from Proto-Germanic *bidjaną. Compare Low German bidden, Dutch bidden, English bid, Danish bede."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "bitten (class 5 strong, third-person singular present bittet, past tense bat, past participle gebeten, past subjunctive bäte, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive or intransitive) to ask, to beg, to plead, to bid, to request [(optional) with accusative or bei (+ dative) ‘someone’, along with um (+ accusative) ‘for something, e.g. help, understanding, pardon, the next dance, etc.’; or (dated) with accusative ‘someone’ and accusative ‘for something’; or with accusative ‘someone’, along with zu (+ infinitive) ‘to do something’ or dass (+ clause) ‘that someone do something’]",
+      "(transitive) to ask, to invite [with accusative ‘someone’, along with auf (+ accusative) ‘to something, e.g. (to have) a glass of wine’ or zu (+ dative) ‘to something, e.g. to dinner, to the table, etc.’ or in (+ accusative) ‘somewhere, e.g. (to come) into a room’]"
+     ],
+     "exemplos": [
+      [
+       "Wir lieben euch–Entschuldigt–Wir bitten um Verzeihung–Vielen Dank",
+       "We love you. We are sorry. We plead for your pardon. Many thanks."
+      ],
+      [
+       "auf ein Bier bitten",
+       "to invite (someone) to have a beer"
+      ],
+      [
+       "ins Zimmer bitten",
+       "to invite (someone) to come in"
+      ],
+      [
+       "zu Tisch bitten",
+       "to invite (someone) to the table"
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bittet"
+      ],
+      "past tense": [
+       "bat"
+      ],
+      "past participle": [
+       "gebeten"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 5 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of bitten (class 5 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "bitten"
+       ],
+       "pres|part": [
+        "bittend"
+       ],
+       "past|part": [
+        "gebeten"
+       ],
+       "1|s|pres": [
+        "ich bitte"
+       ],
+       "1|p|pres": [
+        "wir bitten"
+       ],
+       "1|s|sub:I": [
+        "ich bitte"
+       ],
+       "1|p|sub:I": [
+        "wir bitten"
+       ],
+       "2|s|pres": [
+        "du bittest"
+       ],
+       "2|p|pres": [
+        "ihr bittet"
+       ],
+       "2|s|sub:I": [
+        "du bittest"
+       ],
+       "2|p|sub:I": [
+        "ihr bittet"
+       ],
+       "3|s|pres": [
+        "er bittet"
+       ],
+       "3|p|pres": [
+        "sie bitten"
+       ],
+       "3|s|sub:I": [
+        "er bitte"
+       ],
+       "3|p|sub:I": [
+        "sie bitten"
+       ],
+       "1|s|pret": [
+        "ich bat"
+       ],
+       "1|p|pret": [
+        "wir baten"
+       ],
+       "1|s|sub:II": [
+        "ich bäte"
+       ],
+       "1|p|sub:II": [
+        "wir bäten"
+       ],
+       "2|s|pret": [
+        "du batest",
+        "du batst"
+       ],
+       "2|p|pret": [
+        "ihr batet"
+       ],
+       "2|s|sub:II": [
+        "du bätest"
+       ],
+       "2|p|sub:II": [
+        "ihr bätet"
+       ],
+       "3|s|pret": [
+        "er bat"
+       ],
+       "3|p|pret": [
+        "sie baten"
+       ],
+       "3|s|sub:II": [
+        "er bäte"
+       ],
+       "3|p|sub:II": [
+        "sie bäten"
+       ],
+       "s|imp": [
+        "bitt (du)",
+        "bitte (du)"
+       ],
+       "p|imp": [
+        "bittet (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
      }
     }
    ]
@@ -50177,6 +51150,199 @@
         "(keine) freien"
        ]
       }
+     }
+    }
+   ]
+  },
+  "fühlen": {
+   "url": "https://en.wiktionary.org/wiki/fühlen",
+   "fonte": "Wiktionary (en): fühlen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfyːlən/",
+      "[ˈfyː.lən]",
+      "[ˈfyː.l̩n]"
+     ],
+     "trecho": "IPA(key): /ˈfyːlən/, [ˈfyː.lən], [ˈfyː.l̩n]"
+    }
+   ],
+   "etimologia": [
+    "From northern Middle High German vüelen (generally spelt vulen), from Old High German fuolen, from Proto-West Germanic *fōlijan (“to feel”), which see for cognates."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "fühlen (weak, third-person singular present fühlt, past tense fühlte, past participle gefühlt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to feel (a thing, sensation, emotion - a noun)",
+      "(reflexive, copulative) to feel (somehow - an adjective)",
+      "(ambitransitive) to touch so as to perceive something",
+      "(intransitive, with nach) to feel for, to search by feeling",
+      "(colloquial, perhaps regional) to touch (in general)"
+     ],
+     "exemplos": [
+      [
+       "Ich fühle den Sonnenschein auf meinem Gesicht.",
+       "I feel the sunshine on my face."
+      ],
+      [
+       "Ich fühle reines Glück.",
+       "I feel sheer happiness."
+      ],
+      [
+       "Ich fühle mich verschwitzt.",
+       "I feel sweaty."
+      ],
+      [
+       "Ich fühle mich glücklich.",
+       "I feel happy."
+      ],
+      [
+       "Fühl mal, wie kalt meine Hand ist.",
+       "Feel how cold my hand is."
+      ],
+      [
+       "Er fühlte nach seinem Portmonee.",
+       "He felt for his purse."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "fühlt"
+      ],
+      "past tense": [
+       "fühlte"
+      ],
+      "past participle": [
+       "gefühlt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of fühlen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "fühlen"
+       ],
+       "pres|part": [
+        "fühlend"
+       ],
+       "past|part": [
+        "gefühlt"
+       ],
+       "1|s|pres": [
+        "ich fühle"
+       ],
+       "1|p|pres": [
+        "wir fühlen"
+       ],
+       "1|s|sub:I": [
+        "ich fühle"
+       ],
+       "1|p|sub:I": [
+        "wir fühlen"
+       ],
+       "2|s|pres": [
+        "du fühlst"
+       ],
+       "2|p|pres": [
+        "ihr fühlt"
+       ],
+       "2|s|sub:I": [
+        "du fühlest"
+       ],
+       "2|p|sub:I": [
+        "ihr fühlet"
+       ],
+       "3|s|pres": [
+        "er fühlt"
+       ],
+       "3|p|pres": [
+        "sie fühlen"
+       ],
+       "3|s|sub:I": [
+        "er fühle"
+       ],
+       "3|p|sub:I": [
+        "sie fühlen"
+       ],
+       "1|s|pret": [
+        "ich fühlte"
+       ],
+       "1|p|pret": [
+        "wir fühlten"
+       ],
+       "1|s|sub:II": [
+        "ich fühlte"
+       ],
+       "1|p|sub:II": [
+        "wir fühlten"
+       ],
+       "2|s|pret": [
+        "du fühltest"
+       ],
+       "2|p|pret": [
+        "ihr fühltet"
+       ],
+       "2|s|sub:II": [
+        "du fühltest"
+       ],
+       "2|p|sub:II": [
+        "ihr fühltet"
+       ],
+       "3|s|pret": [
+        "er fühlte"
+       ],
+       "3|p|pret": [
+        "sie fühlten"
+       ],
+       "3|s|sub:II": [
+        "er fühlte"
+       ],
+       "3|p|sub:II": [
+        "sie fühlten"
+       ],
+       "s|imp": [
+        "fühl (du)",
+        "fühle (du)"
+       ],
+       "p|imp": [
+        "fühlt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
      }
     }
    ]
@@ -60948,6 +62114,517 @@
        "There's no one at all."
       ]
      ]
+    }
+   ]
+  },
+  "passen": {
+   "url": "https://en.wiktionary.org/wiki/passen",
+   "fonte": "Wiktionary (en): passen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈpasən/",
+      "[ˈpʰasn̩]"
+     ],
+     "trecho": "IPA(key): /ˈpasən/, [ˈpʰasn̩] (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈpasɛn/",
+      "[ˈpʰasn̩]",
+      "[ˈb̥asn̩]"
+     ],
+     "trecho": "IPA(key): /ˈpasɛn/, [ˈpʰasn̩], [ˈb̥asn̩] (Austria, Southern Germany)"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from French passer, intermediated and influenced by Dutch passen. Compare the noun Pass. From Middle French passer, from Old French passer, from Vulgar Latin *passāre, derived from Latin passus (“step”, noun).",
+    "Pass +‎ -en, a 20th century borrowing from English pass. Same root as Etymology 1."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "passen (weak, third-person singular present passt, past tense passte, past participle gepasst, auxiliary haben) (intransitive)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to fit [with dative ‘someone/something’]",
+      "to suit, to be suitable for [with dative ‘someone/something’] or [with für (+ accusative) ‘someone/something’]",
+      "(often impersonal, sometimes ironic) to be alright, to be fine",
+      "to go with (to correspond or fit well with, to match) [with zu (+ dative) ‘someone/something’]",
+      "to match (e.g., a description) [with auf (+ accusative) ‘someone/something’]",
+      "(card games) to pass"
+     ],
+     "exemplos": [
+      [
+       "Diese Schuhe passen mir nicht.",
+       "Those shoes don't fit me."
+      ],
+      [
+       "Ja, 13 Uhr passt mir gut.",
+       "Yes, 1 pm suits me fine."
+      ],
+      [
+       "Passt das für dich?",
+       "Is that fine for you?"
+      ],
+      [
+       "Und, passt's? - Ja, passt schon.",
+       "Everything alright? - Yeah, it'll do."
+      ],
+      [
+       "Diese Schuhe passen gut zu meiner Jacke.",
+       "These shoes go well with my jacket."
+      ],
+      [
+       "Die Beschreibung passte genau auf meinen Onkel.",
+       "The description matched my uncle perfectly."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "passt"
+      ],
+      "past tense": [
+       "passte"
+      ],
+      "past participle": [
+       "gepasst"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of passen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "passen"
+       ],
+       "pres|part": [
+        "passend"
+       ],
+       "past|part": [
+        "gepasst"
+       ],
+       "1|s|pres": [
+        "ich passe"
+       ],
+       "1|p|pres": [
+        "wir passen"
+       ],
+       "1|s|sub:I": [
+        "ich passe"
+       ],
+       "1|p|sub:I": [
+        "wir passen"
+       ],
+       "2|s|pres": [
+        "du passt"
+       ],
+       "2|p|pres": [
+        "ihr passt"
+       ],
+       "2|s|sub:I": [
+        "du passest"
+       ],
+       "2|p|sub:I": [
+        "ihr passet"
+       ],
+       "3|s|pres": [
+        "er passt"
+       ],
+       "3|p|pres": [
+        "sie passen"
+       ],
+       "3|s|sub:I": [
+        "er passe"
+       ],
+       "3|p|sub:I": [
+        "sie passen"
+       ],
+       "1|s|pret": [
+        "ich passte"
+       ],
+       "1|p|pret": [
+        "wir passten"
+       ],
+       "1|s|sub:II": [
+        "ich passte"
+       ],
+       "1|p|sub:II": [
+        "wir passten"
+       ],
+       "2|s|pret": [
+        "du passtest"
+       ],
+       "2|p|pret": [
+        "ihr passtet"
+       ],
+       "2|s|sub:II": [
+        "du passtest"
+       ],
+       "2|p|sub:II": [
+        "ihr passtet"
+       ],
+       "3|s|pret": [
+        "er passte"
+       ],
+       "3|p|pret": [
+        "sie passten"
+       ],
+       "3|s|sub:II": [
+        "er passte"
+       ],
+       "3|p|sub:II": [
+        "sie passten"
+       ],
+       "s|imp": [
+        "pass (du)",
+        "passe (du)"
+       ],
+       "p|imp": [
+        "passt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "passen (weak, third-person singular present passt, past tense passte, past participle gepasst, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(sports) to pass (to move the ball or puck to a teammate)"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "passt"
+      ],
+      "past tense": [
+       "passte"
+      ],
+      "past participle": [
+       "gepasst"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of passen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "passen"
+       ],
+       "pres|part": [
+        "passend"
+       ],
+       "past|part": [
+        "gepasst"
+       ],
+       "1|s|pres": [
+        "ich passe"
+       ],
+       "1|p|pres": [
+        "wir passen"
+       ],
+       "1|s|sub:I": [
+        "ich passe"
+       ],
+       "1|p|sub:I": [
+        "wir passen"
+       ],
+       "2|s|pres": [
+        "du passt"
+       ],
+       "2|p|pres": [
+        "ihr passt"
+       ],
+       "2|s|sub:I": [
+        "du passest"
+       ],
+       "2|p|sub:I": [
+        "ihr passet"
+       ],
+       "3|s|pres": [
+        "er passt"
+       ],
+       "3|p|pres": [
+        "sie passen"
+       ],
+       "3|s|sub:I": [
+        "er passe"
+       ],
+       "3|p|sub:I": [
+        "sie passen"
+       ],
+       "1|s|pret": [
+        "ich passte"
+       ],
+       "1|p|pret": [
+        "wir passten"
+       ],
+       "1|s|sub:II": [
+        "ich passte"
+       ],
+       "1|p|sub:II": [
+        "wir passten"
+       ],
+       "2|s|pret": [
+        "du passtest"
+       ],
+       "2|p|pret": [
+        "ihr passtet"
+       ],
+       "2|s|sub:II": [
+        "du passtest"
+       ],
+       "2|p|sub:II": [
+        "ihr passtet"
+       ],
+       "3|s|pret": [
+        "er passte"
+       ],
+       "3|p|pret": [
+        "sie passten"
+       ],
+       "3|s|sub:II": [
+        "er passte"
+       ],
+       "3|p|sub:II": [
+        "sie passten"
+       ],
+       "s|imp": [
+        "pass (du)",
+        "passe (du)"
+       ],
+       "p|imp": [
+        "passt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "probieren": {
+   "url": "https://en.wiktionary.org/wiki/probieren",
+   "fonte": "Wiktionary (en): probieren",
+   "pronuncia": [
+    {
+     "valores": [
+      "/pʁoˈbiːʁən/"
+     ],
+     "trecho": "IPA(key): /pʁoˈbiːʁən/"
+    }
+   ],
+   "etimologia": [
+    "From Latin probō +‎ -ieren. Doublet of proben and prüfen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "probieren (weak, third-person singular present probiert, past tense probierte, past participle probiert, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to try",
+      "to taste",
+      "to sample"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "probiert"
+      ],
+      "past tense": [
+       "probierte"
+      ],
+      "past participle": [
+       "probiert"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of probieren (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "probieren"
+       ],
+       "pres|part": [
+        "probierend"
+       ],
+       "past|part": [
+        "probiert"
+       ],
+       "1|s|pres": [
+        "ich probiere"
+       ],
+       "1|p|pres": [
+        "wir probieren"
+       ],
+       "1|s|sub:I": [
+        "ich probiere"
+       ],
+       "1|p|sub:I": [
+        "wir probieren"
+       ],
+       "2|s|pres": [
+        "du probierst"
+       ],
+       "2|p|pres": [
+        "ihr probiert"
+       ],
+       "2|s|sub:I": [
+        "du probierest"
+       ],
+       "2|p|sub:I": [
+        "ihr probieret"
+       ],
+       "3|s|pres": [
+        "er probiert"
+       ],
+       "3|p|pres": [
+        "sie probieren"
+       ],
+       "3|s|sub:I": [
+        "er probiere"
+       ],
+       "3|p|sub:I": [
+        "sie probieren"
+       ],
+       "1|s|pret": [
+        "ich probierte"
+       ],
+       "1|p|pret": [
+        "wir probierten"
+       ],
+       "1|s|sub:II": [
+        "ich probierte"
+       ],
+       "1|p|sub:II": [
+        "wir probierten"
+       ],
+       "2|s|pret": [
+        "du probiertest"
+       ],
+       "2|p|pret": [
+        "ihr probiertet"
+       ],
+       "2|s|sub:II": [
+        "du probiertest"
+       ],
+       "2|p|sub:II": [
+        "ihr probiertet"
+       ],
+       "3|s|pret": [
+        "er probierte"
+       ],
+       "3|p|pret": [
+        "sie probierten"
+       ],
+       "3|s|sub:II": [
+        "er probierte"
+       ],
+       "3|p|sub:II": [
+        "sie probierten"
+       ],
+       "s|imp": [
+        "probier (du)",
+        "probiere (du)"
+       ],
+       "p|imp": [
+        "probiert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
     }
    ]
   },
@@ -72099,6 +73776,203 @@
        "3": "Preferred; avoid the alternative in würde."
       },
       "aux": "sein"
+     }
+    }
+   ]
+  },
+  "werfen": {
+   "url": "https://en.wiktionary.org/wiki/werfen",
+   "fonte": "Wiktionary (en): werfen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛrfən/",
+      "[ˈvɛʁ-]",
+      "[ˈvɛɐ̯-]",
+      "[ˈʋɛʁ-]",
+      "[ˈʋɛɐ̯-]",
+      "[-fən]",
+      "[-fn̩]",
+      "[-fɱ̍]"
+     ],
+     "trecho": "IPA(key): /ˈvɛrfən/, [ˈvɛʁ-], [ˈvɛɐ̯-], [ˈʋɛʁ-], [ˈʋɛɐ̯-], [-fən], [-fn̩], [-fɱ̍]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wërfen, from Old High German wërfan, from Proto-West Germanic *werpan, from Proto-Germanic *werpaną. Cognate with Old Saxon werpan, Dutch werpen, English warp."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "werfen (class 3 strong, third-person singular present wirft, past tense warf, past participle geworfen, past subjunctive würfe, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive, intransitive) to throw",
+      "(transitive, programming) to throw (an exception)",
+      "(transitive) to cast; to project",
+      "(transitive, intransitive) to give birth (of some animals)",
+      "(reflexive) to throw oneself (on a bed etc.)"
+     ],
+     "exemplos": [
+      [
+       "Das Ziel des Wettbewerbs war es, den Ball so weit wie möglich zu werfen.",
+       "The goal of the competition was to throw the ball as far as possible."
+      ],
+      [
+       "Der Konstruktor mit dem einen Parameter wirft in diesem Falle eine Ausnahme.",
+       "The constructor with this one parameter throws an exception in this case."
+      ],
+      [
+       "einen Schatten werfen",
+       "to cast a shadow"
+      ],
+      [
+       "ein Bild an/auf die Wand werfen",
+       "to project an image on the wall"
+      ],
+      [
+       "Die Sau wirft ihre Jungen.",
+       "The sow is birthing her young."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "wirft"
+      ],
+      "past tense": [
+       "warf"
+      ],
+      "past participle": [
+       "geworfen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 3 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of werfen (class 3 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "werfen"
+       ],
+       "pres|part": [
+        "werfend"
+       ],
+       "past|part": [
+        "geworfen"
+       ],
+       "1|s|pres": [
+        "ich werfe"
+       ],
+       "1|p|pres": [
+        "wir werfen"
+       ],
+       "1|s|sub:I": [
+        "ich werfe"
+       ],
+       "1|p|sub:I": [
+        "wir werfen"
+       ],
+       "2|s|pres": [
+        "du wirfst"
+       ],
+       "2|p|pres": [
+        "ihr werft"
+       ],
+       "2|s|sub:I": [
+        "du werfest"
+       ],
+       "2|p|sub:I": [
+        "ihr werfet"
+       ],
+       "3|s|pres": [
+        "er wirft"
+       ],
+       "3|p|pres": [
+        "sie werfen"
+       ],
+       "3|s|sub:I": [
+        "er werfe"
+       ],
+       "3|p|sub:I": [
+        "sie werfen"
+       ],
+       "1|s|pret": [
+        "ich warf"
+       ],
+       "1|p|pret": [
+        "wir warfen"
+       ],
+       "1|s|sub:II": [
+        "ich würfe"
+       ],
+       "1|p|sub:II": [
+        "wir würfen"
+       ],
+       "2|s|pret": [
+        "du warfst"
+       ],
+       "2|p|pret": [
+        "ihr warft"
+       ],
+       "2|s|sub:II": [
+        "du würfest",
+        "du würfst"
+       ],
+       "2|p|sub:II": [
+        "ihr würfet",
+        "ihr würft"
+       ],
+       "3|s|pret": [
+        "er warf"
+       ],
+       "3|p|pret": [
+        "sie warfen"
+       ],
+       "3|s|sub:II": [
+        "er würfe"
+       ],
+       "3|p|sub:II": [
+        "sie würfen"
+       ],
+       "s|imp": [
+        "wirf (du)"
+       ],
+       "p|imp": [
+        "werft (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
      }
     }
    ]

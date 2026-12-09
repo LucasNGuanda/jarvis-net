@@ -612,6 +612,63 @@ if len(sp_umf) != 3: erros.append("separáveis: as três linhas de umfahren não
 if len(sp_legen) < 20: erros.append("separáveis: tabela de prefixos com legen incompleta (%d)" % len(sp_legen))
 if len(sp_zu) < 4: erros.append("separáveis: exemplos do infinitivo com zu não achados (%d)" % len(sp_zu))
 
+# ================= passado: Perfekt e Präteritum (Wikipedia: German verbs, German conjugation) — DG11 =================
+gcj = pagina("German_conjugation"); U_GCJ = WP + "German_conjugation"
+for ch, lin, url, com, fim in [
+    ("pa_fraco_forte", gvb, U_GVB, "German verbs may be classified as either weak", "(ablaut)."),
+    ("pa_so_sein", gvb, U_GVB, "The only completely irregular verb in the language is sein (to be).", None),
+    ("pa_categorias", gvb, U_GVB, "There are two categories of verbs in German: weak and strong.", None),
+    ("pa_mistos", gvb, U_GVB, "Some grammars use the term mixed verbs to refer to weak verbs with irregularities.", None),
+    ("pa_modais", gvb, U_GVB, "In the past tense, they use the preterite endings of the weak verbs.", None),
+    ("pa_part_fraco", gvb, U_GVB, "Weak verbs form their past participles with ge- plus the third person singular form of the verb.", None),
+    ("pa_part_irreg", gvb, U_GVB, "For irregular verbs, the infinitive ending -en remains.", None),
+    ("pa_part_modal", gvb, U_GVB, "The past participles of modal and auxiliary verbs have the same form as their infinitives.", "they have a regular participle."),
+    ("pa_aux_sentido", gvb, U_GVB, "The use of haben and sein may depend on a sentence's meaning.", "is identical."),
+    ("pa_pret_uso", gvb, U_GVB, "This past tense is mainly used in written German and formal speech", "ich kam)."),
+    ("pa_pret_resto", gvb, U_GVB, "Otherwise, the perfect is much preferred in colloquial language", "more frequently used."),
+    ("pa_perf_uso", gvb, U_GVB, "This tense has (widely) the same meaning as the preterite and very often replaces the latter in colloquial German.", None),
+    ("pa_perf_presente", gvb, U_GVB, "An English perfect tense is often expressed by the present in German.", "in Deutschland."),
+    ("pa_plus", gvb, U_GVB, "Pluperfect / past perfect (Plusquamperfekt)", "at a certain point in the past."),
+    ("pa_travado", gcj, U_GCJ, "For many German tenses, the verb itself is locked", "that is conjugated."),
+    ("pa_fim", gcj, U_GCJ, "This is similar to English grammar, though the primary verb is normally placed at the end of the clause.", None),
+    ("pa_perf_forma", gcj, U_GCJ, "The perfect (I have gone to work;", "placed at the end of the clause."),
+    ("pa_sein", gcj, U_GCJ, "Some intransitive verbs involving motion or change take", "meaning of the sentence."),
+    ("pa_pret_fala", gcj, U_GCJ, "The preterite (I closed the door; usually avoided when speaking) is formed from the verb, as in English.", None),
+    ("pa_plus_forma", gcj, U_GCJ, "The pluperfect (I had read the book, when...)", "present tense form."),
+    ("pa_vogal", gcj, U_GCJ, "Certain verbs change their stem vowels for the preterite indicative and subjunctive.", "unique for each verb."),
+    ("pa_sep", gcj, U_GCJ, "Separable verbs detach their prefixes in the present, preterite and imperative.", None),
+    ("pa_sep_part", gcj, U_GCJ, "The past participle is the prefix attached to the normal past participle.", None),
+    ("pa_ins_part", gcj, U_GCJ, "The past participle has the prefix in place of ge- but keeps any irregularities of the root verb's past participle.", None)]:
+    nota(ch, lin, url, com, fim)
+def _apos(linhas, comeco, n):
+    k = [i for i, l in enumerate(linhas) if l.startswith(comeco)]
+    if len(k) != 1: erros.append("passado: linha não encontrada (ou repetida): " + comeco); return []
+    return linhas[k[0] + 1:k[0] + 1 + n]
+pa_kaufsing = [{"celulas": cel(l), "trecho": l, "url": U_GVB} for l in _apos(gvb, "|  | Weak verbs | Weak verbs | Strong verbs | Strong verbs", 6)[1:]]
+pa_modais = [{"celulas": cel(l), "trecho": l, "url": U_GVB} for l in _apos(gvb, "|  | müssen | müssen | sollen", 6)]
+pa_e_lista = [{"valor": l, "trecho": "The (e)s are inserted when the stem of the verb ends in: | " + l, "url": U_GVB} for l in _apos(gvb, "The (e)s are inserted when the stem of the verb ends in:", 1)]
+pa_sein_quando = [{"valor": l, "trecho": "sein is used as an auxiliary verb, when the verb is: | " + l, "url": U_GVB} for l in _apos(gvb, "sein is used as an auxiliary verb, when the verb is:", 3)]
+pa_haben_quando = [{"valor": l, "trecho": "haben is used, when | " + l, "url": U_GVB} for l in _apos(gvb, "haben is used, when", 1)]
+_pp = secao(gvb, "Past participle")
+pa_part_fracos = [{"valor": l, "trecho": l, "url": U_GVB} for l in _pp if re.match(r"^\w+ \((er|es) \w+\) → \w+$", l)]
+pa_part_fortes = [{"valor": l, "trecho": "For irregular verbs, the infinitive ending -en remains. | " + l, "url": U_GVB} for l in _apos(_pp, "For irregular verbs, the infinitive ending -en remains.", 4)]
+pa_tres = []
+for k, l in enumerate(gvb):
+    m = re.match(r"^(\w+) \"([^\"]+)\": (weak|strong) (transitive )?verb$", l)
+    if m:
+        d = {"v": m.group(1), "en": m.group(2), "tipo": m.group(3), "trecho": l, "url": U_GVB}
+        for l2 in gvb[k + 1:k + 5]:
+            m2 = re.match(r"^(Past Participle|Present|Past): (.*)$", l2)
+            if m2: d[m2.group(1)] = m2.group(2); d["trecho"] += " | " + l2
+        pa_tres.append(d)
+pa_linhas = [l for l in gvb if l.startswith("Example: ") or l.startswith("Note: Ich habe") or l.startswith("Ich habe ") or "Ich bin nach Deutschland gefahren." in l]
+if len(pa_kaufsing) != 5: erros.append("passado: tabela de kaufen e singen não achada (%d)" % len(pa_kaufsing))
+if len(pa_modais) != 6: erros.append("passado: tabela dos modais não achada (%d)" % len(pa_modais))
+if len(pa_part_fracos) != 9: erros.append("passado: exemplos de particípio fraco não achados (%d)" % len(pa_part_fracos))
+if len(pa_tres) != 3: erros.append("passado: os três verbos de exemplo (beten, bitten, lesen) não foram achados (%d)" % len(pa_tres))
+if len(pa_linhas) < 6: erros.append("passado: linhas de exemplo não achadas (%d)" % len(pa_linhas))
+passado = {"kaufsing": pa_kaufsing, "modais": pa_modais, "e_lista": pa_e_lista, "sein_quando": pa_sein_quando, "haben_quando": pa_haben_quando, "part_fracos": pa_part_fracos, "part_fortes": pa_part_fortes, "tres": pa_tres, "linhas": pa_linhas}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -766,7 +823,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

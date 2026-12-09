@@ -1488,12 +1488,185 @@ conf.append(("separáveis: %d frases das fontes com a marca conferida" % len(FRS
 conf.append(("separáveis: nas frases com o verbo separado, o prefixo é a última palavra (%s)" % [f["f"] for f in FRS if f["tipo"] in ("sep", "imp") and not f["fim"]], all(f["fim"] for f in FRS if f["tipo"] in ("sep", "imp"))))
 SEPS = {"insPref": INS_PREF, "insPares": INSP, "ank": ANK, "umf": UMF, "ex": SEPEX, "zu": ZU, "part": PARTW, "legen": LEGEN, "frases": FRS, "duplos": DUPLOS}
 
+# ================= passado: Perfekt e Präteritum (DG11) =================
+PWD = D["passado"]
+# verbos só deste tema em diante (ficam FORA de VERB e de VERB2: as medidas do DG09 e do DG10 não mudam): [infinitivo, palavra em inglês da definição, tradução]
+V3_PT = [["bestellen", "order", "encomendar, pedir (no restaurante)"], ["beten", "pray", "rezar"], ["bitten", "ask", "pedir"], ["werfen", "throw", "jogar, lançar"], ["passen", "fit", "servir, caber"],
+         ["fühlen", "feel", "sentir"], ["probieren", "try", "experimentar, provar"]]
+VERB3 = {}
+for w, en, pt in V3_PT:
+    x = faz_verbo(w, en, pt)
+    if x: VERB3[w] = x
+TV3 = dict(TV); TV3.update(VERB3)
+# tabela de kaufen e singen da Wikipedia × dicionário
+PES_KS = {"ich": [0], "du": [1], "er": [2], "wir/sie": [3, 5], "ihr": [4]}
+KAUFSING = {"pes": [], "kaufen": {"pres": [], "pret": []}, "singen": {"pres": [], "pret": []}}; ks_dif = []; ks_tot = 0
+for it in PWD["kaufsing"]:
+    c = it["celulas"]; KAUFSING["pes"].append(c[0])
+    for k, (w, tempo) in enumerate((("kaufen", "pres"), ("kaufen", "pret"), ("singen", "pres"), ("singen", "pret"))):
+        KAUFSING[w][tempo].append(c[k + 1])
+        for pes in PES_KS.get(c[0], []):
+            ks_tot += 1
+            if w not in TV3 or c[k + 1] not in TV3[w][tempo][pes]: ks_dif.append([w, tempo, pes, c[k + 1]])
+conf.append(("passado: tabela de kaufen e singen da Wikipedia × dicionário (%d casas; diferenças: %s)" % (ks_tot, ks_dif), ks_tot == 24 and not ks_dif))
+# tabela dos modais da Wikipedia × dicionário (a célula "musste mußte" traz também a grafia antiga: vale a primeira)
+mod_verbos = ["müssen", "sollen", "wollen", "mögen", "können", "dürfen"]; MODAIS = {w: {"pres": [], "pret": [], "antiga": []} for w in mod_verbos}; md_dif = []; md_tot = 0; MOD_PES = []
+for it in PWD["modais"][1:]:
+    c = it["celulas"]; MOD_PES.append(c[0])
+    for k, w in enumerate(mod_verbos):
+        for j, tempo in enumerate(("pres", "pret")):
+            vs = c[1 + 2 * k + j].split(" "); MODAIS[w][tempo].append(vs[0])
+            if tempo == "pret" and len(vs) > 1 and vs[1] not in MODAIS[w]["antiga"]: MODAIS[w]["antiga"].append(vs[1])
+            for pes in PES_KS.get(c[0], []):
+                md_tot += 1
+                if w not in TV3 or vs[0] not in TV3[w][tempo][pes]: md_dif.append([w, tempo, pes, vs[0]])
+conf.append(("passado: tabela dos modais da Wikipedia × dicionário (%d casas; diferenças: %s)" % (md_tot, md_dif), md_tot == 72 and not md_dif))
+E_LISTA = re.findall(r"-(\w+)", PWD["e_lista"][0]["valor"]) if PWD["e_lista"] else []
+if E_LISTA != ["chn", "d", "dn", "fn", "gn", "t", "tm"]: erros.append("passado: lista dos radicais que pedem -e- diferente do esperado: %s" % E_LISTA)
+QUANDO_PA = {"intransitive,": "é intransitivo,", "indicates a movement from one place to another, or": "indica um movimento de um lugar para outro, ou", "describes the alteration of a state": "descreve a mudança de um estado",
+             "actually any other case, but could be described more specifically": "na prática, qualquer outro caso (mas daria para descrever com mais detalhe)"}
+SEIN_Q = []; HABEN_Q = []
+for lista, orig in ((SEIN_Q, PWD["sein_quando"]), (HABEN_Q, PWD["haben_quando"])):
+    for it in orig:
+        if it["valor"] not in QUANDO_PA: erros.append("passado: linha sem tradução: " + it["valor"]); continue
+        lista.append({"en": it["valor"], "pt": QUANDO_PA[it["valor"]]})
+# exemplos de particípio da Wikipedia × dicionário (só os verbos que estão no banco)
+PART_FR = []; pf_ok = 0; pf_tot = 0; pf_dif = []
+for it in PWD["part_fracos"]:
+    m = re.match(r"^(\w+) \((er|es) (\w+)\) → (\w+)$", it["valor"]); inf, p3, part = m.group(1), m.group(3), m.group(4)
+    PART_FR.append({"inf": inf, "pron": m.group(2), "p3": p3, "part": part, "ge": part == "ge" + p3, "igual": part == p3, "banco": inf in TV3})
+    if inf in TV3:
+        pf_tot += 1
+        if p3 in TV3[inf]["pres"][2] and part in TV3[inf]["part2"]: pf_ok += 1
+        else: pf_dif.append(inf)
+conf.append(("passado: exemplos de particípio fraco da Wikipedia × dicionário: %d de %d (%s)" % (pf_ok, pf_tot, pf_dif), pf_tot >= 5 and not pf_dif))
+conf.append(("passado: nos exemplos da Wikipedia, o particípio é ge- + 3ª pessoa (5) ou igual à 3ª pessoa (4)", sum(x["ge"] for x in PART_FR) == 5 and sum(x["igual"] for x in PART_FR) == 4))
+PART_FO = []
+for it in PWD["part_fortes"]:
+    inf = next((w for w, x in TV3.items() if it["valor"] in x["part2"] and not x["sep"]), None)
+    PART_FO.append({"part": it["valor"], "inf": inf})
+conf.append(("passado: os quatro particípios em -en da Wikipedia são particípios de verbos do banco (%s)" % PART_FO, len(PART_FO) == 4 and all(x["inf"] and x["part"].endswith("en") for x in PART_FO)))
+TRES = []; tr_dif = []; tr_tot = 0
+for it in PWD["tres"]:
+    d = {"v": it["v"], "en": it["en"], "tipo": it["tipo"], "part": it.get("Past Participle"), "pres": [q.strip() for q in it.get("Present", "").split(",") if q.strip()], "pret": [q.strip() for q in it.get("Past", "").split(",") if q.strip()]}
+    TRES.append(d)
+    if it["v"] not in TV3: erros.append("passado: verbo de exemplo fora do banco: " + it["v"]); continue
+    x = TV3[it["v"]]
+    if d["part"] not in x["part2"]: tr_dif.append([it["v"], "part", d["part"]])
+    for tempo in ("pres", "pret"):
+        for pes, cel_ in enumerate(d[tempo]):
+            tr_tot += 1
+            if not any(f in x[tempo][pes] for f in wp_vars(cel_)): tr_dif.append([it["v"], tempo, pes, cel_])
+conf.append(("passado: beten, bitten e lesen da Wikipedia × dicionário (%d casas; diferenças: %s)" % (tr_tot, tr_dif), tr_tot == 30 and not tr_dif))
+conf.append(("passado: ich war, ich hatte, ich kam (exemplos da fonte) são o pretérito do dicionário", "war" in TV3["sein"]["pret"][0] and "hatte" in TV3["haben"]["pret"][0] and "kam" in TV3["kommen"]["pret"][0] and "ich war, ich hatte, ich kam" in NOTAS["pa_pret_uso"]))
+EX_MODAL = []
+for com, pt in (("Ich habe den Chef besuchen dürfen", "Eu pude visitar o chefe (tive permissão)."), ("Ich habe zum Chef gedurft", "Eu pude ir até o chefe (tive permissão).")):
+    l = next((l for l in PWD["linhas"] if l.startswith(com)), None)
+    if not l: erros.append("passado: exemplo de modal não achado: " + com); continue
+    EX_MODAL.append({"f": com, "en": re.findall(r"\(([^()]*)\)", l)[-1], "nota": "unusual" if "(unusual)" in l else "", "pt": pt})
+CW["paginas"]["German_verbs"] = CW["paginas"]["German_verbs"] + PWD["linhas"]
+# frases das fontes: [frase, fonte, verbo, tipo, pessoa, tradução do site]
+#   tipo: "perf" (presente de haben ou sein + particípio) · "plus" (pretérito de haben ou sein + particípio) · "pret" (pretérito)
+FRT_PT = [
+ ["Gestern habe ich zwei Euro gefunden.", "wt:Euro", "finden", "perf", 0, "Ontem eu achei dois euros."],
+ ["Ich habe deine Schlüssel gefunden.", "wt:finden", "finden", "perf", 0, "Eu achei as suas chaves."],
+ ["Du hast einen Fehler gemacht.", "wt:machen", "machen", "perf", 1, "Você cometeu um erro."],
+ ["Wir haben eine kurze Pause gemacht.", "wt:kurz", "machen", "perf", 3, "Nós fizemos uma pausa curta."],
+ ["Wir haben noch nicht gegessen.", "wt:essen", "essen", "perf", 3, "Nós ainda não comemos."],
+ ["Meine Frau hat mir eine neue Uhr gegeben.", "wt:geben", "geben", "perf", 2, "A minha esposa me deu um relógio novo."],
+ ["Er hat einen Artikel geschrieben.", "wt:schreiben", "schreiben", "perf", 2, "Ele escreveu um artigo."],
+ ["Ich habe diese Nacht gut geschlafen.", "wt:schlafen", "schlafen", "perf", 0, "Eu dormi bem esta noite."],
+ ["Die Mannschaft hat gut gespielt.", "wt:gut", "spielen", "perf", 2, "O time jogou bem."],
+ ["Laura hat mir ihr neues Auto gezeigt.", "wt:ihr", "zeigen", "perf", 2, "A Laura me mostrou o carro novo dela."],
+ ["Du hast nicht auf meinen Brief geantwortet.", "wt:antworten", "antworten", "perf", 1, "Você não respondeu à minha carta."],
+ ["Wer hat das gesagt?", "wt:wer", "sagen", "perf", 2, "Quem disse isso?"],
+ ["Das habe ich nicht gesagt.", "wt:haben", "sagen", "perf", 0, "Isso eu não disse."],
+ ["Wen hast du gefragt?", "wt:wen", "fragen", "perf", 1, "A quem você perguntou?"],
+ ["Hast du ihr das Buch gegeben?", "wt:ihr", "geben", "perf", 1, "Você deu o livro a ela?"],
+ ["Wer hat meinen Hut genommen?", "wt:nehmen", "nehmen", "perf", 2, "Quem pegou o meu chapéu?"],
+ ["Der Vortrag hat begonnen.", "wt:beginnen", "beginnen", "perf", 2, "A palestra começou."],
+ ["Er hat das Bier bezahlt.", "wt:bezahlen", "bezahlen", "perf", 2, "Ele pagou a cerveja."],
+ ["Ich habe ihn gerade angerufen.", "wt:anrufen", "anrufen", "perf", 0, "Eu acabei de ligar para ele."],
+ ["Ich habe eine Flasche Wein mitgebracht.", "wt:mitbringen", "mitbringen", "perf", 0, "Eu trouxe uma garrafa de vinho."],
+ ["Ich habe es gedurft.", "wt:dürfen", "dürfen", "perf", 0, "Eu tive permissão para isso."],
+ ["Ich habe das Buch gekauft.", "wp:German_conjugation", "kaufen", "perf", 0, "Eu comprei o livro."],
+ ["Er hat das Buch gelesen.", "wp:German_conjugation", "lesen", "perf", 2, "Ele leu o livro."],
+ ["Ich habe das Auto gekauft.", "wp:German_verbs", "kaufen", "perf", 0, "Eu comprei o carro."],
+ ["Ich habe das Auto gefahren.", "wp:German_verbs", "fahren", "perf", 0, "Eu dirigi o carro."],
+ ["Er ist ins Kino gegangen.", "wp:German_conjugation", "gehen", "perf", 2, "Ele foi ao cinema."],
+ ["Ich bin nach Deutschland gefahren.", "wp:German_verbs", "fahren", "perf", 0, "Eu fui de carro para a Alemanha."],
+ ["Er ist ein Jahr lang um die Welt gereist.", "wt:lang", "reisen", "perf", 2, "Ele viajou pelo mundo durante um ano."],
+ ["Er ist alt geworden.", "wt:sein", "werden", "perf", 2, "Ele ficou velho."],
+ ["Wo seid ihr alles gewesen?", "wt:alles", "sein", "perf", 4, "Em que lugares vocês estiveram?"],
+ ["Mein Großvater ist als Fischer zur See gefahren.", "wt:See", "fahren", "perf", 2, "O meu avô foi para o mar como pescador."],
+ ["Sie ist sofort angekommen.", "wp:Separable_verb", "ankommen", "perf", 2, "Ela chegou imediatamente."],
+ ["Sie fiel zu Boden.", "wt:fallen", "fallen", "pret", 2, "Ela caiu no chão."],
+ ["Er kam letzte Nacht sehr spät nach Hause.", "wt:kommen", "kommen", "pret", 2, "Ele chegou em casa muito tarde ontem à noite."],
+ ["Dann gingen wir nach Hause", "wt:Haus", "gehen", "pret", 3, "Então nós fomos para casa."],
+ ["Die müden Kinder gingen ins Bett.", "wt:müde", "gehen", "pret", 5, "As crianças cansadas foram para a cama."],
+ ["Er gab es mir.", "wt:mir", "geben", "pret", 2, "Ele me deu isso."],
+ ["Die Nacht war lang und frostig.", "wt:Nacht", "sein", "pret", 2, "A noite foi longa e gelada."],
+ ["Er war auf dem Weg zur Arbeit.", "wt:Arbeit", "sein", "pret", 2, "Ele estava a caminho do trabalho."],
+ ["Wir hatten den ganzen Tag Sonne.", "wt:Sonne", "haben", "pret", 3, "Nós tivemos sol o dia inteiro."],
+ ["Er lebte von Brot und Wasser.", "wt:leben", "leben", "pret", 2, "Ele vivia de pão e água."],
+ ["Sie erzählte mir von ihrer Kindheit.", "wt:erzählen", "erzählen", "pret", 2, "Ela me contou da infância dela."],
+ ["Das Kind öffnete die Fenster.", "wt:öffnen", "öffnen", "pret", 2, "A criança abriu as janelas."],
+ ["Er stand in der Tür.", "wt:Tür", "stehen", "pret", 2, "Ele estava parado na porta."],
+ ["Sie nahm eine Handvoll Erde.", "wt:Erde", "nehmen", "pret", 2, "Ela pegou um punhado de terra."],
+ ["Sie mochte ihn sehr.", "wt:mögen", "mögen", "pret", 2, "Ela gostava muito dele."],
+ ["Ich musste es machen.", "wt:müssen", "müssen", "pret", 0, "Eu tive de fazer isso."],
+ ["Ich wollte dich nicht erschrecken.", "wt:wollen", "wollen", "pret", 0, "Eu não queria te assustar."],
+ ["Sie studierte seinen Brief.", "wt:studieren", "studieren", "pret", 2, "Ela estudou a carta dele."],
+ ["Der Held folgte dem Drachen zu seiner Höhle.", "wt:folgen", "folgen", "pret", 2, "O herói seguiu o dragão até a caverna dele."],
+ ["Ich sah ihn arbeiten.", "wt:sehen", "sehen", "pret", 0, "Eu o vi trabalhar."],
+ ["Ich kaufte das Auto.", "wp:German_verbs", "kaufen", "pret", 0, "Eu comprei o carro."],
+ ["Er hatte das Buch gelesen.", "wp:German_conjugation", "lesen", "plus", 2, "Ele tinha lido o livro."],
+ ["Er war ins Kino gegangen.", "wp:German_conjugation", "gehen", "plus", 2, "Ele tinha ido ao cinema."],
+ ["Ich hatte das Auto gekauft.", "wp:German_verbs", "kaufen", "plus", 0, "Eu tinha comprado o carro."],
+ ["Ich hatte nur ein Bier bestellt.", "wt:ein", "bestellen", "plus", 0, "Eu tinha pedido só uma cerveja."]]
+def tok_pos(frase, formas, depois=-1):
+    for fo in formas:
+        for cand in (fo, fo[0].upper() + fo[1:]):
+            i = acha(frase, cand, depois)
+            if i is not None and (cand == fo or i == 0): return cand, i
+    return None, None
+FRT = []
+for frase, fonte, inf, tipo, pes, pt in FRT_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de passado que não está na fonte %s: %s" % (fonte, frase)); continue
+    x = TV3.get(inf)
+    if not x: erros.append("frase '%s': verbo fora do banco: %s" % (frase, inf)); continue
+    nucleo = frase.rstrip(".!?"); ps = None; fim = None; auxn = None
+    if tipo in ("perf", "plus"):
+        ta = "pres" if tipo == "perf" else "pret"
+        for nome in ("haben", "sein"):
+            t_, i = tok_pos(frase, TV3[nome][ta][pes])
+            if t_ and nome in x["aux"]:
+                part = next((f for f in x["part2"] if acha(frase, f) is not None), None)
+                if part: ps = [{"t": t_, "i": i, "k": "aux"}, {"t": part, "i": acha(frase, part), "k": "part"}]; fim = nucleo.endswith(part); auxn = nome
+                break
+    elif tipo == "pret":
+        for fo in x["pret"][pes]:
+            pp = fo.split(" "); t_, i = tok_pos(frase, [pp[0]])
+            if t_ is None: continue
+            if len(pp) == 2:
+                j = acha(frase, pp[1], i)
+                if j is None: continue
+                ps = [{"t": t_, "i": i, "k": "pret"}, {"t": pp[1], "i": j, "k": "prefixo"}]
+            else: ps = [{"t": t_, "i": i, "k": "pret"}]
+            break
+    if not ps: erros.append("frase '%s': a marca '%s' de %s (pessoa %s) não bate com as tabelas do dicionário" % (frase, tipo, inf, pes)); continue
+    FRT.append({"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "v": inf, "tipo": tipo, "pes": pes, "p": ps, **({"fim": fim, "aux": auxn} if auxn else {}), **({"en": en} if en else {})})
+conf.append(("passado: %d frases das fontes com a marca conferida" % len(FRT), len(FRT) == len(FRT_PT)))
+PASS = {"kaufsing": KAUFSING, "modais": MODAIS, "modPes": MOD_PES, "eLista": E_LISTA, "seinQuando": SEIN_Q, "habenQuando": HABEN_Q, "partFracos": PART_FR, "partFortes": PART_FO, "tres": TRES, "exModal": EX_MODAL, "frases": FRT,
+        "cruz": {"kaufsing": ks_tot, "modais": md_tot, "tres": tr_tot, "part": pf_tot}}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
