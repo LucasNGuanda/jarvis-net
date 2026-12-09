@@ -7981,6 +7981,16 @@
    "valor": "Compound infinitives can be constructed by the usage of modal verbs or auxiliary verbs. One places a new infinitive behind the main infinitive. Then this outer infinitive will be conjugated instead of the old inner infinitive.",
    "trecho": "Compound infinitives can be constructed by the usage of modal verbs or auxiliary verbs. One places a new infinitive behind the main infinitive. Then this outer infinitive will be conjugated instead of the old inner infinitive. Sometimes one must turn the old infinitive into a passive participle.",
    "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "pr_contr": {
+   "valor": "In informal, spoken German prepositional phrases, one can often merge the preposition and the article; for example, von dem becomes vom, zu dem becomes zum, or an das becomes ans.",
+   "trecho": "In informal, spoken German prepositional phrases, one can often merge the preposition and the article; for example, von dem becomes vom, zu dem becomes zum, or an das becomes ans. Some of these are so common that they are mandatory. In informal speech, aufm for auf dem, unterm for unter dem, etc. are also used, but would be considered to be incorrect if written, except maybe in quoted direct speech, in appropriate context and style.",
+   "url": "https://en.wikipedia.org/wiki/Contraction_(grammar)"
+  },
+  "pr_duas": {
+   "valor": "The latter prepositions take the accusative when motion or action is specified (being done into/onto the space), but take the dative when location is specified (being done in/on that space).",
+   "trecho": "The accusative case is also used after particular German prepositions. These include bis, durch, für, gegen, ohne, um, after which the accusative case is always used, and an, auf, hinter, in, neben, über, unter, vor, zwischen which can govern either the accusative or the dative. The latter prepositions take the accusative when motion or action is specified (being done into/onto the space), but take the dative when location is specified (being done in/on that space). These prepositions are also used in conjunction with certain verbs, in which case it is the verb in question which governs whethe",
+   "url": "https://en.wikipedia.org/wiki/Accusative_case"
   }
  },
  "palavras": {
@@ -10538,6 +10548,77 @@
     }
    ]
   },
+  "Boden": {
+   "url": "https://en.wiktionary.org/wiki/Boden",
+   "fonte": "Wiktionary (en): Boden",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈboːdn̩/"
+     ],
+     "trecho": "IPA(key): /ˈboːdn̩/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German boden, bodem, from Old High German bodam, from Proto-West Germanic *bodm, from Proto-Germanic *budm-, a variant of *butmaz (whence English bottom, which see for more), from Proto-Indo-European *bʰudʰmḗn."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Boden m (strong, genitive Bodens, plural Böden)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Bodens"
+     ],
+     "plural": [
+      "Böden"
+     ],
+     "defs": [
+      "(uncountable) ground, soil",
+      "(uncountable) sea bottom (typically called Meeresboden)",
+      "(countable) any defined type of soil",
+      "(countable) floor",
+      "(countable) attic, garret, loft",
+      "(countable, colloquial) flooring, floor cover (often used in this sense in compound nouns: Teppichboden, Parkettboden)"
+     ],
+     "exemplos": [
+      [
+       "heiliger Boden",
+       "hallowed ground"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Boden",
+       "pl": "Böden",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bodens",
+       "pl": "Böden",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Boden",
+       "pl": "Böden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Boden",
+       "pl": "Böden",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Bote": {
    "url": "https://en.wiktionary.org/wiki/Bote",
    "fonte": "Wiktionary (en): Bote",
@@ -10858,6 +10939,70 @@
        "sg": "Brötchen",
        "pl": "Brötchen",
        "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Brücke": {
+   "url": "https://en.wiktionary.org/wiki/Brücke",
+   "fonte": "Wiktionary (en): Brücke",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbʁʏkə/"
+     ],
+     "trecho": "IPA(key): /ˈbʁʏkə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German brucke, from Old High German brugga, brucca, from Proto-West Germanic *bruggju. The neurological sense “pons” is a semantic loan from Latin pōns."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Brücke f (genitive Brücke, plural Brücken, diminutive Brückchen n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Brücke"
+     ],
+     "plural": [
+      "Brücken"
+     ],
+     "defs": [
+      "bridge",
+      "(software, design) The bridge pattern",
+      "pons (in the brain, \"bridging\" the brain stem with the rest of the brain)",
+      "(Switzerland) bridge day (a day of leave taken between a holiday and a weekend)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Brücke",
+       "pl": "Brücken",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Brücke",
+       "pl": "Brücken",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Brücke",
+       "pl": "Brücken",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Brücke",
+       "pl": "Brücken",
+       "art_sg": "die",
        "art_pl": "die"
       }
      },
@@ -29373,6 +29518,76 @@
     }
    ]
   },
+  "Schrank": {
+   "url": "https://en.wiktionary.org/wiki/Schrank",
+   "fonte": "Wiktionary (en): Schrank",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃʁaŋk/"
+     ],
+     "trecho": "IPA(key): /ʃʁaŋk/"
+    }
+   ],
+   "etimologia": [
+    "From Late Middle High German schranc, from Old High German scranc, from Proto-West Germanic *skrank, from Proto-Germanic *skrankaz (“grid, barrier”), probably derived from Proto-Indo-European *(s)ker- (“to bend, turn”).[1] Cognate with German Low German Schrank (“barrier, barricade”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Schrank m (strong, genitive Schrankes or Schranks, plural Schränke, diminutive Schränkchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Schrankes",
+      "Schranks"
+     ],
+     "plural": [
+      "Schränke"
+     ],
+     "defs": [
+      "cabinet (storage closet either separate from, or built into, a wall), or (specifically):",
+      "locker (storage compartment with a lock)",
+      "(slang) tall person with a broad frame, (absolute) unit, tank",
+      "cupboard (cabinet, often built into a wall, with shelves intended for storage)",
+      "wardrobe, closet (cupboard or cabinet designed for storing clothes)",
+      "bookcase (piece of furniture for the storage and display of books)",
+      "^"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Schrank",
+       "pl": "Schränke",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Schrankes, Schranks",
+       "pl": "Schränke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Schrank, Schranke1",
+       "pl": "Schränken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Schrank",
+       "pl": "Schränke",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Schuh": {
    "url": "https://en.wiktionary.org/wiki/Schuh",
    "fonte": "Wiktionary (en): Schuh",
@@ -35989,6 +36204,71 @@
     }
    ]
   },
+  "Wand": {
+   "url": "https://en.wiktionary.org/wiki/Wand",
+   "fonte": "Wiktionary (en): Wand",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vant/",
+      "[vant]",
+      "[ʋant]",
+      "[-antʰ]"
+     ],
+     "trecho": "IPA(key): /vant/, [vant], [ʋant], [-antʰ] Audio:(file)(Germany)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German want, from Old High German want, from Proto-Germanic *wanduz (“fence, wall”), from Proto-Indo-European *wendʰ- (“to turn; bend; wind; twist; braid; weave”). Cognate with English wand although developing a completely distinct meaning."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wand f (genitive Wand, plural Wände)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wand"
+     ],
+     "plural": [
+      "Wände"
+     ],
+     "defs": [
+      "wall, partition",
+      "vertical face of a precipice, any large vertical surface"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wand",
+       "pl": "Wände",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wand",
+       "pl": "Wände",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wand",
+       "pl": "Wänden",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wand",
+       "pl": "Wände",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Wasser": {
    "url": "https://en.wiktionary.org/wiki/Wasser",
    "fonte": "Wiktionary (en): Wasser",
@@ -38665,6 +38945,92 @@
     }
    ]
   },
+  "am": {
+   "url": "https://en.wiktionary.org/wiki/am",
+   "fonte": "Wiktionary (en): am",
+   "pronuncia": [
+    {
+     "valores": [
+      "/am/",
+      "[ʔam]"
+     ],
+     "trecho": "IPA(key): /am/, [ʔam]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "am",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of an (“at/on”) +‎ dem (“the”, masculine/neuter dative singular) [with adjective ending with -en and masculine or neuter noun]",
+      "(Bavaria, Austria) contraction of auf (“on/at”) +‎ dem (“the”, masculine/neuter dative singular) [with adjective ending with -en and masculine or neuter noun]"
+     ],
+     "exemplos": [
+      [
+       "am Ende",
+       "at the end"
+      ],
+      [
+       "am Rande",
+       "on the margin(s)"
+      ],
+      [
+       "am Leben",
+       "alive"
+      ],
+      [
+       "am Berg",
+       "on the mountain"
+      ],
+      [
+       "am Fest",
+       "at the festival"
+      ],
+      [
+       "am Schirm",
+       "on the screen"
+      ]
+     ]
+    },
+    {
+     "classe": "Particle",
+     "cabeca": "am",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "Precedes the superlative in adverbial and predicate use.",
+      "(informal) Used to form the progressive aspect of verbs, especially intransitive ones. [with gerund]"
+     ],
+     "exemplos": [
+      [
+       "am schnellsten",
+       "fastest"
+      ],
+      [
+       "am schwächsten",
+       "weakest"
+      ],
+      [
+       "am wichtigsten",
+       "most important"
+      ],
+      [
+       "Er spielt am besten.",
+       "He plays best."
+      ],
+      [
+       "Wir sind noch am Überlegen, wie wir es angehen.",
+       "We're still thinking about how we'll go about it."
+      ]
+     ]
+    }
+   ]
+  },
   "an": {
    "url": "https://en.wiktionary.org/wiki/an",
    "fonte": "Wiktionary (en): an",
@@ -39622,6 +39988,32 @@
        ]
       }
      }
+    }
+   ]
+  },
+  "ans": {
+   "url": "https://en.wiktionary.org/wiki/ans",
+   "fonte": "Wiktionary (en): ans",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ans/"
+     ],
+     "trecho": "IPA(key): /ans/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "ans",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of an (“on(to)”) +‎ das (“the”)"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -41036,6 +41428,38 @@
        ]
       }
      }
+    }
+   ]
+  },
+  "aufs": {
+   "url": "https://en.wiktionary.org/wiki/aufs",
+   "fonte": "Wiktionary (en): aufs",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aʊ̯fs/",
+      "[ʔaʊ̯fs]"
+     ],
+     "trecho": "IPA(key): /aʊ̯fs/, [ʔaʊ̯fs]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "aufs",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of auf (“on”) +‎ das (“the”) [with accusative] on the, upon the, onto the"
+     ],
+     "exemplos": [
+      [
+       "Ich muss aufs Klo.",
+       "I need to go to the toilet."
+      ]
+     ]
     }
    ]
   },
@@ -42874,6 +43298,37 @@
     }
    ]
   },
+  "beim": {
+   "url": "https://en.wiktionary.org/wiki/beim",
+   "fonte": "Wiktionary (en): beim",
+   "pronuncia": [
+    {
+     "valores": [
+      "/baɪ̯m/"
+     ],
+     "trecho": "IPA(key): /baɪ̯m/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "beim",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of bei +‎ dem: at the, by the, etc. [with dative (masculine/neuter sg.)]"
+     ],
+     "exemplos": [
+      [
+       "Das Postamt befindet sich beim Hauptbahnhof.",
+       "The post office is near the main train station."
+      ]
+     ]
+    }
+   ]
+  },
   "beinahe": {
    "url": "https://en.wiktionary.org/wiki/beinahe",
    "fonte": "Wiktionary (en): beinahe",
@@ -44125,6 +44580,78 @@
        ]
       }
      }
+    }
+   ]
+  },
+  "bis": {
+   "url": "https://en.wiktionary.org/wiki/bis",
+   "fonte": "Wiktionary (en): bis",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bɪs/"
+     ],
+     "trecho": "IPA(key): /bɪs/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German biz, bit, bitze, from bī (“by”) + ze (“to”). Equivalent to modern bei/be- and zu. Compare German Low German bit (“until”), Saterland Frisian bit (“until”). Compare also English up to."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "bis",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(subordinating, temporal) until",
+      "(coordinating) to"
+     ],
+     "exemplos": [
+      [
+       "Wir warten hier, bis das Gewitter vorbei ist.",
+       "We'll wait here until the thunderstorm is over."
+      ],
+      [
+       "Ich arbeite 40 bis 50 Stunden in der Woche.",
+       "I work 40 to 50 hours a week."
+      ],
+      [
+       "Ihre Haare sind braun bis dunkelbraun.",
+       "Her hair is brown to dark brown."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "bis [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(temporal) until, to, (US) through",
+      "(temporal) by",
+      "(local) to; all the way to"
+     ],
+     "exemplos": [
+      [
+       "Meine Tochter ist bis zwei Uhr in der Schule.",
+       "My daughter is at school until two o'clock."
+      ],
+      [
+       "Ich war von Montag bis Freitag krank.",
+       "I was sick from Monday to Friday."
+      ],
+      [
+       "Die Aufgabe muss bis Donnerstag fertig sein.",
+       "The task must be complete by Thursday."
+      ],
+      [
+       "Der Zug fährt bis Köln.",
+       "The train goes to Cologne."
+      ]
+     ]
     }
    ]
   },
@@ -47265,6 +47792,126 @@
     }
    ]
   },
+  "durch": {
+   "url": "https://en.wiktionary.org/wiki/durch",
+   "fonte": "Wiktionary (en): durch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dʊʁç/",
+      "/dʊɐ̯ç/",
+      "[dʊɪ̯ç]",
+      "[dʊɐ̯x]"
+     ],
+     "trecho": "IPA(key): /dʊʁç/, /dʊɐ̯ç/, [dʊɪ̯ç], [dʊɐ̯x] (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/dʊɐ̯x/",
+      "[d̥ʊ-]",
+      "[-ɐ̯χ]"
+     ],
+     "trecho": "IPA(key): /dʊɐ̯x/, [d̥ʊ-], [-ɐ̯χ] (Austria, Southern Germany) Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German durch, from Old High German duruh, from Proto-Germanic *þurhw. Cognate with English through, thorough, Dutch door, West Frisian troch, Yiddish דורך (durkh).",
+    "From durchgeknallt, durch den Wind, durchdrehen, or another similar expression."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "durch [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "by means of; by; through",
+      "through; entering, then exiting",
+      "through (a period of time)",
+      "via",
+      "owing to; because of",
+      "(mathematics) divided by"
+     ],
+     "exemplos": [
+      [
+       "Das Haus wurde durch ein Feuer zerstört.",
+       "The house was destroyed by fire."
+      ],
+      [
+       "Wir wandern durch den Wald.",
+       "We're hiking through the forest."
+      ],
+      [
+       "Sie hat mir durch eine schwierige Zeit geholfen.",
+       "She helped me through a difficult period."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "durch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "during; throughout; through",
+      "(Germany, colloquial, with a time) past"
+     ],
+     "exemplos": [
+      [
+       "den ganzen Tag durch",
+       "the whole day through"
+      ],
+      [
+       "Es ist acht Uhr durch.",
+       "It is past eight o’clock."
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "durch (strong nominative masculine singular durcher, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(predicative, youth slang) crazy, freaked out"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    }
+   ]
+  },
+  "durchs": {
+   "url": "https://en.wiktionary.org/wiki/durchs",
+   "fonte": "Wiktionary (en): durchs",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dʊʁçs/"
+     ],
+     "trecho": "IPA(key): /dʊʁçs/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "durchs",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial) contraction of durch +‎ das [with accusative]"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "dürfen": {
    "url": "https://en.wiktionary.org/wiki/dürfen",
    "fonte": "Wiktionary (en): dürfen",
@@ -49010,6 +49657,85 @@
       "toward"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "entlang": {
+   "url": "https://en.wiktionary.org/wiki/entlang",
+   "fonte": "Wiktionary (en): entlang",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛntˈlaŋ/"
+     ],
+     "trecho": "IPA(key): /ɛntˈlaŋ/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from Middle Low German entlanc, cognate with German in lang (with a gliding sound -t-)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "entlang",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "along"
+     ],
+     "exemplos": [
+      [
+       "Ich gehe an dem Fluss entlang.",
+       "I'm walking along the river."
+      ],
+      [
+       "Ich gehe hier entlang.",
+       "I'm walking this way."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "entlang",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "along; indicates location or movement",
+      "[with genitive]",
+      "(colloquial) [with dative]"
+     ],
+     "exemplos": [
+      [
+       "Entlang des Flusses stehen viele Bäume.",
+       "Along the river there are many trees."
+      ],
+      [
+       "Ich gehe entlang des Flusses.",
+       "I'm walking along the river."
+      ],
+      [
+       "Entlang dem Fluss stehen viele Bäume.",
+       "Along the river there are many trees."
+      ]
+     ]
+    },
+    {
+     "classe": "Postposition",
+     "cabeca": "entlang [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "along; indicates movement"
+     ],
+     "exemplos": [
+      [
+       "Ich gehe den Fluss entlang.",
+       "I'm walking along the river."
+      ]
+     ]
     }
    ]
   },
@@ -52393,6 +53119,117 @@
     }
    ]
   },
+  "für": {
+   "url": "https://en.wiktionary.org/wiki/für",
+   "fonte": "Wiktionary (en): für",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fyːɐ̯/",
+      "/fʏɐ̯/",
+      "/fyːr/"
+     ],
+     "trecho": "IPA(key): /fyːɐ̯/, /fʏɐ̯/, /fyːr/ (standard)"
+    },
+    {
+     "valores": [
+      "/fə/"
+     ],
+     "trecho": "IPA(key): /fə/ (reduced form in common speech)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vür, from Old High German furi, from Proto-West Germanic *furi, from Proto-Germanic *furi."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "für [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "describes an abstract directionality towards a person or matter",
+      "describes an exchange or exchangeability",
+      "for (for a certain duration)",
+      "for, at (planned for a certain date or time)",
+      "for, by the standards of (comparing against a norm)",
+      "by, for, after; indicates a sequence of repeated similar steps; with the noun repeated",
+      "(colloquial, nonstandard) in order to [with zu (+ infinitive) ‘do something’]",
+      "(obsolete) alternative form of vor: before, in front of",
+      "for (intended for)",
+      "for (in order to support a person or goal)",
+      "for, because of (in order to handle a case, task or problem)",
+      "in favor of, in support of",
+      "for, to; describes the subject of a qualitative judgment or experience",
+      "for (in exchange for an amount of money)",
+      "on behalf of",
+      "for, in return for (as a consequence or punishment)",
+      "(only in was für) kind / type of",
+      "(informal) instead of",
+      "(in certain verbal constructions) for, as (being (the same as))",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Das Geschenk ist für dich.",
+       "The present is for you."
+      ],
+      [
+       "Das ist der Bereich für Raucher.",
+       "This is the area intended for smokers."
+      ],
+      [
+       "Für seine Familie würde er alles tun.",
+       "He'd do anything for his family."
+      ],
+      [
+       "Sie kämpfen für ihre Freiheit.",
+       "They fight for their freedom."
+      ],
+      [
+       "Ich brauche das Buch für eine Hausarbeit.",
+       "I need the book for an assignment."
+      ],
+      [
+       "Sie nimmt Schmerzmittel für ihre Kopfschmerzen.",
+       "She takes painkillers for her headaches."
+      ]
+     ]
+    }
+   ]
+  },
+  "fürs": {
+   "url": "https://en.wiktionary.org/wiki/fürs",
+   "fonte": "Wiktionary (en): fürs",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fyːɐ̯s/"
+     ],
+     "trecho": "IPA(key): /fyːɐ̯s/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "fürs",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of für (“for”) +‎ das (“the”) [with accusative]"
+     ],
+     "exemplos": [
+      [
+       "alles fürs Auto",
+       "everything for the car"
+      ]
+     ]
+    }
+   ]
+  },
   "geben": {
    "url": "https://en.wiktionary.org/wiki/geben",
    "fonte": "Wiktionary (en): geben",
@@ -52887,6 +53724,48 @@
        ]
       }
      }
+    }
+   ]
+  },
+  "gegen": {
+   "url": "https://en.wiktionary.org/wiki/gegen",
+   "fonte": "Wiktionary (en): gegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡe.ɡən/",
+      "[ˈɡeː.ɡn̩]",
+      "[ˈɡeː.ɡŋ̍]"
+     ],
+     "trecho": "IPA(key): /ˈɡe.ɡən/, [ˈɡeː.ɡn̩], [ˈɡeː.ɡŋ̍]"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German gegen, from Old High German gagan, from Proto-West Germanic *gagin, from Proto-Germanic *gagin. Cognate with Dutch tegen, English against, Icelandic gegn."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "gegen [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "against",
+      "toward (i.e. directed to someone/something)",
+      "toward (i.e. in the direction of)",
+      "approximately, around",
+      "in exchange for",
+      "facing",
+      "compare to",
+      "(medicine) for"
+     ],
+     "exemplos": [
+      [
+       "Die Erklärung der Vereinten Nationen über die Beseitigung der Gewalt gegen Frauen.",
+       "The United Nations Declaration on the Elimination of Violence against Women."
+      ]
+     ]
     }
    ]
   },
@@ -56141,6 +57020,53 @@
     }
    ]
   },
+  "hinter": {
+   "url": "https://en.wiktionary.org/wiki/hinter",
+   "fonte": "Wiktionary (en): hinter",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɪntər/",
+      "[ˈhɪn.tɐ]"
+     ],
+     "trecho": "IPA(key): /ˈhɪntər/, [ˈhɪn.tɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German hinder, from Old High German hintar, from Proto-Germanic *hinder."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "hinter [with dative (indicating location) or accusative (indicating movement)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "behind, after",
+      "after (in pursuit of)",
+      "beyond (further away than)"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "hinter",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial, regional, parts of southern and eastern Germany) over; to some place fairly nearby"
+     ],
+     "exemplos": [
+      [
+       "Ich geh mal hinter und seh nach.",
+       "I'm going over to check."
+      ]
+     ]
+    }
+   ]
+  },
   "hoch": {
    "url": "https://en.wiktionary.org/wiki/hoch",
    "fonte": "Wiktionary (en): hoch",
@@ -56436,6 +57362,397 @@
        ],
        "p|imp": [
         "hofft (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "hängen": {
+   "url": "https://en.wiktionary.org/wiki/hängen",
+   "fonte": "Wiktionary (en): hängen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɛŋən/",
+      "[ˈhɛŋən]",
+      "[ˈhɛŋŋ̩]"
+     ],
+     "trecho": "IPA(key): /ˈhɛŋən/, [ˈhɛŋən], [ˈhɛŋŋ̩]"
+    }
+   ],
+   "etimologia": [
+    "From a conflation of three interrelated verbs all originally meaning “to hang”, but varying in their transitivity and intransitivity:",
+    "From Middle High German hengen, that is “verb 3” in etymology 1. See above."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "hängen (class 7 strong or irregular strong, third-person singular present hängt, past tense hing or (nonstandard) hang, past participle gehangen, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to hang, to be suspended [with an (+ dative) ‘on something’]",
+      "(intransitive, figurative) to be attached to; to be fond of; to be devoted to; to cling to [with an (+ dative) ‘someone’]",
+      "(intransitive, figurative, somewhat informal) to depend [with an (+ dative) ‘on something’]",
+      "(transitive, colloquial, otherwise proscribed) to hang, to suspend [with accusative ‘something’ and an (+ accusative) ‘on(to) something’]"
+     ],
+     "exemplos": [
+      [
+       "Der Apfel hängt am Baum.",
+       "The apple hangs on the tree."
+      ],
+      [
+       "Er hängt sehr an seiner Schwester.",
+       "He is very attached to his sister."
+      ],
+      [
+       "Es hängt alles daran, wie du dich entscheidest.",
+       "It all depends on what decision you take."
+      ],
+      [
+       "Ich hab meine Jacke an die Garderobe gehangen.",
+       "I’ve hung my jacket on the hallstand."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "hängt"
+      ],
+      "past tense": [
+       "hing"
+      ],
+      "past participle": [
+       "gehangen"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 7 strong or irregular strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of hängen (class 7 strong or irregular strong, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "hängen"
+       ],
+       "pres|part": [
+        "hängend"
+       ],
+       "past|part": [
+        "gehangen"
+       ],
+       "1|s|pres": [
+        "ich hänge"
+       ],
+       "1|p|pres": [
+        "wir hängen"
+       ],
+       "1|s|sub:I": [
+        "ich hänge"
+       ],
+       "1|p|sub:I": [
+        "wir hängen"
+       ],
+       "2|s|pres": [
+        "du hängst"
+       ],
+       "2|p|pres": [
+        "ihr hängt"
+       ],
+       "2|s|sub:I": [
+        "du hängest"
+       ],
+       "2|p|sub:I": [
+        "ihr hänget"
+       ],
+       "3|s|pres": [
+        "er hängt"
+       ],
+       "3|p|pres": [
+        "sie hängen"
+       ],
+       "3|s|sub:I": [
+        "er hänge"
+       ],
+       "3|p|sub:I": [
+        "sie hängen"
+       ],
+       "1|s|pret": [
+        "ich hing",
+        "ich hang"
+       ],
+       "1|p|pret": [
+        "wir hingen",
+        "wir hangen"
+       ],
+       "1|s|sub:II": [
+        "ich hinge",
+        "ich hange"
+       ],
+       "1|p|sub:II": [
+        "wir hingen",
+        "wir hangen"
+       ],
+       "2|s|pret": [
+        "du hingst",
+        "du hangst"
+       ],
+       "2|p|pret": [
+        "ihr hingt",
+        "ihr hangt"
+       ],
+       "2|s|sub:II": [
+        "du hingest",
+        "du hingst",
+        "du hangest",
+        "du hangst"
+       ],
+       "2|p|sub:II": [
+        "ihr hinget",
+        "ihr hingt",
+        "ihr hanget",
+        "ihr hangt"
+       ],
+       "3|s|pret": [
+        "er hing",
+        "er hang"
+       ],
+       "3|p|pret": [
+        "sie hingen",
+        "sie hangen"
+       ],
+       "3|s|sub:II": [
+        "er hinge",
+        "er hange"
+       ],
+       "3|p|sub:II": [
+        "sie hingen",
+        "sie hangen"
+       ],
+       "s|imp": [
+        "häng (du)",
+        "hänge (du)"
+       ],
+       "p|imp": [
+        "hängt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|pret": [
+        1
+       ],
+       "1|p|pret": [
+        1
+       ],
+       "1|s|sub:II": [
+        0,
+        1
+       ],
+       "1|p|sub:II": [
+        0,
+        1
+       ],
+       "2|s|pret": [
+        1
+       ],
+       "2|p|pret": [
+        1
+       ],
+       "2|s|sub:II": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "2|p|sub:II": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "3|s|pret": [
+        1
+       ],
+       "3|p|pret": [
+        1
+       ],
+       "3|s|sub:II": [
+        0,
+        1
+       ],
+       "3|p|sub:II": [
+        0,
+        1
+       ]
+      },
+      "notas": {
+       "1": "Nonstandard.",
+       "2": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben or sein"
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "hängen (weak, third-person singular present hängt, past tense hängte, past participle gehängt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to hang, to suspend [with accusative ‘something’ and an (+ accusative) ‘on(to) something’]",
+      "(transitive) to hang, to execute by hanging",
+      "(reflexive, figurative) to hang on to; to follow [with an (+ accusative) ‘someone’]"
+     ],
+     "exemplos": [
+      [
+       "Ich habe meine Jacke an die Garderobe gehängt.",
+       "I’ve hung my jacket on the hallstand."
+      ],
+      [
+       "Wenn er verurteilt wird, hängen sie ihn.",
+       "If he’s convicted, they’re going to hang him."
+      ],
+      [
+       "Häng dich an deine Schwester, die weiß Bescheid.",
+       "Hang on to your sister, she knows how things work."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "hängt"
+      ],
+      "past tense": [
+       "hängte"
+      ],
+      "past participle": [
+       "gehängt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of hängen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "hängen"
+       ],
+       "pres|part": [
+        "hängend"
+       ],
+       "past|part": [
+        "gehängt"
+       ],
+       "1|s|pres": [
+        "ich hänge"
+       ],
+       "1|p|pres": [
+        "wir hängen"
+       ],
+       "1|s|sub:I": [
+        "ich hänge"
+       ],
+       "1|p|sub:I": [
+        "wir hängen"
+       ],
+       "2|s|pres": [
+        "du hängst"
+       ],
+       "2|p|pres": [
+        "ihr hängt"
+       ],
+       "2|s|sub:I": [
+        "du hängest"
+       ],
+       "2|p|sub:I": [
+        "ihr hänget"
+       ],
+       "3|s|pres": [
+        "er hängt"
+       ],
+       "3|p|pres": [
+        "sie hängen"
+       ],
+       "3|s|sub:I": [
+        "er hänge"
+       ],
+       "3|p|sub:I": [
+        "sie hängen"
+       ],
+       "1|s|pret": [
+        "ich hängte"
+       ],
+       "1|p|pret": [
+        "wir hängten"
+       ],
+       "1|s|sub:II": [
+        "ich hängte"
+       ],
+       "1|p|sub:II": [
+        "wir hängten"
+       ],
+       "2|s|pret": [
+        "du hängtest"
+       ],
+       "2|p|pret": [
+        "ihr hängtet"
+       ],
+       "2|s|sub:II": [
+        "du hängtest"
+       ],
+       "2|p|sub:II": [
+        "ihr hängtet"
+       ],
+       "3|s|pret": [
+        "er hängte"
+       ],
+       "3|p|pret": [
+        "sie hängten"
+       ],
+       "3|s|sub:II": [
+        "er hängte"
+       ],
+       "3|p|sub:II": [
+        "sie hängten"
+       ],
+       "s|imp": [
+        "häng (du)",
+        "hänge (du)"
+       ],
+       "p|imp": [
+        "hängt (ihr)"
        ]
       },
       "marcas": {
@@ -57001,6 +58318,34 @@
     }
    ]
   },
+  "im": {
+   "url": "https://en.wiktionary.org/wiki/im",
+   "fonte": "Wiktionary (en): im",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɪm/"
+     ],
+     "trecho": "IPA(key): /ɪm/"
+    }
+   ],
+   "etimologia": [
+    "Contraction."
+   ],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "im",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of in +‎ dem; in the"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "in": {
    "url": "https://en.wiktionary.org/wiki/in",
    "fonte": "Wiktionary (en): in",
@@ -57082,6 +58427,38 @@
       "comparative": [],
       "superlative": []
      }
+    }
+   ]
+  },
+  "ins": {
+   "url": "https://en.wiktionary.org/wiki/ins",
+   "fonte": "Wiktionary (en): ins",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɪns/",
+      "[ʔɪns]"
+     ],
+     "trecho": "IPA(key): /ɪns/, [ʔɪns]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "ins",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of in (“(in)to”) +‎ das (“the”) (accusative singular neuter)"
+     ],
+     "exemplos": [
+      [
+       "Ich bin ins Kino gegangen.",
+       "I went to the cinema."
+      ]
+     ]
     }
    ]
   },
@@ -60413,6 +61790,198 @@
     }
    ]
   },
+  "legen": {
+   "url": "https://en.wiktionary.org/wiki/legen",
+   "fonte": "Wiktionary (en): legen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈleːɡən/",
+      "[ˈleː.ŋ̍]"
+     ],
+     "trecho": "IPA(key): /ˈleːɡən/, [ˈleː.ŋ̍]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German legen, from Old High German leggen, from Proto-West Germanic *laggjan, from Proto-Germanic *lagjaną."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "legen (weak, third-person singular present legt, past tense legte, past participle gelegt, auxiliary haben) [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) causative of liegen: to lay; to put, place, position (someone or something) such that it afterwards lies",
+      "(reflexive) to lie down",
+      "(animal husbandry) to castrate",
+      "(colloquial, especially video games) to slay, to defeat",
+      "(colloquial, impersonal) to cause great amusement, to make someone collapse in laughter, to kill, to slay"
+     ],
+     "exemplos": [
+      [
+       "Eier legen",
+       "to lay eggs"
+      ],
+      [
+       "ein Feuer legen",
+       "to set a fire"
+      ],
+      [
+       "Leg deine Sachen auf den Stuhl!",
+       "Put your things on the chair!"
+      ],
+      [
+       "Ich lege mich auf das Bett.",
+       "I lie down on the bed."
+      ],
+      [
+       "Leg dich auf den Boden!",
+       "Lie down on the floor!"
+      ],
+      [
+       "Ich habe meinen Hengst legen lassen.",
+       "I had my stallion castrated."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "legt"
+      ],
+      "past tense": [
+       "legte"
+      ],
+      "past participle": [
+       "gelegt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of legen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "legen"
+       ],
+       "pres|part": [
+        "legend"
+       ],
+       "past|part": [
+        "gelegt"
+       ],
+       "1|s|pres": [
+        "ich lege"
+       ],
+       "1|p|pres": [
+        "wir legen"
+       ],
+       "1|s|sub:I": [
+        "ich lege"
+       ],
+       "1|p|sub:I": [
+        "wir legen"
+       ],
+       "2|s|pres": [
+        "du legst"
+       ],
+       "2|p|pres": [
+        "ihr legt"
+       ],
+       "2|s|sub:I": [
+        "du legest"
+       ],
+       "2|p|sub:I": [
+        "ihr leget"
+       ],
+       "3|s|pres": [
+        "er legt"
+       ],
+       "3|p|pres": [
+        "sie legen"
+       ],
+       "3|s|sub:I": [
+        "er lege"
+       ],
+       "3|p|sub:I": [
+        "sie legen"
+       ],
+       "1|s|pret": [
+        "ich legte"
+       ],
+       "1|p|pret": [
+        "wir legten"
+       ],
+       "1|s|sub:II": [
+        "ich legte"
+       ],
+       "1|p|sub:II": [
+        "wir legten"
+       ],
+       "2|s|pret": [
+        "du legtest"
+       ],
+       "2|p|pret": [
+        "ihr legtet"
+       ],
+       "2|s|sub:II": [
+        "du legtest"
+       ],
+       "2|p|sub:II": [
+        "ihr legtet"
+       ],
+       "3|s|pret": [
+        "er legte"
+       ],
+       "3|p|pret": [
+        "sie legten"
+       ],
+       "3|s|sub:II": [
+        "er legte"
+       ],
+       "3|p|sub:II": [
+        "sie legten"
+       ],
+       "s|imp": [
+        "leg (du)",
+        "lege (du)"
+       ],
+       "p|imp": [
+        "legt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "leicht": {
    "url": "https://en.wiktionary.org/wiki/leicht",
    "fonte": "Wiktionary (en): leicht",
@@ -61214,6 +62783,180 @@
        "I would rather take the bicycle than the car."
       ]
      ]
+    }
+   ]
+  },
+  "liegen": {
+   "url": "https://en.wiktionary.org/wiki/liegen",
+   "fonte": "Wiktionary (en): liegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈliːɡən/",
+      "[ˈliːɡən]",
+      "[ˈliːɡŋ̍]"
+     ],
+     "trecho": "IPA(key): /ˈliːɡən/, [ˈliːɡən], [ˈliːɡŋ̍]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ligen, from Old High German ligen, from older liggen by generalisation of the stem of the 2nd and 3rd persons singular, from Proto-West Germanic *liggjan, from Proto-Germanic *ligjaną, from Proto-Indo-European *legʰ-."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "liegen (class 5 strong, third-person singular present liegt, past tense lag, past participle gelegen, past subjunctive läge, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to lie (to be in a horizontal position)",
+      "(intransitive) to be, to lie somewhere (of flat objects, also of inpatients in a hospital; otherwise use sitzen or stehen)",
+      "(intransitive) to be located, to lie somewhere (of countries, towns, houses, etc.)",
+      "(intransitive) to be, to stand (of indices, measurements)",
+      "(intransitive) because of, due to, down to (within the responsibility or influence of; literally, to lie on someone or something) [with an (+ dative)]",
+      "(Switzerland) to lie down"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "liegt"
+      ],
+      "past tense": [
+       "lag"
+      ],
+      "past participle": [
+       "gelegen"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 5 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of liegen (class 5 strong, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "liegen"
+       ],
+       "pres|part": [
+        "liegend"
+       ],
+       "past|part": [
+        "gelegen"
+       ],
+       "1|s|pres": [
+        "ich liege"
+       ],
+       "1|p|pres": [
+        "wir liegen"
+       ],
+       "1|s|sub:I": [
+        "ich liege"
+       ],
+       "1|p|sub:I": [
+        "wir liegen"
+       ],
+       "2|s|pres": [
+        "du liegst"
+       ],
+       "2|p|pres": [
+        "ihr liegt"
+       ],
+       "2|s|sub:I": [
+        "du liegest"
+       ],
+       "2|p|sub:I": [
+        "ihr lieget"
+       ],
+       "3|s|pres": [
+        "er liegt"
+       ],
+       "3|p|pres": [
+        "sie liegen"
+       ],
+       "3|s|sub:I": [
+        "er liege"
+       ],
+       "3|p|sub:I": [
+        "sie liegen"
+       ],
+       "1|s|pret": [
+        "ich lag"
+       ],
+       "1|p|pret": [
+        "wir lagen"
+       ],
+       "1|s|sub:II": [
+        "ich läge"
+       ],
+       "1|p|sub:II": [
+        "wir lägen"
+       ],
+       "2|s|pret": [
+        "du lagst"
+       ],
+       "2|p|pret": [
+        "ihr lagt"
+       ],
+       "2|s|sub:II": [
+        "du lägest",
+        "du lägst"
+       ],
+       "2|p|sub:II": [
+        "ihr läget",
+        "ihr lägt"
+       ],
+       "3|s|pret": [
+        "er lag"
+       ],
+       "3|p|pret": [
+        "sie lagen"
+       ],
+       "3|s|sub:II": [
+        "er läge"
+       ],
+       "3|p|sub:II": [
+        "sie lägen"
+       ],
+       "s|imp": [
+        "lieg (du)",
+        "liege (du)"
+       ],
+       "p|imp": [
+        "liegt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "This form and alternative in würde both found."
+      },
+      "aux": "haben or sein"
+     }
     }
    ]
   },
@@ -63506,6 +65249,54 @@
     }
    ]
   },
+  "neben": {
+   "url": "https://en.wiktionary.org/wiki/neben",
+   "fonte": "Wiktionary (en): neben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈneːbən/",
+      "/ˈneːbm̩/"
+     ],
+     "trecho": "IPA(key): /ˈneːbən/, /ˈneːbm̩/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈneːbɛn/",
+      "/ˈneːbm̩/",
+      "[-b̥ɛn]"
+     ],
+     "trecho": "IPA(key): /ˈneːbɛn/, /ˈneːbm̩/, [-b̥ɛn] (Austria, Southern Germany, Switzerland) Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German nëben, enëben, from Old High German in ëbanī. Cognate with Dutch neven, compare also English anent."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "neben [with dative (indicating location) or accusative (indicating movement)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "next to, beside, alongside, adjacent to, near, near to",
+      "in addition to, besides, alongside, apart from, aside from, among, amongst, on top of",
+      "compared with"
+     ],
+     "exemplos": [
+      [
+       "Das Sofa gehört neben den Tisch.",
+       "The sofa belongs next to the table"
+      ],
+      [
+       "Das Sofa steht neben dem Tisch.",
+       "The sofa stands next to the table"
+      ]
+     ]
+    }
+   ]
+  },
   "nehmen": {
    "url": "https://en.wiktionary.org/wiki/nehmen",
    "fonte": "Wiktionary (en): nehmen",
@@ -63966,6 +65757,71 @@
       "comparative": [],
       "superlative": []
      }
+    }
+   ]
+  },
+  "ohne": {
+   "url": "https://en.wiktionary.org/wiki/ohne",
+   "fonte": "Wiktionary (en): ohne",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈoːnə/"
+     ],
+     "trecho": "IPA(key): /ˈoːnə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German āne (“without”), from Old High German āna, ānu, āno (“without”), from Proto-Germanic *ēnu, *ēnō (“without”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "ohne",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "without [with dass (+ clause) or zu (+ infinitive) ‘doing something’]"
+     ],
+     "exemplos": [
+      [
+       "Ich habe viele Jahre vergeudet, ohne dir zu sagen, was du mir bedeutest.",
+       "I wasted many years without telling you what you mean to me."
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "ohne [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "without"
+     ],
+     "exemplos": [
+      [
+       "Ohne dich bin ich nichts.",
+       "Without you I am nothing."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "ohne",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "without"
+     ],
+     "exemplos": [
+      [
+       "Ich mag Fußball, aber ich kann auch ohne leben.",
+       "I like soccer, but I could live without."
+      ]
+     ]
     }
    ]
   },
@@ -68378,6 +70234,186 @@
     }
    ]
   },
+  "setzen": {
+   "url": "https://en.wiktionary.org/wiki/setzen",
+   "fonte": "Wiktionary (en): setzen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɛtsən/",
+      "[ˈzɛtsn̩]"
+     ],
+     "trecho": "IPA(key): /ˈzɛtsən/, [ˈzɛtsn̩] (Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsɛtsɛn/",
+      "[ˈsɛtsn̩]"
+     ],
+     "trecho": "IPA(key): /ˈsɛtsɛn/, [ˈsɛtsn̩] (Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German setzen, from Old High German sezzen, from Proto-West Germanic *sattjan. Cognate with Hunsrik setze, English set, Dutch zetten, and Yiddish זעצן (zetsn)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "setzen (weak, third-person singular present setzt, past tense setzte, past participle gesetzt, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) causative of sitzen: to set; to put [auxiliary haben]",
+      "(reflexive, of a person) to sit down [auxiliary haben]",
+      "(reflexive, of particles or contents) to settle (precipitate) [auxiliary haben]",
+      "(transitive) to bet, wager [with auf (+ accusative) ‘on’] [auxiliary haben]",
+      "(intransitive) to leap [with über (+ accusative) ‘over’] [auxiliary sein]"
+     ],
+     "exemplos": [
+      [
+       "sich zur Ruhe setzen",
+       "to retire"
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "setzt"
+      ],
+      "past tense": [
+       "setzte"
+      ],
+      "past participle": [
+       "gesetzt"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of setzen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "setzen"
+       ],
+       "pres|part": [
+        "setzend"
+       ],
+       "past|part": [
+        "gesetzt"
+       ],
+       "1|s|pres": [
+        "ich setze"
+       ],
+       "1|p|pres": [
+        "wir setzen"
+       ],
+       "1|s|sub:I": [
+        "ich setze"
+       ],
+       "1|p|sub:I": [
+        "wir setzen"
+       ],
+       "2|s|pres": [
+        "du setzt"
+       ],
+       "2|p|pres": [
+        "ihr setzt"
+       ],
+       "2|s|sub:I": [
+        "du setzest"
+       ],
+       "2|p|sub:I": [
+        "ihr setzet"
+       ],
+       "3|s|pres": [
+        "er setzt"
+       ],
+       "3|p|pres": [
+        "sie setzen"
+       ],
+       "3|s|sub:I": [
+        "er setze"
+       ],
+       "3|p|sub:I": [
+        "sie setzen"
+       ],
+       "1|s|pret": [
+        "ich setzte"
+       ],
+       "1|p|pret": [
+        "wir setzten"
+       ],
+       "1|s|sub:II": [
+        "ich setzte"
+       ],
+       "1|p|sub:II": [
+        "wir setzten"
+       ],
+       "2|s|pret": [
+        "du setztest"
+       ],
+       "2|p|pret": [
+        "ihr setztet"
+       ],
+       "2|s|sub:II": [
+        "du setztest"
+       ],
+       "2|p|sub:II": [
+        "ihr setztet"
+       ],
+       "3|s|pret": [
+        "er setzte"
+       ],
+       "3|p|pret": [
+        "sie setzten"
+       ],
+       "3|s|sub:II": [
+        "er setzte"
+       ],
+       "3|p|sub:II": [
+        "sie setzten"
+       ],
+       "s|imp": [
+        "setz (du)",
+        "setze (du)"
+       ],
+       "p|imp": [
+        "setzt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "sich": {
    "url": "https://en.wiktionary.org/wiki/sich",
    "fonte": "Wiktionary (en): sich",
@@ -69780,6 +71816,236 @@
       "instead of, in one's stead"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "stecken": {
+   "url": "https://en.wiktionary.org/wiki/stecken",
+   "fonte": "Wiktionary (en): stecken",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtɛkən/",
+      "[ˈʃtɛkən]",
+      "[ˈʃtɛkŋ]"
+     ],
+     "trecho": "IPA(key): /ˈʃtɛkən/, [ˈʃtɛkən], [ˈʃtɛkŋ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German stecken, from Old High German steckōn, a geminated derivative of stëhhan, whence modern stechen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "stecken (weak or irregular strong, third-person singular present steckt, past tense steckte or (archaic) stak, past participle gesteckt, past subjunctive steckte or (archaic) stäke, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive), causative of stecken when intransitive, to stick; to put; to insert; to pin [auxiliary haben]",
+      "(intransitive) to stick; to be stuck [auxiliary haben or sein]",
+      "(intransitive, informal) to be hiding (by location or causally behind something) [auxiliary haben or sein]",
+      "(ditransitive, informal) to inform privily, to intimate [auxiliary haben]"
+     ],
+     "exemplos": [
+      [
+       "Die Katze steckt im Baum.",
+       "The cat is stuck in the tree."
+      ],
+      [
+       "in Schwierigkeiten stecken",
+       "to be in trouble"
+      ],
+      [
+       "Er wusste nicht, wo seine Katze wieder steckt.",
+       "He didn’t know where his cat is again."
+      ],
+      [
+       "Nur seine Eltern und zwei gute Freunde wissen, dass er hinter dem Auftritt steckt.",
+       "Only his parents and two good friends know he is hiding behind the site."
+      ],
+      [
+       "Kartelle stecken hinter den hohen Preisen bei Matratzen.",
+       "Cartels are behind the high prices in matresses."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "steckt"
+      ],
+      "past tense": [
+       "steckte"
+      ],
+      "past participle": [
+       "gesteckt"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of stecken (weak or irregular strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "stecken"
+       ],
+       "pres|part": [
+        "steckend"
+       ],
+       "past|part": [
+        "gesteckt"
+       ],
+       "1|s|pres": [
+        "ich stecke"
+       ],
+       "1|p|pres": [
+        "wir stecken"
+       ],
+       "1|s|sub:I": [
+        "ich stecke"
+       ],
+       "1|p|sub:I": [
+        "wir stecken"
+       ],
+       "2|s|pres": [
+        "du steckst"
+       ],
+       "2|p|pres": [
+        "ihr steckt"
+       ],
+       "2|s|sub:I": [
+        "du steckest"
+       ],
+       "2|p|sub:I": [
+        "ihr stecket"
+       ],
+       "3|s|pres": [
+        "er steckt"
+       ],
+       "3|p|pres": [
+        "sie stecken"
+       ],
+       "3|s|sub:I": [
+        "er stecke"
+       ],
+       "3|p|sub:I": [
+        "sie stecken"
+       ],
+       "1|s|pret": [
+        "ich steckte",
+        "ich stak"
+       ],
+       "1|p|pret": [
+        "wir steckten",
+        "wir staken"
+       ],
+       "1|s|sub:II": [
+        "ich steckte",
+        "ich stäke"
+       ],
+       "1|p|sub:II": [
+        "wir steckten",
+        "wir stäken"
+       ],
+       "2|s|pret": [
+        "du stecktest",
+        "du stakst"
+       ],
+       "2|p|pret": [
+        "ihr stecktet",
+        "ihr stakt"
+       ],
+       "2|s|sub:II": [
+        "du stecktest",
+        "du stäkest",
+        "du stäkst"
+       ],
+       "2|p|sub:II": [
+        "ihr stecktet",
+        "ihr stäket",
+        "ihr stäkt"
+       ],
+       "3|s|pret": [
+        "er steckte",
+        "er stak"
+       ],
+       "3|p|pret": [
+        "sie steckten",
+        "sie staken"
+       ],
+       "3|s|sub:II": [
+        "er steckte",
+        "er stäke"
+       ],
+       "3|p|sub:II": [
+        "sie steckten",
+        "sie stäken"
+       ],
+       "s|imp": [
+        "steck (du)",
+        "stecke (du)"
+       ],
+       "p|imp": [
+        "steckt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|pret": [
+        1
+       ],
+       "1|p|pret": [
+        1
+       ],
+       "1|s|sub:II": [
+        0,
+        1
+       ],
+       "1|p|sub:II": [
+        0,
+        1
+       ],
+       "2|s|pret": [
+        1
+       ],
+       "2|p|pret": [
+        1
+       ],
+       "2|s|sub:II": [
+        0,
+        1,
+        2
+       ],
+       "2|p|sub:II": [
+        0,
+        1,
+        2
+       ],
+       "3|s|pret": [
+        1
+       ],
+       "3|p|pret": [
+        1
+       ],
+       "3|s|sub:II": [
+        0,
+        1
+       ],
+       "3|p|sub:II": [
+        0,
+        1
+       ]
+      },
+      "notas": {
+       "1": "Archaic.",
+       "2": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
     }
    ]
   },
@@ -71986,6 +74252,111 @@
     }
    ]
   },
+  "um": {
+   "url": "https://en.wiktionary.org/wiki/um",
+   "fonte": "Wiktionary (en): um",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʊm/"
+     ],
+     "trecho": "IPA(key): /ʊm/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German umbe, ümbe, from Old High German umbi, from Proto-West Germanic *umbi."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "um [with accusative]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "about",
+      "around",
+      "at, by (when relating to time)",
+      "by (percentage difference)",
+      "(Austria) for (amount of money)"
+     ],
+     "exemplos": [
+      [
+       "Es geht um den Kuchen.",
+       "It's about the pie."
+      ],
+      [
+       "Um die Ecke",
+       "around the corner"
+      ],
+      [
+       "Um acht Uhr reisen wir ab",
+       "At eight o’clock we depart"
+      ],
+      [
+       "Die Verkaufsmengen gingen um 6% zurück.",
+       "Sales in volume has decreased by 6%."
+      ],
+      [
+       "Um einen Euro bekommt man heute nicht besonders viel.",
+       "You can't buy much for one euro these days."
+      ],
+      [
+       "Heute im Sonderangebot um nur 99 Euro.",
+       "Special offer today for only 99 euros."
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "um (introduces a zu-clause)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "in order to, so as to"
+     ],
+     "exemplos": [
+      [
+       "Wir sind gekommen, um zu helfen.",
+       "We’ve come (in order) to help."
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "um (indeclinable, predicative only)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(predicative, not attributive) up, in the sense of finished"
+     ],
+     "exemplos": [
+      [
+       "Werden dich in kurzem binden/ Erdgeist, deine Zeit ist um",
+       "We will shortly bind you/ Erdgeist, your time is up"
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "um",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "around, about",
+      "turned over, changed, from one state to another"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "umfahren": {
    "url": "https://en.wiktionary.org/wiki/umfahren",
    "fonte": "Wiktionary (en): umfahren",
@@ -72389,6 +74760,32 @@
     }
    ]
   },
+  "ums": {
+   "url": "https://en.wiktionary.org/wiki/ums",
+   "fonte": "Wiktionary (en): ums",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʊms/"
+     ],
+     "trecho": "IPA(key): /ʊms/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "ums",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of um +‎ das"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "uns": {
    "url": "https://en.wiktionary.org/wiki/uns",
    "fonte": "Wiktionary (en): uns",
@@ -72478,6 +74875,43 @@
        "unsere unsre"
       ]
      }
+    }
+   ]
+  },
+  "unter": {
+   "url": "https://en.wiktionary.org/wiki/unter",
+   "fonte": "Wiktionary (en): unter",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʊntɐ/"
+     ],
+     "trecho": "IPA(key): /ˈʊntɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German under, unter, from Old High German untar, from Proto-West Germanic *undar (compare Old Saxon undar, Hunsrik unne, Dutch onder, English under)."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "unter [with dative (indicating location) or accusative (indicating movement)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "under",
+      "below",
+      "among, between",
+      "(chiefly literary) with; along with; accompanied by an action (often concessive)",
+      "(rare or regional) during"
+     ],
+     "exemplos": [
+      [
+       "unter Druck",
+       "under pressure"
+      ]
+     ]
     }
    ]
   },
@@ -74070,6 +76504,33 @@
     }
    ]
   },
+  "vom": {
+   "url": "https://en.wiktionary.org/wiki/vom",
+   "fonte": "Wiktionary (en): vom",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fɔm/",
+      "[fɔm]"
+     ],
+     "trecho": "IPA(key): /fɔm/, [fɔm]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "vom [with adjective ending with -en and masculine or neuter noun]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of von +‎ dem, literally “from the, of the”"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "von": {
    "url": "https://en.wiktionary.org/wiki/von",
    "fonte": "Wiktionary (en): von",
@@ -74123,6 +76584,65 @@
       [
        "Man kann nicht nur von Luft und Liebe leben.",
        "You can’t live on air and love alone. ("
+      ]
+     ]
+    }
+   ]
+  },
+  "vor": {
+   "url": "https://en.wiktionary.org/wiki/vor",
+   "fonte": "Wiktionary (en): vor",
+   "pronuncia": [
+    {
+     "valores": [
+      "/foːr/",
+      "[foːɐ̯]",
+      "[fɔɐ̯]"
+     ],
+     "trecho": "IPA(key): /foːr/, [foːɐ̯], [fɔɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vore, vor, from Old High German fora. Cognate with Dutch voor. Compare English fore."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "vor [with dative (indicating location) or accusative (indicating movement)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "in front of, ahead of (relative location in space)",
+      "before, prior to, ahead of (relative location in time)",
+      "ago (location in the past relative to the present)",
+      "from, against (a threat or negative outcome)",
+      "(what) with, (out) of (stating cause)"
+     ],
+     "exemplos": [
+      [
+       "vor drei Tagen",
+       "three days ago"
+      ],
+      [
+       "vor einiger Zeit",
+       "a while ago"
+      ],
+      [
+       "Er konnte vor dem Tsunami nicht mehr fliehen.",
+       "He couldn't escape (from) the tsunami."
+      ],
+      [
+       "Du hast mich vorm Ertrinken gerettet.",
+       "You saved me from drowning."
+      ],
+      [
+       "vor Verlusten schützen",
+       "to protect against losses"
+      ],
+      [
+       "sich vor jemandem verstecken",
+       "to hide from someone"
       ]
      ]
     }
@@ -76443,6 +78963,162 @@
     }
    ]
   },
+  "wo": {
+   "url": "https://en.wiktionary.org/wiki/wo",
+   "fonte": "Wiktionary (en): wo",
+   "pronuncia": [
+    {
+     "valores": [
+      "/voː/"
+     ],
+     "trecho": "IPA(key): /voː/"
+    }
+   ],
+   "etimologia": [
+    "With a widespread dialectal shift from -ā- to -ō-, from Middle High German wā, wār, from Old High German wār, hwār, from Proto-West Germanic *hwār, from Proto-Germanic *hwēr, *hwar. Ultimately from Proto-Indo-European *kʷís, whence also wer. Cognate with English where.",
+    "From Old High German hwār, the now-extinct dative case of was. Used today in all cases."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "wo",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative) where (at what place)",
+      "(relative) where (at or in which place or situation)",
+      "(relative, somewhat informal) when, that (on which; at which time)",
+      "(indefinite, colloquial) somewhere (in or to an uncertain or unspecified location)"
+     ],
+     "exemplos": [
+      [
+       "Wo bist du?",
+       "Where are you?"
+      ],
+      [
+       "Ich kenne einen Laden, wo solche Sachen verkauft werden.",
+       "I know a shop where such things are sold."
+      ],
+      [
+       "Das war der Tag, wo wir uns kennen gelernt haben.",
+       "That was the day when we got to know each other."
+      ],
+      [
+       "Ich wär gern wo, wo's wärmer ist.",
+       "I'd like to be somewhere where it's warmer."
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "wo",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial) when"
+     ],
+     "exemplos": [
+      [
+       "Wo ich mich umgedreht hab, haut der mir unvermittelt eine rein.",
+       "When I turned around, he just abruptly punched me in the face."
+      ]
+     ]
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "wo",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(relative, dialectal, nonstandard) who, whom, which, that"
+     ],
+     "exemplos": [
+      [
+       "Ich bin der, wo das kann.",
+       "I'm the one who can do that."
+      ],
+      [
+       "Mir sin die wo gwinne wellet",
+       "We're the ones that want to win"
+      ]
+     ]
+    }
+   ]
+  },
+  "woher": {
+   "url": "https://en.wiktionary.org/wiki/woher",
+   "fonte": "Wiktionary (en): woher",
+   "pronuncia": [
+    {
+     "valores": [
+      "/voˈheːɐ̯/"
+     ],
+     "trecho": "IPA(key): /voˈheːɐ̯/"
+    }
+   ],
+   "etimologia": [
+    "wo +‎ her"
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "woher",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "where from, whence",
+      "how (not the general meaning of \"in which way\", but meaning \"from which source\" or \"from where\" exactly)"
+     ],
+     "exemplos": [
+      [
+       "Woher kommt ihr? (informal, plural)",
+       "Where do you come from?"
+      ],
+      [
+       "Woher soll ich das wissen?",
+       "How should I know?"
+      ]
+     ]
+    }
+   ]
+  },
+  "wohin": {
+   "url": "https://en.wiktionary.org/wiki/wohin",
+   "fonte": "Wiktionary (en): wohin",
+   "pronuncia": [
+    {
+     "valores": [
+      "/voˈhɪn/"
+     ],
+     "trecho": "IPA(key): /voˈhɪn/"
+    }
+   ],
+   "etimologia": [
+    "wo +‎ hin"
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "wohin",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "where to, whither"
+     ],
+     "exemplos": [
+      [
+       "Wohin geht ihr?",
+       "Where are you going?"
+      ]
+     ]
+    }
+   ]
+  },
   "wohnen": {
    "url": "https://en.wiktionary.org/wiki/wohnen",
    "fonte": "Wiktionary (en): wohnen",
@@ -78156,6 +80832,36 @@
     }
    ]
   },
+  "zum": {
+   "url": "https://en.wiktionary.org/wiki/zum",
+   "fonte": "Wiktionary (en): zum",
+   "pronuncia": [
+    {
+     "valores": [
+      "/tsuːm/",
+      "/tsʊm/"
+     ],
+     "trecho": "IPA(key): /tsuːm/, /tsʊm/"
+    }
+   ],
+   "etimologia": [
+    "A contraction of zu + dem or zu + einem. Compare Dutch ten."
+   ],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "zum (+ optional adjective(s) ending with -en + masculine or neuter noun)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of zu +‎ dem, literally “to the; for the”",
+      "contraction of zu +‎ einem, literally “to a; for a”"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "zumachen": {
    "url": "https://en.wiktionary.org/wiki/zumachen",
    "fonte": "Wiktionary (en): zumachen",
@@ -78643,6 +81349,40 @@
     }
    ]
   },
+  "zur": {
+   "url": "https://en.wiktionary.org/wiki/zur",
+   "fonte": "Wiktionary (en): zur",
+   "pronuncia": [
+    {
+     "valores": [
+      "/tsʊr/",
+      "/tsuːr/",
+      "[t͡sʊʁ]",
+      "[t͡sʊɐ̯]",
+      "[t͡su(ː)ɐ̯]",
+      "/tsər/",
+      "[t͡sɐ]"
+     ],
+     "trecho": "IPA(key): /tsʊr/, /tsuːr/, [t͡sʊʁ], [t͡sʊɐ̯], [t͡su(ː)ɐ̯], (colloquial also) /tsər/, [t͡sɐ]"
+    }
+   ],
+   "etimologia": [
+    "A contraction of zu + der. Compare Dutch ter."
+   ],
+   "entradas": [
+    {
+     "classe": "Contraction",
+     "cabeca": "zur",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "contraction of zu +‎ der, literally “to the (feminine)”"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "zurückkommen": {
    "url": "https://en.wiktionary.org/wiki/zurückkommen",
    "fonte": "Wiktionary (en): zurückkommen",
@@ -78885,6 +81625,42 @@
        ]
       }
      }
+    }
+   ]
+  },
+  "zwischen": {
+   "url": "https://en.wiktionary.org/wiki/zwischen",
+   "fonte": "Wiktionary (en): zwischen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtsvɪʃən/",
+      "[ˈtsʋɪʃən]",
+      "[ˈtsʋɪʃn̩]"
+     ],
+     "trecho": "IPA(key): /ˈtsvɪʃən/, [ˈtsʋɪʃən], [ˈtsʋɪʃn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Old High German in zuiskēn, from Old High German zuiski, from Proto-West Germanic *twisk(ī), from Proto-Germanic *twiskaz (“twofold, double”), from Proto-Indo-European *dwís (“twice, doubly; in two”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Preposition",
+     "cabeca": "zwischen [with dative (indicating location) or accusative (indicating movement)]",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "between",
+      "among, amongst"
+     ],
+     "exemplos": [
+      [
+       "die Schere zwischen Arm und Reich",
+       "the gap between the poor and rich"
+      ]
+     ]
     }
    ]
   },

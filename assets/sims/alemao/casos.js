@@ -15,7 +15,7 @@
   const Mai = (s) => s[0].toUpperCase() + s.slice(1);
 
   /* ---------- núcleo ---------- */
-  Z.pal = (w) => DE().PAL[w] || (DE().NOM || {})[w] || (DE().NOM2 || {})[w] || (DE().NOM3 || {})[w] || (DE().NOM4 || {})[w] || (DE().NOM5 || {})[w];
+  Z.pal = (w) => DE().PAL[w] || (DE().NOM || {})[w] || (DE().NOM2 || {})[w] || (DE().NOM3 || {})[w] || (DE().NOM4 || {})[w] || (DE().NOM5 || {})[w] || (DE().NOM6 || {})[w];
   /* substantivos com tabela completa: os do DG03 e os que só os temas dos casos usam */
   Z.nomesCaso = () => Z.nomesDecl().concat(Object.keys(DE().NOM2 || {}).filter((w) => { const p = Z.pal(w); return p.decl && "mfn".includes(p.g) && !p.gs; }));
   Z.mudaNome = (w, caso, num) => { const b = Z.formaCaso(w, caso, num || "sg"), a = Z.formaCaso(w, "nom", num || "sg"); return a && b ? !b.todas.includes(a.f) : null; };

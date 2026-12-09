@@ -751,6 +751,13 @@ md_linhas = {"German_verbs": [l for l in gvb if any(m in l for m in _mm)]}
 if len(md_linhas["German_verbs"]) < 6: erros.append("modais: linhas de exemplo não achadas (%d)" % len(md_linhas["German_verbs"]))
 modais = {"glosas": md_glosas, "neg": md_neg, "infs": md_infs, "linhas": md_linhas}
 
+# ================= preposições e contrações (Wikipedia: Contraction (grammar), Accusative case) — DG14 =================
+ctr = pagina("Contraction_(grammar)"); U_CTR = WP + "Contraction_(grammar)"
+for ch, lin, url, com, fim in [
+    ("pr_contr", ctr, U_CTR, "In informal, spoken German prepositional phrases, one can often merge the preposition and the article;", "or an das becomes ans."),
+    ("pr_duas", ac, U_AC, "The latter prepositions take the accusative when motion or action is specified", "(being done in/on that space)."),
+]: nota(ch, lin, url, com, fim)
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
