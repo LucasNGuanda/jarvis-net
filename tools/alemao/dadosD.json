@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-06",
+ "gerado": "2026-12-09",
  "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)",
  "alfabeto": [
   {
@@ -2203,6 +2203,413 @@
    "Example: Ich werde das Auto kaufen. (\"I will buy the car\")",
    "Example: Ich werde das Auto gekauft haben. (\"I'll have bought the car\")"
   ]
+ },
+ "futuro": {
+  "lista": [
+   {
+    "valor": "Konjunktiv Präsens, which is a Konjunktiv I, e.g. \"er gehe\"",
+    "trecho": "Konjunktiv Präsens, which is a Konjunktiv I, e.g. \"er gehe\"",
+    "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+   },
+   {
+    "valor": "Konjunktiv Imperfekt (or Präteritum), which is a Konjunktiv II, e.g. \"er ginge\"",
+    "trecho": "Konjunktiv Imperfekt (or Präteritum), which is a Konjunktiv II, e.g. \"er ginge\"",
+    "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+   },
+   {
+    "valor": "Konjunktiv Perfekt, which is a Konjunktiv I too, e.g. \"er sei gegangen\"",
+    "trecho": "Konjunktiv Perfekt, which is a Konjunktiv I too, e.g. \"er sei gegangen\"",
+    "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+   },
+   {
+    "valor": "Konjunktiv Plusquamperfekt, which is a Konjunktiv II too, e.g. \"er wäre gegangen\"",
+    "trecho": "Konjunktiv Plusquamperfekt, which is a Konjunktiv II too, e.g. \"er wäre gegangen\"",
+    "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+   }
+  ],
+  "modelos": {
+   "lieben": {
+    "fut": {
+     "celulas": [
+      "werde lieben",
+      "wirst lieben",
+      "wird lieben",
+      "werden lieben",
+      "werdet lieben",
+      "werden lieben"
+     ],
+     "trecho": "| Futur I | werde lieben | wirst lieben | wird lieben | werden lieben | werdet lieben | werden lieben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde lieben",
+      "würdest lieben",
+      "würde lieben",
+      "würden lieben",
+      "würdet lieben",
+      "würden lieben"
+     ],
+     "trecho": "| Präsens | würde lieben | würdest lieben | würde lieben | würden lieben | würdet lieben | würden lieben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "handeln": {
+    "fut": {
+     "celulas": [
+      "werde handeln",
+      "wirst handeln",
+      "wird handeln",
+      "werden handeln",
+      "werdet handeln",
+      "werden handeln"
+     ],
+     "trecho": "| Futur I | werde handeln | wirst handeln | wird handeln | werden handeln | werdet handeln | werden handeln",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde handeln",
+      "würdest handeln",
+      "würde handeln",
+      "würden handeln",
+      "würdet handeln",
+      "würden handeln"
+     ],
+     "trecho": "| Präsens | würde handeln | würdest handeln | würde handeln | würden handeln | würdet handeln | würden handeln",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "arbeiten": {
+    "fut": {
+     "celulas": [
+      "werde arbeiten",
+      "wirst arbeiten",
+      "wird arbeiten",
+      "werden arbeiten",
+      "werdet arbeiten",
+      "werden arbeiten"
+     ],
+     "trecho": "| Futur I | werde arbeiten | wirst arbeiten | wird arbeiten | werden arbeiten | werdet arbeiten | werden arbeiten",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde arbeiten",
+      "würdest arbeiten",
+      "würde arbeiten",
+      "würden arbeiten",
+      "würdet arbeiten",
+      "würden arbeiten"
+     ],
+     "trecho": "| Präsens | würde arbeiten | würdest arbeiten | würde arbeiten | würden arbeiten | würdet arbeiten | würden arbeiten",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "fahren": {
+    "fut": {
+     "celulas": [
+      "werde fahren",
+      "wirst fahren",
+      "wird fahren",
+      "werden fahren",
+      "werdet fahren",
+      "werden fahren"
+     ],
+     "trecho": "| Futur I | werde fahren | wirst fahren | wird fahren | werden fahren | werdet fahren | werden fahren",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde fahren",
+      "würdest fahren",
+      "würde fahren",
+      "würden fahren",
+      "würdet fahren",
+      "würden fahren"
+     ],
+     "trecho": "| Präsens | würde fahren | würdest fahren | würde fahren | würden fahren | würdet fahren | würden fahren",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "geben": {
+    "fut": {
+     "celulas": [
+      "werde geben",
+      "wirst geben",
+      "wird geben",
+      "werden geben",
+      "werdet geben",
+      "werden geben"
+     ],
+     "trecho": "| Futur I | werde geben | wirst geben | wird geben | werden geben | werdet geben | werden geben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde geben",
+      "würdest geben",
+      "würde geben",
+      "würden geben",
+      "würdet geben",
+      "würden geben"
+     ],
+     "trecho": "| Präsens | würde geben | würdest geben | würde geben | würden geben | würdet geben | würden geben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "gehen": {
+    "fut": {
+     "celulas": [
+      "werde gehen",
+      "wirst gehen",
+      "wird gehen",
+      "werden gehen",
+      "werdet gehen",
+      "werden gehen"
+     ],
+     "trecho": "| Futur I | werde gehen | wirst gehen | wird gehen | werden gehen | werdet gehen | werden gehen",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde gehen",
+      "würdest gehen",
+      "würde gehen",
+      "würden gehen",
+      "würdet gehen",
+      "würden gehen"
+     ],
+     "trecho": "| Präsens | würde gehen | würdest gehen | würde gehen | würden gehen | würdet gehen | würden gehen",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "dürfen": {
+    "fut": {
+     "celulas": [
+      "werde dürfen",
+      "wirst dürfen",
+      "wird dürfen",
+      "werden dürfen",
+      "werdet dürfen",
+      "werden dürfen"
+     ],
+     "trecho": "| Futur I | werde dürfen | wirst dürfen | wird dürfen | werden dürfen | werdet dürfen | werden dürfen",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde dürfen",
+      "würdest dürfen",
+      "würde dürfen",
+      "würden dürfen",
+      "würdet dürfen",
+      "würden dürfen"
+     ],
+     "trecho": "| Präsens | würde dürfen | würdest dürfen | würde dürfen | würden dürfen | würdet dürfen | würden dürfen",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "werden": {
+    "fut": {
+     "celulas": [
+      "werde werden",
+      "wirst werden",
+      "wird werden",
+      "werden werden",
+      "werdet werden",
+      "werden werden"
+     ],
+     "trecho": "| Futur I | werde werden | wirst werden | wird werden | werden werden | werdet werden | werden werden",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde werden",
+      "würdest werden",
+      "würde werden",
+      "würden werden",
+      "würdet werden",
+      "würden werden"
+     ],
+     "trecho": "| Präsens | würde werden | würdest werden | würde werden | würden werden | würdet werden | würden werden",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "sein": {
+    "fut": {
+     "celulas": [
+      "werde sein",
+      "wirst sein",
+      "wird sein",
+      "werden sein",
+      "werdet sein",
+      "werden sein"
+     ],
+     "trecho": "| Futur I | werde sein | wirst sein | wird sein | werden sein | werdet sein | werden sein",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde sein",
+      "würdest sein",
+      "würde sein",
+      "würden sein",
+      "würdet sein",
+      "würden sein"
+     ],
+     "trecho": "| Präsens | würde sein | würdest sein | würde sein | würden sein | würdet sein | würden sein",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "haben": {
+    "fut": {
+     "celulas": [
+      "werde haben",
+      "wirst haben",
+      "wird haben",
+      "werden haben",
+      "werdet haben",
+      "werden haben"
+     ],
+     "trecho": "| Futur I | werde haben | wirst haben | wird haben | werden haben | werdet haben | werden haben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde haben",
+      "würdest haben",
+      "würde haben",
+      "würden haben",
+      "würdet haben",
+      "würden haben"
+     ],
+     "trecho": "| Präsens | würde haben | würdest haben | würde haben | würden haben | würdet haben | würden haben",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   },
+   "tun": {
+    "fut": {
+     "celulas": [
+      "werde tun",
+      "wirst tun",
+      "wird tun",
+      "werden tun",
+      "werdet tun",
+      "werden tun"
+     ],
+     "trecho": "| Futur I | werde tun | wirst tun | wird tun | werden tun | werdet tun | werden tun",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "bloco": {
+     "valor": "Konditional",
+     "trecho": "| Konditional | ich | du | er/sie/es | wir | ihr | sie/Sie",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    },
+    "cond": {
+     "celulas": [
+      "würde tun",
+      "würdest tun",
+      "würde tun",
+      "würden tun",
+      "würdet tun",
+      "würden tun"
+     ],
+     "trecho": "| Präsens | würde tun | würdest tun | würde tun | würden tun | würdet tun | würden tun",
+     "url": "https://en.wikipedia.org/wiki/German_conjugation"
+    }
+   }
+  },
+  "linhas": {
+   "German_conjugation": [
+    "I will read the book: Ich werde das Buch lesen.",
+    "I would love her; Ich würde sie lieben.",
+    "If I were rich; Wenn ich reich wäre, ...",
+    "If I had more money; Wenn ich mehr Geld hätte, ...",
+    "It would be fantastic; Es wäre fantastisch",
+    "The lawn is being mowed; Der Rasen wird gemäht (Literally, \"The lawn becomes/is becoming mowed.\")",
+    "The lawn will be mowed; Der Rasen wird gemäht werden. (This uses the verb werden twice in one sentence, but is still quite correct.)",
+    "The lawn would be mowed; Der Rasen würde gemäht werden.",
+    "Tomorrow, I am going to buy groceries; Morgen kaufe ich Lebensmittel. (Literally, Tomorrow, I buy groceries.)",
+    "Er wird das Buch nehmen — He will take the book. (Future tense)",
+    "Es wird schnell zunehmen — It will increase quickly. (Increase is being used in the infinitive as this is the future tense.)"
+   ],
+   "German_verbs": [
+    "nach Italien fahren 'to drive to Italy' – nach Italien fahren werden 'to be about to drive to Italy'",
+    "Future (Futur I) – It is the present-conjugated form of the future infinitive. It generally describes the future but may also express an assumption for the present. In contrast to English, the future tense is usually replaced by the present tense if the future meaning is already evident from the context. For example, \"In ten years I'll be old\" → In zehn Jahren bin ich alt. (Literally: \"In ten years am I old.\") This is particularly common in colloquial German but is also correct in writing.",
+    "Example: Ich werde das Auto kaufen. (\"I will buy the car\")",
+    "Future perfect (Futur II) – It is the present-conjugated form of the future infinitive of the perfect infinitive. It describes what will have happened at a certain point in the future (past of the future), but the simple perfect, or even present (and by a common pupils' mistake, Futur I, but that is universally judged to be incorrect), is preferred instead if the future meaning is evident from the context. More commonly, the future perfect expresses an assumption for the past: Er wird einen Unfall gehabt haben. (\"He will [probably] have had an accident.\")",
+    "Example: Ich werde das Auto gekauft haben. (\"I'll have bought the car\")"
+   ],
+   "Subjunctive_mood": [
+    "See also: German grammar",
+    "German has:",
+    "Konjunktiv Präsens, which is a Konjunktiv I, e.g. \"er gehe\"",
+    "Konjunktiv Imperfekt (or Präteritum), which is a Konjunktiv II, e.g. \"er ginge\"",
+    "Konjunktiv Perfekt, which is a Konjunktiv I too, e.g. \"er sei gegangen\"",
+    "Konjunktiv Plusquamperfekt, which is a Konjunktiv II too, e.g. \"er wäre gegangen\"",
+    "If the Konjunktiv II of the Futur I (e.g. \"ich würde gehen\") and of the Futur II (e.g. \"ich würde gegangen sein\") are called \"conditional\", the numbers (I, II) can be dropped.",
+    "The present subjunctive occurs in certain expressions (e.g. Es lebe der König! 'Long live the king!') and in indirect (reported) speech. Its use can frequently be replaced by the indicative mood. For example, Er sagte, er sei Arzt ('He said he was a physician') is a neutral representation of what was said and makes no claim as to whether the speaker thinks the reported statement is true or not.",
+    "The past subjunctive can often be used to express the same sentiments: Er sagte, er wäre Arzt. Or, for example, instead of the formal, written Er sagte, er habe keine Zeit 'He said he had no time' with present subjunctive habe, one can use past subjunctive hätte: Er sagte, er hätte keine Zeit.",
+    "However, in speech, the past subjunctive is common without any implication of doubt by the speaker. Use of the indicative Er sagte, er ist Arzt and Er sagte, er hat keine Zeit is also common. This is often changed in written reports to the forms using present subjunctive.",
+    "The present subjunctive is regular for all verbs except the verb sein ('to be'). It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive. The verb sein has the stem sei- for the present subjunctive declension, but it has no ending for the first and third person singular. While the use of present subjunctive for reported speech is formal and common in newspaper articles, its use in colloquial speech is in decline.",
+    "It is possible to express the subjunctive in various tenses, including the perfect (er sei da gewesen 'he has [apparently] been there') and the future (er werde da sein 'he will be there'). For the preterite, which forms the Konjunktiv II with a somewhat different meaning, indirect speech must switch to the perfect tense, so that: Er sagte: \"Ich war da.\" becomes Er sagte, er sei da gewesen.",
+    "The KII, or past subjunctive, is used to form the conditional. On occasion, it is also used as a replacement for the present subjunctive when the indicative and subjunctive moods of a verb are indistinguishable.",
+    "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to incorrect (in the past subjunctive). There is a tendency to use the forms in würde rather in main clauses as in English; in subclauses, even regular forms (which sound like the obsolete indicative of the preterite) can still be heard.",
+    "Some verbs exist where either construction can be used, such as with finden (fände) and tun (täte). Many dictionaries consider the past subjunctive declension of such verbs the only proper expression in formal written German.",
+    "The past subjunctive is declined from the stem of the preterite (imperfect) declension of the verb with the appropriate present subjunctive declension ending as appropriate. In most cases, an umlaut is appended to the stem vowel if possible (i.e. if it is a, o, u or au), for example: ich war → ich wäre, ich brachte → ich brächte."
+   ]
+  }
  },
  "separaveis": {
   "ins_pares": [
@@ -7326,6 +7733,131 @@
    "valor": "The past participle has the prefix in place of ge- but keeps any irregularities of the root verb's past participle.",
    "trecho": "Inseparable verbs retain the prefix at all times. The past participle has the prefix in place of ge- but keeps any irregularities of the root verb's past participle.",
    "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_futuro": {
+   "valor": "The future tense (I will read the book or I'm going to read the book) is formed from the appropriate present tense form of the verb werden (to become) and, as in English, the infinitive of the relevant verb.",
+   "trecho": "The future tense (I will read the book or I'm going to read the book) is formed from the appropriate present tense form of the verb werden (to become) and, as in English, the infinitive of the relevant verb.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_will": {
+   "valor": "A classic but easily avoided mistake made by English-speakers learning German is to use \"Ich will\" – which actually means I want to.",
+   "trecho": "A classic but easily avoided mistake made by English-speakers learning German is to use \"Ich will\" – which actually means I want to.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_cond": {
+   "valor": "The conditional (I would do it) can be formed from würden (would) and the infinitive of the relevant verb, placed at the end of the clause.",
+   "trecho": "The conditional (I would do it) can be formed from würden (would) and the infinitive of the relevant verb, placed at the end of the clause.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_cond_mais": {
+   "valor": "Additional forms of the conditional (known as Konjunktiv I & II, for the present and preterite) also exist. They are equivalent to English forms such as If I were rich or If I loved him, (but also It would be great) and exist for every verb in the present and preterite tense. They are often avoided for uncommon verbs. For the future tense conditional, the conditional form of werden is used with an infinitive.",
+   "trecho": "Additional forms of the conditional (known as Konjunktiv I & II, for the present and preterite) also exist. They are equivalent to English forms such as If I were rich or If I loved him, (but also It would be great) and exist for every verb in the present and preterite tense. They are often avoided for uncommon verbs. For the future tense conditional, the conditional form of werden is used with an infinitive.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_coloquial": {
+   "valor": "A colloquial method to express future actions is to use present tense with an adjective like tomorrow showing that the event will happen in the future:",
+   "trecho": "A colloquial method to express future actions is to use present tense with an adjective like tomorrow showing that the event will happen in the future:",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_sep_inf": {
+   "valor": "The infinitive keeps the prefix where it is used, for example in the conditional and future tenses.",
+   "trecho": "Separable verbs detach their prefixes in the present, preterite and imperative. The prefix is placed at the end of the clause. The past participle is the prefix attached to the normal past participle. The infinitive keeps the prefix where it is used, for example in the conditional and future tenses.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_passiva": {
+   "valor": "The passive (It is done) may be formed for any tense. It is formed from the past participle and the appropriate form of the verb werden (to become).",
+   "trecho": "The passive (It is done) may be formed for any tense. It is formed from the past participle and the appropriate form of the verb werden (to become).",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_vogal_k2": {
+   "valor": "Certain verbs change their stem vowels for the preterite indicative and subjunctive. These changes are unique for each verb.",
+   "trecho": "Certain verbs change their stem vowels for the preterite indicative and subjunctive. These changes are unique for each verb.",
+   "url": "https://en.wikipedia.org/wiki/German_conjugation"
+  },
+  "fk_inf_fut": {
+   "valor": "The future infinitive is more theoretical, because this infinite is only used in finite form. One keeps the old infinitive and appends the verb werden, which in the present tense means 'to become'.",
+   "trecho": "The future infinitive is more theoretical, because this infinite is only used in finite form. One keeps the old infinitive and appends the verb werden, which in the present tense means 'to become'.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "fk_futur1": {
+   "valor": "Future (Futur I) – It is the present-conjugated form of the future infinitive. It generally describes the future but may also express an assumption for the present. In contrast to English, the future tense is usually replaced by the present tense if the future meaning is already evident from the context. For example, \"In ten years I'll be old\" → In zehn Jahren bin ich alt. (Literally: \"In ten years am I old.\") This is particularly common in colloquial German but is also correct in writing.",
+   "trecho": "Future (Futur I) – It is the present-conjugated form of the future infinitive. It generally describes the future but may also express an assumption for the present. In contrast to English, the future tense is usually replaced by the present tense if the future meaning is already evident from the context. For example, \"In ten years I'll be old\" → In zehn Jahren bin ich alt. (Literally: \"In ten years am I old.\") This is particularly common in colloquial German but is also correct in writing.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "fk_futur2": {
+   "valor": "Future perfect (Futur II) – It is the present-conjugated form of the future infinitive of the perfect infinitive. It describes what will have happened at a certain point in the future (past of the future), but the simple perfect, or even present (and by a common pupils' mistake, Futur I, but that is universally judged to be incorrect), is preferred instead if the future meaning is evident from the context. More commonly, the future perfect expresses an assumption for the past: Er wird einen Unfall gehabt haben. (\"He will [probably] have had an accident.\")",
+   "trecho": "Future perfect (Futur II) – It is the present-conjugated form of the future infinitive of the perfect infinitive. It describes what will have happened at a certain point in the future (past of the future), but the simple perfect, or even present (and by a common pupils' mistake, Futur I, but that is universally judged to be incorrect), is preferred instead if the future meaning is evident from the context. More commonly, the future perfect expresses an assumption for the past: Er wird einen Unfall gehabt haben. (\"He will [probably] have had an accident.\")",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "fk_k2_uso": {
+   "valor": "The subjunctive of the present is almost never used in colloquial German (and relatively infrequent in written German as well); the subjunctive of the past is more common, at least for some frequent verbs (ich wäre, ich hätte, ich käme etc.). The latter is used like a conditional mood in German (English: I would).",
+   "trecho": "Conjugation includes three persons, two numbers (singular and plural), three moods (indicative, imperative and subjunctive), and two simple tenses (present and Preterite). The subjunctive of the present is almost never used in colloquial German (and relatively infrequent in written German as well); the subjunctive of the past is more common, at least for some frequent verbs (ich wäre, ich hätte, ich käme etc.). The latter is used like a conditional mood in German (English: I would).",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "fk_presente": {
+   "valor": "The Present tense is mainly used for simple present, present progressive, as well as for future.",
+   "trecho": "Present (Präsens) – It is the present-conjugated form of the infinitive. It is the most important tense in German. The Present tense is mainly used for simple present, present progressive, as well as for future. It is also used for historical past.",
+   "url": "https://en.wikipedia.org/wiki/German_verbs"
+  },
+  "fk_cond_nome": {
+   "valor": "If the Konjunktiv II of the Futur I (e.g. \"ich würde gehen\") and of the Futur II (e.g. \"ich würde gegangen sein\") are called \"conditional\", the numbers (I, II) can be dropped.",
+   "trecho": "If the Konjunktiv II of the Futur I (e.g. \"ich würde gehen\") and of the Futur II (e.g. \"ich würde gegangen sein\") are called \"conditional\", the numbers (I, II) can be dropped.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_k2_cond": {
+   "valor": "The KII, or past subjunctive, is used to form the conditional.",
+   "trecho": "The KII, or past subjunctive, is used to form the conditional. On occasion, it is also used as a replacement for the present subjunctive when the indicative and subjunctive moods of a verb are indistinguishable.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_k2_wurde": {
+   "valor": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive.",
+   "trecho": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_wurde_de": {
+   "valor": "Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do').",
+   "trecho": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_hulfe": {
+   "valor": "In the example, the Konjunktiv II form of helfen (hülfe) is very unusual.",
+   "trecho": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_hatte_ware": {
+   "valor": "However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to incorrect (in the past subjunctive).",
+   "trecho": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_principal": {
+   "valor": "There is a tendency to use the forms in würde rather in main clauses as in English; in subclauses, even regular forms (which sound like the obsolete indicative of the preterite) can still be heard.",
+   "trecho": "Every German verb has a past subjunctive conjugation, but in spoken German, the conditional is most commonly formed using würde with an infinitive. Würde is the KII form of werden, which is related to the English will or would rather than the literal to become (dialect: täte, KII of tun 'to do'). For example: An deiner Stelle würde ich ihm nicht helfen 'I would not help him if I were you'. In the example, the Konjunktiv II form of helfen (hülfe) is very unusual. However, using würde instead of hätte and wäre can be perceived anywhere from awkward (in-the-present use of the past subjunctive) to",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_finden": {
+   "valor": "Some verbs exist where either construction can be used, such as with finden (fände) and tun (täte).",
+   "trecho": "Some verbs exist where either construction can be used, such as with finden (fände) and tun (täte). Many dictionaries consider the past subjunctive declension of such verbs the only proper expression in formal written German.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_formal": {
+   "valor": "Many dictionaries consider the past subjunctive declension of such verbs the only proper expression in formal written German.",
+   "trecho": "Some verbs exist where either construction can be used, such as with finden (fände) and tun (täte). Many dictionaries consider the past subjunctive declension of such verbs the only proper expression in formal written German.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_forma": {
+   "valor": "The past subjunctive is declined from the stem of the preterite (imperfect) declension of the verb with the appropriate present subjunctive declension ending as appropriate.",
+   "trecho": "The past subjunctive is declined from the stem of the preterite (imperfect) declension of the verb with the appropriate present subjunctive declension ending as appropriate. In most cases, an umlaut is appended to the stem vowel if possible (i.e. if it is a, o, u or au), for example: ich war → ich wäre, ich brachte → ich brächte.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_umlaut": {
+   "valor": "In most cases, an umlaut is appended to the stem vowel if possible (i.e. if it is a, o, u or au), for example: ich war → ich wäre, ich brachte → ich brächte.",
+   "trecho": "The past subjunctive is declined from the stem of the preterite (imperfect) declension of the verb with the appropriate present subjunctive declension ending as appropriate. In most cases, an umlaut is appended to the stem vowel if possible (i.e. if it is a, o, u or au), for example: ich war → ich wäre, ich brachte → ich brächte.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
+  },
+  "fk_k1_fins": {
+   "valor": "It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive.",
+   "trecho": "The present subjunctive is regular for all verbs except the verb sein ('to be'). It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive. The verb sein has the stem sei- for the present subjunctive declension, but it has no ending for the first and third person singular. While the use of present subjunctive for reported speech is formal and common in newspaper articles, its use in colloquial speech is in decline.",
+   "url": "https://en.wikipedia.org/wiki/Subjunctive_mood"
   }
  },
  "palavras": {
@@ -31066,6 +31598,84 @@
     }
    ]
   },
+  "Stelle": {
+   "url": "https://en.wiktionary.org/wiki/Stelle",
+   "fonte": "Wiktionary (en): Stelle",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtɛlə/"
+     ],
+     "trecho": "IPA(key): /ˈʃtɛlə/"
+    }
+   ],
+   "etimologia": [
+    "Back-formation from stellen, verb."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stelle f (genitive Stelle, plural Stellen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Stelle"
+     ],
+     "plural": [
+      "Stellen"
+     ],
+     "defs": [
+      "location, spot (specific location in space, relevant in context but typically otherwise unmarked)",
+      "spot, part, bit (brief section of a book, movie, piece of music, etc., typically encompassing a few seconds or lines at most)",
+      "point (situation or status reached by a certain amount of progress through an endeavor)",
+      "place, position (position within a certain ordering or ranking)",
+      "position, job (set of tasks or responsibilities meant to be filled by the employment of one person)",
+      "department, office (organizational unit bearing the responsibility for a specific task, particularly in the public sector)",
+      "spot (specific location on skin or another surface, often featuring damage or a different property)",
+      "position specifically in terms of importance (both of opinions and objective evaluations of influence)",
+      "synonym of Dezimalstelle"
+     ],
+     "exemplos": [
+      [
+       "Ich versuche die Stelle wiederzufinden, wo wir uns das erste Mal getroffen haben.",
+       "I'm trying to find the spot where we met for the first time."
+      ],
+      [
+       "Hier am Knie ist eine Stelle, wo die Hose schon gerissen ist.",
+       "Here, at the knee, there's a spot where the pants are already torn."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Stelle",
+       "pl": "Stellen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stelle",
+       "pl": "Stellen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stelle",
+       "pl": "Stellen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stelle",
+       "pl": "Stellen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Stern": {
    "url": "https://en.wiktionary.org/wiki/Stern",
    "fonte": "Wiktionary (en): Stern",
@@ -33757,6 +34367,70 @@
     }
    ]
   },
+  "Unfall": {
+   "url": "https://en.wiktionary.org/wiki/Unfall",
+   "fonte": "Wiktionary (en): Unfall",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʊnˌfal/"
+     ],
+     "trecho": "IPA(key): /ˈʊnˌfal/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German unval, ungeval. Analysable as un- (“bad, grave”) +‎ Fall (“case, situation”). Compare Dutch ongeval."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Unfall m (strong, genitive Unfalles or Unfalls, plural Unfälle)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Unfalles",
+      "Unfalls"
+     ],
+     "plural": [
+      "Unfälle"
+     ],
+     "defs": [
+      "accident"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Unfall",
+       "pl": "Unfälle",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Unfalles, Unfalls",
+       "pl": "Unfälle",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Unfall, Unfalle1",
+       "pl": "Unfällen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Unfall",
+       "pl": "Unfälle",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Universität": {
    "url": "https://en.wiktionary.org/wiki/Universität",
    "fonte": "Wiktionary (en): Universität",
@@ -36259,6 +36933,73 @@
        "sg": "Wort",
        "pl": "Wörter, Worte",
        "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Wunsch": {
+   "url": "https://en.wiktionary.org/wiki/Wunsch",
+   "fonte": "Wiktionary (en): Wunsch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vʊnʃ/",
+      "[vʊnʃ]",
+      "[vʊntʃ]"
+     ],
+     "trecho": "IPA(key): /vʊnʃ/, [vʊnʃ], [vʊntʃ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wunsch, from Old High German wunsc, from Proto-Germanic *wunskō, from Proto-Indo-European *wenh₁- (“to wish, love”). Compare Dutch wens, English wish, West Frisian winsk, Danish ønske."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wunsch m (strong, genitive Wunsches or Wunschs, plural Wünsche, diminutive Wünschlein n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wunsches",
+      "Wunschs"
+     ],
+     "plural": [
+      "Wünsche"
+     ],
+     "defs": [
+      "wish (an act of wishing)",
+      "wish (that which one wishes)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wunsch",
+       "pl": "Wünsche",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wunsches, Wunschs",
+       "pl": "Wünsche",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wunsch, Wunsche1",
+       "pl": "Wünschen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wunsch",
+       "pl": "Wünsche",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -41707,6 +42448,49 @@
     }
    ]
   },
+  "bald": {
+   "url": "https://en.wiktionary.org/wiki/bald",
+   "fonte": "Wiktionary (en): bald",
+   "pronuncia": [
+    {
+     "valores": [
+      "/balt/"
+     ],
+     "trecho": "IPA(key): /balt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German balde, from Old High German baldo, adverb of bald, pald, from Proto-West Germanic *balþ, from Proto-Germanic *balþaz, from Proto-Indo-European *bʰel-. Cognate with Dutch boud, English bold."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "bald (comparative eher, superlative am ehesten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "soon (near in time)",
+      "almost (of a changing value that is predicted to reach said number soon)",
+      "(repeated) indicates a rapid alternation of states; now ..., now ...; sometimes ..., sometimes ..."
+     ],
+     "exemplos": [
+      [
+       "Bald ist der Urlaub vorbei.",
+       "The vacation will soon be over."
+      ],
+      [
+       "Mit bald 80 Jahren ist mein Vater noch auf Apfelbäume geklettert.",
+       "At almost 80 years, my father still used to climb on apple trees."
+      ],
+      [
+       "bald Regen und bald Sonnenschein",
+       "now rain, now shine"
+      ]
+     ]
+    }
+   ]
+  },
   "beginnen": {
    "url": "https://en.wiktionary.org/wiki/beginnen",
    "fonte": "Wiktionary (en): beginnen",
@@ -41964,6 +42748,34 @@
        "the working atmosphere at Schmidt & Co."
       ]
      ]
+    }
+   ]
+  },
+  "beinahe": {
+   "url": "https://en.wiktionary.org/wiki/beinahe",
+   "fonte": "Wiktionary (en): beinahe",
+   "pronuncia": [
+    {
+     "valores": [
+      "/baɪ̯ˈnaːə/"
+     ],
+     "trecho": "IPA(key): /baɪ̯ˈnaːə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bīnāhe, bīnāch. Analysable as bei (“by, near”) +‎ nah (“near, close”). Compare Dutch bijna."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "beinahe",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "almost; nearly"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -49801,6 +50613,48 @@
     }
    ]
   },
+  "falls": {
+   "url": "https://en.wiktionary.org/wiki/falls",
+   "fonte": "Wiktionary (en): falls",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fals/"
+     ],
+     "trecho": "IPA(key): /fals/"
+    }
+   ],
+   "etimologia": [
+    "Presumably from the genitive of Fall."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "falls",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(conditional, somewhat formal) if, in the event that",
+      "(chiefly colloquial) in case, in order to be prepared if"
+     ],
+     "exemplos": [
+      [
+       "Falls es anfängt zu regnen, müssen wir das Fenster zumachen.",
+       "If it starts raining, we need to close the window."
+      ],
+      [
+       "Falls es keinen Nebel gibt, genießen Sie die Sonne.",
+       "If there is no fog, enjoy the sun."
+      ],
+      [
+       "Lass uns das Fenster zumachen, falls es anfängt zu regnen.",
+       "Let's close the window, in case it starts raining."
+      ]
+     ]
+    }
+   ]
+  },
   "falsch": {
    "url": "https://en.wiktionary.org/wiki/falsch",
    "fonte": "Wiktionary (en): falsch",
@@ -50159,6 +51013,75 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "fast": {
+   "url": "https://en.wiktionary.org/wiki/fast",
+   "fonte": "Wiktionary (en): fast",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fast/"
+     ],
+     "trecho": "IPA(key): /fast/"
+    },
+    {
+     "valores": [
+      "/faʃt/"
+     ],
+     "trecho": "(Baden-Württemberg) IPA(key): /faʃt/"
+    },
+    {
+     "valores": [
+      "/faːst/"
+     ],
+     "trecho": "IPA(key): /faːst/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vast, vaste, from Old High German fasto (“solidly, strictly, securely”), from Proto-West Germanic *fastō, from Proto-Germanic *fastuz. Cognate with Middle Low German vaste (whence German Low German fast), English fast (adverb). Compare also German fest, English fast (adjectiv",
+    "See the etymology of the corresponding lemma form."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "fast",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "almost; nearly",
+      "(in a negative clause) hardly",
+      "(obsolete) extremely, very much"
+     ],
+     "exemplos": [
+      [
+       "Fast 60 Spielfilme sind zu sehen.",
+       "There are almost 60 feature films to see."
+      ]
+     ]
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "fast",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of fasen:",
+      "second/third-person singular present",
+      "second-person plural present",
+      "plural imperative"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
     }
    ]
   },
@@ -52441,6 +53364,95 @@
     }
    ]
   },
+  "gern": {
+   "url": "https://en.wiktionary.org/wiki/gern",
+   "fonte": "Wiktionary (en): gern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡɛrn/",
+      "[ɡɛʁn]",
+      "[ɡɛɐ̯n]"
+     ],
+     "trecho": "IPA(key): /ɡɛrn/, [ɡɛʁn], [ɡɛɐ̯n]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gërne, from Old High German gërno, from Proto-West Germanic *gernō, from Proto-Germanic *gernô (“willingly, gladly”), an adverbial form of *gernaz (“eager, willing”). Akin to German Low German geren (Paderbornisch), Dutch gaarne, English yern, Swedish gärna, Danish gerne."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "gern (comparative lieber, superlative am liebsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "willingly; gladly; with pleasure; usually expressed with a verb in English, as in like, enjoy etc.",
+      "(only with mögen) much; a lot",
+      "(chiefly informal) easily; often",
+      "Used to indicate a preference."
+     ],
+     "exemplos": [
+      [
+       "Markus fährt gern Fahrrad.",
+       "Markus enjoys biking."
+      ],
+      [
+       "Dieses Lied mag ich gern.",
+       "I like this song a lot."
+      ],
+      [
+       "Mir wird gern mal schlecht im Auto.",
+       "I easily feel sick in the car."
+      ],
+      [
+       "Ich schlafe gern in meinem eigenen Bett.",
+       "I prefer sleeping in my own bed."
+      ]
+     ]
+    }
+   ]
+  },
+  "gerne": {
+   "url": "https://en.wiktionary.org/wiki/gerne",
+   "fonte": "Wiktionary (en): gerne",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡɛrnə/",
+      "[ˈɡɛʁnə]",
+      "[ˈɡɛɐ̯nə]"
+     ],
+     "trecho": "IPA(key): /ˈɡɛrnə/, [ˈɡɛʁnə], [ˈɡɛɐ̯nə]"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "gerne",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "alternative form of gern. (Both are roughly equally frequent.)"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "gerne",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(commonly said in answer to danke (“thank you”); usually not translated into English) don't mention it, not at all, you're welcome"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "gesund": {
    "url": "https://en.wiktionary.org/wiki/gesund",
    "fonte": "Wiktionary (en): gesund",
@@ -52569,6 +53581,195 @@
         "(keine) gesunden"
        ]
       }
+     }
+    }
+   ]
+  },
+  "gewinnen": {
+   "url": "https://en.wiktionary.org/wiki/gewinnen",
+   "fonte": "Wiktionary (en): gewinnen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈvɪnən/",
+      "[ɡəˈvɪ-]",
+      "[ɡəˈʋɪ-]",
+      "[-nən]",
+      "[-nn̩]"
+     ],
+     "trecho": "IPA(key): /ɡəˈvɪnən/, [ɡəˈvɪ-], [ɡəˈʋɪ-], [-nən], [-nn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gewinnen, winnen, from Old High German winnan, giwinnan, from Proto-West Germanic *winnan, from Proto-Germanic *winnaną, ultimately from Proto-Indo-European *wenh₁- (“to strive, wish, desire, love”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "gewinnen (class 3 strong, third-person singular present gewinnt, past tense gewann, past participle gewonnen, past subjunctive gewänne or gewönne, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to win; to be victorious",
+      "(transitive) to win something; to gain",
+      "(transitive) to win over; to persuade",
+      "(transitive) to win or extract a resource"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "gewinnt"
+      ],
+      "past tense": [
+       "gewann"
+      ],
+      "past participle": [
+       "gewonnen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 3 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of gewinnen (class 3 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "gewinnen"
+       ],
+       "pres|part": [
+        "gewinnend"
+       ],
+       "past|part": [
+        "gewonnen"
+       ],
+       "1|s|pres": [
+        "ich gewinne"
+       ],
+       "1|p|pres": [
+        "wir gewinnen"
+       ],
+       "1|s|sub:I": [
+        "ich gewinne"
+       ],
+       "1|p|sub:I": [
+        "wir gewinnen"
+       ],
+       "2|s|pres": [
+        "du gewinnst"
+       ],
+       "2|p|pres": [
+        "ihr gewinnt"
+       ],
+       "2|s|sub:I": [
+        "du gewinnest"
+       ],
+       "2|p|sub:I": [
+        "ihr gewinnet"
+       ],
+       "3|s|pres": [
+        "er gewinnt"
+       ],
+       "3|p|pres": [
+        "sie gewinnen"
+       ],
+       "3|s|sub:I": [
+        "er gewinne"
+       ],
+       "3|p|sub:I": [
+        "sie gewinnen"
+       ],
+       "1|s|pret": [
+        "ich gewann"
+       ],
+       "1|p|pret": [
+        "wir gewannen"
+       ],
+       "1|s|sub:II": [
+        "ich gewänne",
+        "ich gewönne"
+       ],
+       "1|p|sub:II": [
+        "wir gewännen",
+        "wir gewönnen"
+       ],
+       "2|s|pret": [
+        "du gewannst"
+       ],
+       "2|p|pret": [
+        "ihr gewannt"
+       ],
+       "2|s|sub:II": [
+        "du gewännest",
+        "du gewännst",
+        "du gewönnest",
+        "du gewönnst"
+       ],
+       "2|p|sub:II": [
+        "ihr gewännet",
+        "ihr gewännt",
+        "ihr gewönnet",
+        "ihr gewönnt"
+       ],
+       "3|s|pret": [
+        "er gewann"
+       ],
+       "3|p|pret": [
+        "sie gewannen"
+       ],
+       "3|s|sub:II": [
+        "er gewänne",
+        "er gewönne"
+       ],
+       "3|p|sub:II": [
+        "sie gewännen",
+        "sie gewönnen"
+       ],
+       "s|imp": [
+        "gewinn (du)",
+        "gewinne (du)"
+       ],
+       "p|imp": [
+        "gewinnt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0,
+        1
+       ],
+       "1|p|sub:II": [
+        0,
+        1
+       ],
+       "2|s|sub:II": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "2|p|sub:II": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "3|s|sub:II": [
+        0,
+        1
+       ],
+       "3|p|sub:II": [
+        0,
+        1
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
      }
     }
    ]
@@ -53268,6 +54469,57 @@
        "All right, then let's get started."
       ]
      ]
+    }
+   ]
+  },
+  "gäbe": {
+   "url": "https://en.wiktionary.org/wiki/gäbe",
+   "fonte": "Wiktionary (en): gäbe",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡɛːbə/"
+     ],
+     "trecho": "IPA(key): /ˈɡɛːbə/ Audio (Germany (Berlin)):(file)"
+    }
+   ],
+   "etimologia": [
+    "gäbe",
+    "gäbe"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "gäbe",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of geben"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "gäbe",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(obsolete) synonym of annehmbar"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
     }
    ]
   },
@@ -54921,6 +56173,209 @@
     }
    ]
   },
+  "hoffen": {
+   "url": "https://en.wiktionary.org/wiki/hoffen",
+   "fonte": "Wiktionary (en): hoffen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɔfən/",
+      "[ˈhɔ.fən]",
+      "[-fn̩]",
+      "[-fɱ̍]"
+     ],
+     "trecho": "IPA(key): /ˈhɔfən/, [ˈhɔ.fən], [-fn̩], [-fɱ̍]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German hoffen (12th c.), from northern Old High German *hoffōn, from Proto-West Germanic *hopōn. It is uncertain whether the (unattested but probable) Old High German form was inherited or rather borrowed from Old Dutch hopon with implementation of the High German consonantism (whic"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "hoffen (weak, third-person singular present hofft, past tense hoffte, past participle gehofft, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to hope [with auf (+ accusative) ‘for something’]"
+     ],
+     "exemplos": [
+      [
+       "Ich hoffe auf eine vollständige Heilung.",
+       "I hope for a complete cure."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "hofft"
+      ],
+      "past tense": [
+       "hoffte"
+      ],
+      "past participle": [
+       "gehofft"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of hoffen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "hoffen"
+       ],
+       "pres|part": [
+        "hoffend"
+       ],
+       "past|part": [
+        "gehofft"
+       ],
+       "1|s|pres": [
+        "ich hoffe"
+       ],
+       "1|p|pres": [
+        "wir hoffen"
+       ],
+       "1|s|sub:I": [
+        "ich hoffe"
+       ],
+       "1|p|sub:I": [
+        "wir hoffen"
+       ],
+       "2|s|pres": [
+        "du hoffst"
+       ],
+       "2|p|pres": [
+        "ihr hofft"
+       ],
+       "2|s|sub:I": [
+        "du hoffest"
+       ],
+       "2|p|sub:I": [
+        "ihr hoffet"
+       ],
+       "3|s|pres": [
+        "er hofft"
+       ],
+       "3|p|pres": [
+        "sie hoffen"
+       ],
+       "3|s|sub:I": [
+        "er hoffe"
+       ],
+       "3|p|sub:I": [
+        "sie hoffen"
+       ],
+       "1|s|pret": [
+        "ich hoffte"
+       ],
+       "1|p|pret": [
+        "wir hofften"
+       ],
+       "1|s|sub:II": [
+        "ich hoffte"
+       ],
+       "1|p|sub:II": [
+        "wir hofften"
+       ],
+       "2|s|pret": [
+        "du hofftest"
+       ],
+       "2|p|pret": [
+        "ihr hofftet"
+       ],
+       "2|s|sub:II": [
+        "du hofftest"
+       ],
+       "2|p|sub:II": [
+        "ihr hofftet"
+       ],
+       "3|s|pret": [
+        "er hoffte"
+       ],
+       "3|p|pret": [
+        "sie hofften"
+       ],
+       "3|s|sub:II": [
+        "er hoffte"
+       ],
+       "3|p|sub:II": [
+        "sie hofften"
+       ],
+       "s|imp": [
+        "hoff (du)",
+        "hoffe (du)"
+       ],
+       "p|imp": [
+        "hofft (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "hätte": {
+   "url": "https://en.wiktionary.org/wiki/hätte",
+   "fonte": "Wiktionary (en): hätte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhɛtə/"
+     ],
+     "trecho": "IPA(key): /ˈhɛtə/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "hätte",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of haben"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
   "hören": {
    "url": "https://en.wiktionary.org/wiki/hören",
    "fonte": "Wiktionary (en): hören",
@@ -55504,6 +56959,39 @@
       "comparative": [],
       "superlative": []
      }
+    }
+   ]
+  },
+  "irgendwann": {
+   "url": "https://en.wiktionary.org/wiki/irgendwann",
+   "fonte": "Wiktionary (en): irgendwann",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɪʁɡəntˈvan/"
+     ],
+     "trecho": "IPA(key): /ˈɪʁɡəntˈvan/"
+    },
+    {
+     "valores": [
+      "/ˈɪɐ̯n(t)van/"
+     ],
+     "trecho": "IPA(key): /ˈɪɐ̯n(t)van/ (colloquial)"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "irgendwann",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "sometime, somewhen, anytime",
+      "at some point, someday"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -57117,6 +58605,32 @@
     }
    ]
   },
+  "käme": {
+   "url": "https://en.wiktionary.org/wiki/käme",
+   "fonte": "Wiktionary (en): käme",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "käme",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of kommen"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
   "können": {
    "url": "https://en.wiktionary.org/wiki/können",
    "fonte": "Wiktionary (en): können",
@@ -57316,6 +58830,39 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "könnte": {
+   "url": "https://en.wiktionary.org/wiki/könnte",
+   "fonte": "Wiktionary (en): könnte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈkœntə/"
+     ],
+     "trecho": "IPA(key): /ˈkœntə/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "könnte",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of können"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
     }
    ]
   },
@@ -59481,6 +61028,72 @@
     }
    ]
   },
+  "lieber": {
+   "url": "https://en.wiktionary.org/wiki/lieber",
+   "fonte": "Wiktionary (en): lieber",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈliːbɐ/"
+     ],
+     "trecho": "IPA(key): /ˈliːbɐ/"
+    }
+   ],
+   "etimologia": [
+    "Comparative of lieb. Cognate to archaic English liever."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "lieber",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "comparative degree of lieb"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "lieber",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of lieb:",
+      "strong/mixed nominative masculine singular",
+      "strong genitive/dative feminine singular",
+      "strong genitive plural"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "lieber",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "comparative degree of gern; rather, better, by preference"
+     ],
+     "exemplos": [
+      [
+       "Ich nehme lieber das Fahrrad als das Auto.",
+       "I would rather take the bicycle than the car."
+      ]
+     ]
+    }
+   ]
+  },
   "lila": {
    "url": "https://en.wiktionary.org/wiki/lila",
    "fonte": "Wiktionary (en): lila",
@@ -60919,6 +62532,55 @@
     }
    ]
   },
+  "morgen": {
+   "url": "https://en.wiktionary.org/wiki/morgen",
+   "fonte": "Wiktionary (en): morgen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmɔrɡən/",
+      "[ˈmɔʁ-]",
+      "[ˈmɔɐ̯-]",
+      "[ˈmɔː-]",
+      "[-ɡən]",
+      "[-ɡŋ̍]"
+     ],
+     "trecho": "IPA(key): /ˈmɔrɡən/, [ˈmɔʁ-], [ˈmɔɐ̯-], [ˈmɔː-], [-ɡən], [-ɡŋ̍]"
+    },
+    {
+     "valores": [
+      "/mɔrŋ/",
+      "/mɔrjən/"
+     ],
+     "trecho": "IPA(key): /mɔrŋ/, /mɔrjən/ (colloquial variants)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German morgene, from Old High German morgane, from Proto-West Germanic *morgin, *murgin. Cognate with English morrow, morn."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "morgen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "tomorrow"
+     ],
+     "exemplos": [
+      [
+       "morgen früh",
+       "tomorrow morning"
+      ],
+      [
+       "morgen Abend",
+       "tomorrow evening"
+      ]
+     ]
+    }
+   ]
+  },
   "mögen": {
    "url": "https://en.wiktionary.org/wiki/mögen",
    "fonte": "Wiktionary (en): mögen",
@@ -61447,6 +63109,39 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "müsste": {
+   "url": "https://en.wiktionary.org/wiki/müsste",
+   "fonte": "Wiktionary (en): müsste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmʏstə/"
+     ],
+     "trecho": "IPA(key): /ˈmʏstə/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "müsste",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of müssen"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
     }
    ]
   },
@@ -62114,6 +63809,40 @@
        "There's no one at all."
       ]
      ]
+    }
+   ]
+  },
+  "nächste": {
+   "url": "https://en.wiktionary.org/wiki/nächste",
+   "fonte": "Wiktionary (en): nächste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈnɛːçstə/"
+     ],
+     "trecho": "IPA(key): /ˈnɛːçstə/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "nächste",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of nah:",
+      "strong/mixed nominative/accusative feminine singular superlative degree",
+      "strong nominative/accusative plural superlative degree",
+      "weak nominative all-gender singular superlative degree",
+      "weak accusative feminine/neuter singular superlative degree"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
     }
    ]
   },
@@ -67218,6 +68947,69 @@
     }
    ]
   },
+  "sonst": {
+   "url": "https://en.wiktionary.org/wiki/sonst",
+   "fonte": "Wiktionary (en): sonst",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zɔnst/"
+     ],
+     "trecho": "IPA(key): /zɔnst/ (official standard)"
+    },
+    {
+     "valores": [
+      "/zɔns/"
+     ],
+     "trecho": "IPA(key): /zɔns/ (generally before a consonant; colloquially also in pausa)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sunst, sust, sus, from Old High German sus (“thus”), from Proto-West Germanic *sus, from *swā (“so”), formally related to Proto-West Germanic *þus (“thus”). Cognate with Hunsrik sunst, Old Saxon sus (Middle Low German süs),[1] archaic Dutch zonst (“otherwise”), Alemannic Germ"
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "sonst",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "otherwise (under different circumstances)",
+      "normally, usually (as opposed to a particular case)",
+      "(often with noch) else",
+      "(colloquial) so; then; consecutive, but directed against an explicit or implicit alternative",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Beeil dich, sonst kommen wir zu spät.",
+       "Hurry up, otherwise we'll be late."
+      ],
+      [
+       "Ich trinke sonst nicht so viel.",
+       "I don't normally drink so much."
+      ],
+      [
+       "Sonst noch etwas?",
+       "Anything else?"
+      ],
+      [
+       "Was soll es sonst sein?",
+       "What else would it be?"
+      ],
+      [
+       "Wenn wir jetzt losgehen, sind wir eh zu spät. Sonst lass uns morgen noch mal wiederkommen.",
+       "If we go there now, we’ll be late anyway. So [let’s not do that but instead] let’s come back again tomorrow."
+      ],
+      [
+       "Wir gehen grad in die Stadt. Also, wenn du Lust hast... sonst komm doch mit!",
+       "We’re headed for the city. So, if you’re interested... [maybe you’re not, but if you are] then come along!"
+      ]
+     ]
+    }
+   ]
+  },
   "spielen": {
    "url": "https://en.wiktionary.org/wiki/spielen",
    "fonte": "Wiktionary (en): spielen",
@@ -67613,6 +69405,71 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "später": {
+   "url": "https://en.wiktionary.org/wiki/später",
+   "fonte": "Wiktionary (en): später",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃpɛːtɐ/"
+     ],
+     "trecho": "IPA(key): /ˈʃpɛːtɐ/ (standard; used naturally in western Germany and Switzerland)"
+    },
+    {
+     "valores": [
+      "/ˈʃpeːtɐ/"
+     ],
+     "trecho": "IPA(key): /ˈʃpeːtɐ/ (overall more common; particularly northern and eastern regions)"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "später",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "comparative degree of spät; later"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "später",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of spät:",
+      "strong/mixed nominative masculine singular",
+      "strong genitive/dative feminine singular",
+      "strong genitive plural"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "später",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "later"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -71884,6 +73741,57 @@
     }
    ]
   },
+  "vielleicht": {
+   "url": "https://en.wiktionary.org/wiki/vielleicht",
+   "fonte": "Wiktionary (en): vielleicht",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fiˈlaɪ̯çt/",
+      "[fiˈlaɪ̯çt]",
+      "[fɪ-]"
+     ],
+     "trecho": "(standard) IPA(key): /fiˈlaɪ̯çt/, [fiˈlaɪ̯çt], [fɪ-]"
+    },
+    {
+     "valores": [
+      "/flaɪ̯ç(t)/"
+     ],
+     "trecho": "(common speech) IPA(key): /flaɪ̯ç(t)/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vil līchte (“very easily”), thus: “what could easily happen”. Compare the same in German Low German villicht, Dutch wellicht, Saterland Frisian fielicht."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "vielleicht",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "perhaps, maybe",
+      "frequently replaces bitte (“please”) in polite questions",
+      "(colloquial) expresses amazement or excitement, particularly at something negative"
+     ],
+     "exemplos": [
+      [
+       "Vielleicht hat er einen Unfall gehabt.",
+       "Maybe he’s had an accident."
+      ],
+      [
+       "Könnten Sie vielleicht das Fenster aufmachen?",
+       "Could you perhaps open the window?"
+      ],
+      [
+       "Das is’ vielleicht ’ne Geldverschwendung da!",
+       "Now, that’s some waste of money!"
+      ]
+     ]
+    }
+   ]
+  },
   "voll": {
    "url": "https://en.wiktionary.org/wiki/voll",
    "fonte": "Wiktionary (en): voll",
@@ -73514,6 +75422,44 @@
     }
    ]
   },
+  "wenn": {
+   "url": "https://en.wiktionary.org/wiki/wenn",
+   "fonte": "Wiktionary (en): wenn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vɛn/"
+     ],
+     "trecho": "IPA(key): /vɛn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wanne, wenne, from Old High German hwanne, hwenne, from Proto-West Germanic *hwan, similar to the adverb wann."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "wenn (subordinating)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "when, whenever",
+      "if (on the condition that)"
+     ],
+     "exemplos": [
+      [
+       "Sag bitte Bescheid, wenn du fertig bist!",
+       "Tell me when you're done!"
+      ],
+      [
+       "Was tun, wenn ich nicht weiß, ob sie mich liebt?",
+       "What (to do) if I don't know if she loves me?"
+      ]
+     ]
+    }
+   ]
+  },
   "wer": {
    "url": "https://en.wiktionary.org/wiki/wer",
    "fonte": "Wiktionary (en): wer",
@@ -74892,6 +76838,282 @@
     }
    ]
   },
+  "wäre": {
+   "url": "https://en.wiktionary.org/wiki/wäre",
+   "fonte": "Wiktionary (en): wäre",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛːʁə/",
+      "/ˈveːʁə/"
+     ],
+     "trecho": "IPA(key): (standard; used naturally in western Germany and Switzerland) /ˈvɛːʁə/, (overall more common; particularly northern and eastern regions) /ˈveːʁə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wære, from Old High German wāri, from Proto-West Germanic *wāʀī, from Proto-Germanic *wēzī, the preterite of *wesaną (“to be”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "wäre",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of sein"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
+  "wünschen": {
+   "url": "https://en.wiktionary.org/wiki/wünschen",
+   "fonte": "Wiktionary (en): wünschen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvʏnʃən/",
+      "[ˈvʏnʃn̩]"
+     ],
+     "trecho": "IPA(key): /ˈvʏnʃən/, [ˈvʏnʃn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wünschen, wunschen, from Old High German wunsken (“to choose, wish, desire”), from Proto-West Germanic *wunskijan (“to wish”), from Proto-Germanic *wunskijaną (“to wish”), derived from *wunskaz, *wunskō (“wish, desire”), from Proto-Indo-European *wun-, *wenh₁- (“to wish, love"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "wünschen (weak, third-person singular present wünscht, past tense wünschte, past participle gewünscht, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive, dative reflexive) to wish for; to make a wish for; to want; to desire",
+      "(transitive) to wish [with dative ‘someone’ and accusative ‘something’]",
+      "(transitive, formal) to demand, to order",
+      "(transitive, formal, chiefly in the negative) to tolerate, to brook"
+     ],
+     "exemplos": [
+      [
+       "Ich wünsche mir ein Meerschweinchen.",
+       "I want a guinea pig."
+      ],
+      [
+       "Ich wünsche dir alles Gute.",
+       "I wish you all the best."
+      ],
+      [
+       "Ich wünsche eine Erklärung!",
+       "I demand an explanation!"
+      ],
+      [
+       "Ich wünsche ein solches Verhalten nicht.",
+       "I will not brook such behaviour."
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "wünscht"
+      ],
+      "past tense": [
+       "wünschte"
+      ],
+      "past participle": [
+       "gewünscht"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of wünschen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "wünschen"
+       ],
+       "pres|part": [
+        "wünschend"
+       ],
+       "past|part": [
+        "gewünscht"
+       ],
+       "1|s|pres": [
+        "ich wünsche"
+       ],
+       "1|p|pres": [
+        "wir wünschen"
+       ],
+       "1|s|sub:I": [
+        "ich wünsche"
+       ],
+       "1|p|sub:I": [
+        "wir wünschen"
+       ],
+       "2|s|pres": [
+        "du wünschst",
+        "du wünscht"
+       ],
+       "2|p|pres": [
+        "ihr wünscht"
+       ],
+       "2|s|sub:I": [
+        "du wünschest"
+       ],
+       "2|p|sub:I": [
+        "ihr wünschet"
+       ],
+       "3|s|pres": [
+        "er wünscht"
+       ],
+       "3|p|pres": [
+        "sie wünschen"
+       ],
+       "3|s|sub:I": [
+        "er wünsche"
+       ],
+       "3|p|sub:I": [
+        "sie wünschen"
+       ],
+       "1|s|pret": [
+        "ich wünschte"
+       ],
+       "1|p|pret": [
+        "wir wünschten"
+       ],
+       "1|s|sub:II": [
+        "ich wünschte"
+       ],
+       "1|p|sub:II": [
+        "wir wünschten"
+       ],
+       "2|s|pret": [
+        "du wünschtest"
+       ],
+       "2|p|pret": [
+        "ihr wünschtet"
+       ],
+       "2|s|sub:II": [
+        "du wünschtest"
+       ],
+       "2|p|sub:II": [
+        "ihr wünschtet"
+       ],
+       "3|s|pret": [
+        "er wünschte"
+       ],
+       "3|p|pret": [
+        "sie wünschten"
+       ],
+       "3|s|sub:II": [
+        "er wünschte"
+       ],
+       "3|p|sub:II": [
+        "sie wünschten"
+       ],
+       "s|imp": [
+        "wünsch (du)",
+        "wünsche (du)"
+       ],
+       "p|imp": [
+        "wünscht (ihr)"
+       ]
+      },
+      "marcas": {
+       "2|s|pres": [
+        1
+       ],
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Permitted officially in Austria; used colloquially throughout the German-speaking area.",
+       "2": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "würde": {
+   "url": "https://en.wiktionary.org/wiki/würde",
+   "fonte": "Wiktionary (en): würde",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "würde",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of werden"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
+  "wüsste": {
+   "url": "https://en.wiktionary.org/wiki/wüsste",
+   "fonte": "Wiktionary (en): wüsste",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "wüsste",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "first/third-person singular subjunctive II of wissen"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
   "zeichnen": {
    "url": "https://en.wiktionary.org/wiki/zeichnen",
    "fonte": "Wiktionary (en): zeichnen",
@@ -76053,6 +78275,251 @@
     }
    ]
   },
+  "zunehmen": {
+   "url": "https://en.wiktionary.org/wiki/zunehmen",
+   "fonte": "Wiktionary (en): zunehmen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈtsuːneːmən]"
+     ],
+     "trecho": "IPA(key): [ˈtsuːneːmən]"
+    }
+   ],
+   "etimologia": [
+    "zu- +‎ nehmen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "zunehmen (class 4 strong, third-person singular present nimmt zu, past tense nahm zu, past participle zugenommen, past subjunctive nähme zu, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to increase",
+      "to gain weight"
+     ],
+     "exemplos": [],
+     "verbo": {
+      "third-person singular present": [
+       "nimmt zu"
+      ],
+      "past tense": [
+       "nahm zu"
+      ],
+      "past participle": [
+       "zugenommen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 4 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of zunehmen (class 4 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "zunehmen"
+       ],
+       "pres|part": [
+        "zunehmend"
+       ],
+       "past|part": [
+        "zugenommen"
+       ],
+       "zu": [
+        "zuzunehmen"
+       ],
+       "1|s|pres": [
+        "ich nehme zu"
+       ],
+       "1|p|pres": [
+        "wir nehmen zu"
+       ],
+       "1|s|sub:I": [
+        "ich nehme zu"
+       ],
+       "1|p|sub:I": [
+        "wir nehmen zu"
+       ],
+       "2|s|pres": [
+        "du nimmst zu"
+       ],
+       "2|p|pres": [
+        "ihr nehmt zu"
+       ],
+       "2|s|sub:I": [
+        "du nehmest zu"
+       ],
+       "2|p|sub:I": [
+        "ihr nehmet zu"
+       ],
+       "3|s|pres": [
+        "er nimmt zu"
+       ],
+       "3|p|pres": [
+        "sie nehmen zu"
+       ],
+       "3|s|sub:I": [
+        "er nehme zu"
+       ],
+       "3|p|sub:I": [
+        "sie nehmen zu"
+       ],
+       "1|s|pret": [
+        "ich nahm zu"
+       ],
+       "1|p|pret": [
+        "wir nahmen zu"
+       ],
+       "1|s|sub:II": [
+        "ich nähme zu"
+       ],
+       "1|p|sub:II": [
+        "wir nähmen zu"
+       ],
+       "2|s|pret": [
+        "du nahmst zu"
+       ],
+       "2|p|pret": [
+        "ihr nahmt zu"
+       ],
+       "2|s|sub:II": [
+        "du nähmest zu",
+        "du nähmst zu"
+       ],
+       "2|p|sub:II": [
+        "ihr nähmet zu",
+        "ihr nähmt zu"
+       ],
+       "3|s|pret": [
+        "er nahm zu"
+       ],
+       "3|p|pret": [
+        "sie nahmen zu"
+       ],
+       "3|s|sub:II": [
+        "er nähme zu"
+       ],
+       "3|p|sub:II": [
+        "sie nähmen zu"
+       ],
+       "s|imp": [
+        "nimm zu (du)"
+       ],
+       "p|imp": [
+        "nehmt zu (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "This form and alternative in würde both found."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich zunehme"
+       ],
+       "1|p|dep|pres": [
+        "dass wir zunehmen"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich zunehme"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir zunehmen"
+       ],
+       "2|s|dep|pres": [
+        "dass du zunimmst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr zunehmt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du zunehmest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr zunehmet"
+       ],
+       "3|s|dep|pres": [
+        "dass er zunimmt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie zunehmen"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er zunehme"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie zunehmen"
+       ],
+       "1|s|dep|pret": [
+        "dass ich zunahm"
+       ],
+       "1|p|dep|pret": [
+        "dass wir zunahmen"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich zunähme"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir zunähmen"
+       ],
+       "2|s|dep|pret": [
+        "dass du zunahmst"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr zunahmt"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du zunähmest",
+        "dass du zunähmst"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr zunähmet",
+        "dass ihr zunähmt"
+       ],
+       "3|s|dep|pret": [
+        "dass er zunahm"
+       ],
+       "3|p|dep|pret": [
+        "dass sie zunahmen"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er zunähme"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie zunähmen"
+       ]
+      }
+     }
+    }
+   ]
+  },
   "zurückkommen": {
    "url": "https://en.wiktionary.org/wiki/zurückkommen",
    "fonte": "Wiktionary (en): zurückkommen",
@@ -76985,6 +79452,34 @@
        "The storm had raged all through the night."
       ]
      ]
+    }
+   ]
+  },
+  "übermorgen": {
+   "url": "https://en.wiktionary.org/wiki/übermorgen",
+   "fonte": "Wiktionary (en): übermorgen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈyːbɐˌmɔʁɡn̩/"
+     ],
+     "trecho": "IPA(key): /ˈyːbɐˌmɔʁɡn̩/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German übermorgen, from Old High German ubar morgan, ubar morgana; equivalent to über- (“over, above”) +‎ morgen (“tomorrow”). Compare Dutch overmorgen, Yiddish איבערמאָרגן (ibermorgn)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "übermorgen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "overmorrow, the day after tomorrow"
+     ],
+     "exemplos": []
     }
    ]
   },

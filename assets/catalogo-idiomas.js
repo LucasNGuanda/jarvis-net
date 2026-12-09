@@ -24,7 +24,7 @@ window.CATALOGO.push(
     ["DG09","Presente e verbos irregulares",[],true],
     ["DG10","Verbos separáveis e inseparáveis",[],true],
     ["DG11","Perfekt e Präteritum",[],true],
-    ["DG12","Futuro e Konjunktiv II",[]],
+    ["DG12","Futuro e Konjunktiv II",[],true],
     ["DG13","Verbos modais",[]],
     ["DG14","Preposições com acusativo, dativo e as de dois casos",[]],
     ["DG15","Verbos reflexivos e verbos com preposição fixa",[]],

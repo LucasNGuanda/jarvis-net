@@ -1180,6 +1180,7 @@ def faz_verbo(w, en, pt, tipo=None):
     x["sep"] = any(" " in f for l in x["pres"] for f in l)
     if x["sep"] and not all(len(f.split(" ")) == 2 and w == f.split(" ")[1] + w[len(f.split(" ")[1]):] and w.startswith(f.split(" ")[1]) for l in x["pres"] for f in l): erros.append("verbo separável %s: a partícula das formas não é o começo do infinitivo" % w)
     x["nota2"] = c["notas"].get("1", "")
+    x["k2en"] = next((v_ for v_ in c["notas"].values() if "würde" in v_), "")   # DG12: a nota da tabela sobre o Konjunktiv II (nem sempre é a nota 1)
     # DG10: o infinitivo com zu, as formas de fim de oração (tabela "Subordinate-clause forms") e o prefixo
     x["zu"] = [f for f in c["formas"].get("zu", [])]
     ets = [(m.group(1), m.group(2)) for et in p.get("etimologia", []) for m in re.finditer(r"(?<![A-Za-zäöüß])([a-zäöüß]+)-? (?:\([^)]*\) )?\+\u200e ([a-zäöüß]+)", et) if m.group(1) + m.group(2) == w]
@@ -1661,12 +1662,131 @@ conf.append(("passado: %d frases das fontes com a marca conferida" % len(FRT), l
 PASS = {"kaufsing": KAUFSING, "modais": MODAIS, "modPes": MOD_PES, "eLista": E_LISTA, "seinQuando": SEIN_Q, "habenQuando": HABEN_Q, "partFracos": PART_FR, "partFortes": PART_FO, "tres": TRES, "exModal": EX_MODAL, "frases": FRT,
         "cruz": {"kaufsing": ks_tot, "modais": md_tot, "tres": tr_tot, "part": pf_tot}}
 
+# ---- futuro e Konjunktiv II (DG12): Wikipedia "German conjugation", "German verbs", "Subjunctive mood" e as tabelas dos verbetes ----
+V4_PT = [["gewinnen", "win", "ganhar, vencer"], ["zunehmen", "increase", "aumentar"], ["hoffen", "hope", "ter esperança, esperar"], ["wünschen", "wish", "desejar"]]
+VERB4 = {}
+for w, en, pt in V4_PT:
+    x = faz_verbo(w, en, pt)
+    if x: VERB4[w] = x
+TV4 = dict(TV3); TV4.update(VERB4)
+FW = D["futuro"]
+for k_, ls_ in FW["linhas"].items(): CW["paginas"][k_] = CW["paginas"].get(k_, []) + ls_
+# a nota que a tabela de cada verbete escreve ao lado do Konjunktiv II
+NOTA2_PT = {"Rare except in very formal contexts; alternative in würde normally preferred.": ["raro", "rara fora de contextos muito formais; normalmente se prefere a alternativa com würde"],
+            "This form and alternative in würde both found.": ["ambos", "esta forma e a alternativa com würde são as duas encontradas"],
+            "Preferred; avoid the alternative in würde.": ["pref", "preferida; evitar a alternativa com würde"]}
+sem_nota = [w for w, x in TV4.items() if x.get("k2en", "") not in NOTA2_PT]
+conf.append(("futuro: todo verbo do banco tem, na tabela do verbete, uma das três notas sobre o Konjunktiv II (sem nota: %s)" % sem_nota, not sem_nota))
+# tabelas-modelo da Wikipedia × dicionário: Futur I = presente de werden + infinitivo; Konditional = Konjunktiv II de werden + infinitivo
+WD = TV4["werden"]; FMOD = {}; fm_tot = 0; fm_dif = []
+for w, v in FW["modelos"].items():
+    FMOD[w] = {"fut": v["fut"]["celulas"], "cond": v["cond"]["celulas"]}
+    for nome, tempo in (("fut", "pres"), ("cond", "sub2")):
+        for pes, cel_ in enumerate(v[nome]["celulas"]):
+            fm_tot += 1
+            if cel_ != WD[tempo][pes][0] + " " + w: fm_dif.append([w, nome, pes, cel_])
+conf.append(("futuro: Futur I e Konditional dos 11 modelos da Wikipedia = werden do dicionário + infinitivo (%d casas; diferenças: %s)" % (fm_tot, fm_dif), fm_tot == 132 and not fm_dif))
+# as quatro formas que a página lista, com o exemplo conferido nas tabelas de gehen e de sein
+FLISTA = []
+for it in FW["lista"]:
+    m = re.match(r'^(Konjunktiv \w+)(?: \(or (\w+)\))?, which is a Konjunktiv (I|II)(?: too)?, e\.g\. "([^"]+)"$', it["valor"])
+    if not m: erros.append("futuro: linha da lista do Konjunktiv fora do formato: " + it["valor"]); continue
+    ex = m.group(4).split(" "); num = m.group(3); tempo = "sub1" if num == "I" else "sub2"
+    bate = (len(ex) == 2 and ex[1] in TV4["gehen"][tempo][2]) or (len(ex) == 3 and ex[1] in TV4["sein"][tempo][2] and ex[2] in TV4["gehen"]["part2"])
+    if not bate: erros.append("futuro: exemplo da lista do Konjunktiv não bate com o dicionário: " + it["valor"])
+    FLISTA.append({"nome": m.group(1), "outro": m.group(2) or "", "num": num, "ex": m.group(4), "composto": len(ex) == 3})
+conf.append(("futuro: as quatro formas do Konjunktiv listadas pela Wikipedia, com os exemplos de gehen conferidos (%d)" % len(FLISTA), len(FLISTA) == 4 and [x["num"] for x in FLISTA] == ["I", "II", "I", "II"]))
+# formas citadas nas frases de regra × dicionário
+cit = [("sein", 0, "wäre", "fk_umlaut"), ("bringen", 0, "brächte", "fk_umlaut"), ("helfen", 0, "hülfe", "fk_hulfe"), ("finden", 0, "fände", "fk_finden"), ("tun", 0, "täte", "fk_finden"), ("sein", 0, "wäre", "fk_k2_uso"), ("haben", 0, "hätte", "fk_k2_uso"), ("kommen", 0, "käme", "fk_k2_uso")]
+cit_dif = [c for c in cit if c[2] not in NOTAS[c[3]] or c[2] not in TV4[c[0]]["sub2"][c[1]]]
+conf.append(("futuro: as formas de Konjunktiv II citadas nas frases de regra (wäre, brächte, hülfe, fände, täte, hätte, käme) estão nas tabelas do dicionário (fora: %s)" % cit_dif, not cit_dif))
+conf.append(("futuro: würde é o Konjunktiv II de werden no dicionário, e a frase da fonte diz isso", "würde" in WD["sub2"][0] and "Würde is the KII form of werden" in NOTAS["fk_wurde_de"]))
+# frases das fontes: [frase, fonte, verbo, tipo, pessoa, tradução do site]
+#   "fut" (presente de werden + infinitivo no fim) · "fut2" (presente de werden + particípio + haben/sein no fim) · "wurde" (würde + infinitivo no fim)
+#   "k2" (o Konjunktiv II do próprio verbo) · "pres" (presente com sentido de futuro) · "torna" (werden = tornar-se) · "passiva" (werden + particípio no fim)
+FRF_PT = [
+ ["Ich werde das Buch lesen.", "wp:German_conjugation", "lesen", "fut", 0, "Eu vou ler o livro."],
+ ["Ich werde das Auto kaufen.", "wp:German_verbs", "kaufen", "fut", 0, "Eu vou comprar o carro."],
+ ["Er wird das Buch nehmen", "wp:German_conjugation", "nehmen", "fut", 2, "Ele vai pegar o livro."],
+ ["Es wird schnell zunehmen", "wp:German_conjugation", "zunehmen", "fut", 2, "Vai aumentar depressa."],
+ ["Wir werden morgen abfahren.", "wt:abfahren", "abfahren", "fut", 3, "Nós vamos partir amanhã."],
+ ["Dir wird es hier gefallen.", "wt:gefallen", "gefallen", "fut", 2, "Você vai gostar daqui."],
+ ["Ich werde eine Nacht darüber schlafen.", "wt:schlafen", "schlafen", "fut", 0, "Vou dormir uma noite antes de decidir."],
+ ["Ich fürchte, du wirst in den Knast wandern.", "wt:wandern", "wandern", "fut", 1, "Receio que você vá parar na cadeia."],
+ ["Wegen des schlechten Wetters werden wir zu Hause bleiben.", "wt:wegen", "bleiben", "fut", 3, "Por causa do tempo ruim, vamos ficar em casa."],
+ ["Ich werde nach Hause gehen.", "wt:werden", "gehen", "fut", 0, "Eu vou para casa."],
+ ["Laut Wetterbericht wird es morgen Sonne geben.", "wt:Sonne", "geben", "fut", 2, "Segundo a previsão do tempo, amanhã vai fazer sol."],
+ ["Wenn unsere Mannschaft so weiterspielt, werden wir bestimmt gewinnen!", "wt:Mannschaft", "gewinnen", "fut", 3, "Se o nosso time continuar jogando assim, com certeza vamos ganhar!"],
+ ["Wir werden uns langsam auf den Weg machen.", "wt:langsam", "machen", "fut", 3, "Vamos começar a nos pôr a caminho."],
+ ["Ich werde das Auto gekauft haben.", "wp:German_verbs", "kaufen", "fut2", 0, "Eu terei comprado o carro."],
+ ["Er wird einen Unfall gehabt haben.", "wp:German_verbs", "haben", "fut2", 2, "Ele deve ter sofrido um acidente."],
+ ["In zehn Jahren bin ich alt.", "wp:German_verbs", "sein", "pres", 0, "Daqui a dez anos eu vou estar velho."],
+ ["Morgen kaufe ich Lebensmittel.", "wp:German_conjugation", "kaufen", "pres", 0, "Amanhã eu compro mantimentos."],
+ ["Bald ist der Urlaub vorbei.", "wt:bald", "sein", "pres", 2, "Logo as férias acabam."],
+ ["Es wird heißer.", "wt:werden", "werden", "torna", 2, "Está ficando mais quente."],
+ ["Im Winter wird es früher dunkel.", "wt:dunkel", "werden", "torna", 2, "No inverno escurece mais cedo."],
+ ["Draußen wird es langsam heißer.", "wt:langsam", "werden", "torna", 2, "Lá fora está esquentando aos poucos."],
+ ["Das Buch wird gerade gelesen.", "wt:werden", "lesen", "passiva", 2, "O livro está sendo lido agora."],
+ ["Das Hotel wird von der Firma bezahlt.", "wt:von", "bezahlen", "passiva", 2, "O hotel é pago pela empresa."],
+ ["Der Müll wird zweimal pro Woche abgefahren.", "wt:abfahren", "abfahren", "passiva", 2, "O lixo é recolhido duas vezes por semana."],
+ ["Er wird als der nächste Superstar gehandelt.", "wt:handeln", "handeln", "passiva", 2, "Ele é cotado como o próximo superastro."],
+ ["Ich würde sie lieben.", "wp:German_conjugation", "lieben", "wurde", 0, "Eu a amaria."],
+ ["An deiner Stelle würde ich ihm nicht helfen", "wp:Subjunctive_mood", "helfen", "wurde", 0, "No seu lugar, eu não o ajudaria."],
+ ["Ich würde gerne tanzen.", "wt:werden", "tanzen", "wurde", 0, "Eu gostaria de dançar."],
+ ["Alles Geld der Welt würde ich für dich geben.", "wt:alles", "geben", "wurde", 0, "Eu daria todo o dinheiro do mundo por você."],
+ ["Das wäre bestimmt eine Möglichkeit.", "wt:Möglichkeit", "sein", "k2", 2, "Isso seria, com certeza, uma possibilidade."],
+ ["Es wäre fantastisch", "wp:German_conjugation", "sein", "k2", 2, "Seria fantástico."],
+ ["Wenn ich reich wäre", "wp:German_conjugation", "sein", "k2", 0, "Se eu fosse rico…"],
+ ["Wenn ich mehr Geld hätte", "wp:German_conjugation", "haben", "k2", 0, "Se eu tivesse mais dinheiro…"],
+ ["Der Zug dürfte in ein paar Minuten ankommen.", "wt:dürfen", "dürfen", "k2", 2, "O trem deve chegar em alguns minutos."],
+ ["Ich möchte Käse.", "wt:mögen", "mögen", "k2", 0, "Eu queria queijo."],
+ ["Ich möchte keinen Käse.", "wt:mögen", "mögen", "k2", 0, "Eu não quero queijo."],
+ ["Ich möchte bitte bezahlen.", "wt:bezahlen", "mögen", "k2", 0, "Eu gostaria de pagar, por favor."],
+ ["Ich sollte das nicht tun.", "wt:sollen", "sollen", "k2", 0, "Eu não deveria fazer isso."],
+ ["Man müsste eine Kraft einstellen, um diese ganzen Akten zu sortieren.", "wt:Kraft", "müssen", "k2", 2, "Seria preciso contratar alguém para organizar todos estes arquivos."],
+ ["Könnten Sie vielleicht das Fenster aufmachen?", "wt:vielleicht", "können", "k2", 5, "O senhor poderia, talvez, abrir a janela?"],
+ ["Ich möchte mein Auto verkaufen, willst du es kaufen?", "wt:verkaufen", "mögen", "k2", 0, "Eu queria vender o meu carro; você quer comprar?"],
+ ["Das ist eine Redewendung, also sollte man sie nicht wörtlich nehmen.", "wt:nehmen", "sollen", "k2", 2, "É uma expressão idiomática; então não se deve tomá-la ao pé da letra."],
+ ["Ich hätte das machen können.", "wt:können", "haben", "k2", 0, "Eu poderia ter feito isso."],
+]
+INFS4 = set(TV4); PARTS4 = {p for x in TV4.values() for p in x["part2"]}
+FRF = []
+for frase, fonte, inf, tipo, pes, pt in FRF_PT:
+    achou, url, en = na_fonte(frase, fonte)
+    if not achou: erros.append("frase de futuro/Konjunktiv II que não está na fonte %s: %s" % (fonte, frase)); continue
+    x = TV4.get(inf)
+    if not x: erros.append("frase '%s': verbo fora do banco: %s" % (frase, inf)); continue
+    nucleo = re.sub(r"[.!?]+$", "", frase); ult = nucleo.split(" ")[-1]; iu = len(nucleo) - len(ult); ps = None; extra = {}
+    if tipo in ("fut", "wurde"):
+        t_, i = tok_pos(frase, WD["pres" if tipo == "fut" else "sub2"][pes])
+        if t_ and ult == inf: ps = [{"t": t_, "i": i, "k": "aux"}, {"t": ult, "i": iu, "k": "inf"}]
+    elif tipo == "fut2":
+        t_, i = tok_pos(frase, WD["pres"][pes]); part = next((f for f in x["part2"] if nucleo.endswith(f + " " + ult)), None)
+        if t_ and part and ult in x["aux"]: ps = [{"t": t_, "i": i, "k": "aux"}, {"t": part, "i": iu - len(part) - 1, "k": "part"}, {"t": ult, "i": iu, "k": "inf"}]; extra["aux"] = ult
+    elif tipo == "passiva":
+        t_, i = tok_pos(frase, WD["pres"][pes])
+        if t_ and ult in x["part2"] and ult not in INFS4: ps = [{"t": t_, "i": i, "k": "aux"}, {"t": ult, "i": iu, "k": "part"}]
+    elif tipo == "torna":
+        t_, i = tok_pos(frase, WD["pres"][pes])
+        if t_ and inf == "werden" and ult not in INFS4 and ult not in PARTS4: ps = [{"t": t_, "i": i, "k": "torna"}]
+    elif tipo == "k2":
+        t_, i = tok_pos(frase, x["sub2"][pes])
+        if t_: ps = [{"t": t_, "i": i, "k": "k2"}]; extra["igualPret"] = baixo(t_) in x["pret"][pes]
+    elif tipo == "pres":
+        t_, i = tok_pos(frase, x["pres"][pes])
+        if t_: ps = [{"t": t_, "i": i, "k": "pres"}]
+    if not ps: erros.append("frase '%s': a marca '%s' de %s (pessoa %s) não bate com as tabelas do dicionário" % (frase, tipo, inf, pes)); continue
+    FRF.append({"f": frase, "fonte": ("Wikipedia (en): " if fonte[:2] == "wp" else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "pt": pt, "v": inf, "tipo": tipo, "pes": pes, "p": ps, **extra, **({"en": en} if en else {})})
+conf.append(("futuro: %d frases das fontes com a marca conferida" % len(FRF), len(FRF) == len(FRF_PT)))
+FUT = {"modelos": FMOD, "lista": FLISTA, "nota2": {v[0]: {"en": k, "pt": v[1]} for k, v in NOTA2_PT.items()}, "frases": FRF, "cruz": {"modelos": fm_tot}}
+for x in TV4.values(): x["k2nota"] = NOTA2_PT.get(x.get("k2en", ""), [""])[0]
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

@@ -669,6 +669,61 @@ if len(pa_tres) != 3: erros.append("passado: os três verbos de exemplo (beten, 
 if len(pa_linhas) < 6: erros.append("passado: linhas de exemplo não achadas (%d)" % len(pa_linhas))
 passado = {"kaufsing": pa_kaufsing, "modais": pa_modais, "e_lista": pa_e_lista, "sein_quando": pa_sein_quando, "haben_quando": pa_haben_quando, "part_fracos": pa_part_fracos, "part_fortes": pa_part_fortes, "tres": pa_tres, "linhas": pa_linhas}
 
+# ================= futuro e Konjunktiv II (Wikipedia: German conjugation, German verbs, Subjunctive mood) — DG12 =================
+ksj_tudo = pagina("Konjunktiv"); U_KSJ = WP + "Subjunctive_mood"
+_k0 = next((i for i, l in enumerate(ksj_tudo) if l.strip() == "== German =="), None); _k1 = next((i for i, l in enumerate(ksj_tudo) if l.strip() == "== Dutch =="), None)
+if _k0 is None or _k1 is None or _k1 < _k0: erros.append("futuro: seção German da página Subjunctive mood não achada"); ksj = []
+else: ksj = ksj_tudo[_k0 + 1:_k1]
+for ch, lin, url, com, fim in [
+    ("fk_futuro", gcj, U_GCJ, "The future tense (I will read the book or I'm going to read the book) is formed from", "the infinitive of the relevant verb."),
+    ("fk_will", gcj, U_GCJ, "A classic but easily avoided mistake made by English-speakers learning German is to use", "I want to."),
+    ("fk_cond", gcj, U_GCJ, "The conditional (I would do it) can be formed from würden (would)", "at the end of the clause."),
+    ("fk_cond_mais", gcj, U_GCJ, "Additional forms of the conditional (known as Konjunktiv I & II", "is used with an infinitive."),
+    ("fk_coloquial", gcj, U_GCJ, "A colloquial method to express future actions is to use present tense", "in the future:"),
+    ("fk_sep_inf", gcj, U_GCJ, "The infinitive keeps the prefix where it is used, for example in the conditional and future tenses.", None),
+    ("fk_passiva", gcj, U_GCJ, "The passive (It is done) may be formed for any tense.", "(to become)."),
+    ("fk_vogal_k2", gcj, U_GCJ, "Certain verbs change their stem vowels for the preterite indicative and subjunctive.", "unique for each verb."),
+    ("fk_inf_fut", gvb, U_GVB, "The future infinitive is more theoretical", "'to become'."),
+    ("fk_futur1", gvb, U_GVB, "Future (Futur I)", "also correct in writing."),
+    ("fk_futur2", gvb, U_GVB, "Future perfect (Futur II)", "have had an accident.\")"),
+    ("fk_k2_uso", gvb, U_GVB, "The subjunctive of the present is almost never used in colloquial German", "(English: I would)."),
+    ("fk_presente", gvb, U_GVB, "The Present tense is mainly used for simple present, present progressive, as well as for future.", None),
+    ("fk_cond_nome", ksj, U_KSJ, "If the Konjunktiv II of the Futur I", "can be dropped."),
+    ("fk_k2_cond", ksj, U_KSJ, "The KII, or past subjunctive, is used to form the conditional.", None),
+    ("fk_k2_wurde", ksj, U_KSJ, "Every German verb has a past subjunctive conjugation, but in spoken German", "with an infinitive."),
+    ("fk_wurde_de", ksj, U_KSJ, "Würde is the KII form of werden", "'to do')."),
+    ("fk_hulfe", ksj, U_KSJ, "In the example, the Konjunktiv II form of helfen (hülfe) is very unusual.", None),
+    ("fk_hatte_ware", ksj, U_KSJ, "However, using würde instead of hätte and wäre can be perceived", "(in the past subjunctive)."),
+    ("fk_principal", ksj, U_KSJ, "There is a tendency to use the forms in würde rather in main clauses", "can still be heard."),
+    ("fk_finden", ksj, U_KSJ, "Some verbs exist where either construction can be used", "(täte)."),
+    ("fk_formal", ksj, U_KSJ, "Many dictionaries consider the past subjunctive declension of such verbs the only proper expression in formal written German.", None),
+    ("fk_forma", ksj, U_KSJ, "The past subjunctive is declined from the stem of the preterite", "as appropriate."),
+    ("fk_umlaut", ksj, U_KSJ, "In most cases, an umlaut is appended to the stem vowel if possible", "ich brächte."),
+    ("fk_k1_fins", ksj, U_KSJ, "It is formed by adding -e, -est, -e, -en, -et, -en to the stem of the infinitive.", None),
+]: nota(ch, lin, url, com, fim)
+# as quatro formas que a página lista ("Konjunktiv Präsens, which is a Konjunktiv I, e.g. "er gehe"")
+fk_lista = [{"valor": l, "trecho": l[:600], "url": U_KSJ} for l in ksj if l.startswith("Konjunktiv ") and "which is a Konjunktiv" in l]
+if len(fk_lista) != 4: erros.append("futuro: lista das quatro formas do Konjunktiv não achada (%d)" % len(fk_lista))
+# tabelas-modelo da German conjugation: a linha "Futur I" do indicativo e a linha "Präsens" do "Konditional" de cada verbo-modelo
+fk_modelos = {}; _atual = None; _cond = False
+for l in gcj:
+    if not l.startswith("|"): continue
+    c = [x.strip() for x in l.strip().strip("|").split("|")]
+    if c[0] == "Infinitiv Futur I" and len(c) >= 2 and c[1].endswith(" werden"): _atual = c[1][:-7]; fk_modelos[_atual] = {}; _cond = False; continue
+    if _atual is None: continue
+    if c[0] == "Futur I" and "fut" not in fk_modelos[_atual] and len(c) == 7: fk_modelos[_atual]["fut"] = {"celulas": c[1:], "trecho": l[:600], "url": U_GCJ}
+    elif c[0] == "Konditional": _cond = True; fk_modelos[_atual]["bloco"] = {"valor": c[0], "trecho": l[:200], "url": U_GCJ}
+    elif c[0] == "Präsens" and _cond and len(c) == 7: fk_modelos[_atual]["cond"] = {"celulas": c[1:], "trecho": l[:600], "url": U_GCJ}; _cond = False
+    elif c[0] in ("Konjunktiv", "Indikativ", "Imperativ"): _cond = False
+if sorted(fk_modelos) != sorted(vb_modelos) or any("fut" not in v or "cond" not in v for v in fk_modelos.values()): erros.append("futuro: linhas Futur I e Konditional dos modelos não achadas: %s" % {k: sorted(v) for k, v in fk_modelos.items()})
+# linhas com as frases de exemplo (para a conferência das frases do tema)
+_marc = ["Ich werde das Buch lesen.", "Ich würde sie lieben.", "Wenn ich reich wäre", "Wenn ich mehr Geld hätte", "Es wäre fantastisch", "Morgen kaufe ich Lebensmittel.", "Er wird das Buch nehmen", "Es wird schnell zunehmen", "Der Rasen wird gemäht", "Der Rasen würde gemäht werden."]
+fk_linhas = {"German_conjugation": [l for l in gcj if any(m in l for m in _marc)], "German_verbs": [l for l in gvb if "In zehn Jahren bin ich alt." in l or "Ich werde das Auto" in l or "Er wird einen Unfall gehabt haben." in l or "nach Italien fahren werden" in l],
+             "Subjunctive_mood": [l for l in ksj if l.strip() and not l.startswith("==")]}
+for k, n_ in (("German_conjugation", 8), ("German_verbs", 4), ("Subjunctive_mood", 12)):
+    if len(fk_linhas[k]) < n_: erros.append("futuro: linhas de exemplo de %s não achadas (%d)" % (k, len(fk_linhas[k])))
+futuro = {"lista": fk_lista, "modelos": fk_modelos, "linhas": fk_linhas}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -823,7 +878,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))
