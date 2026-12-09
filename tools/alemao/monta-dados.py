@@ -758,6 +758,29 @@ for ch, lin, url, com, fim in [
     ("pr_duas", ac, U_AC, "The latter prepositions take the accusative when motion or action is specified", "(being done in/on that space)."),
 ]: nota(ch, lin, url, com, fim)
 
+# ================= DG15: verbos reflexivos (Wikipedia: German verbs, Reflexive pronoun, Reflexive verb) =================
+gv15 = pagina("German_verbs"); rp15 = pagina("Reflexive_pronoun"); rv15 = pagina("Reflexive_verb")
+for ch, lin, url, com, fim in [
+    ("rf_req", gv15, WP + "German_verbs", "Some verbs require the use of a reflexive pronoun.", "These verbs are known as reflexive verbs."),
+    ("rf_caso", rp15, WP + "Reflexive_pronoun", "In German, the reflexive case is not distinguishable from the accusative and dative cases", "except in the third person reflexive."),
+    ("rf_dat", rp15, WP + "Reflexive_pronoun", "Because the accusative and dative cases are different,", "(I hurt myself.)"),
+    ("rf_t_prop", rv15, WP + "Reflexive_verb", 'The "true" (literal) reflexive denotes that the agent is simultaneously the patient.', "non-reflexive meaning as well."),
+    ("rf_t_rec", rv15, WP + "Reflexive_verb", '"Reciprocal" reflexive denotes that the agents perform the mutual actions among themselves', None),
+    ("rf_t_auto", rv15, WP + "Reflexive_verb", '"Autocausative" reflexive denotes that', "as a patient\":"),
+    ("rf_t_anti", rv15, WP + "Reflexive_verb", '"Anticausative" reflexive denotes that', "is unclear or nonexistent."),
+    ("rf_t_imp", rv15, WP + "Reflexive_verb", '"Intransitive" forms (also known as', "to intransitive verbs."),
+    ("rf_t_iner", rv15, WP + "Reflexive_verb", '"Inherent" or "pronominal" (inherently or essentially) reflexive verbs lack', "synchronically derived."),
+]: nota(ch, lin, url, com, fim)
+# as linhas do alemão nas tabelas de exemplos de cada tipo (a linha do inglês da mesma tabela vem junto)
+reflexivos = {"tipos": []}
+sec15 = None; en15 = None
+for l in rv15:
+    if l.startswith("== "): sec15 = l.strip("= ").strip(); en15 = None; continue
+    c = cel(l)
+    if c and c[0] == "English": en15 = c[1:]
+    if c and c[0] == "German" and sec15: reflexivos["tipos"].append({"secao": sec15, "de": [x for x in c[1:] if x], "en": en15, "trecho": l, "url": WP + "Reflexive_verb", "fonte": "Wikipedia (en): Reflexive verb, seção '%s'" % sec15})
+if len(reflexivos["tipos"]) < 5: erros.append("DG15: esperava as linhas do alemão em 5 tabelas da página Reflexive verb, achei %d" % len(reflexivos["tipos"]))
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -781,7 +804,7 @@ def itens_ol(h):
             if prof >= 2 and not fecha and atual is not None and not pula: pula = ("ol", prof)
             elif fecha and pula and pula == ("ol", prof + 1): pula = 0
         elif tag == "li" and prof == 1 and not pula:
-            if not fecha: atual = [[], h[b:]]; itens.append(atual)
+            if not fecha: atual = [[], h[b:], b]; itens.append(atual)
             else: atual = None
         elif tag in ("ul", "dl") and atual is not None:
             if not fecha and not pula: pula = (tag, 0, [1])
@@ -794,10 +817,10 @@ def itens_ol(h):
             pula[2][0] += -1 if fecha else 1
             if pula[2][0] == 0: pula = 0
     sai = []
-    for partes, resto in itens:
-        d = limpa("".join(partes)); fim = resto.find("</ol>") if False else len(resto)
-        exs = []
-        sai.append([d, resto])
+    for k, (partes, resto, ini) in enumerate(itens):
+        d = limpa("".join(partes))
+        # o trecho do item vai até o começo do item seguinte de primeiro nível (serve para ligar cada exemplo à sua definição)
+        sai.append([d, h[ini:itens[k + 1][2]] if k + 1 < len(itens) else h[ini:pos]])
     # exemplos: procurados no trecho de cada item até o começo do item seguinte de primeiro nível
     return sai
 def exemplos(h):
@@ -874,6 +897,9 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
             if len(defs) > 30: break
         exs = exemplos(corpo[:corpo.find("</ol>", corpo.find("<ol")) + 5] if "<ol" in corpo else "")
         e = {"classe": m.group(2), "cabeca": cabeca[:400], "generos": generos, "genitivo": formas("genitive"), "plural": formas("plural"), "defs": defs[:24], "exemplos": [x for x in exs if len(x[0]) <= 90][:6]}
+        if m.group(2) in ("Verb", "Adverb"):
+            # exemplos presos à definição de onde vêm (DG15: reflexivos, preposição fixa, darauf e worauf)
+            e["defs_ex"] = [[d, [x for x in exemplos(r) if len(x[0]) <= 110][:8]] for d, r in its if d]
         if m.group(2) == "Verb":
             e["verbo"] = {k2: formas(k2) for k2 in ("third-person singular present", "past tense", "past participle", "auxiliary")}; e["classe_verbo"] = re.findall(r"\((class [^,)]*|weak|strong|irregular[^,)]*|preterite-present)", cabeca)[:2]
             d = tabela_conj(corpo)
@@ -912,7 +938,7 @@ casos["pron"] = pron_tab
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

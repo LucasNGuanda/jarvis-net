@@ -2117,12 +2117,294 @@ conf.append(("DG14: nas frases, nenhum complemento de preposição de dois casos
 PREPS = {"lista": PRLISTA, "ordem": PRORDEM, "contr": CONTR, "wos": WOS, "frases": FRR, "wiki": {"acc": PREP_ACC, "dat": [p for p, en in PREP_DAT], "duas": PREP_DUAS_A, "duasD": duasD, "gen": [p for p, en in PREP_GEN]}}
 
 
+# ================= DG15: verbos reflexivos e verbos com preposição fixa (Wiktionary: rótulos "reflexive" e marcas "[with auf (+ accusative)]"; Wikipedia: Reflexive verb, Reflexive pronoun) =================
+# verbos só deste tema: [infinitivo, palavra em inglês de uma definição, tradução]. Ficam FORA dos bancos anteriores (VERB5), para as medidas de DG09 a DG13 não mudarem.
+V5_PT = [["freuen", "glad", "alegrar"], ["interessieren", "interest", "interessar"], ["erinnern", "remind", "lembrar"], ["ärgern", "annoy", "irritar"], ["kümmern", "care", "cuidar; importar"],
+ ["bedanken", "thank", "agradecer"], ["beschäftigen", "busy", "ocupar"], ["entscheiden", "decide", "decidir"], ["beeilen", "hurry", "apressar-se"], ["fürchten", "afraid", "temer"], ["achten", "attention", "prestar atenção; respeitar"],
+ ["bestehen", "consist", "consistir; insistir; passar (em prova)"], ["teilnehmen", "participate", "participar"], ["sorgen", "worry", "cuidar; preocupar"], ["verlieben", "love", "apaixonar-se"], ["gewöhnen", "accustom", "acostumar"],
+ ["unterhalten", "converse", "conversar; entreter"], ["entschuldigen", "apologize", "desculpar"], ["konzentrieren", "concentrate", "concentrar"], ["irren", "err", "enganar-se; vagar"], ["schämen", "ashamed", "envergonhar-se"],
+ ["wundern", "surprised", "admirar, espantar"], ["erholen", "recover", "recuperar-se"], ["erkälten", "cold", "resfriar-se"], ["abhängen", "depend", "depender"], ["leiden", "suffer", "sofrer"], ["aufpassen", "attentive", "prestar atenção, tomar conta"],
+ ["kämmen", "hair", "pentear"], ["streiten", "argue", "brigar, discutir"], ["verabschieden", "goodbye", "despedir"], ["beschweren", "complain", "reclamar"], ["bemühen", "effort", "esforçar-se"], ["setzen", "sit", "sentar, pôr sentado"], ["anziehen", "attract", "atrair; vestir"]]
+VERB5 = {}
+for w, en, pt in V5_PT:
+    if w in TV4: erros.append("V5_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en, pt)
+    if x: VERB5[w] = x
+TV5 = dict(TV4); TV5.update(VERB5)
+# sentidos: [verbo, trecho da definição do verbete (tem de casar com uma só definição), tradução do site]. O gerador lê no rótulo da definição se o sentido é reflexivo
+# (e o caso, quando o rótulo diz "accusative reflexive" ou "dative reflexive") e, na marca "[with …]", a preposição e o caso.
+RV_PT = [
+ ["freuen", "to be glad, pleased, or happy about something", "ficar contente com"], ["freuen", "to look forward to", "esperar com alegria por"], ["freuen", "to be happy for someone", "ficar feliz por (alguém)"],
+ ["interessieren", "to be interested in", "interessar-se por"], ["warten", "to wait (for)", "esperar por"], ["erinnern", "to remember, to be reminded of", "lembrar-se de"], ["ärgern", "to be annoyed, to be angry", "irritar-se com"],
+ ["kümmern", "to take care, to look after", "cuidar de"], ["bedanken", "to thank, to express thanks", "agradecer a (alguém) por (algo)"], ["beschäftigen", "to keep oneself busy", "ocupar-se com"], ["entscheiden", "to opt, to decide", "decidir-se por"],
+ ["treffen", "to meet; to encounter", "encontrar-se com"], ["beeilen", "to hurry, to hasten", "apressar-se"], ["vorstellen", "to introduce oneself", "apresentar-se"], ["vorstellen", "to imagine, to envision", "imaginar"],
+ ["fürchten", "to be afraid", "ter medo de"], ["glauben", "to believe in", "acreditar em"], ["hoffen", "to hope [with auf", "ter esperança de, esperar por"], ["achten", "to keep an eye on", "ficar de olho em"], ["achten", "to care about, to pay attention to", "prestar atenção em"],
+ ["antworten", "to answer, to reply [with auf", "responder a"], ["bestehen", "to consist", "consistir em, ser feito de"], ["bestehen", "to insist", "insistir em"], ["teilnehmen", "to participate", "participar de"],
+ ["sorgen", "to take care of, to care for, to look after", "cuidar de"], ["sorgen", "to bring about, to ensure", "providenciar, causar"], ["sorgen", "to worry, to be worried", "preocupar-se com"], ["verlieben", "to fall in love [with in", "apaixonar-se por"],
+ ["gewöhnen", "to get used (to)", "acostumar-se a"], ["unterhalten", "to converse", "conversar com (alguém) sobre (algo)"], ["entschuldigen", "to apologize", "pedir desculpas a"], ["konzentrieren", "to concentrate, to focus", "concentrar-se em"],
+ ["irren", "to err, to be wrong", "enganar-se"], ["schämen", "to be ashamed", "ter vergonha de"], ["wundern", "to wonder, to consider something strange", "estranhar, admirar-se de"], ["erholen", "to relax, to recover", "recuperar-se de"],
+ ["erkälten", "to catch a cold", "resfriar-se"], ["abhängen", "to depend", "depender de"], ["leiden", "to suffer [with an", "sofrer de"], ["aufpassen", "to look after, to take care of", "tomar conta de"], ["kämmen", "to groom someone’s hair", "pentear(-se)"],
+ ["streiten", "to argue; to fight; to quarrel", "brigar com (alguém) por (algo)"], ["verabschieden", "to say goodbye (to); to take leave", "despedir-se de"], ["beschweren", "to complain", "reclamar de"], ["bemühen", "to make an effort", "esforçar-se"], ["bemühen", "to trouble oneself", "dar-se ao trabalho com"],
+ ["denken", "to think [with an", "pensar em"], ["denken", "not to forget; to remember", "lembrar de, não esquecer"], ["denken", "(transitive, dative reflexive) to imagine", "imaginar"], ["denken", "to think, to believe, to assume", "achar, supor"],
+ ["sprechen", "to speak, to talk, to give a speech", "falar sobre"], ["fragen", "to wonder (literally", "perguntar-se"], ["setzen", "(reflexive, of a person) to sit down", "sentar-se"], ["fühlen", "to feel (somehow", "sentir-se"],
+ ["handeln", "to be about; to deal with [with von", "tratar de (livro, filme)"], ["handeln", "to trade in; to deal; to sell", "negociar com, vender"], ["handeln", "to be a case of", "tratar-se de"], ["waschen", "to wash", "lavar(-se)"], ["anziehen", "to attract one another", "atrair-se (um ao outro)"],
+ ["hören", "to listen (to pay attention", "dar ouvidos a, obedecer"], ["stehen", "to represent, to stand for", "representar, significar"], ["halten", "to consider oneself", "achar-se, considerar-se"], ["halten", "to adhere to, to follow", "seguir, ater-se a"],
+ ["rechnen", "to count on, expect", "contar com"], ["anfangen", "to begin, to start [with mit", "começar com"], ["ankommen", "to depend [with auf", "depender de"], ["erzählen", "to talk [with von", "contar sobre"], ["passen", "to go with", "combinar com"],
+ ["spielen", "to play (engage in some activity", "brincar com, jogar com"], ["leben", "to live off, subsist", "viver de"], ["leben", "to cope with, to live with", "conviver com"], ["wünschen", "to wish for; to make a wish for", "desejar (para si)"],
+ ["schreiben", "to write to each other", "escrever-se (um ao outro)"], ["verstehen", "to understand oneself, to understand each other", "entender-se"], ["lesen", "to read (to give off a certain impression", "ler-se (o texto)"], ["schlafen", "to sleep on something", "pensar até o dia seguinte sobre"],
+ ["folgen", "to follow (as a consequence)", "seguir-se de, resultar de"], ["aufhören", "to stop; to quit; to cease", "parar com"], ["arbeiten", "to work (to do a specific task", "trabalhar em"], ["bleiben", "to stick, to stay [with bei", "manter-se em, ficar com"],
+ ["gehören", "to be proper", "ser apropriado, convir"], ["lassen", "can (followed by a passive infinitive", "poder ser (feito)"], ["finden", "to be found, can be found", "achar-se, aparecer"], ["nehmen", "to use (time, effort", "reservar para si (tempo)"],
+]
+def marcas15(df):
+    r = []
+    for m in re.finditer(r"\[with ([^\]]+)\]", df):
+        for m2 in re.finditer(r"(?<![A-Za-zäöüß])([a-zäöüß]+) \(\+ (accusative|dative|genitive)[^)]*\)(?: ‘([^’]*)’)?", m.group(1)):
+            p_, c_ = m2.group(1), dict(K3)[m2.group(2)]
+            if p_ in PRLISTA and not any(x["prep"] == p_ and x["caso"] == c_ for x in r): r.append({"prep": p_, "caso": c_, "glosa": m2.group(3) or ""})
+    return r
+SENT15 = []
+for v, trecho, pt in RV_PT:
+    if v not in TV5: erros.append("RV_PT: %s não está no banco de verbos" % v); continue
+    ach = [(df, exs) for e in D["palavras"][v]["entradas"] if e["classe"] == "Verb" for df, exs in e.get("defs_ex", []) if trecho in df]
+    if len(ach) != 1: erros.append("RV_PT: '%s' casa com %d definições de %s" % (trecho, len(ach), v)); continue
+    df, exs = ach[0]; rot = re.match(r"^\(([^)]*)\)", df); rot = rot.group(1) if rot else ""
+    refl = "reflexive" in rot
+    rc = "acc" if re.search(r"accusative reflexive|reflexive accusative", rot) else "dat" if re.search(r"dative reflexive|reflexive dative", rot) else None
+    so = refl and not re.search(r"\bor\b|often|sometimes|usually", rot)
+    ps = marcas15(df)
+    if not refl and not ps: erros.append("RV_PT: a definição de %s ('%s') não tem rótulo reflexivo nem preposição com caso" % (v, trecho)); continue
+    # o que os exemplos da própria definição mostram: mich/dich (acusativo) ou mir/dir (dativo)
+    # só vale o exemplo em que o pronome é da pessoa do sujeito: ich … mich/mir, du … dich/dir, ou imperativo (sem ich nem du) com dich/dir
+    def mostra15(frase):
+        t = [x.lower() for x in re.findall(r"[A-Za-zäöüß]+", frase)]
+        a = ("ich" in t and "mich" in t) or ("du" in t and "dich" in t) or ("ich" not in t and "du" not in t and "dich" in t)
+        d = ("ich" in t and "mir" in t) or ("du" in t and "dir" in t) or ("ich" not in t and "du" not in t and "dir" in t)
+        return "acc" if a and not d else "dat" if d and not a else None
+    vistos15 = [(x[0], mostra15(x[0])) for x in exs]
+    ea = any(c == "acc" for _, c in vistos15); ed = any(c == "dat" for _, c in vistos15)
+    alvo15 = "acc" if ea and not ed else "dat" if ed and not ea else None
+    prova = next((f for f, c in vistos15 if c == alvo15), None) if refl and alvo15 else None
+    SENT15.append({"v": v, "pt": pt, "en": df[:420], "exProva": prova, "rot": rot, "refl": refl, "soRefl": so, "reflCaso": rc, "exCaso": ("acc" if ea and not ed else "dat" if ed and not ea else None) if refl else None, "preps": ps,
+                   "exs": [x for x in exs if len(x[0]) <= 80][:3], "url": WT + v})
+conf.append(("DG15: onde o rótulo do dicionário diz o caso do reflexivo e os exemplos mostram mich/dich ou mir/dir, os dois concordam", all(s["reflCaso"] == s["exCaso"] for s in SENT15 if s["reflCaso"] and s["exCaso"])))
+conf.append(("DG15: o caso de cada preposição fixa é um dos que o verbete da preposição dá (DG14)", all(q["caso"] in PRLISTA[q["prep"]]["casos"] for s in SENT15 for q in s["preps"])))
+def sent15(v, trecho): return next((k for k, s in enumerate(SENT15) if s["v"] == v and trecho in s["en"]), None)
+
+# os tipos de reflexivo da Wikipedia (Reflexive verb), com os exemplos do alemão de cada tabela; as traduções são do site
+TIPO15_PT = {"Properly reflexive": ["prop", "reflexivo propriamente dito", "rf_t_prop", ["Peter se lava.", "Peter lava o gato."]], "Reciprocal": ["rec", "recíproco", "rf_t_rec", ["Maria e Peter se beijam (beijam um ao outro).", "Maria beija Peter."]],
+             "Autocausative": ["auto", "autocausativo", "rf_t_auto", ["Peter se aborreceu."]], "Anticausative": ["anti", "anticausativo", "rf_t_anti", ["A porta se abriu."]], "Intransitive or impersonal": ["imp", "impessoal", "rf_t_imp", ["Trabalha-se bem aqui.", "Diz-se que..."]]}
+TIPOS15 = []
+for t in D["reflexivos"]["tipos"]:
+    if t["secao"] not in TIPO15_PT: erros.append("DG15: tipo de reflexivo sem tradução: " + t["secao"]); continue
+    idt, nome, nt, pts = TIPO15_PT[t["secao"]]
+    if len(pts) != len(t["de"]): erros.append("DG15: tipo %s: %d exemplos na fonte e %d traduções" % (t["secao"], len(t["de"]), len(pts))); continue
+    TIPOS15.append({"id": idt, "nome": nome, "secao": t["secao"], "nota": nt, "de": t["de"], "en": t["en"], "pt": pts, "url": t["url"]})
+conf.append(("DG15: cinco tipos de reflexivo com exemplo em alemão na fonte", len(TIPOS15) == 5 and all(x["nota"] in NOTAS for x in TIPOS15)))
+conf.append(("DG15: wäscht, ärgerte, öffnete e arbeitet (exemplos da Wikipedia) são formas dos verbos no dicionário", "wäscht" in TV5["waschen"]["pres"][2] and "ärgerte" in TV5["ärgern"]["pret"][2] and "öffnete" in TV5["öffnen"]["pret"][2] and "arbeitet" in TV5["arbeiten"]["pres"][2]))
+
+# darauf, worauf e os outros: [palavra, preposição, trecho de uma definição do verbete, tradução do site]
+DA_PT = [["darauf", "auf", "on it", "em cima disso; nisso"], ["worauf", "auf", "on which", "em quê? sobre o quê?"], ["daran", "an", "on it, on that", "nisso, junto disso"], ["woran", "an", "on what, at what", "em quê?"],
+ ["damit", "mit", "pronominal adverb of mit", "com isso"], ["womit", "mit", "with what", "com quê?"], ["dafür", "für", "for that, for it", "para isso, por isso"], ["wofür", "für", "for what", "para quê? por quê?"],
+ ["davon", "von", "from it, from that", "disso"], ["wovon", "von", "about what", "de quê?"], ["dazu", "zu", "to it, to that", "a isso, para isso"], ["wozu", "zu", "to what, for what", "para quê?"],
+ ["darüber", "über", "about it/this/that", "sobre isso"], ["worüber", "über", "corresponding to über was", "sobre o quê?"], ["danach", "nach", "after it, after that", "depois disso; atrás disso"], ["wonach", "nach", "after what", "atrás de quê? depois de quê?"],
+ ["dabei", "bei", "pronominal adverb of bei", "junto disso, nisso"], ["wobei", "bei", "by what, about what", "em quê? junto de quê?"], ["darin", "in", "in it, in that", "nisso, dentro disso"], ["worin", "in", "in what", "em quê? dentro de quê?"],
+ ["dagegen", "gegen", "against it", "contra isso"], ["wogegen", "gegen", "against what", "contra o quê?"], ["darum", "um", "around it", "em volta disso; por isso"], ["worum", "um", "about what", "de quê? em volta de quê?"],
+ ["daraus", "aus", "out of it", "disso, de dentro disso"], ["woraus", "aus", "out of what", "de quê?"], ["davor", "vor", "in front of that/it", "diante disso; antes disso"], ["wovor", "vor", "in front of what", "diante de quê?"]]
+DA15 = {}; DAPREPS = []
+for w, prep, trecho, pt in DA_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("DA_PT: %s sem verbete baixado" % w); continue
+    ds = [d for e in p["entradas"] if e["classe"] == "Adverb" for d in e["defs"]]
+    df = next((d for d in ds if trecho in d), None)
+    if not df: erros.append("DA_PT: '%s' não está numa definição de advérbio de %s (%s)" % (trecho, w, ds[:4])); continue
+    if prep not in PRLISTA: erros.append("DA_PT: %s não é preposição da lista" % prep); continue
+    ini = "da" if w.startswith("da") else "wo"
+    exs = [x for e in p["entradas"] if e["classe"] == "Adverb" for d_, xs in e.get("defs_ex", []) for x in xs if len(x[0]) <= 70][:2]
+    DA15[w] = {"prep": prep, "ini": ini, "pt": pt, "en": df[:170], "defs": ds[:4], "et": (p["etimologia"] or [""])[0][:200], "regra": ini + ("r" if prep[0] in "aeiouäöü" else "") + prep == w, "exs": exs, "url": WT + w}
+    if prep not in DAPREPS: DAPREPS.append(prep)
+conf.append(("DG15: 28 palavras com da- e wo-, duas para cada uma de 14 preposições", len(DA15) == 28 and len(DAPREPS) == 14 and all(sum(1 for x in DA15.values() if x["prep"] == p_ and x["ini"] == i_) == 1 for p_ in DAPREPS for i_ in ("da", "wo"))))
+conf.append(("DG15: o verbete de dabei diz o que a palavra substitui (preposição + pronome, menos para pessoas)", "replaces bei + demonstrative or personal pronoun, unless referring to people" in DA15.get("dabei", {}).get("en", "")))
+
+# substantivos só das frases deste tema (fora dos bancos medidos)
+N7_PT = []
+NOM7 = {}
+for w, cl, en, pt in N7_PT:
+    if w in BANCO6: erros.append("N7_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en, pt, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM7[w] = x
+BANCO6.update(NOM7)
+
+# frases: [frase literal, "wt:verbete", verbo, trecho da definição do sentido, marcas, tradução]
+#   ["r", pronome, coluna da pessoa]        pronome reflexivo (o gerador confere a forma na tabela dos reflexivos e o sujeito)
+#   ["p", preposição ou contração, complemento, caso]   complemento conferido nas tabelas, como no DG14
+#   ["p0", preposição, complemento]         só a preposição é conferida (o complemento tem palavra fora das tabelas do site)
+#   ["d", palavra]                          darauf, worauf etc.: a preposição dela tem de ser a do verbo
+FRX_PT = [
+ ["Er freut sich darüber.", "wt:freuen", "freuen", "to be glad, pleased", [["r", "sich", 2], ["d", "darüber"]], "Ele fica contente com isso."],
+ ["Wir freuen uns auf Sie!", "wt:freuen", "freuen", "to look forward to", [["r", "uns", 5], ["p", "auf", "Sie", "acc"]], "Esperamos pelo senhor com alegria!"],
+ ["Das ist ja super! Ich freue mich so unglaublich für dich!", "wt:freuen", "freuen", "to be happy for someone", [["r", "mich", 0], ["p", "für", "dich", "acc"]], "Que ótimo! Fico tão incrivelmente feliz por você!"],
+ ["Claudia interessiert sich für holländische Architektur.", "wt:interessieren", "interessieren", "to be interested in", [["r", "sich", 3], ["p0", "für", "holländische Architektur"]], "Claudia se interessa por arquitetura holandesa."],
+ ["Ich ärgere mich über die hohen Preise.", "wt:ärgern", "ärgern", "to be annoyed", [["r", "mich", 0], ["p0", "über", "die hohen Preise"]], "Eu me irrito com os preços altos."],
+ ["Wer kümmert sich um die Ausbildung der Lehrlinge?", "wt:kümmern", "kümmern", "to take care, to look after", [["r", "sich", 2], ["p0", "um", "die Ausbildung"]], "Quem cuida da formação dos aprendizes?"],
+ ["Du musst dich bei ihr bedanken.", "wt:bedanken", "bedanken", "to thank, to express thanks", [["r", "dich", 1], ["p", "bei", "ihr", "dat"]], "Você tem de agradecer a ela."],
+ ["Sie bedankte sich höflich für die Unterstützung.", "wt:bedanken", "bedanken", "to thank, to express thanks", [["r", "sich", 3], ["p0", "für", "die Unterstützung"]], "Ela agradeceu educadamente pelo apoio."],
+ ["Ich habe mich heute mit dem Wiki beschäftigt.", "wt:beschäftigen", "beschäftigen", "to keep oneself busy", [["r", "mich", 0], ["p0", "mit", "dem Wiki"]], "Hoje eu me ocupei com o wiki."],
+ ["Ich habe mich für den Deutschkurs entschieden.", "wt:entscheiden", "entscheiden", "to opt, to decide", [["r", "mich", 0], ["p0", "für", "den Deutschkurs"]], "Eu me decidi pelo curso de alemão."],
+ ["Wir treffen uns morgen.", "wt:treffen", "treffen", "to meet; to encounter", [["r", "uns", 5]], "Nós nos encontramos amanhã."],
+ ["Ich kann's mir nicht vorstellen!", "wt:vorstellen", "vorstellen", "to imagine, to envision", [["r", "mir", 0]], "Não consigo imaginar isso!"],
+ ["Glaubst du an Engel?", "wt:glauben", "glauben", "to believe in", [["p0", "an", "Engel"]], "Você acredita em anjos?"],
+ ["Woran glaubst du?", "wt:glauben", "glauben", "to believe in", [["d", "Woran"]], "Em que você acredita?"],
+ ["Ich glaube an dich! Du kannst es schaffen!", "wt:glauben", "glauben", "to believe in", [["p", "an", "dich", "acc"]], "Eu acredito em você! Você consegue!"],
+ ["Ich hoffe auf eine vollständige Heilung.", "wt:hoffen", "hoffen", "to hope [with auf", [["p0", "auf", "eine vollständige Heilung"]], "Espero uma cura completa."],
+ ["Ich achte auf meine Linie.", "wt:achten", "achten", "to keep an eye on", [["p0", "auf", "meine Linie"]], "Eu cuido da minha linha (do meu peso)."],
+ ["Du hast nicht auf meinen Brief geantwortet.", "wt:antworten", "antworten", "to answer, to reply [with auf", [["p", "auf", "meinen Brief", "acc"]], "Você não respondeu à minha carta."],
+ ["Deutschland besteht aus 16 Bundesländern.", "wt:bestehen", "bestehen", "to consist", [["p0", "aus", "16 Bundesländern"]], "A Alemanha é formada por 16 estados."],
+ ["Er besteht darauf, dass dem Druck nicht nachgegeben wird.", "wt:bestehen", "bestehen", "to insist", [["d", "darauf"]], "Ele insiste em que não se ceda à pressão."],
+ ["Er sorgt für den Haushalt.", "wt:sorgen", "sorgen", "to take care of, to care for", [["p0", "für", "den Haushalt"]], "Ele cuida da casa."],
+ ["Sie sorgt für meine Kinder.", "wt:sorgen", "sorgen", "to take care of, to care for", [["p", "für", "meine Kinder", "acc"]], "Ela cuida dos meus filhos."],
+ ["Ich habe dafür gesorgt, dass wir nicht gestört werden.", "wt:sorgen", "sorgen", "to bring about, to ensure", [["d", "dafür"]], "Eu providenciei para que não sejamos incomodados."],
+ ["Ich sorge mich um deine Gesundheit.", "wt:sorgen", "sorgen", "to worry, to be worried", [["r", "mich", 0], ["p", "um", "deine Gesundheit", "acc"]], "Eu me preocupo com a sua saúde."],
+ ["Sorg dich nicht!", "wt:sorgen", "sorgen", "to worry, to be worried", [["r", "dich", 1]], "Não se preocupe!"],
+ ["Wir haben uns verliebt.", "wt:verlieben", "verlieben", "to fall in love [with in", [["r", "uns", 5]], "Nós nos apaixonamos."],
+ ["Ich verliebte mich Hals über Kopf in sie.", "wt:verlieben", "verlieben", "to fall in love [with in", [["r", "mich", 0], ["p", "in", "sie", "acc"]], "Eu me apaixonei perdidamente por ela."],
+ ["Sie hat sich daran gewöhnt.", "wt:gewöhnen", "gewöhnen", "to get used (to)", [["r", "sich", 3], ["d", "daran"]], "Ela se acostumou com isso."],
+ ["Ich kann mich nicht daran gewöhnen.", "wt:gewöhnen", "gewöhnen", "to get used (to)", [["r", "mich", 0], ["d", "daran"]], "Não consigo me acostumar com isso."],
+ ["Er hat sich mit einem Mitarbeiter über die Arbeit unterhalten.", "wt:unterhalten", "unterhalten", "to converse", [["r", "sich", 2], ["p0", "mit", "einem Mitarbeiter"], ["p", "über", "die Arbeit", "acc"]], "Ele conversou com um colega sobre o trabalho."],
+ ["Er hat sich bei ihr entschuldigt.", "wt:entschuldigen", "entschuldigen", "to apologize", [["r", "sich", 2], ["p", "bei", "ihr", "dat"]], "Ele pediu desculpas a ela."],
+ ["In den nächsten Monaten konzentriere ich mich auf mein neues Buch.", "wt:konzentrieren", "konzentrieren", "to concentrate, to focus", [["r", "mich", 0], ["p0", "auf", "mein neues Buch"]], "Nos próximos meses eu me concentro no meu novo livro."],
+ ["Du solltest dich schämen.", "wt:schämen", "schämen", "to be ashamed", [["r", "dich", 1]], "Você deveria ter vergonha."],
+ ["Ich schäme mich für meine Wohnung.", "wt:schämen", "schämen", "to be ashamed", [["r", "mich", 0], ["p", "für", "meine Wohnung", "acc"]], "Tenho vergonha do meu apartamento."],
+ ["Sie wundern sich über den Inhalt des Kästchens.", "wt:wundern", "wundern", "to wonder, to consider something strange", [["r", "sich", 7], ["p0", "über", "den Inhalt"]], "Eles estranham o conteúdo da caixinha."],
+ ["Ich erhole mich von einer anstrengenden Reise.", "wt:erholen", "erholen", "to relax, to recover", [["r", "mich", 0], ["p0", "von", "einer anstrengenden Reise"]], "Estou me recuperando de uma viagem cansativa."],
+ ["Es hängt vom Wetter ab.", "wt:abhängen", "abhängen", "to depend", [["p", "vom", "Wetter", "dat"]], "Depende do tempo."],
+ ["Die Gefangenen leiden an Unterernährung.", "wt:leiden", "leiden", "to suffer [with an", [["p0", "an", "Unterernährung"]], "Os prisioneiros sofrem de desnutrição."],
+ ["Könntest du kurz auf meinen Hund aufpassen?", "wt:aufpassen", "aufpassen", "to look after, to take care of", [["p", "auf", "meinen Hund", "acc"]], "Você poderia tomar conta do meu cachorro um instante?"],
+ ["Ich kämme mich kurz.", "wt:kämmen", "kämmen", "to groom someone’s hair", [["r", "mich", 0]], "Vou me pentear rapidinho."],
+ ["Ich streite mich oft mit meiner Mutter.", "wt:streiten", "streiten", "to argue; to fight; to quarrel", [["r", "mich", 0], ["p", "mit", "meiner Mutter", "dat"]], "Eu brigo muito com a minha mãe."],
+ ["Die Kinder streiten sich um das Spielzeug.", "wt:streiten", "streiten", "to argue; to fight; to quarrel", [["r", "sich", 7], ["p0", "um", "das Spielzeug"]], "As crianças brigam pelo brinquedo."],
+ ["Wir streiten uns über die Politik.", "wt:streiten", "streiten", "to argue; to fight; to quarrel", [["r", "uns", 5], ["p0", "über", "die Politik"]], "Nós brigamos por causa de política."],
+ ["Nach der Party haben wir uns von unseren Freunden verabschiedet.", "wt:verabschieden", "verabschieden", "to say goodbye (to); to take leave", [["r", "uns", 5], ["p", "von", "unseren Freunden", "dat"]], "Depois da festa nos despedimos dos nossos amigos."],
+ ["Ich kann nichts versprechen, aber ich werde mich bemühen.", "wt:bemühen", "bemühen", "to make an effort", [["r", "mich", 0]], "Não posso prometer nada, mas vou me esforçar."],
+ ["Ich denke an früher.", "wt:denken", "denken", "to think [with an", [["p0", "an", "früher"]], "Eu penso no passado."],
+ ["Denk an den Schlüssel!", "wt:denken", "denken", "not to forget; to remember", [["p0", "an", "den Schlüssel"]], "Não esqueça a chave!"],
+ ["Das kann ich mir denken.", "wt:denken", "denken", "(transitive, dative reflexive) to imagine", [["r", "mir", 0]], "Isso eu posso imaginar."],
+ ["Ja, das dachte ich mir.", "wt:denken", "denken", "to think, to believe, to assume", [["r", "mir", 0]], "É, foi o que eu pensei."],
+ ["Ich frage mich, wer mir helfen kann.", "wt:fragen", "fragen", "to wonder (literally", [["r", "mich", 0]], "Eu me pergunto quem pode me ajudar."],
+ ["Ich fühle mich glücklich.", "wt:fühlen", "fühlen", "to feel (somehow", [["r", "mich", 0]], "Eu me sinto feliz."],
+ ["Er handelt mit Teppichen.", "wt:handeln", "handeln", "to trade in; to deal; to sell", [["p0", "mit", "Teppichen"]], "Ele negocia tapetes."],
+ ["Das Buch handelt von Hasen.", "wt:handeln", "handeln", "to be about; to deal with [with von", [["p0", "von", "Hasen"]], "O livro trata de coelhos."],
+ ["Es handelt sich um ein Missverständnis.", "wt:handeln", "handeln", "to be a case of", [["r", "sich", 4], ["p0", "um", "ein Missverständnis"]], "Trata-se de um mal-entendido."],
+ ["Wasch dir die Hände, bevor du zu Tisch gehst.", "wt:waschen", "waschen", "to wash", [["r", "dir", 1]], "Lave as mãos antes de vir para a mesa."],
+ ["Gegensätze ziehen sich an.", "wt:anziehen", "anziehen", "to attract one another", [["r", "sich", 7]], "Os opostos se atraem."],
+ ["Du musst auf deine Eltern hören.", "wt:hören", "hören", "to listen (to pay attention", [["p0", "auf", "deine Eltern"]], "Você tem de obedecer aos seus pais."],
+ ["Rote Rosen stehen für Liebe und Leidenschaft.", "wt:stehen", "stehen", "to represent, to stand for", [["p0", "für", "Liebe und Leidenschaft"]], "Rosas vermelhas representam amor e paixão."],
+ ["Sie hält sich für besonders gescheit.", "wt:halten", "halten", "to consider oneself", [["r", "sich", 3], ["p0", "für", "besonders gescheit"]], "Ela se acha especialmente esperta."],
+ ["Damit habe ich nicht gerechnet.", "wt:rechnen", "rechnen", "to count on, expect", [["d", "Damit"]], "Com isso eu não contava."],
+ ["Morgen fangen wir mit dem Projekt an.", "wt:anfangen", "anfangen", "to begin, to start [with mit", [["p0", "mit", "dem Projekt"]], "Amanhã começamos o projeto."],
+ ["Es kommt darauf an.", "wt:ankommen", "ankommen", "to depend [with auf", [["d", "darauf"]], "Depende."],
+ ["Es kommt auf dich an.", "wt:ankommen", "ankommen", "to depend [with auf", [["p", "auf", "dich", "acc"]], "Depende de você."],
+ ["Sie erzählte mir von ihrer Kindheit.", "wt:erzählen", "erzählen", "to talk [with von", [["p0", "von", "ihrer Kindheit"]], "Ela me contou sobre a infância dela."],
+ ["Diese Schuhe passen gut zu meiner Jacke.", "wt:passen", "passen", "to go with", [["p0", "zu", "meiner Jacke"]], "Estes sapatos combinam bem com a minha jaqueta."],
+ ["Die Katze spielt mit einer Schnur.", "wt:spielen", "spielen", "to play (engage in some activity", [["p0", "mit", "einer Schnur"]], "O gato brinca com um barbante."],
+ ["Er lebte von Brot und Wasser.", "wt:leben", "leben", "to live off, subsist", [["p0", "von", "Brot und Wasser"]], "Ele vivia de pão e água."],
+ ["Du wirst wohl damit leben müssen!", "wt:leben", "leben", "to cope with, to live with", [["d", "damit"]], "Você vai ter de conviver com isso!"],
+ ["Ich wünsche mir ein Meerschweinchen.", "wt:wünschen", "wünschen", "to wish for; to make a wish for", [["r", "mir", 0]], "Eu quero ganhar um porquinho-da-índia."],
+ ["Wir schreiben uns regelmäßig.", "wt:schreiben", "schreiben", "to write to each other", [["r", "uns", 5]], "Nós nos escrevemos regularmente."],
+ ["Die beiden verstehen sich gut.", "wt:verstehen", "verstehen", "to understand oneself, to understand each other", [["r", "sich", 7]], "Os dois se entendem bem."],
+ ["Das liest sich fast wie ein Abenteuerroman.", "wt:lesen", "lesen", "to read (to give off a certain impression", [["r", "sich", 4]], "Isso se lê quase como um romance de aventura."],
+ ["Ich werde eine Nacht darüber schlafen.", "wt:schlafen", "schlafen", "to sleep on something", [["d", "darüber"]], "Vou pensar nisso até amanhã (dormir uma noite sobre isso)."],
+ ["Daraus folgt, dass der Butler es getan hat.", "wt:folgen", "folgen", "to follow (as a consequence)", [["d", "Daraus"]], "Disso se conclui que foi o mordomo."],
+ ["Hör damit auf und komm her!", "wt:aufhören", "aufhören", "to stop; to quit; to cease", [["d", "damit"]], "Pare com isso e venha cá!"],
+ ["Sie hat mit dem Rauchen aufgehört.", "wt:aufhören", "aufhören", "to stop; to quit; to cease", [["p0", "mit", "dem Rauchen"]], "Ela parou de fumar."],
+ ["Ich hab’s ihm erklärt, aber er bleibt bei seiner Meinung.", "wt:bleiben", "bleiben", "to stick, to stay [with bei", [["p0", "bei", "seiner Meinung"]], "Eu expliquei a ele, mas ele mantém a opinião dele."],
+ ["Das gehört sich nicht.", "wt:gehören", "gehören", "to be proper", [["r", "sich", 4]], "Isso não se faz."],
+ ["Das Fenster lässt sich öffnen.", "wt:lassen", "lassen", "can (followed by a passive infinitive", [["r", "sich", 4]], "A janela pode ser aberta."],
+ ["Früher oder später findet sich bestimmt eine Lösung.", "wt:finden", "finden", "to be found, can be found", [["r", "sich", 3]], "Mais cedo ou mais tarde aparece uma solução."],
+ ["Worauf wartest du?", "wt:worauf", "warten", "to wait (for)", [["d", "Worauf"]], "O que você está esperando?"],
+ ["Worüber habt ihr gesprochen?", "wt:worüber", "sprechen", "to speak, to talk, to give a speech", [["d", "Worüber"]], "Sobre o que vocês falaram?"],
+ ["Worum handelt es sich hier?", "wt:worum", "handeln", "to be a case of", [["r", "sich", 4], ["d", "Worum"]], "De que se trata aqui?"],
+]
+def fonte15(frase, verbete):
+    p = D["palavras"].get(verbete)
+    for e in (p["entradas"] if p else []):
+        for x in e["exemplos"] + [y for d_, xs in e.get("defs_ex", []) for y in xs]:
+            if x[0] == frase or re.sub(r"\s*\((?:Audio:\(file\)|file)\)$", "", x[0]) == frase: return x[1]
+    return None
+def formas15(x):
+    fs = set(x["part2"]) | set(x["part1"]) | set(x.get("zu") or [])
+    for nome in ("pres", "pret", "sub1", "sub2"):
+        for l in x[nome]: fs |= set(l)
+    for l in x["imp"].values(): fs |= set(l)
+    for l in x.get("dep") or []: fs |= set(l)
+    return fs
+FRX = []
+for frase, fonte, v, trecho, marcas, pt in FRX_PT:
+    en = fonte15(frase, fonte[3:])
+    if en is None: erros.append("DG15, frase que não está no verbete %s: %s" % (fonte, frase)); continue
+    k = sent15(v, trecho)
+    if k is None: erros.append("DG15, frase '%s': sentido '%s' de %s não está em RV_PT" % (frase, trecho, v)); continue
+    s = SENT15[k]; x = TV5[v]; toks = re.findall(r"[A-Za-zÄÖÜäöüß]+", frase); low = [t.lower() for t in toks]
+    inf = v
+    vt = next((f for f in sorted(formas15(x) | {inf}, key=lambda f: -len(f)) if all(w_.lower() in low for w_ in f.split(" "))), None)
+    if not vt: erros.append("DG15, frase '%s': nenhuma forma de %s das tabelas aparece" % (frase, v)); continue
+    imp = any(all(w_.lower() in low for w_ in f.split(" ")) for f in x["imp"]["s"]) and "du" not in low[:low.index(vt.split(" ")[0].lower()) + 2] and vt.split(" ")[0].lower() == low[0]
+    ps = []; bom = True
+    def pos1(txt):
+        i = [m.start() for m in re.finditer(r"(?<![A-Za-zÄÖÜäöüß])%s(?![A-Za-zÄÖÜäöüß])" % re.escape(txt), frase)]
+        if len(i) != 1: erros.append("DG15, frase '%s': '%s' aparece %d vezes" % (frase, txt, len(i))); return None
+        return i[0]
+    for m in marcas:
+        if m[0] == "r":
+            _, pron, col = m; i = pos1(pron)
+            if i is None: bom = False; continue
+            if not s["refl"]: erros.append("DG15, frase '%s': o sentido de %s não tem rótulo reflexivo" % (frase, v)); bom = False; continue
+            if pron not in (REFL["acc"][col], REFL["dat"][col]): erros.append("DG15, frase '%s': %s não é o reflexivo da coluna %d" % (frase, pron, col)); bom = False; continue
+            if col in (0, 1, 5, 6) and PRON["nom"][col] not in low and not (col == 1 and imp): erros.append("DG15, frase '%s': sem o sujeito %s" % (frase, PRON["nom"][col])); bom = False; continue
+            forma = "acc" if REFL["acc"][col] != REFL["dat"][col] and pron == REFL["acc"][col] else "dat" if REFL["acc"][col] != REFL["dat"][col] else None
+            if forma and s["reflCaso"] and forma != s["reflCaso"]: erros.append("DG15, frase '%s': %s é %s, e o rótulo do dicionário diz %s" % (frase, pron, forma, s["reflCaso"])); bom = False; continue
+            ps.append({"i": i, "t": pron, "tipo": "r", "col": col, "caso": forma or s["reflCaso"], "forma": forma})
+        elif m[0] == "p":
+            _, tok, comp, caso = m; txt = tok + " " + comp; i = pos1(txt)
+            if i is None: bom = False; continue
+            tl = tok.lower()
+            if tl in CT:
+                c = CT[tl]; prep = c["prep"]
+                lema = next((l for l, y in BANCO6.items() if y.get("decl") and y.get("g") in ("m", "f", "n") and comp in casa6(l, caso, "sg") and "mfn".index(y["g"]) in c["cols"]), None)
+                if c["caso"] != caso or not lema: erros.append("DG15, frase '%s': %s %s não confere com a contração e as tabelas" % (frase, tok, comp)); bom = False; continue
+                a = {"tipo": "contr", "contr": tl, "art": c["art"], "lema": lema}
+            else:
+                prep = tl; a = analisa6(comp, caso)
+                if prep not in PRLISTA or not a: erros.append("DG15, frase '%s': '%s' não é %s pelas tabelas" % (frase, comp, caso)); bom = False; continue
+                a = dict(a, sub=a["tipo"]); a["tipo"] = "p"
+            if not any(q["prep"] == prep and q["caso"] == caso for q in s["preps"]): erros.append("DG15, frase '%s': o dicionário não marca %s + %s no sentido '%s' de %s (%s)" % (frase, prep, caso, trecho, v, s["preps"])); bom = False; continue
+            a = dict(a, i=i, t=txt, tok=tok, prep=prep, comp=comp, caso=caso, conf=True); a["tipo"] = "p"
+            ps.append(a)
+        elif m[0] == "p0":
+            _, tok, comp = m; txt = tok + " " + comp; i = pos1(txt)
+            if i is None: bom = False; continue
+            qs = [q for q in s["preps"] if q["prep"] == tok.lower()]
+            if len(qs) != 1: erros.append("DG15, frase '%s': o dicionário não marca %s (uma vez) no sentido '%s' de %s (%s)" % (frase, tok, trecho, v, s["preps"])); bom = False; continue
+            ps.append({"i": i, "t": txt, "tipo": "p", "tok": tok, "prep": tok.lower(), "comp": comp, "caso": qs[0]["caso"], "conf": False})
+        elif m[0] == "d":
+            _, w = m; i = pos1(w); wl = w.lower()
+            if i is None: bom = False; continue
+            if wl not in DA15 or not any(q["prep"] == DA15[wl]["prep"] for q in s["preps"]): erros.append("DG15, frase '%s': %s não é da-/wo- de uma preposição que o dicionário marca em %s (%s)" % (frase, w, v, s["preps"])); bom = False; continue
+            ps.append({"i": i, "t": w, "tipo": "d", "w": wl, "prep": DA15[wl]["prep"], "caso": next(q["caso"] for q in s["preps"] if q["prep"] == DA15[wl]["prep"])})
+        else: erros.append("DG15, frase '%s': marca desconhecida %s" % (frase, m[0])); bom = False
+    if not bom: continue
+    FRX.append({"f": frase, "fonte": "Wiktionary (en): " + fonte[3:], "url": WT + fonte[3:], "en": en, "pt": pt, "v": v, "s": k, "vt": vt, "imp": bool(imp), "p": sorted(ps, key=lambda q: q["i"])})
+conf.append(("DG15: as frases cobrem reflexivo, preposição conferida, preposição só marcada e da-/wo-", {("p1" if q.get("conf") else "p0") if q["tipo"] == "p" else q["tipo"] for f in FRX for q in f["p"]} == {"r", "p1", "p0", "d"}))
+RFX = {"tipos": TIPOS15, "sent": SENT15, "da": DA15, "daPreps": DAPREPS, "frases": FRX}
+
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
