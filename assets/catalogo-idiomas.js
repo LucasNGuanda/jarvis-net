@@ -31,7 +31,7 @@ window.CATALOGO.push(
     ["DG16","Ordem das palavras e a posição do verbo",[],true],
     ["DG17","Orações subordinadas e conectores",[],true],
     ["DG18","Orações relativas",[],true],
-    ["DG19","Voz passiva",[]],
+    ["DG19","Voz passiva",[],true],
     ["DG20","Konjunktiv I e discurso indireto",[]],
     ["DG21","Numerais, horas e datas",[]],
   ] },

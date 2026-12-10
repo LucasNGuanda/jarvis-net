@@ -843,6 +843,35 @@ _k18 = [k for k, l in enumerate(_r18) if l == "== Relative clauses ==" or l == "
 if len(_k18) != 2: erros.append("DG18: seção das orações relativas não encontrada")
 else: ordem["linhas"]["rel"] = [l for l in _r18[_k18[0]:_k18[1]] if l.strip()]
 
+# ================= DG19: voz passiva =================
+pv_gc = pagina("German_conjugation"); pv_gv = pagina("German_verbs"); pv_pa = pagina("Passive_voice"); pv_im = pagina("Impersonal_passive_voice")
+U_PA = WP + "Passive_voice"; U_IM = WP + "Impersonal_passive_voice"
+nota("pv_forma", pv_gc, WP + "German_conjugation", "The passive (It is done) may be formed for any tense.", "the verb werden (to become).")
+nota("pv_man", pv_gc, WP + "German_conjugation", "German frequently forms a passive-equivalent construction using", None)
+nota("pv_dois", pv_gv, WP + "German_verbs", "There are two types of passive forms: static passive and dynamic passive.", None)
+nota("pv_aux", pv_gv, WP + "German_verbs", "The static passive uses sein, the dynamic passive is formed with werden", None)
+nota("pv_part", pv_gv, WP + "German_verbs", "In both cases, the old infinitive is turned into its passive participle form.", None)
+nota("pv_acus", pv_gv, WP + "German_verbs", "A complex infinitive cannot be turned into passive form, with an accusative object", "dative objects.")
+nota("pv_perfsein", pv_gv, WP + "German_verbs", "Since the passive is intransitive, having no accusative object, one must use the auxiliary sein", "auxiliary sein")
+nota("pv_igual", pv_gv, WP + "German_verbs", "Note that the perfect infinitive of an intransitive verb is created the same way as the static passive infinitive of a transitive verb.", None)
+nota("pv_nomes", pv_pa, U_PA, "In German, the auxiliary verb sein marks static passive", "dynamic passive")
+nota("pv_estat", pv_pa, U_PA, "A number of German verbs such as bedecken", "static passives.")
+nota("pv_imp", pv_im, U_IM, "German has an impersonal passive voice", "impersonal passive voice")
+nota("pv_es", pv_im, U_IM, "In the latter example, the subject (Die Kinder", None)
+nota("pv_adv", pv_im, U_IM, "The sentence can be constructed without an overt subject by placing an adverbial in the first position", "first position")
+def _entre(ls, a, b):
+    i = [k for k, l in enumerate(ls) if l.startswith(a)]
+    if len(i) < 1: erros.append("DG19: trecho não encontrado: " + a); return []
+    j = [k for k, l in enumerate(ls) if k > i[0] and l.startswith(b)]
+    if len(j) < 1: erros.append("DG19: fim do trecho não encontrado: " + a); return []
+    return [l for l in ls[i[0]:j[0]] if l.strip()]
+passiva = {"linhas": {
+    "German_conjugation": [l for l in pv_gc if "Der Rasen" in l or "Man kann" in l or "passive-equivalent" in l],
+    "German_verbs": _entre(pv_gv, "== Passive infinitive ==", "== Perfect infinitives ==") + _entre(pv_gv, "== Perfect infinitives ==", "sein is used as an auxiliary verb"),
+    "Passive_voice": _entre(pv_pa, "The difference between dynamic and stative passives is more evident", "In English, the passive voice expressed with the auxiliary verb") + [l for l in pv_pa if "der Rasen ist gemäht worden" in l],
+    "Impersonal_passive_voice": _entre(pv_im, "== German ==", "== Venetian =="),
+}}
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -1008,7 +1037,7 @@ for w_ in ("dessen", "deren", "denen"):
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "passiva": passiva, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

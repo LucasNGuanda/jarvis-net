@@ -2937,12 +2937,160 @@ conf.append(("DG18: o exemplo de particípio no lugar da relativa está na pági
 REL = {"tab": RELT, "welcher": WELT, "wp": RELWP, "dif": dif18, "frases": FRL, "molde": MOLDE, "pessoas": PS18, "genEx": GEN_EX, "usoDeren": uso_deren, "usoDessen": uso_dessen, "part": L_PART,
        "defs": {"was": [d for d in D["palavras"]["was"]["entradas"][0]["defs"] if d.startswith("(relative")], "wo": [d for e in D["palavras"]["wo"]["entradas"] for d in e["defs"] if d.startswith("(relative")], "welcher": [d for d in (e_wel or {"defs": []})["defs"] if d.startswith("(relative")]},
        "urlWp": WP + "German_sentence_structure", "urlGp": WP + "German_pronouns"}
+# ================= DG19: voz passiva =================
+# Frase nova: lista FRPV_PT [frase, fonte ("wp:página" ou "wt:verbete"), tipo (pres | pret | perf | plus | fut | k2 | modal | est), pessoa
+# (0 a 5) do auxiliar, auxiliar conjugado como está na frase, particípio como está na frase, infinitivo do verbo, tradução do site, extras
+# {nf: "worden" | "werden" | "geworden"; modal: infinitivo do modal; ag: [preposição, complemento] = quem faz a ação; sub: texto da oração
+# subordinada em que a passiva está; imp: True = passiva sem sujeito; marca: rótulo da fonte; ativa: frase ativa da mesma fonte}].
+# O gerador confere: a frase na fonte (a Wikipedia põe trechos opcionais entre parênteses: vale a frase sem eles ou com o conteúdo deles);
+# o particípio na tabela do verbo; o auxiliar na tabela de werden (pres, pret, fut, k2), de sein (perf, plus, est) ou do modal, na pessoa
+# dita; worden / werden na frase quando o tipo pede, e fora dela quando não pede; o agente logo depois da preposição, e a definição "agent
+# in passive voice" no verbete de von. A POSIÇÃO de cada peça NÃO é exigida: é medida no site.
+PVW = D["passiva"]
+for k_, ls_ in PVW["linhas"].items(): CW["paginas"][k_] = CW["paginas"].get(k_, []) + ls_
+V9_PT = [["mähen", "mow", "cortar (grama), ceifar"], ["bedecken", "cover", "cobrir"], ["veröffentlichen", "publish", "publicar"], ["verpfuschen", "botch", "estragar (por malfeito)"], ["nennen", "name", "chamar, nomear"],
+         ["gebären", "give birth", "dar à luz"], ["schlagen", "beat", "bater"], ["verschleppen", "abduct", "levar à força, arrastar"], ["nachgeben", "give in", "ceder"], ["verurteilen", "condemn", "condenar"],
+         ["renovieren", "renovate", "reformar"], ["verletzen", "injure", "ferir"], ["rasieren", "shave", "barbear; arrasar"], ["stören", "disturb", "incomodar, perturbar"], ["passieren", "happen", "acontecer; coar, passar"]]
+VERB9 = {}
+for w, en_, pt_ in V9_PT:
+    if w in TV8: erros.append("V9_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERB9[w] = x
+TV9 = dict(TV8); TV9.update(VERB9)
+def _semp(l): return re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*\)", "", l))
+def _comp(l): return re.sub(r"[()]", "", l)
+def na_fonte19(fr, fonte):
+    tipo, nome = fonte.split(":")
+    if tipo != "wp":
+        r_ = na_fonte(fr, fonte)
+        if r_[0]: return r_
+        p_ = D["palavras"].get(nome)   # exemplo preso a uma definição (defs_ex), que a lista geral de exemplos do verbete não repete
+        ex_ = next((x_ for e_ in (p_["entradas"] if p_ else []) for d_ in e_.get("defs_ex", []) for x_ in d_[1] if x_[0] == fr), None)
+        return bool(ex_), WT + nome, ex_[1] if ex_ and len(ex_) > 1 else None
+    nu = fr.rstrip(".!?")
+    return any(nu in l or nu in _semp(l) or nu in _comp(l) or nu[0].lower() + nu[1:] in l for l in CW["paginas"][nome]), WP + nome, None
+GC19 = "wp:German_conjugation"; PA19 = "wp:Passive_voice"; IM19 = "wp:Impersonal_passive_voice"
+FRPV_PT = [
+ ["Der Rasen wird gemäht.", GC19, "pres", 2, "wird", "gemäht", "mähen", "A grama está sendo cortada.", {"en": "The lawn is being mowed"}],
+ ["Der Rasen wurde gemäht.", GC19, "pret", 2, "wurde", "gemäht", "mähen", "A grama foi cortada.", {"en": "The lawn was mowed"}],
+ ["Der Rasen wird gemäht werden.", GC19, "fut", 2, "wird", "gemäht", "mähen", "A grama será cortada.", {"nf": "werden", "en": "The lawn will be mowed"}],
+ ["Der Rasen würde gemäht werden.", GC19, "k2", 2, "würde", "gemäht", "mähen", "A grama seria cortada.", {"nf": "werden", "en": "The lawn would be mowed"}],
+ ["Der Rasen ist gemäht geworden.", GC19, "perf", 2, "ist", "gemäht", "mähen", "A grama foi cortada.", {"nf": "geworden", "en": "The lawn has been mowed", "marca": "a página escreve geworden; o dicionário dá worden para o auxiliar"}],
+ ["Der Rasen ist schon gemäht.", PA19, "est", 2, "ist", "gemäht", "mähen", "A grama já está cortada.", {"en": "The lawn is [already] mown."}],
+ ["Die Erde ist mit Schnee bedeckt.", PA19, "est", 2, "ist", "bedeckt", "bedecken", "O chão está coberto de neve.", {"en": "The ground is covered with snow", "ativa": "Schnee bedeckt die Erde"}],
+ ["Die Straße ist mit Trümmern bedeckt.", PA19, "est", 2, "ist", "bedeckt", "bedecken", "A rua está coberta de escombros.", {"en": "The street is covered with rubble."}],
+ ["Die Erde wird durch Schnee bedeckt.", PA19, "pres", 2, "wird", "bedeckt", "bedecken", "O chão está sendo coberto pela neve.", {"ag": ["durch", "Schnee"], "en": "The ground is being covered with snow", "marca": "rare, poetic"}],
+ ["Es wird gespielt.", IM19, "pres", 2, "wird", "gespielt", "spielen", "Alguém está brincando. (ao pé da letra: é brincado)", {"imp": True, "en": "Someone is playing.", "ativa": "Die Kinder spielen."}],
+ ["Heute wird gespielt.", IM19, "pres", 2, "wird", "gespielt", "spielen", "Hoje se brinca.", {"imp": True, "en": "Someone is playing today."}],
+ ["Dort wird gespielt.", IM19, "pres", 2, "wird", "gespielt", "spielen", "Lá se brinca.", {"imp": True, "en": "Someone is playing there."}],
+ ["Viele Bücher werden jedes Jahr veröffentlicht.", "wt:Bücher", "pres", 5, "werden", "veröffentlicht", "veröffentlichen", "Muitos livros são publicados todo ano."],
+ ["Die Bildung des Staates wurde verpfuscht.", "wt:Bildung", "pret", 2, "wurde", "verpfuscht", "verpfuschen", "A formação do Estado foi malfeita."],
+ ["Alle Glückwünsche wurden vom Jubilar herzlich bedankt.", "wt:bedanken", "pret", 5, "wurden", "bedankt", "bedanken", "Todos os parabéns foram agradecidos de coração pelo homenageado.", {"ag": ["vom", "Jubilar"]}],
+ ["Sie wurde zur neuen Pressesprecherin bestellt.", "wt:bestellen", "pret", 2, "wurde", "bestellt", "bestellen", "Ela foi nomeada a nova porta-voz."],
+ ["Dachziegel werden im Brennofen gebrannt.", "wt:brennen", "pres", 5, "werden", "gebrannt", "brennen", "Telhas são queimadas no forno."],
+ ["Nach drei Tagen kann die Vase gebrannt werden.", "wt:brennen", "modal", 2, "kann", "gebrannt", "brennen", "Depois de três dias o vaso pode ser queimado.", {"nf": "werden", "modal": "können"}],
+ ["Er wird als der nächste Superstar gehandelt.", "wt:handeln", "pres", 2, "wird", "gehandelt", "handeln", "Ele é cotado como o próximo superastro."],
+ ["Ich werde Lutz genannt, aber ich heiße Ludger.", "wt:heißen", "pres", 0, "werde", "genannt", "nennen", "Sou chamado de Lutz, mas me chamo Ludger."],
+ ["Die Verbrecher wurden in Gewahrsam genommen.", "wt:nehmen", "pret", 5, "wurden", "genommen", "nehmen", "Os criminosos foram postos sob custódia."],
+ ["Die Hälfte der Abteilungen wurde rasiert.", "wt:rasieren", "pret", 2, "wurde", "rasiert", "rasieren", "Metade dos departamentos foi cortada."],
+ ["Nach ihrer Einnahme wurden die feindlichen Festungsanlagen rasiert.", "wt:rasieren", "pret", 5, "wurden", "rasiert", "rasieren", "Depois de tomadas, as fortificações inimigas foram arrasadas."],
+ ["Dann wurden wir alle einzeln auf die Bühne gerufen.", "wt:rufen", "pret", 3, "wurden", "gerufen", "rufen", "Então fomos todos chamados ao palco, um a um."],
+ ["Die Schutzbekleidung muss vom Arbeitgeber gestellt werden.", "wt:stellen", "modal", 2, "muss", "gestellt", "stellen", "A roupa de proteção tem de ser fornecida pelo empregador.", {"nf": "werden", "modal": "müssen", "ag": ["vom", "Arbeitgeber"]}],
+ ["Das Hotel wird von der Firma bezahlt.", "wt:von", "pres", 2, "wird", "bezahlt", "bezahlen", "O hotel é pago pela empresa.", {"ag": ["von", "der Firma"]}],
+ ["Das Buch wird gerade gelesen.", "wt:werden", "pres", 2, "wird", "gelesen", "lesen", "O livro está sendo lido."],
+ ["Ich wurde in Europa geboren.", "wt:werden", "pret", 0, "wurde", "geboren", "gebären", "Eu nasci na Europa."],
+ ["Er war geschlagen worden.", "wt:werden", "plus", 2, "war", "geschlagen", "schlagen", "Ele tinha sido espancado.", {"nf": "worden"}],
+ ["Der Wal wird nicht zu den Fischen gezählt.", "wt:zählen", "pres", 2, "wird", "gezählt", "zählen", "A baleia não é contada entre os peixes."],
+ ["Wobei ist er gestört worden?", "wt:wobei", "perf", 2, "ist", "gestört", "stören", "Em que ele foi interrompido?", {"nf": "worden"}],
+ ["Als nächstes muss die Brühe durch das Sieb passiert werden.", "wt:passieren", "modal", 2, "muss", "passiert", "passieren", "Em seguida o caldo tem de ser passado pela peneira.", {"nf": "werden", "modal": "müssen"}],
+ ["Saatgut und Pollen können dabei über weite Distanzen verschleppt werden.", "wt:dabei", "modal", 5, "können", "verschleppt", "verschleppen", "Sementes e pólen podem, com isso, ser levados por grandes distâncias.", {"nf": "werden", "modal": "können"}],
+ ["Der Müll wird zweimal pro Woche abgefahren.", "wt:abfahren", "pres", 2, "wird", "abgefahren", "abfahren", "O lixo é recolhido duas vezes por semana."],
+ ["Der Angeklagte wurde verurteilt.", "wt:verurteilen", "pret", 2, "wurde", "verurteilt", "verurteilen", "O réu foi condenado."],
+ ["Der Angeklagte wurde zu einer Geldstrafe verurteilt.", "wt:verurteilen", "pret", 2, "wurde", "verurteilt", "verurteilen", "O réu foi condenado a uma multa."],
+ ["Kurz, das Projekt ist zum Scheitern verurteilt.", "wt:kurz", "est", 2, "ist", "verurteilt", "verurteilen", "Em resumo, o projeto está condenado ao fracasso."],
+ ["Ich habe dafür gesorgt, dass wir nicht gestört werden.", "wt:sorgen", "pres", 3, "werden", "gestört", "stören", "Eu cuidei para que não sejamos incomodados.", {"sub": "dass wir nicht gestört werden"}],
+ ["Er besteht darauf, dass dem Druck nicht nachgegeben wird.", "wt:bestehen", "pres", 2, "wird", "nachgegeben", "nachgeben", "Ele insiste em que não se ceda à pressão.", {"sub": "dass dem Druck nicht nachgegeben wird", "imp": True}],
+ ["Wenn er verurteilt wird, hängen sie ihn.", "wt:hängen", "pres", 2, "wird", "verurteilt", "verurteilen", "Se ele for condenado, vão enforcá-lo.", {"sub": "Wenn er verurteilt wird"}],
+ ["Diese Änderungen funktionieren nur, wenn die entsprechenden Prozesse auch gelebt werden.", "wt:leben", "pres", 5, "werden", "gelebt", "leben", "Essas mudanças só funcionam se os processos correspondentes forem de fato postos em prática.", {"sub": "wenn die entsprechenden Prozesse auch gelebt werden"}],
+ ["Mein Großvater starb in dem Haus, wo ich geboren wurde.", "wt:Haus", "pret", 0, "wurde", "geboren", "gebären", "Meu avô morreu na casa onde eu nasci.", {"sub": "wo ich geboren wurde"}],
+ ["Eine Aktiengesellschaft ist eine Firma, die an der Börse gehandelt wird.", "wt:handeln", "pres", 2, "wird", "gehandelt", "handeln", "Uma sociedade anônima é uma empresa que é negociada na bolsa.", {"sub": "die an der Börse gehandelt wird"}],
+ ["Im Deutschen gibt es wenig Wörter, die mit y geschrieben werden.", "wt:Wort", "pres", 5, "werden", "geschrieben", "schreiben", "Em alemão há poucas palavras que se escrevem com y.", {"sub": "die mit y geschrieben werden"}],
+ ["Ich kenne einen Laden, wo solche Sachen verkauft werden.", "wt:wo", "pres", 5, "werden", "verkauft", "verkaufen", "Conheço uma loja onde se vendem coisas assim.", {"sub": "wo solche Sachen verkauft werden"}],
+ ["Siehst du das weiße Haus, was renoviert wird?", "wt:was", "pres", 2, "wird", "renoviert", "renovieren", "Você está vendo a casa branca que está sendo reformada?", {"sub": "was renoviert wird"}],
+ ["Das Auto prallte gegen einen Baum, wobei der Fahrer schwer verletzt wurde.", "wt:wobei", "pret", 2, "wurde", "verletzt", "verletzen", "O carro bateu numa árvore, e nisso o motorista ficou gravemente ferido.", {"sub": "wobei der Fahrer schwer verletzt wurde"}],
+]
+W19 = TV9["werden"]; S19 = TV9["sein"]
+def _pal19(t): return re.findall(r"[\wäöüÄÖÜß]+", t)
+if "worden" not in W19["part2"] or "geworden" not in W19["part2"]: erros.append("DG19: particípios de werden")
+PV_DEF = next((d_ for e in D["palavras"]["werden"]["entradas"] if e["classe"] == "Verb" for d_ in e["defs"] if "forms the passive voice" in d_), None)
+PV_VON = next((d_ for e in D["palavras"]["von"]["entradas"] if e["classe"] == "Preposition" for d_ in e["defs"] if "agent in passive voice" in d_), None)
+PV_DURCH = next((d_ for e in D["palavras"]["durch"]["entradas"] if e["classe"] == "Preposition" for d_ in e["defs"] if d_.startswith("by means of")), None)
+if not PV_DEF or "past participle worden" not in PV_DEF: erros.append("DG19: definição de werden como auxiliar da passiva")
+if not PV_VON or not PV_DURCH: erros.append("DG19: definições de von e durch")
+FRPV = []
+for it in FRPV_PT:
+    fr, fonte, tipo, pes, aux, part, inf, pt = it[:8]; ex = it[8] if len(it) > 8 else {}
+    okf, url, en = na_fonte19(fr, fonte)
+    if not okf: erros.append("FRPV_PT: frase fora da fonte %s: %s" % (fonte, fr)); continue
+    if fonte.startswith("wp:"):
+        en = ex.get("en")
+        if not en or not any(en in l for l in CW["paginas"][fonte[3:]]): erros.append("FRPV_PT: tradução inglesa fora da página: %s" % fr); continue
+    x = TV9.get(inf)
+    if not x: erros.append("FRPV_PT: verbo fora do banco: %s" % inf); continue
+    if part not in x["part2"]: erros.append("FRPV_PT: %s não é particípio de %s (%s)" % (part, inf, fr)); continue
+    P = _pal19(fr); nf = ex.get("nf"); bom = True
+    if aux not in P and aux[0].upper() + aux[1:] not in P: erros.append("FRPV_PT: auxiliar fora da frase: %s" % fr); continue
+    if part not in P: erros.append("FRPV_PT: particípio fora da frase: %s" % fr); continue
+    tab = {"pres": (W19, "pres", None), "pret": (W19, "pret", None), "fut": (W19, "pres", "werden"), "k2": (W19, "sub2", "werden"), "perf": (S19, "pres", "worden"), "plus": (S19, "pret", "worden"), "est": (S19, "pres", None)}.get(tipo)
+    if tipo == "modal":
+        mo = TV9.get(ex.get("modal"))
+        if not mo or not (aux in mo["pres"][pes] or aux in mo["pret"][pes]): erros.append("FRPV_PT: %s não é o modal %s na pessoa %d (%s)" % (aux, ex.get("modal"), pes, fr)); continue
+        esp_nf = "werden"
+    else:
+        vb, tempo, esp_nf = tab
+        if aux not in vb[tempo][pes]: erros.append("FRPV_PT: %s não é %s na pessoa %d do tipo %s (%s)" % (aux, "werden" if vb is W19 else "sein", pes, tipo, fr)); continue
+    if nf == "geworden" and tipo == "perf" and ex.get("marca"): esp_nf = "geworden"   # a divergência da Wikipedia, mostrada como tal
+    if nf != esp_nf: erros.append("FRPV_PT: o tipo %s pede %s e a marca diz %s (%s)" % (tipo, esp_nf, nf, fr)); continue
+    rest = list(P); 
+    for q in (aux, part): 
+        if q in rest: rest.remove(q)
+    if nf and nf not in rest: erros.append("FRPV_PT: %s fora da frase: %s" % (nf, fr)); continue
+    if not nf and any(q in rest for q in ("worden", "geworden")): erros.append("FRPV_PT: frase com worden marcada sem ele: %s" % fr); continue
+    if tipo in ("pres", "pret", "est") and not ex.get("sub") and "werden" in rest and aux != "werden": erros.append("FRPV_PT: werden sobrando: %s" % fr); continue
+    ag = ex.get("ag")
+    if ag:
+        if ag[0] not in ("von", "vom", "durch") or (ag[0] + " " + ag[1]) not in fr: erros.append("FRPV_PT: agente: %s" % fr); continue
+    if ex.get("sub") and ex["sub"] not in fr: erros.append("FRPV_PT: oração fora da frase: %s" % fr); continue
+    if ex.get("ativa") and not any(ex["ativa"] in l for l in CW["paginas"][fonte[3:]]): erros.append("FRPV_PT: frase ativa fora da página: %s" % fr); continue
+    FRPV.append({"f": fr, "fonte": ("Wikipedia (en): " if fonte.startswith("wp:") else "Wiktionary (en): ") + fonte[3:].replace("_", " "), "url": url, "en": en, "pt": pt, "wp": fonte.startswith("wp:"), "tipo": tipo, "pes": pes, "aux": aux, "part": part, "inf": inf,
+                 "nf": nf, "modal": ex.get("modal"), "ag": ag, "sub": ex.get("sub"), "imp": bool(ex.get("imp")), "marca": ex.get("marca"), "ativa": ex.get("ativa")})
+conf.append(("DG19: todas as frases da lista passaram", len(FRPV) == len(FRPV_PT)))
+# os infinitivos da passiva e as frases-modelo da Wikipedia
+L_GV = CW["paginas"]["German_verbs"]; L_PA = PVW["linhas"]["Passive_voice"]
+def _lin(ls, com):
+    a = [l for l in ls if l.startswith(com)]
+    if len(a) != 1: erros.append("DG19: linha não encontrada: " + com); return ""
+    return a[0]
+PASSV = {"frases": FRPV, "defWerden": PV_DEF, "defVon": PV_VON, "defDurch": PV_DURCH,
+        "inf": [_lin(L_GV, "sehen – gesehen sein – gesehen werden"), _lin(L_GV, "gesehen worden sein"), _lin(L_GV, "gesehen geworden sein")],
+        "dativo": [_lin(L_GV, "mir den Schlüssel geben"), _lin(L_GV, "NOT mir den Schlüssel gegeben werden"), _lin(L_GV, "mir gegeben werden")],
+        "din": [_lin(L_PA, "dynamic: Der Rasen wird (einmal pro Woche) gemäht."), _lin(L_PA, "stative: Der Rasen ist gemäht (also")],
+        "errada": _lin(L_PA, "- but not: *Die Straße wird mit Trümmern bedeckt."), "rodape": next((l for l in L_PA if "der Rasen ist gemäht worden" in l), ""),
+        "man": [l for l in PVW["linhas"]["German_conjugation"] if l.startswith("It is possible to; Man kann")][0] if any(l.startswith("It is possible to; Man kann") for l in PVW["linhas"]["German_conjugation"]) else "",
+        "urlGc": WP + "German_conjugation", "urlGv": WP + "German_verbs", "urlPa": WP + "Passive_voice", "urlIm": WP + "Impersonal_passive_voice"}
+conf.append(("DG19: a nota de rodapé da Wikipedia escreve 'ist gemäht worden'", "der Rasen ist gemäht worden" in PASSV["rodape"]))
+
+# uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
+_ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
+_ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
+conf.append(("chaves de dados.js sem repetição: %s" % sorted(k for k in set(_ks) if _ks.count(k) > 1), len(_ls) == 1 and len(_ks) == len(set(_ks)) and len(_ks) > 20))
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
