@@ -3424,7 +3424,7 @@ DL = json.load(open(os.path.join(R, "dadosDL.json"), encoding="utf-8"))
 # ---- palavrinhas sem tabela: [palavra, classes aceitas, palavra em inglês que tem de estar numa definição, tradução] ----
 MI_PT = [
  ["nicht", ["Adverb", "Particle"], "not", "não"], ["wie", ["Adverb", "Conjunction"], "how", "como"], ["gern", ["Adverb"], "gladly", "com gosto (gern + verbo: gostar de)"], ["gerne", ["Adverb"], "gern", "com gosto (o mesmo que gern)"],
- ["jetzt", ["Adverb"], "now", "agora"], ["immer", ["Adverb"], "always", "sempre"], ["weg", ["Adverb"], "away", "embora, fora"], ["so", ["Adverb"], "so", "assim; tão"], ["wieder", ["Adverb"], "again", "de novo"],
+ ["gerade", ["Adverb"], "now", "agora mesmo, neste momento"], ["jetzt", ["Adverb"], "now", "agora"], ["immer", ["Adverb"], "always", "sempre"], ["weg", ["Adverb"], "away", "embora, fora"], ["so", ["Adverb"], "so", "assim; tão"], ["wieder", ["Adverb"], "again", "de novo"],
  ["viel", ["Adverb", "Determiner", "Pronoun", "Adjective"], "much", "muito"], ["nur", ["Adverb"], "only", "só, apenas"], ["noch", ["Adverb"], "still", "ainda"], ["sehr", ["Adverb"], "very", "muito (antes de adjetivo)"],
  ["dort", ["Adverb"], "there", "lá"], ["hier", ["Adverb"], "here", "aqui"], ["schon", ["Adverb"], "already", "já"], ["nie", ["Adverb"], "never", "nunca"], ["warum", ["Adverb"], "why", "por que"],
  ["früh", ["Adjective", "Adverb"], "early", "cedo"], ["fertig", ["Adjective"], "ready", "pronto"], ["nein", ["Adverb", "Interjection", "Particle"], "no", "não (resposta)"], ["ja", ["Adverb", "Interjection", "Particle"], "yes", "sim"],
@@ -3469,7 +3469,7 @@ VM_PT = [
  ["Rechteck", "Noun", "rectangle", "retângulo", "geometria"], ["Kreis", "Noun", "circle", "círculo", "geometria"], ["Kugel", "Noun", "(geometry) sphere", "esfera", "geometria"], ["Würfel", "Noun", "cube", "cubo; dado", "geometria"],
  ["Fläche", "Noun", "surface", "superfície", "geometria"], ["Flächeninhalt", "Noun", "area", "área", "geometria"], ["Umfang", "Noun", "perimeter", "perímetro", "geometria"], ["Volumen", "Noun", "volume", "volume", "geometria"],
  ["Länge", "Noun", "length", "comprimento", "geometria"], ["Breite", "Noun", "width", "largura", "geometria"], ["Höhe", "Noun", "height", "altura", "geometria"], ["Seite", "Noun", "side", "lado; página", "geometria"],
- ["Durchmesser", "Noun", "diameter", "diâmetro", "geometria"], ["Radius", "Noun", "radius", "raio", "geometria"], ["Achse", "Noun", "axis", "eixo", "geometria"],
+ ["Durchmesser", "Noun", "diameter", "diâmetro", "geometria"], ["Radius", "Noun", "radius (line segment)", "raio", "geometria"], ["Achse", "Noun", "axis", "eixo", "geometria"],
  ["Beweis", "Noun", "proof", "prova, demonstração", "demonstrar e resolver"], ["Satz", "Noun", "theorem", "teorema; frase", "demonstrar e resolver"], ["Aufgabe", "Noun", "exercise", "exercício, problema; tarefa", "demonstrar e resolver"],
  ["Formel", "Noun", "formula", "fórmula", "demonstrar e resolver"], ["Ergebnis", "Noun", "result", "resultado", "demonstrar e resolver"],
  ["rechnen", "Verb", "calculate", "calcular, fazer contas", "demonstrar e resolver"], ["addieren", "Verb", "to add", "somar", "demonstrar e resolver"], ["subtrahieren", "Verb", "subtract", "subtrair", "demonstrar e resolver"],
@@ -3489,13 +3489,13 @@ VF_PT = [
  ["Auftrieb", "Noun", "buoyancy", "empuxo; sustentação", "mecânica"],
  ["Temperatur", "Noun", "temperature", "temperatura", "calor e matéria"], ["Wärme", "Noun", "(physics) heat", "calor", "calor e matéria"], ["Gas", "Noun", "gas", "gás", "calor e matéria"], ["Flüssigkeit", "Noun", "liquid", "líquido", "calor e matéria"],
  ["Festkörper", "Noun", "solid", "sólido", "calor e matéria"], ["Teilchen", "Noun", "(physics) particle", "partícula", "calor e matéria"], ["Atom", "Noun", "atom", "átomo", "calor e matéria"], ["Elektron", "Noun", "electron", "elétron", "calor e matéria"],
- ["Kern", "Noun", "nucleus", "núcleo", "calor e matéria"], ["Strahlung", "Noun", "radiation", "radiação", "calor e matéria"], ["Quant", "Noun", "quantum", "quantum", "calor e matéria"], ["Molekül", "Noun", "molecule", "molécula", "calor e matéria"],
- ["Strom", "Noun", "electric current", "corrente elétrica", "eletricidade"], ["Spannung", "Noun", "voltage", "tensão", "eletricidade"], ["Widerstand", "Noun", "resistance", "resistência", "eletricidade"], ["Ladung", "Noun", "charge", "carga", "eletricidade"],
+ ["Kern", "Noun", "chemistry) nucleus", "núcleo", "calor e matéria"], ["Strahlung", "Noun", "radiation", "radiação", "calor e matéria"], ["Quant", "Noun", "quantum", "quantum", "calor e matéria"], ["Molekül", "Noun", "molecule", "molécula", "calor e matéria"],
+ ["Strom", "Noun", "electric current", "corrente elétrica", "eletricidade"], ["Spannung", "Noun", "voltage", "tensão", "eletricidade"], ["Widerstand", "Noun", "opposition of a body to the flow of current", "resistência", "eletricidade"], ["Ladung", "Noun", "charge", "carga", "eletricidade"],
  ["Feld", "Noun", "field", "campo", "eletricidade"], ["Stromkreis", "Noun", "electric circuit", "circuito elétrico", "eletricidade"], ["Kondensator", "Noun", "capacitor", "capacitor", "eletricidade"], ["Spule", "Noun", "coil", "bobina", "eletricidade"],
  ["Magnet", "Noun", "magnet", "ímã", "eletricidade"], ["Magnetfeld", "Noun", "magnetic field", "campo magnético", "eletricidade"],
- ["Welle", "Noun", "wave", "onda", "ondas e luz"], ["Schwingung", "Noun", "oscillation", "oscilação", "ondas e luz"], ["Frequenz", "Noun", "frequency", "frequência", "ondas e luz"], ["Wellenlänge", "Noun", "wavelength", "comprimento de onda", "ondas e luz"],
+ ["Welle", "Noun", "wave", "onda", "ondas e luz"], ["Schwingung", "Noun", "oscillation", "oscilação", "ondas e luz"], ["Frequenz", "Noun", "periodic phenomenon", "frequência", "ondas e luz"], ["Wellenlänge", "Noun", "wavelength", "comprimento de onda", "ondas e luz"],
  ["Licht", "Noun", "light", "luz", "ondas e luz"], ["Schall", "Noun", "(physics) sound", "som", "ondas e luz"], ["Linse", "Noun", "lens", "lente", "ondas e luz"], ["Spiegel", "Noun", "mirror", "espelho", "ondas e luz"], ["Brechung", "Noun", "refraction", "refração", "ondas e luz"],
- ["Versuch", "Noun", "experiment", "experimento; tentativa", "medir"], ["Messung", "Noun", "measurement", "medição", "medir"], ["Einheit", "Noun", "unit", "unidade", "medir"], ["Gesetz", "Noun", "law", "lei", "medir"],
+ ["Versuch", "Noun", "experiment", "experimento; tentativa", "medir"], ["Messung", "Noun", "measurement", "medição", "medir"], ["Einheit", "Noun", "unit of measurement", "unidade", "medir"], ["Gesetz", "Noun", "law of nature", "lei", "medir"],
  ["Größe", "Noun", "quantity", "grandeza; tamanho", "medir"], ["Raum", "Noun", "(physics) space", "espaço", "medir"], ["Zeit", "Noun", "time", "tempo", "medir"],
  ["messen", "Verb", "to measure", "medir", "verbos"], ["fallen", "Verb", "to fall", "cair", "verbos"], ["ziehen", "Verb", "to pull", "puxar", "verbos"], ["schieben", "Verb", "to push", "empurrar", "verbos"],
  ["bewegen", "Verb", "to move", "mover", "verbos"], ["beschleunigen", "Verb", "accelerate", "acelerar", "verbos"], ["schwingen", "Verb", "to swing", "oscilar, balançar", "verbos"],
@@ -3504,7 +3504,7 @@ ROT_DOM = re.compile(r"\b(mathematics|maths|geometry|arithmetic|number theory|ph
 def rotulo(df):
     """o rótulo de domínio da definição: o primeiro parêntese que traz o nome de uma área"""
     for g in re.findall(r"\(([^()]{1,80})\)", df):
-        if ROT_DOM.search(g): return g
+        if ROT_DOM.search(g): return g.split(":")[0].strip()  # "physics: opposition of ..." vira "physics"
     return None
 NOML = {}; VERBL = {}
 def faz_voc(lista, nome):

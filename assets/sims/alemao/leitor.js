@@ -63,7 +63,7 @@
     if ((D.NUMS || {}).ein) poe(D.NUMS.ein, "eins", "numeral", "1", "forma de antes do substantivo");
     // palavrinhas sem tabela e o vocabulário da aba Leitura
     Object.keys((D.LEIT || {}).miudas || {}).forEach((w) => { const x = D.LEIT.miudas[w]; poe(w, w, x.cl, x.pt, ""); });
-    ["VOCM", "VOCF"].forEach((k) => (D[k] || []).forEach((x) => { if (!M.has(x.w)) poe(x.w, x.w, x.cl, x.pt, "forma do dicionário"); }));
+    ["VOCM", "VOCF"].forEach((k) => (D[k] || []).forEach((x) => { if (!(M.get(x.w) || []).some((a) => a.cl === x.cl)) poe(x.w, x.w, x.cl, x.pt, "forma do dicionário"); }));
     IDX = M; return M; };
   Z.leZera = () => { IDX = null; };
 

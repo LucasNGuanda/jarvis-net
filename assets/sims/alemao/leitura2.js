@@ -32,7 +32,7 @@
   Z.vcMapa = (L, grp, pag = 0) => { const G = L.filter((x) => x.grupo === grp), P = G.slice(pag * 8, pag * 8 + 8); return { centro: grp.length > 14 ? grp.split(" ")[0] : grp, sub: `${G.length} palavras`, ramos: P.map((x) => ({ nome: nomeMapa(curto(x.pt)), sub: x.cl === "substantivo" ? GEN[x.g] || "" : x.cl, folhas: [{ rot: "", forma: Z.vcCom(x).length > 15 ? x.w.slice(0, 15) : Z.vcCom(x) }] })), paginas: Math.ceil(G.length / 8) }; };
 
   /* ---------- laboratórios ---------- */
-  /* nome: "Cartões: termo, sentido, gênero e plural" · matéria: Alemão · tema: DL04 */
+  /* nome: "Cartões: termo, sentido, gênero e plural" · matéria: Alemão · tema: DL04, DL05 */
   SIM.deVocCartoes = (el, F, op = {}) => { const L = op.lista; let r = rng(1), fila = [], x = null, ver = false, sabia = 0, vistos = 0, grp = "";
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${selGrupo(L)}<button class="bt peq" data-v="ver">mostrar</button><button class="bt peq" data-v="sim">eu sabia</button><button class="bt peq" data-v="nao">não sabia</button><button class="bt peq" data-v="ouvir">ouvir</button></div><div data-v="semvoz" style="font-size:12.5px;color:var(--warn);min-height:16px"></div></div></div><div class="palco" data-v="pal" style="text-align:center;padding:18px 10px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), base = () => L.filter((y) => !grp || y.grupo === grp);
@@ -45,7 +45,7 @@
     q("[data-v=grp]").addEventListener("change", (ev) => { grp = ev.target.value; fila = []; prox(); }); q("[data-v=ver]").addEventListener("click", mostra); q("[data-v=sim]").addEventListener("click", () => marca(true)); q("[data-v=nao]").addEventListener("click", () => marca(false)); if (SIM.deBotaoOuvir) SIM.deBotaoOuvir(el, () => x.w);
     SIM.deVocCartoes._ult = { semente: (n) => { r = rng(n); fila = []; sabia = vistos = 0; prox(); }, mostra, marca, prox, grupo: (g) => { grp = g; fila = []; prox(); }, est: () => ({ w: x.w, pt: x.pt, ver, sabia, vistos, grupo: grp, pal: q("[data-v=pal]").textContent, lt: q("[data-v=lt]").textContent, st: q("[data-v=st]").textContent }) }; prox(); };
 
-  /* nome: "Jogo de pares: termo alemão e tradução" · matéria: Alemão · tema: DL04 */
+  /* nome: "Jogo de pares: termo alemão e tradução" · matéria: Alemão · tema: DL04, DL05 */
   SIM.deVocPares = (el, F, op = {}) => { const L = op.lista, N = 6; let r = rng(1), esq = [], dir = [], selE = null, selD = null, feitos = new Set(), tent = 0, erro = null, grp = "";
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${selGrupo(L)}<button class="bt peq" data-v="novo">novas palavras</button></div></div></div><div data-v="mesa" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;max-width:680px;margin:10px auto"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), W = (w) => L.find((x) => x.w === w);
@@ -60,7 +60,7 @@
     q("[data-v=grp]").addEventListener("change", (ev) => { grp = ev.target.value; novo(); }); q("[data-v=novo]").addEventListener("click", novo);
     SIM.deVocPares._ult = { semente: (n) => { r = rng(n); novo(); }, clica, par: (w) => W(w), est: () => ({ esq: esq.slice(), dir: dir.slice(), feitos: feitos.size, tent, fim: feitos.size === esq.length, erro }) }; novo(); };
 
-  /* nome: "Escreva o termo em alemão (a maiúscula conta)" · matéria: Alemão · tema: DL04 */
+  /* nome: "Escreva o termo em alemão (a maiúscula conta)" · matéria: Alemão · tema: DL04, DL05 */
   SIM.deVocEscreve = (el, F, op = {}) => { const L = op.lista; let r = rng(1), fila = [], x = null, res = null, certos = 0, feitos = 0, grp = "", dica = 0;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts">${selGrupo(L)}<button class="bt peq" data-v="dica">dica: mais uma letra</button><button class="bt peq" data-v="prox">outra</button></div></div></div><div class="palco" data-v="pal" style="text-align:center;padding:16px 10px"></div>
       <div class="bts" style="justify-content:center"><input type="text" data-v="inp" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="escreva o termo em alemão" placeholder="o termo em alemão" style="font-size:20px;padding:6px 10px;width:320px"><button class="bt peq" data-v="conf">conferir</button></div>
@@ -75,7 +75,7 @@
     q("[data-v=grp]").addEventListener("change", (ev) => { grp = ev.target.value; fila = []; prox(); }); q("[data-v=dica]").addEventListener("click", () => { if (res === null && dica < x.w.length - 1) { dica++; desenha(); } }); q("[data-v=prox]").addEventListener("click", prox); q("[data-v=conf]").addEventListener("click", confere); inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); confere(); } });
     SIM.deVocEscreve._ult = { semente: (n) => { r = rng(n); fila = []; certos = feitos = 0; prox(); }, digita: (s) => { inp.value = s; }, confere, prox, est: () => ({ w: x.w, pt: x.pt, resp: resp(), res, certos, feitos, dica, pal: q("[data-v=pal]").textContent }) }; prox(); };
 
-  /* nome: "der, die ou das? O gênero dos termos, com a regra da terminação ao lado" · matéria: Alemão · tema: DL04 */
+  /* nome: "der, die ou das? O gênero dos termos, com a regra da terminação ao lado" · matéria: Alemão · tema: DL04, DL05 */
   SIM.deVocGenero = (el, F, op = {}) => { const L = Z.vcSubs(op.lista); let r = rng(1), fila = [], x = null, res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="text-align:center;padding:16px 10px"></div><div class="bts" style="justify-content:center">${["m", "f", "n"].map((g) => `<button class="bt" lang="de" data-g="${g}">${ART[g]}</button>`).join("")}<button class="bt peq" data-v="prox">outra</button></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -89,7 +89,7 @@
     el.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => responde(b.dataset.g))); q("[data-v=prox]").addEventListener("click", prox);
     SIM.deVocGenero._ult = { semente: (n) => { r = rng(n); fila = []; certos = feitos = 0; prox(); }, responde, prox, poe: (w) => { x = L.find((y) => y.w === w); res = null; desenha(); }, lista: () => L, est: () => ({ w: x.w, g: x.g, res, certos, feitos, pal: q("[data-v=pal]").textContent, st: q("[data-v=st]").textContent, lt: q("[data-v=lt]").textContent }) }; prox(); };
 
-  /* nome: "Mapa mental do vocabulário, grupo por grupo" · matéria: Alemão · tema: DL04 */
+  /* nome: "Mapa mental do vocabulário, grupo por grupo" · matéria: Alemão · tema: DL04, DL05 */
   SIM.deVocMapaLab = (el, F, op = {}) => { const L = op.lista, G = grupos(L); let g = G[0], pag = 0, ver = true, visto = [];
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><div class="bts"><select data-v="g" class="bt peq" aria-label="grupo" style="font-size:15px;padding:5px 8px">${G.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select><button class="bt peq" data-v="pag">próximas palavras</button><button class="bt peq" data-v="esc">esconder e lembrar</button></div></div></div><div class="palco" data-v="pal" style="padding:6px 0;overflow-x:auto"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), mapa = () => Z.vcMapa(L, g, pag), nf = () => mapa().ramos.length;
