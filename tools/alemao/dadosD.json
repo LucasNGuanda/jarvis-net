@@ -6849,6 +6849,157 @@
     "warm an=zieh-en nicht vergess-en",
     "warm.ADJ on=pull-INF not forget-INF",
     "'Don't forget to dress warmly!'"
+   ],
+   "dep": [
+    "== Dependent clauses ==",
+    "Dependent clauses follow the Vfinal scheme (if applicable, in subject-object-verb word order):",
+    "== 'That' clauses ==",
+    "Using the conjunction dass 'that':",
+    "Ich weiß, dass Erna hier ist.",
+    "Ich",
+    "I.NOM",
+    "weiß",
+    "know.PRS.1SG",
+    "dass",
+    "that",
+    "Erna",
+    "Erna.NOM",
+    "hier",
+    "here",
+    "ist",
+    "be.PRS.3SG",
+    "Ich weiß dass Erna hier ist",
+    "I.NOM know.PRS.1SG that Erna.NOM here be.PRS.3SG",
+    "'I know that Erna is here.'",
+    "Wer hat dir erzählt, dass ich bald nach England ziehe(n werde)?",
+    "wer",
+    "who.NOM",
+    "hat",
+    "have.PRS.3SG",
+    "dir",
+    "you.DAT.SG",
+    "erzähl-t",
+    "tell.PST.PTCP",
+    "dass",
+    "that",
+    "ich",
+    "I.NOM",
+    "bald",
+    "soon",
+    "nach",
+    "to",
+    "England",
+    "England.NOM",
+    "zieh-e(n",
+    "move",
+    "werd-e)",
+    "(will.PRS.1SG)",
+    "wer hat dir erzähl-t dass ich bald nach England zieh-e(n werd-e)",
+    "who.NOM have.PRS.3SG you.DAT.SG tell.PST.PTCP that I.NOM soon to England.NOM move (will.PRS.1SG)",
+    "'Who told you that I'm about to move to England?'",
+    "Dass zwei größer als eins ist, ist selbstverständlich.",
+    "dass",
+    "that",
+    "zwei",
+    "two",
+    "größer",
+    "greater",
+    "als",
+    "than",
+    "eins",
+    "one",
+    "ist,",
+    "be.PRS.3SG",
+    "ist",
+    "be.PRS.3SG",
+    "selbstverständlich",
+    "obvious",
+    "dass zwei größer als eins ist, ist selbstverständlich",
+    "that two greater than one be.PRS.3SG be.PRS.3SG obvious",
+    "'That two is greater than one is obvious.'",
+    "However, root clause V2 order occurs when omitting dass after a bridge verb:",
+    "Wir glauben, Kaffeehäuser bilden noch.",
+    "Wir",
+    "We.NOM",
+    "glauben",
+    "believe.PRS.1PL",
+    "Kaffeehäuser",
+    "coffeehouses.NOM",
+    "bilden",
+    "educate.PRS.3PL",
+    "noch",
+    "still",
+    "Wir glauben Kaffeehäuser bilden noch",
+    "We.NOM believe.PRS.1PL coffeehouses.NOM educate.PRS.3PL still",
+    "'We believe coffeehouses are still educational.'",
+    "== Clauses headed by a subordinator ==",
+    "Sie schrieb es nieder, sodass sie es nicht vergessen würde.",
+    "sie",
+    "she.NOM",
+    "schrieb",
+    "write.PRET.3SG",
+    "es",
+    "it.ACC",
+    "nieder",
+    "down",
+    "sodass",
+    "so.that",
+    "sie",
+    "she.NOM",
+    "es",
+    "it.ACC",
+    "nicht",
+    "not",
+    "vergess-en",
+    "forget.INF",
+    "würd-e",
+    "would.SUBJII-3SG",
+    "sie schrieb es nieder sodass sie es nicht vergess-en würd-e",
+    "she.NOM write.PRET.3SG it.ACC down so.that she.NOM it.ACC not forget.INF would.SUBJII-3SG",
+    "'She wrote it down so that she would not forget it.'",
+    "Wir sollten uns beeilen, damit wir rechtzeitig ankommen.",
+    "wir",
+    "we.NOM",
+    "soll-t-en",
+    "shall-PRET-1PL",
+    "uns",
+    "we.REFL",
+    "beeil-en",
+    "hurry-INF",
+    "damit",
+    "in.order.that",
+    "wir",
+    "we.NOM",
+    "rechtzeitig",
+    "in.time",
+    "an=komm-en",
+    "on=.come-INF",
+    "wir soll-t-en uns beeil-en damit wir rechtzeitig an=komm-en",
+    "we.NOM shall-PRET-1PL we.REFL hurry-INF in.order.that we.NOM in.time on=.come-INF",
+    "'We should hurry so that we arrive in time.'",
+    "Ich helfe dir, weil ich dich mag.",
+    "ich",
+    "I.NOM",
+    "helf-e",
+    "help.PRS-1SG",
+    "dir",
+    "you.3SG.DAT",
+    "weil",
+    "because",
+    "ich",
+    "I.NOM",
+    "dich",
+    "you.ACC",
+    "mag",
+    "like.PRS.1SG",
+    "ich helf-e dir weil ich dich mag",
+    "I.NOM help.PRS-1SG you.3SG.DAT because I.NOM you.ACC like.PRS.1SG",
+    "'I help you because I like you.'",
+    "== Adverbial clauses ==",
+    "An adverbial clause begins with a conjunction, defining its relation to the verb or nominal phrase described.",
+    "Als ich zum Spaß über das Wattenmeer gesegelt bin, setzte der Regen wieder ein. ('When/As I was sailing across the Wadden Sea for fun, the rain set in again.')",
+    "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
+    "Ist alles klar, [dann] kannst du froh sein. = Wenn/Falls alles klar ist, [dann] kannst du froh sein. ('If everything is clear, [then] you can be happy.')"
    ]
   },
   "url": "https://en.wikipedia.org/wiki/German_sentence_structure",
@@ -8513,6 +8664,26 @@
   "or_dep": {
    "valor": "Dependent clauses follow the Vfinal scheme (if applicable, in subject-object-verb word order):",
    "trecho": "Dependent clauses follow the Vfinal scheme (if applicable, in subject-object-verb word order):",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "sb_ponte": {
+   "valor": "However, root clause V2 order occurs when omitting dass after a bridge verb:",
+   "trecho": "However, root clause V2 order occurs when omitting dass after a bridge verb:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "sb_virg": {
+   "valor": "In German, all relative clauses are marked with commas, so they follow the general standard for dependent clauses.",
+   "trecho": "In German, all relative clauses are marked with commas, so they follow the general standard for dependent clauses.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "sb_adv": {
+   "valor": "An adverbial clause begins with a conjunction, defining its relation to the verb or nominal phrase described.",
+   "trecho": "An adverbial clause begins with a conjunction, defining its relation to the verb or nominal phrase described.",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "sb_outras": {
+   "valor": "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
+   "trecho": "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
    "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
   }
  },
@@ -38983,6 +39154,110 @@
     }
    ]
   },
+  "aber": {
+   "url": "https://en.wiktionary.org/wiki/aber",
+   "fonte": "Wiktionary (en): aber",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaːbɐ/"
+     ],
+     "trecho": "IPA(key): /ˈaːbɐ/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈabɐ/"
+     ],
+     "trecho": "IPA(key): /ˈabɐ/ (colloquial; when unstressed by regular shortening, but also used when stressed)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German aber, aver, from Old High German aber, ābar, abur, aver, avur, afur, from Proto-Germanic *aferą (“behind”). Compare Bavarian owa (“but”), Luxembourgish awer (“but”), Saterland Frisian oaber (“but”), Middle Low German āver, German Low German aver (“but”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "aber (coordinating)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "but; however; though"
+     ],
+     "exemplos": [
+      [
+       "Ich mag keine Orangen, aber ich mag Äpfel.",
+       "I don't like oranges, but I like apples."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "but; however; though",
+       [
+        [
+         "Ich mag keine Orangen, aber ich mag Äpfel.",
+         "I don't like oranges, but I like apples."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "aber",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(obsolete, except in compounds) again",
+      "(qualifier) rather; quite; unusually; used with adjectives to express a surprising degree, whether this surprise be real or for effect",
+      "(conjunctive) nonetheless, nevertheless"
+     ],
+     "exemplos": [
+      [
+       "Das ist aber teuer.",
+       "That's rather expensive. ≈ That's more expensive than I would’ve thought."
+      ],
+      [
+       "Du bist aber groß geworden!",
+       "Look how tall you’ve become! (said to a child)"
+      ],
+      [
+       "Die Wohnung ist zwar klein, ich würde sie aber gerne nehmen.",
+       "The apartment is small, nevertheless I would like to take it."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(obsolete, except in compounds) again",
+       []
+      ],
+      [
+       "(qualifier) rather; quite; unusually; used with adjectives to express a surprising degree, whether this surprise be real or for effect",
+       [
+        [
+         "Das ist aber teuer.",
+         "That's rather expensive. ≈ That's more expensive than I would’ve thought."
+        ],
+        [
+         "Du bist aber groß geworden!",
+         "Look how tall you’ve become! (said to a child)"
+        ]
+       ]
+      ],
+      [
+       "(conjunctive) nonetheless, nevertheless",
+       [
+        [
+         "Die Wohnung ist zwar klein, ich würde sie aber gerne nehmen.",
+         "The apartment is small, nevertheless I would like to take it."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
   "abfahren": {
    "url": "https://en.wiktionary.org/wiki/abfahren",
    "fonte": "Wiktionary (en): abfahren",
@@ -40118,6 +40393,243 @@
       [
        "Ich wünsche dir alles Gute.",
        "I wish you all the best."
+      ]
+     ]
+    }
+   ]
+  },
+  "als": {
+   "url": "https://en.wiktionary.org/wiki/als",
+   "fonte": "Wiktionary (en): als",
+   "pronuncia": [
+    {
+     "valores": [
+      "/als/",
+      "[al(t)s]"
+     ],
+     "trecho": "IPA(key): /als/, [al(t)s]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German alles, from Old High German also, alsō (“as, like”); equivalent to all + so. Compare English as."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "als",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(subordinating, referring to time of occurrence) at (approximately) the same moment, when, while, as",
+      "(used with a comparison or as an exception) than",
+      "(nonstandard after the 19th century) To the same degree that, as (distinguished from the aforementioned use in that comparison was between equals)",
+      "as; like; in the function of; in the form of",
+      "as if",
+      "(after negative pronoun) but, other than"
+     ],
+     "exemplos": [
+      [
+       "Als er ankam, öffnete sie die Tür.",
+       "As he arrived, she opened the door."
+      ],
+      [
+       "Als wir jung waren, spielten wir im Wald.",
+       "We played in the forest when we were young."
+      ],
+      [
+       "Zwei ist größer als eins.",
+       "Two is greater than one."
+      ],
+      [
+       "Die Kopie sieht anders aus als das Original.",
+       "The copy looks different from the original."
+      ],
+      [
+       "Er sagt nichts anderes als die Wahrheit.",
+       "He tells nothing other than the truth."
+      ],
+      [
+       "Sie verkleidete sich als Krankenschwester, um das Krankenhaus zu betreten.",
+       "She disguised herself as a nurse to enter the hospital."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating, referring to time of occurrence) at (approximately) the same moment, when, while, as",
+       [
+        [
+         "Als er ankam, öffnete sie die Tür.",
+         "As he arrived, she opened the door."
+        ],
+        [
+         "Als wir jung waren, spielten wir im Wald.",
+         "We played in the forest when we were young."
+        ]
+       ]
+      ],
+      [
+       "(used with a comparison or as an exception) than",
+       [
+        [
+         "Zwei ist größer als eins.",
+         "Two is greater than one."
+        ],
+        [
+         "Die Kopie sieht anders aus als das Original.",
+         "The copy looks different from the original."
+        ],
+        [
+         "Er sagt nichts anderes als die Wahrheit.",
+         "He tells nothing other than the truth."
+        ]
+       ]
+      ],
+      [
+       "(nonstandard after the 19th century) To the same degree that, as (distinguished from the aforementioned use in that comparison was between equals)",
+       []
+      ],
+      [
+       "as; like; in the function of; in the form of",
+       [
+        [
+         "Sie verkleidete sich als Krankenschwester, um das Krankenhaus zu betreten.",
+         "She disguised herself as a nurse to enter the hospital."
+        ],
+        [
+         "Das Wort Streichholzschächtelchen",
+         "The word Streichholzschächtelchen is often used as a tongue twister."
+        ],
+        [
+         "Wir sind Feinde, aber im Moment müssen wir uns als Freunde verhalten.",
+         "We are enemies, but for now we must act like friends."
+        ]
+       ]
+      ],
+      [
+       "as if",
+       []
+      ],
+      [
+       "(after negative pronoun) but, other than",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "also": {
+   "url": "https://en.wiktionary.org/wiki/also",
+   "fonte": "Wiktionary (en): also",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔalzoː/"
+     ],
+     "trecho": "IPA(key): /ˈʔalzoː/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German alles, from Old High German also, alsō (“as, like”); equivalent to all + so. Cognate with English also, as."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "also (coordinating)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "so, therefore"
+     ],
+     "exemplos": [
+      [
+       "Er aß zu viel Kuchen, also wurde er krank.",
+       "He ate too much cake, so he got sick."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "so, therefore",
+       [
+        [
+         "Er aß zu viel Kuchen, also wurde er krank.",
+         "He ate too much cake, so he got sick."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "also",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "then, thus, so, hence (Used to connect a sentence or clause with previous information.)",
+      "Used to introduce additional information about something previously mentioned.",
+      "(dated) thus, in this way"
+     ],
+     "exemplos": [
+      [
+       "Heute bin ich beschäftigt. Also sollen wir uns morgen treffen?",
+       "I'm busy today. Should we meet tomorrow then?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "then, thus, so, hence (Used to connect a sentence or clause with previous information.)",
+       [
+        [
+         "Heute bin ich beschäftigt. Also sollen wir uns morgen treffen?",
+         "I'm busy today. Should we meet tomorrow then?"
+        ]
+       ]
+      ],
+      [
+       "Used to introduce additional information about something previously mentioned.",
+       [
+        [
+         "Kürbiskuchengewürz, also eine Mischung aus Zimt und anderen Gewürzen, ist zu dieser Jahreszeit sehr beliebt.",
+         "Pumpkin spice, a mixture of cinnamon and other spices, is very popular at this time of year."
+        ]
+       ]
+      ],
+      [
+       "(dated) thus, in this way",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "also",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "alright (Indicates agreement with something.)",
+      "so (Used as a lead-in or to start a new topic.)",
+      "Used to resume an interrupted train of thought.",
+      "An intensifier, indicates an emotional connection to the statement."
+     ],
+     "exemplos": [
+      [
+       "Ich würde gerne spazieren. Also, los geht's!",
+       "I would like to take a walk. Alright, let's go!"
+      ],
+      [
+       "Also, was sollen wir zu Abend essen?",
+       "So, what should we have for dinner?"
+      ],
+      [
+       "Das ist nicht wichtig. Also, wie ich bereits sagte, es kommt auf den Preis an.",
+       "That's not important. As I said before, the price matters."
+      ],
+      [
+       "Schmeckt dir die Suppe? Nein, also ich hasse sie!",
+       "Do you like the soup? No, I hate it!"
       ]
      ]
     }
@@ -41474,6 +41986,320 @@
       "contraction of an (“on(to)”) +‎ das (“the”)"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "anstrengen": {
+   "url": "https://en.wiktionary.org/wiki/anstrengen",
+   "fonte": "Wiktionary (en): anstrengen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈanˌʃtʁɛŋən/",
+      "[ˈʔanˌʃtʁɛŋn̩]"
+     ],
+     "trecho": "IPA(key): /ˈanˌʃtʁɛŋən/, [ˈʔanˌʃtʁɛŋn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German anestrengen. Equivalent to an- +‎ streng +‎ -en."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "anstrengen (weak, third-person singular present strengt an, past tense strengte an, past participle angestrengt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(reflexive) to make an effort, to work hard at something, to labour",
+      "(intransitive) to put something to work, to use something, to work something",
+      "(intransitive) to exert, to strain, to exhaust",
+      "(transitive, law, a case or legal proceedings) to file"
+     ],
+     "exemplos": [
+      [
+       "Sie haben sich sehr angestrengt und es rechtzeitig geschafft.",
+       "They've really worked hard and made it in time."
+      ],
+      [
+       "sein Gehirn anstrengen",
+       "to put one's brain to work"
+      ],
+      [
+       "seine Phantasie anstrengen",
+       "to stretch one's imagination"
+      ],
+      [
+       "Lautes Singen strengt die Stimme an.",
+       "Singing loudly strains the voice."
+      ],
+      [
+       "Das heutige Training war sehr anstrengend.",
+       "Today's training was very exhausting."
+      ],
+      [
+       "einen Prozess anstrengen",
+       "to file suit"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(reflexive) to make an effort, to work hard at something, to labour",
+       [
+        [
+         "Sie haben sich sehr angestrengt und es rechtzeitig geschafft.",
+         "They've really worked hard and made it in time."
+        ]
+       ]
+      ],
+      [
+       "(intransitive) to put something to work, to use something, to work something",
+       [
+        [
+         "sein Gehirn anstrengen",
+         "to put one's brain to work"
+        ],
+        [
+         "seine Phantasie anstrengen",
+         "to stretch one's imagination"
+        ]
+       ]
+      ],
+      [
+       "(intransitive) to exert, to strain, to exhaust",
+       [
+        [
+         "Lautes Singen strengt die Stimme an.",
+         "Singing loudly strains the voice."
+        ],
+        [
+         "Das heutige Training war sehr anstrengend.",
+         "Today's training was very exhausting."
+        ]
+       ]
+      ],
+      [
+       "(transitive, law, a case or legal proceedings) to file",
+       [
+        [
+         "einen Prozess anstrengen",
+         "to file suit"
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "strengt an"
+      ],
+      "past tense": [
+       "strengte an"
+      ],
+      "past participle": [
+       "angestrengt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of anstrengen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "anstrengen"
+       ],
+       "pres|part": [
+        "anstrengend"
+       ],
+       "past|part": [
+        "angestrengt"
+       ],
+       "zu": [
+        "anzustrengen"
+       ],
+       "1|s|pres": [
+        "ich strenge an"
+       ],
+       "1|p|pres": [
+        "wir strengen an"
+       ],
+       "1|s|sub:I": [
+        "ich strenge an"
+       ],
+       "1|p|sub:I": [
+        "wir strengen an"
+       ],
+       "2|s|pres": [
+        "du strengst an"
+       ],
+       "2|p|pres": [
+        "ihr strengt an"
+       ],
+       "2|s|sub:I": [
+        "du strengest an"
+       ],
+       "2|p|sub:I": [
+        "ihr strenget an"
+       ],
+       "3|s|pres": [
+        "er strengt an"
+       ],
+       "3|p|pres": [
+        "sie strengen an"
+       ],
+       "3|s|sub:I": [
+        "er strenge an"
+       ],
+       "3|p|sub:I": [
+        "sie strengen an"
+       ],
+       "1|s|pret": [
+        "ich strengte an"
+       ],
+       "1|p|pret": [
+        "wir strengten an"
+       ],
+       "1|s|sub:II": [
+        "ich strengte an"
+       ],
+       "1|p|sub:II": [
+        "wir strengten an"
+       ],
+       "2|s|pret": [
+        "du strengtest an"
+       ],
+       "2|p|pret": [
+        "ihr strengtet an"
+       ],
+       "2|s|sub:II": [
+        "du strengtest an"
+       ],
+       "2|p|sub:II": [
+        "ihr strengtet an"
+       ],
+       "3|s|pret": [
+        "er strengte an"
+       ],
+       "3|p|pret": [
+        "sie strengten an"
+       ],
+       "3|s|sub:II": [
+        "er strengte an"
+       ],
+       "3|p|sub:II": [
+        "sie strengten an"
+       ],
+       "s|imp": [
+        "streng an (du)",
+        "strenge an (du)"
+       ],
+       "p|imp": [
+        "strengt an (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich anstrenge"
+       ],
+       "1|p|dep|pres": [
+        "dass wir anstrengen"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich anstrenge"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir anstrengen"
+       ],
+       "2|s|dep|pres": [
+        "dass du anstrengst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr anstrengt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du anstrengest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr anstrenget"
+       ],
+       "3|s|dep|pres": [
+        "dass er anstrengt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie anstrengen"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er anstrenge"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie anstrengen"
+       ],
+       "1|s|dep|pret": [
+        "dass ich anstrengte"
+       ],
+       "1|p|dep|pret": [
+        "dass wir anstrengten"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich anstrengte"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir anstrengten"
+       ],
+       "2|s|dep|pret": [
+        "dass du anstrengtest"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr anstrengtet"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du anstrengtest"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr anstrengtet"
+       ],
+       "3|s|dep|pret": [
+        "dass er anstrengte"
+       ],
+       "3|p|dep|pret": [
+        "dass sie anstrengten"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er anstrengte"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie anstrengten"
+       ]
+      }
+     }
     }
    ]
   },
@@ -45539,6 +46365,30 @@
        "Außer dich hab ich noch keinen gefragt.",
        "Except for you I haven’t asked anyone so far."
       ]
+     ],
+     "defs_ex": [
+      [
+       "(standard) except; referring to a following clause or adverb",
+       [
+        [
+         "Sie können das Spiel nicht mehr gewinnen, außer wenn sie ein Wunder schaffen.",
+         "They can’t win the match anymore, except if they produce a miracle."
+        ]
+       ]
+      ],
+      [
+       "(colloquial, otherwise nonstandard) except; referring to a noun phrase, which follows in the case suggested by the syntax of the clause",
+       [
+        [
+         "Keiner wollte mithelfen außer du und ich.",
+         "Nobody wanted to help except you and me."
+        ],
+        [
+         "Außer dich hab ich noch keinen gefragt.",
+         "Except for you I haven’t asked anyone so far."
+        ]
+       ]
+      ]
      ]
     }
    ]
@@ -48547,6 +49397,237 @@
     }
    ]
   },
+  "bevor": {
+   "url": "https://en.wiktionary.org/wiki/bevor",
+   "fonte": "Wiktionary (en): bevor",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈfoːr/",
+      "[bəˈfoːɐ̯]",
+      "[-ˈfɔɐ̯]"
+     ],
+     "trecho": "IPA(key): /bəˈfoːr/, [bəˈfoːɐ̯], [-ˈfɔɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bevor, bevorn, from Old High German bifora, biforan (“before”, adverb), from Proto-West Germanic *bifuranē. By surface analysis, be- +‎ vor. Cognate with English before."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "bevor",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "before"
+     ],
+     "exemplos": [
+      [
+       "Geh, bevor ich rasend werde.",
+       "Go before I lose my temper."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "before",
+       [
+        [
+         "Geh, bevor ich rasend werde.",
+         "Go before I lose my temper."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "bevor",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(obsolete) before [until 18th c.]"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(obsolete) before [until 18th c.]",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "bevorzugen": {
+   "url": "https://en.wiktionary.org/wiki/bevorzugen",
+   "fonte": "Wiktionary (en): bevorzugen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˌbəˈfoːɐ̯tsuːɡn/"
+     ],
+     "trecho": "IPA(key): /ˌbəˈfoːɐ̯tsuːɡn/"
+    }
+   ],
+   "etimologia": [
+    "be- +‎ Vorzug +‎ -en"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "bevorzugen (weak, third-person singular present bevorzugt, past tense bevorzugte, past participle bevorzugt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to favor, to prefer"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to favor, to prefer",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bevorzugt"
+      ],
+      "past tense": [
+       "bevorzugte"
+      ],
+      "past participle": [
+       "bevorzugt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of bevorzugen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "bevorzugen"
+       ],
+       "pres|part": [
+        "bevorzugend"
+       ],
+       "past|part": [
+        "bevorzugt"
+       ],
+       "1|s|pres": [
+        "ich bevorzuge"
+       ],
+       "1|p|pres": [
+        "wir bevorzugen"
+       ],
+       "1|s|sub:I": [
+        "ich bevorzuge"
+       ],
+       "1|p|sub:I": [
+        "wir bevorzugen"
+       ],
+       "2|s|pres": [
+        "du bevorzugst"
+       ],
+       "2|p|pres": [
+        "ihr bevorzugt"
+       ],
+       "2|s|sub:I": [
+        "du bevorzugest"
+       ],
+       "2|p|sub:I": [
+        "ihr bevorzuget"
+       ],
+       "3|s|pres": [
+        "er bevorzugt"
+       ],
+       "3|p|pres": [
+        "sie bevorzugen"
+       ],
+       "3|s|sub:I": [
+        "er bevorzuge"
+       ],
+       "3|p|sub:I": [
+        "sie bevorzugen"
+       ],
+       "1|s|pret": [
+        "ich bevorzugte"
+       ],
+       "1|p|pret": [
+        "wir bevorzugten"
+       ],
+       "1|s|sub:II": [
+        "ich bevorzugte"
+       ],
+       "1|p|sub:II": [
+        "wir bevorzugten"
+       ],
+       "2|s|pret": [
+        "du bevorzugtest"
+       ],
+       "2|p|pret": [
+        "ihr bevorzugtet"
+       ],
+       "2|s|sub:II": [
+        "du bevorzugtest"
+       ],
+       "2|p|sub:II": [
+        "ihr bevorzugtet"
+       ],
+       "3|s|pret": [
+        "er bevorzugte"
+       ],
+       "3|p|pret": [
+        "sie bevorzugten"
+       ],
+       "3|s|sub:II": [
+        "er bevorzugte"
+       ],
+       "3|p|sub:II": [
+        "sie bevorzugten"
+       ],
+       "s|imp": [
+        "bevorzug (du)",
+        "bevorzuge (du)"
+       ],
+       "p|imp": [
+        "bevorzugt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "bewerben": {
    "url": "https://en.wiktionary.org/wiki/bewerben",
    "fonte": "Wiktionary (en): bewerben",
@@ -49013,6 +50094,180 @@
     }
    ]
   },
+  "bilden": {
+   "url": "https://en.wiktionary.org/wiki/bilden",
+   "fonte": "Wiktionary (en): bilden",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbɪldən/",
+      "[ˈbɪldn̩]"
+     ],
+     "trecho": "IPA(key): /ˈbɪldən/, [ˈbɪldn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bilden, bileden, a merger from Old High German biliden, from Proto-West Germanic *biliþþjan, and Old High German bilidōn, from Proto-West Germanic *biliþōn, both derived from *biliþi (whence German Bild). By surface analysis, Bild +‎ -en. Cognate with Dutch beelden and Swedis"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "bilden (weak, third-person singular present bildet, past tense bildete, past participle gebildet, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to form, to train",
+      "(reflexive) to educate oneself"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to form, to train",
+       []
+      ],
+      [
+       "(reflexive) to educate oneself",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bildet"
+      ],
+      "past tense": [
+       "bildete"
+      ],
+      "past participle": [
+       "gebildet"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of bilden (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "bilden"
+       ],
+       "pres|part": [
+        "bildend"
+       ],
+       "past|part": [
+        "gebildet"
+       ],
+       "1|s|pres": [
+        "ich bilde"
+       ],
+       "1|p|pres": [
+        "wir bilden"
+       ],
+       "1|s|sub:I": [
+        "ich bilde"
+       ],
+       "1|p|sub:I": [
+        "wir bilden"
+       ],
+       "2|s|pres": [
+        "du bildest"
+       ],
+       "2|p|pres": [
+        "ihr bildet"
+       ],
+       "2|s|sub:I": [
+        "du bildest"
+       ],
+       "2|p|sub:I": [
+        "ihr bildet"
+       ],
+       "3|s|pres": [
+        "er bildet"
+       ],
+       "3|p|pres": [
+        "sie bilden"
+       ],
+       "3|s|sub:I": [
+        "er bilde"
+       ],
+       "3|p|sub:I": [
+        "sie bilden"
+       ],
+       "1|s|pret": [
+        "ich bildete"
+       ],
+       "1|p|pret": [
+        "wir bildeten"
+       ],
+       "1|s|sub:II": [
+        "ich bildete"
+       ],
+       "1|p|sub:II": [
+        "wir bildeten"
+       ],
+       "2|s|pret": [
+        "du bildetest"
+       ],
+       "2|p|pret": [
+        "ihr bildetet"
+       ],
+       "2|s|sub:II": [
+        "du bildetest"
+       ],
+       "2|p|sub:II": [
+        "ihr bildetet"
+       ],
+       "3|s|pret": [
+        "er bildete"
+       ],
+       "3|p|pret": [
+        "sie bildeten"
+       ],
+       "3|s|sub:II": [
+        "er bildete"
+       ],
+       "3|p|sub:II": [
+        "sie bildeten"
+       ],
+       "s|imp": [
+        "bild (du)",
+        "bilde (du)"
+       ],
+       "p|imp": [
+        "bildet (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "billig": {
    "url": "https://en.wiktionary.org/wiki/billig",
    "fonte": "Wiktionary (en): billig",
@@ -49196,6 +50451,30 @@
       [
        "Ihre Haare sind braun bis dunkelbraun.",
        "Her hair is brown to dark brown."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating, temporal) until",
+       [
+        [
+         "Wir warten hier, bis das Gewitter vorbei ist.",
+         "We'll wait here until the thunderstorm is over."
+        ]
+       ]
+      ],
+      [
+       "(coordinating) to",
+       [
+        [
+         "Ich arbeite 40 bis 50 Stunden in der Woche.",
+         "I work 40 to 50 hours a week."
+        ],
+        [
+         "Ihre Haare sind braun bis dunkelbraun.",
+         "Her hair is brown to dark brown."
+        ]
+       ]
       ]
      ]
     },
@@ -50868,6 +52147,129 @@
     }
    ]
   },
+  "da": {
+   "url": "https://en.wiktionary.org/wiki/da",
+   "fonte": "Wiktionary (en): da",
+   "pronuncia": [
+    {
+     "valores": [
+      "/daː/",
+      "[däː]"
+     ],
+     "trecho": "IPA(key): /daː/, [däː]"
+    }
+   ],
+   "etimologia": [
+    "From a merger of three interrelated adverbs: 1.) Middle High German dā, dār (“there, at that place”), from Old High German thār, dār, from Proto-West Germanic *þār. 2.) Middle High German dar, dare (“thither, to that place”), from Old High German thara, dara, from an extended form of the former. 3.)"
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "da",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(local) there",
+      "(temporal) then; so; at that moment",
+      "(colloquial) replaces any pronominal adverb when the context is clear",
+      "present, here, there (having arrived, being around in the topical location, regardless of whether this matches the speaker's position)"
+     ],
+     "exemplos": [
+      [
+       "Wir fahren nach Hamburg. Meine Frau hat eine Freundin, die da wohnt.",
+       "We’re going to Hamburg. My wife has a friend who lives there."
+      ],
+      [
+       "Ich war gerade eingeschlafen, und da kam ein Anruf.",
+       "I had just fallen asleep, and that’s when someone called."
+      ],
+      [
+       "Er hat immer weiter auf mich eingeschrien. Da bin ich einfach gegangen.",
+       "He just kept on shouting at me. So I just left."
+      ],
+      [
+       "Die Gäste sind noch nicht da.",
+       "The guests aren’t here yet."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(local) there",
+       [
+        [
+         "Wir fahren nach Hamburg. Meine Frau hat eine Freundin, die da wohnt.",
+         "We’re going to Hamburg. My wife has a friend who lives there."
+        ]
+       ]
+      ],
+      [
+       "(temporal) then; so; at that moment",
+       [
+        [
+         "Ich war gerade eingeschlafen, und da kam ein Anruf.",
+         "I had just fallen asleep, and that’s when someone called."
+        ],
+        [
+         "Er hat immer weiter auf mich eingeschrien. Da bin ich einfach gegangen.",
+         "He just kept on shouting at me. So I just left."
+        ]
+       ]
+      ],
+      [
+       "(colloquial) replaces any pronominal adverb when the context is clear",
+       []
+      ],
+      [
+       "present, here, there (having arrived, being around in the topical location, regardless of whether this matches the speaker's position)",
+       [
+        [
+         "Die Gäste sind noch nicht da.",
+         "The guests aren’t here yet."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "da",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "since; as; because; given that",
+      "(literary, dated) when"
+     ],
+     "exemplos": [
+      [
+       "Am Tag, da die Wahrheit offenbar wird, ist es zur Umkehr zu spät.",
+       "On the day when the Truth will become manifest, it will be too late for penitence."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "since; as; because; given that",
+       [
+        [
+         "Da die Stelle mit häufigen Auslandskontakten verbunden ist, sind gute Fremdsprachenkenntnisse unerlässlich.",
+         "Since the position involves frequent international contacts, good foreign-language skills are essential."
+        ]
+       ]
+      ],
+      [
+       "(literary, dated) when",
+       [
+        [
+         "Am Tag, da die Wahrheit offenbar wird, ist es zur Umkehr zu spät.",
+         "On the day when the Truth will become manifest, it will be too late for penitence."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
   "dabei": {
    "url": "https://en.wiktionary.org/wiki/dabei",
    "fonte": "Wiktionary (en): dabei",
@@ -51135,7 +52537,13 @@
      "defs": [
       "however, by contrast, on the other hand"
      ],
-     "exemplos": []
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "however, by contrast, on the other hand",
+       []
+      ]
+     ]
     }
    ]
   },
@@ -51195,6 +52603,17 @@
       [
        "Beeil dich, damit wir bald losfahren können.",
        "Hurry up so that we can take off soon."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating) so that, in order that",
+       [
+        [
+         "Beeil dich, damit wir bald losfahren können.",
+         "Hurry up so that we can take off soon."
+        ]
+       ]
       ]
      ]
     }
@@ -51421,6 +52840,72 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "dann": {
+   "url": "https://en.wiktionary.org/wiki/dann",
+   "fonte": "Wiktionary (en): dann",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dan/"
+     ],
+     "trecho": "IPA(key): /dan/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dann, from Old High German danne, from Proto-West Germanic *þan. Cognate with English then and than."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "dann",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "then, after that",
+      "then, in that case"
+     ],
+     "exemplos": [
+      [
+       "Ich ziehe mich erst an, dann frühstücke ich.",
+       "First I'm getting dressed, then I'll have breakfast."
+      ],
+      [
+       "selbst dann",
+       "even then"
+      ],
+      [
+       "Wenn du dich anstrengst, dann schaffst du es.",
+       "If you make an effort, then you'll be able to do it."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "then, after that",
+       [
+        [
+         "Ich ziehe mich erst an, dann frühstücke ich.",
+         "First I'm getting dressed, then I'll have breakfast."
+        ]
+       ]
+      ],
+      [
+       "then, in that case",
+       [
+        [
+         "selbst dann",
+         "even then"
+        ],
+        [
+         "Wenn du dich anstrengst, dann schaffst du es.",
+         "If you make an effort, then you'll be able to do it."
+        ]
+       ]
+      ]
+     ]
     }
    ]
   },
@@ -51862,7 +53347,84 @@
      "defs": [
       "obsolete spelling of dass"
      ],
-     "exemplos": []
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "obsolete spelling of dass",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "dass": {
+   "url": "https://en.wiktionary.org/wiki/dass",
+   "fonte": "Wiktionary (en): dass",
+   "pronuncia": [
+    {
+     "valores": [
+      "/das/",
+      "/dɑs/"
+     ],
+     "trecho": "IPA(key): /das/, /dɑs/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German daȥ, from Old High German daȥ, from Proto-Germanic *þat. Compare Dutch dat, Low German dat, datt, English that. Doublet of das. Distinction from das is purely orthographical convention."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "dass",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(subordinating) that",
+      "(subordinating, chiefly colloquial) so that",
+      "^ Regeln und Wörterverzeichniß für die deutsche Rechtschreibung, zum Gebrauch in den württembergischen Schulanstalten amtlich festgestellt (Stuttgart, Verlag der J. B. Metzlerschen Buchhandlung, 1861), page 12f.",
+      "^ Regeln und Wörterverzeichnis für die deutsche Rechtschreibung zum Gebrauch in den sächsischen Schulen. Im Auftrage des Königl. Ministeriums des Kultus und öffentlichen Unterrichts herausgegeben. (Generalverordnung vom 9. Oktober 1880.) (Dresden, Verlag von Alwin Huhle (Carl Adlers Buchhandlung), 1880), page 8f.",
+      "^ Regeln und Wörterverzeichnis für die deutsche Rechtschreibung zum Gebrauch in den preußischen Schulen. Herausgegeben im Auftrage des Königlichen Ministeriums der geistlichen, Unterrichts- und Medizinal-Angelegenheiten (Zweiter Neudruck. Berlin, Weidmannsche Buchhandlung, 1883; Zweiter Neudruck. Neu durchgesehen. Berlin, Weidmannsche Buchhandlung, 1887), page 8f.",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Ich habe gehört, dass du krank bist.",
+       "I was told that you are sick."
+      ],
+      [
+       "Es ist schön, dass du bei mir bist.",
+       "It's nice that you're with me."
+      ],
+      [
+       "Beeil dich, dass wir bald losfahren können.",
+       "Hurry up so that we can take off soon."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating) that",
+       [
+        [
+         "Ich habe gehört, dass du krank bist.",
+         "I was told that you are sick."
+        ],
+        [
+         "Es ist schön, dass du bei mir bist.",
+         "It's nice that you're with me."
+        ]
+       ]
+      ],
+      [
+       "(subordinating, chiefly colloquial) so that",
+       [
+        [
+         "Beeil dich, dass wir bald losfahren können.",
+         "Hurry up so that we can take off soon."
+        ]
+       ]
+      ]
+     ]
     }
    ]
   },
@@ -52635,6 +54197,151 @@
     }
    ]
   },
+  "denn": {
+   "url": "https://en.wiktionary.org/wiki/denn",
+   "fonte": "Wiktionary (en): denn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dɛn/",
+      "[dɛn]"
+     ],
+     "trecho": "IPA(key): /dɛn/, [dɛn]"
+    },
+    {
+     "valores": [
+      "/dən/",
+      "/dn̩/",
+      "/n/"
+     ],
+     "trecho": "(modal particle in quick speech) IPA(key): /dən/, /dn̩/, /n/ (maximally reduced)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German denne, tenne, from Old High German denna, a variant of danne, from Proto-West Germanic *þan. Doublet of dann. Denn and dann were originally mere different spellings of the same word, but in the 18th century they were prescriptively differentiated by grammarians, similarly to "
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "denn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "for; because; since",
+      "(after a comparative, archaic or dialectal) than"
+     ],
+     "exemplos": [
+      [
+       "Ich möchte diese Hose kaufen, denn sie gefällt mir sehr.",
+       "I'd like to buy these pants since I like them a lot."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "for; because; since",
+       [
+        [
+         "Ich möchte diese Hose kaufen, denn sie gefällt mir sehr.",
+         "I'd like to buy these pants since I like them a lot."
+        ]
+       ]
+      ],
+      [
+       "(after a comparative, archaic or dialectal) than",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "denn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(in a question, modal particle) so, then, ever, but, now; used for emphasis or to express interest, surprise or doubt, or in rhetorical questions",
+      "(rather rare) thus, so; expresses a consequence; see usage notes",
+      "(colloquial, regional, Northern Germany) then, after that, in that case",
+      "(highly archaic outside of \"es sei denn\") unless (marks a negatively exceptive clause, with subjunctive)"
+     ],
+     "exemplos": [
+      [
+       "Wieso denn?",
+       "How so, then?"
+      ],
+      [
+       "Was denn?",
+       "But what?"
+      ],
+      [
+       "Wann kommt denn dein Zug?",
+       "So when's your train coming?"
+      ],
+      [
+       "Meine Güte! Was ist denn mit deinen Haaren passiert?",
+       "My goodness! What the everloving hell happened to your hair?"
+      ],
+      [
+       "Man sollte diesseits des Grabes niemanden preisen, er habe denn glücklich vollendet.",
+       "One should not praise anyone before the grave unless he has completed [his life] successfully"
+      ],
+      [
+       "Es ist kein Bauer gut, er habe denn Haare auf den Zähnen.",
+       "No farmer is good unless he has hair on his teeth."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(in a question, modal particle) so, then, ever, but, now; used for emphasis or to express interest, surprise or doubt, or in rhetorical questions",
+       [
+        [
+         "Wieso denn?",
+         "How so, then?"
+        ],
+        [
+         "Was denn?",
+         "But what?"
+        ],
+        [
+         "Wann kommt denn dein Zug?",
+         "So when's your train coming?"
+        ],
+        [
+         "Meine Güte! Was ist denn mit deinen Haaren passiert?",
+         "My goodness! What the everloving hell happened to your hair?"
+        ]
+       ]
+      ],
+      [
+       "(rather rare) thus, so; expresses a consequence; see usage notes",
+       []
+      ],
+      [
+       "(colloquial, regional, Northern Germany) then, after that, in that case",
+       []
+      ],
+      [
+       "(highly archaic outside of \"es sei denn\") unless (marks a negatively exceptive clause, with subjunctive)",
+       [
+        [
+         "Man sollte diesseits des Grabes niemanden preisen, er habe denn glücklich vollendet.",
+         "One should not praise anyone before the grave unless he has completed [his life] successfully"
+        ],
+        [
+         "Es ist kein Bauer gut, er habe denn Haare auf den Zähnen.",
+         "No farmer is good unless he has hair on his teeth."
+        ],
+        [
+         "Narren kann niemand gefallen, er sage denn etwas, das sie gern hören.",
+         "No one can please fools, unless he says something they like to hear."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
   "der": {
    "url": "https://en.wiktionary.org/wiki/der",
    "fonte": "Wiktionary (en): der",
@@ -52889,6 +54596,41 @@
     }
    ]
   },
+  "deshalb": {
+   "url": "https://en.wiktionary.org/wiki/deshalb",
+   "fonte": "Wiktionary (en): deshalb",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdɛshalp/",
+      "/dɛsˈhalp/"
+     ],
+     "trecho": "IPA(key): /ˈdɛshalp/, /dɛsˈhalp/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German deshalp, from Middle High German des, dez (“from that, therefore, thereon”) + halp (“half”). Cognate to Low German diäßhalw (Paderbornisch)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "deshalb",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(conjunctive) therefore; for that (reason), because of that"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(conjunctive) therefore; for that (reason), because of that",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "dessen": {
    "url": "https://en.wiktionary.org/wiki/dessen",
    "fonte": "Wiktionary (en): dessen",
@@ -52942,6 +54684,40 @@
        "die"
       ]
      }
+    }
+   ]
+  },
+  "deswegen": {
+   "url": "https://en.wiktionary.org/wiki/deswegen",
+   "fonte": "Wiktionary (en): deswegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdɛsˈveːɡn̩/"
+     ],
+     "trecho": "IPA(key): /ˈdɛsˈveːɡn̩/"
+    }
+   ],
+   "etimologia": [
+    "Univerbation of des (“the, that”) +‎ wegen (“because of”), using postpositive wegen."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "deswegen",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "therefore, because of that"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "therefore, because of that",
+       []
+      ]
+     ]
     }
    ]
   },
@@ -53338,6 +55114,132 @@
       "(reflexive pronoun) dative of du; yourself, to yourself."
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "doch": {
+   "url": "https://en.wiktionary.org/wiki/doch",
+   "fonte": "Wiktionary (en): doch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dɔx/"
+     ],
+     "trecho": "IPA(key): /dɔx/ (standard)"
+    },
+    {
+     "valores": [
+      "/dɔ/",
+      "/do/"
+     ],
+     "trecho": "IPA(key): /dɔ/, /do/ (chiefly southern Germany and Austria by influence of Bavarian; also in northern Germany in some positions, e.g. before nicht)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German doch, from Old High German doh, from Proto-West Germanic *þauh, from Proto-Germanic *þauh. Cognate to Old English þēah (English though)."
+   ],
+   "entradas": [
+    {
+     "classe": "Particle",
+     "cabeca": "doch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(in response to a negative question or statement) yes; surely; really; on the contrary"
+     ],
+     "exemplos": [
+      [
+       "Das darfst du nicht sagen. — Doch!",
+       "You can’t say that. — Yes, I can!"
+      ],
+      [
+       "Wirst du nicht kommen? — Doch!",
+       "Aren't you going to come? — Yes, I am!"
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "doch (coordinating)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "though; yet; but; however; nevertheless"
+     ],
+     "exemplos": [
+      [
+       "Ich wollte mir eine Bretzel kaufen, doch ich hatte kein Geld dabei.",
+       "I wanted to buy a pretzel, but I didn't have any money with me."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "though; yet; but; however; nevertheless",
+       [
+        [
+         "Ich wollte mir eine Bretzel kaufen, doch ich hatte kein Geld dabei.",
+         "I wanted to buy a pretzel, but I didn't have any money with me."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "doch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "after all; yet; however; nevertheless",
+      "used for emphasis; really; just",
+      "indicates proposal; why don't you/we"
+     ],
+     "exemplos": [
+      [
+       "Ich bin gestern Abend doch nicht zu der Party gegangen.",
+       "I didn't go to last night's party after all."
+      ],
+      [
+       "Du bist doch nicht ganz dicht!",
+       "You're really out of your mind!"
+      ],
+      [
+       "Komm doch mal mit.",
+       "Why don't you just come [with us]?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "after all; yet; however; nevertheless",
+       [
+        [
+         "Ich bin gestern Abend doch nicht zu der Party gegangen.",
+         "I didn't go to last night's party after all."
+        ]
+       ]
+      ],
+      [
+       "used for emphasis; really; just",
+       [
+        [
+         "Du bist doch nicht ganz dicht!",
+         "You're really out of your mind!"
+        ]
+       ]
+      ],
+      [
+       "indicates proposal; why don't you/we",
+       [
+        [
+         "Komm doch mal mit.",
+         "Why don't you just come [with us]?"
+        ]
+       ]
+      ]
+     ]
     }
    ]
   },
@@ -55444,6 +57346,323 @@
        ],
        "3|p|dep|sub:II": [
         "dass sie einlüden"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "einsetzen": {
+   "url": "https://en.wiktionary.org/wiki/einsetzen",
+   "fonte": "Wiktionary (en): einsetzen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔaɪ̯nzɛtsn̩/",
+      "/ˈʔaɪ̯nzɛtsən/"
+     ],
+     "trecho": "IPA(key): /ˈʔaɪ̯nzɛtsn̩/, /ˈʔaɪ̯nzɛtsən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German īnsetzen, insetzen, from Old High German insezzen, from Proto-West Germanic *insattjan. Equivalent to ein- +‎ setzen. Compare English inset."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "einsetzen (weak, third-person singular present setzt ein, past tense setzte ein, past participle eingesetzt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to put in; set in; insert",
+      "(medicine) to implant",
+      "to use; employ",
+      "to appoint",
+      "to risk",
+      "to stake",
+      "(intransitive) to start; begin",
+      "(reflexive) to speak up for; to dedicate considerable mental or physical energy in pursuit of [with für (+ accusative) ‘someone/a goal’]"
+     ],
+     "exemplos": [
+      [
+       "Wir sollten ihn als Leiter der Kommission einsetzen.",
+       "We should appoint him (as) head of the commission."
+      ],
+      [
+       "Für die Rettung der anderen setzte er sein Leben ein.",
+       "He risked his life to save the others."
+      ],
+      [
+       "Wir werden uns nachdrücklich dafür einsetzen.",
+       "We will do all we can to achieve this goal."
+      ],
+      [
+       "sich weiterhin dafür einsetzen.",
+       "to continue to advocate."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "to put in; set in; insert",
+       []
+      ],
+      [
+       "(medicine) to implant",
+       []
+      ],
+      [
+       "to use; employ",
+       []
+      ],
+      [
+       "to appoint",
+       [
+        [
+         "Wir sollten ihn als Leiter der Kommission einsetzen.",
+         "We should appoint him (as) head of the commission."
+        ]
+       ]
+      ],
+      [
+       "to risk",
+       [
+        [
+         "Für die Rettung der anderen setzte er sein Leben ein.",
+         "He risked his life to save the others."
+        ]
+       ]
+      ],
+      [
+       "to stake",
+       []
+      ],
+      [
+       "(intransitive) to start; begin",
+       []
+      ],
+      [
+       "(reflexive) to speak up for; to dedicate considerable mental or physical energy in pursuit of [with für (+ accusative) ‘someone/a goal’]",
+       [
+        [
+         "Wir werden uns nachdrücklich dafür einsetzen.",
+         "We will do all we can to achieve this goal."
+        ],
+        [
+         "sich weiterhin dafür einsetzen.",
+         "to continue to advocate."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "setzt ein"
+      ],
+      "past tense": [
+       "setzte ein"
+      ],
+      "past participle": [
+       "eingesetzt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of einsetzen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "einsetzen"
+       ],
+       "pres|part": [
+        "einsetzend"
+       ],
+       "past|part": [
+        "eingesetzt"
+       ],
+       "zu": [
+        "einzusetzen"
+       ],
+       "1|s|pres": [
+        "ich setze ein"
+       ],
+       "1|p|pres": [
+        "wir setzen ein"
+       ],
+       "1|s|sub:I": [
+        "ich setze ein"
+       ],
+       "1|p|sub:I": [
+        "wir setzen ein"
+       ],
+       "2|s|pres": [
+        "du setzt ein"
+       ],
+       "2|p|pres": [
+        "ihr setzt ein"
+       ],
+       "2|s|sub:I": [
+        "du setzest ein"
+       ],
+       "2|p|sub:I": [
+        "ihr setzet ein"
+       ],
+       "3|s|pres": [
+        "er setzt ein"
+       ],
+       "3|p|pres": [
+        "sie setzen ein"
+       ],
+       "3|s|sub:I": [
+        "er setze ein"
+       ],
+       "3|p|sub:I": [
+        "sie setzen ein"
+       ],
+       "1|s|pret": [
+        "ich setzte ein"
+       ],
+       "1|p|pret": [
+        "wir setzten ein"
+       ],
+       "1|s|sub:II": [
+        "ich setzte ein"
+       ],
+       "1|p|sub:II": [
+        "wir setzten ein"
+       ],
+       "2|s|pret": [
+        "du setztest ein"
+       ],
+       "2|p|pret": [
+        "ihr setztet ein"
+       ],
+       "2|s|sub:II": [
+        "du setztest ein"
+       ],
+       "2|p|sub:II": [
+        "ihr setztet ein"
+       ],
+       "3|s|pret": [
+        "er setzte ein"
+       ],
+       "3|p|pret": [
+        "sie setzten ein"
+       ],
+       "3|s|sub:II": [
+        "er setzte ein"
+       ],
+       "3|p|sub:II": [
+        "sie setzten ein"
+       ],
+       "s|imp": [
+        "setz ein (du)",
+        "setze ein (du)"
+       ],
+       "p|imp": [
+        "setzt ein (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich einsetze"
+       ],
+       "1|p|dep|pres": [
+        "dass wir einsetzen"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich einsetze"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir einsetzen"
+       ],
+       "2|s|dep|pres": [
+        "dass du einsetzt"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr einsetzt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du einsetzest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr einsetzet"
+       ],
+       "3|s|dep|pres": [
+        "dass er einsetzt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie einsetzen"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er einsetze"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie einsetzen"
+       ],
+       "1|s|dep|pret": [
+        "dass ich einsetzte"
+       ],
+       "1|p|dep|pret": [
+        "dass wir einsetzten"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich einsetzte"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir einsetzten"
+       ],
+       "2|s|dep|pret": [
+        "dass du einsetztest"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr einsetztet"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du einsetztest"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr einsetztet"
+       ],
+       "3|s|dep|pret": [
+        "dass er einsetzte"
+       ],
+       "3|p|dep|pret": [
+        "dass sie einsetzten"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er einsetzte"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie einsetzten"
        ]
       }
      }
@@ -59048,6 +61267,30 @@
        "Lass uns das Fenster zumachen, falls es anfängt zu regnen.",
        "Let's close the window, in case it starts raining."
       ]
+     ],
+     "defs_ex": [
+      [
+       "(conditional, somewhat formal) if, in the event that",
+       [
+        [
+         "Falls es anfängt zu regnen, müssen wir das Fenster zumachen.",
+         "If it starts raining, we need to close the window."
+        ],
+        [
+         "Falls es keinen Nebel gibt, genießen Sie die Sonne.",
+         "If there is no fog, enjoy the sun."
+        ]
+       ]
+      ],
+      [
+       "(chiefly colloquial) in case, in order to be prepared if",
+       [
+        [
+         "Lass uns das Fenster zumachen, falls es anfängt zu regnen.",
+         "Let's close the window, in case it starts raining."
+        ]
+       ]
+      ]
      ]
     }
    ]
@@ -61103,6 +63346,179 @@
        ],
        "p|imp": [
         "freut (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "frühstücken": {
+   "url": "https://en.wiktionary.org/wiki/frühstücken",
+   "fonte": "Wiktionary (en): frühstücken",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfʁyːˌʃtʏkən/"
+     ],
+     "trecho": "IPA(key): /ˈfʁyːˌʃtʏkən/"
+    }
+   ],
+   "etimologia": [
+    "Frühstück (“breakfast”) +‎ -en"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "frühstücken (weak, third-person singular present frühstückt, past tense frühstückte, past participle gefrühstückt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to have breakfast, to breakfast (to eat the morning meal)",
+      "(transitive) to have something for breakfast (to eat as one's morning meal)"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(intransitive) to have breakfast, to breakfast (to eat the morning meal)",
+       []
+      ],
+      [
+       "(transitive) to have something for breakfast (to eat as one's morning meal)",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "frühstückt"
+      ],
+      "past tense": [
+       "frühstückte"
+      ],
+      "past participle": [
+       "gefrühstückt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of frühstücken (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "frühstücken"
+       ],
+       "pres|part": [
+        "frühstückend"
+       ],
+       "past|part": [
+        "gefrühstückt"
+       ],
+       "1|s|pres": [
+        "ich frühstücke"
+       ],
+       "1|p|pres": [
+        "wir frühstücken"
+       ],
+       "1|s|sub:I": [
+        "ich frühstücke"
+       ],
+       "1|p|sub:I": [
+        "wir frühstücken"
+       ],
+       "2|s|pres": [
+        "du frühstückst"
+       ],
+       "2|p|pres": [
+        "ihr frühstückt"
+       ],
+       "2|s|sub:I": [
+        "du frühstückest"
+       ],
+       "2|p|sub:I": [
+        "ihr frühstücket"
+       ],
+       "3|s|pres": [
+        "er frühstückt"
+       ],
+       "3|p|pres": [
+        "sie frühstücken"
+       ],
+       "3|s|sub:I": [
+        "er frühstücke"
+       ],
+       "3|p|sub:I": [
+        "sie frühstücken"
+       ],
+       "1|s|pret": [
+        "ich frühstückte"
+       ],
+       "1|p|pret": [
+        "wir frühstückten"
+       ],
+       "1|s|sub:II": [
+        "ich frühstückte"
+       ],
+       "1|p|sub:II": [
+        "wir frühstückten"
+       ],
+       "2|s|pret": [
+        "du frühstücktest"
+       ],
+       "2|p|pret": [
+        "ihr frühstücktet"
+       ],
+       "2|s|sub:II": [
+        "du frühstücktest"
+       ],
+       "2|p|sub:II": [
+        "ihr frühstücktet"
+       ],
+       "3|s|pret": [
+        "er frühstückte"
+       ],
+       "3|p|pret": [
+        "sie frühstückten"
+       ],
+       "3|s|sub:II": [
+        "er frühstückte"
+       ],
+       "3|p|sub:II": [
+        "sie frühstückten"
+       ],
+       "s|imp": [
+        "frühstück (du)",
+        "frühstücke (du)"
+       ],
+       "p|imp": [
+        "frühstückt (ihr)"
        ]
       },
       "marcas": {
@@ -68205,6 +70621,72 @@
     }
    ]
   },
+  "indem": {
+   "url": "https://en.wiktionary.org/wiki/indem",
+   "fonte": "Wiktionary (en): indem",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɪnˈdeːm/"
+     ],
+     "trecho": "IPA(key): /ɪnˈdeːm/"
+    }
+   ],
+   "etimologia": [
+    "Univerbation of in +‎ dem."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "indem (subordinating)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "by (expressing a means)",
+      "(archaic) while, as (expressing simultaneity)"
+     ],
+     "exemplos": [
+      [
+       "Thomas hat das Geld verdient, indem er Limonade verkauft hat.",
+       "Thomas earned the money by selling lemonade."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "by (expressing a means)",
+       [
+        [
+         "Thomas hat das Geld verdient, indem er Limonade verkauft hat.",
+         "Thomas earned the money by selling lemonade."
+        ]
+       ]
+      ],
+      [
+       "(archaic) while, as (expressing simultaneity)",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "indem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic) meanwhile"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(archaic) meanwhile",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "ins": {
    "url": "https://en.wiktionary.org/wiki/ins",
    "fonte": "Wiktionary (en): ins",
@@ -68866,6 +71348,77 @@
       [
        "jedes Mal",
        "every time"
+      ]
+     ]
+    }
+   ]
+  },
+  "jedoch": {
+   "url": "https://en.wiktionary.org/wiki/jedoch",
+   "fonte": "Wiktionary (en): jedoch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/jeːˈdɔx/"
+     ],
+     "trecho": "IPA(key): /jeːˈdɔx/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German iedoch, idoch, ēdoch, from Old High German iodoh, iothoh. Equivalent to je +‎ doch. Compare Dutch edoch."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "jedoch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(conjunctive) however, yet, nevertheless"
+     ],
+     "exemplos": [
+      [
+       "Ich mag Schokolade, jedoch bevorzuge ich Äpfel.",
+       "I like chocolate, but I prefer apples."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(conjunctive) however, yet, nevertheless",
+       [
+        [
+         "Ich mag Schokolade, jedoch bevorzuge ich Äpfel.",
+         "I like chocolate, but I prefer apples."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "jedoch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "but"
+     ],
+     "exemplos": [
+      [
+       "Er versuchte es immer wieder, jedoch ohne Erfolg.",
+       "He tried again and again, but without success."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "but",
+       [
+        [
+         "Er versuchte es immer wieder, jedoch ohne Erfolg.",
+         "He tried again and again, but without success."
+        ]
+       ]
       ]
      ]
     }
@@ -77657,6 +80210,64 @@
     }
    ]
   },
+  "nachdem": {
+   "url": "https://en.wiktionary.org/wiki/nachdem",
+   "fonte": "Wiktionary (en): nachdem",
+   "pronuncia": [
+    {
+     "valores": [
+      "/naːxˈdeːm/"
+     ],
+     "trecho": "IPA(key): /naːxˈdeːm/"
+    }
+   ],
+   "etimologia": [
+    "Equivalent to nach dem, an inflected form which has been used together as a conjunction from Old High German nâh diu."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "nachdem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "after (that)",
+      "given that, being that",
+      "^ Tatoeba No. 1046086"
+     ],
+     "exemplos": [
+      [
+       "Ich ging aus, nachdem ich mich angezogen hatte.",
+       "I went out after I got dressed."
+      ],
+      [
+       "Tom kam, nachdem Mary gegangen war.",
+       "Tom came after Mary left."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "after (that)",
+       [
+        [
+         "Ich ging aus, nachdem ich mich angezogen hatte.",
+         "I went out after I got dressed."
+        ],
+        [
+         "Tom kam, nachdem Mary gegangen war.",
+         "Tom came after Mary left."
+        ]
+       ]
+      ],
+      [
+       "given that, being that",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "nah": {
    "url": "https://en.wiktionary.org/wiki/nah",
    "fonte": "Wiktionary (en): nah",
@@ -78388,6 +80999,257 @@
     }
    ]
   },
+  "niederschreiben": {
+   "url": "https://en.wiktionary.org/wiki/niederschreiben",
+   "fonte": "Wiktionary (en): niederschreiben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈniːdɐˌʃʁaɪ̯bn̩/"
+     ],
+     "trecho": "IPA(key): /ˈniːdɐˌʃʁaɪ̯bn̩/"
+    }
+   ],
+   "etimologia": [
+    "nieder- +‎ schreiben"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "niederschreiben (class 1 strong, third-person singular present schreibt nieder, past tense schrieb nieder, past participle niedergeschrieben, auxiliary haben) (transitive)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to write down, to put into writing (as a lasting record, not typically of throwaway notes)"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to write down, to put into writing (as a lasting record, not typically of throwaway notes)",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "schreibt nieder"
+      ],
+      "past tense": [
+       "schrieb nieder"
+      ],
+      "past participle": [
+       "niedergeschrieben"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 1 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of niederschreiben (class 1 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "niederschreiben"
+       ],
+       "pres|part": [
+        "niederschreibend"
+       ],
+       "past|part": [
+        "niedergeschrieben"
+       ],
+       "zu": [
+        "niederzuschreiben"
+       ],
+       "1|s|pres": [
+        "ich schreibe nieder"
+       ],
+       "1|p|pres": [
+        "wir schreiben nieder"
+       ],
+       "1|s|sub:I": [
+        "ich schreibe nieder"
+       ],
+       "1|p|sub:I": [
+        "wir schreiben nieder"
+       ],
+       "2|s|pres": [
+        "du schreibst nieder"
+       ],
+       "2|p|pres": [
+        "ihr schreibt nieder"
+       ],
+       "2|s|sub:I": [
+        "du schreibest nieder"
+       ],
+       "2|p|sub:I": [
+        "ihr schreibet nieder"
+       ],
+       "3|s|pres": [
+        "er schreibt nieder"
+       ],
+       "3|p|pres": [
+        "sie schreiben nieder"
+       ],
+       "3|s|sub:I": [
+        "er schreibe nieder"
+       ],
+       "3|p|sub:I": [
+        "sie schreiben nieder"
+       ],
+       "1|s|pret": [
+        "ich schrieb nieder"
+       ],
+       "1|p|pret": [
+        "wir schrieben nieder"
+       ],
+       "1|s|sub:II": [
+        "ich schriebe nieder"
+       ],
+       "1|p|sub:II": [
+        "wir schrieben nieder"
+       ],
+       "2|s|pret": [
+        "du schriebst nieder"
+       ],
+       "2|p|pret": [
+        "ihr schriebt nieder"
+       ],
+       "2|s|sub:II": [
+        "du schriebest nieder",
+        "du schriebst nieder"
+       ],
+       "2|p|sub:II": [
+        "ihr schriebet nieder",
+        "ihr schriebt nieder"
+       ],
+       "3|s|pret": [
+        "er schrieb nieder"
+       ],
+       "3|p|pret": [
+        "sie schrieben nieder"
+       ],
+       "3|s|sub:II": [
+        "er schriebe nieder"
+       ],
+       "3|p|sub:II": [
+        "sie schrieben nieder"
+       ],
+       "s|imp": [
+        "schreib nieder (du)",
+        "schreibe nieder (du)"
+       ],
+       "p|imp": [
+        "schreibt nieder (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich niederschreibe"
+       ],
+       "1|p|dep|pres": [
+        "dass wir niederschreiben"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich niederschreibe"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir niederschreiben"
+       ],
+       "2|s|dep|pres": [
+        "dass du niederschreibst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr niederschreibt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du niederschreibest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr niederschreibet"
+       ],
+       "3|s|dep|pres": [
+        "dass er niederschreibt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie niederschreiben"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er niederschreibe"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie niederschreiben"
+       ],
+       "1|s|dep|pret": [
+        "dass ich niederschrieb"
+       ],
+       "1|p|dep|pret": [
+        "dass wir niederschrieben"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich niederschriebe"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir niederschrieben"
+       ],
+       "2|s|dep|pret": [
+        "dass du niederschriebst"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr niederschriebt"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du niederschriebest",
+        "dass du niederschriebst"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr niederschriebet",
+        "dass ihr niederschriebt"
+       ],
+       "3|s|dep|pret": [
+        "dass er niederschrieb"
+       ],
+       "3|p|dep|pret": [
+        "dass sie niederschrieben"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er niederschriebe"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie niederschrieben"
+       ]
+      }
+     }
+    }
+   ]
+  },
   "niemand": {
    "url": "https://en.wiktionary.org/wiki/niemand",
    "fonte": "Wiktionary (en): niemand",
@@ -78455,6 +81317,212 @@
     }
    ]
   },
+  "ob": {
+   "url": "https://en.wiktionary.org/wiki/ob",
+   "fonte": "Wiktionary (en): ob",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɔp/"
+     ],
+     "trecho": "IPA(key): /ɔp/"
+    },
+    {
+     "valores": [
+      "/ɔp/"
+     ],
+     "trecho": "IPA(key): /ɔp/ (German standard; Switzerland)"
+    },
+    {
+     "valores": [
+      "/oːp/"
+     ],
+     "trecho": "IPA(key): /oːp/ (Austria; Bavaria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German obe, ob, from Proto-Germanic *jabai (“when, if”). Compare English if.",
+    "From Middle High German obe, from Old High German oba, from Proto-Germanic *ub (“under”), from Proto-Indo-European *upó (“under, below”). Related with über, oben."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "ob",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(subordinating) Introduces an indirect question, a doubt. if, whether.",
+      "(conditional, obsolete, except in als ob) if, in case"
+     ],
+     "exemplos": [
+      [
+       "ob ... oder",
+       "if ... or"
+      ],
+      [
+       "Ich weiß nicht, ob sie krank ist.",
+       "I don't know if she's sick"
+      ],
+      [
+       "Hast du sie gefragt, ob sie kommt?",
+       "Did you ask her if she's coming?"
+      ],
+      [
+       "Ob das wirklich wahr ist?",
+       "Is it really true?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating) Introduces an indirect question, a doubt. if, whether.",
+       [
+        [
+         "ob ... oder",
+         "if ... or"
+        ],
+        [
+         "Ich weiß nicht, ob sie krank ist.",
+         "I don't know if she's sick"
+        ],
+        [
+         "Hast du sie gefragt, ob sie kommt?",
+         "Did you ask her if she's coming?"
+        ],
+        [
+         "Ob das wirklich wahr ist?",
+         "Is it really true?"
+        ]
+       ]
+      ],
+      [
+       "(conditional, obsolete, except in als ob) if, in case",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Preposition",
+     "cabeca": "ob",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(formal, literary) on account of [with genitive or (rare) dative]",
+      "(archaic or dialectal) over, above, on [with dative]"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
+  "obwohl": {
+   "url": "https://en.wiktionary.org/wiki/obwohl",
+   "fonte": "Wiktionary (en): obwohl",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɔpˈvoːl/"
+     ],
+     "trecho": "IPA(key): /ɔpˈvoːl/"
+    }
+   ],
+   "etimologia": [
+    "Univerbation of ob +‎ wohl, from the older use of ob as a conditional and concessive conjunction, reinforced with an adverb. Compare obgleich, obschon, obzwar and also gleichwohl."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "obwohl",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "although, though, while"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "although, though, while",
+       [
+        [
+         "Frau Anna, unsere Empfangsdame, flirtet mit Patienten, obwohl sie Mutter von drei Kindern ist.",
+         "Ms. Anna, our receptionist, flirts with patients, although she is the mother of three children."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "oder": {
+   "url": "https://en.wiktionary.org/wiki/oder",
+   "fonte": "Wiktionary (en): oder",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈoːdər/",
+      "[ˈʔoː.dɐ]"
+     ],
+     "trecho": "IPA(key): /ˈoːdər/, [ˈʔoː.dɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German oder (whence also Yiddish אָדער (oder)), from Old High German odar, an alteration of odo by analogy with wedar (whence modern weder). The form odo is an assimilated, unstressed form of eddo (also edo), itself cognate with Old Saxon ettho, Old English eþþa, oþþe, Gothic 𐌰𐌹𐌸𐌸𐌰𐌿"
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "oder",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(co-ordinating) or"
+     ],
+     "exemplos": [
+      [
+       "Danach alles gestr. oder noch 1–2 Wörter?",
+       "Is everything after that crossed out or are there one or two more words?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(co-ordinating) or",
+       [
+        [
+         "Danach alles gestr. oder noch 1–2 Wörter?",
+         "Is everything after that crossed out or are there one or two more words?"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Particle",
+     "cabeca": "oder",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(tag question) right?; is it?; is it not?"
+     ],
+     "exemplos": [
+      [
+       "Es ist heute kalt, oder?",
+       "It’s cold today, isn’t it?"
+      ],
+      [
+       "Das war keine so gute Idee, oder?",
+       "That wasn’t such a good idea, was it?"
+      ],
+      [
+       "Du kommst aus Deutschland, oder?",
+       "You’re from Germany, aren’t you?"
+      ]
+     ]
+    }
+   ]
+  },
   "ohne": {
    "url": "https://en.wiktionary.org/wiki/ohne",
    "fonte": "Wiktionary (en): ohne",
@@ -78483,6 +81551,17 @@
       [
        "Ich habe viele Jahre vergeudet, ohne dir zu sagen, was du mir bedeutest.",
        "I wasted many years without telling you what you mean to me."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "without [with dass (+ clause) or zu (+ infinitive) ‘doing something’]",
+       [
+        [
+         "Ich habe viele Jahre vergeudet, ohne dir zu sagen, was du mir bedeutest.",
+         "I wasted many years without telling you what you mean to me."
+        ]
+       ]
       ]
      ]
     },
@@ -81986,6 +85065,457 @@
     }
    ]
   },
+  "schaffen": {
+   "url": "https://en.wiktionary.org/wiki/schaffen",
+   "fonte": "Wiktionary (en): schaffen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃafən/",
+      "[ˈʃa.fɱ̍]",
+      "[-fn̩]",
+      "[-fən]"
+     ],
+     "trecho": "IPA(key): /ˈʃafən/, [ˈʃa.fɱ̍], [-fn̩], [-fən]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German schaffen (strong verb), from Old High German scafan, scaffen, byform of skephen, from Proto-West Germanic *skappjan. The form with -f- was chiefly backformed from the past participle giscaffan, but was also influenced by the regular present conjugations du skeffis, er skeffit",
+    "From Middle High German schaffen (weak verb), from Old High German skaffōn, from Proto-West Germanic *skapōn, from the same root as etymology 1 above. The semantic distinction between both conjugations only established itself clearly in Modern German."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "schaffen (class 6 strong, third-person singular present schafft, past tense schuf, past participle geschaffen, auxiliary haben) (usually transitive)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(of God etc.) to create, to call into being",
+      "(of an artist, inventor etc.) to create, make, form, shape",
+      "(by extension) to create, produce, bring about, establish"
+     ],
+     "exemplos": [
+      [
+       "Warum hat Gott die Welt geschaffen?",
+       "Why did God create the world?"
+      ],
+      [
+       "Wer schuf die Mona Lisa?",
+       "Who created the Mona Lisa?"
+      ],
+      [
+       "Durch diese Maßnahmen haben wir die Voraussetzungen für weitere Fortschritte geschaffen.",
+       "By these measures we have created the conditions for further progress."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(of God etc.) to create, to call into being",
+       [
+        [
+         "Warum hat Gott die Welt geschaffen?",
+         "Why did God create the world?"
+        ]
+       ]
+      ],
+      [
+       "(of an artist, inventor etc.) to create, make, form, shape",
+       [
+        [
+         "Wer schuf die Mona Lisa?",
+         "Who created the Mona Lisa?"
+        ]
+       ]
+      ],
+      [
+       "(by extension) to create, produce, bring about, establish",
+       [
+        [
+         "Durch diese Maßnahmen haben wir die Voraussetzungen für weitere Fortschritte geschaffen.",
+         "By these measures we have created the conditions for further progress."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "schafft"
+      ],
+      "past tense": [
+       "schuf"
+      ],
+      "past participle": [
+       "geschaffen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 6 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of schaffen (class 6 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "schaffen"
+       ],
+       "pres|part": [
+        "schaffend"
+       ],
+       "past|part": [
+        "geschaffen"
+       ],
+       "1|s|pres": [
+        "ich schaffe"
+       ],
+       "1|p|pres": [
+        "wir schaffen"
+       ],
+       "1|s|sub:I": [
+        "ich schaffe"
+       ],
+       "1|p|sub:I": [
+        "wir schaffen"
+       ],
+       "2|s|pres": [
+        "du schaffst"
+       ],
+       "2|p|pres": [
+        "ihr schafft"
+       ],
+       "2|s|sub:I": [
+        "du schaffest"
+       ],
+       "2|p|sub:I": [
+        "ihr schaffet"
+       ],
+       "3|s|pres": [
+        "er schafft"
+       ],
+       "3|p|pres": [
+        "sie schaffen"
+       ],
+       "3|s|sub:I": [
+        "er schaffe"
+       ],
+       "3|p|sub:I": [
+        "sie schaffen"
+       ],
+       "1|s|pret": [
+        "ich schuf"
+       ],
+       "1|p|pret": [
+        "wir schufen"
+       ],
+       "1|s|sub:II": [
+        "ich schüfe"
+       ],
+       "1|p|sub:II": [
+        "wir schüfen"
+       ],
+       "2|s|pret": [
+        "du schufst"
+       ],
+       "2|p|pret": [
+        "ihr schuft"
+       ],
+       "2|s|sub:II": [
+        "du schüfest",
+        "du schüfst"
+       ],
+       "2|p|sub:II": [
+        "ihr schüfet",
+        "ihr schüft"
+       ],
+       "3|s|pret": [
+        "er schuf"
+       ],
+       "3|p|pret": [
+        "sie schufen"
+       ],
+       "3|s|sub:II": [
+        "er schüfe"
+       ],
+       "3|p|sub:II": [
+        "sie schüfen"
+       ],
+       "s|imp": [
+        "schaff (du)",
+        "schaffe (du)"
+       ],
+       "p|imp": [
+        "schafft (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "schaffen (weak, third-person singular present schafft, past tense schaffte, past participle geschafft, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to get done, to accomplish, achieve, to succeed with",
+      "(transitive, with es) to manage, to make it",
+      "(transitive) to get, take, carry (something somewhere)",
+      "(chiefly with haben and machen) to do, to busy oneself",
+      "(intransitive, Southern Germany, Switzerland, Austria) to work"
+     ],
+     "exemplos": [
+      [
+       "Wir haben heute wieder viel geschafft.",
+       "We got a lot done again today."
+      ],
+      [
+       "Sie hat die Prüfung geschafft.",
+       "She passed the exam."
+      ],
+      [
+       "Kannst du es um 9 Uhr schaffen?",
+       "Can you make it at 9 a.m.?"
+      ],
+      [
+       "Du hast es geschafft!",
+       "You did it! / You made it!"
+      ],
+      [
+       "Er schaffte die Kisten in den Keller.",
+       "He moved the boxes to the basement."
+      ],
+      [
+       "ein Missverständnis aus der Welt schaffen",
+       "to clear up / remove a misunderstanding"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to get done, to accomplish, achieve, to succeed with",
+       [
+        [
+         "Wir haben heute wieder viel geschafft.",
+         "We got a lot done again today."
+        ],
+        [
+         "Sie hat die Prüfung geschafft.",
+         "She passed the exam."
+        ]
+       ]
+      ],
+      [
+       "(transitive, with es) to manage, to make it",
+       [
+        [
+         "Kannst du es um 9 Uhr schaffen?",
+         "Can you make it at 9 a.m.?"
+        ],
+        [
+         "Du hast es geschafft!",
+         "You did it! / You made it!"
+        ]
+       ]
+      ],
+      [
+       "(transitive) to get, take, carry (something somewhere)",
+       [
+        [
+         "Er schaffte die Kisten in den Keller.",
+         "He moved the boxes to the basement."
+        ],
+        [
+         "ein Missverständnis aus der Welt schaffen",
+         "to clear up / remove a misunderstanding"
+        ]
+       ]
+      ],
+      [
+       "(chiefly with haben and machen) to do, to busy oneself",
+       [
+        [
+         "Du hast hier nichts zu schaffen!",
+         "You have no business being here!"
+        ],
+        [
+         "Die alte Geschichte macht mir noch zu schaffen.",
+         "That old story still troubles me."
+        ]
+       ]
+      ],
+      [
+       "(intransitive, Southern Germany, Switzerland, Austria) to work",
+       [
+        [
+         "Ich schaffe in einer Fabrik.",
+         "I work in a factory."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "schafft"
+      ],
+      "past tense": [
+       "schaffte"
+      ],
+      "past participle": [
+       "geschafft"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of schaffen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "schaffen"
+       ],
+       "pres|part": [
+        "schaffend"
+       ],
+       "past|part": [
+        "geschafft"
+       ],
+       "1|s|pres": [
+        "ich schaffe"
+       ],
+       "1|p|pres": [
+        "wir schaffen"
+       ],
+       "1|s|sub:I": [
+        "ich schaffe"
+       ],
+       "1|p|sub:I": [
+        "wir schaffen"
+       ],
+       "2|s|pres": [
+        "du schaffst"
+       ],
+       "2|p|pres": [
+        "ihr schafft"
+       ],
+       "2|s|sub:I": [
+        "du schaffest"
+       ],
+       "2|p|sub:I": [
+        "ihr schaffet"
+       ],
+       "3|s|pres": [
+        "er schafft"
+       ],
+       "3|p|pres": [
+        "sie schaffen"
+       ],
+       "3|s|sub:I": [
+        "er schaffe"
+       ],
+       "3|p|sub:I": [
+        "sie schaffen"
+       ],
+       "1|s|pret": [
+        "ich schaffte"
+       ],
+       "1|p|pret": [
+        "wir schafften"
+       ],
+       "1|s|sub:II": [
+        "ich schaffte"
+       ],
+       "1|p|sub:II": [
+        "wir schafften"
+       ],
+       "2|s|pret": [
+        "du schafftest"
+       ],
+       "2|p|pret": [
+        "ihr schafftet"
+       ],
+       "2|s|sub:II": [
+        "du schafftest"
+       ],
+       "2|p|sub:II": [
+        "ihr schafftet"
+       ],
+       "3|s|pret": [
+        "er schaffte"
+       ],
+       "3|p|pret": [
+        "sie schafften"
+       ],
+       "3|s|sub:II": [
+        "er schaffte"
+       ],
+       "3|p|sub:II": [
+        "sie schafften"
+       ],
+       "s|imp": [
+        "schaff (du)",
+        "schaffe (du)"
+       ],
+       "p|imp": [
+        "schafft (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "schlafen": {
    "url": "https://en.wiktionary.org/wiki/schlafen",
    "fonte": "Wiktionary (en): schlafen",
@@ -83458,6 +86988,182 @@
     }
    ]
   },
+  "segeln": {
+   "url": "https://en.wiktionary.org/wiki/segeln",
+   "fonte": "Wiktionary (en): segeln",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzeːɡl̩n/",
+      "/ˈzeːɡəln/"
+     ],
+     "trecho": "IPA(key): /ˈzeːɡl̩n/, /ˈzeːɡəln/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sëgeln, sigeln, sëgelen, sigelen, from Old High German *sëgalōn, *sigilen, from Proto-West Germanic *seglōn, *siglijan. Cognate with West Frisian sile, Low German seilen, Dutch zeilen, English sail, Swedish segla, Icelandic sigla."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "segeln (weak, third-person singular present segelt, past tense segelte, past participle gesegelt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to sail"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to sail",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "segelt"
+      ],
+      "past tense": [
+       "segelte"
+      ],
+      "past participle": [
+       "gesegelt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of segeln (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "segeln"
+       ],
+       "pres|part": [
+        "segelnd"
+       ],
+       "past|part": [
+        "gesegelt"
+       ],
+       "1|s|pres": [
+        "ich segle",
+        "ich segele",
+        "ich segel"
+       ],
+       "1|p|pres": [
+        "wir segeln"
+       ],
+       "1|s|sub:I": [
+        "ich segele",
+        "ich segle"
+       ],
+       "1|p|sub:I": [
+        "wir segeln"
+       ],
+       "2|s|pres": [
+        "du segelst"
+       ],
+       "2|p|pres": [
+        "ihr segelt"
+       ],
+       "2|s|sub:I": [
+        "du segelest",
+        "du seglest"
+       ],
+       "2|p|sub:I": [
+        "ihr segelet",
+        "ihr seglet"
+       ],
+       "3|s|pres": [
+        "er segelt"
+       ],
+       "3|p|pres": [
+        "sie segeln"
+       ],
+       "3|s|sub:I": [
+        "er segele",
+        "er segle"
+       ],
+       "3|p|sub:I": [
+        "sie segeln"
+       ],
+       "1|s|pret": [
+        "ich segelte"
+       ],
+       "1|p|pret": [
+        "wir segelten"
+       ],
+       "1|s|sub:II": [
+        "ich segelte"
+       ],
+       "1|p|sub:II": [
+        "wir segelten"
+       ],
+       "2|s|pret": [
+        "du segeltest"
+       ],
+       "2|p|pret": [
+        "ihr segeltet"
+       ],
+       "2|s|sub:II": [
+        "du segeltest"
+       ],
+       "2|p|sub:II": [
+        "ihr segeltet"
+       ],
+       "3|s|pret": [
+        "er segelte"
+       ],
+       "3|p|pret": [
+        "sie segelten"
+       ],
+       "3|s|sub:II": [
+        "er segelte"
+       ],
+       "3|p|sub:II": [
+        "sie segelten"
+       ],
+       "s|imp": [
+        "segle (du)",
+        "segel (du)",
+        "segele (du)"
+       ],
+       "p|imp": [
+        "segelt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "sehen": {
    "url": "https://en.wiktionary.org/wiki/sehen",
    "fonte": "Wiktionary (en): sehen",
@@ -84137,6 +87843,17 @@
        "Seit mich diese Spinne gebissen hat, brauche ich keine Brille mehr.",
        "Ever since this spider bit me, I don't need glasses anymore."
       ]
+     ],
+     "defs_ex": [
+      [
+       "since",
+       [
+        [
+         "Seit mich diese Spinne gebissen hat, brauche ich keine Brille mehr.",
+         "Ever since this spider bit me, I don't need glasses anymore."
+        ]
+       ]
+      ]
      ]
     },
     {
@@ -84157,6 +87874,60 @@
       [
        "Ich bin seit einer Woche krank.",
        "I’ve been ill for a week now."
+      ]
+     ]
+    }
+   ]
+  },
+  "seitdem": {
+   "url": "https://en.wiktionary.org/wiki/seitdem",
+   "fonte": "Wiktionary (en): seitdem",
+   "pronuncia": [],
+   "etimologia": [
+    "seit +‎ dem"
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "seitdem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "since, ever since",
+      "since that"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "since, ever since",
+       []
+      ],
+      [
+       "since that",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "seitdem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "since",
+      "since then, since that time"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "since",
+       []
+      ],
+      [
+       "since then, since that time",
+       []
       ]
      ]
     }
@@ -84988,6 +88759,181 @@
     }
    ]
   },
+  "sobald": {
+   "url": "https://en.wiktionary.org/wiki/sobald",
+   "fonte": "Wiktionary (en): sobald",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zoˈbalt/"
+     ],
+     "trecho": "IPA(key): /zoˈbalt/"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "sobald",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(subordinating) as soon as, by the time"
+     ],
+     "exemplos": [
+      [
+       "Ich rufe meine Frau an, sobald ich in meinem Hotel bin.",
+       "I'll call my wife as soon as I am in my hotel."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(subordinating) as soon as, by the time",
+       [
+        [
+         "Ich rufe meine Frau an, sobald ich in meinem Hotel bin.",
+         "I'll call my wife as soon as I am in my hotel."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "sodass": {
+   "url": "https://en.wiktionary.org/wiki/sodass",
+   "fonte": "Wiktionary (en): sodass",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zoˈdas/"
+     ],
+     "trecho": "IPA(key): /zoˈdas/"
+    }
+   ],
+   "etimologia": [
+    "Univerbation of so +‎ dass."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "sodass",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "so that",
+      "such that",
+      "^ “sodass” in Duden online"
+     ],
+     "exemplos": [
+      [
+       "Er hat sich verletzt, sodass er beim Spiel nicht eingesetzt werden konnte.",
+       "He hurt himself so that he couldn't be picked at the game."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "so that",
+       [
+        [
+         "Er hat sich verletzt, sodass er beim Spiel nicht eingesetzt werden konnte.",
+         "He hurt himself so that he couldn't be picked at the game."
+        ]
+       ]
+      ],
+      [
+       "such that",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "solange": {
+   "url": "https://en.wiktionary.org/wiki/solange",
+   "fonte": "Wiktionary (en): solange",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zoˈlaŋə/"
+     ],
+     "trecho": "IPA(key): /zoˈlaŋə/"
+    }
+   ],
+   "etimologia": [
+    "From so +‎ lange."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "solange",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "meanwhile"
+     ],
+     "exemplos": [
+      [
+       "Mach das ruhig erst fertig, ich lese solang(e) Zeitung.",
+       "Just go ahead and finish that; I'll read the paper in the meantime."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "meanwhile",
+       [
+        [
+         "Mach das ruhig erst fertig, ich lese solang(e) Zeitung.",
+         "Just go ahead and finish that; I'll read the paper in the meantime."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "solange",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "as long as",
+      "while, since",
+      "provided that, assuming",
+      "^ Duden",
+      "^ Tatoeba No. 4722618"
+     ],
+     "exemplos": [
+      [
+       "Ich werde dich unterstützen, solange ich lebe.",
+       "I'll support you as long as I live."
+      ],
+      [
+       "Solange du mich nicht störst, ist mir egal was du machst.",
+       "Provided that you don't disturb me I don't care what you do."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "as long as",
+       [
+        [
+         "Ich werde dich unterstützen, solange ich lebe.",
+         "I'll support you as long as I live."
+        ],
+        [
+         "Solange du mich nicht störst, ist mir egal was du machst.",
+         "Provided that you don't disturb me I don't care what you do."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
   "solcher": {
    "url": "https://en.wiktionary.org/wiki/solcher",
    "fonte": "Wiktionary (en): solcher",
@@ -85225,6 +89171,215 @@
       },
       "notas": {
        "1": "Preferred; avoid the alternative in würde."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "sondern": {
+   "url": "https://en.wiktionary.org/wiki/sondern",
+   "fonte": "Wiktionary (en): sondern",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈzɔndɐn]"
+     ],
+     "trecho": "IPA(key): [ˈzɔndɐn]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sunder, from Old High German suntar, from Proto-Germanic *sundraz (“isolated, particular, alone”).",
+    "From Middle High German sundern, from Old High German suntarōn (“separate, distinguish”), from Proto-Germanic *sundrōną (“to sunder, to separate”). Cognate with English sunder, Dutch zonderen."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "sondern",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(coordinating, with a negative in the preceding clause) rather, but (instead)."
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(coordinating, with a negative in the preceding clause) rather, but (instead).",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "sondern?",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "so?, then what?, so you tell me!"
+     ],
+     "exemplos": [
+      [
+       "Naja, ganz so ist es ja auch nicht! — Sondern?",
+       "Well, it’s not quite like that! — Then what?"
+      ]
+     ]
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "sondern (weak, third-person singular present sondert, past tense sonderte, past participle gesondert, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to separate, to sunder"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to separate, to sunder",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "sondert"
+      ],
+      "past tense": [
+       "sonderte"
+      ],
+      "past participle": [
+       "gesondert"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of sondern (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "sondern"
+       ],
+       "pres|part": [
+        "sondernd"
+       ],
+       "past|part": [
+        "gesondert"
+       ],
+       "1|s|pres": [
+        "ich sondre",
+        "ich sondere",
+        "ich sonder"
+       ],
+       "1|p|pres": [
+        "wir sondern"
+       ],
+       "1|s|sub:I": [
+        "ich sondere",
+        "ich sondre"
+       ],
+       "1|p|sub:I": [
+        "wir sondern"
+       ],
+       "2|s|pres": [
+        "du sonderst"
+       ],
+       "2|p|pres": [
+        "ihr sondert"
+       ],
+       "2|s|sub:I": [
+        "du sonderest",
+        "du sondrest"
+       ],
+       "2|p|sub:I": [
+        "ihr sonderet",
+        "ihr sondret"
+       ],
+       "3|s|pres": [
+        "er sondert"
+       ],
+       "3|p|pres": [
+        "sie sondern"
+       ],
+       "3|s|sub:I": [
+        "er sondere",
+        "er sondre"
+       ],
+       "3|p|sub:I": [
+        "sie sondern"
+       ],
+       "1|s|pret": [
+        "ich sonderte"
+       ],
+       "1|p|pret": [
+        "wir sonderten"
+       ],
+       "1|s|sub:II": [
+        "ich sonderte"
+       ],
+       "1|p|sub:II": [
+        "wir sonderten"
+       ],
+       "2|s|pret": [
+        "du sondertest"
+       ],
+       "2|p|pret": [
+        "ihr sondertet"
+       ],
+       "2|s|sub:II": [
+        "du sondertest"
+       ],
+       "2|p|sub:II": [
+        "ihr sondertet"
+       ],
+       "3|s|pret": [
+        "er sonderte"
+       ],
+       "3|p|pret": [
+        "sie sonderten"
+       ],
+       "3|s|sub:II": [
+        "er sonderte"
+       ],
+       "3|p|sub:II": [
+        "sie sonderten"
+       ],
+       "s|imp": [
+        "sondre (du)",
+        "sonder (du)",
+        "sondere (du)"
+       ],
+       "p|imp": [
+        "sondert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
       },
       "aux": "haben"
      }
@@ -86349,6 +90504,17 @@
       [
        "Statt mich anzurufen, ging er mit seinen Freunden ins Kino.",
        "Instead of calling me, he went to the movies with his friends."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "instead of",
+       [
+        [
+         "Statt mich anzurufen, ging er mit seinen Freunden ins Kino.",
+         "Instead of calling me, he went to the movies with his friends."
+        ]
+       ]
       ]
      ]
     },
@@ -87650,6 +91816,185 @@
        ],
        "p|imp": [
         "studiert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "stören": {
+   "url": "https://en.wiktionary.org/wiki/stören",
+   "fonte": "Wiktionary (en): stören",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtøːɐ̯n/",
+      "/ˈʃtøːʁən/"
+     ],
+     "trecho": "IPA(key): /ʃtøːɐ̯n/, /ˈʃtøːʁən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German stören, from Old High German stōren, from Proto-West Germanic *staurijan."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "stören (weak, third-person singular present stört, past tense störte, past participle gestört, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to disturb, to interfere, to bother"
+     ],
+     "exemplos": [
+      [
+       "Es stört mich, dass …",
+       "It bothers me that …"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to disturb, to interfere, to bother",
+       [
+        [
+         "Es stört mich, dass …",
+         "It bothers me that …"
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "stört"
+      ],
+      "past tense": [
+       "störte"
+      ],
+      "past participle": [
+       "gestört"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of stören (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "stören"
+       ],
+       "pres|part": [
+        "störend"
+       ],
+       "past|part": [
+        "gestört"
+       ],
+       "1|s|pres": [
+        "ich störe"
+       ],
+       "1|p|pres": [
+        "wir stören"
+       ],
+       "1|s|sub:I": [
+        "ich störe"
+       ],
+       "1|p|sub:I": [
+        "wir stören"
+       ],
+       "2|s|pres": [
+        "du störst"
+       ],
+       "2|p|pres": [
+        "ihr stört"
+       ],
+       "2|s|sub:I": [
+        "du störest"
+       ],
+       "2|p|sub:I": [
+        "ihr störet"
+       ],
+       "3|s|pres": [
+        "er stört"
+       ],
+       "3|p|pres": [
+        "sie stören"
+       ],
+       "3|s|sub:I": [
+        "er störe"
+       ],
+       "3|p|sub:I": [
+        "sie stören"
+       ],
+       "1|s|pret": [
+        "ich störte"
+       ],
+       "1|p|pret": [
+        "wir störten"
+       ],
+       "1|s|sub:II": [
+        "ich störte"
+       ],
+       "1|p|sub:II": [
+        "wir störten"
+       ],
+       "2|s|pret": [
+        "du störtest"
+       ],
+       "2|p|pret": [
+        "ihr störtet"
+       ],
+       "2|s|sub:II": [
+        "du störtest"
+       ],
+       "2|p|sub:II": [
+        "ihr störtet"
+       ],
+       "3|s|pret": [
+        "er störte"
+       ],
+       "3|p|pret": [
+        "sie störten"
+       ],
+       "3|s|sub:II": [
+        "er störte"
+       ],
+       "3|p|sub:II": [
+        "sie störten"
+       ],
+       "s|imp": [
+        "stör (du)",
+        "störe (du)"
+       ],
+       "p|imp": [
+        "stört (ihr)"
        ]
       },
       "marcas": {
@@ -89503,6 +93848,85 @@
     }
    ]
   },
+  "trotzdem": {
+   "url": "https://en.wiktionary.org/wiki/trotzdem",
+   "fonte": "Wiktionary (en): trotzdem",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtʁɔtsdeːm/",
+      "/-dəm/",
+      "/-dɛm/"
+     ],
+     "trecho": "(adverb): IPA(key): /ˈtʁɔtsdeːm/, (colloquial) /-dəm/, (colloquial) /-dɛm/ Audio (Germany (Berlin)):(file)"
+    },
+    {
+     "valores": [
+      "/tʁɔtsˈdeːm/"
+     ],
+     "trecho": "(conjunction): IPA(key): /tʁɔtsˈdeːm/ Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "Univerbation of trotz +‎ dem. Compare Middle High German tratz, traz, truz (“anyhow, nevertheless”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "trotzdem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "anyhow, nevertheless"
+     ],
+     "exemplos": [
+      [
+       "Ich verstehe deine Sichtweise. Trotzdem bin ich anderer Meinung.",
+       "I understand your point of view. Nevertheless, I have a different opinion."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "anyhow, nevertheless",
+       [
+        [
+         "Ich verstehe deine Sichtweise. Trotzdem bin ich anderer Meinung.",
+         "I understand your point of view. Nevertheless, I have a different opinion."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "trotzdem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(less frequent, introduces a subordinate clause) although"
+     ],
+     "exemplos": [
+      [
+       "Trotzdem ich anderer Meinung bin, verstehe ich deine Sichtweise.",
+       "Although I have a different opinion, I understand your point of view."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(less frequent, introduces a subordinate clause) although",
+       [
+        [
+         "Trotzdem ich anderer Meinung bin, verstehe ich deine Sichtweise.",
+         "Although I have a different opinion, I understand your point of view."
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
   "träumen": {
    "url": "https://en.wiktionary.org/wiki/träumen",
    "fonte": "Wiktionary (en): träumen",
@@ -90067,6 +94491,17 @@
        "Wir sind gekommen, um zu helfen.",
        "We’ve come (in order) to help."
       ]
+     ],
+     "defs_ex": [
+      [
+       "in order to, so as to",
+       [
+        [
+         "Wir sind gekommen, um zu helfen.",
+         "We’ve come (in order) to help."
+        ]
+       ]
+      ]
      ]
     },
     {
@@ -90551,6 +94986,98 @@
       "contraction of um +‎ das"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "und": {
+   "url": "https://en.wiktionary.org/wiki/und",
+   "fonte": "Wiktionary (en): und",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʊnt/",
+      "[(ʔ)ʊnt]",
+      "/ən/",
+      "[n̩]"
+     ],
+     "trecho": "IPA(key): /ʊnt/, [(ʔ)ʊnt] (standard) IPA(key): /ən/, [n̩] (in numbers from 21 to 99, alternative de-facto standard)"
+    },
+    {
+     "valores": [
+      "/ʊn/",
+      "[(ʔ)ʊn]"
+     ],
+     "trecho": "IPA(key): /ʊn/, [(ʔ)ʊn] (in other contexts, colloquial)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German unde, from Old High German unti, from Proto-Germanic *andi, *anþi, from Proto-Indo-European *h₂énti. Compare Dutch en, English and, Danish end."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "und",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(co-ordinating) and",
+      "(colloquial) links two nouns, often a person and an activity, in rhetoric questions to express an opposition between them"
+     ],
+     "exemplos": [
+      [
+       "Kaffee und Kuchen",
+       "coffee and cake"
+      ],
+      [
+       "Ich kam, sah und siegte.",
+       "I came, saw, and conquered."
+      ],
+      [
+       "Er und Abwaschen? Vielleicht einmal im Jahr!",
+       "Him doing the dishes? Maybe once per year!"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(co-ordinating) and",
+       [
+        [
+         "Kaffee und Kuchen",
+         "coffee and cake"
+        ],
+        [
+         "Ich kam, sah und siegte.",
+         "I came, saw, and conquered."
+        ]
+       ]
+      ],
+      [
+       "(colloquial) links two nouns, often a person and an activity, in rhetoric questions to express an opposition between them",
+       [
+        [
+         "Er und Abwaschen? Vielleicht einmal im Jahr!",
+         "Him doing the dishes? Maybe once per year!"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "und",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "so?, now?, and?"
+     ],
+     "exemplos": [
+      [
+       "Und? Wie ist es gelaufen?",
+       "So? How did it go?"
+      ]
+     ]
     }
    ]
   },
@@ -92544,6 +97071,221 @@
     }
    ]
   },
+  "verpassen": {
+   "url": "https://en.wiktionary.org/wiki/verpassen",
+   "fonte": "Wiktionary (en): verpassen",
+   "pronuncia": [],
+   "etimologia": [
+    "ver- +‎ passen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "verpassen (weak, third-person singular present verpasst, past tense verpasste, past participle verpasst, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to miss (be late for; be unable to use or attend)",
+      "(transitive) to miss (fail to hit or reach)",
+      "(colloquial, transitive) to provide [with dative ‘someone’ and accusative ‘with something’]"
+     ],
+     "exemplos": [
+      [
+       "den Zug verpassen",
+       "miss the train"
+      ],
+      [
+       "eine Gelegenheit verpassen",
+       "miss an opportunity"
+      ],
+      [
+       "die Zielscheibe verpassen",
+       "miss the target"
+      ],
+      [
+       "einen Rekord verpassen",
+       "miss a record"
+      ],
+      [
+       "Mein Frisör hat mir ’ne neue Frisur verpasst.",
+       "My hairdresser’s provided me with a new haircut."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to miss (be late for; be unable to use or attend)",
+       [
+        [
+         "den Zug verpassen",
+         "miss the train"
+        ],
+        [
+         "eine Gelegenheit verpassen",
+         "miss an opportunity"
+        ]
+       ]
+      ],
+      [
+       "(transitive) to miss (fail to hit or reach)",
+       [
+        [
+         "die Zielscheibe verpassen",
+         "miss the target"
+        ],
+        [
+         "einen Rekord verpassen",
+         "miss a record"
+        ]
+       ]
+      ],
+      [
+       "(colloquial, transitive) to provide [with dative ‘someone’ and accusative ‘with something’]",
+       [
+        [
+         "Mein Frisör hat mir ’ne neue Frisur verpasst.",
+         "My hairdresser’s provided me with a new haircut."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "verpasst"
+      ],
+      "past tense": [
+       "verpasste"
+      ],
+      "past participle": [
+       "verpasst"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of verpassen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "verpassen"
+       ],
+       "pres|part": [
+        "verpassend"
+       ],
+       "past|part": [
+        "verpasst"
+       ],
+       "1|s|pres": [
+        "ich verpasse"
+       ],
+       "1|p|pres": [
+        "wir verpassen"
+       ],
+       "1|s|sub:I": [
+        "ich verpasse"
+       ],
+       "1|p|sub:I": [
+        "wir verpassen"
+       ],
+       "2|s|pres": [
+        "du verpasst"
+       ],
+       "2|p|pres": [
+        "ihr verpasst"
+       ],
+       "2|s|sub:I": [
+        "du verpassest"
+       ],
+       "2|p|sub:I": [
+        "ihr verpasset"
+       ],
+       "3|s|pres": [
+        "er verpasst"
+       ],
+       "3|p|pres": [
+        "sie verpassen"
+       ],
+       "3|s|sub:I": [
+        "er verpasse"
+       ],
+       "3|p|sub:I": [
+        "sie verpassen"
+       ],
+       "1|s|pret": [
+        "ich verpasste"
+       ],
+       "1|p|pret": [
+        "wir verpassten"
+       ],
+       "1|s|sub:II": [
+        "ich verpasste"
+       ],
+       "1|p|sub:II": [
+        "wir verpassten"
+       ],
+       "2|s|pret": [
+        "du verpasstest"
+       ],
+       "2|p|pret": [
+        "ihr verpasstet"
+       ],
+       "2|s|sub:II": [
+        "du verpasstest"
+       ],
+       "2|p|sub:II": [
+        "ihr verpasstet"
+       ],
+       "3|s|pret": [
+        "er verpasste"
+       ],
+       "3|p|pret": [
+        "sie verpassten"
+       ],
+       "3|s|sub:II": [
+        "er verpasste"
+       ],
+       "3|p|sub:II": [
+        "sie verpassten"
+       ],
+       "s|imp": [
+        "verpass (du)",
+        "verpasse (du)"
+       ],
+       "p|imp": [
+        "verpasst (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "verraten": {
    "url": "https://en.wiktionary.org/wiki/verraten",
    "fonte": "Wiktionary (en): verraten",
@@ -93653,6 +98395,276 @@
        "to hide from someone"
       ]
      ]
+    }
+   ]
+  },
+  "vorbereiten": {
+   "url": "https://en.wiktionary.org/wiki/vorbereiten",
+   "fonte": "Wiktionary (en): vorbereiten",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfoːʁbəˌʁaɪ̯tən/",
+      "[ˈfoːɐ̯bəˌʁaɪ̯tn̩]"
+     ],
+     "trecho": "IPA(key): /ˈfoːʁbəˌʁaɪ̯tən/, [ˈfoːɐ̯bəˌʁaɪ̯tn̩]"
+    }
+   ],
+   "etimologia": [
+    "vor- +‎ bereiten"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "vorbereiten (weak, third-person singular present bereitet vor, past tense bereitete vor, past participle vorbereitet, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to prepare",
+      "(reflexive) to prepare, to get ready [with auf (+ accusative) ‘for someone/something’]"
+     ],
+     "exemplos": [
+      [
+       "Ich bereite die Präsentation vor.",
+       "I am preparing the presentation."
+      ],
+      [
+       "Ich bereite mich auf die Reise vor.",
+       "I am preparing myself for the trip."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to prepare",
+       [
+        [
+         "Ich bereite die Präsentation vor.",
+         "I am preparing the presentation."
+        ]
+       ]
+      ],
+      [
+       "(reflexive) to prepare, to get ready [with auf (+ accusative) ‘for someone/something’]",
+       [
+        [
+         "Ich bereite mich auf die Reise vor.",
+         "I am preparing myself for the trip."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bereitet vor"
+      ],
+      "past tense": [
+       "bereitete vor"
+      ],
+      "past participle": [
+       "vorbereitet"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of vorbereiten (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "vorbereiten"
+       ],
+       "pres|part": [
+        "vorbereitend"
+       ],
+       "past|part": [
+        "vorbereitet"
+       ],
+       "zu": [
+        "vorzubereiten"
+       ],
+       "1|s|pres": [
+        "ich bereite vor"
+       ],
+       "1|p|pres": [
+        "wir bereiten vor"
+       ],
+       "1|s|sub:I": [
+        "ich bereite vor"
+       ],
+       "1|p|sub:I": [
+        "wir bereiten vor"
+       ],
+       "2|s|pres": [
+        "du bereitest vor"
+       ],
+       "2|p|pres": [
+        "ihr bereitet vor"
+       ],
+       "2|s|sub:I": [
+        "du bereitest vor"
+       ],
+       "2|p|sub:I": [
+        "ihr bereitet vor"
+       ],
+       "3|s|pres": [
+        "er bereitet vor"
+       ],
+       "3|p|pres": [
+        "sie bereiten vor"
+       ],
+       "3|s|sub:I": [
+        "er bereite vor"
+       ],
+       "3|p|sub:I": [
+        "sie bereiten vor"
+       ],
+       "1|s|pret": [
+        "ich bereitete vor"
+       ],
+       "1|p|pret": [
+        "wir bereiteten vor"
+       ],
+       "1|s|sub:II": [
+        "ich bereitete vor"
+       ],
+       "1|p|sub:II": [
+        "wir bereiteten vor"
+       ],
+       "2|s|pret": [
+        "du bereitetest vor"
+       ],
+       "2|p|pret": [
+        "ihr bereitetet vor"
+       ],
+       "2|s|sub:II": [
+        "du bereitetest vor"
+       ],
+       "2|p|sub:II": [
+        "ihr bereitetet vor"
+       ],
+       "3|s|pret": [
+        "er bereitete vor"
+       ],
+       "3|p|pret": [
+        "sie bereiteten vor"
+       ],
+       "3|s|sub:II": [
+        "er bereitete vor"
+       ],
+       "3|p|sub:II": [
+        "sie bereiteten vor"
+       ],
+       "s|imp": [
+        "bereit vor (du)",
+        "bereite vor (du)"
+       ],
+       "p|imp": [
+        "bereitet vor (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich vorbereite"
+       ],
+       "1|p|dep|pres": [
+        "dass wir vorbereiten"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich vorbereite"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir vorbereiten"
+       ],
+       "2|s|dep|pres": [
+        "dass du vorbereitest"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr vorbereitet"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du vorbereitest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr vorbereitet"
+       ],
+       "3|s|dep|pres": [
+        "dass er vorbereitet"
+       ],
+       "3|p|dep|pres": [
+        "dass sie vorbereiten"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er vorbereite"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie vorbereiten"
+       ],
+       "1|s|dep|pret": [
+        "dass ich vorbereitete"
+       ],
+       "1|p|dep|pret": [
+        "dass wir vorbereiteten"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich vorbereitete"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir vorbereiteten"
+       ],
+       "2|s|dep|pret": [
+        "dass du vorbereitetest"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr vorbereitetet"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du vorbereitetest"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr vorbereitetet"
+       ],
+       "3|s|dep|pret": [
+        "dass er vorbereitete"
+       ],
+       "3|p|dep|pret": [
+        "dass sie vorbereiteten"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er vorbereitete"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie vorbereiteten"
+       ]
+      }
+     }
     }
    ]
   },
@@ -94857,6 +99869,60 @@
     }
    ]
   },
+  "weil": {
+   "url": "https://en.wiktionary.org/wiki/weil",
+   "fonte": "Wiktionary (en): weil",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vaɪ̯l/"
+     ],
+     "trecho": "IPA(key): /vaɪ̯l/"
+    }
+   ],
+   "etimologia": [
+    "From the accusative of Middle High German wīle (modern Weile), from Old High German wīla, from Proto-West Germanic *hwīlu, from Proto-Germanic *hwīlō."
+   ],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "weil",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "because, given that",
+      "(archaic, obsolete) while, during",
+      "^",
+      "^",
+      "^",
+      "^",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Ich kann nicht kommen, weil ich krank bin.",
+       "I can't come because I'm sick."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "because, given that",
+       [
+        [
+         "Ich kann nicht kommen, weil ich krank bin.",
+         "I can't come because I'm sick."
+        ]
+       ]
+      ],
+      [
+       "(archaic, obsolete) while, during",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "weiß": {
    "url": "https://en.wiktionary.org/wiki/weiß",
    "fonte": "Wiktionary (en): weiß",
@@ -95256,6 +100322,26 @@
       [
        "Was tun, wenn ich nicht weiß, ob sie mich liebt?",
        "What (to do) if I don't know if she loves me?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "when, whenever",
+       [
+        [
+         "Sag bitte Bescheid, wenn du fertig bist!",
+         "Tell me when you're done!"
+        ]
+       ]
+      ],
+      [
+       "if (on the condition that)",
+       [
+        [
+         "Was tun, wenn ich nicht weiß, ob sie mich liebt?",
+         "What (to do) if I don't know if she loves me?"
+        ]
+       ]
       ]
      ]
     }
@@ -96382,6 +101468,17 @@
        "Wo ich mich umgedreht hab, haut der mir unvermittelt eine rein.",
        "When I turned around, he just abruptly punched me in the face."
       ]
+     ],
+     "defs_ex": [
+      [
+       "(colloquial) when",
+       [
+        [
+         "Wo ich mich umgedreht hab, haut der mir unvermittelt eine rein.",
+         "When I turned around, he just abruptly punched me in the face."
+        ]
+       ]
+      ]
      ]
     },
     {
@@ -96558,7 +101655,13 @@
      "defs": [
       "whereas"
      ],
-     "exemplos": []
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "whereas",
+       []
+      ]
+     ]
     }
    ]
   },
@@ -97967,6 +103070,26 @@
        "Er mag Senf überhaupt nicht, während ich ihn sehr gerne esse.",
        "He doesn't like mustard at all, whereas I really like eating it."
       ]
+     ],
+     "defs_ex": [
+      [
+       "while (at the same time as)",
+       [
+        [
+         "Sie sieht immer fern während sie isst.",
+         "She always watches TV while eating."
+        ]
+       ]
+      ],
+      [
+       "whereas, while (in contrast to)",
+       [
+        [
+         "Er mag Senf überhaupt nicht, während ich ihn sehr gerne esse.",
+         "He doesn't like mustard at all, whereas I really like eating it."
+        ]
+       ]
+      ]
      ]
     },
     {
@@ -98892,6 +104015,229 @@
        "1": "Rare except in very formal contexts; alternative in würde normally preferred."
       },
       "aux": "haben"
+     }
+    }
+   ]
+  },
+  "ziehen": {
+   "url": "https://en.wiktionary.org/wiki/ziehen",
+   "fonte": "Wiktionary (en): ziehen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈt͡siːən/",
+      "/t͡siːn/"
+     ],
+     "trecho": "IPA(key): /ˈt͡siːən/, /t͡siːn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ziehen, from Old High German ziohan, from Proto-West Germanic *teuhan, from Proto-Germanic *teuhaną, from Proto-Indo-European *dewk- (“to pull, lead”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "ziehen (class 2 strong, third-person singular present zieht, past tense zog, past participle gezogen, past subjunctive zöge, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive or intransitive) to pull; to drag [auxiliary haben]",
+      "(transitive) to draw (e.g. a weapon); to extract; to puff [auxiliary haben]",
+      "(transitive) to draw (a conclusion, lesson, etc.) [auxiliary haben]",
+      "(impersonal, intransitive) to be drafty; there to be a draft (current of air)",
+      "(intransitive) to move; to migrate [auxiliary sein]",
+      "(intransitive) to roam; to head [auxiliary sein]",
+      "(reflexive) to stretch; to warp [auxiliary haben]"
+     ],
+     "exemplos": [
+      [
+       "Fenster zu! Es zieht!",
+       "Shut the window! There’s a draft!"
+      ],
+      [
+       "Ich ziehe nach Hamburg, aber mein Bruder zieht in eine andere Stadt.",
+       "I'm moving to Hamburg, but my brother is moving to another city."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive or intransitive) to pull; to drag [auxiliary haben]",
+       []
+      ],
+      [
+       "(transitive) to draw (e.g. a weapon); to extract; to puff [auxiliary haben]",
+       []
+      ],
+      [
+       "(transitive) to draw (a conclusion, lesson, etc.) [auxiliary haben]",
+       []
+      ],
+      [
+       "(impersonal, intransitive) to be drafty; there to be a draft (current of air)",
+       [
+        [
+         "Fenster zu! Es zieht!",
+         "Shut the window! There’s a draft!"
+        ]
+       ]
+      ],
+      [
+       "(intransitive) to move; to migrate [auxiliary sein]",
+       [
+        [
+         "Ich ziehe nach Hamburg, aber mein Bruder zieht in eine andere Stadt.",
+         "I'm moving to Hamburg, but my brother is moving to another city."
+        ]
+       ]
+      ],
+      [
+       "(intransitive) to roam; to head [auxiliary sein]",
+       []
+      ],
+      [
+       "(reflexive) to stretch; to warp [auxiliary haben]",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "zieht"
+      ],
+      "past tense": [
+       "zog"
+      ],
+      "past participle": [
+       "gezogen"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 2 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of ziehen (class 2 strong, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "ziehen"
+       ],
+       "pres|part": [
+        "ziehend"
+       ],
+       "past|part": [
+        "gezogen"
+       ],
+       "1|s|pres": [
+        "ich ziehe"
+       ],
+       "1|p|pres": [
+        "wir ziehen"
+       ],
+       "1|s|sub:I": [
+        "ich ziehe"
+       ],
+       "1|p|sub:I": [
+        "wir ziehen"
+       ],
+       "2|s|pres": [
+        "du ziehst"
+       ],
+       "2|p|pres": [
+        "ihr zieht"
+       ],
+       "2|s|sub:I": [
+        "du ziehest"
+       ],
+       "2|p|sub:I": [
+        "ihr ziehet"
+       ],
+       "3|s|pres": [
+        "er zieht"
+       ],
+       "3|p|pres": [
+        "sie ziehen"
+       ],
+       "3|s|sub:I": [
+        "er ziehe"
+       ],
+       "3|p|sub:I": [
+        "sie ziehen"
+       ],
+       "1|s|pret": [
+        "ich zog"
+       ],
+       "1|p|pret": [
+        "wir zogen"
+       ],
+       "1|s|sub:II": [
+        "ich zöge"
+       ],
+       "1|p|sub:II": [
+        "wir zögen"
+       ],
+       "2|s|pret": [
+        "du zogst"
+       ],
+       "2|p|pret": [
+        "ihr zogt"
+       ],
+       "2|s|sub:II": [
+        "du zögest",
+        "du zögst"
+       ],
+       "2|p|sub:II": [
+        "ihr zöget",
+        "ihr zögt"
+       ],
+       "3|s|pret": [
+        "er zog"
+       ],
+       "3|p|pret": [
+        "sie zogen"
+       ],
+       "3|s|sub:II": [
+        "er zöge"
+       ],
+       "3|p|sub:II": [
+        "sie zögen"
+       ],
+       "s|imp": [
+        "zieh (du)",
+        "ziehe (du)"
+       ],
+       "p|imp": [
+        "zieht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben or sein"
      }
     }
    ]

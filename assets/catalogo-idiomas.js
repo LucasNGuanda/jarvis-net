@@ -29,7 +29,7 @@ window.CATALOGO.push(
     ["DG14","Preposições com acusativo, dativo e as de dois casos",[],true],
     ["DG15","Verbos reflexivos e verbos com preposição fixa",[],true],
     ["DG16","Ordem das palavras e a posição do verbo",[],true],
-    ["DG17","Orações subordinadas e conectores",[]],
+    ["DG17","Orações subordinadas e conectores",[],true],
     ["DG18","Orações relativas",[]],
     ["DG19","Voz passiva",[]],
     ["DG20","Konjunktiv I e discurso indireto",[]],

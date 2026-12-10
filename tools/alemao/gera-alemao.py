@@ -2602,12 +2602,171 @@ conf.append(("DG16: os pares da fonte (frase neutra e frase invertida) têm os m
 ORDEM = {"frases": ORD, "conj": [{"w": a, "en": b, "pt": O_CONJ_PT[a]} for a, b in O_CONJ],
          "pares": [["Ich sehe den Baum.", "Den Baum sehe ich."], ["Ich fliege schnell.", "Schnell fliege ich."], ["Du bist wunderschön.", "Wunderschön bist du."], ["Ich bin gelaufen.", "Gelaufen bin ich!"], ["Wir gehen am Donnerstag ins Kino.", "Am Donnerstag gehen wir ins Kino."], ["Maria gibt mir morgen das Hemd.", "Maria gibt es mir morgen."]]}
 
+# ================= DG17: orações subordinadas e conectores =================
+# Conector novo: lista CN_PT [palavra, tipo s (subordinativa) | c (coordenativa) | a (advérbio conector), trecho em inglês que tem de estar
+# numa definição da entrada da classe certa (Conjunction para s e c; Adverb ou Conjunction para a), tradução do site].
+# Frase nova: lista FRU_PT [frase, fonte, [[texto da oração, tipo p (principal) | s | c | a, conector ou None, verbo conjugado, infinitivo]], tradução,
+# trecho inglês (só Wikipedia)]. O gerador confere: as orações, juntas, refazem a frase; o conector abre a oração e está na lista com o mesmo
+# tipo; o verbo é forma conjugada (ou imperativo) do infinitivo dito; verbo separável: junto na subordinada, com a partícula no fim na principal.
+# A POSIÇÃO do verbo não é exigida aqui: é medida no site.
+CW["paginas"]["German_sentence_structure"] = OW["linhas"]["German_sentence_structure"] + OW["linhas"].get("dep", [])
+V7_PT = [["niederschreiben", "write down", "anotar, pôr no papel"], ["einsetzen", "begin", "começar; pôr em campo"], ["bilden", "educate", "formar, educar"], ["frühstücken", "breakfast", "tomar o café da manhã"],
+         ["bevorzugen", "prefer", "preferir"], ["schaffen", "manage", "conseguir"], ["anstrengen", "effort", "esforçar-se (sich anstrengen)"]]
+VERB7 = {}
+for w, en_, pt_ in V7_PT:
+    if w in TV6: erros.append("V7_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERB7[w] = x
+TV7 = dict(TV6); TV7.update(VERB7)
+CN_PT = [
+ ["dass", "s", "that", "que"], ["weil", "s", "because", "porque"], ["ob", "s", "whether", "se (pergunta indireta)"], ["als", "s", "when", "quando (no passado)"],
+ ["bevor", "s", "before", "antes que"], ["nachdem", "s", "after", "depois que"], ["da", "s", "since", "já que, como"], ["sobald", "s", "as soon as", "assim que"],
+ ["solange", "s", "as long as", "enquanto, desde que"], ["indem", "s", "by", "ao fazer algo (o meio)"], ["sodass", "s", "so that", "de modo que"], ["damit", "s", "so that", "para que"],
+ ["falls", "s", "if", "caso"], ["wenn", "s", "if", "se; quando"], ["während", "s", "while", "enquanto; ao passo que"], ["bis", "s", "until", "até que"], ["seit", "s", "since", "desde que"],
+ ["obwohl", "s", "although", "embora"], ["seitdem", "s", "since", "desde que"], ["trotzdem", "s", "although", "embora (uso menos frequente)"],
+ ["und", "c", "and", "e"], ["oder", "c", "or", "ou"], ["aber", "c", "but", "mas"], ["denn", "c", "because", "pois"], ["doch", "c", "but", "porém"], ["sondern", "c", "rather", "mas sim"],
+ ["trotzdem", "a", "nevertheless", "mesmo assim"], ["also", "a", "therefore", "então, portanto"], ["dann", "a", "then", "então, depois"], ["darum", "a", "therefore", "por isso"],
+ ["sonst", "a", "otherwise", "senão"], ["deshalb", "a", "therefore", "por isso"], ["deswegen", "a", "therefore", "por isso"], ["jedoch", "a", "however", "no entanto"],
+]
+CONJ17 = []
+for w, tp, en_, pt_ in CN_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("CN_PT: sem verbete de " + w); continue
+    ents = [e for e in p["entradas"] if e["classe"] in ("Conjunction", "Adverb")]
+    alvo = [e for e in ents if e["classe"] == "Conjunction"] if tp in "sc" else ents
+    d_ = next((d for e in alvo for d in e["defs"] if en_ in d), None)
+    if not d_: erros.append("CN_PT: '%s' não está numa definição de %s (%s)" % (en_, w, tp)); continue
+    cls = []
+    for e in ents:
+        txt = e.get("cabeca", "") + " " + " ".join(re.findall(r"^\(([^)]*)\)", d, 0)[0] if d.startswith("(") else "" for d in e["defs"])
+        rot = [r for r in ("subordinating", "coordinating", "conjunctive") if r in txt or r.replace("coordinating", "co-ordinating") in txt]
+        cls.append({"classe": e["classe"], "rot": rot})
+    CONJ17.append({"w": w, "tipo": tp, "en": d_[:200], "pt": pt_, "dic": cls, "url": WT + w})
+CONJ_T = {(c["w"], c["tipo"]) for c in CONJ17}
+GS17 = "wp:German_sentence_structure"
+FRU_PT = [
+ ["Ich weiß, dass Erna hier ist.", GS17, [["Ich weiß", "p", None, "weiß", "wissen"], ["dass Erna hier ist", "s", "dass", "ist", "sein"]], "Eu sei que a Erna está aqui.", "'I know that Erna is here.'"],
+ ["Dass zwei größer als eins ist, ist selbstverständlich.", GS17, [["Dass zwei größer als eins ist", "s", "dass", "ist", "sein"], ["ist selbstverständlich", "p", None, "ist", "sein"]], "Que dois é maior que um é óbvio.", "'That two is greater than one is obvious.'"],
+ ["Wir glauben, Kaffeehäuser bilden noch.", GS17, [["Wir glauben", "p", None, "glauben", "glauben"], ["Kaffeehäuser bilden noch", "p", None, "bilden", "bilden"]], "Nós achamos que os cafés ainda educam.", "'We believe coffeehouses are still educational.'"],
+ ["Sie schrieb es nieder, sodass sie es nicht vergessen würde.", GS17, [["Sie schrieb es nieder", "p", None, "schrieb", "niederschreiben"], ["sodass sie es nicht vergessen würde", "s", "sodass", "würde", "werden"]], "Ela anotou, de modo que não esqueceria.", "'She wrote it down so that she would not forget it.'"],
+ ["Wir sollten uns beeilen, damit wir rechtzeitig ankommen.", GS17, [["Wir sollten uns beeilen", "p", None, "sollten", "sollen"], ["damit wir rechtzeitig ankommen", "s", "damit", "ankommen", "ankommen"]], "Devíamos nos apressar, para chegarmos a tempo.", "'We should hurry so that we arrive in time.'"],
+ ["Ich helfe dir, weil ich dich mag.", GS17, [["Ich helfe dir", "p", None, "helfe", "helfen"], ["weil ich dich mag", "s", "weil", "mag", "mögen"]], "Eu te ajudo porque gosto de você.", "'I help you because I like you.'"],
+ ["Als ich zum Spaß über das Wattenmeer gesegelt bin, setzte der Regen wieder ein.", GS17, [["Als ich zum Spaß über das Wattenmeer gesegelt bin", "s", "als", "bin", "sein"], ["setzte der Regen wieder ein", "p", None, "setzte", "einsetzen"]], "Quando eu velejava por diversão pelo mar de Wadden, a chuva recomeçou.", "the rain set in again."],
+ ["Du siehst den Fluss, und ich sehe den Baum.", GS17, [["Du siehst den Fluss", "p", None, "siehst", "sehen"], ["und ich sehe den Baum", "c", "und", "sehe", "sehen"]], "Você vê o rio, e eu vejo a árvore.", "'You see the river, and I see the tree.'"],
+ ["Ich habe gehört, dass du krank bist.", "wt:dass", [["Ich habe gehört", "p", None, "habe", "haben"], ["dass du krank bist", "s", "dass", "bist", "sein"]], "Ouvi dizer que você está doente."],
+ ["Es ist schön, dass du bei mir bist.", "wt:dass", [["Es ist schön", "p", None, "ist", "sein"], ["dass du bei mir bist", "s", "dass", "bist", "sein"]], "É bom que você esteja comigo."],
+ ["Ich kann nicht kommen, weil ich krank bin.", "wt:weil", [["Ich kann nicht kommen", "p", None, "kann", "können"], ["weil ich krank bin", "s", "weil", "bin", "sein"]], "Não posso ir porque estou doente."],
+ ["Ich weiß nicht, ob sie krank ist.", "wt:ob", [["Ich weiß nicht", "p", None, "weiß", "wissen"], ["ob sie krank ist", "s", "ob", "ist", "sein"]], "Não sei se ela está doente."],
+ ["Hast du sie gefragt, ob sie kommt?", "wt:ob", [["Hast du sie gefragt", "p", None, "Hast", "haben"], ["ob sie kommt", "s", "ob", "kommt", "kommen"]], "Você perguntou a ela se ela vem?"],
+ ["Als er ankam, öffnete sie die Tür.", "wt:als", [["Als er ankam", "s", "als", "ankam", "ankommen"], ["öffnete sie die Tür", "p", None, "öffnete", "öffnen"]], "Quando ele chegou, ela abriu a porta."],
+ ["Als wir jung waren, spielten wir im Wald.", "wt:als", [["Als wir jung waren", "s", "als", "waren", "sein"], ["spielten wir im Wald", "p", None, "spielten", "spielen"]], "Quando éramos jovens, brincávamos na floresta."],
+ ["Geh, bevor ich rasend werde.", "wt:bevor", [["Geh", "p", None, "Geh", "gehen"], ["bevor ich rasend werde", "s", "bevor", "werde", "werden"]], "Vá embora, antes que eu fique furioso."],
+ ["Ich ging aus, nachdem ich mich angezogen hatte.", "wt:nachdem", [["Ich ging aus", "p", None, "ging", "ausgehen"], ["nachdem ich mich angezogen hatte", "s", "nachdem", "hatte", "haben"]], "Saí depois de ter me vestido."],
+ ["Tom kam, nachdem Mary gegangen war.", "wt:nachdem", [["Tom kam", "p", None, "kam", "kommen"], ["nachdem Mary gegangen war", "s", "nachdem", "war", "sein"]], "Tom veio depois que Mary tinha ido embora."],
+ ["Ich rufe meine Frau an, sobald ich in meinem Hotel bin.", "wt:sobald", [["Ich rufe meine Frau an", "p", None, "rufe", "anrufen"], ["sobald ich in meinem Hotel bin", "s", "sobald", "bin", "sein"]], "Ligo para a minha mulher assim que estiver no meu hotel."],
+ ["Ich werde dich unterstützen, solange ich lebe.", "wt:solange", [["Ich werde dich unterstützen", "p", None, "werde", "werden"], ["solange ich lebe", "s", "solange", "lebe", "leben"]], "Vou te apoiar enquanto eu viver."],
+ ["Thomas hat das Geld verdient, indem er Limonade verkauft hat.", "wt:indem", [["Thomas hat das Geld verdient", "p", None, "hat", "haben"], ["indem er Limonade verkauft hat", "s", "indem", "hat", "haben"]], "Thomas ganhou o dinheiro vendendo limonada."],
+ ["Er hat sich verletzt, sodass er beim Spiel nicht eingesetzt werden konnte.", "wt:sodass", [["Er hat sich verletzt", "p", None, "hat", "haben"], ["sodass er beim Spiel nicht eingesetzt werden konnte", "s", "sodass", "konnte", "können"]], "Ele se machucou, de modo que não pôde ser escalado para o jogo."],
+ ["Beeil dich, damit wir bald losfahren können.", "wt:damit", [["Beeil dich", "p", None, "Beeil", "beeilen"], ["damit wir bald losfahren können", "s", "damit", "können", "können"]], "Apresse-se, para que possamos partir logo."],
+ ["Falls es anfängt zu regnen, müssen wir das Fenster zumachen.", "wt:falls", [["Falls es anfängt zu regnen", "s", "falls", "anfängt", "anfangen"], ["müssen wir das Fenster zumachen", "p", None, "müssen", "müssen"]], "Caso comece a chover, temos de fechar a janela."],
+ ["Lass uns das Fenster zumachen, falls es anfängt zu regnen.", "wt:falls", [["Lass uns das Fenster zumachen", "p", None, "Lass", "lassen"], ["falls es anfängt zu regnen", "s", "falls", "anfängt", "anfangen"]], "Vamos fechar a janela, caso comece a chover."],
+ ["Sag bitte Bescheid, wenn du fertig bist!", "wt:wenn", [["Sag bitte Bescheid", "p", None, "Sag", "sagen"], ["wenn du fertig bist", "s", "wenn", "bist", "sein"]], "Avise, por favor, quando você terminar!"],
+ ["Er mag Senf überhaupt nicht, während ich ihn sehr gerne esse.", "wt:während", [["Er mag Senf überhaupt nicht", "p", None, "mag", "mögen"], ["während ich ihn sehr gerne esse", "s", "während", "esse", "essen"]], "Ele não gosta nada de mostarda, ao passo que eu gosto muito de comê-la."],
+ ["Sie sieht immer fern während sie isst.", "wt:während", [["Sie sieht immer fern", "p", None, "sieht", "fernsehen"], ["während sie isst", "s", "während", "isst", "essen"]], "Ela sempre vê televisão enquanto come."],
+ ["Wir warten hier, bis das Gewitter vorbei ist.", "wt:bis", [["Wir warten hier", "p", None, "warten", "warten"], ["bis das Gewitter vorbei ist", "s", "bis", "ist", "sein"]], "Esperamos aqui até a tempestade passar."],
+ ["Seit mich diese Spinne gebissen hat, brauche ich keine Brille mehr.", "wt:seit", [["Seit mich diese Spinne gebissen hat", "s", "seit", "hat", "haben"], ["brauche ich keine Brille mehr", "p", None, "brauche", "brauchen"]], "Desde que esta aranha me mordeu, não preciso mais de óculos."],
+ ["Da die Stelle mit häufigen Auslandskontakten verbunden ist, sind gute Fremdsprachenkenntnisse unerlässlich.", "wt:da", [["Da die Stelle mit häufigen Auslandskontakten verbunden ist", "s", "da", "ist", "sein"], ["sind gute Fremdsprachenkenntnisse unerlässlich", "p", None, "sind", "sein"]], "Como o cargo envolve contatos frequentes com o exterior, bons conhecimentos de línguas são indispensáveis."],
+ ["Trotzdem ich anderer Meinung bin, verstehe ich deine Sichtweise.", "wt:trotzdem", [["Trotzdem ich anderer Meinung bin", "s", "trotzdem", "bin", "sein"], ["verstehe ich deine Sichtweise", "p", None, "verstehe", "verstehen"]], "Embora eu tenha outra opinião, entendo o seu ponto de vista."],
+ ["Ich verstehe deine Sichtweise. Trotzdem bin ich anderer Meinung.", "wt:trotzdem", [["Ich verstehe deine Sichtweise", "p", None, "verstehe", "verstehen"], ["Trotzdem bin ich anderer Meinung", "a", "trotzdem", "bin", "sein"]], "Entendo o seu ponto de vista. Mesmo assim, tenho outra opinião."],
+ ["Er aß zu viel Kuchen, also wurde er krank.", "wt:also", [["Er aß zu viel Kuchen", "p", None, "aß", "essen"], ["also wurde er krank", "a", "also", "wurde", "werden"]], "Ele comeu bolo demais, então ficou doente."],
+ ["Ich denke, also bin ich.", "wt:denken", [["Ich denke", "p", None, "denke", "denken"], ["also bin ich", "a", "also", "bin", "sein"]], "Penso, logo existo."],
+ ["Der Wald kann gefährlich sein, also bleib auf dem Weg.", "wt:Weg", [["Der Wald kann gefährlich sein", "p", None, "kann", "können"], ["also bleib auf dem Weg", "a", "also", "bleib", "bleiben"]], "A floresta pode ser perigosa, então fique no caminho."],
+ ["Das ist eine Redewendung, also sollte man sie nicht wörtlich nehmen.", "wt:nehmen", [["Das ist eine Redewendung", "p", None, "ist", "sein"], ["also sollte man sie nicht wörtlich nehmen", "a", "also", "sollte", "sollen"]], "Isso é uma expressão, então não se deve tomá-la ao pé da letra."],
+ ["Ich ziehe mich erst an, dann frühstücke ich.", "wt:dann", [["Ich ziehe mich erst an", "p", None, "ziehe", "anziehen"], ["dann frühstücke ich", "a", "dann", "frühstücke", "frühstücken"]], "Primeiro eu me visto, depois tomo o café da manhã."],
+ ["Sie tranken noch ein Viertel, dann gingen sie nach Hause.", "wt:Viertel", [["Sie tranken noch ein Viertel", "p", None, "tranken", "trinken"], ["dann gingen sie nach Hause", "a", "dann", "gingen", "gehen"]], "Beberam mais um quarto de litro, depois foram para casa."],
+ ["Wenn du dich anstrengst, dann schaffst du es.", "wt:dann", [["Wenn du dich anstrengst", "s", "wenn", "anstrengst", "anstrengen"], ["dann schaffst du es", "a", "dann", "schaffst", "schaffen"]], "Se você se esforçar, então você consegue."],
+ ["Ich mag Kinder. Darum bin ich Lehrerin geworden.", "wt:darum", [["Ich mag Kinder", "p", None, "mag", "mögen"], ["Darum bin ich Lehrerin geworden", "a", "darum", "bin", "sein"]], "Gosto de crianças. Por isso me tornei professora."],
+ ["Beeil dich, sonst kommen wir zu spät.", "wt:sonst", [["Beeil dich", "p", None, "Beeil", "beeilen"], ["sonst kommen wir zu spät", "a", "sonst", "kommen", "kommen"]], "Apresse-se, senão chegamos atrasados."],
+ ["Ich mag Schokolade, jedoch bevorzuge ich Äpfel.", "wt:jedoch", [["Ich mag Schokolade", "p", None, "mag", "mögen"], ["jedoch bevorzuge ich Äpfel", "a", "jedoch", "bevorzuge", "bevorzugen"]], "Gosto de chocolate, no entanto prefiro maçãs."],
+ ["Ich möchte diese Hose kaufen, denn sie gefällt mir sehr.", "wt:denn", [["Ich möchte diese Hose kaufen", "p", None, "möchte", "mögen"], ["denn sie gefällt mir sehr", "c", "denn", "gefällt", "gefallen"]], "Quero comprar esta calça, pois gosto muito dela."],
+ ["Ich mag keine Orangen, aber ich mag Äpfel.", "wt:aber", [["Ich mag keine Orangen", "p", None, "mag", "mögen"], ["aber ich mag Äpfel", "c", "aber", "mag", "mögen"]], "Não gosto de laranjas, mas gosto de maçãs."],
+ ["Ich wollte mir eine Bretzel kaufen, doch ich hatte kein Geld dabei.", "wt:doch", [["Ich wollte mir eine Bretzel kaufen", "p", None, "wollte", "wollen"], ["doch ich hatte kein Geld dabei", "c", "doch", "hatte", "haben"]], "Eu queria comprar um pretzel, porém não tinha dinheiro comigo."],
+ ["Ich schreibe dir, wenn ich fast da bin.", "wt:schreiben", [["Ich schreibe dir", "p", None, "schreibe", "schreiben"], ["wenn ich fast da bin", "s", "wenn", "bin", "sein"]], "Eu te escrevo quando estiver quase chegando."],
+ ["Nimm etwas Aspirin, wenn du Kopfschmerzen hast.", "wt:nehmen", [["Nimm etwas Aspirin", "p", None, "Nimm", "nehmen"], ["wenn du Kopfschmerzen hast", "s", "wenn", "hast", "haben"]], "Tome um pouco de aspirina, se você estiver com dor de cabeça."],
+ ["Wenn du Männchen machst, bekommst du von mir ein Leckerli.", "wt:bekommen", [["Wenn du Männchen machst", "s", "wenn", "machst", "machen"], ["bekommst du von mir ein Leckerli", "p", None, "bekommst", "bekommen"]], "Se você ficar em pé nas patas de trás, ganha de mim um petisco."],
+ ["Ich liebe dich nicht, wenn du mich nicht liebst.", "wt:dich", [["Ich liebe dich nicht", "p", None, "liebe", "lieben"], ["wenn du mich nicht liebst", "s", "wenn", "liebst", "lieben"]], "Eu não te amo, se você não me ama."],
+ ["Meine Kollegen sehen immer sehr sauer aus, wenn ich komme.", "wt:sauer", [["Meine Kollegen sehen immer sehr sauer aus", "p", None, "sehen", "aussehen"], ["wenn ich komme", "s", "wenn", "komme", "kommen"]], "Meus colegas sempre parecem muito bravos quando eu chego."],
+ ["Wir müssen handeln, bevor es zu spät ist.", "wt:handeln", [["Wir müssen handeln", "p", None, "müssen", "müssen"], ["bevor es zu spät ist", "s", "bevor", "ist", "sein"]], "Temos de agir antes que seja tarde demais."],
+ ["Wasch dir die Hände, bevor du zu Tisch gehst.", "wt:waschen", [["Wasch dir die Hände", "p", None, "Wasch", "waschen"], ["bevor du zu Tisch gehst", "s", "bevor", "gehst", "gehen"]], "Lave as mãos antes de ir para a mesa."],
+ ["Ich war im Wald wandern, als ich das Reh sah.", "wt:wandern", [["Ich war im Wald wandern", "p", None, "war", "sein"], ["als ich das Reh sah", "s", "als", "sah", "sehen"]], "Eu estava caminhando na floresta quando vi o corço."],
+ ["Er fiel die Treppe hinunter, als sie ihm ein Buch an den Kopf warf.", "wt:Kopf", [["Er fiel die Treppe hinunter", "p", None, "fiel", "fallen"], ["als sie ihm ein Buch an den Kopf warf", "s", "als", "warf", "werfen"]], "Ele caiu escada abaixo quando ela jogou um livro na cabeça dele."],
+ ["Sie hat gerade erfahren, dass sie schwanger ist.", "wt:erfahren", [["Sie hat gerade erfahren", "p", None, "hat", "haben"], ["dass sie schwanger ist", "s", "dass", "ist", "sein"]], "Ela acabou de saber que está grávida."],
+ ["Ich habe dir erzählt, dass meine Mutter gestorben ist.", "wt:erzählen", [["Ich habe dir erzählt", "p", None, "habe", "haben"], ["dass meine Mutter gestorben ist", "s", "dass", "ist", "sein"]], "Eu te contei que minha mãe morreu."],
+ ["Ich freue mich riesig, dass du mich gefunden hast.", "wt:freuen", [["Ich freue mich riesig", "p", None, "freue", "freuen"], ["dass du mich gefunden hast", "s", "dass", "hast", "haben"]], "Fico felicíssimo por você ter me encontrado."],
+ ["Er glaubte, dass es auf dem Mars Kanäle gibt.", "wt:glauben", [["Er glaubte", "p", None, "glaubte", "glauben"], ["dass es auf dem Mars Kanäle gibt", "s", "dass", "gibt", "geben"]], "Ele acreditava que há canais em Marte."],
+ ["Ich möchte, dass du gehst.", "wt:mögen", [["Ich möchte", "p", None, "möchte", "mögen"], ["dass du gehst", "s", "dass", "gehst", "gehen"]], "Eu gostaria que você fosse embora."],
+ ["Ich will, dass du gehst.", "wt:wollen", [["Ich will", "p", None, "will", "wollen"], ["dass du gehst", "s", "dass", "gehst", "gehen"]], "Eu quero que você vá."],
+ ["Ich weiß, dass ich nichts weiß.", "wt:nichts", [["Ich weiß", "p", None, "weiß", "wissen"], ["dass ich nichts weiß", "s", "dass", "weiß", "wissen"]], "Sei que nada sei."],
+ ["Sie hat mir gesagt, dass sie später kommt.", "wt:sagen", [["Sie hat mir gesagt", "p", None, "hat", "haben"], ["dass sie später kommt", "s", "dass", "kommt", "kommen"]], "Ela me disse que vem mais tarde."],
+ ["Das heißt, dass wir nur noch wenig Zeit haben.", "wt:heißen", [["Das heißt", "p", None, "heißt", "heißen"], ["dass wir nur noch wenig Zeit haben", "s", "dass", "haben", "haben"]], "Isso quer dizer que só temos pouco tempo."],
+ ["Findest du nicht, dass der Typ wie Mick Jagger aussieht?", "wt:aussehen", [["Findest du nicht", "p", None, "Findest", "finden"], ["dass der Typ wie Mick Jagger aussieht", "s", "dass", "aussieht", "aussehen"]], "Você não acha que o cara se parece com o Mick Jagger?"],
+ ["Das Feuer war verheerend, da nahezu jede Pflanze im Feuer verbrannte.", "wt:verbrennen", [["Das Feuer war verheerend", "p", None, "war", "sein"], ["da nahezu jede Pflanze im Feuer verbrannte", "s", "da", "verbrannte", "verbrennen"]], "O incêndio foi devastador, já que quase toda planta queimou no fogo."],
+ ["Wir sind eine Stunde durch die Stadt geirrt, weil wir das Hotel nicht gefunden haben.", "wt:irren", [["Wir sind eine Stunde durch die Stadt geirrt", "p", None, "sind", "sein"], ["weil wir das Hotel nicht gefunden haben", "s", "weil", "haben", "haben"]], "Vagamos uma hora pela cidade porque não achamos o hotel."],
+ ["Sie wartete mit großer Geduld, bis sie endlich an der Reihe war.", "wt:Geduld", [["Sie wartete mit großer Geduld", "p", None, "wartete", "warten"], ["bis sie endlich an der Reihe war", "s", "bis", "war", "sein"]], "Ela esperou com muita paciência, até que finalmente chegou a vez dela."],
+ ["Das zeigt wieder mal, dass du keine Ahnung hast.", "wt:zeigen", [["Das zeigt wieder mal", "p", None, "zeigt", "zeigen"], ["dass du keine Ahnung hast", "s", "dass", "hast", "haben"]], "Isso mostra mais uma vez que você não faz ideia."],
+ ["Ich gebe dir mein Wort, dass ich pünktlich da bin.", "wt:Wort", [["Ich gebe dir mein Wort", "p", None, "gebe", "geben"], ["dass ich pünktlich da bin", "s", "dass", "bin", "sein"]], "Dou-te a minha palavra de que estarei lá na hora."],
+]
+def fin17(x, tok, pal, tipo, prim):
+    """o token é forma conjugada (ou imperativo) do verbo? devolve (ok, junto, partícula)"""
+    fs = set(finitas16(x, False)) | set(finitas16(x, True))
+    cands = [tok] + ([tok[0].lower() + tok[1:]] if prim else [])
+    if x.get("sep"):
+        juntas = {f.split(" ")[1] + f.split(" ")[0] for f in fs if len(f.split(" ")) == 2}
+        if any(c in juntas for c in cands): return True, True, None
+        if any(c + " " + pal[-1] in fs for c in cands): return True, False, pal[-1]
+        return False, False, None
+    return any(c in fs or any(f.startswith(c + " ") for f in fs) for c in cands), False, None
+FRU = []
+LET17 = r"[A-Za-zÄÖÜäöüß]"
+for it in FRU_PT:
+    fr, fonte, cls, pt = it[:4]; en_wp = it[4] if len(it) > 4 else None
+    okf, url, en = na_fonte(fr, fonte)
+    if not okf and fonte.startswith("wt:") and fonte15(fr, fonte[3:]) is not None: okf, url, en = True, WT + fonte[3:], fonte15(fr, fonte[3:])
+    if not okf: erros.append("FRU_PT: frase fora da fonte: %s (%s)" % (fr, fonte)); continue
+    if fonte.startswith("wp:"):
+        if not en_wp or not any(en_wp in l for l in CW["paginas"][fonte[3:]]): erros.append("FRU_PT: tradução inglesa fora da página: %s" % fr); continue
+        en = en_wp.strip("'")
+    cur = 0; C17 = []; ruim = False
+    for k, (txt, tp, con, vb, lema) in enumerate(cls):
+        i = fr.find(txt, cur)
+        if i < 0 or re.search(LET17, fr[cur:i]): erros.append("FRU_PT: oração '%s' fora de ordem em: %s" % (txt, fr)); ruim = True; break
+        sep = fr[cur:i]; cur = i + len(txt); pal = txt.split(" ")
+        if tp not in "psca": erros.append("FRU_PT: tipo desconhecido em " + fr); ruim = True; break
+        if (tp == "p") != (con is None): erros.append("FRU_PT: principal com conector (ou o contrário) em: " + fr); ruim = True; break
+        if con and (pal[0].lower() != con or (con, tp) not in CONJ_T): erros.append("FRU_PT: o conector '%s' (%s) não abre a oração ou não está na lista: %s" % (con, tp, fr)); ruim = True; break
+        if pal.count(vb) != 1: erros.append("FRU_PT: o verbo '%s' não aparece uma só vez em: %s" % (vb, txt)); ruim = True; break
+        x = TV7.get(lema)
+        if not x: erros.append("FRU_PT: verbo %s fora das tabelas (%s)" % (lema, fr)); ruim = True; break
+        iv = pal.index(vb); okv, junto, part = fin17(x, vb, pal, tp, iv == 0)
+        if not okv: erros.append("FRU_PT: '%s' não é forma conjugada de %s em: %s" % (vb, lema, fr)); ruim = True; break
+        if x.get("sep") and tp == "s" and not junto: erros.append("FRU_PT: separável não está junto na subordinada: " + fr); ruim = True; break
+        C17.append({"t": txt, "i": i, "tipo": tp, "con": con, "v": vb, "lema": lema, "sep": bool(x.get("sep")), "part": part, "antes": sep})
+    if ruim: continue
+    if re.search(LET17, fr[cur:]): erros.append("FRU_PT: sobrou texto em: " + fr); continue
+    FRU.append({"f": fr, "fonte": ("Wikipedia (en): German sentence structure" if fonte.startswith("wp:") else "Wiktionary (en): " + fonte[3:]), "url": url, "en": en, "pt": pt, "wp": fonte.startswith("wp:"), "cl": C17})
+conf.append(("DG17: pelo menos 60 frases com as orações conferidas", len(FRU) >= 60 or bool(erros)))
+conf.append(("DG17: a frase da fonte sobre outras conjunções cita während, bevor, nachdem, obwohl, wenn/falls", all(w in NOTAS.get("sb_outras", "") for w in ("während", "bevor", "nachdem", "obwohl", "wenn/falls"))))
+conf.append(("DG17: a frase da fonte chama weil e da de subordinativas, ao contrário de denn", "subordinating weil/da" in NOTAS.get("or_denn", "")))
+L_COND = next((l for l in OW["linhas"].get("dep", []) if l.startswith("Ist alles klar")), None)
+conf.append(("DG17: a linha do exemplo sem a conjunção condicional está na página", bool(L_COND)))
+SUB = {"conj": CONJ17, "frases": FRU, "cond": L_COND, "url": WP + "German_sentence_structure"}
+
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

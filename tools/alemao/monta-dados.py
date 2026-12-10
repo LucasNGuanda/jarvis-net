@@ -810,6 +810,17 @@ i16 = [k for k, l in enumerate(gs16) if l == "== Independent clauses =="]; j16 =
 if len(i16) != 1 or len(j16) != 1: erros.append("DG16: seções da página German sentence structure não encontradas")
 ordem = {"linhas": {"German_sentence_structure": [l for l in gs16[(i16 or [0])[0]:(j16 or [0])[0]] if l.strip()]}, "url": U_GS, "fonte": "Wikipedia (en): German sentence structure, seção 'Independent clauses'"}
 
+# ================= DG17: orações subordinadas e conectores =================
+for ch, com, fim in [
+    ("sb_ponte", "However, root clause V2 order occurs when omitting dass after a bridge verb", None),
+    ("sb_virg", "In German, all relative clauses are marked with commas", None),
+    ("sb_adv", "An adverbial clause begins with a conjunction", None),
+    ("sb_outras", "Some other examples of such conjunctions", "yes–no question:"),
+]: nota(ch, gs16, U_GS, com, fim)
+k17 = [k for k, l in enumerate(gs16) if l == "== Relative clauses ==" or l == "== Adverbial clauses ==" or l == "== Notes =="]
+if len(j16) != 1 or len(k17) != 3: erros.append("DG17: seções das orações dependentes não encontradas")
+else: ordem["linhas"]["dep"] = [l for l in gs16[j16[0]:k17[0]] + gs16[k17[1]:k17[2]] if l.strip()]
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -926,7 +937,7 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
             if len(defs) > 30: break
         exs = exemplos(corpo[:corpo.find("</ol>", corpo.find("<ol")) + 5] if "<ol" in corpo else "")
         e = {"classe": m.group(2), "cabeca": cabeca[:400], "generos": generos, "genitivo": formas("genitive"), "plural": formas("plural"), "defs": defs[:24], "exemplos": [x for x in exs if len(x[0]) <= 90][:6]}
-        if m.group(2) in ("Verb", "Adverb"):
+        if m.group(2) in ("Verb", "Adverb", "Conjunction"):
             # exemplos presos à definição de onde vêm (DG15: reflexivos, preposição fixa, darauf e worauf)
             e["defs_ex"] = [[d, [x for x in exemplos(r) if len(x[0]) <= 110][:8]] for d, r in its if d]
         if m.group(2) == "Verb":
