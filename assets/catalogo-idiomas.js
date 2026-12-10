@@ -36,7 +36,7 @@ window.CATALOGO.push(
     ["DG21","Numerais, horas e datas",[],true],
   ] },
   { id:"DL", area:"deuleit", letra:"DL", cor:"--mC", nome:"Leitura", desc:"Textos A1–B1, vocabulário de exatas, compostos e textos científicos.", temas:[
-    ["DL01","Textos nível A1",[]],
+    ["DL01","Textos nível A1",[],true],
     ["DL02","Textos nível A2",[]],
     ["DL03","Textos nível B1",[]],
     ["DL04","Vocabulário de física em alemão",[]],

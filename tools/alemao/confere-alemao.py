@@ -11,8 +11,11 @@ import json, re, sys, glob, os
 R = os.path.join(os.path.dirname(__file__), "..", "..")
 d = json.load(open(os.path.join(R, "tools/alemao/dadosD.json"), encoding="utf-8"))
 texto = json.dumps(d, ensure_ascii=False)
+# a aba Leitura tem dados próprios (frases do Tatoeba, conto, apêndice de falsos amigos)
+_dl = os.path.join(R, "tools/alemao/dadosDL.json")
+if os.path.exists(_dl): texto += json.dumps(json.load(open(_dl, encoding="utf-8")), ensure_ascii=False)
 palavras = set(re.findall(r"[A-Za-zÄÖÜäöüßẞ]+", texto))
-PT = set("Alfabeto Substantivos Artigos Nominativo Acusativo Dativo Genitivo Adjetivo Pronomes Presente Prefixos Igual Passado Pergunta Certo Ainda Pronto Dica Resposta Enunciado Alemão Pense Pegadinha Wikipedia Wiktionary Escolha Voz Ouvir Natural Online Neural Google Tab Enter Backspace Escape Frase Trecho Imperativo Infinitivo".split())
+PT = set("Resumo Alfabeto Substantivos Artigos Nominativo Acusativo Dativo Genitivo Adjetivo Pronomes Presente Prefixos Igual Passado Pergunta Certo Ainda Pronto Dica Resposta Enunciado Alemão Pense Pegadinha Wikipedia Wiktionary Escolha Voz Ouvir Natural Online Neural Google Tab Enter Backspace Escape Frase Trecho Imperativo Infinitivo".split())
 arqs = sorted(glob.glob(os.path.join(R, "temas/alemao/*.js")) + [a for a in glob.glob(os.path.join(R, "assets/sims/alemao/*.js")) if not a.endswith("dados.js")])
 falhas = 0; n = 0
 def existe(w):

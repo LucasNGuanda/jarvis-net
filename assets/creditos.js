@@ -27,7 +27,9 @@
     ] },
     { parte: "Alemão", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "alfabeto, tabelas de sons, regras de ortografia e de gramática"],
-      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras; apêndice de falsos amigos entre o inglês e o alemão"],
+      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura; o autor e o número de cada frase aparecem na página que a usa"],
+      ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884)"],
     ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
@@ -50,6 +52,7 @@
   /* experimentos que usam tabelas vindas da OpenStax: potenciais padrão (SIM.ELETRO) e indicadores (SIM.ANA.IND) */
   C.EQ_OPENSTAX = ["EQ08", "EQ09", "EQ11"];
   C.TATOEBA = ["RL01", "RL02", "RL03", "RL06"]; /* temas de leitura do russo com frases do Tatoeba */
+  C.TATOEBA_DE = ["DL01", "DL02", "DL03"]; /* temas de leitura do alemão com frases do Tatoeba */
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;
@@ -60,7 +63,7 @@
   C.linha = (info) => {
     const t = C.tipo(info); if (!t) return "";
     const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "russo" || info.mat === "alemao" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
-    const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : info.mat === "russo" && C.TATOEBA.includes(info.cod) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
+    const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : (info.mat === "russo" && C.TATOEBA.includes(info.cod)) || (info.mat === "alemao" && C.TATOEBA_DE.includes(info.cod)) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
     return `<p class="cred-linha" data-cred="${t}">Este tema usa dados adaptados ${de} (${a(BYSA, "CC BY-SA 4.0")})${mais}. <a href="#/creditos">Créditos e licenças</a></p>`;
   };
 

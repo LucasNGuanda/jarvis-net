@@ -3415,6 +3415,225 @@ conf.append(("DG21: frases conferidas", len(NM_FR) == len(FRZ_PT)))
 NUMS = {"card": NM_CARD, "ein": NM_EIN, "ordv": NM_ORDV, "dias": NM_DIAS, "meses": NM_MESES, "tempo": NM_TEMPO, "horas": NM_HORAS, "radio": NM_RADIO, "comp": NM_COMP, "datas": _dts, "frases": NM_FR,
         "urls": {"data": D["numerais"]["horas"][0]["url"] if D["numerais"]["horas"] else "", "gram": WP + "German_grammar"}}
 
+
+# ================= ABA LEITURA (DL01 a DL08) =================
+# Fontes à parte, em tools/alemao/dadosDL.json (monta-leitura.py): frases do Tatoeba (licença e autor em cada frase), o apêndice de falsos
+# amigos do Wiktionary e um conto dos irmãos Grimm (1857) com a tradução inglesa de Margaret Hunt (1884). Os verbetes continuam em dadosD.json.
+DL = json.load(open(os.path.join(R, "dadosDL.json"), encoding="utf-8"))
+
+# ---- palavrinhas sem tabela: [palavra, classes aceitas, palavra em inglês que tem de estar numa definição, tradução] ----
+MI_PT = [
+ ["nicht", ["Adverb", "Particle"], "not", "não"], ["wie", ["Adverb", "Conjunction"], "how", "como"], ["gern", ["Adverb"], "gladly", "com gosto (gern + verbo: gostar de)"], ["gerne", ["Adverb"], "gern", "com gosto (o mesmo que gern)"],
+ ["jetzt", ["Adverb"], "now", "agora"], ["immer", ["Adverb"], "always", "sempre"], ["weg", ["Adverb"], "away", "embora, fora"], ["so", ["Adverb"], "so", "assim; tão"], ["wieder", ["Adverb"], "again", "de novo"],
+ ["viel", ["Adverb", "Determiner", "Pronoun", "Adjective"], "much", "muito"], ["nur", ["Adverb"], "only", "só, apenas"], ["noch", ["Adverb"], "still", "ainda"], ["sehr", ["Adverb"], "very", "muito (antes de adjetivo)"],
+ ["dort", ["Adverb"], "there", "lá"], ["hier", ["Adverb"], "here", "aqui"], ["schon", ["Adverb"], "already", "já"], ["nie", ["Adverb"], "never", "nunca"], ["warum", ["Adverb"], "why", "por que"],
+ ["früh", ["Adjective", "Adverb"], "early", "cedo"], ["fertig", ["Adjective"], "ready", "pronto"], ["nein", ["Adverb", "Interjection", "Particle"], "no", "não (resposta)"], ["ja", ["Adverb", "Interjection", "Particle"], "yes", "sim"],
+ ["auch", ["Adverb"], "also", "também"], ["oft", ["Adverb"], "often", "muitas vezes"], ["zusammen", ["Adverb"], "together", "junto"], ["vielleicht", ["Adverb"], "perhaps", "talvez"], ["zuerst", ["Adverb"], "first", "primeiro"],
+ ["beide", ["Determiner", "Pronoun", "Adjective"], "both", "ambos, os dois"], ["alle", ["Determiner", "Pronoun", "Adjective"], "all", "todos"],
+ ["mehr", ["Adverb", "Determiner", "Pronoun"], "more", "mais"], ["bitte", ["Adverb", "Interjection", "Particle"], "please", "por favor"],
+ ["danke", ["Interjection"], "thank", "obrigado"], ["genau", ["Adjective", "Adverb"], "exact", "exato; exatamente"], ["lange", ["Adverb"], "long", "por muito tempo"], ["wann", ["Adverb", "Conjunction"], "when", "quando (pergunta)"],
+ ["spät", ["Adjective"], "late", "tarde"], ["langsam", ["Adjective"], "slow", "lento; devagar"], ["richtig", ["Adjective"], "correct", "certo, correto"], ["wichtig", ["Adjective"], "important", "importante"],
+ ["möglich", ["Adjective"], "possible", "possível"], ["leicht", ["Adjective"], "easy", "fácil; leve"], ["schwer", ["Adjective"], "heavy", "pesado; difícil"], ["weit", ["Adjective"], "far", "longe; largo"],
+ ["manchmal", ["Adverb"], "sometimes", "às vezes"], ["ungefähr", ["Adverb", "Adjective"], "approximately", "aproximadamente"], ["etwa", ["Adverb"], "approximately", "cerca de, aproximadamente"], ["sogar", ["Adverb"], "even", "até mesmo"],
+ ["besonders", ["Adverb"], "especially", "especialmente"], ["wirklich", ["Adjective", "Adverb"], "really", "realmente; real"], ["leider", ["Adverb"], "unfortunately", "infelizmente"], ["endlich", ["Adverb", "Adjective"], "finally", "finalmente"],
+ ["zurück", ["Adverb"], "back", "de volta"], ["nun", ["Adverb"], "now", "agora; pois bem"], ["ganz", ["Adjective", "Adverb"], "whole", "inteiro; totalmente"], ["fast", ["Adverb"], "almost", "quase"], ["kaum", ["Adverb"], "hardly", "mal, quase não"],
+ ["mindestens", ["Adverb"], "at least", "no mínimo"], ["höchstens", ["Adverb"], "at most", "no máximo"], ["insgesamt", ["Adverb"], "altogether", "ao todo"], ["jeweils", ["Adverb"], "each", "em cada caso, respectivamente"],
+ ["daher", ["Adverb"], "therefore", "por isso; de lá"], ["somit", ["Adverb"], "therefore", "portanto, assim"], ["folglich", ["Adverb"], "consequently", "logo, por conseguinte"], ["nämlich", ["Adverb"], "namely", "a saber; é que"],
+ ["sowie", ["Conjunction"], "as well as", "bem como"],
+]
+MIUDAS = {}
+for w, cls, en_, pt_ in MI_PT:
+    p = D["palavras"].get(w)
+    if not p: erros.append("Leitura, palavrinha sem verbete baixado: " + w); continue
+    es = [e for e in p["entradas"] if e["classe"] in cls and palavra_en(e["defs"], en_)]
+    if not es: erros.append("Leitura, palavrinha %s: nenhuma entrada %s com '%s' na definição (%s)" % (w, cls, en_, [(e["classe"], e["defs"][:3]) for e in p["entradas"]][:4])); continue
+    MIUDAS[w] = {"cl": CL_PT[es[0]["classe"]], "pt": pt_, "en": next(d for d in es[0]["defs"] if palavra_en([d], en_))[:90], "url": p["url"]}
+
+
+# ---- vocabulário de matemática (DL05) e de física (DL04): [palavra, classe, trecho em inglês que tem de estar numa definição, tradução, grupo] ----
+# A tradução é do site; o grupo também. "rot" = o rótulo de domínio que a definição escolhida traz no dicionário (ou None).
+VM_PT = [
+ ["Zahl", "Noun", "number", "número", "números e operações"], ["Summe", "Noun", "sum", "soma", "números e operações"], ["Differenz", "Noun", "difference", "diferença", "números e operações"],
+ ["Produkt", "Noun", "(mathematics) product", "produto", "números e operações"], ["Quotient", "Noun", "quotient", "quociente", "números e operações"], ["Bruch", "Noun", "(mathematics) fraction", "fração", "números e operações"],
+ ["Zähler", "Noun", "numerator", "numerador", "números e operações"], ["Nenner", "Noun", "denominator", "denominador", "números e operações"], ["Potenz", "Noun", "power (maths)", "potência", "números e operações"],
+ ["Wurzel", "Noun", "(mathematics) root", "raiz", "números e operações"], ["Logarithmus", "Noun", "logarithm", "logaritmo", "números e operações"], ["Primzahl", "Noun", "prime number", "número primo", "números e operações"],
+ ["Teiler", "Noun", "divisor", "divisor", "números e operações"], ["Vielfaches", "Noun", "multiple", "múltiplo", "números e operações"], ["Wert", "Noun", "value", "valor", "números e operações"],
+ ["Gleichung", "Noun", "equation", "equação", "álgebra e análise"], ["Ungleichung", "Noun", "inequality", "desigualdade, inequação", "álgebra e análise"], ["Funktion", "Noun", "function", "função", "álgebra e análise"],
+ ["Variable", "Noun", "variable", "variável", "álgebra e análise"], ["Konstante", "Noun", "constant", "constante", "álgebra e análise"], ["Menge", "Noun", "(mathematics) set", "conjunto", "álgebra e análise"],
+ ["Lösung", "Noun", "solution", "solução", "álgebra e análise"], ["Ableitung", "Noun", "(mathematics) derivative", "derivada", "álgebra e análise"], ["Integral", "Noun", "integral", "integral", "álgebra e análise"],
+ ["Grenzwert", "Noun", "limit", "limite", "álgebra e análise"], ["Reihe", "Noun", "(mathematics) series", "série", "álgebra e análise"], ["Folge", "Noun", "sequence", "sequência", "álgebra e análise"],
+ ["Vektor", "Noun", "vector", "vetor", "álgebra e análise"], ["Matrix", "Noun", "matrix", "matriz", "álgebra e análise"], ["Graph", "Noun", "graph", "grafo; gráfico", "álgebra e análise"],
+ ["Wahrscheinlichkeit", "Noun", "probability", "probabilidade", "álgebra e análise"], ["Mittelwert", "Noun", "average", "média", "álgebra e análise"], ["Betrag", "Noun", "magnitude", "módulo (de um vetor); montante", "álgebra e análise"],
+ ["Punkt", "Noun", "point", "ponto", "geometria"], ["Gerade", "Noun", "line", "reta", "geometria"], ["Strecke", "Noun", "line segment", "segmento de reta", "geometria"], ["Ebene", "Noun", "(mathematics) plane", "plano", "geometria"],
+ ["Winkel", "Noun", "(geometry) angle", "ângulo", "geometria"], ["Dreieck", "Noun", "triangle", "triângulo", "geometria"], ["Viereck", "Noun", "quadrilateral", "quadrilátero", "geometria"], ["Quadrat", "Noun", "square", "quadrado", "geometria"],
+ ["Rechteck", "Noun", "rectangle", "retângulo", "geometria"], ["Kreis", "Noun", "circle", "círculo", "geometria"], ["Kugel", "Noun", "(geometry) sphere", "esfera", "geometria"], ["Würfel", "Noun", "cube", "cubo; dado", "geometria"],
+ ["Fläche", "Noun", "surface", "superfície", "geometria"], ["Flächeninhalt", "Noun", "area", "área", "geometria"], ["Umfang", "Noun", "perimeter", "perímetro", "geometria"], ["Volumen", "Noun", "volume", "volume", "geometria"],
+ ["Länge", "Noun", "length", "comprimento", "geometria"], ["Breite", "Noun", "width", "largura", "geometria"], ["Höhe", "Noun", "height", "altura", "geometria"], ["Seite", "Noun", "side", "lado; página", "geometria"],
+ ["Durchmesser", "Noun", "diameter", "diâmetro", "geometria"], ["Radius", "Noun", "radius", "raio", "geometria"], ["Achse", "Noun", "axis", "eixo", "geometria"],
+ ["Beweis", "Noun", "proof", "prova, demonstração", "demonstrar e resolver"], ["Satz", "Noun", "theorem", "teorema; frase", "demonstrar e resolver"], ["Aufgabe", "Noun", "exercise", "exercício, problema; tarefa", "demonstrar e resolver"],
+ ["Formel", "Noun", "formula", "fórmula", "demonstrar e resolver"], ["Ergebnis", "Noun", "result", "resultado", "demonstrar e resolver"],
+ ["rechnen", "Verb", "calculate", "calcular, fazer contas", "demonstrar e resolver"], ["addieren", "Verb", "to add", "somar", "demonstrar e resolver"], ["subtrahieren", "Verb", "subtract", "subtrair", "demonstrar e resolver"],
+ ["multiplizieren", "Verb", "multiply", "multiplicar", "demonstrar e resolver"], ["dividieren", "Verb", "divide", "dividir", "demonstrar e resolver"], ["lösen", "Verb", "problem", "resolver; soltar", "demonstrar e resolver"],
+ ["beweisen", "Verb", "prove", "provar, demonstrar", "demonstrar e resolver"], ["berechnen", "Verb", "calculate", "calcular", "demonstrar e resolver"], ["bestimmen", "Verb", "determine", "determinar", "demonstrar e resolver"],
+ ["zeigen", "Verb", "show", "mostrar", "demonstrar e resolver"],
+ ["gerade", "Adjective", "even", "par (número)", "adjetivos"], ["ungerade", "Adjective", "odd", "ímpar", "adjetivos"], ["gleich", "Adjective", "equal", "igual", "adjetivos"], ["parallel", "Adjective", "parallel", "paralelo", "adjetivos"],
+ ["senkrecht", "Adjective", "perpendicular", "vertical; perpendicular", "adjetivos"],
+]
+VF_PT = [
+ ["Kraft", "Noun", "(physics) force", "força", "mecânica"], ["Masse", "Noun", "mass", "massa", "mecânica"], ["Geschwindigkeit", "Noun", "velocity", "velocidade", "mecânica"], ["Beschleunigung", "Noun", "acceleration", "aceleração", "mecânica"],
+ ["Energie", "Noun", "energy", "energia", "mecânica"], ["Arbeit", "Noun", "(physics) work", "trabalho", "mecânica"], ["Leistung", "Noun", "(physics) power", "potência", "mecânica"], ["Impuls", "Noun", "(physics) momentum", "quantidade de movimento", "mecânica"],
+ ["Drehimpuls", "Noun", "angular momentum", "momento angular", "mecânica"], ["Druck", "Noun", "pressure", "pressão", "mecânica"], ["Dichte", "Noun", "density", "densidade", "mecânica"], ["Reibung", "Noun", "friction", "atrito", "mecânica"],
+ ["Schwerkraft", "Noun", "gravity", "gravidade", "mecânica"], ["Gewicht", "Noun", "weight", "peso", "mecânica"], ["Bewegung", "Noun", "motion", "movimento", "mecânica"], ["Ruhe", "Noun", "rest", "repouso; calma", "mecânica"],
+ ["Weg", "Noun", "path", "caminho, percurso", "mecânica"], ["Körper", "Noun", "(physics) body", "corpo", "mecânica"], ["Feder", "Noun", "spring", "mola; pena", "mecânica"], ["Pendel", "Noun", "pendulum", "pêndulo", "mecânica"],
+ ["Stoß", "Noun", "push", "empurrão, batida", "mecânica"], ["Gleichgewicht", "Noun", "equilibrium", "equilíbrio", "mecânica"], ["Trägheit", "Noun", "inertia", "inércia", "mecânica"], ["Drehmoment", "Noun", "torque", "torque", "mecânica"],
+ ["Auftrieb", "Noun", "buoyancy", "empuxo; sustentação", "mecânica"],
+ ["Temperatur", "Noun", "temperature", "temperatura", "calor e matéria"], ["Wärme", "Noun", "(physics) heat", "calor", "calor e matéria"], ["Gas", "Noun", "gas", "gás", "calor e matéria"], ["Flüssigkeit", "Noun", "liquid", "líquido", "calor e matéria"],
+ ["Festkörper", "Noun", "solid", "sólido", "calor e matéria"], ["Teilchen", "Noun", "(physics) particle", "partícula", "calor e matéria"], ["Atom", "Noun", "atom", "átomo", "calor e matéria"], ["Elektron", "Noun", "electron", "elétron", "calor e matéria"],
+ ["Kern", "Noun", "nucleus", "núcleo", "calor e matéria"], ["Strahlung", "Noun", "radiation", "radiação", "calor e matéria"], ["Quant", "Noun", "quantum", "quantum", "calor e matéria"], ["Molekül", "Noun", "molecule", "molécula", "calor e matéria"],
+ ["Strom", "Noun", "electric current", "corrente elétrica", "eletricidade"], ["Spannung", "Noun", "voltage", "tensão", "eletricidade"], ["Widerstand", "Noun", "resistance", "resistência", "eletricidade"], ["Ladung", "Noun", "charge", "carga", "eletricidade"],
+ ["Feld", "Noun", "field", "campo", "eletricidade"], ["Stromkreis", "Noun", "electric circuit", "circuito elétrico", "eletricidade"], ["Kondensator", "Noun", "capacitor", "capacitor", "eletricidade"], ["Spule", "Noun", "coil", "bobina", "eletricidade"],
+ ["Magnet", "Noun", "magnet", "ímã", "eletricidade"], ["Magnetfeld", "Noun", "magnetic field", "campo magnético", "eletricidade"],
+ ["Welle", "Noun", "wave", "onda", "ondas e luz"], ["Schwingung", "Noun", "oscillation", "oscilação", "ondas e luz"], ["Frequenz", "Noun", "frequency", "frequência", "ondas e luz"], ["Wellenlänge", "Noun", "wavelength", "comprimento de onda", "ondas e luz"],
+ ["Licht", "Noun", "light", "luz", "ondas e luz"], ["Schall", "Noun", "(physics) sound", "som", "ondas e luz"], ["Linse", "Noun", "lens", "lente", "ondas e luz"], ["Spiegel", "Noun", "mirror", "espelho", "ondas e luz"], ["Brechung", "Noun", "refraction", "refração", "ondas e luz"],
+ ["Versuch", "Noun", "experiment", "experimento; tentativa", "medir"], ["Messung", "Noun", "measurement", "medição", "medir"], ["Einheit", "Noun", "unit", "unidade", "medir"], ["Gesetz", "Noun", "law", "lei", "medir"],
+ ["Größe", "Noun", "quantity", "grandeza; tamanho", "medir"], ["Raum", "Noun", "(physics) space", "espaço", "medir"], ["Zeit", "Noun", "time", "tempo", "medir"],
+ ["messen", "Verb", "to measure", "medir", "verbos"], ["fallen", "Verb", "to fall", "cair", "verbos"], ["ziehen", "Verb", "to pull", "puxar", "verbos"], ["schieben", "Verb", "to push", "empurrar", "verbos"],
+ ["bewegen", "Verb", "to move", "mover", "verbos"], ["beschleunigen", "Verb", "accelerate", "acelerar", "verbos"], ["schwingen", "Verb", "to swing", "oscilar, balançar", "verbos"],
+]
+ROT_DOM = re.compile(r"\b(mathematics|maths|geometry|arithmetic|number theory|physics|optics|electronics|electricity|algebra|graph theory|chemistry|astronomy|astrophysics)\b")
+def rotulo(df):
+    """o rótulo de domínio da definição: o primeiro parêntese que traz o nome de uma área"""
+    for g in re.findall(r"\(([^()]{1,80})\)", df):
+        if ROT_DOM.search(g): return g
+    return None
+NOML = {}; VERBL = {}
+def faz_voc(lista, nome):
+    out = []; vistos = set()
+    for w, cl, en_, pt_, grupo in lista:
+        if w in vistos: erros.append("%s: %s repetida" % (nome, w)); continue
+        vistos.add(w)
+        p = D["palavras"].get(w)
+        if not p: erros.append("%s: sem verbete baixado: %s" % (nome, w)); continue
+        es = [e for e in p["entradas"] if e["classe"] == cl and palavra_en(e["defs"], en_)]
+        if not es: erros.append("%s, %s: nenhuma entrada %s com '%s' na definição (%s)" % (nome, w, cl, en_, [(e["classe"], e["defs"][:6]) for e in p["entradas"]][:3])); continue
+        df = next(d for d in es[0]["defs"] if palavra_en([d], en_)); _rt = rotulo(df)
+        it = {"w": w, "cl": CL_PT[cl], "pt": pt_, "en": df[:110], "rot": _rt, "grupo": grupo, "url": p["url"]}
+        if cl == "Noun":
+            x = BANCO8.get(w) or NOML.get(w) or faz(w, "Noun", en_, pt_, exige_ipa=False)
+            if not x: continue
+            if x.get("cl") != "substantivo" or "decl" not in x: x = faz(w, "Noun", en_, pt_, exige_ipa=False)
+            if not x: continue
+            for k in ("g", "gen", "pl"):
+                if x.get(k): it[k] = x[k]
+            if w not in BANCO8 and w not in NOML: NOML[w] = dict(x, pt=pt_)
+        elif cl == "Verb":
+            x = TV10.get(w) or VERBL.get(w) or faz_verbo(w, en_, pt_)
+            if not x: continue
+            if w not in TV10 and w not in VERBL: VERBL[w] = x
+            it["part2"] = x.get("part2", [])[:1]; it["er"] = (x.get("pres") or [[], [], []])[2][:1]
+        if (p.get("etimologia") or [None])[0] and "+‎" in p["etimologia"][0]: it["et"] = p["etimologia"][0][:160]
+        out.append(it)
+    return out
+VOCM = faz_voc(VM_PT, "VM_PT"); VOCF = faz_voc(VF_PT, "VF_PT")
+conf.append(("Leitura: vocabulário de matemática com %d termos e de física com %d" % (len(VOCM), len(VOCF)), len(VOCM) == len(VM_PT) and len(VOCF) == len(VF_PT)))
+
+# ---- substantivos e verbos só das frases de leitura: [palavra, classe, palavra em inglês, tradução] e [verbo, palavra em inglês, tradução] ----
+NL_PT = [
+]
+VL_PT = [["aufschlagen", "open", "abrir (livro); bater"], ["anmachen", "turn on", "ligar, acender"], ["ausmachen", "turn off", "desligar, apagar"], ["aufschreiben", "write down", "anotar"],
+]
+for w, cl, en_, pt_ in NL_PT:
+    if w in BANCO8 or w in NOML: erros.append("NL_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en_, pt_, exige_ipa=False)
+    if x: NOML[w] = x
+for w, en_, pt_ in VL_PT:
+    if w in TV10 or w in VERBL: erros.append("VL_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERBL[w] = x
+
+# ---- frases do Tatoeba: [frase literal, palavra em inglês que tem de estar na tradução da fonte, tradução do site] ----
+# O nível sai do número de palavras (até 4: A1; 5 a 7: A2; 8 ou mais: B1): é classificação do site, nenhuma fonte dá o nível.
+LT_PT = [
+ # até 4 palavras (A1)
+ ["Wir arbeiten.", "working", "Estamos trabalhando."], ["Arbeiten Sie?", "working", "O senhor está trabalhando?"], ["Sie kann arbeiten.", "can", "Ela pode trabalhar."], ["Wir suchen Arbeit.", "looking", "Estamos procurando trabalho."],
+ ["Ich muss Montag arbeiten.", "Monday", "Tenho de trabalhar na segunda-feira."], ["Seine Arbeit ist leicht.", "easy", "O trabalho dele é fácil."], ["Er läuft zur Arbeit.", "walking", "Ele vai a pé para o trabalho."],
+ ["Ich löse die Aufgabe.", "solve", "Eu resolvo o exercício."], ["Diese Aufgabe ist schwer.", "difficult", "Este exercício é difícil."], ["Ein Auto kommt.", "coming", "Vem vindo um carro."], ["Autos sind teuer.", "expensive", "Carros são caros."],
+ ["Wir kauften ein Auto.", "bought", "Compramos um carro."], ["Sie braucht kein Auto.", "need", "Ela não precisa de carro."], ["Ich bleibe im Auto.", "stay", "Eu fico no carro."], ["Wer braucht Brot?", "needs", "Quem precisa de pão?"],
+ ["Ich habe Brot bestellt.", "ordered", "Pedi pão."], ["Wir müssen Brot kaufen.", "buy", "Temos de comprar pão."], ["Wie macht man Brot?", "make", "Como se faz pão?"], ["Wo ist dein Buch?", "book", "Onde está o teu livro?"],
+ ["Gib mir die Bücher!", "books", "Dá-me os livros!"], ["Schlag das Buch auf!", "Open", "Abre o livro!"], ["Ich mag seine Bücher.", "like", "Gosto dos livros dele."], ["Kinder sind voller Energie.", "energy", "Crianças são cheias de energia."],
+ ["Die Frau arbeitet nicht.", "work", "A mulher não trabalha."], ["Bücher sind meine Freunde.", "friends", "Os livros são meus amigos."], ["Diese Gleichung hat Lösungen.", "solutions", "Esta equação tem soluções."],
+ ["Geh nach Hause.", "home", "Vai para casa."], ["Du warst zu Hause.", "home", "Você estava em casa."], ["Sie hat zwei Häuser.", "two", "Ela tem duas casas."], ["Ist der Hund schwarz?", "black", "O cachorro é preto?"],
+ ["Kinder lieben Hunde.", "dogs", "Crianças adoram cachorros."], ["Sein Haus ist groß.", "big", "A casa dele é grande."],
+ # de 5 a 7 palavras (A2)
+ ["Du machst deine Arbeit sehr gut.", "very well", "Você faz o seu trabalho muito bem."], ["Ich konnte die Aufgabe leicht lösen.", "solve", "Consegui resolver o problema com facilidade."], ["Er hat ein kleines Auto gekauft.", "small", "Ele comprou um carro pequeno."],
+ ["Wir haben vergessen, Brot zu kaufen.", "forgot", "Esquecemos de comprar pão."], ["Ich habe noch kein Brot gekauft.", "yet", "Ainda não comprei pão."], ["Nimm dir ein Buch und lies!", "read", "Pega um livro e lê!"],
+ ["Für Bücher interessiert sie sich nicht.", "interested", "Por livros ela não se interessa."], ["Männer und Frauen sind gleich wichtig.", "important", "Homens e mulheres são igualmente importantes."], ["Ich finde die Gleichung nicht.", "equation", "Não acho a equação."],
+ ["Sie sagte, sie sei zu Hause.", "said", "Ela disse que estava em casa."], ["Am See steht ein blaues Haus.", "lake", "À beira do lago há uma casa azul."], ["Du solltest jetzt nach Hause fahren.", "now", "Você deveria ir para casa agora."],
+ ["Wer kümmert sich um den Hund?", "care", "Quem cuida do cachorro?"], ["Bring die Katze in mein Zimmer.", "room", "Leva o gato para o meu quarto."], ["Wo hat er seine Katze gefunden?", "find", "Onde ele achou o gato dele?"],
+ ["Sogar kleine Kinder kennen dieses Wort.", "Even", "Até crianças pequenas conhecem esta palavra."], ["Die Lichter waren sehr weit weg.", "far", "As luzes estavam muito longe."], ["Er will in der Stadt leben.", "live", "Ele quer morar na cidade."],
+ ["Ich möchte ihnen die Stadt zeigen.", "show", "Quero mostrar a cidade a eles."], ["Es liegen Briefe auf dem Tisch.", "letters", "Há cartas em cima da mesa."], ["Das Mädchen hat die Tür aufgemacht.", "opened", "A menina abriu a porta."],
+ ["Am Montag habe ich Zeit dafür.", "time", "Na segunda-feira tenho tempo para isso."], ["Kommen Sie so schnell wie möglich!", "possible", "Venha o mais rápido possível!"], ["Wem hat sie diesen Brief geschrieben?", "letter", "A quem ela escreveu esta carta?"],
+ ["Ich kam, weil ich es wollte.", "because", "Vim porque quis."], ["Ich wohne jetzt bei meinem Onkel.", "uncle", "Agora moro com o meu tio."], ["Warum schreibst du das nicht auf?", "writing", "Por que você não anota isso?"],
+ ["Wenn das doch nur möglich wäre!", "possible", "Se ao menos isso fosse possível!"], ["Er sucht immer die besten Lösungen.", "solutions", "Ele sempre procura as melhores soluções."], ["Sie will ihn nie wieder sehen!", "never", "Ela não quer vê-lo nunca mais!"],
+ # 8 palavras ou mais (B1)
+ ["Sie müssen etwas essen, bevor Sie zur Arbeit gehen.", "before", "O senhor precisa comer alguma coisa antes de ir para o trabalho."], ["Ich glaube, ich weiß, wie man die Aufgabe löst.", "solve", "Acho que sei como se resolve o problema."],
+ ["Es ist keine leichte Aufgabe, einen Brief zu schreiben.", "letter", "Não é tarefa fácil escrever uma carta."], ["Das ist nicht nur deine, sondern auch unsere Aufgabe.", "ours", "Essa não é só a sua tarefa; é a nossa também."],
+ ["Ich gehe in die Stadt, um Brot zu kaufen.", "buy bread", "Vou à cidade para comprar pão."], ["Dieses Buch ist nicht so schwer wie das dort.", "heavy", "Este livro não é tão pesado quanto aquele ali."],
+ ["Das Mädchen spielt gerne mit ihren Freunden im Park.", "park", "A menina gosta de brincar no parque com os amigos."], ["Wenn ihr fertig seid, könnt ihr nach Hause gehen.", "finished", "Quando vocês terminarem, podem ir para casa."],
+ ["Ich wohne schon seit dreißig Jahren in diesem Haus.", "thirty", "Moro nesta casa já há uns trinta anos."], ["Ich frage mich, was in hundert Jahren sein wird.", "hundred", "Eu me pergunto como será daqui a cem anos."],
+ ["Die Katze ist sehr viel größer als die Maus.", "larger", "O gato é muito maior que o rato."], ["Mach das Licht an, sonst kann ich nicht arbeiten.", "otherwise", "Acende a luz, senão não consigo trabalhar."],
+ ["Mach bitte das Licht aus, bevor du schlafen gehst!", "before", "Por favor, apaga a luz antes de ir dormir!"], ["Ich bin gestern mit dem Bus zur Schule gefahren.", "bus", "Ontem fui de ônibus para a escola."],
+ ["Ich kann Ihnen die Stadt zeigen, wenn Sie wollen.", "show", "Posso mostrar a cidade ao senhor, se quiser."], ["Sie sagt, dass sie es eines Tages tun wird.", "someday", "Ela diz que um dia vai fazer isso."],
+ ["Macht bitte die Tür auf und sprecht mit mir!", "door", "Por favor, abram a porta e falem comigo!"], ["Wasser und Tee sind gesünder als Kaffee und Bier.", "healthier", "Água e chá são mais saudáveis que café e cerveja."],
+ ["Weil ich Sonntag gearbeitet habe, hatte ich Montag frei.", "Sunday", "Como trabalhei no domingo, tive folga na segunda-feira."], ["Schön, dass du auch angefangen hast, Deutsch zu lernen.", "German", "Que bom que você também começou a aprender alemão."],
+ ["Falls ich nicht kommen kann, rufe ich Sie an.", "call", "Se eu não puder ir, ligo para o senhor."], ["Die Sprache, die ich gerade lerne, ist sehr schwer.", "language", "A língua que estou aprendendo é muito difícil."],
+ ["Man muss sich anstrengen, um eine Sprache zu lernen.", "effort", "É preciso se esforçar para aprender uma língua."], ["Sie freut sich darauf, in diesem Film zu spielen.", "looking forward", "Ela está ansiosa para atuar neste filme."],
+ ["Ich antworte nicht, weil das eine dumme Frage ist.", "stupid", "Não respondo, porque é uma pergunta boba."], ["Du hast mir noch nicht gesagt, wo du wohnst.", "where you live", "Você ainda não me disse onde mora."],
+ ["Wo bist du geboren, und wie alt bist du?", "born", "Onde você nasceu, e quantos anos você tem?"],
+]
+TAT = {f["de"]: f for f in DL["tatoeba"]["frases"]}
+def n_pal(fr): return len(re.findall(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*", fr))
+LT_FR = []
+for de_, en_, pt_ in LT_PT:
+    f = TAT.get(de_)
+    if not f: erros.append("Leitura: frase fora do Tatoeba baixado: %r" % de_); continue
+    if f["lic"] not in ("CC BY 2.0 FR", "CC0 1.0"): erros.append("Leitura: licença não prevista em %r: %s" % (de_, f["lic"])); continue
+    if not palavra_en([f["en"]], en_): erros.append("Leitura: '%s' não está na tradução da fonte de %r (%s)" % (en_, de_, f["en"])); continue
+    if any(x["de"] == de_ for x in LT_FR): erros.append("Leitura: frase repetida: %r" % de_); continue
+    n = n_pal(de_)
+    LT_FR.append({"id": f["id"], "de": de_, "en": f["en"], "pt": pt_, "niv": "A1" if n <= 4 else "A2" if n <= 7 else "B1", "autor": f["autor"], "lic": f["lic"]})
+conf.append(("Leitura: %d frases do Tatoeba, todas com licença e autor" % len(LT_FR), len(LT_FR) == len(LT_PT) and all(x["autor"] and x["lic"] for x in LT_FR)))
+
+# ---- conto: "Der süße Brei" (Grimm, 1857) cortado em trechos; cada trecho: [alemão, inglês de Hunt, tradução do site] ----
+# cortes do conto: [fim do trecho em alemão, fim do trecho em inglês, tradução do site (feita da inglesa de Hunt)]
+FB_CORTES = [
+ ["zu essen.", "to eat.", "Era uma vez uma menina pobre mas boa, que vivia sozinha com a mãe, e elas já não tinham nada para comer."],
+ ["auf zu kochen.", "it ceased to cook.", "Então a criança foi para a floresta, e lá a encontrou uma mulher idosa, que sabia da sua aflição e lhe deu de presente uma panelinha; quando ela dizia \"Cozinha, panelinha, cozinha\", a panelinha cozinhava um bom mingau doce, e quando dizia \"Para, panelinha\", ela parava de cozinhar."],
+ ["sie wollten.", "they chose.", "A menina levou a panela para casa, para a mãe, e agora estavam livres da pobreza e da fome, e comiam mingau doce quantas vezes queriam."],
+ ["das Wort nicht.", "know the word.", "Certa vez, quando a menina tinha saído, a mãe disse: \"Cozinha, panelinha, cozinha.\" E ela cozinhou, e a mãe comeu até ficar satisfeita; depois quis que a panela parasse de cozinhar, mas não sabia a palavra."],
+ ["zu helfen.", "how to stop it.", "Então ela continuou cozinhando, e o mingau subiu acima da borda, e ela cozinhava sem parar, até a cozinha e a casa inteira ficarem cheias, e depois a casa vizinha, e depois a rua inteira, como se quisesse matar a fome do mundo inteiro; e era a maior aflição, mas ninguém sabia como fazê-la parar."],
+ ["durchessen.", "his way back.", "Por fim, quando só restava uma única casa, a criança voltou para casa e disse apenas: \"Para, panelinha\", e ela parou e deixou de cozinhar; e quem quisesse voltar à cidade tinha de abrir caminho comendo."],
+]
+FB_PT = []
+_b = DL["textos"].get("brei")
+if _b:
+    _d, _e = _b["de"], _b["en"]
+    for fd, fe, pt_ in FB_CORTES:
+        i, j = _d.find(fd), _e.find(fe)
+        if i < 0 or j < 0: erros.append("Leitura, conto: corte não achado: %s / %s" % (fd, fe)); break
+        FB_PT.append([_d[:i + len(fd)].strip(), _e[:j + len(fe)].strip(), pt_]); _d = _d[i + len(fd):]; _e = _e[j + len(fe):]
+    if _d.strip() or _e.strip(): erros.append("Leitura, conto: sobrou texto depois do último corte")
+LT_TX = []
+if FB_PT:
+    if not _b: erros.append("Leitura: conto não baixado")
+    else:
+        _n = lambda t: re.sub(r"\s+", " ", t).strip()
+        if _n(" ".join(x[0] for x in FB_PT)) != _n(_b["de"]): erros.append("Leitura: os trechos do conto não refazem o texto da fonte")
+        if _n(" ".join(x[1] for x in FB_PT)) != _n(_b["en"]): erros.append("Leitura: os trechos em inglês não refazem a tradução de Hunt")
+        LT_TX.append({"id": "brei", "tit": _b["titulo"], "titEn": _b["titulo_en"], "niv": "B1", "de": [x[0] for x in FB_PT], "en": [x[1] for x in FB_PT], "pt": [x[2] for x in FB_PT],
+                      "cred": "irmãos Grimm, Kinder- und Haus-Märchen, 7ª edição, 1857 (Wikisource em alemão); inglês: tradução de Margaret Hunt, 1884 (Wikisource em inglês)", "urlDe": _b["url_de"], "urlEn": _b["url_en"], "grafia": _b["grafia"]})
+LEIT = {"miudas": MIUDAS, "frases": LT_FR, "textos": LT_TX, "urlTat": "https://tatoeba.org/en/sentences/show/"}
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3425,7 +3644,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
