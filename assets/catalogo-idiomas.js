@@ -30,7 +30,7 @@ window.CATALOGO.push(
     ["DG15","Verbos reflexivos e verbos com preposição fixa",[],true],
     ["DG16","Ordem das palavras e a posição do verbo",[],true],
     ["DG17","Orações subordinadas e conectores",[],true],
-    ["DG18","Orações relativas",[]],
+    ["DG18","Orações relativas",[],true],
     ["DG19","Voz passiva",[]],
     ["DG20","Konjunktiv I e discurso indireto",[]],
     ["DG21","Numerais, horas e datas",[]],

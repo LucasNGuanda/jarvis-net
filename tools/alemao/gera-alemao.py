@@ -2761,12 +2761,188 @@ L_COND = next((l for l in OW["linhas"].get("dep", []) if l.startswith("Ist alles
 conf.append(("DG17: a linha do exemplo sem a conjunção condicional está na página", bool(L_COND)))
 SUB = {"conj": CONJ17, "frases": FRU, "cond": L_COND, "url": WP + "German_sentence_structure"}
 
+# ================= DG18: orações relativas =================
+# Frase nova: lista FRL_PT [frase, fonte ("wp:página", "wt:verbete" ou "wl:verbete" = linha da seção alemã de dessen, deren, denen), tipo
+# (der | welcher | was | wo), antecedente como está na frase (ou None), lema do antecedente (substantivo do banco), número, texto
+# da oração relativa, caso do pronome, verbo conjugado da relativa, infinitivo, tradução do site, extras {en: trecho inglês da Wikipedia;
+# sent: trecho da definição do dicionário, para was e wo}]. O gerador confere: a frase na fonte; a oração na frase; em der e welcher, que o
+# antecedente é forma do substantivo naquele número e que o pronome está, na tabela do dicionário, na casa (caso dito × gênero e número do
+# antecedente); depois de preposição, que o dicionário dá aquele caso a ela; no nominativo, que o verbo está, no indicativo, na 3ª pessoa do número do
+# antecedente; que o verbo é forma conjugada do verbo dito. A POSIÇÃO do verbo, a vírgula e a distância até o antecedente NÃO são exigidas:
+# são medidas no site.
+RW = D["relativas"]
+CW["paginas"]["German_sentence_structure"] = CW["paginas"]["German_sentence_structure"] + OW["linhas"].get("rel", [])
+N8_PT = [["Kaiser", "Noun", "emperor", "imperador"], ["Landhaus", "Noun", "country house", "casa de campo"], ["Laden", "Noun", "shop", "loja"], ["Aufrührer", "Noun", "rebel", "rebelde, agitador"]]
+BANCO7 = dict(BANCO6); BANCO7.update(NOM7)
+NOM8 = {}
+for w, cl, en_, pt_ in N8_PT:
+    if w in BANCO7: erros.append("N8_PT: %s já está no banco" % w); continue
+    x = faz(w, cl, en_, pt_, exige_ipa=False)
+    if not x: continue
+    if not x["ipa"]: del x["ipa"]
+    NOM8[w] = x
+BANCO8 = dict(BANCO7); BANCO8.update(NOM8)
+V8_PT = [["abdanken", "resign", "abdicar, renunciar"], ["liegen", "lie", "estar (deitado, pousado)"], ["erkennen", "recognize", "reconhecer"], ["bewundern", "admire", "admirar"]]
+VERB8 = {}
+for w, en_, pt_ in V8_PT:
+    if w in TV7: erros.append("V8_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERB8[w] = x
+TV8 = dict(TV7); TV8.update(VERB8)
+def tab18(w, exige):
+    """tabela de quatro casos (m, f, n, plural) da entrada Pronoun de w que tem tabela e 'exige' no cabeçalho ou numa definição"""
+    p = D["palavras"].get(w)
+    es = [e for e in (p["entradas"] if p else []) if e["classe"] == "Pronoun" and e.get("det") and (exige in e.get("cabeca", "") or any(exige in d for d in e["defs"]))]
+    if not es: erros.append("DG18: %s sem entrada de pronome com tabela e '%s'" % (w, exige)); return None, None
+    t = {}; var = {}
+    for k_en, k in K4:
+        linha = [celula(v) for v in es[0]["det"][k_en]]; t[k] = [c[0] for c in linha]
+        for i, c in enumerate(linha):
+            if c[1]: var[k + "." + "mfnp"[i]] = c[1]
+    return {"t": t, "var": var, "url": WT + w, "fonte": "Wiktionary (en): " + w}, es[0]
+RELT, e_der = tab18("der", "relative"); WELT, e_wel = tab18("welcher", "relative")
+RELWP = reord(PW["rel"]) if PW.get("rel") else None
+conf.append(("DG18: a tabela do pronome relativo da Wikipedia é igual à do dicionário (primeira forma de cada casa)", bool(RELT and RELWP) and all(RELT["t"][k] == RELWP[k] for k in ("nom", "acc", "dat", "gen"))))
+dif18 = [k + "." + "mfnp"[j] for k in ("nom", "acc", "dat", "gen") for j in range(4) if RELT and RELT["t"][k][j] != DET["der"]["t"][k][j]]
+conf.append(("DG18: o pronome relativo difere do artigo definido em cinco casas: o genitivo inteiro e o dativo plural", dif18 == ["dat.p", "gen.m", "gen.f", "gen.n", "gen.p"]))
+conf.append(("DG18: a frase da fonte cita as formas próprias dessen, deren e denen", all(w in NOTAS.get("rl_der", "") for w in ("dessen", "deren", "denen"))))
+conf.append(("DG18: o dicionário marca welcher relativo como literário", bool(e_wel) and any(d.startswith("(relative, literary)") for d in e_wel["defs"])))
+def casas18(T, f): return [[k, j] for k in ("nom", "acc", "dat", "gen") for j in range(4) if T["t"][k][j] == f or f in T["var"].get(k + "." + "mfnp"[j], [])]
+def def18(w, classes, trecho):
+    for e in D["palavras"].get(w, {"entradas": []})["entradas"]:
+        if e["classe"] in classes:
+            for d in e["defs"]:
+                if trecho in d and d.startswith("(relative"): return d, e["classe"]
+    return None, None
+GS18 = "wp:German_sentence_structure"; GP18 = "wp:German_pronouns"
+S_ALLES = "referring to das, alles, etwas, nichts"; S_ONDE = "where (at or in which place or situation)"
+FRL_PT = [
+ ["Der Kaiser, der abdankte!", GS18, "der", "Kaiser", "Kaiser", "sg", "der abdankte", "nom", "abdankte", "abdanken", "O imperador que abdicou!", {"en": "'The emperor who abdicated (lit. \"thanked off\")!'"}],
+ ["Das Landhaus, in dem ich auf der Alm wohne, ist alt.", GS18, "der", "Landhaus", "Landhaus", "sg", "in dem ich auf der Alm wohne", "dat", "wohne", "wohnen", "A casa de campo em que eu moro, no pasto da montanha, é velha.", {"en": "'The chalet (lit. country house) in which I live on the alp is old.'"}],
+ ["Alles, was Jakob macht, gelingt ihm.", GS18, "was", "Alles", None, None, "was Jakob macht", None, "macht", "machen", "Tudo o que Jakob faz dá certo para ele.", {"en": "'Everything Jakob does (lit. \"makes\") is a success (lit. \"turns out well to him\").'", "sent": S_ALLES}],
+ ["Die junge Frau, die ich gestern zum Kaffee eingeladen habe, ist die Verlobte meines Cousins.", GP18, "der", "Frau", "Frau", "sg", "die ich gestern zum Kaffee eingeladen habe", "acc", "habe", "haben", "A moça que eu convidei ontem para o café é a noiva do meu primo.", {"en": "The young woman I invited for coffee yesterday is my cousin's fiancée."}],
+ ["Der Mann, der gerade um die Ecke kommt, ist ein Dieb.", GP18, "der", "Mann", "Mann", "sg", "der gerade um die Ecke kommt", "nom", "kommt", "kommen", "O homem que está virando a esquina é um ladrão.", {"en": "The man coming round the corner is a thief."}],
+ ["Ich kenne einen Mann, der das kann.", "wt:der", "der", "Mann", "Mann", "sg", "der das kann", "nom", "kann", "können", "Conheço um homem que sabe fazer isso."],
+ ["Ich kenne eine Frau, die das kann.", "wt:die", "der", "Frau", "Frau", "sg", "die das kann", "nom", "kann", "können", "Conheço uma mulher que sabe fazer isso."],
+ ["Ich kenne ein Mädchen, das das kann.", "wt:das", "der", "Mädchen", "Mädchen", "sg", "das das kann", "nom", "kann", "können", "Conheço uma menina que sabe fazer isso."],
+ ["Gib mir mal das Buch, das da liegt.", "wt:das", "der", "Buch", "Buch", "sg", "das da liegt", "nom", "liegt", "liegen", "Me dá aí o livro que está ali."],
+ ["Ich liebe den neuen Laden, der kürzlich aufgemacht hat.", "wt:aufmachen", "der", "Laden", "Laden", "sg", "der kürzlich aufgemacht hat", "nom", "hat", "haben", "Adoro a loja nova que abriu há pouco."],
+ ["Er ist ein Aufrührer, der sich nicht an Ihre Regeln hält.", "wt:halten", "der", "Aufrührer", "Aufrührer", "sg", "der sich nicht an Ihre Regeln hält", "nom", "hält", "halten", "Ele é um rebelde que não segue as regras do senhor."],
+ ["Im Deutschen gibt es wenig Wörter, die mit y geschrieben werden.", "wt:Wort", "der", "Wörter", "Wort", "pl", "die mit y geschrieben werden", "nom", "werden", "werden", "Em alemão há poucas palavras que se escrevem com y."],
+ ["Wir fahren nach Hamburg. Meine Frau hat eine Freundin, die da wohnt.", "wt:da", "der", "Freundin", "Freundin", "sg", "die da wohnt", "nom", "wohnt", "wohnen", "Vamos para Hamburgo. Minha mulher tem uma amiga que mora lá."],
+ ["Eine Aktiengesellschaft ist eine Firma, die an der Börse gehandelt wird.", "wt:handeln", "der", "Firma", "Firma", "sg", "die an der Börse gehandelt wird", "nom", "wird", "werden", "Uma sociedade anônima é uma empresa que é negociada na bolsa."],
+ ["Das sind die Leute, denen ich Geld gebe.", "wl:denen", "der", "Leute", "Leute", "pl", "denen ich Geld gebe", "dat", "gebe", "geben", "Essas são as pessoas a quem eu dou dinheiro."],
+ ["Der Mann, welchen sie als ihren Nachbarn erkannte, lag tot auf dem Bürgersteig.", "wt:welcher", "welcher", "Mann", "Mann", "sg", "welchen sie als ihren Nachbarn erkannte", "acc", "erkannte", "erkennen", "O homem, que ela reconheceu como seu vizinho, estava caído morto na calçada.", {"sent": "that; which; who; whom"}],
+ ["Kinder, deren Eltern getrennt leben", "wl:deren", "der", "Kinder", "Kind", "pl", "deren Eltern getrennt leben", "gen", "leben", "leben", "Crianças cujos pais vivem separados"],
+ ["Das ist alles, was ich weiß.", "wt:was", "was", "alles", None, None, "was ich weiß", None, "weiß", "wissen", "Isso é tudo o que eu sei.", {"sent": S_ALLES}],
+ ["Das ist das Beste, was mir passieren konnte.", "wt:was", "was", "Beste", None, None, "was mir passieren konnte", None, "konnte", "können", "Isso é o melhor que podia me acontecer.", {"sent": S_ALLES}],
+ ["Sie tanzte gut, was er bewunderte.", "wt:was", "was", None, None, None, "was er bewunderte", None, "bewunderte", "bewundern", "Ela dançava bem, o que ele admirava.", {"sent": "referring to the entire preceding clause"}],
+ ["Siehst du das weiße Haus, was renoviert wird?", "wt:was", "was", "Haus", None, None, "was renoviert wird", None, "wird", "werden", "Você está vendo a casa branca que está sendo reformada?", {"sent": "referring to neuter singular nouns, instead of standard das"}],
+ ["Er tat das, was man ihm gesagt hat.", "wt:tun", "was", "das", None, None, "was man ihm gesagt hat", None, "hat", "haben", "Ele fez o que lhe disseram.", {"sent": S_ALLES}],
+ ["Das einzige, was er je tat, war arbeiten.", "wt:tun", "was", "einzige", None, None, "was er je tat", None, "tat", "tun", "A única coisa que ele fez na vida foi trabalhar.", {"sent": S_ALLES}],
+ ["Mein Großvater starb in dem Haus, wo ich geboren wurde.", "wt:Haus", "wo", "Haus", None, None, "wo ich geboren wurde", None, "wurde", "werden", "Meu avô morreu na casa onde eu nasci.", {"sent": S_ONDE}],
+ ["Ich kenne einen Laden, wo solche Sachen verkauft werden.", "wt:wo", "wo", "Laden", None, None, "wo solche Sachen verkauft werden", None, "werden", "werden", "Conheço uma loja onde se vendem coisas assim.", {"sent": S_ONDE}],
+ ["Das war der Tag, wo wir uns kennen gelernt haben.", "wt:wo", "wo", "Tag", None, None, "wo wir uns kennen gelernt haben", None, "haben", "haben", "Esse foi o dia em que nos conhecemos.", {"sent": "when, that (on which; at which time)"}],
+ ["Hier am Knie ist eine Stelle, wo die Hose schon gerissen ist.", "wt:Stelle", "wo", "Stelle", None, None, "wo die Hose schon gerissen ist", None, "ist", "sein", "Aqui no joelho há um ponto onde a calça já rasgou.", {"sent": S_ONDE}],
+ ["Ich versuche die Stelle wiederzufinden, wo wir uns das erste Mal getroffen haben.", "wt:Stelle", "wo", "Stelle", None, None, "wo wir uns das erste Mal getroffen haben", None, "haben", "haben", "Estou tentando reencontrar o lugar onde nos encontramos pela primeira vez.", {"sent": S_ONDE}],
+ ["Wir haben sie ins Krankenhaus gebracht, wo sie einen Gips angelegt bekommen hat.", "wt:bekommen", "wo", "Krankenhaus", None, None, "wo sie einen Gips angelegt bekommen hat", None, "hat", "haben", "Nós a levamos para o hospital, onde puseram um gesso nela.", {"sent": S_ONDE}],
+ ["Ich bin der, wo das kann.", "wt:wo", "wo", "der", None, None, "wo das kann", None, "kann", "können", "Eu sou aquele que sabe fazer isso.", {"sent": "who, whom, which, that"}],
+]
+def pess18(x, vb, ind=False):
+    """pessoas (0 a 5) em que vb é forma conjugada de x; separável conta junto; ind = só presente e pretérito do indicativo"""
+    out = set()
+    for f, l in finitas16(x, False).items():
+        p = f.split(" ")
+        if f == vb or (len(p) == 2 and (p[1] + p[0] == vb or (not x.get("sep") and p[0] == vb))):
+            out |= {i for t_, i in l if not ind or t_ in ("pres", "pret")}
+    return out
+FRL = []
+for it in FRL_PT:
+    fr, fonte, tipo, ant, lema, num, orc, caso, vb, vlema, pt = it[:11]; ex = it[11] if len(it) > 11 else {}
+    if fonte.startswith("wl:"):
+        l_ = next((l for l in RW["wt"][fonte[3:]]["linhas"] if l.startswith(fr + " ― ")), None)
+        okf, url, en = bool(l_), WT + fonte[3:], (l_.split(" ― ", 1)[1] if l_ else None)
+        if en and en.startswith("(please add"): en = None
+    else:
+        okf, url, en = na_fonte(fr, fonte)
+        if not okf and fonte.startswith("wt:") and fonte15(fr, fonte[3:]) is not None: okf, url, en = True, WT + fonte[3:], fonte15(fr, fonte[3:])
+    if not okf: erros.append("FRL_PT: frase fora da fonte: %s (%s)" % (fr, fonte)); continue
+    if fonte.startswith("wp:"):
+        if not ex.get("en") or not any(ex["en"] in l for l in CW["paginas"][fonte[3:]]): erros.append("FRL_PT: tradução inglesa fora da página: %s" % fr); continue
+        en = ex["en"].strip("'")
+    if fr.count(orc) != 1: erros.append("FRL_PT: a oração não aparece uma só vez em: " + fr); continue
+    i = fr.index(orc); antes, depois = fr[:i], fr[i + len(orc):]
+    if depois and not re.match(r"^[,.!?]", depois): erros.append("FRL_PT: a oração não termina em pontuação: " + fr); continue
+    pal = orc.split(" "); prep = pal[0] if pal[0] in PRLISTA and tipo in ("der", "welcher") else None; rel = pal[1] if prep else pal[0]
+    r = {"f": fr, "fonte": {"wp:German_sentence_structure": "Wikipedia (en): German sentence structure", "wp:German_pronouns": "Wikipedia (en): German pronouns"}.get(fonte, "Wiktionary (en): " + fonte[3:]), "url": url, "en": en, "pt": pt,
+         "wp": fonte.startswith("wp:"), "frag": not re.search(r"[.!?]$", fr), "tipo": tipo, "ant": ant, "t": orc, "i": i, "prep": prep, "rel": rel, "caso": caso}
+    if tipo in ("der", "welcher"):
+        T = RELT if tipo == "der" else WELT
+        if caso not in ("nom", "acc", "dat", "gen") or not ant or num not in ("sg", "pl"): erros.append("FRL_PT: falta caso, antecedente ou número em: " + fr); continue
+        x = BANCO8.get(lema)
+        if not x or x.get("g") not in ("m", "f", "n", "pl"): erros.append("FRL_PT: antecedente %s fora do banco de substantivos (%s)" % (lema, fr)); continue
+        g = x["g"]
+        if g == "pl" and (num != "pl" or ant != lema): erros.append("FRL_PT: %s só tem plural: %s" % (lema, fr)); continue
+        if g != "pl" and not any(ant in variantes(x["decl"][c][0 if num == "sg" else 1]) for c in ("nom", "acc", "dat", "gen")): erros.append("FRL_PT: '%s' não é forma de %s no %s (%s)" % (ant, lema, num, fr)); continue
+        col = 3 if num == "pl" else "mfn".index(g)
+        if [caso, col] not in casas18(T, rel): erros.append("FRL_PT: o pronome '%s' não está na casa %s × %s da tabela (%s)" % (rel, caso, "mfnp"[col], fr)); continue
+        if prep and caso not in PRLISTA[prep]["casos"]: erros.append("FRL_PT: o dicionário não dá %s a %s (%s)" % (caso, prep, fr)); continue
+        r.update({"lema": lema, "g": g, "num": num, "col": col, "casos": [k for k, j in casas18(T, rel) if j == col]})
+        if tipo == "welcher":
+            d_, _c = def18("welcher", ["Pronoun"], ex.get("sent", "\0"))
+            if not d_: erros.append("FRL_PT: sentido de welcher fora do verbete: " + fr); continue
+            r["sent"] = d_
+    else:
+        if rel != tipo or caso or prep: erros.append("FRL_PT: %s mal marcado em: %s" % (tipo, fr)); continue
+        d_, cl_ = def18(tipo, ["Pronoun", "Adverb"], ex.get("sent", "\0"))
+        if not d_: erros.append("FRL_PT: o sentido '%s' não está numa definição relativa de %s (%s)" % (ex.get("sent"), tipo, fr)); continue
+        r["sent"] = d_; r["classe"] = cl_
+    if r.get("sent"): r["marca"] = [m_.strip() for m_ in re.match(r"^\(([^)]*)\)", r["sent"]).group(1).split(",") if m_.strip() != "relative"]
+    if ant:
+        ia = antes.rfind(ant)
+        if ia < 0 or (ia > 0 and re.match(LET17, antes[ia - 1])) or re.match(LET17, antes[ia + len(ant):ia + len(ant) + 1] or " "): erros.append("FRL_PT: antecedente '%s' não está antes da oração em: %s" % (ant, fr)); continue
+        r["ai"] = ia
+    x = TV8.get(vlema)
+    if not x: erros.append("FRL_PT: verbo %s fora das tabelas (%s)" % (vlema, fr)); continue
+    if pal.count(vb) != 1: erros.append("FRL_PT: o verbo '%s' não aparece uma só vez em: %s" % (vb, orc)); continue
+    ps = pess18(x, vb)
+    if not ps: erros.append("FRL_PT: '%s' não é forma conjugada de %s em: %s" % (vb, vlema, fr)); continue
+    if tipo in ("der", "welcher") and caso == "nom" and (5 if num == "pl" else 2) not in pess18(x, vb, True): erros.append("FRL_PT: pronome no nominativo, mas '%s' não é 3ª pessoa do %s: %s" % (vb, num, fr)); continue
+    r.update({"v": vb, "vlema": vlema, "sep": bool(x.get("sep"))})
+    FRL.append(r)
+conf.append(("DG18: pelo menos 30 frases com a oração relativa conferida", len(FRL) >= 30 or bool(erros)))
+conf.append(("DG18: há frases com o pronome nos quatro casos", {r_.get("caso") for r_ in FRL} >= {"nom", "acc", "dat", "gen"} or bool(erros)))
+# moldes das frases montadas pelo site: o pedaço de cada caso é o resto de uma oração relativa da fonte
+MOLDE18 = {"nom": "Ich kenne einen Mann, der das kann.", "acc": "Die junge Frau, die ich gestern zum Kaffee eingeladen habe, ist die Verlobte meines Cousins.", "dat": "Das sind die Leute, denen ich Geld gebe.", "gen": "Kinder, deren Eltern getrennt leben"}
+MOLDE = {}
+for k_, fr_ in MOLDE18.items():
+    r_ = next((r for r in FRL if r["f"] == fr_ and r["caso"] == k_ and not r["prep"]), None)
+    if not r_: erros.append("DG18: molde do %s sem frase conferida" % k_); continue
+    MOLDE[k_] = {"resto": r_["t"].split(" ", 1)[1], "f": fr_, "fonte": r_["fonte"]}
+if "nom" in MOLDE:
+    MOLDE["nom"]["restoPl"] = MOLDE["nom"]["resto"].replace("kann", TV8["können"]["pres"][5][0])
+    conf.append(("DG18: o molde do nominativo usa kann (3ª do singular) e können (3ª do plural) da tabela", TV8["können"]["pres"][2][0] == "kann" and MOLDE["nom"]["restoPl"] == "das können"))
+PS18 = ["Mann", "Frau", "Mädchen", "Kind", "Freund", "Freundin", "Lehrer", "Lehrerin", "Bruder", "Schwester", "Sohn", "Tochter", "Junge", "Schüler", "Arzt", "Ärztin", "Kollege", "Student"]
+for w in PS18:
+    x = BANCO7.get(w)
+    if not x or x.get("g") not in ("m", "f", "n") or not x.get("decl") or not variantes(x["decl"]["nom"][1]): erros.append("DG18: %s não serve de antecedente montado (sem gênero ou sem plural no banco)" % w)
+GEN_EX = []
+for l in RW["wt"]["deren"]["linhas"]:
+    if " ― " in l and ("deren" in l.split(" ― ")[0] or "derer" in l.split(" ― ")[0]): GEN_EX.append(l.split(" ― ", 1))
+conf.append(("DG18: as notas de uso de deren trazem pelo menos seis exemplos com tradução", len(GEN_EX) >= 6))
+uso_deren = next((l for l in RW["wt"]["deren"]["linhas"] if l.startswith("Among unexercised users")), None); uso_dessen = next((l for l in RW["wt"]["dessen"]["linhas"] if l.startswith("Since dessen and deren are rare")), None)
+conf.append(("DG18: as notas de uso de dessen e de deren estão nos verbetes", bool(uso_deren and uso_dessen)))
+L_PART = [l for l in OW["linhas"].get("rel", []) if l.startswith("Die von ihr in jenem") or l.startswith("'The pictures painted by her")]
+conf.append(("DG18: o exemplo de particípio no lugar da relativa está na página, com a tradução", len(L_PART) == 2))
+REL = {"tab": RELT, "welcher": WELT, "wp": RELWP, "dif": dif18, "frases": FRL, "molde": MOLDE, "pessoas": PS18, "genEx": GEN_EX, "usoDeren": uso_deren, "usoDessen": uso_dessen, "part": L_PART,
+       "defs": {"was": [d for d in D["palavras"]["was"]["entradas"][0]["defs"] if d.startswith("(relative")], "wo": [d for e in D["palavras"]["wo"]["entradas"] for d in e["defs"] if d.startswith("(relative")], "welcher": [d for d in (e_wel or {"defs": []})["defs"] if d.startswith("(relative")]},
+       "urlWp": WP + "German_sentence_structure", "urlGp": WP + "German_pronouns"}
 for msg, okk in conf:
     if not okk: erros.append("conferência falhou: " + msg)
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

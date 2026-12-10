@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09",
+ "gerado": "2026-12-10",
  "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)",
  "alfabeto": [
   {
@@ -808,6 +808,136 @@
    "\"Was?\" What?",
    "\"Welch\" (which) is declined by gender and case."
   ]
+ },
+ "relativas": {
+  "wt": {
+   "dessen": {
+    "linhas": [
+     "id=\"mw-content-text\">",
+     "== German ==",
+     "== Pronunciation ==",
+     "IPA(key): /ˈdɛsən/, [ˈdɛsən], [ˈdɛsn̩]",
+     "| Audio: |  | (file)",
+     "Hyphenation: des‧sen",
+     "Rhymes: -ɛsn̩, -ɛsən",
+     "== Pronoun ==",
+     "dessen (relative or demonstrative)",
+     "genitive masculine/neuter singular of der",
+     "(relative) whose, of which",
+     "(demonstrative) his, its, the latter's",
+     "== Usage notes ==",
+     "Since dessen and deren are rare in colloquial German, unexercised users of Standard German often make grammatical mistakes in using these pronouns. The most common mistake is to use dessen where deren would be correct (or occasionally vice versa).",
+     "== Declension ==",
+     "Declension of der (relative pronoun)",
+     "|  | singular | singular | singular | plural",
+     "| m | f | n",
+     "| nominative | der | die | das | die",
+     "| genitive | dessen | deren derer | dessen | deren derer",
+     "| dative | dem | der | dem | denen",
+     "| accusative | den | die | das | die",
+     "== Further reading ==",
+     "“dessen” in Duden online",
+     "Ver­wendung von „deren“ und „derer“ in Duden online.",
+     "“dessen”, in Digitales Wörterbuch der deutschen Sprache (in German)",
+     "Retrieved from \"https://en.wiktionary.org/w/index.php?title=dessen&oldid=88340132\"",
+     "<div"
+    ],
+    "url": "https://en.wiktionary.org/wiki/dessen",
+    "fonte": "Wiktionary (en): dessen"
+   },
+   "deren": {
+    "linhas": [
+     "id=\"mw-content-text\">",
+     "== German ==",
+     "== Alternative forms ==",
+     "dero",
+     "== Pronunciation ==",
+     "IPA(key): /ˈdeːʁən/, /ˈdeːɐ̯n/",
+     "| Audio: |  | (file)",
+     "Rhymes: -eːʀən",
+     "== Pronoun ==",
+     "deren (relative or demonstrative)",
+     "inflection of der:",
+     "genitive feminine singular",
+     "genitive plural",
+     "(relative) whose, of which",
+     "(demonstrative) her, their, the latter's",
+     "== Usage notes ==",
+     "Among unexercised users of formal standard German, one can frequently read or hear dessen when deren would be correct (or occasionally vice versa), since either of these forms is missing in some vernaculars.",
+     "General guidelines for derer vs. deren",
+     "Derer is used:",
+     "1) When following a noun",
+     "Programme, im Rahmen derer ― Programs, in the framework of which",
+     "2) When referring to a subject later in the sentence",
+     "Das Schicksal derer, die gelitten haben ― The fate of those who have suffered",
+     "Deren is used:",
+     "1) Before a noun",
+     "Kinder, deren Eltern getrennt leben ― Children whose parents live separately",
+     "Programme, in deren Rahmen ― Programs, in the framework of which",
+     "2) When used as a partitive genitive (such usage is often replaced by von denen or davon)",
+     "Es sind deren viele ― There are many of them",
+     "Zwei Schwestern, deren nur eine von der anderen weiß ― Two sisters, of whom only one knows of the other",
+     "Otherwise, both derer and deren are used.",
+     "Die Verbrechen, deren / derer sie beschuldigt wurde ― The crimes of which she was accused",
+     "Die Zeitspanne, außerhalb deren / derer ― The time span outside of which",
+     "When used in a series of nouns, deren refers back to the noun immediately preceding it. Consider these sentences:",
+     "Sie haben ihre Freunde und ihren Sohn eingeladen.",
+     "They have invited their friends and their son.",
+     "vs.",
+     "Sie haben ihre Freunde und deren Sohn eingeladen.",
+     "They have invited their friends and their (friends') son.",
+     "The first sentence relates that the inviting family has a son; thus, they invite friends and that son. In the second sentence, the family invites their friends and a son of the invited family. Compare this behaviour with Ukrainian свій and Ukrainian possessive pronouns:",
+     "Вони запросили своїх друзів і свого сина.",
+     "vs.",
+     "Вони запросили своїх друзів і їхнього сина.",
+     "== Declension ==",
+     "Declension of der (relative pronoun)",
+     "|  | singular | singular | singular | plural",
+     "| m | f | n",
+     "| nominative | der | die | das | die",
+     "| genitive | dessen | deren derer | dessen | deren derer",
+     "| dative | dem | der | dem | denen",
+     "| accusative | den | die | das | die",
+     "== Further reading ==",
+     "“Demonstrativ­­pronomen: „deren“ oder „derer“?”, in Duden‎[1], August 2024 (last accessed), archived from the original on 21 October 2021",
+     "Dr. Bopp (2018), “Zwei Wörter, aufgrund deren/derer manche ins Zweifeln geraten”, in Leo (the blog)‎[2] (in German), archived from the original on 26 August 2020, retrieved August 2024"
+    ],
+    "url": "https://en.wiktionary.org/wiki/deren",
+    "fonte": "Wiktionary (en): deren"
+   },
+   "denen": {
+    "linhas": [
+     "id=\"mw-content-text\">",
+     "== German ==",
+     "== Etymology ==",
+     "(This etymology is missing or incomplete. Please add to it, or discuss it at the Etymology scriptorium.)",
+     "== Pronunciation ==",
+     "IPA(key): /ˈdeːnən/",
+     "| Audio: |  | (file)",
+     "| Audio (Germany (Berlin)): |  | (file)",
+     "Homophone: dehnen",
+     "== Pronoun ==",
+     "denen (relative or demonstrative)",
+     "dative plural of der",
+     "(relative): (to) whom, (to) which, that",
+     "Das sind die Leute, denen ich Geld gebe. ― (please add an English translation of this usage example)",
+     "(demonstrative): (to) that, (to) him/her",
+     "Denen [da] gebe ich Geld. ― (please add an English translation of this usage example)",
+     "== Article ==",
+     "denen",
+     "(archaic or dialectal) dative plural of der",
+     "Mit *denen Sachen kann ich nichts anfangen. ― (please add an English translation of this usage example)",
+     "== Usage notes ==",
+     "In Early Modern German, denen was not rarely used before nouns, especially in a demonstrative sense. This latter use is still found in regional speech, often when emphatic:",
+     "Mit denen Idioten will ich nix zu tun haben!",
+     "I want nothing to do with those idiots!",
+     "== Further reading ==",
+     "“denen” in Duden online"
+    ],
+    "url": "https://en.wiktionary.org/wiki/denen",
+    "fonte": "Wiktionary (en): denen"
+   }
+  }
  },
  "verbos": {
   "padroes": [
@@ -7000,6 +7130,74 @@
     "Als ich zum Spaß über das Wattenmeer gesegelt bin, setzte der Regen wieder ein. ('When/As I was sailing across the Wadden Sea for fun, the rain set in again.')",
     "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
     "Ist alles klar, [dann] kannst du froh sein. = Wenn/Falls alles klar ist, [dann] kannst du froh sein. ('If everything is clear, [then] you can be happy.')"
+   ],
+   "rel": [
+    "== Relative clauses ==",
+    "Intonation of German restrictive relative clauses",
+    "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which they modify, but the case from their function in their own clause.",
+    "Der Kaiser, der abdankte!",
+    "der",
+    "the.NOM.SG.M",
+    "Kaiser",
+    "emperor.NOM.SG",
+    "der",
+    "REL.NOM.SG.M",
+    "ab=dank-te",
+    "off-thankedPST.3SG",
+    "der Kaiser der ab=dank-te",
+    "the.NOM.SG.M emperor.NOM.SG REL.NOM.SG.M off-thankedPST.3SG",
+    "'The emperor who abdicated (lit. \"thanked off\")!'",
+    "Das Landhaus, in dem ich auf der Alm wohne, ist alt.",
+    "das",
+    "the.NOM.SG.N",
+    "Landhaus",
+    "chalet.NOM.SG",
+    "in",
+    "in",
+    "dem",
+    "REL.DAT.SG.N",
+    "ich",
+    "I.NOM",
+    "auf",
+    "on",
+    "der",
+    "the.DAT.SG.F.",
+    "Alm",
+    "alp.NOM.SG",
+    "wohne",
+    "live.PRS.1SG",
+    "ist",
+    "be.PRS.3SG",
+    "alt",
+    "old",
+    "das Landhaus in dem ich auf der Alm wohne ist alt",
+    "the.NOM.SG.N chalet.NOM.SG in REL.DAT.SG.N I.NOM on the.DAT.SG.F. alp.NOM.SG live.PRS.1SG be.PRS.3SG old",
+    "'The chalet (lit. country house) in which I live on the alp is old.'",
+    "The relative pronoun dem is neuter (otherwise masculine) singular to agree with Landhaus, but dative because it follows a preposition in its own clause. On the same basis, it would be possible to substitute the given neuter noun with the pronoun welchem ('which'; also dative/masculine).",
+    "However, German uses the uninflecting was ('what') as a relative pronoun when the antecedent is alles, etwas or nichts ('everything', 'something', 'nothing').",
+    "Alles, was Jakob macht, gelingt ihm.",
+    "alles",
+    "everything.NOM.SG.N",
+    "was",
+    "what.ACC.SG",
+    "Jakob",
+    "Jakob.NOM",
+    "macht",
+    "make.PRS.3SG",
+    "gelingt",
+    "turn out well.PRS.3SG",
+    "ihm",
+    "3SG.DAT",
+    "alles was Jakob macht gelingt ihm",
+    "everything.NOM.SG.N what.ACC.SG Jakob.NOM make.PRS.3SG {turn out well.PRS.3SG} 3SG.DAT",
+    "'Everything Jakob does (lit. \"makes\") is a success (lit. \"turns out well to him\").'",
+    "In German, all relative clauses are marked with commas, so they follow the general standard for dependent clauses.",
+    "Alternatively, particularly in formal registers, participles (both active and passive) can be used to embed relative clauses in adjectival phrases:",
+    "Die von ihr in jenem romantischen Stil gemalten Bilder sind sehr begehrt.",
+    "'The pictures painted by her in that Romantic style are highly sought after.'",
+    "Die Bundesregierung erwartet, diese im laufenden Jahr eher langsam wachsende Industrie weiter subventionieren zu können.",
+    "'The Federal Government expects to be able to further subsidize this industry, which is growing rather slowly over the current year.'",
+    "Unlike English, which only permits relatively small participle phrases in adjectival positions (typically just the participle and adverbs), and disallows the use of direct objects for active participles, German sentences of this sort can embed clauses of arbitrary complexity."
    ]
   },
   "url": "https://en.wikipedia.org/wiki/German_sentence_structure",
@@ -8685,6 +8883,61 @@
    "valor": "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
    "trecho": "Some other examples of such conjunctions: während ('while'), bevor ('before'), nachdem ('after'), obwohl ('although'), wenn/falls ('if'). Dropping the latter, conditional conjunction makes the clause appear like a yes–no question:",
    "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_dois": {
+   "valor": "There are two varieties of relative clauses.",
+   "trecho": "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which ",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_der": {
+   "valor": "The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen).",
+   "trecho": "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which ",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_welcher": {
+   "valor": "The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which.",
+   "trecho": "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which ",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_flex": {
+   "valor": "As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number.",
+   "trecho": "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which ",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_concorda": {
+   "valor": "They take their gender and number from the noun which they modify, but the case from their function in their own clause.",
+   "trecho": "There are two varieties of relative clauses. The more common one is based on the definite article der, die, das, but with distinctive forms in the genitive (dessen, deren) and in the dative plural (denen). Historically, this is related to the English that. The second, which is typically used in more literary contexts and used for emphasis, is the relative use of welcher, welche, welches, comparable with English which. As in most Germanic languages, including Old English, both of these varieties inflect according to gender, case and number. They take their gender and number from the noun which ",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_dem": {
+   "valor": "The relative pronoun dem is neuter (otherwise masculine) singular to agree with Landhaus, but dative because it follows a preposition in its own clause.",
+   "trecho": "The relative pronoun dem is neuter (otherwise masculine) singular to agree with Landhaus, but dative because it follows a preposition in its own clause. On the same basis, it would be possible to substitute the given neuter noun with the pronoun welchem ('which'; also dative/masculine).",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_was": {
+   "valor": "However, German uses the uninflecting was ('what') as a relative pronoun when the antecedent is alles, etwas or nichts ('everything', 'something', 'nothing').",
+   "trecho": "However, German uses the uninflecting was ('what') as a relative pronoun when the antecedent is alles, etwas or nichts ('everything', 'something', 'nothing').",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_part": {
+   "valor": "Alternatively, particularly in formal registers, participles (both active and passive) can be used to embed relative clauses in adjectival phrases:",
+   "trecho": "Alternatively, particularly in formal registers, participles (both active and passive) can be used to embed relative clauses in adjectival phrases:",
+   "url": "https://en.wikipedia.org/wiki/German_sentence_structure"
+  },
+  "rl_formal": {
+   "valor": "Instead, welcher (-e, -es) may be used, which is seen to be more formal",
+   "trecho": "Instead, welcher (-e, -es) may be used, which is seen to be more formal, and only common in interdependent multi-relative clauses, or as a mnemonic to German pupils to learn to distinguish das from dass (it is the first of these if one can say dieses, jenes or welches instead). The relative pronoun is never omitted in German. On the other hand, in English, the phrase",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "rl_nunca": {
+   "valor": "The relative pronoun is never omitted in German.",
+   "trecho": "Instead, welcher (-e, -es) may be used, which is seen to be more formal, and only common in interdependent multi-relative clauses, or as a mnemonic to German pupils to learn to distinguish das from dass (it is the first of these if one can say dieses, jenes or welches instead). The relative pronoun is never omitted in German. On the other hand, in English, the phrase",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
+  },
+  "rl_fim": {
+   "valor": "The conjugated verb is placed at the end of German relative clauses.",
+   "trecho": "The conjugated verb is placed at the end of German relative clauses. This was the preferable use in Latin sentences as well as in Old High German even for main clauses, and remains intact for subclauses, whereas in main clauses the verb takes the second place. (Exceptions: jokes begin with the verb: \"Treffen sich zwei Freunde. Kommt einer nicht.\" which might be translated in a way such as this: Meeting two friends. Coming one fails to do. In family event lyrics, the old custom may be revived for the sake of forced rhyme, e.g. \"Mein Onkel ist der beste Mann / und ich dies auch begründen kann.\" ",
+   "url": "https://en.wikipedia.org/wiki/German_pronouns"
   }
  },
  "palavras": {
@@ -8874,6 +9127,68 @@
        "sg": "Affen",
        "pl": "Affen",
        "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Alm": {
+   "url": "https://en.wiktionary.org/wiki/Alm",
+   "fonte": "Wiktionary (en): Alm",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ʔalm]"
+     ],
+     "trecho": "IPA(key): [ʔalm]"
+    }
+   ],
+   "etimologia": [
+    "The form suggests a Bavarian influence (cf. German Taube vs Bavarian Daum (“dove”)). From Middle High German alben, the oblique form of albe, from Old High German alba. Doublet of Alp. Compare Bavarian Alm, Alemannic German Alp, Alpe."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Alm f (genitive Alm, plural Almen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Alm"
+     ],
+     "plural": [
+      "Almen"
+     ],
+     "defs": [
+      "alpine pasture",
+      "alp"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Alm",
+       "pl": "Almen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Alm",
+       "pl": "Almen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Alm",
+       "pl": "Almen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Alm",
+       "pl": "Almen",
+       "art_sg": "die",
        "art_pl": "die"
       }
      },
@@ -9664,6 +9979,67 @@
        "sg": "Aufgabe",
        "pl": "Aufgaben",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Aufrührer": {
+   "url": "https://en.wiktionary.org/wiki/Aufrührer",
+   "fonte": "Wiktionary (en): Aufrührer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʊ̯fˌʁyːʁɐ/"
+     ],
+     "trecho": "IPA(key): /ˈaʊ̯fˌʁyːʁɐ/"
+    }
+   ],
+   "etimologia": [
+    "Aufruhr +‎ -er"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Aufrührer m (strong, genitive Aufrührers, plural Aufrührer, feminine Aufrührerin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Aufrührers"
+     ],
+     "plural": [
+      "Aufrührer"
+     ],
+     "defs": [
+      "agitator, rebel, revolutionary"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Aufrührer",
+       "pl": "Aufrührer",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Aufrührers",
+       "pl": "Aufrührer",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Aufrührer",
+       "pl": "Aufrührern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Aufrührer",
+       "pl": "Aufrührer",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -12766,6 +13142,71 @@
     }
    ]
   },
+  "Dieb": {
+   "url": "https://en.wiktionary.org/wiki/Dieb",
+   "fonte": "Wiktionary (en): Dieb",
+   "pronuncia": [
+    {
+     "valores": [
+      "/diːp/"
+     ],
+     "trecho": "IPA(key): /diːp/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German diep, Old High German diob, from Proto-West Germanic *þeub, from Proto-Germanic *þeubaz. Cognate with Old Norse þýfð, Old English þēof, Dutch dief, English thief, Gothic 𐌸𐌹𐌿𐍆𐍃 (þiufs).[1]"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Dieb m (strong, genitive Diebes or Diebs, plural Diebe, diminutive Diebchen n or Diebelein n or Dieblein n, feminine Diebin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Diebes",
+      "Diebs"
+     ],
+     "plural": [
+      "Diebe"
+     ],
+     "defs": [
+      "thief (male or of unspecified gender)",
+      "^"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Dieb",
+       "pl": "Diebe",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Diebes, Diebs",
+       "pl": "Diebe",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Dieb, Diebe1",
+       "pl": "Dieben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Dieb",
+       "pl": "Diebe",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Dienst": {
    "url": "https://en.wiktionary.org/wiki/Dienst",
    "fonte": "Wiktionary (en): Dienst",
@@ -13628,6 +14069,66 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Eltern": {
+   "url": "https://en.wiktionary.org/wiki/Eltern",
+   "fonte": "Wiktionary (en): Eltern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɛltərn/",
+      "[ˈʔɛl.tɐn]"
+     ],
+     "trecho": "IPA(key): /ˈɛltərn/, [ˈʔɛl.tɐn]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German eltern, from Old High German eltirōn, from Proto-Germanic *alþizô. Compare Dutch ouders, English elders."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Eltern pl (plural only)",
+     "generos": [
+      "plural number"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "parents",
+      "When a singular is required, the term Elternteil is used in everyday language. In certain fields such as psychology and genetics, however, the back-formed singular Elter is also used.",
+      "When the word numeral “two” was still declined by gender (zween m, zwo f, zwei n), the masculine form was predominantly used, less often the neuter one."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "bruto": [
+        "die",
+        "Eltern"
+       ]
+      },
+      "genitive": {
+       "bruto": [
+        "der",
+        "Eltern"
+       ]
+      },
+      "dative": {
+       "bruto": [
+        "den",
+        "Eltern"
+       ]
+      },
+      "accusative": {
+       "bruto": [
+        "die",
+        "Eltern"
+       ]
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -21006,6 +21507,99 @@
     }
    ]
   },
+  "Kaiser": {
+   "url": "https://en.wiktionary.org/wiki/Kaiser",
+   "fonte": "Wiktionary (en): Kaiser",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈkaɪ̯zər/",
+      "[ˈkaɪ̯.zɐ]"
+     ],
+     "trecho": "IPA(key): /ˈkaɪ̯zər/, [ˈkaɪ̯.zɐ]"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German keiser, from Old High German keisar, keisur, from Proto-West Germanic *kaisar (“emperor”), from Proto-Germanic *kaisaraz,[1] borrowed from Latin Caesar. Doublet of Cäsar and Zar."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kaiser m (strong, genitive Kaisers, plural Kaiser, feminine Kaiserin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Kaisers"
+     ],
+     "plural": [
+      "Kaiser"
+     ],
+     "defs": [
+      "emperor (ruler of certain monarchies; highest monarch)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kaiser",
+       "pl": "Kaiser",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Kaisers",
+       "pl": "Kaiser",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Kaiser",
+       "pl": "Kaisern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Kaiser",
+       "pl": "Kaiser",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Kaiser m or f (proper noun, surname, masculine genitive Kaisers or (with an article) Kaiser, feminine genitive Kaiser, plural Kaisers or Kaiser)",
+     "generos": [
+      "masculine gender",
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [
+      "Kaisers",
+      "Kaiser"
+     ],
+     "defs": [
+      "a common surname"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "der Kaiser m (proper noun, strong, usually definite, definite genitive des Kaisers)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(soccer, colloquial) nickname of Franz Beckenbauer",
+      "^"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "Kamera": {
    "url": "https://en.wiktionary.org/wiki/Kamera",
    "fonte": "Wiktionary (en): Kamera",
@@ -22323,6 +22917,70 @@
     }
    ]
   },
+  "Krankenhaus": {
+   "url": "https://en.wiktionary.org/wiki/Krankenhaus",
+   "fonte": "Wiktionary (en): Krankenhaus",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈkʁaŋkn̩ˌhaʊ̯s/",
+      "/ˈkʁaŋkŋ̍ˌhaʊ̯s/"
+     ],
+     "trecho": "IPA(key): /ˈkʁaŋkn̩ˌhaʊ̯s/, /ˈkʁaŋkŋ̍ˌhaʊ̯s/"
+    }
+   ],
+   "etimologia": [
+    "From Kranker (“sick person, patient”) +‎ -en- +‎ Haus (“house”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Krankenhaus n (strong, genitive Krankenhauses, plural Krankenhäuser, diminutive Krankenhäuschen n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Krankenhauses"
+     ],
+     "plural": [
+      "Krankenhäuser"
+     ],
+     "defs": [
+      "hospital"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Krankenhaus",
+       "pl": "Krankenhäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Krankenhauses",
+       "pl": "Krankenhäuser",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Krankenhaus, Krankenhause1",
+       "pl": "Krankenhäusern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Krankenhaus",
+       "pl": "Krankenhäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Krankheit": {
    "url": "https://en.wiktionary.org/wiki/Krankheit",
    "fonte": "Wiktionary (en): Krankheit",
@@ -22893,6 +23551,105 @@
     }
    ]
   },
+  "Laden": {
+   "url": "https://en.wiktionary.org/wiki/Laden",
+   "fonte": "Wiktionary (en): Laden",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈlaːdən/",
+      "[ˈläːdən]",
+      "[ˈläːdn̩]"
+     ],
+     "trecho": "IPA(key): /ˈlaːdən/, [ˈläːdən], [ˈläːdn̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German laden, lade (“board; plank; shutter; shop”), from Old High German *lado, from Proto-West Germanic *laþō. Probably akin to German Latte, English lath. Unrelated to German Lade (“drawer”).",
+    "Cf. the verb laden."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Laden m (strong, genitive Ladens, plural Läden, diminutive Lädchen n or Lädlein n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Ladens"
+     ],
+     "plural": [
+      "Läden"
+     ],
+     "defs": [
+      "shop, store (establishment that sells goods or services to the public; originally only a physical location, but now a virtual establishment as well)",
+      "(informal) any establishment entertaining guests, especially a pub or bar, but also a hotel, restaurant, discotheque, etc.",
+      "(informal) a (usually organised) group of people and its affairs: a company, political party, club, school, etc.",
+      "shutter (window shutter)"
+     ],
+     "exemplos": [
+      [
+       "Wann schließen hier die Läden?",
+       "When do the shops close around here?"
+      ],
+      [
+       "Was kostet denn das Bier hier in dem Laden?",
+       "So how much is a beer in this place?"
+      ],
+      [
+       "Ich bin den ganzen Laden so leid.",
+       "I’m so fed up with the whole bunch."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Laden",
+       "pl": "Läden, Laden1",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ladens",
+       "pl": "Läden, Laden1",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Laden",
+       "pl": "Läden, Laden1",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Laden",
+       "pl": "Läden, Laden1",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Rare."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Laden n (strong, genitive Ladens, plural Läden)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Ladens"
+     ],
+     "plural": [
+      "Läden"
+     ],
+     "defs": [
+      "loading"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "Lampe": {
    "url": "https://en.wiktionary.org/wiki/Lampe",
    "fonte": "Wiktionary (en): Lampe",
@@ -23039,6 +23796,69 @@
      "decl_notas": {
       "1": "Now rare, see notes.",
       "2": "Elevated or poetic."
+     }
+    }
+   ]
+  },
+  "Landhaus": {
+   "url": "https://en.wiktionary.org/wiki/Landhaus",
+   "fonte": "Wiktionary (en): Landhaus",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈlantˌhaʊ̯s/"
+     ],
+     "trecho": "IPA(key): /ˈlantˌhaʊ̯s/"
+    }
+   ],
+   "etimologia": [
+    "Land +‎ Haus"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Landhaus n (strong, genitive Landhauses, plural Landhäuser)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Landhauses"
+     ],
+     "plural": [
+      "Landhäuser"
+     ],
+     "defs": [
+      "country house"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Landhaus",
+       "pl": "Landhäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Landhauses",
+       "pl": "Landhäuser",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Landhaus, Landhause1",
+       "pl": "Landhäusern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Landhaus",
+       "pl": "Landhäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -26678,6 +27498,85 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Nachbar": {
+   "url": "https://en.wiktionary.org/wiki/Nachbar",
+   "fonte": "Wiktionary (en): Nachbar",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈnaxbaːr/",
+      "[ˈnaχbaː(ɐ̯)]",
+      "[-baːʁ]",
+      "[-baːɾ]"
+     ],
+     "trecho": "IPA(key): /ˈnaxbaːr/, [ˈnaχbaː(ɐ̯)], [-baːʁ], [-baːɾ] (standard) Audio:(file)"
+    },
+    {
+     "valores": [
+      "/ˈnaxbər/",
+      "[ˈnaχbɐ]"
+     ],
+     "trecho": "IPA(key): /ˈnaxbər/, [ˈnaχbɐ] (common variant)"
+    },
+    {
+     "valores": [
+      "/ˈnaːxbaːr/"
+     ],
+     "trecho": "IPA(key): /ˈnaːxbaːr/ (chiefly obsolete, still regionally in Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German nāchbūr, nāchbūre, nāchgebūr, nāchgebūre, from Old High German nāhgibūr, nāhgibūro, from Proto-West Germanic *nāhwagabūrō, from Proto-Germanic *nēhwagabūrô (“neighbour”). Equivalent to nah, nach (“near, next, after”) + Bauer (“dweller, farmer”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Nachbar m (weak or mixed, genitive Nachbarn or (more informal) Nachbars, plural Nachbarn, feminine Nachbarin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Nachbarn"
+     ],
+     "plural": [
+      "Nachbarn"
+     ],
+     "defs": [
+      "neighbour"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Nachbar",
+       "pl": "Nachbarn",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Nachbarn, Nachbars1",
+       "pl": "Nachbarn",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Nachbarn, Nachbar",
+       "pl": "Nachbarn",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Nachbarn, Nachbar",
+       "pl": "Nachbarn",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "More informal."
+     }
     }
    ]
   },
@@ -35863,6 +36762,73 @@
     }
    ]
   },
+  "Verbrechen": {
+   "url": "https://en.wiktionary.org/wiki/Verbrechen",
+   "fonte": "Wiktionary (en): Verbrechen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fərˈbrɛçən/",
+      "/fɛr-/",
+      "[fɐˈbʁɛ.çn̩]",
+      "[fɛɐ̯-]",
+      "[-çən]"
+     ],
+     "trecho": "IPA(key): /fərˈbrɛçən/, /fɛr-/, [fɐˈbʁɛ.çn̩], [fɛɐ̯-], [-çən]"
+    }
+   ],
+   "etimologia": [
+    "17th century, nominalised infinitive of verbrechen (now in limited use), from Middle High German verbrechen (“to breach, violate”). Equivalent to ver- +‎ brechen (“to break”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Verbrechen n (strong, genitive Verbrechens, plural Verbrechen)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Verbrechens"
+     ],
+     "plural": [
+      "Verbrechen"
+     ],
+     "defs": [
+      "(countable, law, technical) a felony, indictable offence",
+      "(countable, in common use often) a crime; any criminal offence",
+      "(uncountable, common use) crime (illegal activity as such, at large; criminals collectively)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Verbrechen",
+       "pl": "Verbrechen",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Verbrechens",
+       "pl": "Verbrechen",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Verbrechen",
+       "pl": "Verbrechen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Verbrechen",
+       "pl": "Verbrechen",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Verdienst": {
    "url": "https://en.wiktionary.org/wiki/Verdienst",
    "fonte": "Wiktionary (en): Verdienst",
@@ -39151,6 +40117,252 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "abdanken": {
+   "url": "https://en.wiktionary.org/wiki/abdanken",
+   "fonte": "Wiktionary (en): abdanken",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔapdaŋkŋ̩/",
+      "/ˈʔapdaŋkən/"
+     ],
+     "trecho": "IPA(key): /ˈʔapdaŋkŋ̩/, /ˈʔapdaŋkən/"
+    }
+   ],
+   "etimologia": [
+    "ab- +‎ danken"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "abdanken (weak, third-person singular present dankt ab, past tense dankte ab, past participle abgedankt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to resign"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to resign",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "dankt ab"
+      ],
+      "past tense": [
+       "dankte ab"
+      ],
+      "past participle": [
+       "abgedankt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of abdanken (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "abdanken"
+       ],
+       "pres|part": [
+        "abdankend"
+       ],
+       "past|part": [
+        "abgedankt"
+       ],
+       "zu": [
+        "abzudanken"
+       ],
+       "1|s|pres": [
+        "ich danke ab"
+       ],
+       "1|p|pres": [
+        "wir danken ab"
+       ],
+       "1|s|sub:I": [
+        "ich danke ab"
+       ],
+       "1|p|sub:I": [
+        "wir danken ab"
+       ],
+       "2|s|pres": [
+        "du dankst ab"
+       ],
+       "2|p|pres": [
+        "ihr dankt ab"
+       ],
+       "2|s|sub:I": [
+        "du dankest ab"
+       ],
+       "2|p|sub:I": [
+        "ihr danket ab"
+       ],
+       "3|s|pres": [
+        "er dankt ab"
+       ],
+       "3|p|pres": [
+        "sie danken ab"
+       ],
+       "3|s|sub:I": [
+        "er danke ab"
+       ],
+       "3|p|sub:I": [
+        "sie danken ab"
+       ],
+       "1|s|pret": [
+        "ich dankte ab"
+       ],
+       "1|p|pret": [
+        "wir dankten ab"
+       ],
+       "1|s|sub:II": [
+        "ich dankte ab"
+       ],
+       "1|p|sub:II": [
+        "wir dankten ab"
+       ],
+       "2|s|pret": [
+        "du danktest ab"
+       ],
+       "2|p|pret": [
+        "ihr danktet ab"
+       ],
+       "2|s|sub:II": [
+        "du danktest ab"
+       ],
+       "2|p|sub:II": [
+        "ihr danktet ab"
+       ],
+       "3|s|pret": [
+        "er dankte ab"
+       ],
+       "3|p|pret": [
+        "sie dankten ab"
+       ],
+       "3|s|sub:II": [
+        "er dankte ab"
+       ],
+       "3|p|sub:II": [
+        "sie dankten ab"
+       ],
+       "s|imp": [
+        "dank ab (du)",
+        "danke ab (du)"
+       ],
+       "p|imp": [
+        "dankt ab (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich abdanke"
+       ],
+       "1|p|dep|pres": [
+        "dass wir abdanken"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich abdanke"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir abdanken"
+       ],
+       "2|s|dep|pres": [
+        "dass du abdankst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr abdankt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du abdankest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr abdanket"
+       ],
+       "3|s|dep|pres": [
+        "dass er abdankt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie abdanken"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er abdanke"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie abdanken"
+       ],
+       "1|s|dep|pret": [
+        "dass ich abdankte"
+       ],
+       "1|p|dep|pret": [
+        "dass wir abdankten"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich abdankte"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir abdankten"
+       ],
+       "2|s|dep|pret": [
+        "dass du abdanktest"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr abdanktet"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du abdanktest"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr abdanktet"
+       ],
+       "3|s|dep|pret": [
+        "dass er abdankte"
+       ],
+       "3|p|dep|pret": [
+        "dass sie abdankten"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er abdankte"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie abdankten"
+       ]
+      }
+     }
     }
    ]
   },
@@ -48027,6 +49239,184 @@
     }
    ]
   },
+  "beschuldigen": {
+   "url": "https://en.wiktionary.org/wiki/beschuldigen",
+   "fonte": "Wiktionary (en): beschuldigen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈʃʊldiɡən/"
+     ],
+     "trecho": "IPA(key): /bəˈʃʊldiɡən/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German beschuldigen. Analyzable as be- +‎ schuldig +‎ -en"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "beschuldigen (weak, third-person singular present beschuldigt, past tense beschuldigte, past participle beschuldigt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to accuse, to blame [with accusative ‘someone’ and genitive ‘of/for something’]"
+     ],
+     "exemplos": [
+      [
+       "Seine Frau hat ihn des Ehebruchs beschuldigt.",
+       "His wife accused him of adultery."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to accuse, to blame [with accusative ‘someone’ and genitive ‘of/for something’]",
+       [
+        [
+         "Seine Frau hat ihn des Ehebruchs beschuldigt.",
+         "His wife accused him of adultery."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "beschuldigt"
+      ],
+      "past tense": [
+       "beschuldigte"
+      ],
+      "past participle": [
+       "beschuldigt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of beschuldigen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "beschuldigen"
+       ],
+       "pres|part": [
+        "beschuldigend"
+       ],
+       "past|part": [
+        "beschuldigt"
+       ],
+       "1|s|pres": [
+        "ich beschuldige"
+       ],
+       "1|p|pres": [
+        "wir beschuldigen"
+       ],
+       "1|s|sub:I": [
+        "ich beschuldige"
+       ],
+       "1|p|sub:I": [
+        "wir beschuldigen"
+       ],
+       "2|s|pres": [
+        "du beschuldigst"
+       ],
+       "2|p|pres": [
+        "ihr beschuldigt"
+       ],
+       "2|s|sub:I": [
+        "du beschuldigest"
+       ],
+       "2|p|sub:I": [
+        "ihr beschuldiget"
+       ],
+       "3|s|pres": [
+        "er beschuldigt"
+       ],
+       "3|p|pres": [
+        "sie beschuldigen"
+       ],
+       "3|s|sub:I": [
+        "er beschuldige"
+       ],
+       "3|p|sub:I": [
+        "sie beschuldigen"
+       ],
+       "1|s|pret": [
+        "ich beschuldigte"
+       ],
+       "1|p|pret": [
+        "wir beschuldigten"
+       ],
+       "1|s|sub:II": [
+        "ich beschuldigte"
+       ],
+       "1|p|sub:II": [
+        "wir beschuldigten"
+       ],
+       "2|s|pret": [
+        "du beschuldigtest"
+       ],
+       "2|p|pret": [
+        "ihr beschuldigtet"
+       ],
+       "2|s|sub:II": [
+        "du beschuldigtest"
+       ],
+       "2|p|sub:II": [
+        "ihr beschuldigtet"
+       ],
+       "3|s|pret": [
+        "er beschuldigte"
+       ],
+       "3|p|pret": [
+        "sie beschuldigten"
+       ],
+       "3|s|sub:II": [
+        "er beschuldigte"
+       ],
+       "3|p|sub:II": [
+        "sie beschuldigten"
+       ],
+       "s|imp": [
+        "beschuldig (du)",
+        "beschuldige (du)"
+       ],
+       "p|imp": [
+        "beschuldigt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "beschweren": {
    "url": "https://en.wiktionary.org/wiki/beschweren",
    "fonte": "Wiktionary (en): beschweren",
@@ -49825,6 +51215,205 @@
        "2|p|sub:II": [
         0,
         1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "bewundern": {
+   "url": "https://en.wiktionary.org/wiki/bewundern",
+   "fonte": "Wiktionary (en): bewundern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈvʊndɐn/"
+     ],
+     "trecho": "IPA(key): /bəˈvʊndɐn/"
+    }
+   ],
+   "etimologia": [
+    "be- +‎ wundern."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "bewundern (weak, third-person singular present bewundert, past tense bewunderte, past participle bewundert, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to admire, to highly respect (something of high quality)",
+      "(reflexive, informal) to admire oneself (e.g. in a mirror), to preen oneself (look at oneself lengthily, perhaps making minor adjustments)"
+     ],
+     "exemplos": [
+      [
+       "Ich bewundere Ihre Arbeit.",
+       "I admire your work."
+      ],
+      [
+       "Hör auf, dich zu bewundern, und komm!",
+       "Stop preening yourself and come on!"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to admire, to highly respect (something of high quality)",
+       [
+        [
+         "Ich bewundere Ihre Arbeit.",
+         "I admire your work."
+        ]
+       ]
+      ],
+      [
+       "(reflexive, informal) to admire oneself (e.g. in a mirror), to preen oneself (look at oneself lengthily, perhaps making minor adjustments)",
+       [
+        [
+         "Hör auf, dich zu bewundern, und komm!",
+         "Stop preening yourself and come on!"
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "bewundert"
+      ],
+      "past tense": [
+       "bewunderte"
+      ],
+      "past participle": [
+       "bewundert"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of bewundern (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "bewundern"
+       ],
+       "pres|part": [
+        "bewundernd"
+       ],
+       "past|part": [
+        "bewundert"
+       ],
+       "1|s|pres": [
+        "ich bewundre",
+        "ich bewundere",
+        "ich bewunder"
+       ],
+       "1|p|pres": [
+        "wir bewundern"
+       ],
+       "1|s|sub:I": [
+        "ich bewundere",
+        "ich bewundre"
+       ],
+       "1|p|sub:I": [
+        "wir bewundern"
+       ],
+       "2|s|pres": [
+        "du bewunderst"
+       ],
+       "2|p|pres": [
+        "ihr bewundert"
+       ],
+       "2|s|sub:I": [
+        "du bewunderest",
+        "du bewundrest"
+       ],
+       "2|p|sub:I": [
+        "ihr bewunderet",
+        "ihr bewundret"
+       ],
+       "3|s|pres": [
+        "er bewundert"
+       ],
+       "3|p|pres": [
+        "sie bewundern"
+       ],
+       "3|s|sub:I": [
+        "er bewundere",
+        "er bewundre"
+       ],
+       "3|p|sub:I": [
+        "sie bewundern"
+       ],
+       "1|s|pret": [
+        "ich bewunderte"
+       ],
+       "1|p|pret": [
+        "wir bewunderten"
+       ],
+       "1|s|sub:II": [
+        "ich bewunderte"
+       ],
+       "1|p|sub:II": [
+        "wir bewunderten"
+       ],
+       "2|s|pret": [
+        "du bewundertest"
+       ],
+       "2|p|pret": [
+        "ihr bewundertet"
+       ],
+       "2|s|sub:II": [
+        "du bewundertest"
+       ],
+       "2|p|sub:II": [
+        "ihr bewundertet"
+       ],
+       "3|s|pret": [
+        "er bewunderte"
+       ],
+       "3|p|pret": [
+        "sie bewunderten"
+       ],
+       "3|s|sub:II": [
+        "er bewunderte"
+       ],
+       "3|p|sub:II": [
+        "sie bewunderten"
+       ],
+       "s|imp": [
+        "bewundre (du)",
+        "bewunder (du)",
+        "bewundere (du)"
+       ],
+       "p|imp": [
+        "bewundert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
        ],
        "3|s|sub:II": [
         0
@@ -53911,6 +55500,173 @@
        "deine"
       ]
      }
+    }
+   ]
+  },
+  "dem": {
+   "url": "https://en.wiktionary.org/wiki/dem",
+   "fonte": "Wiktionary (en): dem",
+   "pronuncia": [
+    {
+     "valores": [
+      "/deːm/"
+     ],
+     "trecho": "IPA(key): /deːm/ (stressed) (for the pronoun)"
+    },
+    {
+     "valores": [
+      "/dem/",
+      "/dəm/",
+      "/dm̩/"
+     ],
+     "trecho": "IPA(key): /dem/, /dəm/, /dm̩/ (unstressed) (for the article)"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Article",
+     "cabeca": "dem",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "dative masculine/neuter singular of der: the"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "des",
+       "der",
+       "des",
+       "der"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "dem (relative)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "dative masculine/neuter singular of der: to whom, to which"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "dessen",
+       "deren derer",
+       "dessen",
+       "deren derer"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "denen"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    }
+   ]
+  },
+  "den": {
+   "url": "https://en.wiktionary.org/wiki/den",
+   "fonte": "Wiktionary (en): den",
+   "pronuncia": [
+    {
+     "valores": [
+      "/de(ː)n/",
+      "[deːn]",
+      "[dɛn ~ den ~ dɪn]",
+      "[dən ~ dn̩ ~ n̩]",
+      "/ɛ/",
+      "/ɪ/"
+     ],
+     "trecho": "IPA(key): /de(ː)n/, (stressed) [deːn], (unstressed) [dɛn ~ den ~ dɪn], (reduced) [dən ~ dn̩ ~ n̩] The full form is used under sentence stress. Otherwise the vowel is normally shortened and may approach /ɛ/ or /ɪ/ depending on the accent. The reduced form is heard mostly, though not exclusively, afte"
+    }
+   ],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Article",
+     "cabeca": "den (definite)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of der (“the”):",
+      "accusative masculine singular",
+      "dative plural"
+     ],
+     "exemplos": [],
+     "det": {
+      "nominative": [
+       "der",
+       "die",
+       "das",
+       "die"
+      ],
+      "genitive": [
+       "des",
+       "der",
+       "des",
+       "der"
+      ],
+      "dative": [
+       "dem",
+       "der",
+       "dem",
+       "den"
+      ],
+      "accusative": [
+       "den",
+       "die",
+       "das",
+       "die"
+      ]
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "den",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "that; whom; accusative masculine singular of der"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -59572,6 +61328,189 @@
        ],
        "p|imp": [
         "erinnert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "erkennen": {
+   "url": "https://en.wiktionary.org/wiki/erkennen",
+   "fonte": "Wiktionary (en): erkennen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛɐ̯ˈkɛnən/"
+     ],
+     "trecho": "IPA(key): /ɛɐ̯ˈkɛnən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German erkennen, from Old High German irkennen, from Proto-West Germanic *uʀkannijan. Equivalent to er- +‎ kennen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "erkennen (irregular weak, third-person singular present erkennt, past tense erkannte, past participle erkannt, past subjunctive erkennte, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to recognize, perceive",
+      "to realize, detect, see, know, identify, discover, understand"
+     ],
+     "exemplos": [
+      [
+       "Ich habe dich mit diesem Hut nicht erkannt.",
+       "I didn't recognize you in that hat."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to recognize, perceive",
+       [
+        [
+         "Ich habe dich mit diesem Hut nicht erkannt.",
+         "I didn't recognize you in that hat."
+        ]
+       ]
+      ],
+      [
+       "to realize, detect, see, know, identify, discover, understand",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "erkennt"
+      ],
+      "past tense": [
+       "erkannte"
+      ],
+      "past participle": [
+       "erkannt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "irregular weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of erkennen (irregular weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "erkennen"
+       ],
+       "pres|part": [
+        "erkennend"
+       ],
+       "past|part": [
+        "erkannt"
+       ],
+       "1|s|pres": [
+        "ich erkenne"
+       ],
+       "1|p|pres": [
+        "wir erkennen"
+       ],
+       "1|s|sub:I": [
+        "ich erkenne"
+       ],
+       "1|p|sub:I": [
+        "wir erkennen"
+       ],
+       "2|s|pres": [
+        "du erkennst"
+       ],
+       "2|p|pres": [
+        "ihr erkennt"
+       ],
+       "2|s|sub:I": [
+        "du erkennest"
+       ],
+       "2|p|sub:I": [
+        "ihr erkennet"
+       ],
+       "3|s|pres": [
+        "er erkennt"
+       ],
+       "3|p|pres": [
+        "sie erkennen"
+       ],
+       "3|s|sub:I": [
+        "er erkenne"
+       ],
+       "3|p|sub:I": [
+        "sie erkennen"
+       ],
+       "1|s|pret": [
+        "ich erkannte"
+       ],
+       "1|p|pret": [
+        "wir erkannten"
+       ],
+       "1|s|sub:II": [
+        "ich erkennte"
+       ],
+       "1|p|sub:II": [
+        "wir erkennten"
+       ],
+       "2|s|pret": [
+        "du erkanntest"
+       ],
+       "2|p|pret": [
+        "ihr erkanntet"
+       ],
+       "2|s|sub:II": [
+        "du erkenntest"
+       ],
+       "2|p|sub:II": [
+        "ihr erkenntet"
+       ],
+       "3|s|pret": [
+        "er erkannte"
+       ],
+       "3|p|pret": [
+        "sie erkannten"
+       ],
+       "3|s|sub:II": [
+        "er erkennte"
+       ],
+       "3|p|sub:II": [
+        "sie erkennten"
+       ],
+       "s|imp": [
+        "erkenn (du)",
+        "erkenne (du)"
+       ],
+       "p|imp": [
+        "erkennt (ihr)"
        ]
       },
       "marcas": {
@@ -65530,6 +67469,179 @@
         "(keine) gelben"
        ]
       }
+     }
+    }
+   ]
+  },
+  "gelingen": {
+   "url": "https://en.wiktionary.org/wiki/gelingen",
+   "fonte": "Wiktionary (en): gelingen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈlɪŋən/",
+      "[ɡəˈlɪŋŋ̩]"
+     ],
+     "trecho": "IPA(key): /ɡəˈlɪŋən/, [ɡəˈlɪŋŋ̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gelingen, from Old High German gilingan, a prefixed form of lingan, from Proto-West Germanic *lingwan. Compare Yiddish געלינגען (gelingen)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "gelingen (class 3 strong, third-person singular present gelingt, past tense gelang, past participle gelungen, past subjunctive gelänge, auxiliary sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to turn out well, to work out, to go smoothly, to succeed, to come off"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(intransitive) to turn out well, to work out, to go smoothly, to succeed, to come off",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "gelingt"
+      ],
+      "past tense": [
+       "gelang"
+      ],
+      "past participle": [
+       "gelungen"
+      ],
+      "auxiliary": [
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 3 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of gelingen (class 3 strong, auxiliary sein)",
+      "formas": {
+       "inf": [
+        "gelingen"
+       ],
+       "pres|part": [
+        "gelingend"
+       ],
+       "past|part": [
+        "gelungen"
+       ],
+       "1|s|pres": [
+        "ich gelinge"
+       ],
+       "1|p|pres": [
+        "wir gelingen"
+       ],
+       "1|s|sub:I": [
+        "ich gelinge"
+       ],
+       "1|p|sub:I": [
+        "wir gelingen"
+       ],
+       "2|s|pres": [
+        "du gelingst"
+       ],
+       "2|p|pres": [
+        "ihr gelingt"
+       ],
+       "2|s|sub:I": [
+        "du gelingest"
+       ],
+       "2|p|sub:I": [
+        "ihr gelinget"
+       ],
+       "3|s|pres": [
+        "er gelingt"
+       ],
+       "3|p|pres": [
+        "sie gelingen"
+       ],
+       "3|s|sub:I": [
+        "er gelinge"
+       ],
+       "3|p|sub:I": [
+        "sie gelingen"
+       ],
+       "1|s|pret": [
+        "ich gelang"
+       ],
+       "1|p|pret": [
+        "wir gelangen"
+       ],
+       "1|s|sub:II": [
+        "ich gelänge"
+       ],
+       "1|p|sub:II": [
+        "wir gelängen"
+       ],
+       "2|s|pret": [
+        "du gelangst"
+       ],
+       "2|p|pret": [
+        "ihr gelangt"
+       ],
+       "2|s|sub:II": [
+        "du gelängest",
+        "du gelängst"
+       ],
+       "2|p|sub:II": [
+        "ihr gelänget",
+        "ihr gelängt"
+       ],
+       "3|s|pret": [
+        "er gelang"
+       ],
+       "3|p|pret": [
+        "sie gelangen"
+       ],
+       "3|s|sub:II": [
+        "er gelänge"
+       ],
+       "3|p|sub:II": [
+        "sie gelängen"
+       ],
+       "s|imp": [
+        "geling (du)",
+        "gelinge (du)"
+       ],
+       "p|imp": [
+        "gelingt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "sein"
      }
     }
    ]
@@ -82014,6 +84126,213 @@
        "1": "Rare except in very formal contexts; alternative in würde normally preferred."
       },
       "aux": "haben"
+     }
+    }
+   ]
+  },
+  "passieren": {
+   "url": "https://en.wiktionary.org/wiki/passieren",
+   "fonte": "Wiktionary (en): passieren",
+   "pronuncia": [
+    {
+     "valores": [
+      "/paˈsiːʁən/"
+     ],
+     "trecho": "IPA(key): /paˈsiːʁən/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from French passer. Compare English pass."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "passieren (weak, third-person singular present passiert, past tense passierte, past participle passiert, auxiliary haben or sein)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive) to happen [auxiliary sein]",
+      "(transitive, formal) to move beyond; pass [auxiliary haben]",
+      "(transitive, cooking) to pass through a sieve, to strain [auxiliary haben]"
+     ],
+     "exemplos": [
+      [
+       "Wie konnte das nur passieren?",
+       "How could that have happened?"
+      ],
+      [
+       "Die Gruppe hat soeben die Grenze passiert.",
+       "The group has just passed the border."
+      ],
+      [
+       "Als nächstes muss die Brühe durch das Sieb passiert werden.",
+       "Next, the broth needs to be passed through the sieve."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(intransitive) to happen [auxiliary sein]",
+       [
+        [
+         "Wie konnte das nur passieren?",
+         "How could that have happened?"
+        ]
+       ]
+      ],
+      [
+       "(transitive, formal) to move beyond; pass [auxiliary haben]",
+       [
+        [
+         "Die Gruppe hat soeben die Grenze passiert.",
+         "The group has just passed the border."
+        ]
+       ]
+      ],
+      [
+       "(transitive, cooking) to pass through a sieve, to strain [auxiliary haben]",
+       [
+        [
+         "Als nächstes muss die Brühe durch das Sieb passiert werden.",
+         "Next, the broth needs to be passed through the sieve."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "passiert"
+      ],
+      "past tense": [
+       "passierte"
+      ],
+      "past participle": [
+       "passiert"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of passieren (weak, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "passieren"
+       ],
+       "pres|part": [
+        "passierend"
+       ],
+       "past|part": [
+        "passiert"
+       ],
+       "1|s|pres": [
+        "ich passiere"
+       ],
+       "1|p|pres": [
+        "wir passieren"
+       ],
+       "1|s|sub:I": [
+        "ich passiere"
+       ],
+       "1|p|sub:I": [
+        "wir passieren"
+       ],
+       "2|s|pres": [
+        "du passierst"
+       ],
+       "2|p|pres": [
+        "ihr passiert"
+       ],
+       "2|s|sub:I": [
+        "du passierest"
+       ],
+       "2|p|sub:I": [
+        "ihr passieret"
+       ],
+       "3|s|pres": [
+        "er passiert"
+       ],
+       "3|p|pres": [
+        "sie passieren"
+       ],
+       "3|s|sub:I": [
+        "er passiere"
+       ],
+       "3|p|sub:I": [
+        "sie passieren"
+       ],
+       "1|s|pret": [
+        "ich passierte"
+       ],
+       "1|p|pret": [
+        "wir passierten"
+       ],
+       "1|s|sub:II": [
+        "ich passierte"
+       ],
+       "1|p|sub:II": [
+        "wir passierten"
+       ],
+       "2|s|pret": [
+        "du passiertest"
+       ],
+       "2|p|pret": [
+        "ihr passiertet"
+       ],
+       "2|s|sub:II": [
+        "du passiertest"
+       ],
+       "2|p|sub:II": [
+        "ihr passiertet"
+       ],
+       "3|s|pret": [
+        "er passierte"
+       ],
+       "3|p|pret": [
+        "sie passierten"
+       ],
+       "3|s|sub:II": [
+        "er passierte"
+       ],
+       "3|p|sub:II": [
+        "sie passierten"
+       ],
+       "s|imp": [
+        "passier (du)",
+        "passiere (du)"
+       ],
+       "p|imp": [
+        "passiert (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben or sein"
      }
     }
    ]

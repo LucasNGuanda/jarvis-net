@@ -821,6 +821,28 @@ k17 = [k for k, l in enumerate(gs16) if l == "== Relative clauses ==" or l == "=
 if len(j16) != 1 or len(k17) != 3: erros.append("DG17: seções das orações dependentes não encontradas")
 else: ordem["linhas"]["dep"] = [l for l in gs16[j16[0]:k17[0]] + gs16[k17[1]:k17[2]] if l.strip()]
 
+# ================= DG18: orações relativas =================
+for ch, com, fim in [
+    ("rl_dois", "There are two varieties of relative clauses.", None),
+    ("rl_der", "The more common one is based on the definite article der, die, das", None),
+    ("rl_welcher", "The second, which is typically used in more literary contexts", "comparable with English which."),
+    ("rl_flex", "As in most Germanic languages, including Old English, both of these varieties inflect", None),
+    ("rl_concorda", "They take their gender and number from the noun which they modify", None),
+    ("rl_dem", "The relative pronoun dem is neuter (otherwise masculine) singular to agree with Landhaus", None),
+    ("rl_was", "However, German uses the uninflecting was", None),
+    ("rl_part", "Alternatively, particularly in formal registers, participles", "adjectival phrases:"),
+]: nota(ch, gs16, U_GS, com, fim)
+for ch, com, fim in [
+    ("rl_formal", "Instead, welcher (-e, -es) may be used, which is seen to be more formal", "more formal"),
+    ("rl_nunca", "The relative pronoun is never omitted in German.", None),
+    ("rl_fim", "The conjugated verb is placed at the end of German relative clauses.", None),
+]: nota(ch, gp, U_GP, com, fim)
+# as traduções dos exemplos com glosa trazem lixo de modelo no meio ("(literal translation</span>…'>lit."): aqui ele é tirado, para a tradução ficar inteira
+_r18 = [re.sub(r"literal translation</span>.*?'>", "", l).replace("[,]", ",") for l in pagina("German_sentence_structure")]
+_k18 = [k for k, l in enumerate(_r18) if l == "== Relative clauses ==" or l == "== Adverbial clauses =="]
+if len(_k18) != 2: erros.append("DG18: seção das orações relativas não encontrada")
+else: ordem["linhas"]["rel"] = [l for l in _r18[_k18[0]:_k18[1]] if l.strip()]
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -975,10 +997,18 @@ for m in re.finditer(r"<table[^>]*>.*?</table>", t_ich, flags=re.S):
 if not pron_tab: erros.append("verbete ich: tabela 'German personal pronouns' não encontrada")
 casos["pron"] = pron_tab
 
+# DG18: linhas da seção alemã dos verbetes dessen, deren e denen (notas de uso e exemplos sem tradução, que o leitor de exemplos não pega)
+relativas = {"wt": {}}
+for w_ in ("dessen", "deren", "denen"):
+    t_ = secao_de(open(os.path.join(P, "wt", w_ + ".html"), encoding="utf-8").read()) or ""
+    ls_ = [l.strip() for l in converte("<div id=\"mw-content-text\">" + t_).split("\n") if l.strip()]
+    if not any("Pronoun" in l for l in ls_): erros.append("DG18: verbete %s sem a seção de pronome" % w_)
+    relativas["wt"][w_] = {"linhas": [l[:400] for l in ls_[:60]], "url": WT + w_, "fonte": "Wiktionary (en): " + w_}
+
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))
