@@ -3080,6 +3080,132 @@ PASSV = {"frases": FRPV, "defWerden": PV_DEF, "defVon": PV_VON, "defDurch": PV_D
         "urlGc": WP + "German_conjugation", "urlGv": WP + "German_verbs", "urlPa": WP + "Passive_voice", "urlIm": WP + "Impersonal_passive_voice"}
 conf.append(("DG19: a nota de rodapé da Wikipedia escreve 'ist gemäht worden'", "der Rasen ist gemäht worden" in PASSV["rodape"]))
 
+# ================= DG20: Konjunktiv I e discurso indireto =================
+# Frase nova: lista FRK_PT [frase, fonte ("wp:página" ou "wt:verbete"), tipo (ind = discurso indireto | form = fórmula ou desejo),
+# [[forma como está na frase, infinitivo, modo k1 | k2 | ind, pessoa 0 a 5, oração em que a forma está, conector da oração (dass, ob,
+# damit, welche… ou None), composto: None | ["perf", particípio, verbo do particípio]]], tradução do site, {intro: verbo de dizer, en}].
+# O gerador confere: a frase na fonte; a oração dentro da frase e a forma dentro da oração; a forma na tabela do verbo (k1 = Konjunktiv I,
+# k2 = Konjunktiv II, ind = presente do indicativo) na pessoa dita; o conector como primeira palavra da oração; o particípio na tabela do
+# verbo dele e o auxiliar que o dicionário dá; o verbo de dizer na frase. A POSIÇÃO do verbo NÃO é exigida: é medida no site.
+KJW = D["konj1"]
+for k_, ls_ in KJW["linhas"].items(): CW["paginas"][k_] = CW["paginas"].get(k_, []) + ls_
+V10_PT = [["treiben", "to do", "praticar; impelir"], ["aufsuchen", "visit", "ir a, procurar (um lugar)"], ["angeben", "to state", "declarar, indicar"], ["vorziehen", "prefer", "preferir"], ["trainieren", "to train", "treinar"],
+          ["aufnehmen", "accept", "acolher, admitir"], ["ankündigen", "announce", "anunciar"], ["behaupten", "claim", "afirmar, alegar"], ["berichten", "report", "relatar, informar"], ["meinen", "opine", "achar, opinar; querer dizer"]]
+VERB10 = {}
+for w, en_, pt_ in V10_PT:
+    if w in TV9: erros.append("V10_PT: %s já está no banco" % w); continue
+    x = faz_verbo(w, en_, pt_)
+    if x: VERB10[w] = x
+TV10 = dict(TV9); TV10.update(VERB10)
+SM20 = "wp:Subjunctive_mood"; IS20 = "wp:Indirect_speech"
+FRK_PT = [
+ ["Es lebe der König!", SM20, "form", [["lebe", "leben", "k1", 2, "Es lebe der König", None, None]], "Viva o rei!", {"en": "Long live the king!"}],
+ ["Er sagte, er sei Arzt.", SM20, "ind", [["sei", "sein", "k1", 2, "er sei Arzt", None, None]], "Ele disse que é médico.", {"intro": "sagen", "en": "He said he was a physician"}],
+ ["Er sagte, er wäre Arzt.", SM20, "ind", [["wäre", "sein", "k2", 2, "er wäre Arzt", None, None]], "Ele disse que é médico.", {"intro": "sagen"}],
+ ["Er sagte, er ist Arzt.", SM20, "ind", [["ist", "sein", "ind", 2, "er ist Arzt", None, None]], "Ele disse que é médico.", {"intro": "sagen"}],
+ ["Er sagte, er habe keine Zeit.", SM20, "ind", [["habe", "haben", "k1", 2, "er habe keine Zeit", None, None]], "Ele disse que não tem tempo.", {"intro": "sagen", "en": "He said he had no time"}],
+ ["Er sagte, er hätte keine Zeit.", SM20, "ind", [["hätte", "haben", "k2", 2, "er hätte keine Zeit", None, None]], "Ele disse que não tem tempo.", {"intro": "sagen"}],
+ ["Er sagte, er hat keine Zeit.", SM20, "ind", [["hat", "haben", "ind", 2, "er hat keine Zeit", None, None]], "Ele disse que não tem tempo.", {"intro": "sagen"}],
+ ["Er sagte, er sei da gewesen.", SM20, "ind", [["sei", "sein", "k1", 2, "er sei da gewesen", None, ["perf", "gewesen", "sein"]]], "Ele disse que esteve lá.", {"intro": "sagen"}],
+ ["Hans gibt an, dass er täglich Sport treibe.", IS20, "ind", [["treibe", "treiben", "k1", 2, "dass er täglich Sport treibe", "dass", None]], "Hans declara que pratica esporte todo dia.", {"intro": "angeben", "en": "Hans states he practices sport daily."}],
+ ["Darauf will Michael wissen, welche Sportart er bevorzuge.", IS20, "ind", [["bevorzuge", "bevorzugen", "k1", 2, "welche Sportart er bevorzuge", "welche", None]], "Então Michael quer saber que esporte ele prefere.", {"intro": "wissen", "en": "Michael consequently wants to know which kind of sports he prefers."}],
+ ["Markus hingegen interessiert sich mehr dafür, ob er dazu ein Fitness-Studio aufsuche.", IS20, "ind", [["aufsuche", "aufsuchen", "k1", 2, "ob er dazu ein Fitness-Studio aufsuche", "ob", None]], "Já Markus se interessa mais por saber se ele vai a uma academia para isso.", {"intro": "interessieren", "en": "whether he goes to a gym for doing so."}],
+ ["Hans gibt an, er treibe täglich Sport.", IS20, "ind", [["treibe", "treiben", "k1", 2, "er treibe täglich Sport", None, None]], "Hans declara que pratica esporte todo dia.", {"intro": "angeben", "en": "Hans states he practices sport daily."}],
+ ["Er habe zuerst mit Dauerlauf begonnen.", IS20, "ind", [["habe", "haben", "k1", 2, "Er habe zuerst mit Dauerlauf begonnen", None, ["perf", "begonnen", "beginnen"]]], "(Ele diz que) começou com corrida.", {"en": "At first he began with jogging"}],
+ ["Mittlerweile ziehe er aber den Mannschaftssport vor.", IS20, "ind", [["ziehe", "vorziehen", "k1", 2, "Mittlerweile ziehe er aber den Mannschaftssport vor", None, None]], "(Ele diz que) agora, porém, prefere o esporte de equipe.", {"en": "but now he prefers team sports"}],
+ ["Er spiele Fußball im Verein SC Oberhügelhausen und trainiere fleißig, damit man ihn bald in die erste Mannschaft aufnehme; darauf habe er gute Chancen.", IS20, "ind",
+  [["spiele", "spielen", "k1", 2, "Er spiele Fußball im Verein SC Oberhügelhausen", None, None], ["trainiere", "trainieren", "k1", 2, "und trainiere fleißig", "und", None],
+   ["aufnehme", "aufnehmen", "k1", 2, "damit man ihn bald in die erste Mannschaft aufnehme", "damit", None], ["habe", "haben", "k1", 2, "darauf habe er gute Chancen", None, None]],
+  "(Ele diz que) joga futebol no clube SC Oberhügelhausen e treina com afinco, para que logo o aceitem no primeiro time; para isso, tem boas chances.", {"en": "he has [according to him] good chances for that."}],
+ ["Hans gibt an, dass er täglich Sport treibt.", IS20, "ind", [["treibt", "treiben", "ind", 2, "dass er täglich Sport treibt", "dass", None]], "Hans declara que pratica esporte todo dia.", {"intro": "angeben", "en": "Hans states he practices sport daily."}],
+ ["Der Personaler sagte mir, beim Gehalt sei noch Spiel nach oben.", "wt:Spiel", "ind", [["sei", "sein", "k1", 2, "beim Gehalt sei noch Spiel nach oben", None, None]], "O rapaz do RH me disse que, no salário, ainda há margem para cima.", {"intro": "sagen"}],
+ ["Es wurde angekündigt, dass der Zug ein paar Minuten Verspätung habe.", "wt:ankündigen", "ind", [["habe", "haben", "k1", 2, "dass der Zug ein paar Minuten Verspätung habe", "dass", None]], "Foi anunciado que o trem tem alguns minutos de atraso.", {"intro": "ankündigen"}],
+ ["Ich hatte Gott sei Dank einen Regenschirm im Auto.", "wt:Gott sei Dank", "form", [["sei", "sein", "k1", 2, "Gott sei Dank", None, None]], "Graças a Deus, eu tinha um guarda-chuva no carro.", {}],
+ ["Du hast bestanden? Na, Gott sei Dank!", "wt:Gott sei Dank", "form", [["sei", "sein", "k1", 2, "Gott sei Dank", None, None]], "Você passou? Ah, graças a Deus!", {}],
+]
+MODO20 = {"k1": "sub1", "k2": "sub2", "ind": "pres"}
+FRK = []
+for fr_, fonte_, tipo_, fs_, pt_, x_ in FRK_PT:
+    okf, url_, en_ = na_fonte19(fr_, fonte_)
+    if not okf: erros.append("FRK_PT: frase fora da fonte: " + fr_); continue
+    if x_.get("en") and fonte_.startswith("wp:") and not any(x_["en"] in l for l in CW["paginas"][fonte_[3:]]): erros.append("FRK_PT: trecho em inglês fora da página: " + fr_)
+    formas = []
+    for forma, inf, modo, pes, ora, con, comp in fs_:
+        v = TV10.get(inf)
+        if not v: erros.append("FRK_PT: verbo fora do banco: %s (%s)" % (inf, fr_)); continue
+        if ora not in fr_: erros.append("FRK_PT: oração fora da frase: %s (%s)" % (ora, fr_))
+        pal = re.findall(r"[\wÄÖÜäöüß-]+", ora)
+        if forma not in pal: erros.append("FRK_PT: forma fora da oração: %s (%s)" % (forma, fr_))
+        cel = v[MODO20[modo]][pes]; base = [c.split(" ")[0] for c in cel]
+        junto = [(c.split(" ")[1] + c.split(" ")[0]) for c in cel if " " in c]     # separável no fim da oração: partícula + verbo
+        if forma not in base and forma not in junto: erros.append("FRK_PT: %s não é %s de %s na pessoa %d (%s)" % (forma, modo, inf, pes, fr_))
+        sep = bool(junto)
+        if sep and forma in base and (cel[0].split(" ")[1] not in pal): erros.append("FRK_PT: partícula do separável fora da oração: " + fr_)
+        if con and pal[0] != con: erros.append("FRK_PT: a oração não começa pelo conector %s (%s)" % (con, fr_))
+        if not con and pal[0] in ("dass", "ob", "damit", "weil", "wenn"): erros.append("FRK_PT: oração com conector não marcado (%s)" % fr_)
+        it = {"t": forma, "inf": inf, "modo": modo, "pes": pes, "or": ora, "con": con, "junto": forma in junto and forma not in base, "sep": sep, "part": cel[0].split(" ")[1] if sep and forma in base else None}
+        if comp:
+            tp, part, vp = comp; vv = TV10.get(vp)
+            if tp != "perf" or not vv or part not in vv["part2"] or part not in pal: erros.append("FRK_PT: particípio não conferido: %s (%s)" % (part, fr_))
+            elif inf not in vv["aux"]: erros.append("FRK_PT: o dicionário não dá %s como auxiliar de %s (%s)" % (inf, vp, fr_))
+            it["comp"] = {"tipo": tp, "part": part, "verbo": vp}
+        formas.append(it)
+    it = {"f": fr_, "tipo": tipo_, "formas": formas, "pt": pt_, "fonte": ("Wikipedia (en): " + fonte_[3:].replace("_", " ")) if fonte_.startswith("wp:") else "Wiktionary (en): " + fonte_[3:], "url": url_}
+    if en_ and not x_.get("en"): it["en"] = en_
+    if x_.get("en"): it["en"] = x_["en"]
+    if x_.get("intro"):
+        vi = TV10.get(x_["intro"]); it["intro"] = x_["intro"]
+        todas = set(sum([c for t_ in ("pres", "pret") for c in vi[t_]], [])) | set(vi["part2"]) | {x_["intro"]} if vi else set()
+        if not vi or not any(all(p_ in re.findall(r"[\wÄÖÜäöüß-]+", fr_) for p_ in c.split(" ")) for c in todas): erros.append("FRK_PT: verbo de dizer fora da frase: %s (%s)" % (x_["intro"], fr_))
+    FRK.append(it)
+def _lit(pag, txt, nome):
+    ach = [l for l in CW["paginas"][pag] if txt in l]
+    if not ach: erros.append("DG20: trecho fora da página (%s): %s" % (nome, txt)); return None
+    return {"valor": txt, "trecho": ach[0][:600], "url": WP + pag}
+KJ_TEMPOS = [dict(_lit("Subjunctive_mood", a, "tempos") or {}, tempo=t_, en=e_, pt=p_) for a, t_, e_, p_ in [["er sei da gewesen", "perf", "he has [apparently] been there", "(dizem que) ele esteve lá"], ["er werde da sein", "fut", "he will be there", "(dizem que) ele estará lá"]]]
+for a, e_ in [["er sei da gewesen", "'he has [apparently] been there'"], ["er werde da sein", "'he will be there'"]]:
+    if not any(a + " " + e_ in l for l in CW["paginas"]["Subjunctive_mood"]): erros.append("DG20: glosa do tempo fora da página: " + a)
+KJ_PAR = {"direta": _lit("Subjunctive_mood", "Er sagte: \"Ich war da.\"", "par"), "indireta": _lit("Subjunctive_mood", "Er sagte, er sei da gewesen.", "par")}
+KJ_PLUS = {"de": _lit("Indirect_speech", "Er sagte, das Fußballspiel habe gestern nicht stattfinden können, weil ein Gewitter den Platz überschwemmt gehabt habe.", "plus"),
+           "en": _lit("Indirect_speech", "He said, the football match could not [lit. has not been able to] take place yesterday, because a thunderstorm had flooded [lit. has had flooded] the field.", "plus")}
+KJ_LONGO = {"de": _lit("Indirect_speech", "Hans gibt an, dass er täglich Sport treibe. Er habe zuerst mit Dauerlauf begonnen. Mittlerweile ziehe er aber den Mannschaftssport vor.", "longo"),
+            "en": _lit("Indirect_speech", "Hans states he practices sport daily. At first he began with jogging, but now he prefers team sports.", "longo")}
+KJ_EX = [dict(_lit("Indirect_speech", a, "ex") or {}, pt=p_) for a, p_ in [["ich zog → ich zöge", "eu puxei → (que) eu puxasse"], ["ich stand, older ich stund → ich stünde", "eu fiquei de pé (forma antiga: stund) → (que) eu ficasse"], ["ich würde machen", "eu faria"], ["\"du seist\" for \"du seiest\"", "du seist no lugar de du seiest"]]]
+# terminações do Konjunktiv I, como a fonte as escreve
+_tm = re.search(r"by adding (-e, -est, -e, -en, -et, -en) to the stem of the infinitive", D["notas"]["kj_forma"]["valor"])
+if not _tm: erros.append("DG20: terminações do Konjunktiv I não achadas na frase da fonte")
+KJ_FINS = [x.strip().lstrip("-") for x in _tm.group(1).split(",")] if _tm else []
+conf.append(("DG20: seis terminações do Konjunktiv I na frase da fonte", KJ_FINS == ["e", "est", "e", "en", "et", "en"]))
+# linha "Konjunktiv I" dos 11 verbos-modelo da Wikipedia × tabela do dicionário (forma por forma; a página escreve duas formas com barra ou com parênteses)
+KJ_MOD = {}; kj_cruz = [0, 0, []]
+for w, m_ in D["verbos"]["modelos"].items():
+    l_ = m_["linhas"].get("sub1")
+    if not l_ or w not in TV10: erros.append("DG20: verbo-modelo sem linha Konjunktiv I ou fora do banco: " + w); continue
+    KJ_MOD[w] = {"celulas": l_["celulas"], "trecho": l_["trecho"], "url": l_["url"]}
+    for i_, c_ in enumerate(l_["celulas"]):
+        alts = set()
+        for a_ in c_.split("/"):
+            a_ = a_.strip(); alts.add(re.sub(r"\(\w+\)", "", a_)); alts.add(re.sub(r"[()]", "", a_))
+        kj_cruz[1] += 1
+        if alts & set(TV10[w]["sub1"][i_]): kj_cruz[0] += 1
+        else: kj_cruz[2].append("%s %d: %s × %s" % (w, i_, c_, "/".join(TV10[w]["sub1"][i_])))
+# expressões fixas com Konjunktiv I: a definição vem do verbete; cada forma é conferida na tabela do verbo
+EXPR_PT = [["Gott sei Dank", "Adverb", "fortunately; luckily", [["sei", "sein", 2]], "graças a Deus, felizmente"], ["Gott sei Dank", "Interjection", "thank goodness; thank God", [["sei", "sein", 2]], "graças a Deus!"],
+           ["es sei denn", "Conjunction", "unless", [["sei", "sein", 2]], "a não ser que"], ["wie dem auch sei", "Phrase", "be that as it may", [["sei", "sein", 2]], "seja como for"]]
+KJ_EXPR = []
+for nome, cl_, def_, fs_, pt_ in EXPR_PT:
+    p_ = D["palavras"].get(nome); e_ = next((e for e in (p_["entradas"] if p_ else []) if e["classe"] == cl_ and any(def_ in d for d in e["defs"])), None)
+    if not e_: erros.append("EXPR_PT: definição não achada no verbete: %s (%s)" % (nome, def_)); continue
+    for forma, inf, pes in fs_:
+        if forma not in nome.split(" ") or forma not in TV10[inf]["sub1"][pes]: erros.append("EXPR_PT: %s não é Konjunktiv I de %s em %s" % (forma, inf, nome))
+    KJ_EXPR.append({"w": nome, "classe": cl_, "def": next(d for d in e_["defs"] if def_ in d), "formas": [{"t": a, "inf": b, "pes": c} for a, b, c in fs_], "pt": pt_, "url": WT + nome.replace(" ", "_"), "ex": [x[0] for x in e_["exemplos"]][:1]})
+_dsei = next((e for e in D["palavras"]["sei"]["entradas"] if e["classe"] == "Verb"), None)
+KJ_SEI = _dsei["defs"][:3] if _dsei else []
+conf.append(("DG20: o verbete sei diz 'subjunctive I of sein'", any("third-person singular subjunctive I of sein" in d for d in KJ_SEI)))
+conf.append(("DG20: frases conferidas", len(FRK) == len(FRK_PT)))
+KONJ1 = {"frases": FRK, "tempos": KJ_TEMPOS, "par": KJ_PAR, "plus": KJ_PLUS, "longo": KJ_LONGO, "ex": KJ_EX, "fins": KJ_FINS, "modelos": KJ_MOD, "cruz": {"ok": kj_cruz[0], "n": kj_cruz[1], "fora": kj_cruz[2]},
+         "expr": KJ_EXPR, "sei": KJ_SEI, "urls": {"Subjunctive_mood": WP + "Subjunctive_mood", "Indirect_speech": WP + "Indirect_speech"}}
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3090,7 +3216,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "VERB10": VERB10, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

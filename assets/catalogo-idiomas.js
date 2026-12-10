@@ -32,7 +32,7 @@ window.CATALOGO.push(
     ["DG17","Orações subordinadas e conectores",[],true],
     ["DG18","Orações relativas",[],true],
     ["DG19","Voz passiva",[],true],
-    ["DG20","Konjunktiv I e discurso indireto",[]],
+    ["DG20","Konjunktiv I e discurso indireto",[],true],
     ["DG21","Numerais, horas e datas",[]],
   ] },
   { id:"DL", area:"deuleit", letra:"DL", cor:"--mC", nome:"Leitura", desc:"Textos A1–B1, vocabulário de exatas, compostos e textos científicos.", temas:[

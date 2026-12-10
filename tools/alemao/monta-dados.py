@@ -872,8 +872,42 @@ passiva = {"linhas": {
     "Impersonal_passive_voice": _entre(pv_im, "== German ==", "== Venetian =="),
 }}
 
+# ================= DG20: Konjunktiv I e discurso indireto =================
+ki_is = pagina("Indirect_speech"); U_IS = WP + "Indirect_speech"
+try: _i0 = ki_is.index("== German =="); _i1 = ki_is.index("== See also ==")
+except ValueError: erros.append("DG20: seção German da página Indirect speech não achada"); _i0 = _i1 = 0
+ki_de = [re.sub(r"^.*\"i\":0\}\}\]\}'>", "", l) for l in ki_is[_i0 + 1:_i1] if l.strip()]
+for ch, lin, url, com, fim in [
+    ("kj_uso", ksj, U_KSJ, "The present subjunctive occurs in certain expressions", "reported) speech."),
+    ("kj_troca", ksj, U_KSJ, "Its use can frequently be replaced by the indicative mood.", None),
+    ("kj_neutro", ksj, U_KSJ, "For example, Er sagte, er sei Arzt", "is true or not."),
+    ("kj_k2", ksj, U_KSJ, "The past subjunctive can often be used to express the same sentiments", "Er sagte, er hätte keine Zeit."),
+    ("kj_fala", ksj, U_KSJ, "However, in speech, the past subjunctive is common without any implication of doubt by the speaker.", None),
+    ("kj_ind", ksj, U_KSJ, "Use of the indicative Er sagte, er ist Arzt", "is also common."),
+    ("kj_escrita", ksj, U_KSJ, "This is often changed in written reports to the forms using present subjunctive.", None),
+    ("kj_forma", ksj, U_KSJ, "The present subjunctive is regular for all verbs except the verb sein", "first and third person singular."),
+    ("kj_formal", ksj, U_KSJ, "While the use of present subjunctive for reported speech is formal", "is in decline."),
+    ("kj_tempos", ksj, U_KSJ, "It is possible to express the subjunctive in various tenses", "'he will be there')."),
+    ("kj_pret", ksj, U_KSJ, "For the preterite, which forms the Konjunktiv II with a somewhat different meaning", "Er sagte, er sei da gewesen."),
+    ("kj_subst", ksj, U_KSJ, "On occasion, it is also used as a replacement for the present subjunctive", "are indistinguishable."),
+    ("ki_dep", ki_de, U_IS, "German indirect speech consists formally of dependent clauses", "simply implied."),
+    ("ki_conj", ki_de, U_IS, "Questions take their question-word", "for the conjunction."),
+    ("ki_modo", ki_de, U_IS, "Also, German indirect speech must be put into subjunctive mood.", None),
+    ("ki_sem", ki_de, U_IS, "The conjunction \"dass\" can be left out.", "separated by a comma:"),
+    ("ki_longo", ki_de, U_IS, "In longer segments of indirect speech", "in direct speech."),
+    ("ki_ind", ki_de, U_IS, "Shorter statements of indirect speech may be presented in the indicative", "leave the \"dass\" out:"),
+    ("ki_reg", ki_de, U_IS, "The German subjunctive is mostly regular", "-e, -est, -e, -en, et, -en."),
+    ("ki_tempo", ki_de, U_IS, "If the direct speech is in the present, the present subjunctive is used.", "into the subjunctive."),
+    ("ki_igual", ki_de, U_IS, "If the present subjunctive is the same as the present indicative", "is used."),
+    ("ki_wurde", ki_de, U_IS, "If the imperfect subjunctive is the same as the preterite indicative", "(ich würde machen, etc.)."),
+    ("ki_k2", ki_de, U_IS, "The second subjunctive is often used even when the first subjunctive form of a verb is unambiguous.", "a large amount of doubt."),
+    ("ki_plus", ki_de, U_IS, "If the direct speech is in the pluperfect", "is accurate:"),
+]: nota(ch, lin, url, com, fim)
+konj1 = {"linhas": {"Subjunctive_mood": [l for l in ksj if l.strip() and not l.startswith("==")], "Indirect_speech": ki_de}}
+if len(ki_de) < 15: erros.append("DG20: seção German de Indirect speech com poucas linhas: %d" % len(ki_de))
+
 # ================= palavras (Wiktionary) =================
-CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction"]
+CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction", "Phrase"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
 def secao_de(t):
     i = t.find('id="German"')
@@ -1037,7 +1071,7 @@ for w_ in ("dessen", "deren", "denen"):
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "passiva": passiva, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "passiva": passiva, "konj1": konj1, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))
