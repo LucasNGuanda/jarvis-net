@@ -7814,6 +7814,46 @@
    "trecho": "Noun compounds are written together with no spacing (for example, the German word for \"spy satellite\" is \"Spionagesatellit\"). Plurals are normally formed by adding -e, -en, -er (or nothing) to the noun, and sometimes a vowel is also changed (the umlaut). Moreover, recent loanwords from French and English often keep the -s plural ending.",
    "url": "https://en.wikipedia.org/wiki/German_nouns"
   },
+  "cp_ilimitado": {
+   "valor": "As in other Germanic languages, German nouns can be compound in effectively unlimited numbers, as in Rinderkennzeichnungs- und Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz ('Cattle Marking and Beef Labelling Supervision Duties Delegation Law', the name of an actual law passed in Mecklenburg-Vorpommern in 1999), or Donaudampfschiffahrtsgesellschaft ('Danube Steamboat Shipping Company', 1829).",
+   "trecho": "As in other Germanic languages, German nouns can be compound in effectively unlimited numbers, as in Rinderkennzeichnungs- und Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz ('Cattle Marking and Beef Labelling Supervision Duties Delegation Law', the name of an actual law passed in Mecklenburg-Vorpommern in 1999), or Donaudampfschiffahrtsgesellschaft ('Danube Steamboat Shipping Company', 1829).",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_junto": {
+   "valor": "Unlike English compounds, German compound nouns are usually written together as a single word: 'spy satellite' is thus Spionagesatellit and 'mad cow disease' Rinderwahn.",
+   "trecho": "Unlike English compounds, German compound nouns are usually written together as a single word: 'spy satellite' is thus Spionagesatellit and 'mad cow disease' Rinderwahn. Compound nouns take the gender of the last component noun (the head). In special cases, German compounds are hyphenated, as in US-Botschaft (\"US embassy\") or 100-prozentig (\"100 percent\"). The English-speaking humorist and essayist Mark Twain noted, of the difficulty of reading German compounds as opposed to English compounds, which are more often hyphenated: \"these long things are hardly legitimate words, but are rather combi",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_genero": {
+   "valor": "Compound nouns take the gender of the last component noun (the head).",
+   "trecho": "Unlike English compounds, German compound nouns are usually written together as a single word: 'spy satellite' is thus Spionagesatellit and 'mad cow disease' Rinderwahn. Compound nouns take the gender of the last component noun (the head). In special cases, German compounds are hyphenated, as in US-Botschaft (\"US embassy\") or 100-prozentig (\"100 percent\"). The English-speaking humorist and essayist Mark Twain noted, of the difficulty of reading German compounds as opposed to English compounds, which are more often hyphenated: \"these long things are hardly legitimate words, but are rather combi",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_hifen": {
+   "valor": "In special cases, German compounds are hyphenated, as in US-Botschaft (\"US embassy\") or 100-prozentig (\"100 percent\").",
+   "trecho": "Unlike English compounds, German compound nouns are usually written together as a single word: 'spy satellite' is thus Spionagesatellit and 'mad cow disease' Rinderwahn. Compound nouns take the gender of the last component noun (the head). In special cases, German compounds are hyphenated, as in US-Botschaft (\"US embassy\") or 100-prozentig (\"100 percent\"). The English-speaking humorist and essayist Mark Twain noted, of the difficulty of reading German compounds as opposed to English compounds, which are more often hyphenated: \"these long things are hardly legitimate words, but are rather combi",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_fugen": {
+   "valor": "In addition, there is the grammatical feature of the Fugen-\"s\": certain compounds introduce an \"s\" between the noun stems, historically marking the genitive case of the first noun",
+   "trecho": "In addition, there is the grammatical feature of the Fugen-\"s\": certain compounds introduce an \"s\" between the noun stems, historically marking the genitive case of the first noun (cf. iḍāfah), but it occurs frequently after nouns which do not take an \"s\" in their genitive cases.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_fugen_regra": {
+   "valor": "In many instances, the compound is acceptable both with and without the \"s\", but there are many cases where the \"s\" is mandatory and this cannot be deduced from grammatical rules",
+   "trecho": "In many instances, the compound is acceptable both with and without the \"s\", but there are many cases where the \"s\" is mandatory and this cannot be deduced from grammatical rules, e.g. Hochzeitskleid = \"wedding dress\", Liebeslied = \"love song\", Abfahrtszeit = \"time of departure\", Arbeitsamt = \"employment agency\".",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_fugen_suf": {
+   "valor": "Occurrence of the Fugen-\"s\" seems to be correlated to certain suffixes (of the first stem); compounds with words in -tum, -ling, -ion, -tät, -heit, -keit, -schaft, -sicht, -ung and nominalized infinitives in -en mostly do take the \"s\", while feminine words not ending in -ion, -tät, -heit, -keit, -schaft, -sicht, -ung mostly do not, but there are exceptions.",
+   "trecho": "Occurrence of the Fugen-\"s\" seems to be correlated to certain suffixes (of the first stem); compounds with words in -tum, -ling, -ion, -tät, -heit, -keit, -schaft, -sicht, -ung and nominalized infinitives in -en mostly do take the \"s\", while feminine words not ending in -ion, -tät, -heit, -keit, -schaft, -sicht, -ung mostly do not, but there are exceptions. Use of the \"s\" is mostly optional in compounds in which the second element is a participle.",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
+  "cp_elipse": {
+   "valor": "To reduce length or to highlight distinctions, a first or final part of a compound is sometimes mentioned only once but applies to more than one compound noun.",
+   "trecho": "To reduce length or to highlight distinctions, a first or final part of a compound is sometimes mentioned only once but applies to more than one compound noun. For example:",
+   "url": "https://en.wikipedia.org/wiki/German_nouns"
+  },
   "pl_formas": {
    "valor": "Plurals are normally formed by adding -e, -en, -er (or nothing) to the noun, and sometimes a vowel is also changed (the umlaut).",
    "trecho": "Noun compounds are written together with no spacing (for example, the German word for \"spy satellite\" is \"Spionagesatellit\"). Plurals are normally formed by adding -e, -en, -er (or nothing) to the noun, and sometimes a vowel is also changed (the umlaut). Moreover, recent loanwords from French and English often keep the -s plural ending.",
@@ -10120,6 +10160,61 @@
     }
    ]
   },
+  "Anziehungskraft": {
+   "url": "https://en.wiktionary.org/wiki/Anziehungskraft",
+   "fonte": "Wiktionary (en): Anziehungskraft",
+   "pronuncia": [],
+   "etimologia": [
+    "Anziehung 'attraction' from anziehen 'to attract' (from an- 'to(ward)' + ziehen 'to pull') + Kraft 'force, strength'"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Anziehungskraft f (genitive Anziehungskraft, plural Anziehungskräfte)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Anziehungskraft"
+     ],
+     "plural": [
+      "Anziehungskräfte"
+     ],
+     "defs": [
+      "attractive force, such as gravitational force or magnetic force",
+      "(figurative) charm; attractiveness; allure"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Anziehungskraft",
+       "pl": "Anziehungskräfte",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Anziehungskraft",
+       "pl": "Anziehungskräfte",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Anziehungskraft",
+       "pl": "Anziehungskräften",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Anziehungskraft",
+       "pl": "Anziehungskräfte",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Apfel": {
    "url": "https://en.wiktionary.org/wiki/Apfel",
    "fonte": "Wiktionary (en): Apfel",
@@ -10638,6 +10733,132 @@
     }
    ]
   },
+  "Arbeitsplatz": {
+   "url": "https://en.wiktionary.org/wiki/Arbeitsplatz",
+   "fonte": "Wiktionary (en): Arbeitsplatz",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔaʁbaɪ̯tsˌplats/"
+     ],
+     "trecho": "IPA(key): /ˈʔaʁbaɪ̯tsˌplats/"
+    }
+   ],
+   "etimologia": [
+    "From Arbeit (“work”) +‎ -s- +‎ Platz (“place”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Arbeitsplatz m (strong, genitive Arbeitsplatzes, plural Arbeitsplätze)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Arbeitsplatzes"
+     ],
+     "plural": [
+      "Arbeitsplätze"
+     ],
+     "defs": [
+      "workplace",
+      "place of employment",
+      "employment, job, position"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Arbeitsplatz",
+       "pl": "Arbeitsplätze",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Arbeitsplatzes",
+       "pl": "Arbeitsplätze",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Arbeitsplatz, Arbeitsplatze1",
+       "pl": "Arbeitsplätzen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Arbeitsplatz",
+       "pl": "Arbeitsplätze",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Arbeitszeit": {
+   "url": "https://en.wiktionary.org/wiki/Arbeitszeit",
+   "fonte": "Wiktionary (en): Arbeitszeit",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʁbaɪ̯t͡sˌt͡saɪ̯t/"
+     ],
+     "trecho": "IPA(key): /ˈaʁbaɪ̯t͡sˌt͡saɪ̯t/"
+    }
+   ],
+   "etimologia": [
+    "From Arbeit (“work”) +‎ -s- +‎ Zeit (“time”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Arbeitszeit f (genitive Arbeitszeit, plural Arbeitszeiten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Arbeitszeit"
+     ],
+     "plural": [
+      "Arbeitszeiten"
+     ],
+     "defs": [
+      "working hours (the time of duty at a workplace, the time spend working)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Arbeitszeit",
+       "pl": "Arbeitszeiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Arbeitszeit",
+       "pl": "Arbeitszeiten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Arbeitszeit",
+       "pl": "Arbeitszeiten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Arbeitszeit",
+       "pl": "Arbeitszeiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Art": {
    "url": "https://en.wiktionary.org/wiki/Art",
    "fonte": "Wiktionary (en): Art",
@@ -10706,6 +10927,71 @@
        "sg": "Art",
        "pl": "Arten",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Artikel": {
+   "url": "https://en.wiktionary.org/wiki/Artikel",
+   "fonte": "Wiktionary (en): Artikel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/a(ʁ)ˈtɪkəl/",
+      "/a(ʁ)ˈtiːkəl/"
+     ],
+     "trecho": "IPA(key): /a(ʁ)ˈtɪkəl/, /a(ʁ)ˈtiːkəl/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German artikel, from Latin articulus."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Artikel m (strong, genitive Artikels, plural Artikel)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Artikels"
+     ],
+     "plural": [
+      "Artikel"
+     ],
+     "defs": [
+      "(media) article",
+      "(economics) article, item, ware",
+      "(law) article, paragraph, clause",
+      "(grammar) article"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Artikel",
+       "pl": "Artikel",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Artikels",
+       "pl": "Artikel",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Artikel",
+       "pl": "Artikeln",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Artikel",
+       "pl": "Artikel",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -10898,6 +11184,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Atomkern": {
+   "url": "https://en.wiktionary.org/wiki/Atomkern",
+   "fonte": "Wiktionary (en): Atomkern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aˈtoːmˌkɛʁn/"
+     ],
+     "trecho": "IPA(key): /aˈtoːmˌkɛʁn/"
+    }
+   ],
+   "etimologia": [
+    "Atom +‎ Kern"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Atomkern m (strong, genitive Atomkernes or Atomkerns, plural Atomkerne)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Atomkernes",
+      "Atomkerns"
+     ],
+     "plural": [
+      "Atomkerne"
+     ],
+     "defs": [
+      "(physics) nucleus (the massive, positively charged core of an atom)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Atomkern",
+       "pl": "Atomkerne",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Atomkernes, Atomkerns",
+       "pl": "Atomkerne",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Atomkern, Atomkerne1",
+       "pl": "Atomkernen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Atomkern",
+       "pl": "Atomkerne",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -11161,6 +11511,103 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Augenblick": {
+   "url": "https://en.wiktionary.org/wiki/Augenblick",
+   "fonte": "Wiktionary (en): Augenblick",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʊɡənblɪk/",
+      "/aʊɡənˈblɪk/"
+     ],
+     "trecho": "IPA(key): /ˈaʊɡənblɪk/, /aʊɡənˈblɪk/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ougenblic (12th c. as “glance, look”, ca. 1300 in temporal use). By surface analysis, Auge (“eye”) +‎ -n- +‎ Blick (“glance”). Compare Yiddish אויגנבליק (oygnblik), Luxembourgish Abléck, Dutch ogenblik, Middle Low German ôgenblick (whence Danish øjeblik etc.). Semantically cf"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Augenblick m (strong, genitive Augenblicks or Augenblickes, plural Augenblicke, diminutive Augenblickchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Augenblicks",
+      "Augenblickes"
+     ],
+     "plural": [
+      "Augenblicke"
+     ],
+     "defs": [
+      "moment, instant, blink of an eye (very short period of time)"
+     ],
+     "exemplos": [
+      [
+       "einen Augenblick bitte",
+       "one moment please"
+      ],
+      [
+       "im selben / gegenwärtigen / entscheidenden / allerletzten Augenblick",
+       "in the same / present / crucial / very last moment"
+      ],
+      [
+       "Kann ich es mir nicht erst einen Augenblick überlegen?",
+       "Can I not think about it for a moment first?"
+      ],
+      [
+       "Im Augenblick stehen keine freien Termine zur Verfügung.",
+       "There are no available appointments at the moment."
+      ],
+      [
+       "In diesem Augenblick entdeckt er, dass ihm ein Fehler unterlaufen ist.",
+       "At that instant, he realises he has made a mistake."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Augenblick",
+       "pl": "Augenblicke",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Augenblicks, Augenblickes",
+       "pl": "Augenblicke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Augenblick, Augenblicke1",
+       "pl": "Augenblicken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Augenblick",
+       "pl": "Augenblicke",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "Augenblick!",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "one second!, one moment!"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -11920,6 +12367,69 @@
     }
    ]
   },
+  "Beben": {
+   "url": "https://en.wiktionary.org/wiki/Beben",
+   "fonte": "Wiktionary (en): Beben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbeːbən/",
+      "[ˈbeːbən]",
+      "[ˈbeːbm̩]"
+     ],
+     "trecho": "IPA(key): /ˈbeːbən/, [ˈbeːbən], [ˈbeːbm̩]"
+    }
+   ],
+   "etimologia": [
+    "From beben."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Beben n (strong, genitive Bebens, plural Beben)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Bebens"
+     ],
+     "plural": [
+      "Beben"
+     ],
+     "defs": [
+      "a quake, shaking or trembling"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Beben",
+       "pl": "Beben",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bebens",
+       "pl": "Beben",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Beben",
+       "pl": "Beben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Beben",
+       "pl": "Beben",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Bedeutung": {
    "url": "https://en.wiktionary.org/wiki/Bedeutung",
    "fonte": "Wiktionary (en): Bedeutung",
@@ -11974,6 +12484,69 @@
       "accusative": {
        "sg": "Bedeutung",
        "pl": "Bedeutungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Begrenzung": {
+   "url": "https://en.wiktionary.org/wiki/Begrenzung",
+   "fonte": "Wiktionary (en): Begrenzung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈɡʁɛnt͡sʊŋ/"
+     ],
+     "trecho": "IPA(key): /bəˈɡʁɛnt͡sʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "begrenzen (“to limit”) +‎ -ung"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Begrenzung f (genitive Begrenzung, plural Begrenzungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Begrenzung"
+     ],
+     "plural": [
+      "Begrenzungen"
+     ],
+     "defs": [
+      "margin, boundary, limit, border",
+      "demarcation",
+      "confinement"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Begrenzung",
+       "pl": "Begrenzungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Begrenzung",
+       "pl": "Begrenzungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Begrenzung",
+       "pl": "Begrenzungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Begrenzung",
+       "pl": "Begrenzungen",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -12315,6 +12888,69 @@
       "Berg (a municipality of Troms, Norway)"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Beschleuniger": {
+   "url": "https://en.wiktionary.org/wiki/Beschleuniger",
+   "fonte": "Wiktionary (en): Beschleuniger",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈʃlɔɪ̯nɪɡɐ/"
+     ],
+     "trecho": "IPA(key): /bəˈʃlɔɪ̯nɪɡɐ/"
+    }
+   ],
+   "etimologia": [
+    "From beschleunigen +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Beschleuniger m (strong, genitive Beschleunigers, plural Beschleuniger, feminine Beschleunigerin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Beschleunigers"
+     ],
+     "plural": [
+      "Beschleuniger"
+     ],
+     "defs": [
+      "agent noun of beschleunigen",
+      "catalyst, activator, accelerant",
+      "accelerator"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Beschleuniger",
+       "pl": "Beschleuniger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Beschleunigers",
+       "pl": "Beschleuniger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Beschleuniger",
+       "pl": "Beschleunigern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Beschleuniger",
+       "pl": "Beschleuniger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -13179,6 +13815,60 @@
     }
    ]
   },
+  "Blei": {
+   "url": "https://en.wiktionary.org/wiki/Blei",
+   "fonte": "Wiktionary (en): Blei",
+   "pronuncia": [
+    {
+     "valores": [
+      "/blaɪ̯/"
+     ],
+     "trecho": "IPA(key): /blaɪ̯/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German blī, from Old High German blīo, from Proto-West Germanic *blīwī."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Blei n (strong, genitive Bleies or Bleis, no plural)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Bleies",
+      "Bleis"
+     ],
+     "plural": [],
+     "defs": [
+      "lead (chemical element - Pb, atomic number 82)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Blei",
+       "art_sg": "das"
+      },
+      "genitive": {
+       "sg": "Bleies, Bleis",
+       "art_sg": "des"
+      },
+      "dative": {
+       "sg": "Blei, Bleie1",
+       "art_sg": "dem"
+      },
+      "accusative": {
+       "sg": "Blei",
+       "art_sg": "das"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Bleistift": {
    "url": "https://en.wiktionary.org/wiki/Bleistift",
    "fonte": "Wiktionary (en): Bleistift",
@@ -13325,6 +14015,132 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Blut": {
+   "url": "https://en.wiktionary.org/wiki/Blut",
+   "fonte": "Wiktionary (en): Blut",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bluːt/"
+     ],
+     "trecho": "IPA(key): /bluːt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bluot, from Old High German bluot, from Proto-West Germanic *blōd, from Proto-Germanic *blōþą, of uncertain origin."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Blut n (strong, genitive Blutes or Bluts, plural Blute)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Blutes",
+      "Bluts"
+     ],
+     "plural": [
+      "Blute"
+     ],
+     "defs": [
+      "blood"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Blut",
+       "pl": "Blute",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Blutes, Bluts",
+       "pl": "Blute",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Blut, Blute1",
+       "pl": "Bluten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Blut",
+       "pl": "Blute",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Blutdruck": {
+   "url": "https://en.wiktionary.org/wiki/Blutdruck",
+   "fonte": "Wiktionary (en): Blutdruck",
+   "pronuncia": [],
+   "etimologia": [
+    "From Blut (“blood”) +‎ Druck (“pressure”). Compare Dutch bloeddruk, Swedish blodtryck, Danish blodtryk."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Blutdruck m (strong, genitive Blutdruckes or Blutdrucks, plural Blutdrucke)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Blutdruckes",
+      "Blutdrucks"
+     ],
+     "plural": [
+      "Blutdrucke"
+     ],
+     "defs": [
+      "(medicine, physiology) blood pressure"
+     ],
+     "exemplos": [
+      [
+       "den Blutdruck regeln.",
+       "to regulate blood pressure."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Blutdruck",
+       "pl": "Blutdrucke",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Blutdruckes, Blutdrucks",
+       "pl": "Blutdrucke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Blutdruck, Blutdrucke1",
+       "pl": "Blutdrucken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Blutdruck",
+       "pl": "Blutdrucke",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -14587,6 +15403,179 @@
      },
      "decl_notas": {
       "1": "Less common."
+     }
+    }
+   ]
+  },
+  "Bund": {
+   "url": "https://en.wiktionary.org/wiki/Bund",
+   "fonte": "Wiktionary (en): Bund",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bʊnt/"
+     ],
+     "trecho": "IPA(key): /bʊnt/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German bunt, ultimately equivalent to a deverbal of binden (“bind”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Bund m (strong, genitive Bundes or Bunds, plural Bünde)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Bundes",
+      "Bunds"
+     ],
+     "plural": [
+      "Bünde"
+     ],
+     "defs": [
+      "(politics) alliance, federation, league",
+      "(biblical) covenant",
+      "(music) fret (of a guitar)",
+      "waistband"
+     ],
+     "exemplos": [
+      [
+       "Gitarrenbund",
+       "guitar fret"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Bund",
+       "pl": "Bünde",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bundes, Bunds",
+       "pl": "Bünde",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bund, Bunde1",
+       "pl": "Bünden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bund",
+       "pl": "Bünde",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Bund (Germany, Switzerland) n or (Austria) m (strong, genitive Bundes or Bunds, plural Bunde)",
+     "generos": [],
+     "genitivo": [
+      "Bundes",
+      "Bunds"
+     ],
+     "plural": [
+      "Bunde"
+     ],
+     "defs": [
+      "bunch"
+     ],
+     "exemplos": [
+      [
+       "ein Bund Rosen",
+       "a bunch of roses"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Bund",
+       "pl": "Bunde",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bundes, Bunds",
+       "pl": "Bunde",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bund, Bunde1",
+       "pl": "Bunden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bund",
+       "pl": "Bunde",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Bund m (strong, genitive Bundes or Bunds, no plural)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Bundes",
+      "Bunds"
+     ],
+     "plural": [],
+     "defs": [
+      "(politics) the federal government of a federated nation (specifically of Germany, Austria or Switzerland; especially in contrast to the governments of the constituting states/cantons)",
+      "(informal, Germany) ellipsis of Bundeswehr (“German army”)"
+     ],
+     "exemplos": [
+      [
+       "Bund und Länder",
+       "federal and state governments"
+      ],
+      [
+       "Die Aufgaben des Bundes",
+       "The tasks of the [German/Austrian/Swiss] federal government"
+      ],
+      [
+       "Ich geh’ zum Bund.",
+       "I will join the German army."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Bund",
+       "art_sg": "der"
+      },
+      "genitive": {
+       "sg": "Bundes, Bunds",
+       "art_sg": "des"
+      },
+      "dative": {
+       "sg": "Bund, Bunde1",
+       "art_sg": "dem"
+      },
+      "accusative": {
+       "sg": "Bund",
+       "art_sg": "den"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -16394,6 +17383,86 @@
     }
    ]
   },
+  "Dreh": {
+   "url": "https://en.wiktionary.org/wiki/Dreh",
+   "fonte": "Wiktionary (en): Dreh",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dʁeː/"
+     ],
+     "trecho": "IPA(key): /dʁeː/"
+    }
+   ],
+   "etimologia": [
+    "Deverbal from drehen, after Low German Dreih m (compare Dutch draai). Chiefly since the 19th century, earlier attestations are isolated. Widely displaced older Drehe f. The sense “trick” is from Rotwelsch (thieves’ cant)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Dreh m (strong, genitive Drehs or Drehes, plural Drehs or Drehe)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Drehs",
+      "Drehes"
+     ],
+     "plural": [
+      "Drehs",
+      "Drehe"
+     ],
+     "defs": [
+      "nomen vicis of drehen: a turn, spin, twist, a single rotation",
+      "(film) shooting, filming",
+      "(informal) knack, trick"
+     ],
+     "exemplos": [
+      [
+       "Sei vorsichtig – mit einem falschen Dreh kannst du hier alles verstellen.",
+       "Be careful – with one bad turn [of a knob] you can mess up all the settings."
+      ],
+      [
+       "Dem Schauspieler wurde gekündigt, weil er ständig zu spät zum Dreh kam.",
+       "The actor was fired because he was constantly late for shooting."
+      ],
+      [
+       "Ich glaube, du hast jetzt den Dreh raus.",
+       "I think you know the trick now / got the hang of it now."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Dreh",
+       "pl": "Drehs, Drehe",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Drehs, Drehes",
+       "pl": "Drehs, Drehe",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Dreh, Drehe1",
+       "pl": "Drehs, Drehen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Dreh",
+       "pl": "Drehs, Drehe",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Drehimpuls": {
    "url": "https://en.wiktionary.org/wiki/Drehimpuls",
    "fonte": "Wiktionary (en): Drehimpuls",
@@ -16844,6 +17913,72 @@
     }
    ]
   },
+  "Durchschnitt": {
+   "url": "https://en.wiktionary.org/wiki/Durchschnitt",
+   "fonte": "Wiktionary (en): Durchschnitt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdʊɐ̯çʃnɪt/",
+      "/ˈdʊɪ̯çʃnɪt/"
+     ],
+     "trecho": "IPA(key): /ˈdʊɐ̯çʃnɪt/, /ˈdʊɪ̯çʃnɪt/"
+    }
+   ],
+   "etimologia": [
+    "Deverbal from durchschneiden, equivalent to durch- +‎ Schnitt."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Durchschnitt m (strong, genitive Durchschnittes or Durchschnitts, plural Durchschnitte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Durchschnittes",
+      "Durchschnitts"
+     ],
+     "plural": [
+      "Durchschnitte"
+     ],
+     "defs": [
+      "(statistics) average",
+      "(set theory) intersection"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Durchschnitt",
+       "pl": "Durchschnitte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Durchschnittes, Durchschnitts",
+       "pl": "Durchschnitte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Durchschnitt, Durchschnitte1",
+       "pl": "Durchschnitten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Durchschnitt",
+       "pl": "Durchschnitte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Durst": {
    "url": "https://en.wiktionary.org/wiki/Durst",
    "fonte": "Wiktionary (en): Durst",
@@ -16968,6 +18103,165 @@
       "accusative": {
        "sg": "Ebene",
        "pl": "Ebenen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Eck": {
+   "url": "https://en.wiktionary.org/wiki/Eck",
+   "fonte": "Wiktionary (en): Eck",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛk/"
+     ],
+     "trecho": "IPA(key): /ɛk/"
+    }
+   ],
+   "etimologia": [
+    "Variant of Ecke."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Eck n (strong or mixed, genitive Eckes or Ecks, plural (southern Germany) Ecke or (Austria) Ecken)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Eckes",
+      "Ecks"
+     ],
+     "plural": [
+      "Ecke"
+     ],
+     "defs": [
+      "(Southern Germany, Austria) synonym of Ecke f (“corner”)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Eck",
+       "pl": "Ecke2, Ecken3",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Eckes, Ecks",
+       "pl": "Ecke2, Ecken3",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Eck, Ecke1",
+       "pl": "Ecken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Eck",
+       "pl": "Ecke2, Ecken3",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes.",
+      "2": "Southern Germany.",
+      "3": "Austria."
+     }
+    }
+   ]
+  },
+  "Ecke": {
+   "url": "https://en.wiktionary.org/wiki/Ecke",
+   "fonte": "Wiktionary (en): Ecke",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɛkə/"
+     ],
+     "trecho": "IPA(key): /ˈɛkə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ecke, from Old High German egga, from Proto-West Germanic *aggju, from Proto-Germanic *agjō. Compare English edge."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Ecke f (genitive Ecke, plural Ecken, diminutive Eckchen n or Ecklein n or Eckerl n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Ecke"
+     ],
+     "plural": [
+      "Ecken"
+     ],
+     "defs": [
+      "corner, edge",
+      "a roughly triangular or quadrangular piece of something",
+      "(short for Hausecke, Straßenecke) corner of a house / of two streets",
+      "(chiefly colloquial) region, area, neighbourhood",
+      "(colloquial) bit, tad",
+      "(graph theory) vertex, node",
+      "(ball games, short for Eckball or Eckstoß) corner, corner kick",
+      "(ball games, short for Torecke) one of the two areas of a goal near where the post and goalline meet; bottom or lower corner"
+     ],
+     "exemplos": [
+      [
+       "Ich habe mich an der Ecke vom Tisch gestoßen.",
+       "I bumped into the corner of the table."
+      ],
+      [
+       "Der Tisch steht in der Ecke.",
+       "The table stands in the corner."
+      ],
+      [
+       "Gib mir mal eine kleine Ecke von dem Kuchen.",
+       "Give me a small piece of the cake, please."
+      ],
+      [
+       "Hier ist ein nettes Lokal gleich an der Ecke.",
+       "There’s a nice restaurant right here on the corner."
+      ],
+      [
+       "Ihr wohnt ja hier in ’ner ganz netten Ecke.",
+       "You guys live in a nice area around here."
+      ],
+      [
+       "Es gibt Metal und Death-Metal, das ist dann nochmal ’ne Ecke härter.",
+       "There’s metal and there’s death metal, which is a tad harder still."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Ecke",
+       "pl": "Ecken",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ecke",
+       "pl": "Ecken",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ecke",
+       "pl": "Ecken",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ecke",
+       "pl": "Ecken",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -17113,6 +18407,60 @@
     }
    ]
   },
+  "Eigentumswohnung": {
+   "url": "https://en.wiktionary.org/wiki/Eigentumswohnung",
+   "fonte": "Wiktionary (en): Eigentumswohnung",
+   "pronuncia": [],
+   "etimologia": [
+    "Eigentum (“property”) +‎ Wohnung (“apartment”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Eigentumswohnung f (genitive Eigentumswohnung, plural Eigentumswohnungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Eigentumswohnung"
+     ],
+     "plural": [
+      "Eigentumswohnungen"
+     ],
+     "defs": [
+      "condominium, freehold flat (UK)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Eigentumswohnung",
+       "pl": "Eigentumswohnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Eigentumswohnung",
+       "pl": "Eigentumswohnungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Eigentumswohnung",
+       "pl": "Eigentumswohnungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Eigentumswohnung",
+       "pl": "Eigentumswohnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Einheit": {
    "url": "https://en.wiktionary.org/wiki/Einheit",
    "fonte": "Wiktionary (en): Einheit",
@@ -17178,6 +18526,40 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Einheitskreis": {
+   "url": "https://en.wiktionary.org/wiki/Einheitskreis",
+   "fonte": "Wiktionary (en): Einheitskreis",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaɪ̯n.haɪ̯tsˌkraɪ̯s/"
+     ],
+     "trecho": "IPA(key): /ˈaɪ̯n.haɪ̯tsˌkraɪ̯s/"
+    }
+   ],
+   "etimologia": [
+    "From Einheit +‎ -s- +‎ Kreis."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Einheitskreis m (strong, genitive Einheitskreises, plural Einheitskreise)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Einheitskreises"
+     ],
+     "plural": [
+      "Einheitskreise"
+     ],
+     "defs": [
+      "(trigonometry) unit circle"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -17761,6 +19143,68 @@
        "sg": "Entscheidung",
        "pl": "Entscheidungen",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Erdbeben": {
+   "url": "https://en.wiktionary.org/wiki/Erdbeben",
+   "fonte": "Wiktionary (en): Erdbeben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈeːɐ̯tˌbeːbn̩/"
+     ],
+     "trecho": "IPA(key): /ˈeːɐ̯tˌbeːbn̩/"
+    }
+   ],
+   "etimologia": [
+    "From Erde (“earth”) +‎ Beben (“quake”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Erdbeben n (strong, genitive Erdbebens, plural Erdbeben)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Erdbebens"
+     ],
+     "plural": [
+      "Erdbeben"
+     ],
+     "defs": [
+      "earthquake",
+      "shudder"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Erdbeben",
+       "pl": "Erdbeben",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Erdbebens",
+       "pl": "Erdbeben",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Erdbeben",
+       "pl": "Erdbeben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Erdbeben",
+       "pl": "Erdbeben",
+       "art_sg": "das",
        "art_pl": "die"
       }
      },
@@ -18700,6 +20144,147 @@
     }
    ]
   },
+  "Feier": {
+   "url": "https://en.wiktionary.org/wiki/Feier",
+   "fonte": "Wiktionary (en): Feier",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfa̯ɪɐ/"
+     ],
+     "trecho": "IPA(key): /ˈfa̯ɪɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vîre, from Old High German fîra, from Latin fēriae."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Feier f (genitive Feier, plural Feiern)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Feier"
+     ],
+     "plural": [
+      "Feiern"
+     ],
+     "defs": [
+      "celebration",
+      "party",
+      "ceremony",
+      "service",
+      "observance"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Feier",
+       "pl": "Feiern",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Feier",
+       "pl": "Feiern",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Feier",
+       "pl": "Feiern",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Feier",
+       "pl": "Feiern",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Feiertag": {
+   "url": "https://en.wiktionary.org/wiki/Feiertag",
+   "fonte": "Wiktionary (en): Feiertag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfaɪɐ̯taːk/"
+     ],
+     "trecho": "IPA(key): /ˈfaɪɐ̯taːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈfaɪɐ̯tax/"
+     ],
+     "trecho": "IPA(key): /ˈfaɪɐ̯tax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈfaɪɐ̯taːx/"
+     ],
+     "trecho": "IPA(key): /ˈfaɪɐ̯taːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "Compound of Feier +‎ Tag."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Feiertag m (strong, genitive Feiertages or Feiertags, plural Feiertage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Feiertages",
+      "Feiertags"
+     ],
+     "plural": [
+      "Feiertage"
+     ],
+     "defs": [
+      "holiday (a day on which a festival, etc., is traditionally observed)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Feiertag",
+       "pl": "Feiertage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Feiertages, Feiertags",
+       "pl": "Feiertage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Feiertag, Feiertage1",
+       "pl": "Feiertagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Feiertag",
+       "pl": "Feiertage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Feld": {
    "url": "https://en.wiktionary.org/wiki/Feld",
    "fonte": "Wiktionary (en): Feld",
@@ -19167,6 +20752,88 @@
      },
      "decl_notas": {
       "1": "With an article."
+     }
+    }
+   ]
+  },
+  "Flug": {
+   "url": "https://en.wiktionary.org/wiki/Flug",
+   "fonte": "Wiktionary (en): Flug",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fluːk/"
+     ],
+     "trecho": "IPA(key): /fluːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/flux/"
+     ],
+     "trecho": "IPA(key): /flux/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/fluːx/"
+     ],
+     "trecho": "IPA(key): /fluːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vluc, from Old High German flug, from Proto-Germanic *flugiz."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Flug m (strong, genitive Fluges or Flugs, plural Flüge)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Fluges",
+      "Flugs"
+     ],
+     "plural": [
+      "Flüge"
+     ],
+     "defs": [
+      "flight (in the air)",
+      "airfare"
+     ],
+     "exemplos": [
+      [
+       "Der Flug verlief sehr ruhig.",
+       "The flight went very smoothly."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Flug",
+       "pl": "Flüge",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Fluges, Flugs",
+       "pl": "Flüge",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Flug, Fluge1",
+       "pl": "Flügen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Flug",
+       "pl": "Flüge",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -20672,6 +22339,118 @@
     }
    ]
   },
+  "Fuge": {
+   "url": "https://en.wiktionary.org/wiki/Fuge",
+   "fonte": "Wiktionary (en): Fuge",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈfuːɡə]"
+     ],
+     "trecho": "IPA(key): [ˈfuːɡə]"
+    }
+   ],
+   "etimologia": [
+    "From Old High German fuoga, from Proto-West Germanic *fōgu (“joint”). Related to the verb fügen.",
+    "From Italian fuga, itself borrowed from Latin fuga.[1]"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Fuge f (genitive Fuge, plural Fugen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Fuge"
+     ],
+     "plural": [
+      "Fugen"
+     ],
+     "defs": [
+      "joint (of bricks/tiles)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Fuge f (genitive Fuge, plural Fugen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Fuge"
+     ],
+     "plural": [
+      "Fugen"
+     ],
+     "defs": [
+      "(music) fugue",
+      "^ Die Fuge, theorie-musik.de"
+     ],
+     "exemplos": [
+      [
+       "Die Kunst der Fuge",
+       "The Art of Fugue (musical work by Johann Sebastian Bach)"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Fuge",
+       "pl": "Fugen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Fugenelement": {
    "url": "https://en.wiktionary.org/wiki/Fugenelement",
    "fonte": "Wiktionary (en): Fugenelement",
@@ -21468,6 +23247,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Geburtstag": {
+   "url": "https://en.wiktionary.org/wiki/Geburtstag",
+   "fonte": "Wiktionary (en): Geburtstag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈbuːɐ̯t͡sˌtaːk/"
+     ],
+     "trecho": "IPA(key): /ɡəˈbuːɐ̯t͡sˌtaːk/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German geburttac, from Old High German giburtitag, from Proto-West Germanic *gaburdidag; equivalent to Geburt (“birth”) +‎ -s- +‎ Tag (“day”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Geburtstag m (strong, genitive Geburtstages or Geburtstags, plural Geburtstage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Geburtstages",
+      "Geburtstags"
+     ],
+     "plural": [
+      "Geburtstage"
+     ],
+     "defs": [
+      "birthday"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Geburtstag",
+       "pl": "Geburtstage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Geburtstages, Geburtstags",
+       "pl": "Geburtstage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Geburtstag, Geburtstage1",
+       "pl": "Geburtstagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Geburtstag",
+       "pl": "Geburtstage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -22722,6 +24565,72 @@
     }
    ]
   },
+  "Geschwindigkeitsbegrenzung": {
+   "url": "https://en.wiktionary.org/wiki/Geschwindigkeitsbegrenzung",
+   "fonte": "Wiktionary (en): Geschwindigkeitsbegrenzung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈʃvɪndɪçˌkaɪ̯tsbəˌɡrɛntsʊŋ/"
+     ],
+     "trecho": "IPA(key): /ɡəˈʃvɪndɪçˌkaɪ̯tsbəˌɡrɛntsʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "From Geschwindigkeit (“speed, pace, velocity”) +‎ -s- +‎ Begrenzung (“limit, demarcation”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Geschwindigkeitsbegrenzung f (genitive Geschwindigkeitsbegrenzung, plural Geschwindigkeitsbegrenzungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Geschwindigkeitsbegrenzung"
+     ],
+     "plural": [
+      "Geschwindigkeitsbegrenzungen"
+     ],
+     "defs": [
+      "speed limit"
+     ],
+     "exemplos": [
+      [
+       "Auf deutschen Autobahnen gibt es keine allgemeine Geschwindigkeitsbegrenzung.",
+       "On German motorways, there is no general speed limit."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Geschwindigkeitsbegrenzung",
+       "pl": "Geschwindigkeitsbegrenzungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Geschwindigkeitsbegrenzung",
+       "pl": "Geschwindigkeitsbegrenzungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Geschwindigkeitsbegrenzung",
+       "pl": "Geschwindigkeitsbegrenzungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Geschwindigkeitsbegrenzung",
+       "pl": "Geschwindigkeitsbegrenzungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Gesetz": {
    "url": "https://en.wiktionary.org/wiki/Gesetz",
    "fonte": "Wiktionary (en): Gesetz",
@@ -22937,6 +24846,51 @@
       "bless you; gesundheit (response to someone’s sneezing)"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Gesundheitswesen": {
+   "url": "https://en.wiktionary.org/wiki/Gesundheitswesen",
+   "fonte": "Wiktionary (en): Gesundheitswesen",
+   "pronuncia": [],
+   "etimologia": [
+    "Gesundheit +‎ -wesen"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Gesundheitswesen n (strong, genitive Gesundheitswesens, no plural)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Gesundheitswesens"
+     ],
+     "plural": [],
+     "defs": [
+      "healthcare, healthcare sector, health system",
+      "health service"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Gesundheitswesen",
+       "art_sg": "das"
+      },
+      "genitive": {
+       "sg": "Gesundheitswesens",
+       "art_sg": "des"
+      },
+      "dative": {
+       "sg": "Gesundheitswesen",
+       "art_sg": "dem"
+      },
+      "accusative": {
+       "sg": "Gesundheitswesen",
+       "art_sg": "das"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -23860,6 +25814,76 @@
     }
    ]
   },
+  "Grad": {
+   "url": "https://en.wiktionary.org/wiki/Grad",
+   "fonte": "Wiktionary (en): Grad",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡʁaːt/"
+     ],
+     "trecho": "IPA(key): /ɡʁaːt/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from French grade (“a grade, degree”), from Latin gradus (“a step”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Grad m (strong, genitive Grades or Grads, plural Grade or Grad)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Grades",
+      "Grads"
+     ],
+     "plural": [
+      "Grade",
+      "Grad"
+     ],
+     "defs": [
+      "degree"
+     ],
+     "exemplos": [
+      [
+       "0 Grad Celsius (0°C) sind 273,15 Kelvin.",
+       "Zero degrees Celsius (0°C) are 273.15 Kelvin."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Grad",
+       "pl": "Grade, Grad",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Grades, Grads",
+       "pl": "Grade, Grad",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Grad, Grade1",
+       "pl": "Graden, Grad",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Grad",
+       "pl": "Grade, Grad",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Graph": {
    "url": "https://en.wiktionary.org/wiki/Graph",
    "fonte": "Wiktionary (en): Graph",
@@ -23958,6 +25982,91 @@
        "sg": "Graph",
        "pl": "Graphe",
        "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Grenze": {
+   "url": "https://en.wiktionary.org/wiki/Grenze",
+   "fonte": "Wiktionary (en): Grenze",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡrɛn.t͡sə/"
+     ],
+     "trecho": "IPA(key): /ˈɡrɛn.t͡sə/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German grenize, borrowed from Old Polish granica, from Proto-Slavic *granica, from *granь / *grana (“branch; border”) + *-ica. By surface analysis, grań + -ica. The word spread westward in the 15th century and was reinforced by Luther’s Bible. Doublet of Granne."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Grenze f (genitive Grenze, plural Grenzen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Grenze"
+     ],
+     "plural": [
+      "Grenzen"
+     ],
+     "defs": [
+      "border",
+      "limit",
+      "frontier",
+      "boundary"
+     ],
+     "exemplos": [
+      [
+       "Die Grenze überqueren.",
+       "to cross the border."
+      ],
+      [
+       "Die Grenze überschreiten.",
+       "to exceed the limit."
+      ],
+      [
+       "Die Grenzen des Wissens.",
+       "The frontiers of knowledge."
+      ],
+      [
+       "Grenzen übertreten.",
+       "to overstep the bounds; to cross the line."
+      ],
+      [
+       "Die Grenzen erkunden.",
+       "to explore the boundaries."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Grenze",
+       "pl": "Grenzen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Grenze",
+       "pl": "Grenzen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Grenze",
+       "pl": "Grenzen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Grenze",
+       "pl": "Grenzen",
+       "art_sg": "die",
        "art_pl": "die"
       }
      },
@@ -24940,6 +27049,162 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Hausnummer": {
+   "url": "https://en.wiktionary.org/wiki/Hausnummer",
+   "fonte": "Wiktionary (en): Hausnummer",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈhaʊ̯sˌnʊmɐ]"
+     ],
+     "trecho": "IPA(key): [ˈhaʊ̯sˌnʊmɐ]"
+    }
+   ],
+   "etimologia": [
+    "Determinative compound of Haus (“house”) +‎ Nummer (“number”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Hausnummer f (genitive Hausnummer, plural Hausnummern)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Hausnummer"
+     ],
+     "plural": [
+      "Hausnummern"
+     ],
+     "defs": [
+      "house number, street number",
+      "(colloquial, figurative) ballpark figure, rough estimate",
+      "(derogatory) an unsubstantiated, unreliable figure; a meaningless or arbitrary number",
+      "(colloquial, figurative) a considerable or impressive figure; (with hoch) a high or steep figure",
+      "(colloquial, figurative) a different order of magnitude; a different league (chiefly in eine (ganz) andere Hausnummer and eine Hausnummer zu groß \"out of one's league\")",
+      "(law, humorous) a place in a statute by its number as relevant for answering a legal question"
+     ],
+     "exemplos": [
+      [
+       "Eine Hausnummer in Potsdam",
+       "A house number in Potsdam"
+      ],
+      [
+       "Die Hausnummer steht deutlich sichtbar neben der Eingangstür.",
+       "The house number is clearly visible next to the front door."
+      ],
+      [
+       "Ich ging die Straße entlang und hielt Ausschau nach der Hausnummer 15a.",
+       "I walked down the street looking for house number 15a."
+      ],
+      [
+       "Kannst du mir mal eine Hausnummer nennen?",
+       "Can you give me a ballpark figure?"
+      ],
+      [
+       "Ohne saubere Datengrundlage sind diese Prognosen nur Hausnummern.",
+       "Without solid data behind them, these forecasts are just numbers pulled out of thin air."
+      ],
+      [
+       "Das Thermometer war kaputt, also haben wir den ganzen Tag nur Hausnummern abgelesen.",
+       "The thermometer was broken, so all day we were just reading off meaningless numbers."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Hausnummer",
+       "pl": "Hausnummern",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Hausnummer",
+       "pl": "Hausnummern",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Hausnummer",
+       "pl": "Hausnummern",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Hausnummer",
+       "pl": "Hausnummern",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Haustier": {
+   "url": "https://en.wiktionary.org/wiki/Haustier",
+   "fonte": "Wiktionary (en): Haustier",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈhaʊ̯stiːɐ̯]"
+     ],
+     "trecho": "IPA(key): [ˈhaʊ̯stiːɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Haus (“house”) +‎ Tier (“animal”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Haustier n (strong, genitive Haustieres or Haustiers, plural Haustiere)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Haustieres",
+      "Haustiers"
+     ],
+     "plural": [
+      "Haustiere"
+     ],
+     "defs": [
+      "A domestic animal, in the senses of livestock and beast of burden; also called Nutztier.",
+      "A pet; sometimes called Heimtier."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Haustier",
+       "pl": "Haustiere",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Haustieres, Haustiers",
+       "pl": "Haustiere",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Haustier, Haustiere1",
+       "pl": "Haustieren",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Haustier",
+       "pl": "Haustiere",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -25952,6 +28217,67 @@
     }
    ]
   },
+  "Höhenlinie": {
+   "url": "https://en.wiktionary.org/wiki/Höhenlinie",
+   "fonte": "Wiktionary (en): Höhenlinie",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈhøːənˌliːni̯ə]"
+     ],
+     "trecho": "IPA(key): [ˈhøːənˌliːni̯ə]"
+    }
+   ],
+   "etimologia": [
+    "From Höhe (“height, altitude”) +‎ -n- +‎ Linie (“line”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Höhenlinie f (genitive Höhenlinie, plural Höhenlinien)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Höhenlinie"
+     ],
+     "plural": [
+      "Höhenlinien"
+     ],
+     "defs": [
+      "contour line, isarithm, isoline"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Höhenlinie",
+       "pl": "Höhenlinien",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Höhenlinie",
+       "pl": "Höhenlinien",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Höhenlinie",
+       "pl": "Höhenlinien",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Höhenlinie",
+       "pl": "Höhenlinien",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Ihnen": {
    "url": "https://en.wiktionary.org/wiki/Ihnen",
    "fonte": "Wiktionary (en): Ihnen",
@@ -26180,6 +28506,71 @@
       "accusative": {
        "sg": "Impuls",
        "pl": "Impulse",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Inhalt": {
+   "url": "https://en.wiktionary.org/wiki/Inhalt",
+   "fonte": "Wiktionary (en): Inhalt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɪnˌhalt/",
+      "[ˈʔɪnˌhalt]"
+     ],
+     "trecho": "IPA(key): /ˈɪnˌhalt/, [ˈʔɪnˌhalt]"
+    }
+   ],
+   "etimologia": [
+    "(This etymology is missing or incomplete. Please add to it, or discuss it at the Etymology scriptorium.)"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Inhalt m (strong, genitive Inhaltes or Inhalts, plural Inhalte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Inhaltes",
+      "Inhalts"
+     ],
+     "plural": [
+      "Inhalte"
+     ],
+     "defs": [
+      "content"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Inhalt",
+       "pl": "Inhalte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Inhaltes, Inhalts",
+       "pl": "Inhalte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Inhalt, Inhalte1",
+       "pl": "Inhalten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Inhalt",
+       "pl": "Inhalte",
        "art_sg": "den",
        "art_pl": "die"
       }
@@ -26673,6 +29064,136 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Jahrhundert": {
+   "url": "https://en.wiktionary.org/wiki/Jahrhundert",
+   "fonte": "Wiktionary (en): Jahrhundert",
+   "pronuncia": [
+    {
+     "valores": [
+      "/jaːɐ̯ˈhʊndɐt/"
+     ],
+     "trecho": "IPA(key): /jaːɐ̯ˈhʊndɐt/"
+    }
+   ],
+   "etimologia": [
+    "Jahr (“year”) +‎ hundert (“hundred”). Compare Dutch jaarhonderd."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Jahrhundert n (strong, genitive Jahrhunderts, plural Jahrhunderte)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Jahrhunderts"
+     ],
+     "plural": [
+      "Jahrhunderte"
+     ],
+     "defs": [
+      "a century (period of 100 years)"
+     ],
+     "exemplos": [
+      [
+       "21. Jahrhundert (1. Januar 2001 bis 31. Dezember 2100)",
+       "21st century"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Jahrhundert",
+       "pl": "Jahrhunderte",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Jahrhunderts",
+       "pl": "Jahrhunderte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Jahrhundert",
+       "pl": "Jahrhunderten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Jahrhundert",
+       "pl": "Jahrhunderte",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Jahrzehnt": {
+   "url": "https://en.wiktionary.org/wiki/Jahrzehnt",
+   "fonte": "Wiktionary (en): Jahrzehnt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ja(ːɐ̯)ˈtseːnt/"
+     ],
+     "trecho": "IPA(key): /ja(ːɐ̯)ˈtseːnt/"
+    }
+   ],
+   "etimologia": [
+    "18th-century coinage displacing older ambiguous Dekade (“ten years; ten days”). From Jahr (“year”) +‎ zehn (“ten”) with final -t probably on the model of older Jahrhundert (“century”), or possibly from zehnter (“tenth”). Compare Dutch jaartiental (“decade”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Jahrzehnt n (strong, genitive Jahrzehntes or Jahrzehnts, plural Jahrzehnte)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Jahrzehntes",
+      "Jahrzehnts"
+     ],
+     "plural": [
+      "Jahrzehnte"
+     ],
+     "defs": [
+      "decade"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Jahrzehnt",
+       "pl": "Jahrzehnte",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Jahrzehntes, Jahrzehnts",
+       "pl": "Jahrzehnte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Jahrzehnt, Jahrzehnte1",
+       "pl": "Jahrzehnten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Jahrzehnt",
+       "pl": "Jahrzehnte",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -27530,6 +30051,102 @@
     }
    ]
   },
+  "Kernenergie": {
+   "url": "https://en.wiktionary.org/wiki/Kernenergie",
+   "fonte": "Wiktionary (en): Kernenergie",
+   "pronuncia": [],
+   "etimologia": [
+    "Kern +‎ Energie"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kernenergie f (genitive Kernenergie, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Kernenergie"
+     ],
+     "plural": [],
+     "defs": [
+      "nuclear energy"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kernenergie",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Kernenergie",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Kernenergie",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Kernenergie",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Kernkraft": {
+   "url": "https://en.wiktionary.org/wiki/Kernkraft",
+   "fonte": "Wiktionary (en): Kernkraft",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈkɛʁnˌkʁaft/"
+     ],
+     "trecho": "IPA(key): /ˈkɛʁnˌkʁaft/"
+    }
+   ],
+   "etimologia": [
+    "From Kern (“nucleus”) +‎ Kraft (“force”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kernkraft f (genitive Kernkraft, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Kernkraft"
+     ],
+     "plural": [],
+     "defs": [
+      "nuclear power (power from nuclear reactions)",
+      "(physics) nuclear force, nuclear interaction (strong interaction as well as weak interaction and nucleon-nucleon interaction)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kernkraft",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Kernkraft",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Kernkraft",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Kernkraft",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Kernkraftwerk": {
    "url": "https://en.wiktionary.org/wiki/Kernkraftwerk",
    "fonte": "Wiktionary (en): Kernkraftwerk",
@@ -28007,6 +30624,83 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Kohle": {
+   "url": "https://en.wiktionary.org/wiki/Kohle",
+   "fonte": "Wiktionary (en): Kohle",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈkoːlə/",
+      "[ˈkʰoːlə]"
+     ],
+     "trecho": "IPA(key): /ˈkoːlə/, [ˈkʰoːlə]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German kole f alongside commoner kol n, from Old High German kol n, from Proto-West Germanic *kol."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kohle f (genitive Kohle, plural Kohlen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Kohle"
+     ],
+     "plural": [
+      "Kohlen"
+     ],
+     "defs": [
+      "(uncountable) coal (material; either stone coal or charcoal)",
+      "(countable) a coal; a piece of coal",
+      "(uncountable, colloquial) money; dough; dosh"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kohle",
+       "pl": "Kohlen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Kohle",
+       "pl": "Kohlen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Kohle",
+       "pl": "Kohlen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Kohle",
+       "pl": "Kohlen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Kohle pl",
+     "generos": [
+      "plural number"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "nominative/accusative/genitive plural of Kohl (“cabbage”)"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -28801,6 +31495,63 @@
     }
    ]
   },
+  "Kraftfeld": {
+   "url": "https://en.wiktionary.org/wiki/Kraftfeld",
+   "fonte": "Wiktionary (en): Kraftfeld",
+   "pronuncia": [],
+   "etimologia": [
+    "Kraft (“force”) +‎ Feld (“field”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kraftfeld n (strong, genitive Kraftfeldes or Kraftfelds, plural Kraftfelder)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Kraftfeldes",
+      "Kraftfelds"
+     ],
+     "plural": [
+      "Kraftfelder"
+     ],
+     "defs": [
+      "force field"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Kraftfeld",
+       "pl": "Kraftfelder",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Kraftfeldes, Kraftfelds",
+       "pl": "Kraftfelder",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Kraftfeld, Kraftfelde1",
+       "pl": "Kraftfeldern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Kraftfeld",
+       "pl": "Kraftfelder",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Kraftwerk": {
    "url": "https://en.wiktionary.org/wiki/Kraftwerk",
    "fonte": "Wiktionary (en): Kraftwerk",
@@ -28926,6 +31677,90 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Kranker": {
+   "url": "https://en.wiktionary.org/wiki/Kranker",
+   "fonte": "Wiktionary (en): Kranker",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈkʁaŋkɐ]"
+     ],
+     "trecho": "IPA(key): [ˈkʁaŋkɐ]"
+    }
+   ],
+   "etimologia": [
+    "From krank."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Kranker m (adjectival, definite nominative der Kranke, genitive (des) Kranken, plural Kranke, definite plural die Kranken, feminine Kranke)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "(des) Kranken"
+     ],
+     "plural": [
+      "Kranke"
+     ],
+     "defs": [
+      "sick person, sufferer (from a disease), patient, invalid (male or of unspecified gender)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "bruto": [
+        "ein",
+        "Kranker",
+        "(keine)",
+        "Kranken"
+       ]
+      },
+      "genitive": {
+       "bruto": [
+        "eines",
+        "Kranken",
+        "(keiner)",
+        "Kranken"
+       ]
+      },
+      "dative": {
+       "bruto": [
+        "einem",
+        "Kranken",
+        "(keinen)",
+        "Kranken"
+       ]
+      },
+      "accusative": {
+       "bruto": [
+        "einen",
+        "Kranken",
+        "(keine)",
+        "Kranken"
+       ]
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Kranker f",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of Kranke:",
+      "strong genitive/dative singular",
+      "strong genitive plural"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -30046,6 +32881,60 @@
     }
    ]
   },
+  "Ladungsträger": {
+   "url": "https://en.wiktionary.org/wiki/Ladungsträger",
+   "fonte": "Wiktionary (en): Ladungsträger",
+   "pronuncia": [],
+   "etimologia": [
+    "From Ladung +‎ -s- +‎ Träger."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Ladungsträger m (strong, genitive Ladungsträgers, plural Ladungsträger)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Ladungsträgers"
+     ],
+     "plural": [
+      "Ladungsträger"
+     ],
+     "defs": [
+      "(physics) charge carrier"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Ladungsträger",
+       "pl": "Ladungsträger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ladungsträgers",
+       "pl": "Ladungsträger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ladungsträger",
+       "pl": "Ladungsträgern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ladungsträger",
+       "pl": "Ladungsträger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Lampe": {
    "url": "https://en.wiktionary.org/wiki/Lampe",
    "fonte": "Wiktionary (en): Lampe",
@@ -30443,6 +33332,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Lehrbuch": {
+   "url": "https://en.wiktionary.org/wiki/Lehrbuch",
+   "fonte": "Wiktionary (en): Lehrbuch",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈleːɐ̯buːx]"
+     ],
+     "trecho": "IPA(key): [ˈleːɐ̯buːx]"
+    }
+   ],
+   "etimologia": [
+    "From lehren +‎ Buch."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Lehrbuch n (strong, genitive Lehrbuches or Lehrbuchs, plural Lehrbücher)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Lehrbuches",
+      "Lehrbuchs"
+     ],
+     "plural": [
+      "Lehrbücher"
+     ],
+     "defs": [
+      "textbook"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Lehrbuch",
+       "pl": "Lehrbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lehrbuches, Lehrbuchs",
+       "pl": "Lehrbücher",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Lehrbuch, Lehrbuche1",
+       "pl": "Lehrbüchern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Lehrbuch",
+       "pl": "Lehrbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -31073,6 +34026,131 @@
     }
    ]
   },
+  "Lichtquelle": {
+   "url": "https://en.wiktionary.org/wiki/Lichtquelle",
+   "fonte": "Wiktionary (en): Lichtquelle",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈlɪçtˌkvɛlə/"
+     ],
+     "trecho": "IPA(key): /ˈlɪçtˌkvɛlə/"
+    }
+   ],
+   "etimologia": [
+    "From Licht +‎ Quelle."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Lichtquelle f (genitive Lichtquelle, plural Lichtquellen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Lichtquelle"
+     ],
+     "plural": [
+      "Lichtquellen"
+     ],
+     "defs": [
+      "A source of light."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Lichtquelle",
+       "pl": "Lichtquellen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lichtquelle",
+       "pl": "Lichtquellen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Lichtquelle",
+       "pl": "Lichtquellen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Lichtquelle",
+       "pl": "Lichtquellen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Lichtstrahl": {
+   "url": "https://en.wiktionary.org/wiki/Lichtstrahl",
+   "fonte": "Wiktionary (en): Lichtstrahl",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈlɪçtˌʃtʁaːl/"
+     ],
+     "trecho": "IPA(key): /ˈlɪçtˌʃtʁaːl/"
+    }
+   ],
+   "etimologia": [
+    "From Licht (“light”) +‎ Strahl (“beam, ray”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Lichtstrahl m (mixed, genitive Lichtstrahles or Lichtstrahls, plural Lichtstrahlen)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Lichtstrahles",
+      "Lichtstrahls"
+     ],
+     "plural": [
+      "Lichtstrahlen"
+     ],
+     "defs": [
+      "ray of light"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Lichtstrahl",
+       "pl": "Lichtstrahlen",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lichtstrahles, Lichtstrahls",
+       "pl": "Lichtstrahlen",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Lichtstrahl, Lichtstrahle1",
+       "pl": "Lichtstrahlen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Lichtstrahl",
+       "pl": "Lichtstrahlen",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Liebe": {
    "url": "https://en.wiktionary.org/wiki/Liebe",
    "fonte": "Wiktionary (en): Liebe",
@@ -31134,6 +34212,202 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Liebling": {
+   "url": "https://en.wiktionary.org/wiki/Liebling",
+   "fonte": "Wiktionary (en): Liebling",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈliːplɪŋ/"
+     ],
+     "trecho": "IPA(key): /ˈliːplɪŋ/"
+    }
+   ],
+   "etimologia": [
+    "From Liebe +‎ -ling or lieb +‎ -ling or lieben +‎ -ling. Compare Middle High German liebelīn (“darling”), whence German Liebelein."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Liebling m (strong, genitive Lieblings, plural Lieblinge, feminine Lieblingin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Lieblings"
+     ],
+     "plural": [
+      "Lieblinge"
+     ],
+     "defs": [
+      "darling, (my) dear",
+      "favorite",
+      "(in compounds) favorite"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Liebling",
+       "pl": "Lieblinge",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lieblings",
+       "pl": "Lieblinge",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Liebling",
+       "pl": "Lieblingen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Liebling",
+       "pl": "Lieblinge",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Liebling m or f (proper noun, surname, masculine genitive Lieblings or (with an article) Liebling, feminine genitive Liebling, plural Lieblings)",
+     "generos": [
+      "masculine gender",
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [
+      "Lieblings"
+     ],
+     "defs": [
+      "a surname transferred from the nickname originating as a nickname"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "bruto": [
+        "(ein)",
+        "(der)",
+        "Liebling",
+        "(eine)",
+        "(die)",
+        "Liebling",
+        "(die)",
+        "Lieblings"
+       ]
+      },
+      "genitive": {
+       "bruto": [
+        "(eines)",
+        "(des)",
+        "Lieblings, Liebling1",
+        "(einer)",
+        "(der)",
+        "Liebling",
+        "(der)",
+        "Lieblings"
+       ]
+      },
+      "dative": {
+       "bruto": [
+        "(einem)",
+        "(dem)",
+        "Liebling",
+        "(einer)",
+        "(der)",
+        "Liebling",
+        "(den)",
+        "Lieblings"
+       ]
+      },
+      "accusative": {
+       "bruto": [
+        "(einen)",
+        "(den)",
+        "Liebling",
+        "(eine)",
+        "(die)",
+        "Liebling",
+        "(die)",
+        "Lieblings"
+       ]
+      }
+     },
+     "decl_notas": {
+      "1": "With an article."
+     }
+    }
+   ]
+  },
+  "Lieblingsbuch": {
+   "url": "https://en.wiktionary.org/wiki/Lieblingsbuch",
+   "fonte": "Wiktionary (en): Lieblingsbuch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈliːplɪŋsˌbuːx/"
+     ],
+     "trecho": "IPA(key): /ˈliːplɪŋsˌbuːx/"
+    }
+   ],
+   "etimologia": [
+    "Liebling +‎ -s- +‎ Buch"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Lieblingsbuch n (strong, genitive Lieblingsbuches or Lieblingsbuchs, plural Lieblingsbücher)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Lieblingsbuches",
+      "Lieblingsbuchs"
+     ],
+     "plural": [
+      "Lieblingsbücher"
+     ],
+     "defs": [
+      "favorite book"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Lieblingsbuch",
+       "pl": "Lieblingsbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lieblingsbuches, Lieblingsbuchs",
+       "pl": "Lieblingsbücher",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Lieblingsbuch, Lieblingsbuche1",
+       "pl": "Lieblingsbüchern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Lieblingsbuch",
+       "pl": "Lieblingsbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -31222,6 +34496,71 @@
       "(obsolete) member"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Linie": {
+   "url": "https://en.wiktionary.org/wiki/Linie",
+   "fonte": "Wiktionary (en): Linie",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈliːni̯ə/",
+      "[ˈliː.ni.ə]",
+      "[ˈliːn.jə]"
+     ],
+     "trecho": "IPA(key): /ˈliːni̯ə/, [ˈliː.ni.ə], [ˈliːn.jə]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German linie, from Medieval Latin linea, alternative form of older Latin līnea. Earlier borrowings from the same source, such as Old High German linna, were not continued."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Linie f (genitive Linie, plural Linien)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Linie"
+     ],
+     "plural": [
+      "Linien"
+     ],
+     "defs": [
+      "line",
+      "(chess) file",
+      "equator (nautical)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Linie",
+       "pl": "Linien",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Linie",
+       "pl": "Linien",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Linie",
+       "pl": "Linien",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Linie",
+       "pl": "Linien",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -31798,6 +35137,67 @@
       "accusative": {
        "sg": "Lösung",
        "pl": "Lösungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Lösungsmenge": {
+   "url": "https://en.wiktionary.org/wiki/Lösungsmenge",
+   "fonte": "Wiktionary (en): Lösungsmenge",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈløːzʊŋsˌmɛŋə/"
+     ],
+     "trecho": "IPA(key): /ˈløːzʊŋsˌmɛŋə/"
+    }
+   ],
+   "etimologia": [
+    "From Lösung +‎ -s- +‎ menge."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Lösungsmenge f (genitive Lösungsmenge, plural Lösungsmengen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Lösungsmenge"
+     ],
+     "plural": [
+      "Lösungsmengen"
+     ],
+     "defs": [
+      "(mathematics) solution set"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Lösungsmenge",
+       "pl": "Lösungsmengen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Lösungsmenge",
+       "pl": "Lösungsmengen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Lösungsmenge",
+       "pl": "Lösungsmengen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Lösungsmenge",
+       "pl": "Lösungsmengen",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -32837,6 +36237,67 @@
     }
    ]
   },
+  "Maßeinheit": {
+   "url": "https://en.wiktionary.org/wiki/Maßeinheit",
+   "fonte": "Wiktionary (en): Maßeinheit",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈmaːsʔaɪ̯nˌhaɪ̯t]"
+     ],
+     "trecho": "IPA(key): [ˈmaːsʔaɪ̯nˌhaɪ̯t]"
+    }
+   ],
+   "etimologia": [
+    "Maß +‎ Einheit"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Maßeinheit f (genitive Maßeinheit, plural Maßeinheiten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Maßeinheit"
+     ],
+     "plural": [
+      "Maßeinheiten"
+     ],
+     "defs": [
+      "unit of measure"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Maßeinheit",
+       "pl": "Maßeinheiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Maßeinheit",
+       "pl": "Maßeinheiten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Maßeinheit",
+       "pl": "Maßeinheiten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Maßeinheit",
+       "pl": "Maßeinheiten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Meer": {
    "url": "https://en.wiktionary.org/wiki/Meer",
    "fonte": "Wiktionary (en): Meer",
@@ -33026,6 +36487,67 @@
       "accusative": {
        "sg": "Menge",
        "pl": "Mengen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Mengenlehre": {
+   "url": "https://en.wiktionary.org/wiki/Mengenlehre",
+   "fonte": "Wiktionary (en): Mengenlehre",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmɛŋənˌleːʁə/"
+     ],
+     "trecho": "IPA(key): /ˈmɛŋənˌleːʁə/"
+    }
+   ],
+   "etimologia": [
+    "Menge +‎ -n- +‎ Lehre"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Mengenlehre f (genitive Mengenlehre, plural Mengenlehren)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Mengenlehre"
+     ],
+     "plural": [
+      "Mengenlehren"
+     ],
+     "defs": [
+      "(mathematics) set theory (mathematical theory of sets)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Mengenlehre",
+       "pl": "Mengenlehren",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Mengenlehre",
+       "pl": "Mengenlehren",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Mengenlehre",
+       "pl": "Mengenlehren",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Mengenlehre",
+       "pl": "Mengenlehren",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -33862,6 +37384,78 @@
       "crap! darn! (expresses mild annoyance)"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Mittel": {
+   "url": "https://en.wiktionary.org/wiki/Mittel",
+   "fonte": "Wiktionary (en): Mittel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmɪtəl/",
+      "[ˈmɪtl̩]"
+     ],
+     "trecho": "IPA(key): /ˈmɪtəl/, [ˈmɪtl̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German mittel, from Old High German mittil (akin to Old Saxon middil), from Proto-Germanic *midlą, *midilą, *medalą (“middle”), *midil-. Compare Dutch middel, English middle. See also Mitte."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Mittel n (strong, genitive Mittels, plural Mittel)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Mittels"
+     ],
+     "plural": [
+      "Mittel"
+     ],
+     "defs": [
+      "agent, appliance",
+      "means",
+      "medicament, remedy",
+      "(plural only) funds, capital",
+      "median",
+      "(uncountable, printing, dated) The middle of the 7 traditional sizes of German type, between Cicero and Tertia, standardized as 14 point and taken as roughly equivalent to \"English\" type."
+     ],
+     "exemplos": [
+      [
+       "Ein ausgezeichnetes Mittel gegen Arteriosklerose.",
+       "An excellent remedy for arteriosclerosis."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Mittel",
+       "pl": "Mittel",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Mittels",
+       "pl": "Mittel",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Mittel",
+       "pl": "Mitteln",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Mittel",
+       "pl": "Mittel",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -35869,6 +39463,69 @@
     }
    ]
   },
+  "Naturgesetz": {
+   "url": "https://en.wiktionary.org/wiki/Naturgesetz",
+   "fonte": "Wiktionary (en): Naturgesetz",
+   "pronuncia": [
+    {
+     "valores": [
+      "[naˈtuːɐ̯ɡəˌzɛt͡s]"
+     ],
+     "trecho": "IPA(key): [naˈtuːɐ̯ɡəˌzɛt͡s]"
+    }
+   ],
+   "etimologia": [
+    "From Natur +‎ Gesetz."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Naturgesetz n (strong, genitive Naturgesetzes, plural Naturgesetze)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Naturgesetzes"
+     ],
+     "plural": [
+      "Naturgesetze"
+     ],
+     "defs": [
+      "law of nature"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Naturgesetz",
+       "pl": "Naturgesetze",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Naturgesetzes",
+       "pl": "Naturgesetze",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Naturgesetz, Naturgesetze1",
+       "pl": "Naturgesetzen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Naturgesetz",
+       "pl": "Naturgesetze",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Naturwissenschaft": {
    "url": "https://en.wiktionary.org/wiki/Naturwissenschaft",
    "fonte": "Wiktionary (en): Naturwissenschaft",
@@ -36283,6 +39940,85 @@
     }
    ]
   },
+  "Null": {
+   "url": "https://en.wiktionary.org/wiki/Null",
+   "fonte": "Wiktionary (en): Null",
+   "pronuncia": [
+    {
+     "valores": [
+      "[nʊl]"
+     ],
+     "trecho": "IPA(key): [nʊl]"
+    }
+   ],
+   "etimologia": [
+    "Since late 16th c. From earlier form Nulla (c. 1500), from Italian nulla, from Latin nūlla, feminine of nūllus (“no one”), ultimately from Proto-Indo-European *né, *óynos and *-lós."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Null f (genitive Null, plural Nullen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Null"
+     ],
+     "plural": [
+      "Nullen"
+     ],
+     "defs": [
+      "(mathematics) zero (a numeral; numeric symbol of zero)",
+      "(derogatory) failure, loser"
+     ],
+     "exemplos": [
+      [
+       "Die Null und der Großbuchstabe „O“ sind sich im Schriftbild sehr ähnlich.",
+       "Zero and the capital letter \"O\" are very similar in typeface."
+      ],
+      [
+       "Er malte eine große Null auf das Papier.",
+       "He painted a big zero in the sheet of paper."
+      ],
+      [
+       "Die Zahl Hundert wird mit zwei Nullen geschrieben.",
+       "The number one hundred is written with two zeros."
+      ],
+      [
+       "In Mathematik ist er eine totale Null.",
+       "He is a total failure in mathematics."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Null",
+       "pl": "Nullen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Null",
+       "pl": "Nullen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Null",
+       "pl": "Nullen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Null",
+       "pl": "Nullen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Nullpunkt": {
    "url": "https://en.wiktionary.org/wiki/Nullpunkt",
    "fonte": "Wiktionary (en): Nullpunkt",
@@ -36393,6 +40129,78 @@
       "accusative": {
        "sg": "Nullstelle",
        "pl": "Nullstellen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Nummer": {
+   "url": "https://en.wiktionary.org/wiki/Nummer",
+   "fonte": "Wiktionary (en): Nummer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈnʊmɐ/"
+     ],
+     "trecho": "IPA(key): /ˈnʊmɐ/"
+    }
+   ],
+   "etimologia": [
+    "From earlier Numero, from Italian numero, from Latin numerus (“number”). The feminine gender is probably due to the influence of Zahl f (“number”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Nummer f (genitive Nummer, plural Nummern, diminutive Nümmerchen n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Nummer"
+     ],
+     "plural": [
+      "Nummern"
+     ],
+     "defs": [
+      "number; see usage notes below",
+      "issue (of a magazine, etc.)",
+      "(slightly informal) size (of shoes or clothes)",
+      "(informal) song; composition",
+      "act; stunt; shtick",
+      "(colloquial) character (idiosyncratic person)",
+      "(slang) sex; an instance of sexual intercourse"
+     ],
+     "exemplos": [
+      [
+       "Stand-up-Nummer",
+       "stand-up routine"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Nummer",
+       "pl": "Nummern",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Nummer",
+       "pl": "Nummern",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Nummer",
+       "pl": "Nummern",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Nummer",
+       "pl": "Nummern",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -37625,6 +41433,113 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Platz": {
+   "url": "https://en.wiktionary.org/wiki/Platz",
+   "fonte": "Wiktionary (en): Platz",
+   "pronuncia": [
+    {
+     "valores": [
+      "/plat͡s/"
+     ],
+     "trecho": "IPA(key): /plat͡s/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German plaz, from Old French place, from Latin platēa, from Ancient Greek πλατεῖα (plateîa), shortening of πλατεῖα ὁδός (plateîa hodós, “broad way”). Cognate with English place."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Platz m (strong, genitive Platzes, plural Plätze, diminutive Plätzchen n or Plätzlein n or Platzerl n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Platzes"
+     ],
+     "plural": [
+      "Plätze"
+     ],
+     "defs": [
+      "(architecture) square, plaza, piazza",
+      "(architecture) circus",
+      "space, room",
+      "place, seat, spot, position (precise location someone or something occupies)",
+      "(chiefly colloquial) place, location, site (in general)",
+      "spot, place (position in a hierarchy or sequence)",
+      "(sports) court, field, pitch, course",
+      "(archaic, except in fixed phrases) village, town, municipality",
+      "place (rank in a competition)"
+     ],
+     "exemplos": [
+      [
+       "Marktplatz",
+       "market square"
+      ],
+      [
+       "für etwas Platz machen",
+       "to make room for something"
+      ],
+      [
+       "Hier ist kein Platz.",
+       "There is no room here."
+      ],
+      [
+       "Ich halte dir einen Platz frei.",
+       "I'll hold a place for you."
+      ],
+      [
+       "Für deine Blumen finden wir bestimmt einen schönen Platz.",
+       "I'm sure we'll find a nice place for your flowers."
+      ],
+      [
+       "Die Zeit wisst ihr ja, den Platz sag ich euch vorher noch.",
+       "You already know the time, and I’ll tell you the place beforehand."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Platz",
+       "pl": "Plätze",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Platzes",
+       "pl": "Plätze",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Platz, Platze1",
+       "pl": "Plätzen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Platz",
+       "pl": "Plätze",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Interjection",
+     "cabeca": "Platz!",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "down! (command to lie down, especially for a dog)"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -39030,6 +42945,69 @@
     }
    ]
   },
+  "Rathaus": {
+   "url": "https://en.wiktionary.org/wiki/Rathaus",
+   "fonte": "Wiktionary (en): Rathaus",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈʁaːthaʊ̯s]"
+     ],
+     "trecho": "IPA(key): [ˈʁaːthaʊ̯s]"
+    }
+   ],
+   "etimologia": [
+    "From Rat (“council”) +‎ Haus (“house”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Rathaus n (strong, genitive Rathauses, plural Rathäuser)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Rathauses"
+     ],
+     "plural": [
+      "Rathäuser"
+     ],
+     "defs": [
+      "city hall, town hall (city council meeting house)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Rathaus",
+       "pl": "Rathäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Rathauses",
+       "pl": "Rathäuser",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Rathaus, Rathause1",
+       "pl": "Rathäusern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Rathaus",
+       "pl": "Rathäuser",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Raum": {
    "url": "https://en.wiktionary.org/wiki/Raum",
    "fonte": "Wiktionary (en): Raum",
@@ -39182,6 +43160,74 @@
       "accusative": {
        "sg": "Raumzeit",
        "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Rechnung": {
+   "url": "https://en.wiktionary.org/wiki/Rechnung",
+   "fonte": "Wiktionary (en): Rechnung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁɛçnʊŋ(k)/"
+     ],
+     "trecho": "IPA(key): /ˈʁɛçnʊŋ(k)/"
+    }
+   ],
+   "etimologia": [
+    "From rechnen +‎ -ung. Compare Dutch rekening, English reckoning."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Rechnung f (genitive Rechnung, plural Rechnungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Rechnung"
+     ],
+     "plural": [
+      "Rechnungen"
+     ],
+     "defs": [
+      "bill, restaurant bill",
+      "a reckoning, calculation",
+      "invoice"
+     ],
+     "exemplos": [
+      [
+       "die Rechnung bezahlen",
+       "to foot the bill"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Rechnung",
+       "pl": "Rechnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Rechnung",
+       "pl": "Rechnungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Rechnung",
+       "pl": "Rechnungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Rechnung",
+       "pl": "Rechnungen",
+       "art_sg": "die",
+       "art_pl": "die"
       }
      },
      "decl_notas": {}
@@ -39355,6 +43401,68 @@
       "a surname transferred from the place name"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Regenbogen": {
+   "url": "https://en.wiktionary.org/wiki/Regenbogen",
+   "fonte": "Wiktionary (en): Regenbogen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁeːɡənˌboːɡən/"
+     ],
+     "trecho": "IPA(key): /ˈʁeːɡənˌboːɡən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German rëgenboge, from Old High German reginbogo, from Proto-West Germanic *regnabogō. Equivalent to Regen (“rain”) +‎ Bogen (“bow, arch, arc”). Compare Dutch regenboog, English rainbow, Yiddish רעגנבויגן (regnboygn), Danish regnbue, Icelandic regnbogi."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Regenbogen m (strong, genitive Regenbogens, plural Regenbogen or Regenbögen)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Regenbogens"
+     ],
+     "plural": [
+      "Regenbogen",
+      "Regenbögen"
+     ],
+     "defs": [
+      "rainbow"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Regenbogen",
+       "pl": "Regenbogen, Regenbögen",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Regenbogens",
+       "pl": "Regenbogen, Regenbögen",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Regenbogen",
+       "pl": "Regenbogen, Regenbögen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Regenbogen",
+       "pl": "Regenbogen, Regenbögen",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -40862,6 +44970,76 @@
     }
    ]
   },
+  "Schein": {
+   "url": "https://en.wiktionary.org/wiki/Schein",
+   "fonte": "Wiktionary (en): Schein",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃaɪ̯n/"
+     ],
+     "trecho": "IPA(key): /ʃaɪ̯n/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German schīn, Old High German scīn, skīn (“shine, brightness, light, ray”), from Proto-West Germanic *skīn, from Proto-Germanic *skīną. Cognate with Old Norse skína, Old Saxon scīnan, Old English sċīn (“phantom, ghost”), Dutch schijn, English shine, Gothic 𐍃𐌺𐌴𐌹𐌽𐌰𐌽 (skeinan).[1]"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Schein m (strong, genitive Scheines or Scheins, plural Scheine)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Scheines",
+      "Scheins"
+     ],
+     "plural": [
+      "Scheine"
+     ],
+     "defs": [
+      "shine, gleam, flash",
+      "semblance, appearance",
+      "certificate, ticket, bill, note",
+      "ellipsis of Geldschein: banknote",
+      "(medicine, slang) A case which a medical professional liquidates by invoice",
+      "(university slang) An individual class’s course credit (because till even the 2010s one would actually get a slip of paper)",
+      "^"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Schein",
+       "pl": "Scheine",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Scheines, Scheins",
+       "pl": "Scheine",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Schein, Scheine1",
+       "pl": "Scheinen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Schein",
+       "pl": "Scheine",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Schicksal": {
    "url": "https://en.wiktionary.org/wiki/Schicksal",
    "fonte": "Wiktionary (en): Schicksal",
@@ -41217,6 +45395,145 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Schnitt": {
+   "url": "https://en.wiktionary.org/wiki/Schnitt",
+   "fonte": "Wiktionary (en): Schnitt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃnɪt/"
+     ],
+     "trecho": "IPA(key): /ʃnɪt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German snit, from Old High German snit, from Proto-West Germanic *snidi, from Proto-Germanic *snidiz."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Schnitt m (strong, genitive Schnittes or Schnitts, plural Schnitte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Schnittes",
+      "Schnitts"
+     ],
+     "plural": [
+      "Schnitte"
+     ],
+     "defs": [
+      "cut, the result of cutting",
+      "(mathematics) intersection",
+      "(architecture) section",
+      "(clothing) style, fashion",
+      "ellipsis of Durchschnitt (“average”)",
+      "harvest",
+      "(obsolete university slang) ¼ liter (of beer) served in a larger glass"
+     ],
+     "exemplos": [
+      [
+       "im Schnitt",
+       "on average"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Schnitt",
+       "pl": "Schnitte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Schnittes, Schnitts",
+       "pl": "Schnitte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Schnitt, Schnitte1",
+       "pl": "Schnitten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Schnitt",
+       "pl": "Schnitte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Schnittpunkt": {
+   "url": "https://en.wiktionary.org/wiki/Schnittpunkt",
+   "fonte": "Wiktionary (en): Schnittpunkt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃnɪtˌpʊŋkt/"
+     ],
+     "trecho": "IPA(key): /ˈʃnɪtˌpʊŋkt/"
+    }
+   ],
+   "etimologia": [
+    "Compound of Schnitt +‎ Punkt."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Schnittpunkt m (strong, genitive Schnittpunktes or Schnittpunkts, plural Schnittpunkte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Schnittpunktes",
+      "Schnittpunkts"
+     ],
+     "plural": [
+      "Schnittpunkte"
+     ],
+     "defs": [
+      "intersection, intercept, point of intersection"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Schnittpunkt",
+       "pl": "Schnittpunkte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Schnittpunktes, Schnittpunkts",
+       "pl": "Schnittpunkte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Schnittpunkt, Schnittpunkte1",
+       "pl": "Schnittpunkten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Schnittpunkt",
+       "pl": "Schnittpunkte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -43119,6 +47436,50 @@
     }
    ]
   },
+  "Sonnenenergie": {
+   "url": "https://en.wiktionary.org/wiki/Sonnenenergie",
+   "fonte": "Wiktionary (en): Sonnenenergie",
+   "pronuncia": [],
+   "etimologia": [
+    "From Sonne +‎ -n- +‎ Energie."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Sonnenenergie f (genitive Sonnenenergie, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Sonnenenergie"
+     ],
+     "plural": [],
+     "defs": [
+      "solar energy"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Sonnenenergie",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Sonnenenergie",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Sonnenenergie",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Sonnenenergie",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Sonnenlicht": {
    "url": "https://en.wiktionary.org/wiki/Sonnenlicht",
    "fonte": "Wiktionary (en): Sonnenlicht",
@@ -44754,6 +49115,74 @@
     }
    ]
   },
+  "Strahl": {
+   "url": "https://en.wiktionary.org/wiki/Strahl",
+   "fonte": "Wiktionary (en): Strahl",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtʁaːl/"
+     ],
+     "trecho": "IPA(key): /ʃtʁaːl/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German strāle f (rarely m), from Old High German strāla f, from Proto-West Germanic *strālu (“arrow”). Compare Dutch straal, English streal."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Strahl m (mixed, genitive Strahles or Strahls, plural Strahlen)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Strahles",
+      "Strahls"
+     ],
+     "plural": [
+      "Strahlen"
+     ],
+     "defs": [
+      "beam, ray (e.g. of light)",
+      "jet (e.g. of water or ink)",
+      "frog (part of a horse's hoof)",
+      "(geometry) ray, half-line",
+      "(obsolete, until 18th c.) arrow"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Strahl",
+       "pl": "Strahlen",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Strahles, Strahls",
+       "pl": "Strahlen",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Strahl, Strahle1",
+       "pl": "Strahlen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Strahl",
+       "pl": "Strahlen",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Strahlung": {
    "url": "https://en.wiktionary.org/wiki/Strahlung",
    "fonte": "Wiktionary (en): Strahlung",
@@ -45114,6 +49543,68 @@
     }
    ]
   },
+  "Stromstärke": {
+   "url": "https://en.wiktionary.org/wiki/Stromstärke",
+   "fonte": "Wiktionary (en): Stromstärke",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtʁoːmˌʃtɛʁkə/"
+     ],
+     "trecho": "IPA(key): /ˈʃtʁoːmˌʃtɛʁkə/"
+    }
+   ],
+   "etimologia": [
+    "From Strom +‎ Stärke."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stromstärke f (genitive Stromstärke, plural Stromstärken)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Stromstärke"
+     ],
+     "plural": [
+      "Stromstärken"
+     ],
+     "defs": [
+      "(electric) current (strength)",
+      "amperage"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stromstärke",
+       "pl": "Stromstärken",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stromstärke",
+       "pl": "Stromstärken",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stromstärke",
+       "pl": "Stromstärken",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stromstärke",
+       "pl": "Stromstärken",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Student": {
    "url": "https://en.wiktionary.org/wiki/Student",
    "fonte": "Wiktionary (en): Student",
@@ -45397,6 +49888,128 @@
     }
    ]
   },
+  "Stundenplan": {
+   "url": "https://en.wiktionary.org/wiki/Stundenplan",
+   "fonte": "Wiktionary (en): Stundenplan",
+   "pronuncia": [],
+   "etimologia": [
+    "Stunde +‎ Plan"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stundenplan m (strong, genitive Stundenplanes or Stundenplans, plural Stundenpläne)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Stundenplanes",
+      "Stundenplans"
+     ],
+     "plural": [
+      "Stundenpläne"
+     ],
+     "defs": [
+      "timetable, schedule"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stundenplan",
+       "pl": "Stundenpläne",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stundenplanes, Stundenplans",
+       "pl": "Stundenpläne",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stundenplan, Stundenplane1",
+       "pl": "Stundenplänen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stundenplan",
+       "pl": "Stundenpläne",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Stärke": {
+   "url": "https://en.wiktionary.org/wiki/Stärke",
+   "fonte": "Wiktionary (en): Stärke",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtɛrkə/",
+      "[ˈʃtɛʁkə]",
+      "[ˈʃtɛɐ̯kə]"
+     ],
+     "trecho": "IPA(key): /ˈʃtɛrkə/, [ˈʃtɛʁkə], [ˈʃtɛɐ̯kə]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sterke, from Old High German starchī. By surface analysis, stark (“strong”) +‎ -e."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stärke f (genitive Stärke, plural Stärken)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Stärke"
+     ],
+     "plural": [
+      "Stärken"
+     ],
+     "defs": [
+      "strength",
+      "thickness",
+      "starch"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stärke",
+       "pl": "Stärken",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stärke",
+       "pl": "Stärken",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stärke",
+       "pl": "Stärken",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stärke",
+       "pl": "Stärken",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Stück": {
    "url": "https://en.wiktionary.org/wiki/Stück",
    "fonte": "Wiktionary (en): Stück",
@@ -45551,6 +50164,73 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "System": {
+   "url": "https://en.wiktionary.org/wiki/System",
+   "fonte": "Wiktionary (en): System",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zɪsˈteːm/",
+      "/zʏsˈteːm/"
+     ],
+     "trecho": "IPA(key): /zɪsˈteːm/, /zʏsˈteːm/[1]"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from Latin systēma, from Ancient Greek σύστημα (sústēma)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "System n (strong, genitive Systemes or Systems, plural Systeme)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Systemes",
+      "Systems"
+     ],
+     "plural": [
+      "Systeme"
+     ],
+     "defs": [
+      "system",
+      "(geology) period",
+      "^ Das Phonetik Blog"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "System",
+       "pl": "Systeme",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Systemes, Systems",
+       "pl": "Systeme",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "System, Systeme1",
+       "pl": "Systemen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "System",
+       "pl": "Systeme",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -45776,6 +50456,70 @@
     }
    ]
   },
+  "Tagebuch": {
+   "url": "https://en.wiktionary.org/wiki/Tagebuch",
+   "fonte": "Wiktionary (en): Tagebuch",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈtaːɡəˌbuːχ]"
+     ],
+     "trecho": "IPA(key): [ˈtaːɡəˌbuːχ]"
+    }
+   ],
+   "etimologia": [
+    "From Tag (“day”) +‎ -e- +‎ Buch (“book”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Tagebuch n (strong, genitive Tagebuches or Tagebuchs, plural Tagebücher)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Tagebuches",
+      "Tagebuchs"
+     ],
+     "plural": [
+      "Tagebücher"
+     ],
+     "defs": [
+      "diary, journal"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Tagebuch",
+       "pl": "Tagebücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Tagebuches, Tagebuchs",
+       "pl": "Tagebücher",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Tagebuch, Tagebuche1",
+       "pl": "Tagebüchern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Tagebuch",
+       "pl": "Tagebücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Tante": {
    "url": "https://en.wiktionary.org/wiki/Tante",
    "fonte": "Wiktionary (en): Tante",
@@ -45898,6 +50642,63 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Taschenbuch": {
+   "url": "https://en.wiktionary.org/wiki/Taschenbuch",
+   "fonte": "Wiktionary (en): Taschenbuch",
+   "pronuncia": [],
+   "etimologia": [
+    "Tasche +‎ Buch"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Taschenbuch n (strong, genitive Taschenbuches or Taschenbuchs, plural Taschenbücher)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Taschenbuches",
+      "Taschenbuchs"
+     ],
+     "plural": [
+      "Taschenbücher"
+     ],
+     "defs": [
+      "paperback"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Taschenbuch",
+       "pl": "Taschenbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Taschenbuches, Taschenbuchs",
+       "pl": "Taschenbücher",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Taschenbuch, Taschenbuche1",
+       "pl": "Taschenbüchern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Taschenbuch",
+       "pl": "Taschenbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -46319,6 +51120,67 @@
        "sg": "Teilchen",
        "pl": "Teilchen",
        "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Teilchenbeschleuniger": {
+   "url": "https://en.wiktionary.org/wiki/Teilchenbeschleuniger",
+   "fonte": "Wiktionary (en): Teilchenbeschleuniger",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtaɪ̯lçənbəˌʃlɔɪ̯nɪɡɐ/"
+     ],
+     "trecho": "IPA(key): /ˈtaɪ̯lçənbəˌʃlɔɪ̯nɪɡɐ/"
+    }
+   ],
+   "etimologia": [
+    "Teilchen +‎ Beschleuniger"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Teilchenbeschleuniger m (strong, genitive Teilchenbeschleunigers, plural Teilchenbeschleuniger)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Teilchenbeschleunigers"
+     ],
+     "plural": [
+      "Teilchenbeschleuniger"
+     ],
+     "defs": [
+      "(particle physics) particle accelerator, atom smasher"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Teilchenbeschleuniger",
+       "pl": "Teilchenbeschleuniger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Teilchenbeschleunigers",
+       "pl": "Teilchenbeschleuniger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Teilchenbeschleuniger",
+       "pl": "Teilchenbeschleunigern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Teilchenbeschleuniger",
+       "pl": "Teilchenbeschleuniger",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -46922,6 +51784,105 @@
     }
    ]
   },
+  "Tier": {
+   "url": "https://en.wiktionary.org/wiki/Tier",
+   "fonte": "Wiktionary (en): Tier",
+   "pronuncia": [
+    {
+     "valores": [
+      "/tiːr/",
+      "[tʰiːɐ̯]"
+     ],
+     "trecho": "IPA(key): /tiːr/, [tʰiːɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German tier, from Old High German tior, from Proto-West Germanic *deuʀ, from Proto-Germanic *deuzą, from Proto-Indo-European *dʰewsóm. Cognate to English deer."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Tier n (strong, genitive Tieres or Tiers, plural Tiere, diminutive Tierchen n or Tierlein n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Tieres",
+      "Tiers"
+     ],
+     "plural": [
+      "Tiere"
+     ],
+     "defs": [
+      "animal (see usage notes below)",
+      "A person who has a quality thought of as animalistic, such as ferocity, strength, hairiness, etc.",
+      "(hunting jargon) hind (female red deer)"
+     ],
+     "exemplos": [
+      [
+       "Wenn er getrunken hat, wird er zum Tier.",
+       "When he’s had a drink, he turns into an animal."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Tier",
+       "pl": "Tiere",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Tieres, Tiers",
+       "pl": "Tiere",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Tier, Tiere1",
+       "pl": "Tieren",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Tier",
+       "pl": "Tiere",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Tierarzt": {
+   "url": "https://en.wiktionary.org/wiki/Tierarzt",
+   "fonte": "Wiktionary (en): Tierarzt",
+   "pronuncia": [],
+   "etimologia": [
+    "Tier (“animal”) +‎ Arzt (“doctor”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Tierarzt m (strong, genitive Tierarztes, plural Tierärzte, feminine Tierärztin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Tierarztes"
+     ],
+     "plural": [
+      "Tierärzte"
+     ],
+     "defs": [
+      "veterinarian, veterinary surgeon (male or of unspecified gender)"
+     ],
+     "exemplos": []
+    }
+   ]
+  },
   "Tisch": {
    "url": "https://en.wiktionary.org/wiki/Tisch",
    "fonte": "Wiktionary (en): Tisch",
@@ -47365,6 +52326,76 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Träger": {
+   "url": "https://en.wiktionary.org/wiki/Träger",
+   "fonte": "Wiktionary (en): Träger",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtʁɛːɡɐ/"
+     ],
+     "trecho": "IPA(key): /ˈtʁɛːɡɐ/ (standard; used naturally in western Germany and Switzerland)"
+    },
+    {
+     "valores": [
+      "/ˈtʁeːɡɐ/"
+     ],
+     "trecho": "IPA(key): /ˈtʁeːɡɐ/ (overall more common; particularly northern and eastern regions)"
+    }
+   ],
+   "etimologia": [
+    "From tragen +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Träger m (strong, genitive Trägers, plural Träger, feminine Trägerin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Trägers"
+     ],
+     "plural": [
+      "Träger"
+     ],
+     "defs": [
+      "agent noun of tragen; carrier, support",
+      "girder, beam",
+      "strap (of a dress)",
+      "(mathematics) support"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Träger",
+       "pl": "Träger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Trägers",
+       "pl": "Träger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Träger",
+       "pl": "Trägern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Träger",
+       "pl": "Träger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -47869,6 +52900,73 @@
       "accusative": {
        "sg": "Universität",
        "pl": "Universitäten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Universitätsstadt": {
+   "url": "https://en.wiktionary.org/wiki/Universitätsstadt",
+   "fonte": "Wiktionary (en): Universitätsstadt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/univɛʁziˈtɛːt͡sˌʃtat/"
+     ],
+     "trecho": "IPA(key): /univɛʁziˈtɛːt͡sˌʃtat/ (standard; used naturally in western Germany and Switzerland)"
+    },
+    {
+     "valores": [
+      "/-ˈtɛːt͡s-/"
+     ],
+     "trecho": "IPA(key): /-ˈtɛːt͡s-/ (overall more common; particularly northern and eastern regions)"
+    }
+   ],
+   "etimologia": [
+    "Universität +‎ -s- +‎ Stadt"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Universitätsstadt f (genitive Universitätsstadt, plural Universitätsstädte)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Universitätsstadt"
+     ],
+     "plural": [
+      "Universitätsstädte"
+     ],
+     "defs": [
+      "college town, university town"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Universitätsstadt",
+       "pl": "Universitätsstädte",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Universitätsstadt",
+       "pl": "Universitätsstädte",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Universitätsstadt",
+       "pl": "Universitätsstädten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Universitätsstadt",
+       "pl": "Universitätsstädte",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -49711,6 +54809,61 @@
     }
    ]
   },
+  "Wahrscheinlichkeitsrechnung": {
+   "url": "https://en.wiktionary.org/wiki/Wahrscheinlichkeitsrechnung",
+   "fonte": "Wiktionary (en): Wahrscheinlichkeitsrechnung",
+   "pronuncia": [],
+   "etimologia": [
+    "Wahrscheinlichkeit +‎ -s- +‎ Rechnung"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wahrscheinlichkeitsrechnung f (genitive Wahrscheinlichkeitsrechnung, plural Wahrscheinlichkeitsrechnungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wahrscheinlichkeitsrechnung"
+     ],
+     "plural": [
+      "Wahrscheinlichkeitsrechnungen"
+     ],
+     "defs": [
+      "(mathematics) probability theory",
+      "(probability theory) a calculation involving or yielding probabilities"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wahrscheinlichkeitsrechnung",
+       "pl": "Wahrscheinlichkeitsrechnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wahrscheinlichkeitsrechnung",
+       "pl": "Wahrscheinlichkeitsrechnungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wahrscheinlichkeitsrechnung",
+       "pl": "Wahrscheinlichkeitsrechnungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wahrscheinlichkeitsrechnung",
+       "pl": "Wahrscheinlichkeitsrechnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Wald": {
    "url": "https://en.wiktionary.org/wiki/Wald",
    "fonte": "Wiktionary (en): Wald",
@@ -49907,6 +55060,121 @@
        "pl": "Wasser, Wässer",
        "art_sg": "das",
        "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Wasserdruck": {
+   "url": "https://en.wiktionary.org/wiki/Wasserdruck",
+   "fonte": "Wiktionary (en): Wasserdruck",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈva.sɐˌdʁʊk/"
+     ],
+     "trecho": "IPA(key): /ˈva.sɐˌdʁʊk/"
+    }
+   ],
+   "etimologia": [
+    "From Wasser +‎ Druck."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wasserdruck m (strong, genitive Wasserdruckes or Wasserdrucks, plural Wasserdrücke)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wasserdruckes",
+      "Wasserdrucks"
+     ],
+     "plural": [
+      "Wasserdrücke"
+     ],
+     "defs": [
+      "water pressure"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wasserdruck",
+       "pl": "Wasserdrücke",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wasserdruckes, Wasserdrucks",
+       "pl": "Wasserdrücke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wasserdruck, Wasserdrucke1",
+       "pl": "Wasserdrücken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wasserdruck",
+       "pl": "Wasserdrücke",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Wasserkraft": {
+   "url": "https://en.wiktionary.org/wiki/Wasserkraft",
+   "fonte": "Wiktionary (en): Wasserkraft",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vasɐˈkʁaft/"
+     ],
+     "trecho": "IPA(key): /vasɐˈkʁaft/"
+    }
+   ],
+   "etimologia": [
+    "Wasser +‎ Kraft"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wasserkraft f (genitive Wasserkraft, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wasserkraft"
+     ],
+     "plural": [],
+     "defs": [
+      "hydropower, waterpower"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wasserkraft",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Wasserkraft",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Wasserkraft",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Wasserkraft",
+       "art_sg": "die"
       }
      },
      "decl_notas": {}
@@ -50385,6 +55653,327 @@
     }
    ]
   },
+  "Weltraum": {
+   "url": "https://en.wiktionary.org/wiki/Weltraum",
+   "fonte": "Wiktionary (en): Weltraum",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛltˌʁaʊ̯m/"
+     ],
+     "trecho": "IPA(key): /ˈvɛltˌʁaʊ̯m/"
+    }
+   ],
+   "etimologia": [
+    "From Welt (“world”) +‎ Raum (“space”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Weltraum m (strong, genitive Weltraumes or Weltraums, no plural)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Weltraumes",
+      "Weltraums"
+     ],
+     "plural": [],
+     "defs": [
+      "space (area beyond the atmosphere of planets)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Weltraum",
+       "art_sg": "der"
+      },
+      "genitive": {
+       "sg": "Weltraumes, Weltraums",
+       "art_sg": "des"
+      },
+      "dative": {
+       "sg": "Weltraum, Weltraume1",
+       "art_sg": "dem"
+      },
+      "accusative": {
+       "sg": "Weltraum",
+       "art_sg": "den"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Wende": {
+   "url": "https://en.wiktionary.org/wiki/Wende",
+   "fonte": "Wiktionary (en): Wende",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛndə/"
+     ],
+     "trecho": "IPA(key): /ˈvɛndə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wende, from Old High German wendī; see wenden. Cognate to Dutch wende.",
+    "From Middle High German winde, wint, from Old High German winid, from Proto-Germanic *winidaz ~ winiþaz. The form with -e- (15th c.) was influenced by Middle Low German went (re-shortened from earlier wēnt, *wēnet), from Old Saxon winoth, from the same Germanic source. The native form survives as Wi"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wende f (genitive Wende, plural Wenden)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wende"
+     ],
+     "plural": [
+      "Wenden"
+     ],
+     "defs": [
+      "turn (change in temperament or circumstance)",
+      "turnaround (reversal of policy)",
+      "(nautical) tacking",
+      "(with definite article, historical) the process that opened the way to the unification of West and East Germany; that period (1989–90) in general"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wende",
+       "pl": "Wenden",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wende",
+       "pl": "Wenden",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wende",
+       "pl": "Wenden",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wende",
+       "pl": "Wenden",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Wende m (weak, genitive Wenden, plural Wenden, feminine Wendin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wenden"
+     ],
+     "plural": [
+      "Wenden"
+     ],
+     "defs": [
+      "(regional or dated) Sorb, Wend, Lusatian Slav (a member of the native West Slavic-speaking population in parts of Saxony and Brandenburg; male or unspecified sex)",
+      "(still sometimes historical) a member or descendant (male or unspecified sex) of the Slavic tribes which had settled in those areas that were largely Germanized during the Middle Ages (eastern Germany, Pomerania, Lower Silesia, eastern Austria)",
+      "(archaic) a Slav in general (male or of unspecified sex)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wende",
+       "pl": "Wenden",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wenden",
+       "pl": "Wenden",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wenden",
+       "pl": "Wenden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wenden",
+       "pl": "Wenden",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Wendepunkt": {
+   "url": "https://en.wiktionary.org/wiki/Wendepunkt",
+   "fonte": "Wiktionary (en): Wendepunkt",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈvɛndəˌpʊŋkt]"
+     ],
+     "trecho": "IPA(key): [ˈvɛndəˌpʊŋkt]"
+    }
+   ],
+   "etimologia": [
+    "From Wende +‎ Punkt."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wendepunkt m (strong, genitive Wendepunktes or Wendepunkts, plural Wendepunkte)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wendepunktes",
+      "Wendepunkts"
+     ],
+     "plural": [
+      "Wendepunkte"
+     ],
+     "defs": [
+      "turning point",
+      "(mathematics) inflection point"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wendepunkt",
+       "pl": "Wendepunkte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wendepunktes, Wendepunkts",
+       "pl": "Wendepunkte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wendepunkt, Wendepunkte1",
+       "pl": "Wendepunkten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wendepunkt",
+       "pl": "Wendepunkte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Werk": {
+   "url": "https://en.wiktionary.org/wiki/Werk",
+   "fonte": "Wiktionary (en): Werk",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vɛʁk/",
+      "[vɛʁk]",
+      "[vɛɐ̯k]"
+     ],
+     "trecho": "IPA(key): /vɛʁk/, [vɛʁk], [vɛɐ̯k]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wërc, from Old High German wërk, from Proto-West Germanic *werk, from Proto-Germanic *werką, from Proto-Indo-European *wérǵom."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Werk n (strong, genitive Werkes or Werks, plural Werke, diminutive Werkchen n or Werklein n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Werkes",
+      "Werks"
+     ],
+     "plural": [
+      "Werke"
+     ],
+     "defs": [
+      "work, achievement (the result of working)",
+      "work, piece (of art, literature, or the like)",
+      "factory, plant, works",
+      "(religion) work (morally relevant deed)",
+      "(archaic, except in compounds) labour, work (the occupation or process of working)"
+     ],
+     "exemplos": [
+      [
+       "Nach getaner Arbeit betrachtete er sein Werk.",
+       "After having finished working, he looked at what he had achieved"
+      ],
+      [
+       "Macbeth ist eins von Shakespeares wichtigsten Werken.",
+       "Macbeth is one of Shakespeare's most important works."
+      ],
+      [
+       "Die Firma will ihr Stuttgarter Werk schließen.",
+       "The company is going to close down its Stuttgart works."
+      ],
+      [
+       "Gott richtet den Menschen nach Glauben und Werken.",
+       "God judges a person by their faith and works."
+      ],
+      [
+       "Bergarbeit ist ein hartes Werk.",
+       "Mining is hard work."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Werk",
+       "pl": "Werke",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Werkes, Werks",
+       "pl": "Werke",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Werk, Werke1",
+       "pl": "Werken",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Werk",
+       "pl": "Werke",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Wert": {
    "url": "https://en.wiktionary.org/wiki/Wert",
    "fonte": "Wiktionary (en): Wert",
@@ -50743,6 +56332,121 @@
     }
    ]
   },
+  "Wind": {
+   "url": "https://en.wiktionary.org/wiki/Wind",
+   "fonte": "Wiktionary (en): Wind",
+   "pronuncia": [
+    {
+     "valores": [
+      "/vɪnt/"
+     ],
+     "trecho": "IPA(key): /vɪnt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wint, from Old High German wint, from Proto-West Germanic *wind. Compare Dutch wind, English wind, Danish vind, Gothic 𐍅𐌹𐌽𐌳𐍃 (winds)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wind m (strong, genitive Windes or Winds, plural Winde, diminutive Windchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Windes",
+      "Winds"
+     ],
+     "plural": [
+      "Winde"
+     ],
+     "defs": [
+      "wind; the movement of air usually caused by convection or differences of air pressure"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wind",
+       "pl": "Winde",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Windes, Winds",
+       "pl": "Winde",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wind, Winde1",
+       "pl": "Winden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wind",
+       "pl": "Winde",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Windkraft": {
+   "url": "https://en.wiktionary.org/wiki/Windkraft",
+   "fonte": "Wiktionary (en): Windkraft",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɪntkʁaft/"
+     ],
+     "trecho": "IPA(key): /ˈvɪntkʁaft/"
+    }
+   ],
+   "etimologia": [
+    "From Wind (“wind”) +‎ Kraft (“power”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Windkraft f (genitive Windkraft, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Windkraft"
+     ],
+     "plural": [],
+     "defs": [
+      "wind power (power harnessed from the wind)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Windkraft",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Windkraft",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Windkraft",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Windkraft",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Winkel": {
    "url": "https://en.wiktionary.org/wiki/Winkel",
    "fonte": "Wiktionary (en): Winkel",
@@ -50936,6 +56640,132 @@
      },
      "decl_notas": {
       "1": "With an article."
+     }
+    }
+   ]
+  },
+  "Wirkung": {
+   "url": "https://en.wiktionary.org/wiki/Wirkung",
+   "fonte": "Wiktionary (en): Wirkung",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈvɪʁkʊŋ]"
+     ],
+     "trecho": "IPA(key): [ˈvɪʁkʊŋ]"
+    }
+   ],
+   "etimologia": [
+    "wirken +‎ -ung"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wirkung f (genitive Wirkung, plural Wirkungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wirkung"
+     ],
+     "plural": [
+      "Wirkungen"
+     ],
+     "defs": [
+      "effect",
+      "(physics) action",
+      "appeal, impression"
+     ],
+     "exemplos": [
+      [
+       "mit sofortiger Wirkung",
+       "with immediate effect"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Wirkung",
+       "pl": "Wirkungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wirkung",
+       "pl": "Wirkungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wirkung",
+       "pl": "Wirkungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wirkung",
+       "pl": "Wirkungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Wirkungsgrad": {
+   "url": "https://en.wiktionary.org/wiki/Wirkungsgrad",
+   "fonte": "Wiktionary (en): Wirkungsgrad",
+   "pronuncia": [],
+   "etimologia": [
+    "From Wirkung +‎ -s- +‎ Grad."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wirkungsgrad m (strong, genitive Wirkungsgrades or Wirkungsgrads, plural Wirkungsgrade)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wirkungsgrades",
+      "Wirkungsgrads"
+     ],
+     "plural": [
+      "Wirkungsgrade"
+     ],
+     "defs": [
+      "effectiveness, efficiency",
+      "coefficient"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wirkungsgrad",
+       "pl": "Wirkungsgrade",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wirkungsgrades, Wirkungsgrads",
+       "pl": "Wirkungsgrade",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wirkungsgrad, Wirkungsgrade1",
+       "pl": "Wirkungsgraden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wirkungsgrad",
+       "pl": "Wirkungsgrade",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
      }
     }
    ]
@@ -51159,6 +56989,71 @@
     }
    ]
   },
+  "Wochentag": {
+   "url": "https://en.wiktionary.org/wiki/Wochentag",
+   "fonte": "Wiktionary (en): Wochentag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɔχn̩ˌtaːk/"
+     ],
+     "trecho": "IPA(key): /ˈvɔχn̩ˌtaːk/"
+    }
+   ],
+   "etimologia": [
+    "Compound word from Woche (“week”) +‎ -n- +‎ Tag (“day”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wochentag m (strong, genitive Wochentages or Wochentags, plural Wochentage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Wochentages",
+      "Wochentags"
+     ],
+     "plural": [
+      "Wochentage"
+     ],
+     "defs": [
+      "weekday (any day of the week)",
+      "weekday (any day of the week except Sunday)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wochentag",
+       "pl": "Wochentage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wochentages, Wochentags",
+       "pl": "Wochentage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wochentag, Wochentage1",
+       "pl": "Wochentagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wochentag",
+       "pl": "Wochentage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Wohnung": {
    "url": "https://en.wiktionary.org/wiki/Wohnung",
    "fonte": "Wiktionary (en): Wohnung",
@@ -51213,6 +57108,67 @@
       "accusative": {
        "sg": "Wohnung",
        "pl": "Wohnungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Wohnungstür": {
+   "url": "https://en.wiktionary.org/wiki/Wohnungstür",
+   "fonte": "Wiktionary (en): Wohnungstür",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈvoːnʊŋsˌtyːɐ̯]"
+     ],
+     "trecho": "IPA(key): [ˈvoːnʊŋsˌtyːɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Wohnung (“apartment”) +‎ -s- +‎ Tür (“door”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wohnungstür f (genitive Wohnungstür, plural Wohnungstüren)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wohnungstür"
+     ],
+     "plural": [
+      "Wohnungstüren"
+     ],
+     "defs": [
+      "apartment door"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wohnungstür",
+       "pl": "Wohnungstüren",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wohnungstür",
+       "pl": "Wohnungstüren",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wohnungstür",
+       "pl": "Wohnungstüren",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wohnungstür",
+       "pl": "Wohnungstüren",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -51759,6 +57715,181 @@
     }
    ]
   },
+  "Zahlentheorie": {
+   "url": "https://en.wiktionary.org/wiki/Zahlentheorie",
+   "fonte": "Wiktionary (en): Zahlentheorie",
+   "pronuncia": [],
+   "etimologia": [
+    "Zahl +‎ Theorie"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Zahlentheorie f (genitive Zahlentheorie, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Zahlentheorie"
+     ],
+     "plural": [],
+     "defs": [
+      "(mathematics) number theory"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Zahlentheorie",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Zahlentheorie",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Zahlentheorie",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Zahlentheorie",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Zahn": {
+   "url": "https://en.wiktionary.org/wiki/Zahn",
+   "fonte": "Wiktionary (en): Zahn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/t͡saːn/"
+     ],
+     "trecho": "IPA(key): /t͡saːn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zan, zant, from Old High German zan, zand, from Proto-West Germanic *tanþ, from Proto-Germanic *tanþs."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Zahn m (strong, genitive Zahnes or Zahns, plural Zähne, diminutive Zähnchen n or Zähnlein n or Zahnderl n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Zahnes",
+      "Zahns"
+     ],
+     "plural": [
+      "Zähne"
+     ],
+     "defs": [
+      "tooth",
+      "fang",
+      "tusk",
+      "cog, tine"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Zahn",
+       "pl": "Zähne",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Zahnes, Zahns",
+       "pl": "Zähne",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Zahn, Zahne1",
+       "pl": "Zähnen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Zahn",
+       "pl": "Zähne",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Zahnarzt": {
+   "url": "https://en.wiktionary.org/wiki/Zahnarzt",
+   "fonte": "Wiktionary (en): Zahnarzt",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈt͡saːnʔaɐ̯t͡st/"
+     ],
+     "trecho": "IPA(key): /ˈt͡saːnʔaɐ̯t͡st/"
+    }
+   ],
+   "etimologia": [
+    "From Zahn (“tooth”) +‎ Arzt (“doctor”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Zahnarzt m (strong, genitive Zahnarztes or Zahnarzts, plural Zahnärzte, feminine Zahnärztin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Zahnarztes",
+      "Zahnarzts"
+     ],
+     "plural": [
+      "Zahnärzte"
+     ],
+     "defs": [
+      "dentist"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Zahnarzt",
+       "pl": "Zahnärzte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Zahnarztes, Zahnarzts",
+       "pl": "Zahnärzte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Zahnarzt, Zahnarzte1",
+       "pl": "Zahnärzten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Zahnarzt",
+       "pl": "Zahnärzte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Zeit": {
    "url": "https://en.wiktionary.org/wiki/Zeit",
    "fonte": "Wiktionary (en): Zeit",
@@ -52030,6 +58161,68 @@
        "sg": "Zeitung",
        "pl": "Zeitungen",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Zeitungsartikel": {
+   "url": "https://en.wiktionary.org/wiki/Zeitungsartikel",
+   "fonte": "Wiktionary (en): Zeitungsartikel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈt͡saɪ̯tʊŋsʔaʁˌtiːkl̩/",
+      "/ˈt͡saɪ̯tʊŋsʔaʁˌtɪkl̩/"
+     ],
+     "trecho": "IPA(key): /ˈt͡saɪ̯tʊŋsʔaʁˌtiːkl̩/, /ˈt͡saɪ̯tʊŋsʔaʁˌtɪkl̩/"
+    }
+   ],
+   "etimologia": [
+    "Zeitung +‎ -s- +‎ Artikel"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Zeitungsartikel m (strong, genitive Zeitungsartikels, plural Zeitungsartikel)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Zeitungsartikels"
+     ],
+     "plural": [
+      "Zeitungsartikel"
+     ],
+     "defs": [
+      "newspaper article"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Zeitungsartikel",
+       "pl": "Zeitungsartikel",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Zeitungsartikels",
+       "pl": "Zeitungsartikel",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Zeitungsartikel",
+       "pl": "Zeitungsartikeln",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Zeitungsartikel",
+       "pl": "Zeitungsartikel",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -76850,6 +83043,283 @@
        []
       ]
      ]
+    }
+   ]
+  },
+  "drehen": {
+   "url": "https://en.wiktionary.org/wiki/drehen",
+   "fonte": "Wiktionary (en): drehen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdʁeː(ə)n/",
+      "[ˈdʁeː.ən]",
+      "[ˈdʁe.n̩]",
+      "[dʁeːn]"
+     ],
+     "trecho": "IPA(key): /ˈdʁeː(ə)n/, [ˈdʁeː.ən], [ˈdʁe.n̩], [dʁeːn]"
+    },
+    {
+     "valores": [
+      "/ˈdʁeːhən/"
+     ],
+     "trecho": "IPA(key): /ˈdʁeːhən/ (rare, over-enunciated spelling pronunciation)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dræjen, dræhen, from Old High German drāen (akin to Old Saxon thrāian), from Proto-West Germanic *þrāan, from Proto-Germanic *þrēaną. Cognate with Bavarian drahn, Dutch draaien and English throw."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "drehen (weak, third-person singular present dreht, past tense drehte, past participle gedreht, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to turn",
+      "(reflexive) to turn (one’s body), turn around",
+      "(transitive) to roll, twist, make something revolve, rotate",
+      "(reflexive) to revolve, rotate, spin",
+      "(reflexive) to concern, to revolve around [with um (+ accusative)]",
+      "(ambitransitive, film) to shoot",
+      "(ambitransitive, smoking) to roll",
+      "(intransitive, automotive) to make a u-turn, turn around",
+      "(intransitive, table football) to let go of the handle while shooting, causing the pole to spin",
+      "to shape with a lathe"
+     ],
+     "exemplos": [
+      [
+       "Dreh den Spiegel etwas nach links!",
+       "Turn the mirror a little to the left!"
+      ],
+      [
+       "Dreh dich mal etwas nach links!",
+       "Turn a little to the left!"
+      ],
+      [
+       "Die Erde dreht sich um die Sonne.",
+       "The earth revolves around the sun."
+      ],
+      [
+       "Wir drehen, bis alles im Kasten ist.",
+       "We’re shooting until it’s all in the can."
+      ],
+      [
+       "Ich drehe hier mal, bei dem Verkehr nehmen wir besser die Landstraße.",
+       "I’m going to turn around here, in this kind of traffic we better take the country road."
+      ],
+      [
+       "Das zählt nicht, du hast gedreht!",
+       "That doesn't count, you spun the rod!"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to turn",
+       [
+        [
+         "Dreh den Spiegel etwas nach links!",
+         "Turn the mirror a little to the left!"
+        ]
+       ]
+      ],
+      [
+       "(reflexive) to turn (one’s body), turn around",
+       [
+        [
+         "Dreh dich mal etwas nach links!",
+         "Turn a little to the left!"
+        ]
+       ]
+      ],
+      [
+       "(transitive) to roll, twist, make something revolve, rotate",
+       []
+      ],
+      [
+       "(reflexive) to revolve, rotate, spin",
+       [
+        [
+         "Die Erde dreht sich um die Sonne.",
+         "The earth revolves around the sun."
+        ]
+       ]
+      ],
+      [
+       "(reflexive) to concern, to revolve around [with um (+ accusative)]",
+       []
+      ],
+      [
+       "(ambitransitive, film) to shoot",
+       [
+        [
+         "Wir drehen, bis alles im Kasten ist.",
+         "We’re shooting until it’s all in the can."
+        ]
+       ]
+      ],
+      [
+       "(ambitransitive, smoking) to roll",
+       []
+      ],
+      [
+       "(intransitive, automotive) to make a u-turn, turn around",
+       [
+        [
+         "Ich drehe hier mal, bei dem Verkehr nehmen wir besser die Landstraße.",
+         "I’m going to turn around here, in this kind of traffic we better take the country road."
+        ]
+       ]
+      ],
+      [
+       "(intransitive, table football) to let go of the handle while shooting, causing the pole to spin",
+       [
+        [
+         "Das zählt nicht, du hast gedreht!",
+         "That doesn't count, you spun the rod!"
+        ]
+       ]
+      ],
+      [
+       "to shape with a lathe",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "dreht"
+      ],
+      "past tense": [
+       "drehte"
+      ],
+      "past participle": [
+       "gedreht"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of drehen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "drehen"
+       ],
+       "pres|part": [
+        "drehend"
+       ],
+       "past|part": [
+        "gedreht"
+       ],
+       "1|s|pres": [
+        "ich drehe"
+       ],
+       "1|p|pres": [
+        "wir drehen"
+       ],
+       "1|s|sub:I": [
+        "ich drehe"
+       ],
+       "1|p|sub:I": [
+        "wir drehen"
+       ],
+       "2|s|pres": [
+        "du drehst"
+       ],
+       "2|p|pres": [
+        "ihr dreht"
+       ],
+       "2|s|sub:I": [
+        "du drehest"
+       ],
+       "2|p|sub:I": [
+        "ihr drehet"
+       ],
+       "3|s|pres": [
+        "er dreht"
+       ],
+       "3|p|pres": [
+        "sie drehen"
+       ],
+       "3|s|sub:I": [
+        "er drehe"
+       ],
+       "3|p|sub:I": [
+        "sie drehen"
+       ],
+       "1|s|pret": [
+        "ich drehte"
+       ],
+       "1|p|pret": [
+        "wir drehten"
+       ],
+       "1|s|sub:II": [
+        "ich drehte"
+       ],
+       "1|p|sub:II": [
+        "wir drehten"
+       ],
+       "2|s|pret": [
+        "du drehtest"
+       ],
+       "2|p|pret": [
+        "ihr drehtet"
+       ],
+       "2|s|sub:II": [
+        "du drehtest"
+       ],
+       "2|p|sub:II": [
+        "ihr drehtet"
+       ],
+       "3|s|pret": [
+        "er drehte"
+       ],
+       "3|p|pret": [
+        "sie drehten"
+       ],
+       "3|s|sub:II": [
+        "er drehte"
+       ],
+       "3|p|sub:II": [
+        "sie drehten"
+       ],
+       "s|imp": [
+        "dreh (du)",
+        "drehe (du)"
+       ],
+       "p|imp": [
+        "dreht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
     }
    ]
   },
@@ -103770,6 +110240,206 @@
     }
    ]
   },
+  "lehren": {
+   "url": "https://en.wiktionary.org/wiki/lehren",
+   "fonte": "Wiktionary (en): lehren",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈleːʁən/"
+     ],
+     "trecho": "IPA(key): /ˈleːʁən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German lēren, from Old High German lēren, from Proto-West Germanic *laiʀijan, from *laizō (“lore”), from Proto-Germanic *laizijaną, from *lizaną +‎ *-janą, stative from the root *leys- (“track, furrow, trace, trail”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "lehren (weak, third-person singular present lehrt, past tense lehrte, past participle gelehrt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive or intransitive) to teach (a class, a subject); to be a teacher",
+      "(formal, transitive) to teach [with accusative ‘someone’ and accusative ‘something’]"
+     ],
+     "exemplos": [
+      [
+       "Ich lehre Geschichte.",
+       "I teach history."
+      ],
+      [
+       "Sie lehrt an der Uni.",
+       "She's a teacher at the university."
+      ],
+      [
+       "Meine Großmutter lehrte mich das Stricken.",
+       "My grandmother taught me knitting."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive or intransitive) to teach (a class, a subject); to be a teacher",
+       [
+        [
+         "Ich lehre Geschichte.",
+         "I teach history."
+        ],
+        [
+         "Sie lehrt an der Uni.",
+         "She's a teacher at the university."
+        ]
+       ]
+      ],
+      [
+       "(formal, transitive) to teach [with accusative ‘someone’ and accusative ‘something’]",
+       [
+        [
+         "Meine Großmutter lehrte mich das Stricken.",
+         "My grandmother taught me knitting."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "lehrt"
+      ],
+      "past tense": [
+       "lehrte"
+      ],
+      "past participle": [
+       "gelehrt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of lehren (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "lehren"
+       ],
+       "pres|part": [
+        "lehrend"
+       ],
+       "past|part": [
+        "gelehrt"
+       ],
+       "1|s|pres": [
+        "ich lehre"
+       ],
+       "1|p|pres": [
+        "wir lehren"
+       ],
+       "1|s|sub:I": [
+        "ich lehre"
+       ],
+       "1|p|sub:I": [
+        "wir lehren"
+       ],
+       "2|s|pres": [
+        "du lehrst"
+       ],
+       "2|p|pres": [
+        "ihr lehrt"
+       ],
+       "2|s|sub:I": [
+        "du lehrest"
+       ],
+       "2|p|sub:I": [
+        "ihr lehret"
+       ],
+       "3|s|pres": [
+        "er lehrt"
+       ],
+       "3|p|pres": [
+        "sie lehren"
+       ],
+       "3|s|sub:I": [
+        "er lehre"
+       ],
+       "3|p|sub:I": [
+        "sie lehren"
+       ],
+       "1|s|pret": [
+        "ich lehrte"
+       ],
+       "1|p|pret": [
+        "wir lehrten"
+       ],
+       "1|s|sub:II": [
+        "ich lehrte"
+       ],
+       "1|p|sub:II": [
+        "wir lehrten"
+       ],
+       "2|s|pret": [
+        "du lehrtest"
+       ],
+       "2|p|pret": [
+        "ihr lehrtet"
+       ],
+       "2|s|sub:II": [
+        "du lehrtest"
+       ],
+       "2|p|sub:II": [
+        "ihr lehrtet"
+       ],
+       "3|s|pret": [
+        "er lehrte"
+       ],
+       "3|p|pret": [
+        "sie lehrten"
+       ],
+       "3|s|sub:II": [
+        "er lehrte"
+       ],
+       "3|p|sub:II": [
+        "sie lehrten"
+       ],
+       "s|imp": [
+        "lehr (du)",
+        "lehre (du)"
+       ],
+       "p|imp": [
+        "lehrt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "leicht": {
    "url": "https://en.wiktionary.org/wiki/leicht",
    "fonte": "Wiktionary (en): leicht",
@@ -108726,6 +115396,144 @@
        ],
        "3|p|dep|sub:II": [
         "dass sie mitteilten"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "mittel": {
+   "url": "https://en.wiktionary.org/wiki/mittel",
+   "fonte": "Wiktionary (en): mittel",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmɪtəl/",
+      "[ˈmɪtəl]",
+      "[ˈmɪtl̩]"
+     ],
+     "trecho": "IPA(key): /ˈmɪtəl/, [ˈmɪtəl], [ˈmɪtl̩]"
+    }
+   ],
+   "etimologia": [
+    "See Mittel (“median”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "mittel (strong nominative masculine singular (dated) mitteler or mittler, comparative mittler, superlative am mittelsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(relational, now archaic in the positive, see usage notes) middle, in the middle",
+      "(informal, predicative, invariable) average, middling",
+      "(phonetics) mid"
+     ],
+     "exemplos": [
+      [
+       "Wie ist die Klassenarbeit gelaufen? Na ja, so mittel.",
+       "How did the class work go? Well, so \"average\"."
+      ],
+      [
+       "mittlerer Vokal",
+       "mid vowel"
+      ]
+     ],
+     "adj": {
+      "comparative": [
+       "mittler"
+      ],
+      "superlative": [
+       "am mittelsten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist mittel",
+       "sie ist mittel",
+       "es ist mittel",
+       "sie sind mittel"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "mitteler1mittler1",
+        "mittele1mittle1",
+        "mitteles1mittles1",
+        "mittele1mittle1"
+       ],
+       "genitive": [
+        "mittelen1mittlen1",
+        "mitteler1mittler1",
+        "mittelen1mittlen1",
+        "mitteler1mittler1"
+       ],
+       "dative": [
+        "mittelem1mittlem1",
+        "mitteler1mittler1",
+        "mittelem1mittlem1",
+        "mittelen1mittlen1"
+       ],
+       "accusative": [
+        "mittelen1mittlen1",
+        "mittele1mittle1",
+        "mitteles1mittles1",
+        "mittele1mittle1"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der mittele1der mittle1",
+        "die mittele1die mittle1",
+        "das mittele1das mittle1",
+        "die mittelen1die mittlen1"
+       ],
+       "genitive": [
+        "des mittelen1des mittlen1",
+        "der mittelen1der mittlen1",
+        "des mittelen1des mittlen1",
+        "der mittelen1der mittlen1"
+       ],
+       "dative": [
+        "dem mittelen1dem mittlen1",
+        "der mittelen1der mittlen1",
+        "dem mittelen1dem mittlen1",
+        "den mittelen1den mittlen1"
+       ],
+       "accusative": [
+        "den mittelen1den mittlen1",
+        "die mittele1die mittle1",
+        "das mittele1das mittle1",
+        "die mittelen1die mittlen1"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein mitteler1ein mittler1",
+        "eine mittele1eine mittle1",
+        "ein mitteles1ein mittles1",
+        "(keine) mittelen1(keine) mittlen1"
+       ],
+       "genitive": [
+        "eines mittelen1eines mittlen1",
+        "einer mittelen1einer mittlen1",
+        "eines mittelen1eines mittlen1",
+        "(keiner) mittelen1(keiner) mittlen1"
+       ],
+       "dative": [
+        "einem mittelen1einem mittlen1",
+        "einer mittelen1einer mittlen1",
+        "einem mittelen1einem mittlen1",
+        "(keinen) mittelen1(keinen) mittlen1"
+       ],
+       "accusative": [
+        "einen mittelen1einen mittlen1",
+        "eine mittele1eine mittle1",
+        "ein mitteles1ein mittles1",
+        "(keine) mittelen1(keine) mittlen1"
        ]
       }
      }
@@ -115397,6 +122205,218 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "recht": {
+   "url": "https://en.wiktionary.org/wiki/recht",
+   "fonte": "Wiktionary (en): recht",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʁɛçt/",
+      "[ʁɛçtʰ]"
+     ],
+     "trecho": "(Germany) IPA(key): /ʁɛçt/, [ʁɛçtʰ]"
+    },
+    {
+     "valores": [
+      "/rɛçt/",
+      "[rɛçtʰ]"
+     ],
+     "trecho": "(Austria, Switzerland) IPA(key): /rɛçt/, [rɛçtʰ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German rëht, from Old High German rëht, from Proto-West Germanic *reht (“right, straight”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "recht (strong nominative masculine singular rechter, comparative rechter, superlative am rechtesten or (very rare) am rechtsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "right, right-hand (direction)",
+      "proper, correct, right",
+      "true, real",
+      "just, lawful",
+      "(geometry) measuring 90 degrees (of an angle)"
+     ],
+     "exemplos": [
+      [
+       "die rechte Hand",
+       "the right hand"
+      ],
+      [
+       "Auf der rechten Straßenseite liegt ein Supermarkt.",
+       "There's a supermarket on the right-hand side of the road."
+      ],
+      [
+       "im rechten Augenblick",
+       "in the right moment"
+      ],
+      [
+       "auf der rechten Spur",
+       "on the right track"
+      ],
+      [
+       "rechter Winkel",
+       "right angle"
+      ]
+     ],
+     "adj": {
+      "comparative": [
+       "rechter"
+      ],
+      "superlative": [
+       "am rechtesten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist recht",
+       "sie ist recht",
+       "es ist recht",
+       "sie sind recht"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "rechter",
+        "rechte",
+        "rechtes",
+        "rechte"
+       ],
+       "genitive": [
+        "rechten",
+        "rechter",
+        "rechten",
+        "rechter"
+       ],
+       "dative": [
+        "rechtem",
+        "rechter",
+        "rechtem",
+        "rechten"
+       ],
+       "accusative": [
+        "rechten",
+        "rechte",
+        "rechtes",
+        "rechte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der rechte",
+        "die rechte",
+        "das rechte",
+        "die rechten"
+       ],
+       "genitive": [
+        "des rechten",
+        "der rechten",
+        "des rechten",
+        "der rechten"
+       ],
+       "dative": [
+        "dem rechten",
+        "der rechten",
+        "dem rechten",
+        "den rechten"
+       ],
+       "accusative": [
+        "den rechten",
+        "die rechte",
+        "das rechte",
+        "die rechten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein rechter",
+        "eine rechte",
+        "ein rechtes",
+        "(keine) rechten"
+       ],
+       "genitive": [
+        "eines rechten",
+        "einer rechten",
+        "eines rechten",
+        "(keiner) rechten"
+       ],
+       "dative": [
+        "einem rechten",
+        "einer rechten",
+        "einem rechten",
+        "(keinen) rechten"
+       ],
+       "accusative": [
+        "einen rechten",
+        "eine rechte",
+        "ein rechtes",
+        "(keine) rechten"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "recht",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "very, quite, rather, pretty, fairly",
+      "well, right",
+      "exactly"
+     ],
+     "exemplos": [
+      [
+       "Es ist recht warm heute Abend.",
+       "It's quite warm tonight."
+      ],
+      [
+       "recht klein",
+       "smallish"
+      ],
+      [
+       "ganz recht",
+       "that's right"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "very, quite, rather, pretty, fairly",
+       [
+        [
+         "Es ist recht warm heute Abend.",
+         "It's quite warm tonight."
+        ],
+        [
+         "recht klein",
+         "smallish"
+        ]
+       ]
+      ],
+      [
+       "well, right",
+       [
+        [
+         "ganz recht",
+         "that's right"
+        ]
+       ]
+      ],
+      [
+       "exactly",
+       []
+      ]
+     ]
     }
    ]
   },
@@ -148120,6 +155140,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Übungsbuch": {
+   "url": "https://en.wiktionary.org/wiki/Übungsbuch",
+   "fonte": "Wiktionary (en): Übungsbuch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈyːbʊŋsbuːx/"
+     ],
+     "trecho": "IPA(key): /ˈyːbʊŋsbuːx/"
+    }
+   ],
+   "etimologia": [
+    "From Übung +‎ -s- +‎ Buch."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Übungsbuch n (strong, genitive Übungsbuches or Übungsbuchs, plural Übungsbücher)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Übungsbuches",
+      "Übungsbuchs"
+     ],
+     "plural": [
+      "Übungsbücher"
+     ],
+     "defs": [
+      "reader, book of exercises"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Übungsbuch",
+       "pl": "Übungsbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Übungsbuches, Übungsbuchs",
+       "pl": "Übungsbücher",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Übungsbuch, Übungsbuche1",
+       "pl": "Übungsbüchern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Übungsbuch",
+       "pl": "Übungsbücher",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },

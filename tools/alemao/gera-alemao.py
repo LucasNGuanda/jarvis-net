@@ -3634,6 +3634,99 @@ if FB_PT:
                       "cred": "irmãos Grimm, Kinder- und Haus-Märchen, 7ª edição, 1857 (Wikisource em alemão); inglês: tradução de Margaret Hunt, 1884 (Wikisource em inglês)", "urlDe": _b["url_de"], "urlEn": _b["url_en"], "grafia": _b["grafia"]})
 LEIT = {"miudas": MIUDAS, "frases": LT_FR, "textos": LT_TX, "urlTat": "https://tatoeba.org/en/sentences/show/"}
 
+# =====================================================================================================================
+# DL06: PALAVRAS COMPOSTAS. O corte de cada palavra é o que a ETIMOLOGIA do verbete escreve ("A +‎ B", "A +‎ -es- +‎ B"), nunca
+# um corte feito pelo site. ETIM traz o corte de toda palavra baixada que o tenha; NOMC é o banco dos compostos só deste tema
+# (lista CP_PT: [palavra, palavra em inglês que tem de estar numa definição, tradução]); todo item de CP_PT precisa ter corte.
+# =====================================================================================================================
+def et_partes(et):
+    """o primeiro corte 'A + B (+ C)' no COMEÇO da etimologia ("From A + B", "Compound of A + B"…); glosas entre parênteses saem"""
+    t = re.sub(r"\s*\([^)]*\)", "", (et or "").replace("‎", ""))
+    m = re.match(r"^(?:From |(?:[A-Z][a-z]+ )?[Cc]ompound (?:word )?(?:of|from) |A dvandva compound of )?([^\s+,.;]+) \+ ([^\s+,.;]+)(?: \+ ([^\s+,.;]+))?", t)
+    return [x for x in m.groups() if x] if m else None
+CP_PT = [
+    ["Arbeitsplatz", "workplace", "local de trabalho"], ["Arbeitszeit", "working hours", "horário de trabalho"], ["Atomkern", "nucleus", "núcleo atômico"],
+    ["Blutdruck", "blood pressure", "pressão arterial"], ["Eigentumswohnung", "condominium", "apartamento próprio"], ["Einheitskreis", "unit circle", "círculo unitário"],
+    ["Erdbeben", "earthquake", "terremoto"], ["Feiertag", "holiday", "feriado"], ["Fugenelement", "linking element", "elemento de ligação"],
+    ["Geschwindigkeitsbegrenzung", "speed limit", "limite de velocidade"], ["Hausnummer", "house number", "número da casa"], ["Haustier", "domestic animal", "animal doméstico"],
+    ["Höhenlinie", "contour line", "curva de nível"], ["Jahrhundert", "century", "século"], ["Kernenergie", "nuclear energy", "energia nuclear"],
+    ["Kernkraftwerk", "nuclear power plant", "usina nuclear"], ["Kraftfeld", "force field", "campo de força"], ["Kraftwerk", "power plant", "usina de energia"],
+    ["Kreisbahn", "orbit", "órbita circular"], ["Kreisfläche", "area of a circle", "área do círculo"], ["Ladungsträger", "charge carrier", "portador de carga"],
+    ["Lehrbuch", "textbook", "livro didático"], ["Lichtjahr", "light year", "ano-luz"], ["Lichtquelle", "source of light", "fonte de luz"],
+    ["Lichtstrahl", "ray of light", "raio de luz"], ["Lieblingsbuch", "favorite book", "livro preferido"], ["Luftdruck", "air pressure", "pressão do ar"],
+    ["Lösungsmenge", "solution set", "conjunto solução"], ["Maßeinheit", "unit of measure", "unidade de medida"], ["Mengenlehre", "set theory", "teoria dos conjuntos"],
+    ["Naturgesetz", "law of nature", "lei da natureza"], ["Naturwissenschaft", "natural science", "ciência natural"], ["Nullpunkt", "zero point", "ponto zero"],
+    ["Quadratwurzel", "square root", "raiz quadrada"], ["Rathaus", "town hall", "prefeitura (o prédio)"], ["Raumzeit", "spacetime", "espaço-tempo"],
+    ["Schallgeschwindigkeit", "speed of sound", "velocidade do som"], ["Schnittpunkt", "intersection", "ponto de interseção"], ["Sonnenenergie", "solar energy", "energia solar"],
+    ["Stromstärke", "current", "intensidade da corrente"], ["Stundenplan", "timetable", "horário de aulas"],
+    ["Tagebuch", "diary", "diário"], ["Taschenbuch", "paperback", "livro de bolso"], ["Teilchenbeschleuniger", "particle accelerator", "acelerador de partículas"],
+    ["Tierarzt", "veterinarian", "veterinário"], ["Universitätsstadt", "university town", "cidade universitária"], ["Wahrscheinlichkeitsrechnung", "probability theory", "cálculo de probabilidades"],
+    ["Wasserdruck", "water pressure", "pressão da água"], ["Wasserkraft", "hydropower", "energia hidráulica"], ["Weltraum", "space", "espaço sideral"],
+    ["Wendepunkt", "turning point", "ponto de virada; ponto de inflexão"], ["Windkraft", "wind power", "energia eólica"], ["Wirkungsgrad", "efficiency", "rendimento, eficiência"],
+    ["Wochentag", "weekday", "dia da semana"], ["Wohnungstür", "apartment door", "porta do apartamento"], ["Zahlentheorie", "number theory", "teoria dos números"],
+    ["Zahnarzt", "dentist", "dentista"], ["Zeitpunkt", "point in time", "instante, momento"], ["Zeitungsartikel", "newspaper article", "artigo de jornal"],
+    ["Übungsbuch", "book of exercises", "livro de exercícios"], ["Lichtgeschwindigkeit", "speed of light", "velocidade da luz"],
+]
+# as PARTES dos cortes que não estão em nenhum outro banco: [palavra, classe do dicionário, palavra em inglês da definição, tradução]
+CPP_PT = [
+    ["Artikel", "Noun", "article", "artigo"], ["Beben", "Noun", "quake", "tremor"], ["Begrenzung", "Noun", "limit", "limite"], ["Beschleuniger", "Noun", "accelerator", "acelerador"],
+    ["Blei", "Noun", "lead", "chumbo"], ["Blut", "Noun", "blood", "sangue"], ["Bund", "Noun", "federation", "federação, união"], ["Eck", "Noun", "Ecke", "canto (forma regional de Ecke)"],
+    ["Ecke", "Noun", "corner", "canto, esquina"], ["Feier", "Noun", "celebration", "festa, celebração"], ["Flug", "Noun", "flight", "voo"], ["Fuge", "Noun", "joint", "junta (entre tijolos)"],
+    ["Grad", "Noun", "degree", "grau"], ["Grenze", "Noun", "border", "fronteira, limite"], ["Inhalt", "Noun", "content", "conteúdo"], ["Kohle", "Noun", "coal", "carvão"],
+    ["Kranker", "Noun", "sick person", "doente (a pessoa)"], ["Liebling", "Noun", "favorite", "preferido, querido"], ["Linie", "Noun", "line", "linha"], ["Mittel", "Noun", "means", "meio"],
+    ["Nummer", "Noun", "number", "número"], ["Platz", "Noun", "space", "lugar, praça"], ["Rechnung", "Noun", "calculation", "conta, cálculo"], ["Schein", "Noun", "note", "nota, cédula; brilho"],
+    ["Schnitt", "Noun", "cut", "corte"], ["Strahl", "Noun", "ray", "raio (de luz), feixe"], ["Stärke", "Noun", "strength", "força, intensidade"], ["System", "Noun", "system", "sistema"],
+    ["Tier", "Noun", "animal", "animal"], ["Träger", "Noun", "carrier", "portador"], ["Wende", "Noun", "turn", "virada"], ["Werk", "Noun", "factory", "obra; fábrica"],
+    ["Wind", "Noun", "wind", "vento"], ["Wirkung", "Noun", "effect", "efeito"], ["Zahn", "Noun", "tooth", "dente"], ["Stift", "Noun", "pencil", "lápis, pino"],
+    ["Schirm", "Noun", "screen", "anteparo, tela; guarda-chuva"], ["Zeug", "Noun", "gear", "coisas, equipamento"], ["Dieb", "Noun", "thief", "ladrão"], ["Hof", "Noun", "yard", "pátio"],
+    ["Garten", "Noun", "garden", "jardim"], ["Zimmer", "Noun", "room", "quarto, sala"], ["Lösung", "Noun", "solution", "solução"], ["Ladung", "Noun", "charge", "carga"],
+    ["Wahrscheinlichkeit", "Noun", "probability", "probabilidade"], ["Zeitung", "Noun", "newspaper", "jornal"], ["Wohnung", "Noun", "apartment", "apartamento, moradia"], ["Übung", "Noun", "exercise", "exercício"],
+    ["Universität", "Noun", "university", "universidade"], ["Eigentum", "Noun", "ownership", "propriedade"], ["Luft", "Noun", "air", "ar"], ["Impuls", "Noun", "momentum", "quantidade de movimento"],
+    ["Aufgabe", "Noun", "task", "tarefa"], ["Gewicht", "Noun", "weight", "peso"], ["Wurzel", "Noun", "root", "raiz"], ["Quadrat", "Noun", "square", "quadrado"],
+    ["Welt", "Noun", "world", "mundo"], ["Raum", "Noun", "space", "espaço"], ["Erde", "Noun", "earth", "terra"], ["Tasche", "Noun", "pocket", "bolso; bolsa"],
+    ["Stunde", "Noun", "hour", "hora; aula"], ["Plan", "Noun", "plan", "plano"], ["Rat", "Noun", "council", "conselho"], ["Arzt", "Noun", "doctor", "médico"],
+    ["Woche", "Noun", "week", "semana"], ["Quelle", "Noun", "source", "fonte"], ["Lehre", "Noun", "doctrine", "doutrina, ensino"], ["Höhe", "Noun", "height", "altura"],
+    ["Maß", "Noun", "measure", "medida"], ["Atom", "Noun", "atom", "átomo"], ["Schall", "Noun", "sound", "som"], ["Sonne", "Noun", "sun", "sol"],
+    ["Stadt", "Noun", "city", "cidade"], ["Tür", "Noun", "door", "porta"], ["Stelle", "Noun", "spot", "lugar, posição"], ["Menge", "Noun", "quantity", "quantidade; conjunto"],
+    ["Null", "Noun", "zero", "zero"], ["Dreh", "Noun", "turn", "giro"],
+    ["drehen", "Verb", "turn", "girar"], ["lehren", "Verb", "teach", "ensinar"], ["recht", "Adjective", "right", "direito; reto"], ["sauer", "Adjective", "sour", "azedo, ácido"],
+]
+NOMC = {}; NOMP = {}; CPARTES = {}
+_tem = lambda w: w in BANCO8 or w in NOML or w in NOMC or w in NOMP
+for w, en_, pt_ in CP_PT:
+    if _tem(w): erros.append("CP_PT: %s já está no banco" % w); continue
+    x = faz(w, "Noun", en_, pt_, exige_ipa=False)
+    if x: NOMC[w] = x
+for w, cl_, en_, pt_ in CPP_PT:
+    if cl_ == "Noun":
+        if _tem(w): continue                                   # a parte já está noutro banco: vale a entrada de lá
+        x = faz(w, "Noun", en_, pt_, exige_ipa=False)
+        if x: NOMP[w] = x
+    else:
+        p_ = D["palavras"].get(w)
+        es = [e for e in (p_ or {"entradas": []})["entradas"] if e["classe"] == cl_ and palavra_en(e["defs"], en_)]
+        if not es: erros.append("CPP_PT: %s sem entrada %s com '%s' na definição" % (w, cl_, en_)); continue
+        CPARTES[w] = {"cl": CL_PT[cl_], "pt": pt_, "en": next(d for d in es[0]["defs"] if palavra_en([d], en_))[:90], "url": p_["url"]}
+ETIM = {}
+for w, p_ in D["palavras"].items():
+    _e = (p_.get("etimologia") or [""])[0]; _c = et_partes(_e)
+    if _c: ETIM[w] = {"partes": _c, "et": _e[:220]}
+for w in NOMC:
+    if w not in ETIM: erros.append("CP_PT: %s não tem corte na etimologia do verbete" % w)
+    elif any(re.match(r"^-|-$", q) for q in (ETIM[w]["partes"][0], ETIM[w]["partes"][-1])): erros.append("CP_PT: o corte de %s não começa e termina em palavra: %s" % (w, ETIM[w]["partes"]))
+# toda parte escrita no corte aparece, tal qual, na etimologia do verbete
+conf.append(("DL06: %d cortes de etimologia lidos; cada parte está no texto da etimologia" % len(ETIM), all(q in ETIM[w]["et"].replace("‎", "") for w in ETIM for q in ETIM[w]["partes"])))
+conf.append(("DL06: os %d compostos de CP_PT têm corte" % len(NOMC), all(w in ETIM for w in NOMC)))
+# parte cujo verbete tem OUTRA entrada, de outro gênero, que é a que entra no composto: [palavra, palavra em inglês da definição dessa entrada, tradução]
+CPO_PT = [["Moment", "momentum", "momento (grandeza física)"]]
+CPOUTRA = {}
+for w, en_, pt_ in CPO_PT:
+    es = [e for e in D["palavras"][w]["entradas"] if e["classe"] == "Noun" and palavra_en(e["defs"], en_)]
+    gs = [G_PT[g] for g in (es[0]["generos"] if es else []) if g in G_PT]
+    if not gs: erros.append("CPO_PT: %s sem entrada de substantivo com '%s'" % (w, en_)); continue
+    CPOUTRA[w] = {"g": gs[0], "pt": pt_, "en": next(d for d in es[0]["defs"] if palavra_en([d], en_))[:90]}
+CPS = {"etim": ETIM, "partes": CPARTES, "outra": CPOUTRA}
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3644,7 +3737,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "NOMC": NOMC, "NOMP": NOMP, "CPS": CPS, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
