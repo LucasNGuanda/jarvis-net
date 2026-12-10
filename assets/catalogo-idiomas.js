@@ -39,7 +39,7 @@ window.CATALOGO.push(
     ["DL01","Textos nível A1",[],true],
     ["DL02","Textos nível A2",[],true],
     ["DL03","Textos nível B1",[],true],
-    ["DL04","Vocabulário de física em alemão",[]],
+    ["DL04","Vocabulário de física em alemão",[],true],
     ["DL05","Vocabulário de matemática em alemão",[]],
     ["DL06","Palavras compostas: como desmontar",[]],
     ["DL07","Falsos amigos",[]],
