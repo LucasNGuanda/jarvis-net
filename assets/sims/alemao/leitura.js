@@ -47,7 +47,7 @@
   Z.ltItens = (L) => L.flatMap((f) => Z.ltPalavras(f.de).map((x, i) => ({ f, w: x.t, i, L: x.L, x }))).filter((it) => it.L.length);
 
   /* ---------- laboratórios ---------- */
-  /* nome: "Leitor: clique na palavra e veja de onde ela vem" · matéria: Alemão · tema: DL01 */
+  /* nome: "Leitor: clique na palavra e veja de onde ela vem" · matéria: Alemão · tema: DL01, DL02 */
   SIM.deLeitor = (el, F, op) => { const T = (op && op.textos) || Z.ltTextos("A1"); let k = 0, lin = 0, sel = null, trad = false;
     el.insertAdjacentHTML("beforeend", `<div class="ctrls"><div><p style="margin:0 0 4px;font-size:13px;color:var(--ink2)">texto</p><div class="bts"><select data-v="sel" class="bt peq" aria-label="texto" style="font-size:15px;padding:5px 8px;max-width:420px">${T.map((t, i) => `<option value="${i}">${esc(t.tit)}</option>`).join("")}</select><button class="bt peq" data-v="prox">próximo</button><button class="bt peq" data-v="trad">mostrar tradução</button><button class="bt peq" data-v="ouvir">ouvir</button></div></div></div><div class="palco" data-v="pal" style="padding:14px 16px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="semvoz" style="color:var(--warn)"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), cob = () => Z.leCobertura(T[k].de);
@@ -62,7 +62,7 @@
     if (SIM.deBotaoOuvir) SIM.deBotaoOuvir(el, () => T[k].de.join(" "));
     SIM.deLeitor._ult = { poe, clica, traduz, textos: () => T, est: () => ({ k, id: T[k].id, lin, sel, trad, cob: cob(), total: T.length, st: q("[data-v=st]").textContent, pontilhadas: [...el.querySelectorAll("[data-w]")].filter((s) => /dotted/.test(s.getAttribute("style"))).map((s) => s.textContent), pal: q("[data-v=pal]").textContent }) }; desenha(); };
 
-  /* nome: "Qual é a tradução? Leia e escolha" · matéria: Alemão · tema: DL01 */
+  /* nome: "Qual é a tradução? Leia e escolha" · matéria: Alemão · tema: DL01, DL02 */
   SIM.deLeTraduz = (el, F, op) => { const L = (op && op.frases) || Z.ltFrases("A1"); let r = rng(1), k = 0, res = null, certos = 0, feitos = 0, ops = [];
     el.insertAdjacentHTML("beforeend", `<div class="leitor" data-v="lt"></div><div data-v="ops" style="display:grid;gap:6px;max-width:640px;margin:6px auto"></div><div class="bts" style="justify-content:center"><button class="bt peq" data-v="prox">outra frase</button><button class="bt peq" data-v="ouvir">ouvir</button></div><div class="status" data-v="semvoz" style="color:var(--warn)"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -76,7 +76,7 @@
     q("[data-v=prox]").addEventListener("click", prox); if (SIM.deBotaoOuvir) SIM.deBotaoOuvir(el, () => L[k].de);
     SIM.deLeTraduz._ult = { semente: (n) => { r = rng(n); certos = feitos = 0; prox(); }, poe: (i) => { k = i; arma(); }, responde, frases: () => L, est: () => ({ k, de: L[k].de, certa: L[k].pt, ops: ops.slice(), res, certos, feitos }) }; arma(); };
 
-  /* nome: "Complete a frase: escreva a palavra que falta" · matéria: Alemão · tema: DL01 */
+  /* nome: "Complete a frase: escreva a palavra que falta" · matéria: Alemão · tema: DL01, DL02 */
   SIM.deLeLacuna = (el, F, op) => { const L = ((op && op.frases) || Z.ltFrases("A1")).filter((f) => Z.ltLacunas(f.de).length); let r = rng(1), k = 0, lac = Z.ltLacunas(L[0].de)[0], res = null, certos = 0, feitos = 0, dica = false;
     el.insertAdjacentHTML("beforeend", `<div class="leitor" data-v="lt"></div><div style="padding:6px 18px"><div class="bts" style="justify-content:center"><input type="text" data-v="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="a palavra que falta" placeholder="a palavra que falta" style="font-size:18px;padding:6px 10px;width:260px"></div><div data-v="tec"></div><div class="bts" style="justify-content:center;margin-top:6px"><button class="bt" data-v="conf">conferir</button><button class="bt peq" data-v="dica">dica</button><button class="bt peq" data-v="prox">outra</button></div></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), alvo = () => Z.lePalavras(L[k].de)[lac];
@@ -92,7 +92,7 @@
     q("[data-v=conf]").addEventListener("click", () => responde(q("[data-v=in]").value)); q("[data-v=in]").addEventListener("keydown", (e) => { if (e.key === "Enter") responde(q("[data-v=in]").value); }); q("[data-v=prox]").addEventListener("click", prox); q("[data-v=dica]").addEventListener("click", () => { dica = true; desenha(); });
     SIM.deLeLacuna._ult = { semente: (n) => { r = rng(n); certos = feitos = 0; prox(); }, poe: (i, l) => arma(i, l), responde, frases: () => L, est: () => ({ k, de: L[k].de, lac, alvo: alvo(), res, certos, feitos, t: q("[data-v=lt]").textContent }) }; desenha(); };
 
-  /* nome: "Remonte a frase: ponha as palavras na ordem da fonte" · matéria: Alemão · tema: DL01 */
+  /* nome: "Remonte a frase: ponha as palavras na ordem da fonte" · matéria: Alemão · tema: DL01, DL02 */
   SIM.deLeMonta = (el, F, op) => { const L = Z.ltMontaveis((op && op.frases) || Z.ltFrases("A1")); let r = rng(1), k = 0, pecas = [], ordem = [], usados = [], res = null, certos = 0, feitos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="leitor" data-v="lt"></div><div class="bts" data-v="pc" style="justify-content:center"></div><div class="bts" style="justify-content:center;margin-top:6px"><button class="bt" data-v="conf">conferir</button><button class="bt peq" data-v="desf">desfazer</button><button class="bt peq" data-v="prox">outra</button></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), certa = () => Z.ltPecas(L[k].de), fim = () => (L[k].de.match(/[.!?]+$/) || [""])[0];
