@@ -3206,6 +3206,215 @@ conf.append(("DG20: frases conferidas", len(FRK) == len(FRK_PT)))
 KONJ1 = {"frases": FRK, "tempos": KJ_TEMPOS, "par": KJ_PAR, "plus": KJ_PLUS, "longo": KJ_LONGO, "ex": KJ_EX, "fins": KJ_FINS, "modelos": KJ_MOD, "cruz": {"ok": kj_cruz[0], "n": kj_cruz[1], "fora": kj_cruz[2]},
          "expr": KJ_EXPR, "sei": KJ_SEI, "urls": {"Subjunctive_mood": WP + "Subjunctive_mood", "Indirect_speech": WP + "Indirect_speech"}}
 
+# ================= DG21: numerais, horas e datas =================
+# Fontes: a caixa "German numbers" de cada verbete de numeral do Wiktionary (cardinal, ordinal, -mal, -fach, fração), uma frase da
+# Wikipedia "German grammar" (unidade antes da dezena) e a seção "Austria, Germany, Switzerland" de "Date and time notation in Europe"
+# (data em algarismos, abreviações de dias e meses, tabela das horas). A Wikipedia em inglês não tem página de numerais alemães.
+NUM_PT = [[0, "null"], [1, "eins"], [2, "zwei"], [3, "drei"], [4, "vier"], [5, "fünf"], [6, "sechs"], [7, "sieben"], [8, "acht"], [9, "neun"], [10, "zehn"], [11, "elf"], [12, "zwölf"],
+          [13, "dreizehn"], [14, "vierzehn"], [15, "fünfzehn"], [16, "sechzehn"], [17, "siebzehn"], [18, "achtzehn"], [19, "neunzehn"], [20, "zwanzig"], [21, "einundzwanzig"], [22, "zweiundzwanzig"],
+          [30, "dreißig"], [40, "vierzig"], [50, "fünfzig"], [60, "sechzig"], [70, "siebzig"], [80, "achtzig"], [90, "neunzig"], [100, "hundert"], [1000, "tausend"], [1000000, "Million"], [1000000000, "Milliarde"]]
+NM_EN = {1000000: "million", 1000000000: "billion"}
+def _cx(c, rot): return c.get(rot) or c.get(rot + " (Germany, Austria)") or ""
+NM_CARD = []; NM_EIN = None
+for n_, w in NUM_PT:
+    p_ = D["palavras"].get(w); cx_ = (p_ or {}).get("numbox")
+    if not p_ or not cx_: erros.append("NUM_PT: verbete sem a caixa 'German numbers': " + w); continue
+    e_ = next((e for e in p_["entradas"] if any("(cardinal number)" in d for d in e["defs"])), None)
+    if not e_: erros.append("NUM_PT: %s sem definição '(cardinal number)'" % w); continue
+    c_ = cx_["campos"]; card = [re.sub(r"^\(before a noun\) ", "", x.strip()) for x in _cx(c_, "Cardinal").split(", ")]
+    if n_ == 1:
+        if "(before a noun) ein" not in _cx(c_, "Cardinal"): erros.append("NUM_PT: a caixa de eins não traz 'ein' antes de substantivo")
+        NM_EIN = "ein"; card = ["eins"]
+    if n_ >= 1000000: card = [re.sub(r"^eine ", "", x) for x in card]
+    if card[0] != w: erros.append("NUM_PT: a caixa de %s dá outro cardinal: %s" % (w, card))
+    ab_ = c_.get("Ordinal abbreviation", "")
+    if ab_ and re.sub(r"[. ]", "", ab_.split(",")[0]) != str(n_): erros.append("NUM_PT: %s não vale %d na caixa (%s)" % (w, n_, ab_))
+    if not ab_ and NM_EN.get(n_, "?") not in " ".join(e_["defs"]): erros.append("NUM_PT: %s sem valor conferido" % w)
+    d_ = next(d for d in e_["defs"] if "(cardinal number)" in d)
+    if n_ < 1000000 and not ab_: erros.append("NUM_PT: %s sem abreviação do ordinal" % w)
+    x = {"n": n_, "w": w, "alt": card[1:], "ord": _cx(c_, "Ordinal"), "seq": _cx(c_, "Sequence adverb"), "adv": _cx(c_, "Adverbial"), "mult": _cx(c_, "Multiplier"), "frac": _cx(c_, "Fractional"), "en": d_[:70], "cl": CL_PT.get(e_["classe"], e_["classe"]), "url": WT + w}
+    if e_["generos"]: x["g"] = G_PT[e_["generos"][0]]
+    if p_["pronuncia"]: x["ipa"] = re.match(r"^(/[^/]+/|\[[^\]]+\]|.*)", p_["pronuncia"][0]["valores"][0]).group(1)
+    if not x["ord"]: erros.append("NUM_PT: %s sem ordinal na caixa" % w)
+    NM_CARD.append(x)
+NMW = {x["n"]: x for x in NM_CARD}
+# os verbetes dos ordinais confirmam a caixa do cardinal
+NM_ORDV = {}
+for w in ["erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte", "neunte", "zehnte", "zwanzigste"]:
+    p_ = D["palavras"].get(w); e_ = next((e for e in (p_ or {"entradas": []})["entradas"] if any("(ordinal number)" in d for d in e["defs"])), None)
+    n_ = next((x["n"] for x in NM_CARD if x["ord"] == w), None)
+    if not e_ or n_ is None: erros.append("DG21: ordinal sem verbete ou sem cardinal que aponte para ele: " + w); continue
+    if _cx(p_.get("numbox", {"campos": {}})["campos"], "Ordinal") != w: erros.append("DG21: a caixa do verbete %s não o dá como ordinal" % w)
+    NM_ORDV[w] = {"n": n_, "en": next(d for d in e_["defs"] if "(ordinal number)" in d)[:60]}
+conf.append(("DG21: 34 numerais com caixa e 11 ordinais com verbete", len(NM_CARD) == 34 and len(NM_ORDV) == 11))
+
+# a regra de escrita de 0 a 99 (a mesma do site, em assets/sims/alemao/numeros.js): caixa até 20 e nas dezenas; unidade + und + dezena, com "ein"
+def nm_nome(n, antes=False):
+    if n in NMW and n <= 20 or (n in NMW and n % 10 == 0 and n < 100): return NM_EIN if (n == 1 and antes) else NMW[n]["w"]
+    u, d = n % 10, n - n % 10
+    return (NM_EIN if u == 1 else NMW[u]["w"]) + "und" + NMW[d]["w"]
+def nm_h12(h): return nm_nome(h % 12 or 12)
+def nm_h24(h, m): return nm_nome(h, True) + " Uhr" + (" " + nm_nome(m) if m else "")
+def nm_rel(h, m):
+    a, b = nm_h12(h), nm_h12(h + 1)
+    return {0: [a + " Uhr", a, "um " + a], 5: ["fünf nach " + a], 10: ["zehn nach " + a], 15: ["viertel nach " + a], 20: ["zwanzig nach " + a, "zehn vor halb " + b], 25: ["fünf vor halb " + b], 30: ["halb " + b],
+            35: ["fünf nach halb " + b], 40: ["zwanzig vor " + b, "zehn nach halb " + b], 45: ["viertel vor " + b], 50: ["zehn vor " + b], 55: ["fünf vor " + b]}.get(m, [])
+def nm_abs(h, m): b = nm_h12(h + 1); return {15: "viertel " + b, 30: "halb " + b, 45: "dreiviertel " + b}.get(m)
+def _alts(cel_):
+    r = []
+    for p in re.findall(r'"([^"]+)"', cel_):
+        if "Uhr/" in p: r += p.split("/")
+        elif "/" in p:
+            tk = p.split(" "); k = next(i for i, t in enumerate(tk) if "/" in t)
+            r += [" ".join(tk[:k] + [a] + tk[k + 1:]) for a in tk[k].split("/")]
+        else: r.append(p)
+    return r
+NM_HORAS = []
+for l_ in D["numerais"]["horas"]:
+    h_, m_ = [int(v) for v in l_["hora"].split(":")]
+    x = {"h": l_["hora"], "abs": _alts(l_["abs"]), "rel": _alts(l_["rel"]), "h24": _alts(l_["h24"]), "en": {k: re.findall(r"\(([^)]+)\)", l_[k]) for k in ("abs", "rel", "h24")}}
+    if not x["h24"] or x["h24"][0] != nm_h24(h_, m_): erros.append("DG21: a regra das 24 horas não dá a linha %s: %s × %s" % (l_["hora"], nm_h24(h_, m_), x["h24"]))
+    if not nm_rel(h_, m_) or any(v not in x["rel"] for v in nm_rel(h_, m_)): erros.append("DG21: a regra relativa não bate com a linha %s: %s × %s" % (l_["hora"], nm_rel(h_, m_), x["rel"]))
+    if m_ in (15, 30, 45) and nm_abs(h_, m_) not in x["abs"]: erros.append("DG21: a forma absoluta não bate na linha " + l_["hora"])
+    if m_ not in (0, 15, 30, 45) and x["abs"]: erros.append("DG21: forma absoluta inesperada na linha " + l_["hora"])
+    NM_HORAS.append(x)
+conf.append(("DG21: 13 linhas da tabela das horas refeitas pelas regras", len(NM_HORAS) == 13))
+_rd = re.search(r'"Es ist jetzt ([a-zäöüß ]+ Uhr [a-zäöüß]+); ([a-zäöüß]+ Minuten vor [a-zäöüß]+)"', NOTAS.get("nm_radio", ""))
+if not _rd or _rd.group(1) != nm_h24(14, 51): erros.append("DG21: a frase do rádio não dá 'vierzehn Uhr einundfünfzig'")
+NM_RADIO = {"h": "14:51", "h24": _rd.group(1), "rel": _rd.group(2), "frase": "Es ist jetzt %s; %s" % (_rd.group(1), _rd.group(2))} if _rd else None
+# compostos que as fontes escrevem (para medir a regra de 21 a 99)
+NM_COMP = [[21, "einundzwanzig", "caixa do verbete"], [22, "zweiundzwanzig", "caixa do verbete"]]
+for x in NM_HORAS:
+    u_ = x["h24"][0].split(" ")[-1]; m_ = int(x["h"].split(":")[1])
+    if m_ > 20 and m_ % 10: NM_COMP.append([m_, u_, "tabela das horas (%s)" % x["h"]])
+if NM_RADIO: NM_COMP.append([51, NM_RADIO["h24"].split(" ")[-1], "frase do rádio"])
+if "einundzwanzig" not in NOTAS.get("nm_unid", ""): erros.append("DG21: a frase da German grammar não traz einundzwanzig")
+conf.append(("DG21: sete compostos das fontes refeitos pela regra", len(NM_COMP) == 7 and all(nm_nome(n) == w for n, w, _ in NM_COMP)))
+_dts = re.findall(r'"(\d[\d.]+)"', NOTAS.get("nm_data", ""))
+conf.append(("DG21: as duas datas de exemplo da fonte", _dts == ["15.04.1974", "15.4.74"]))
+
+# dias e meses: verbetes do dicionário; abreviações na frase da Wikipedia, na ordem
+DIAS_PT = [["Montag", "Monday", "segunda-feira"], ["Dienstag", "Tuesday", "terça-feira"], ["Mittwoch", "Wednesday", "quarta-feira"], ["Donnerstag", "Thursday", "quinta-feira"], ["Freitag", "Friday", "sexta-feira"], ["Samstag", "Saturday", "sábado"], ["Sonntag", "Sunday", "domingo"]]
+MESES_PT = [["Januar", "January", "janeiro"], ["Februar", "February", "fevereiro"], ["März", "March", "março"], ["April", "April", "abril"], ["Mai", "May", "maio"], ["Juni", "June", "junho"], ["Juli", "July", "julho"], ["August", "August", "agosto"],
+            ["September", "September", "setembro"], ["Oktober", "October", "outubro"], ["November", "November", "novembro"], ["Dezember", "December", "dezembro"]]
+_ab = re.findall(r"\(([A-Z][a-z]+(?:, [A-Z][a-z]+)+)\)", NOTAS.get("nm_abrev", ""))
+_ab = [a.split(", ") for a in _ab]
+if [len(a) for a in _ab] != [7, 12]: erros.append("DG21: abreviações de dias e meses não achadas na frase da fonte: %s" % _ab); _ab = [[""] * 7, [""] * 12]
+def nm_cal(lista, abrs, nome):
+    r = []
+    for (w, en_, pt_), ab in zip(lista, abrs):
+        p_ = D["palavras"].get(w); e_ = next((e for e in (p_ or {"entradas": []})["entradas"] if e["classe"] == "Noun" and palavra_en(e["defs"], en_)), None)
+        if not e_ or not e_["generos"]: erros.append("%s: %s sem verbete de substantivo com '%s'" % (nome, w, en_)); continue
+        if ab[0] != w[0]: erros.append("%s: a abreviação %s não é de %s" % (nome, ab, w))
+        r.append({"w": w, "abr": ab, "g": G_PT[e_["generos"][0]], "gen": e_["genitivo"], "pl": e_["plural"], "en": en_, "pt": pt_, "ipa": p_["pronuncia"][0]["valores"][0] if p_["pronuncia"] else "", "url": WT + w})
+    return r
+NM_DIAS = nm_cal(DIAS_PT, _ab[0], "DIAS_PT"); NM_MESES = nm_cal(MESES_PT, _ab[1], "MESES_PT")
+conf.append(("DG21: 7 dias e 12 meses com verbete e abreviação", len(NM_DIAS) == 7 and len(NM_MESES) == 12))
+TEMPO_PT = [["Uhr", "Noun", "o'clock", "hora do relógio (vier Uhr = quatro horas); relógio"], ["Stunde", "Noun", "hour", "hora (duração de 60 minutos)"], ["Minute", "Noun", "minute", "minuto"], ["Sekunde", "Noun", "second", "segundo"],
+            ["Tag", "Noun", "day", "dia"], ["Woche", "Noun", "week", "semana"], ["Monat", "Noun", "month", "mês"], ["Jahr", "Noun", "year", "ano"], ["Datum", "Noun", "date", "data"], ["Viertel", "Noun", "quarter", "quarto (a quarta parte)"],
+            ["heute", "Adverb", "today", "hoje"], ["morgen", "Adverb", "tomorrow", "amanhã"], ["gestern", "Adverb", "yesterday", "ontem"], ["halb", "Adverb", "half-hour before", "meia hora antes de (halb zwei = uma e meia)"], ["wann", "Adverb", "when", "quando"]]
+NM_TEMPO = []
+for w, cl, en_, pt_ in TEMPO_PT:
+    p_ = D["palavras"].get(w); e_ = next((e for e in (p_ or {"entradas": []})["entradas"] if e["classe"] == cl and any(en_ in d for d in e["defs"])), None)
+    if not e_: erros.append("TEMPO_PT: %s sem entrada %s com '%s'" % (w, cl, en_)); continue
+    x = {"w": w, "cl": CL_PT[cl], "en": next(d for d in e_["defs"] if en_ in d)[:110], "pt": pt_, "url": WT + w}
+    if e_["generos"]: x["g"] = G_PT[e_["generos"][0]]
+    if e_["plural"]: x["pl"] = e_["plural"]
+    NM_TEMPO.append(x)
+
+# frases das fontes (exemplos dos verbetes), com cada número, hora, dia, mês e ordinal marcado e conferido
+# [frase, verbete, [[trecho, tipo, valor]], tradução]   tipo: n cardinal (valor = número) · h hora por extenso ("H:MM") · hd hora em algarismos ("H:MM")
+#   d dia da semana · ms mês · o ordinal (valor = número) · t advérbio de tempo
+FRZ_PT = [
+    ["Es ist vier Uhr.", "Uhr", [["vier Uhr", "h", "4:00"]], "São quatro horas."],
+    ["Es ist vier Uhr zwölf.", "Uhr", [["vier Uhr zwölf", "h", "4:12"]], "São quatro e doze."],
+    ["Wir treffen uns um halb zwei.", "halb", [["halb zwei", "h", "1:30"]], "Nós nos encontramos à uma e meia."],
+    ["Es ist eins.", "eins", [["eins", "h", "1:00"]], "É uma hora."],
+    ["Viertel nach sechs", "nach", [["Viertel nach sechs", "h", "6:15"]], "seis e quinze"],
+    ["Ihr Zug fährt um fünf Uhr ab.", "abfahren", [["fünf Uhr", "h", "5:00"]], "O trem dela parte às cinco horas."],
+    ["Ich war um sechs Uhr auf.", "auf", [["sechs Uhr", "h", "6:00"]], "Às seis horas eu já estava de pé."],
+    ["Um acht Uhr reisen wir ab", "um", [["acht Uhr", "h", "8:00"]], "Às oito horas nós partimos."],
+    ["Meine Tochter ist bis zwei Uhr in der Schule.", "bis", [["zwei Uhr", "h", "2:00"]], "Minha filha fica na escola até as duas horas."],
+    ["Die Sitzung geht bis ein Uhr.", "gehen", [["ein Uhr", "h", "1:00"]], "A sessão vai até a uma hora."],
+    ["Es ist acht Uhr durch.", "durch", [["acht Uhr", "h", "8:00"]], "Já passa das oito horas."],
+    ["kurz vor fünf Uhr", "kurz", [["fünf Uhr", "h", "5:00"]], "pouco antes das cinco horas"],
+    ["Er verließ das Haus um 7 Uhr.", "verlassen", [["7 Uhr", "hd", "7:00"]], "Ele saiu de casa às 7 horas."],
+    ["Das Geschäft schließt um 18.00 Uhr.", "schließen", [["18.00 Uhr", "hd", "18:00"]], "A loja fecha às 18 horas."],
+    ["Es ist 15 Uhr.", "sein", [["15 Uhr", "hd", "15:00"]], "São 15 horas."],
+    ["Kannst du es um 9 Uhr schaffen?", "schaffen", [["9 Uhr", "hd", "9:00"]], "Você consegue chegar às 9 horas?"],
+    ["Heute ist Montag", "heute", [["Heute", "t", None], ["Montag", "d", None]], "Hoje é segunda-feira"],
+    ["Es ist Freitag.", "sein", [["Freitag", "d", None]], "É sexta-feira."],
+    ["Es ist April.", "sein", [["April", "ms", None]], "É abril."],
+    ["Es ist der 30. (dreißigste) April.", "sein", [["dreißigste", "o", 30], ["April", "ms", None]], "É dia 30 (trigésimo) de abril."],
+    ["Der Wettbewerb findet am Mittwoch statt.", "stattfinden", [["Mittwoch", "d", None]], "A competição acontece na quarta-feira."],
+    ["Wir fahren am Sonntag zum Kaffee zur Oma.", "Kaffee", [["Sonntag", "d", None]], "No domingo vamos tomar café na casa da vovó."],
+    ["Der CEO erklärte am Freitag seinen Rücktritt.", "erklären", [["Freitag", "d", None]], "O CEO anunciou a renúncia na sexta-feira."],
+    ["Müssen wir am Sonntag wieder die Uhren stellen?", "stellen", [["Sonntag", "d", None]], "Temos de acertar os relógios de novo no domingo?"],
+    ["Ich war von Montag bis Freitag krank.", "bis", [["Montag", "d", None], ["Freitag", "d", None]], "Fiquei doente de segunda a sexta-feira."],
+    ["Die Aufgabe muss bis Donnerstag fertig sein.", "bis", [["Donnerstag", "d", None]], "A tarefa tem de estar pronta até quinta-feira."],
+    ["Neujahr fällt dieses Jahr auf einen Montag.", "fallen", [["Montag", "d", None]], "O Ano-Novo cai numa segunda-feira este ano."],
+    ["Er will einkaufen gehen. Dabei ist heute Sonntag.", "dabei", [["heute", "t", None], ["Sonntag", "d", None]], "Ele quer ir às compras. Só que hoje é domingo."],
+    ["Diese Spielzeuge verkaufen sich im Dezember gut.", "verkaufen", [["Dezember", "ms", None]], "Estes brinquedos vendem bem em dezembro."],
+    ["Mein Vater erklärt mir jeden Sonntag unsere neun Planeten.", "Planet", [["Sonntag", "d", None], ["neun", "n", 9]], "Meu pai me explica todo domingo os nossos nove planetas."],
+    ["Mein Bruder hat zwei Katzen.", "Bruder", [["zwei", "n", 2]], "Meu irmão tem dois gatos."],
+    ["Ein Dreieck hat drei Seiten.", "Seite", [["drei", "n", 3]], "Um triângulo tem três lados."],
+    ["Ein Würfel hat sechs identische Seiten.", "Seite", [["sechs", "n", 6]], "Um cubo tem seis faces idênticas."],
+    ["Der Film dauert drei Stunden.", "Stunde", [["drei", "n", 3]], "O filme dura três horas."],
+    ["Ich habe nur noch fünf Euro in meinem Portmonee.", "Euro", [["fünf", "n", 5]], "Só me restam cinco euros na carteira."],
+    ["Ein Tisch für zwei Personen, bitte!", "Person", [["zwei", "n", 2]], "Uma mesa para duas pessoas, por favor!"],
+    ["Er ist noch unter dreißig Jahre alt.", "dreißig", [["dreißig", "n", 30]], "Ele ainda tem menos de trinta anos."],
+    ["Ich wohne seit gut zwanzig Jahren in Berlin.", "gut", [["zwanzig", "n", 20]], "Moro em Berlim há uns bons vinte anos."],
+    ["Eichen können über tausend Jahre alt werden.", "Eiche", [["tausend", "n", 1000]], "Carvalhos podem passar dos mil anos de idade."],
+    ["Er hat mit fünf Jahren lesen gelernt.", "mit", [["fünf", "n", 5]], "Ele aprendeu a ler com cinco anos."],
+    ["Das ist schon zwei Jahre aus.", "aus", [["zwei", "n", 2]], "Isso já faz dois anos."],
+    ["vor drei Tagen", "vor", [["drei", "n", 3]], "há três dias"],
+    ["bis zehn zählen", "zählen", [["zehn", "n", 10]], "contar até dez"],
+    ["Sieben plus fünf macht zwölf.", "machen", [["Sieben", "n", 7], ["fünf", "n", 5], ["zwölf", "n", 12]], "Sete mais cinco dá doze."],
+    ["Null mal null ist null.", "null", [["Null", "n", 0], ["null", "n", 0], ["null", "n", 0]], "Zero vezes zero é zero."],
+    ["Zwei ist größer als eins.", "als", [["Zwei", "n", 2], ["eins", "n", 1]], "Dois é maior que um."],
+    ["eins plus zwei", "eins", [["eins", "n", 1], ["zwei", "n", 2]], "um mais dois"],
+    ["fünf hoch vier", "hoch", [["fünf", "n", 5], ["vier", "n", 4]], "cinco elevado a quatro"],
+    ["Meine Schwester kommt morgen.", "Schwester", [["morgen", "t", None]], "Minha irmã vem amanhã."],
+    ["Wir treffen uns morgen.", "treffen", [["morgen", "t", None]], "Nós nos encontramos amanhã."],
+    ["Gestern habe ich zwei Euro gefunden.", "Euro", [["Gestern", "t", None], ["zwei", "n", 2]], "Ontem achei dois euros."],
+    ["jede zweite Woche", "Woche", [["zweite", "o", 2]], "uma semana sim, outra não (cada segunda semana)"],
+    ["Das erste Getränk geht aufs Haus.", "auf", [["erste", "o", 1]], "A primeira bebida é por conta da casa."],
+    ["Frau Lehrerin! Die zweite Aufgabe verstehe ich nicht.", "Aufgabe", [["zweite", "o", 2]], "Professora! A segunda tarefa eu não entendo."],
+]
+def fonte21(frase, verbete):
+    p = D["palavras"].get(verbete)
+    for e in (p["entradas"] if p else []):
+        for x in e["exemplos"] + [y for d_, xs in e.get("defs_ex", []) for y in xs]:
+            if x[0] == frase or re.sub(r"\s*\((?:Audio:\(file\)|file)\)$", "", x[0]) == frase: return x[1] or ""
+    return None
+NM_T = {x["w"] for x in NM_TEMPO if x["cl"] == CL_PT["Adverb"]} - {"halb", "wann"}
+def nm_hora_ok(tr, val):
+    h, m = [int(v) for v in val.split(":")]
+    ac = {nm_h24(h, m)} | set(nm_rel(h, m)) | ({nm_abs(h, m)} if nm_abs(h, m) else set())
+    return tr[0].lower() + tr[1:] in ac
+NM_FR = []
+for fr, vb, ms, pt_ in FRZ_PT:
+    en_ = fonte21(fr, vb)
+    if en_ is None: erros.append("FRZ_PT: frase fora dos exemplos do verbete %s: %s" % (vb, fr)); continue
+    pos = 0; mk = []; bom = True
+    for tr, tp, val in ms:
+        m_ = re.search(r"(?<![\wäöüÄÖÜß])%s(?![\wäöüÄÖÜß])" % re.escape(tr), fr[pos:])
+        if not m_: erros.append("FRZ_PT: trecho '%s' não achado (na ordem) em: %s" % (tr, fr)); bom = False; break
+        a = pos + m_.start(); pos = pos + m_.end(); okk = False
+        if tp == "n": okk = val in NMW and tr.lower() in [NMW[val]["w"].lower()] + [v.lower() for v in NMW[val]["alt"]]
+        elif tp == "h": okk = nm_hora_ok(tr, val)
+        elif tp == "hd": h_, m2 = val.split(":"); okk = bool(re.match(r"^%s(?:[.:]%s)? Uhr$" % (h_, m2), tr)) and (m2 == "00" or "." in tr or ":" in tr)
+        elif tp == "d": okk = tr in [x["w"] for x in NM_DIAS]
+        elif tp == "ms": okk = tr in [x["w"] for x in NM_MESES]
+        elif tp == "o": okk = val in NMW and tr in [NMW[val]["ord"][:-1] + f for f in ("e", "en", "er", "es", "em")]
+        elif tp == "t": okk = tr.lower() in NM_T
+        if not okk: erros.append("FRZ_PT: marca errada [%s, %s, %s] em: %s" % (tr, tp, val, fr)); bom = False; break
+        mk.append({"t": tr, "a": a, "tipo": tp, "v": val})
+    if bom: NM_FR.append({"f": fr, "m": mk, "pt": pt_, "en": en_, "fonte": "Wiktionary (en): " + vb, "url": WT + vb})
+conf.append(("DG21: frases conferidas", len(NM_FR) == len(FRZ_PT)))
+NUMS = {"card": NM_CARD, "ein": NM_EIN, "ordv": NM_ORDV, "dias": NM_DIAS, "meses": NM_MESES, "tempo": NM_TEMPO, "horas": NM_HORAS, "radio": NM_RADIO, "comp": NM_COMP, "datas": _dts, "frases": NM_FR,
+        "urls": {"data": D["numerais"]["horas"][0]["url"] if D["numerais"]["horas"] else "", "gram": WP + "German_grammar"}}
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3216,7 +3425,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "VERB10": VERB10, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

@@ -906,6 +906,58 @@ for ch, lin, url, com, fim in [
 konj1 = {"linhas": {"Subjunctive_mood": [l for l in ksj if l.strip() and not l.startswith("==")], "Indirect_speech": ki_de}}
 if len(ki_de) < 15: erros.append("DG20: seção German de Indirect speech com poucas linhas: %d" % len(ki_de))
 
+# ================= DG21: numerais, horas e datas =================
+# A Wikipedia em inglês não tem página de numerais alemães: a escrita por extenso vem da caixa "German numbers" de cada verbete
+# do Wiktionary (lida mais abaixo, junto com as palavras) e de uma frase da "German grammar"; data e hora vêm da seção
+# "Austria, Germany, Switzerland" de "Date and time notation in Europe".
+nm_dt = pagina("Date_and_time_notation_in_Germany"); U_DT = WP + "Date_and_time_notation_in_Europe"
+try: _d0 = nm_dt.index("== Austria, Germany, Switzerland =="); _d1 = nm_dt.index("== See also ==", _d0)
+except ValueError: erros.append("DG21: seção 'Austria, Germany, Switzerland' não achada"); _d0 = _d1 = 0
+nm_de = [l for l in nm_dt[_d0 + 1:_d1] if l.strip()]
+nm_gg = pagina("German_grammar"); U_GG = WP + "German_grammar"
+for ch, lin, url, com, fim in [
+    ("nm_unid", nm_gg, U_GG, "Numerals are similar to other Germanic languages.", "'one-and-twenty'."),
+    ("nm_data", nm_de, U_DT, "The traditional all-numeric form of writing Gregorian dates in German is", "\"15.4.74\")."),
+    ("nm_abrev", nm_de, U_DT, "In Germany and eastern Europe weekday names are commonly", "Dez)."),
+    ("nm_24", nm_de, U_DT, "In written German, time is expressed almost exclusively in the 24-hour notation", "14:51 or 14.51."),
+    ("nm_12", nm_de, U_DT, "A variant of the 12-hour clock is also used", "approximate times."),
+    ("nm_radio", nm_de, U_DT, "On some radio stations, announcers regularly give the current time on both forms", "nine minutes to three\")"),
+    ("nm_abs", nm_de, U_DT, "There are two variants of the 12-hour clock used in spoken German", "or 14:45."),
+    ("nm_rel", nm_de, U_DT, "The other variant is relative;", "multiples of five minutes."),
+    ("nm_excl", nm_de, U_DT, "The relative phrases are exclusive to the 12-hour clock", "24-hour clock."),
+    ("nm_omite", nm_de, U_DT, "For hours greater than 12 and non-zero minutes", "13:30 and 19:30."),
+    ("nm_ano2", nm_de, U_DT, "Years could be written with two or four digits;", "after the Millennium."),
+    ("nm_iso", nm_de, U_DT, "In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard", "since 1996-05-01."),
+    ("nm_volta", nm_de, U_DT, "Since portions of the population continued to use the old format", "cannot occur."),
+    ("nm_ext", nm_de, U_DT, "The expanded form of the date", "day of the month."),
+    ("nm_semana", nm_de, U_DT, "Week numbers according to ISO 8601 and the convention of starting the week on Monday", "(DIN 1355)."),
+    ("nm_ti", nm_de, U_DT, "The latter is beginning to become more popular", "international projects."),
+    ("nm_kw", nm_de, U_DT, "Especially in business communication, written or spoken, it is common to use week numbers", "(\"calendar week\")"),
+    ("nm_meia", nm_de, U_DT, "For half-hours, the absolute form as in", "is used everywhere."),
+    ("nm_regiao", nm_de, U_DT, "The controversy between the \"absolute\" and \"relative\" ways of giving the time", "\"drei Viertel drei\")."),
+]: nota(ch, lin, url, com, fim)
+nm_horas = []
+for l in nm_de:
+    c = cel(l)
+    if len(c) == 4 and re.match(r"^1[45]:\d\d$", c[0]): nm_horas.append({"hora": c[0], "abs": c[1], "rel": c[2], "h24": c[3], "trecho": l, "url": U_DT})
+if len(nm_horas) != 13: erros.append("DG21: esperava 13 linhas na tabela das horas, achei %d" % len(nm_horas))
+numerais = {"horas": nm_horas, "linhas": nm_de}
+def caixa_num(s):
+    """caixa 'German numbers' do verbete: rótulo → valor, como a caixa escreve"""
+    for m in re.finditer(r'<table class="floatright[^>]*>.*?</table>', s, flags=re.S):
+        tx = converte("<div id=\"mw-content-text\">" + m.group(0)).split("\n")
+        if not any(l.strip().startswith("German numbers") for l in tx): continue
+        ls = [l for l in tx if "Cardinal" in l and "Ordinal" in l]
+        if not ls: continue
+        c = cel(ls[0])[0]
+        ROT = ["Cardinal (Germany, Austria)", "Cardinal (Switzerland, Liechtenstein)", "Ordinal (Germany, Austria)", "Ordinal (Switzerland, Liechtenstein)", "Cardinal", "Ordinal abbreviation", "Ordinal", "Sequence adverb", "Adverbial abbreviation", "Adverbial", "Multiplier abbreviation", "Multiplier", "Fractional", "Polygon abbreviation", "Polygon"]
+        ps = re.split(r"((?:%s)(?: \([^)]*\))?): " % "|".join(re.escape(r) for r in ROT), c)
+        d = {}
+        for k in range(1, len(ps) - 1, 2):
+            if ps[k] not in d: d[ps[k]] = ps[k + 1].strip()
+        return {"campos": d, "trecho": c[:500]}
+    return None
+
 # ================= palavras (Wiktionary) =================
 CLASSES = ["Noun", "Proper noun", "Verb", "Adjective", "Adverb", "Pronoun", "Preposition", "Numeral", "Article", "Conjunction", "Determiner", "Interjection", "Particle", "Postposition", "Contraction", "Phrase"]
 limpa = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s)).replace("\xa0", " ")).strip()
@@ -1045,6 +1097,8 @@ for f in sorted(glob.glob(os.path.join(P, "wt", "*.html"))):
     # etimologia: o primeiro parágrafo de cada seção "Etymology" do alemão (serve para reconhecer palavra composta: "Haus + Tür")
     etim = [limpa(x)[:300] for x in re.findall(r'<h[34] id="Etymology[^"]*">[^<]*</h[34]>.*?<p>(.*?)</p>', s, flags=re.S)]
     palavras[w] = {"url": WT + w, "fonte": "Wiktionary (en): " + w, "pronuncia": ipas, "etimologia": etim, "entradas": entradas}
+    _cx = caixa_num(s)
+    if _cx: palavras[w]["numbox"] = _cx
 
 # tabela "German personal pronouns" do verbete ich (Wiktionary): nove colunas (ich, du, er, sie, es, wir, ihr, sie, Sie)
 t_ich = secao_de(open(os.path.join(P, "wt", "ich.html"), encoding="utf-8").read()) or ""
@@ -1071,7 +1125,7 @@ for w_ in ("dessen", "deren", "denen"):
 print("\n".join("aviso: " + a for a in avisos))
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dadosD.json NÃO foi gravado" % len(erros))
-sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "passiva": passiva, "konj1": konj1, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
+sai = {"gerado": datetime.date.today().isoformat(), "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)", "alfabeto": alfabeto, "pronomes": pronomes, "relativas": relativas, "passiva": passiva, "konj1": konj1, "numerais": numerais, "verbos": verbos_wp, "passado": passado, "futuro": futuro, "modais": modais, "separaveis": {"ins_pares": sp_ins_pares, "sep_linhas": sp_sep_linhas, "ankommen": sp_ank, "umfahren": sp_umf, "zu": sp_zu, "part": sp_part, "legen": sp_legen}, "consoantes": consoantes, "vogais": vogais, "sons": sons, "genero": genero, "classes_decl": classes_decl, "artigos": artigos, "casos": casos, "adjetivos": adjetivos, "reflexivos": reflexivos, "ordem": ordem, "notas": notas, "palavras": palavras}
 json.dump(sai, open(os.path.join(R, "dadosD.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = len(alfabeto) + len(consoantes) + len(vogais) + len(sons) + len(notas) + sum(len(p["pronuncia"]) + sum(1 + len(e["defs"]) + len(e["exemplos"]) for e in p["entradas"]) for p in palavras.values())
 print("dadosD.json: %d valores com trecho (%d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases de regra, %d palavras)" % (n, len(alfabeto), len(consoantes), len(vogais), len(sons), len(notas), len(palavras)))

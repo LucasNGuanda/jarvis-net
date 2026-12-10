@@ -1076,6 +1076,144 @@
    ]
   }
  },
+ "numerais": {
+  "horas": [
+   {
+    "hora": "14:00",
+    "abs": "\"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two)",
+    "rel": "\"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two)",
+    "h24": "\"vierzehn Uhr\" (fourteen o'clock)",
+    "trecho": "| 14:00 | \"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two) | \"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two) | \"vierzehn Uhr\" (fourteen o'clock)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:05",
+    "abs": "",
+    "rel": "\"fünf nach zwei\" (five past two)",
+    "h24": "\"vierzehn Uhr fünf\" (fourteen o'clock five)",
+    "trecho": "| 14:05 |  | \"fünf nach zwei\" (five past two) | \"vierzehn Uhr fünf\" (fourteen o'clock five)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:10",
+    "abs": "",
+    "rel": "\"zehn nach zwei\" (ten past two)",
+    "h24": "\"vierzehn Uhr zehn\" (fourteen o'clock ten)",
+    "trecho": "| 14:10 |  | \"zehn nach zwei\" (ten past two) | \"vierzehn Uhr zehn\" (fourteen o'clock ten)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:15",
+    "abs": "\"viertel drei\" (quarter three)",
+    "rel": "\"viertel nach zwei\" \"viertel über zwei\" (quarter past two)",
+    "h24": "\"vierzehn Uhr fünfzehn\" (fourteen o'clock fifteen)",
+    "trecho": "| 14:15 | \"viertel drei\" (quarter three) | \"viertel nach zwei\" \"viertel über zwei\" (quarter past two) | \"vierzehn Uhr fünfzehn\" (fourteen o'clock fifteen)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:20",
+    "abs": "",
+    "rel": "\"zwanzig nach zwei\" (twenty past two) / \"zehn vor halb drei\" (ten to half three)",
+    "h24": "\"vierzehn Uhr zwanzig\" (fourteen o'clock twenty)",
+    "trecho": "| 14:20 |  | \"zwanzig nach zwei\" (twenty past two) / \"zehn vor halb drei\" (ten to half three) | \"vierzehn Uhr zwanzig\" (fourteen o'clock twenty)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:25",
+    "abs": "",
+    "rel": "\"fünf vor halb drei\" (five to half three)",
+    "h24": "\"vierzehn Uhr fünfundzwanzig\" (fourteen o'clock twenty-five)",
+    "trecho": "| 14:25 |  | \"fünf vor halb drei\" (five to half three) | \"vierzehn Uhr fünfundzwanzig\" (fourteen o'clock twenty-five)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:30",
+    "abs": "\"halb drei\" (half three)",
+    "rel": "\"halb drei\" (half three)",
+    "h24": "\"vierzehn Uhr dreißig\" (fourteen o'clock thirty) / \"vierzehn dreißig\" (fourteen thirty)",
+    "trecho": "| 14:30 | \"halb drei\" (half three) | \"halb drei\" (half three) | \"vierzehn Uhr dreißig\" (fourteen o'clock thirty) / \"vierzehn dreißig\" (fourteen thirty)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:35",
+    "abs": "",
+    "rel": "\"fünf nach halb drei\" (five past half three)",
+    "h24": "\"vierzehn Uhr fünfunddreißig\" (fourteen o'clock thirty-five)",
+    "trecho": "| 14:35 |  | \"fünf nach halb drei\" (five past half three) | \"vierzehn Uhr fünfunddreißig\" (fourteen o'clock thirty-five)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:40",
+    "abs": "",
+    "rel": "\"zwanzig vor drei\" (twenty to three) / \"zehn nach halb drei\" (ten past half three)",
+    "h24": "\"vierzehn Uhr vierzig\" (fourteen o'clock forty)",
+    "trecho": "| 14:40 |  | \"zwanzig vor drei\" (twenty to three) / \"zehn nach halb drei\" (ten past half three) | \"vierzehn Uhr vierzig\" (fourteen o'clock forty)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:45",
+    "abs": "\"dreiviertel drei\" (three-quarter three)",
+    "rel": "\"viertel vor/auf drei\" (quarter to three)",
+    "h24": "\"vierzehn Uhr fünfundvierzig\" (fourteen o'clock forty-five)",
+    "trecho": "| 14:45 | \"dreiviertel drei\" (three-quarter three) | \"viertel vor/auf drei\" (quarter to three) | \"vierzehn Uhr fünfundvierzig\" (fourteen o'clock forty-five)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:50",
+    "abs": "",
+    "rel": "\"zehn vor drei\" (ten to three)",
+    "h24": "\"vierzehn Uhr fünfzig\" (fourteen o'clock fifty)",
+    "trecho": "| 14:50 |  | \"zehn vor drei\" (ten to three) | \"vierzehn Uhr fünfzig\" (fourteen o'clock fifty)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "14:55",
+    "abs": "",
+    "rel": "\"fünf vor drei\" (five to three)",
+    "h24": "\"vierzehn Uhr fünfundfünfzig\" (fourteen o'clock fifty-five)",
+    "trecho": "| 14:55 |  | \"fünf vor drei\" (five to three) | \"vierzehn Uhr fünfundfünfzig\" (fourteen o'clock fifty-five)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   },
+   {
+    "hora": "15:00",
+    "abs": "\"drei Uhr/drei/um drei\" (three o'clock/three/at three)",
+    "rel": "\"drei Uhr/drei/um drei\" (three o'clock/three/at three)",
+    "h24": "\"fünfzehn Uhr\" (fifteen o'clock)",
+    "trecho": "| 15:00 | \"drei Uhr/drei/um drei\" (three o'clock/three/at three) | \"drei Uhr/drei/um drei\" (three o'clock/three/at three) | \"fünfzehn Uhr\" (fifteen o'clock)",
+    "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+   }
+  ],
+  "linhas": [
+   "== Date ==",
+   "The traditional all-numeric form of writing Gregorian dates in German is the little-endian day.month.year order, using a dot on the line (period or full stop) as the separator (e.g., \"15.04.1974\" or \"15.4.74\"). Years could be written with two or four digits; the century was sometimes seen being replaced by an apostrophe: \"31.12.'91\"; however, two-digit years are generally deprecated after the Millennium. Numbers may be written with or without leading zero in Austria or Switzerland, where they are commonly only discarded in days when literal months are being used (e.g., \"09.11.\", but \"9. November\"). There should always be a space after a dot: The use of a dot as a separator matches the convention of pronouncing the day and the month as an ordinal number, because ordinal numbers are written in German followed by a dot. German grammar rules do not allow leading zeros in dates, however leading zeros were allowed according to machine writing standards if they helped aligning dates. In Germany, it is not uncommon in casual speech to use numbers to refer to months, rather than their names (e.g. der zweite erste – \"the second first\" – for 2 January).",
+   "Besides that, in Hungary the big-endian year-month-day order has been traditionally used. In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01. The latter is beginning to become more popular, especially in IT-related work and international projects. Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-dd format to DIN 5008 in 2001 and DIN ISO 8601 in September 2006 but its usage is restricted to contexts where misinterpretation cannot occur. The expanded form of the date (e.g., 31. Dezember 1991) continues to use the little-endian order and the ordinal-number dot for the day of the month.",
+   "Week numbers according to ISO 8601 and the convention of starting the week on Monday were introduced in the mid 1970s (DIN 1355). These conventions have been widely adhered to by German calendar publishers since then. Week numbers are prominently printed in calendars and are widely used in the business world: It is common to hear people say, for example, \"I'm still free in week 36\" or to have a company write \"We expect delivery in week 49\". Especially in business communication, written or spoken, it is common to use week numbers with the abbreviation \"KW\", standing for Kalenderwoche (\"calendar week\"), so that in German the last example would be expressed as \"Wir erwarten die Lieferung in der 49. KW\" or \"Wir erwarten die Lieferung in KW 49\" (\"We expect the delivery in the forty-ninth [calendar week]\" and \"[…] in calendar week 49\").",
+   "Broadcasting continues an older convention of starting weeks on Saturdays, two days before the DIN 1355 week.",
+   "In Germany and eastern Europe weekday names are commonly (and according to DIN 1355) abbreviated with two letters (Mo, Di, Mi, Do, Fr, Sa, So), whereas month names (rather than month numbers) are abbreviated with three letters (Jan, Feb, Mrz, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez).",
+   "== Time ==",
+   "In written German, time is expressed almost exclusively in the 24-hour notation (00:00–23:59), using either a colon or a dot on the line as the separators between hours, minutes, and seconds – e.g. 14:51 or 14.51. The standard separator in Germany (as laid down in DIN 1355, DIN 5008) was the dot. In 1995 this was changed to the colon in the interest of compatibility with ISO 8601. The traditional representation with a dot remains in widespread use, however, and in this format leading zeros are generally omitted from the hours; additionally, the literal string \"Uhr\" is frequently added – e.g. 6.30 Uhr. Just as with the date format, leading zeros appear to be less commonly used in Germany than in Austria and Switzerland although the Austrian Standard ÖNORM recommends the zero for table-form dates only – such as Abfahrt 08:30 Uhr – and not for running text.",
+   "In spoken language, the 24-hour clock has become the dominant form during the second half of the 20th century[citation needed ], especially for formal announcements and exact points in time. Systematic use of the 24-hour clock by German radio and TV announcers, along with the proliferation of digital clocks, may have been a significant factor in this development. In German-speaking Switzerland, only the 12-hour clock is used in everyday speech[citation needed ].",
+   "A variant of the 12-hour clock is also used, in particular in informal speech for approximate times. On some radio stations, announcers regularly give the current time on both forms, as in \"Es ist jetzt vierzehn Uhr einundfünfzig; neun Minuten vor drei\" (\"It is now fourteen fifty-one; nine minutes to three\")[citation needed ].",
+   "There are two variants of the 12-hour clock used in spoken German regarding quarterly fractions of the current hour. One always relates to the next full hour, in other words, it names the fraction of the currently passing hour. For example, \"dreiviertel drei\" (three-quarter three, see table below) stands for \"three quarters of the third hour have passed\" or 14:45.",
+   "The other variant is relative; this one is also used for multiples of five minutes.",
+   "| Time | Absolute | Relative | 24-hour clock",
+   "| 14:00 | \"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two) | \"zwei Uhr/zwei/um zwei\" (two o'clock/two/at two) | \"vierzehn Uhr\" (fourteen o'clock)",
+   "| 14:05 |  | \"fünf nach zwei\" (five past two) | \"vierzehn Uhr fünf\" (fourteen o'clock five)",
+   "| 14:10 |  | \"zehn nach zwei\" (ten past two) | \"vierzehn Uhr zehn\" (fourteen o'clock ten)",
+   "| 14:15 | \"viertel drei\" (quarter three) | \"viertel nach zwei\" \"viertel über zwei\" (quarter past two) | \"vierzehn Uhr fünfzehn\" (fourteen o'clock fifteen)",
+   "| 14:20 |  | \"zwanzig nach zwei\" (twenty past two) / \"zehn vor halb drei\" (ten to half three) | \"vierzehn Uhr zwanzig\" (fourteen o'clock twenty)",
+   "| 14:25 |  | \"fünf vor halb drei\" (five to half three) | \"vierzehn Uhr fünfundzwanzig\" (fourteen o'clock twenty-five)",
+   "| 14:30 | \"halb drei\" (half three) | \"halb drei\" (half three) | \"vierzehn Uhr dreißig\" (fourteen o'clock thirty) / \"vierzehn dreißig\" (fourteen thirty)",
+   "| 14:35 |  | \"fünf nach halb drei\" (five past half three) | \"vierzehn Uhr fünfunddreißig\" (fourteen o'clock thirty-five)",
+   "| 14:40 |  | \"zwanzig vor drei\" (twenty to three) / \"zehn nach halb drei\" (ten past half three) | \"vierzehn Uhr vierzig\" (fourteen o'clock forty)",
+   "| 14:45 | \"dreiviertel drei\" (three-quarter three) | \"viertel vor/auf drei\" (quarter to three) | \"vierzehn Uhr fünfundvierzig\" (fourteen o'clock forty-five)",
+   "| 14:50 |  | \"zehn vor drei\" (ten to three) | \"vierzehn Uhr fünfzig\" (fourteen o'clock fifty)",
+   "| 14:55 |  | \"fünf vor drei\" (five to three) | \"vierzehn Uhr fünfundfünfzig\" (fourteen o'clock fifty-five)",
+   "| 15:00 | \"drei Uhr/drei/um drei\" (three o'clock/three/at three) | \"drei Uhr/drei/um drei\" (three o'clock/three/at three) | \"fünfzehn Uhr\" (fifteen o'clock)",
+   "The relative phrases are exclusive to the 12-hour clock, just as the \"(hour) Uhr (minutes)\" format is exclusive to the 24-hour clock. For hours greater than 12 and non-zero minutes, \"Uhr\" is sometimes omitted, especially for the half hours between 13:30 and 19:30.",
+   "The controversy between the \"absolute\" and \"relative\" ways of giving the time is largely one of regional dialect differences: the \"relative\" variant (as in \"viertel/Viertel vor/auf drei\") is the much more common one as it is used in a wide diagonal strip from Hamburg to Switzerland, leaving some of the German south-west and most of eastern Germany as well as the eastern half of Austria with the \"absolute\" variant (as in \"dreiviertel drei\" or \"drei Viertel drei\"). For half-hours, the absolute form as in \"halb zwei\" is used everywhere. The term controversy may be appropriate insofar as \"relativists\" often complain about not being able to decode the \"absolute\" way of telling the time, resulting in missed appointments etc. The same way of giving the time is used also in Hungary and Slovenia (of course using the local language) perhaps as the remnant of the old Austro-Hungarian times."
+  ]
+ },
  "verbos": {
   "padroes": [
    {
@@ -9260,6 +9398,101 @@
    "valor": "If the direct speech is in the pluperfect, the (otherwise-deprecated) \"redoubled perfect\" is accurate:",
    "trecho": "If the direct speech is in the pluperfect, the (otherwise-deprecated) \"redoubled perfect\" is accurate: \"Er sagte, das Fußballspiel habe gestern nicht stattfinden können, weil ein Gewitter den Platz überschwemmt gehabt habe.\" (He said, the football match could not [lit. has not been able to] take place yesterday, because a thunderstorm had flooded [lit. has had flooded] the field.)",
    "url": "https://en.wikipedia.org/wiki/Indirect_speech"
+  },
+  "nm_unid": {
+   "valor": "Numerals are similar to other Germanic languages. Unlike modern English, Swedish, Norwegian, Icelandic and Faroese, units are placed before tens as in Afrikaans, Arabic, Early Modern English, Danish, Dutch, Yiddish and Frisian, e.g. twenty-one: einundzwanzig, 'one-and-twenty'.",
+   "trecho": "Numerals are similar to other Germanic languages. Unlike modern English, Swedish, Norwegian, Icelandic and Faroese, units are placed before tens as in Afrikaans, Arabic, Early Modern English, Danish, Dutch, Yiddish and Frisian, e.g. twenty-one: einundzwanzig, 'one-and-twenty'.",
+   "url": "https://en.wikipedia.org/wiki/German_grammar"
+  },
+  "nm_data": {
+   "valor": "The traditional all-numeric form of writing Gregorian dates in German is the little-endian day.month.year order, using a dot on the line (period or full stop) as the separator (e.g., \"15.04.1974\" or \"15.4.74\").",
+   "trecho": "The traditional all-numeric form of writing Gregorian dates in German is the little-endian day.month.year order, using a dot on the line (period or full stop) as the separator (e.g., \"15.04.1974\" or \"15.4.74\"). Years could be written with two or four digits; the century was sometimes seen being replaced by an apostrophe: \"31.12.'91\"; however, two-digit years are generally deprecated after the Millennium. Numbers may be written with or without leading zero in Austria or Switzerland, where they are commonly only discarded in days when literal months are being used (e.g., \"09.11.\", but \"9. Novemb",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_abrev": {
+   "valor": "In Germany and eastern Europe weekday names are commonly (and according to DIN 1355) abbreviated with two letters (Mo, Di, Mi, Do, Fr, Sa, So), whereas month names (rather than month numbers) are abbreviated with three letters (Jan, Feb, Mrz, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez).",
+   "trecho": "In Germany and eastern Europe weekday names are commonly (and according to DIN 1355) abbreviated with two letters (Mo, Di, Mi, Do, Fr, Sa, So), whereas month names (rather than month numbers) are abbreviated with three letters (Jan, Feb, Mrz, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez).",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_24": {
+   "valor": "In written German, time is expressed almost exclusively in the 24-hour notation (00:00–23:59), using either a colon or a dot on the line as the separators between hours, minutes, and seconds – e.g. 14:51 or 14.51.",
+   "trecho": "In written German, time is expressed almost exclusively in the 24-hour notation (00:00–23:59), using either a colon or a dot on the line as the separators between hours, minutes, and seconds – e.g. 14:51 or 14.51. The standard separator in Germany (as laid down in DIN 1355, DIN 5008) was the dot. In 1995 this was changed to the colon in the interest of compatibility with ISO 8601. The traditional representation with a dot remains in widespread use, however, and in this format leading zeros are generally omitted from the hours; additionally, the literal string \"Uhr\" is frequently added – e.g. 6",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_12": {
+   "valor": "A variant of the 12-hour clock is also used, in particular in informal speech for approximate times.",
+   "trecho": "A variant of the 12-hour clock is also used, in particular in informal speech for approximate times. On some radio stations, announcers regularly give the current time on both forms, as in \"Es ist jetzt vierzehn Uhr einundfünfzig; neun Minuten vor drei\" (\"It is now fourteen fifty-one; nine minutes to three\")[citation needed ].",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_radio": {
+   "valor": "On some radio stations, announcers regularly give the current time on both forms, as in \"Es ist jetzt vierzehn Uhr einundfünfzig; neun Minuten vor drei\" (\"It is now fourteen fifty-one; nine minutes to three\")",
+   "trecho": "A variant of the 12-hour clock is also used, in particular in informal speech for approximate times. On some radio stations, announcers regularly give the current time on both forms, as in \"Es ist jetzt vierzehn Uhr einundfünfzig; neun Minuten vor drei\" (\"It is now fourteen fifty-one; nine minutes to three\")[citation needed ].",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_abs": {
+   "valor": "There are two variants of the 12-hour clock used in spoken German regarding quarterly fractions of the current hour. One always relates to the next full hour, in other words, it names the fraction of the currently passing hour. For example, \"dreiviertel drei\" (three-quarter three, see table below) stands for \"three quarters of the third hour have passed\" or 14:45.",
+   "trecho": "There are two variants of the 12-hour clock used in spoken German regarding quarterly fractions of the current hour. One always relates to the next full hour, in other words, it names the fraction of the currently passing hour. For example, \"dreiviertel drei\" (three-quarter three, see table below) stands for \"three quarters of the third hour have passed\" or 14:45.",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_rel": {
+   "valor": "The other variant is relative; this one is also used for multiples of five minutes.",
+   "trecho": "The other variant is relative; this one is also used for multiples of five minutes.",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_excl": {
+   "valor": "The relative phrases are exclusive to the 12-hour clock, just as the \"(hour) Uhr (minutes)\" format is exclusive to the 24-hour clock.",
+   "trecho": "The relative phrases are exclusive to the 12-hour clock, just as the \"(hour) Uhr (minutes)\" format is exclusive to the 24-hour clock. For hours greater than 12 and non-zero minutes, \"Uhr\" is sometimes omitted, especially for the half hours between 13:30 and 19:30.",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_omite": {
+   "valor": "For hours greater than 12 and non-zero minutes, \"Uhr\" is sometimes omitted, especially for the half hours between 13:30 and 19:30.",
+   "trecho": "The relative phrases are exclusive to the 12-hour clock, just as the \"(hour) Uhr (minutes)\" format is exclusive to the 24-hour clock. For hours greater than 12 and non-zero minutes, \"Uhr\" is sometimes omitted, especially for the half hours between 13:30 and 19:30.",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_ano2": {
+   "valor": "Years could be written with two or four digits; the century was sometimes seen being replaced by an apostrophe: \"31.12.'91\"; however, two-digit years are generally deprecated after the Millennium.",
+   "trecho": "The traditional all-numeric form of writing Gregorian dates in German is the little-endian day.month.year order, using a dot on the line (period or full stop) as the separator (e.g., \"15.04.1974\" or \"15.4.74\"). Years could be written with two or four digits; the century was sometimes seen being replaced by an apostrophe: \"31.12.'91\"; however, two-digit years are generally deprecated after the Millennium. Numbers may be written with or without leading zero in Austria or Switzerland, where they are commonly only discarded in days when literal months are being used (e.g., \"09.11.\", but \"9. Novemb",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_iso": {
+   "valor": "In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01.",
+   "trecho": "Besides that, in Hungary the big-endian year-month-day order has been traditionally used. In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01. The latter is beginning to become more popular, especially in IT-related work and international projects. Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-d",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_volta": {
+   "valor": "Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-dd format to DIN 5008 in 2001 and DIN ISO 8601 in September 2006 but its usage is restricted to contexts where misinterpretation cannot occur.",
+   "trecho": "Besides that, in Hungary the big-endian year-month-day order has been traditionally used. In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01. The latter is beginning to become more popular, especially in IT-related work and international projects. Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-d",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_ext": {
+   "valor": "The expanded form of the date (e.g., 31. Dezember 1991) continues to use the little-endian order and the ordinal-number dot for the day of the month.",
+   "trecho": "Besides that, in Hungary the big-endian year-month-day order has been traditionally used. In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01. The latter is beginning to become more popular, especially in IT-related work and international projects. Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-d",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_semana": {
+   "valor": "Week numbers according to ISO 8601 and the convention of starting the week on Monday were introduced in the mid 1970s (DIN 1355).",
+   "trecho": "Week numbers according to ISO 8601 and the convention of starting the week on Monday were introduced in the mid 1970s (DIN 1355). These conventions have been widely adhered to by German calendar publishers since then. Week numbers are prominently printed in calendars and are widely used in the business world: It is common to hear people say, for example, \"I'm still free in week 36\" or to have a company write \"We expect delivery in week 49\". Especially in business communication, written or spoken, it is common to use week numbers with the abbreviation \"KW\", standing for Kalenderwoche (\"calendar",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_ti": {
+   "valor": "The latter is beginning to become more popular, especially in IT-related work and international projects.",
+   "trecho": "Besides that, in Hungary the big-endian year-month-day order has been traditionally used. In 1995, also in Germany, the traditional notation was replaced in the DIN 5008 standard, which defines common typographic conventions, with the ISO 8601 notation (e.g., \"1991-12-31\"), and is becoming the prescribed date format in Germany since 1996-05-01. The latter is beginning to become more popular, especially in IT-related work and international projects. Since portions of the population continued to use the old format, the traditional format was re-introduced as alternative to the standard yyyy-mm-d",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_kw": {
+   "valor": "Especially in business communication, written or spoken, it is common to use week numbers with the abbreviation \"KW\", standing for Kalenderwoche (\"calendar week\")",
+   "trecho": "Week numbers according to ISO 8601 and the convention of starting the week on Monday were introduced in the mid 1970s (DIN 1355). These conventions have been widely adhered to by German calendar publishers since then. Week numbers are prominently printed in calendars and are widely used in the business world: It is common to hear people say, for example, \"I'm still free in week 36\" or to have a company write \"We expect delivery in week 49\". Especially in business communication, written or spoken, it is common to use week numbers with the abbreviation \"KW\", standing for Kalenderwoche (\"calendar",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_meia": {
+   "valor": "For half-hours, the absolute form as in \"halb zwei\" is used everywhere.",
+   "trecho": "The controversy between the \"absolute\" and \"relative\" ways of giving the time is largely one of regional dialect differences: the \"relative\" variant (as in \"viertel/Viertel vor/auf drei\") is the much more common one as it is used in a wide diagonal strip from Hamburg to Switzerland, leaving some of the German south-west and most of eastern Germany as well as the eastern half of Austria with the \"absolute\" variant (as in \"dreiviertel drei\" or \"drei Viertel drei\"). For half-hours, the absolute form as in \"halb zwei\" is used everywhere. The term controversy may be appropriate insofar as \"relativi",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
+  },
+  "nm_regiao": {
+   "valor": "The controversy between the \"absolute\" and \"relative\" ways of giving the time is largely one of regional dialect differences: the \"relative\" variant (as in \"viertel/Viertel vor/auf drei\") is the much more common one as it is used in a wide diagonal strip from Hamburg to Switzerland, leaving some of the German south-west and most of eastern Germany as well as the eastern half of Austria with the \"absolute\" variant (as in \"dreiviertel drei\" or \"drei Viertel drei\").",
+   "trecho": "The controversy between the \"absolute\" and \"relative\" ways of giving the time is largely one of regional dialect differences: the \"relative\" variant (as in \"viertel/Viertel vor/auf drei\") is the much more common one as it is used in a wide diagonal strip from Hamburg to Switzerland, leaving some of the German south-west and most of eastern Germany as well as the eastern half of Austria with the \"absolute\" variant (as in \"dreiviertel drei\" or \"drei Viertel drei\"). For half-hours, the absolute form as in \"halb zwei\" is used everywhere. The term controversy may be appropriate insofar as \"relativi",
+   "url": "https://en.wikipedia.org/wiki/Date_and_time_notation_in_Europe"
   }
  },
  "palavras": {
@@ -9981,6 +10214,68 @@
     }
    ]
   },
+  "April": {
+   "url": "https://en.wiktionary.org/wiki/April",
+   "fonte": "Wiktionary (en): April",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aˈpʁɪl/"
+     ],
+     "trecho": "IPA(key): /aˈpʁɪl/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German aberelle."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "April m (strong, genitive April or Aprils, plural Aprile)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "April",
+      "Aprils"
+     ],
+     "plural": [
+      "Aprile"
+     ],
+     "defs": [
+      "April (the fourth month of the Gregorian calendar, following March and preceding May)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "April",
+       "pl": "Aprile",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "April, Aprils",
+       "pl": "Aprile",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "April",
+       "pl": "Aprilen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "April",
+       "pl": "Aprile",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Arbeit": {
    "url": "https://en.wiktionary.org/wiki/Arbeit",
    "fonte": "Wiktionary (en): Arbeit",
@@ -10431,6 +10726,93 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "August": {
+   "url": "https://en.wiktionary.org/wiki/August",
+   "fonte": "Wiktionary (en): August",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aʊ̯ˈɡʊst/"
+     ],
+     "trecho": "IPA(key): /aʊ̯ˈɡʊst/ (month)"
+    },
+    {
+     "valores": [
+      "/ˈaʊ̯ɡʊst/"
+     ],
+     "trecho": "IPA(key): /ˈaʊ̯ɡʊst/ (given name)"
+    }
+   ],
+   "etimologia": [
+    "Learned borrowing from Latin Augustus."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "August m (strong, genitive August or Augusts or Augustes, plural Auguste)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "August",
+      "Augusts",
+      "Augustes"
+     ],
+     "plural": [
+      "Auguste"
+     ],
+     "defs": [
+      "August (the eighth month of the Roman, Julian, and Gregorian calendars, following July and preceding September)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "August",
+       "pl": "Auguste",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "August, Augusts, Augustes",
+       "pl": "Auguste",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "August, Auguste1",
+       "pl": "Augusten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "August",
+       "pl": "Auguste",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "August m (proper noun, strong, genitive Augusts or August)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Augusts",
+      "August"
+     ],
+     "plural": [],
+     "defs": [
+      "a male given name, feminine equivalent Augusta and Auguste, equivalent to English Augustus"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -13518,6 +13900,68 @@
     }
    ]
   },
+  "Dezember": {
+   "url": "https://en.wiktionary.org/wiki/Dezember",
+   "fonte": "Wiktionary (en): Dezember",
+   "pronuncia": [
+    {
+     "valores": [
+      "/deˈtsɛmbɐ/"
+     ],
+     "trecho": "IPA(key): /deˈtsɛmbɐ/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German december."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Dezember m (strong, genitive Dezembers or Dezember, plural Dezember)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Dezembers",
+      "Dezember"
+     ],
+     "plural": [
+      "Dezember"
+     ],
+     "defs": [
+      "December (the twelfth and last month of the Gregorian calendar, following November and preceding the January of the following year, containing the southern solstice)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Dezember",
+       "pl": "Dezember",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Dezembers, Dezember",
+       "pl": "Dezember",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Dezember",
+       "pl": "Dezembern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Dezember",
+       "pl": "Dezember",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Dieb": {
    "url": "https://en.wiktionary.org/wiki/Dieb",
    "fonte": "Wiktionary (en): Dieb",
@@ -13643,6 +14087,82 @@
       "accusative": {
        "sg": "Dienst",
        "pl": "Dienste",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Dienstag": {
+   "url": "https://en.wiktionary.org/wiki/Dienstag",
+   "fonte": "Wiktionary (en): Dienstag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdiːnsˌtaːk/"
+     ],
+     "trecho": "IPA(key): /ˈdiːnsˌtaːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈdiːnsˌtax/"
+     ],
+     "trecho": "IPA(key): /ˈdiːnsˌtax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈdiːnsˌtaːx/"
+     ],
+     "trecho": "IPA(key): /ˈdiːnsˌtaːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "Spread via the Lower Rhineland from Middle Low German dingesdach, dinsdach (which see) and Middle Dutch dinsendach (both with variants)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Dienstag m (strong, genitive Dienstages or Dienstags, plural Dienstage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Dienstages",
+      "Dienstags"
+     ],
+     "plural": [
+      "Dienstage"
+     ],
+     "defs": [
+      "Tuesday"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Dienstag",
+       "pl": "Dienstage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Dienstages, Dienstags",
+       "pl": "Dienstage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Dienstag, Dienstage1",
+       "pl": "Dienstagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Dienstag",
+       "pl": "Dienstage",
        "art_sg": "den",
        "art_pl": "die"
       }
@@ -13882,6 +14402,82 @@
       "Danube (a river in Europe; flowing 2,850 kilometers from the confluence of the Breg and Brigach at Donaueschingen, Germany, through Austria, Slovakia, Hungary, Croatia, Serbia, Romania, Bulgaria, Moldova, and Ukraine, into the Black Sea)"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Donnerstag": {
+   "url": "https://en.wiktionary.org/wiki/Donnerstag",
+   "fonte": "Wiktionary (en): Donnerstag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdɔnɐsˌtaːk/"
+     ],
+     "trecho": "IPA(key): /ˈdɔnɐsˌtaːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈdɔnɐsˌtax/"
+     ],
+     "trecho": "IPA(key): /ˈdɔnɐsˌtax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈdɔnɐsˌtaːx/"
+     ],
+     "trecho": "IPA(key): /ˈdɔnɐsˌtaːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German donerstac, from Old High German donarestag, thonarestag (11th c.), from Proto-West Germanic *Þunras dag (“day of the thunder god”), equivalent to Donner (“thunder”) +‎ -s- +‎ Tag (“day”). Compare Bavarian Dunnersdåg, Low German Dunnersdag, Dutch donderdag, West Frisian tonger"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Donnerstag m (strong, genitive Donnerstages or Donnerstags, plural Donnerstage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Donnerstages",
+      "Donnerstags"
+     ],
+     "plural": [
+      "Donnerstage"
+     ],
+     "defs": [
+      "Thursday"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Donnerstag",
+       "pl": "Donnerstage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Donnerstages, Donnerstags",
+       "pl": "Donnerstage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Donnerstag, Donnerstage1",
+       "pl": "Donnerstagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Donnerstag",
+       "pl": "Donnerstage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -15159,6 +15755,76 @@
     }
    ]
   },
+  "Februar": {
+   "url": "https://en.wiktionary.org/wiki/Februar",
+   "fonte": "Wiktionary (en): Februar",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfeːbruaːr/",
+      "[ˈfeː.bʁuˌaː(ɐ̯)]",
+      "[-ˌaːʁ]"
+     ],
+     "trecho": "IPA(key): /ˈfeːbruaːr/, [ˈfeː.bʁuˌaː(ɐ̯)], [-ˌaːʁ]"
+    },
+    {
+     "valores": [
+      "[ˈfeː.bʁʊɐ̯]"
+     ],
+     "trecho": "IPA(key): [ˈfeː.bʁʊɐ̯] (casual variant)"
+    }
+   ],
+   "etimologia": [
+    "Learned borrowing from Latin Februārius."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Februar m (strong, genitive Februars or Februar, plural Februare)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Februars",
+      "Februar"
+     ],
+     "plural": [
+      "Februare"
+     ],
+     "defs": [
+      "February (the second and short month following January and preceding March in the Roman, Julian, and Gregorian calendars, used in all three calendars for intercalation or addition of leap days)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Februar",
+       "pl": "Februare",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Februars, Februar",
+       "pl": "Februare",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Februar",
+       "pl": "Februaren",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Februar",
+       "pl": "Februare",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Fehler": {
    "url": "https://en.wiktionary.org/wiki/Fehler",
    "fonte": "Wiktionary (en): Fehler",
@@ -16024,6 +16690,82 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Freitag": {
+   "url": "https://en.wiktionary.org/wiki/Freitag",
+   "fonte": "Wiktionary (en): Freitag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfʁaɪ̯taːk/"
+     ],
+     "trecho": "IPA(key): /ˈfʁaɪ̯taːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈfʁaɪ̯tax/"
+     ],
+     "trecho": "IPA(key): /ˈfʁaɪ̯tax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈfʁaɪ̯taːx/"
+     ],
+     "trecho": "IPA(key): /ˈfʁaɪ̯taːx/ (parts of central Germany; chiefly colloquial)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vrītac, from Old High German frīatag (9th c.), from Proto-West Germanic *Frījā dag (“day of Frigg”), calque of Latin dies Veneris. Compare Low German Freedag, Dutch vrijdag, English Friday, Danish fredag."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Freitag m (strong, genitive Freitages or Freitags, plural Freitage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Freitages",
+      "Freitags"
+     ],
+     "plural": [
+      "Freitage"
+     ],
+     "defs": [
+      "Friday"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Freitag",
+       "pl": "Freitage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Freitages, Freitags",
+       "pl": "Freitage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Freitag, Freitage1",
+       "pl": "Freitagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Freitag",
+       "pl": "Freitage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -21774,6 +22516,68 @@
     }
    ]
   },
+  "Juli": {
+   "url": "https://en.wiktionary.org/wiki/Juli",
+   "fonte": "Wiktionary (en): Juli",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈjuːli/"
+     ],
+     "trecho": "IPA(key): /ˈjuːli/"
+    }
+   ],
+   "etimologia": [
+    "Learned borrowing from Latin Iūlius."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Juli m (strong, genitive Julis or Juli, plural Julis)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Julis",
+      "Juli"
+     ],
+     "plural": [
+      "Julis"
+     ],
+     "defs": [
+      "July (the seventh month of the Gregorian calendar, following June and preceding August)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Juli",
+       "pl": "Julis",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Julis, Juli",
+       "pl": "Julis",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Juli",
+       "pl": "Julis",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Juli",
+       "pl": "Julis",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Junge": {
    "url": "https://en.wiktionary.org/wiki/Junge",
    "fonte": "Wiktionary (en): Junge",
@@ -21852,6 +22656,68 @@
       "weak nominative/accusative singular"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Juni": {
+   "url": "https://en.wiktionary.org/wiki/Juni",
+   "fonte": "Wiktionary (en): Juni",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈjuːni/"
+     ],
+     "trecho": "IPA(key): /ˈjuːni/"
+    }
+   ],
+   "etimologia": [
+    "From the Latin (mēnsis) Iūnius (“[month] of June”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Juni m (strong, genitive Junis or Juni, plural Junis)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Junis",
+      "Juni"
+     ],
+     "plural": [
+      "Junis"
+     ],
+     "defs": [
+      "June (the sixth month of the Gregorian calendar, following May and preceding July, containing the northern solstice)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Juni",
+       "pl": "Junis",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Junis, Juni",
+       "pl": "Junis",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Juni",
+       "pl": "Junis",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Juni",
+       "pl": "Junis",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -25311,6 +26177,68 @@
     }
    ]
   },
+  "Mai": {
+   "url": "https://en.wiktionary.org/wiki/Mai",
+   "fonte": "Wiktionary (en): Mai",
+   "pronuncia": [
+    {
+     "valores": [
+      "/maɪ̯/"
+     ],
+     "trecho": "IPA(key): /maɪ̯/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German meie, from Old High German meio, from Latin (mensis) Maius, the Italic goddess of growth."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Mai m (strong, genitive Mais or Mai, plural Maie)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Mais",
+      "Mai"
+     ],
+     "plural": [
+      "Maie"
+     ],
+     "defs": [
+      "May (the fifth month of the Gregorian calendar, following April and preceding June)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Mai",
+       "pl": "Maie",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Mais, Mai",
+       "pl": "Maie",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Mai",
+       "pl": "Maien",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Mai",
+       "pl": "Maie",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Mann": {
    "url": "https://en.wiktionary.org/wiki/Mann",
    "fonte": "Wiktionary (en): Mann",
@@ -26576,6 +27504,216 @@
       "accusative": {
        "sg": "Milch",
        "pl": "Milchen, Milche",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Milliarde": {
+   "url": "https://en.wiktionary.org/wiki/Milliarde",
+   "fonte": "Wiktionary (en): Milliarde",
+   "pronuncia": [
+    {
+     "valores": [
+      "/mɪˈli̯aʁdə/",
+      "[mɪlˈjaʁ.də]",
+      "[mɪ.liˈaʁ.də]",
+      "[-aɐ̯.də]",
+      "[-aː.də]"
+     ],
+     "trecho": "IPA(key): /mɪˈli̯aʁdə/, [mɪlˈjaʁ.də], [mɪ.liˈaʁ.də], [-aɐ̯.də], [-aː.də]"
+    }
+   ],
+   "etimologia": [
+    "18th century, borrowed from French milliard m. Feminine gender after Million."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Milliarde f (genitive Milliarde, plural Milliarden, diminutive Milliärdchen n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Milliarde"
+     ],
+     "plural": [
+      "Milliarden"
+     ],
+     "defs": [
+      "(cardinal number) billion (109)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Milliarde",
+       "pl": "Milliarden",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Milliarde",
+       "pl": "Milliarden",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Milliarde",
+       "pl": "Milliarden",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Milliarde",
+       "pl": "Milliarden",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "eine Milliarde",
+     "Ordinal": "milliardste",
+     "Adverbial": "milliardenmal",
+     "Multiplier": "milliardenfach",
+     "Fractional": "Milliardstel"
+    },
+    "trecho": "Cardinal: eine Milliarde Ordinal: milliardste Adverbial: milliardenmal Multiplier: milliardenfach Fractional: Milliardstel"
+   }
+  },
+  "Million": {
+   "url": "https://en.wiktionary.org/wiki/Million",
+   "fonte": "Wiktionary (en): Million",
+   "pronuncia": [
+    {
+     "valores": [
+      "/mɪˈli̯oːn/",
+      "[mɪlˈjoːn]",
+      "[mɪ.liˈoːn]"
+     ],
+     "trecho": "IPA(key): /mɪˈli̯oːn/, [mɪlˈjoːn], [mɪ.liˈoːn]"
+    }
+   ],
+   "etimologia": [
+    "15th century, borrowed from Italian millione m. Feminine gender develops by analogy with other numbers as well as other nouns in -ion."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Million f (genitive Million, plural Millionen, diminutive Milliönchen n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Million"
+     ],
+     "plural": [
+      "Millionen"
+     ],
+     "defs": [
+      "(cardinal number) million (106)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Million",
+       "pl": "Millionen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Million",
+       "pl": "Millionen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Million",
+       "pl": "Millionen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Million",
+       "pl": "Millionen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "eine Million",
+     "Ordinal": "millionste",
+     "Ordinal abbreviation": "1.000.000., 1 000 000.",
+     "Adverbial": "millionenmal",
+     "Multiplier": "millionenfach",
+     "Fractional": "Millionstel"
+    },
+    "trecho": "Cardinal: eine Million Ordinal: millionste Ordinal abbreviation: 1.000.000., 1 000 000. Adverbial: millionenmal Multiplier: millionenfach Fractional: Millionstel"
+   }
+  },
+  "Minute": {
+   "url": "https://en.wiktionary.org/wiki/Minute",
+   "fonte": "Wiktionary (en): Minute",
+   "pronuncia": [
+    {
+     "valores": [
+      "/miˈnuːtə/"
+     ],
+     "trecho": "IPA(key): /miˈnuːtə/"
+    }
+   ],
+   "etimologia": [
+    "15th c., from Medieval Latin minūta (“60th of an hour; note”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Minute f (genitive Minute, plural Minuten, diminutive Minütchen n or Minuterl n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Minute"
+     ],
+     "plural": [
+      "Minuten"
+     ],
+     "defs": [
+      "minute (unit of time; unit of angle)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Minute",
+       "pl": "Minuten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Minute",
+       "pl": "Minuten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Minute",
+       "pl": "Minuten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Minute",
+       "pl": "Minuten",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -27910,6 +29048,73 @@
     }
    ]
   },
+  "März": {
+   "url": "https://en.wiktionary.org/wiki/März",
+   "fonte": "Wiktionary (en): März",
+   "pronuncia": [
+    {
+     "valores": [
+      "/mɛrts/",
+      "[mɛʁts]",
+      "[mɛɐ̯ts]"
+     ],
+     "trecho": "IPA(key): /mɛrts/, [mɛʁts], [mɛɐ̯ts]"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German merze."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "März m (strong, genitive (predominant) März or (less common) Märzes, plural Märze) or (obsolete) März m (weak, genitive Märzen, plural Märzen)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "März"
+     ],
+     "plural": [
+      "Märze"
+     ],
+     "defs": [
+      "March (the third month of the Gregorian calendar, following February and preceding April, containing the northward equinox)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "März",
+       "pl": "Märze",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "März1, Märzes2",
+       "pl": "Märze",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "März, Märze2,3",
+       "pl": "Märzen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "März",
+       "pl": "Märze",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Predominant.",
+      "2": "Less common.",
+      "3": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Möglichkeit": {
    "url": "https://en.wiktionary.org/wiki/Möglichkeit",
    "fonte": "Wiktionary (en): Möglichkeit",
@@ -28484,6 +29689,81 @@
     }
    ]
   },
+  "November": {
+   "url": "https://en.wiktionary.org/wiki/November",
+   "fonte": "Wiktionary (en): November",
+   "pronuncia": [
+    {
+     "valores": [
+      "/noˈfɛmbɐ/"
+     ],
+     "trecho": "(Austria) IPA(key): /noˈfɛmbɐ/"
+    },
+    {
+     "valores": [
+      "/noˈvɛmbɐ/"
+     ],
+     "trecho": "(Germany) IPA(key): /noˈvɛmbɐ/"
+    },
+    {
+     "valores": [
+      "/noˈvɛmbər/",
+      "/noˈfɛmbər/"
+     ],
+     "trecho": "(Switzerland) IPA(key): /noˈvɛmbər/, /noˈfɛmbər/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German november."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "November m (strong, genitive Novembers or November, plural November)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Novembers",
+      "November"
+     ],
+     "plural": [
+      "November"
+     ],
+     "defs": [
+      "November (the eleventh month of the Gregorian calendar, following October and preceding December)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "November",
+       "pl": "November",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Novembers, November",
+       "pl": "November",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "November",
+       "pl": "Novembern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "November",
+       "pl": "November",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Ohr": {
    "url": "https://en.wiktionary.org/wiki/Ohr",
    "fonte": "Wiktionary (en): Ohr",
@@ -28560,6 +29840,68 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Oktober": {
+   "url": "https://en.wiktionary.org/wiki/Oktober",
+   "fonte": "Wiktionary (en): Oktober",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɔkˈtoːbɐ/"
+     ],
+     "trecho": "IPA(key): /ɔkˈtoːbɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German octōber, from Latin Octōber, from octō (“eight”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Oktober m (strong, genitive Oktobers or Oktober, plural Oktober)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Oktobers",
+      "Oktober"
+     ],
+     "plural": [
+      "Oktober"
+     ],
+     "defs": [
+      "October (the tenth month of the Gregorian calendar, following September and preceding November)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Oktober",
+       "pl": "Oktober",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Oktobers, Oktober",
+       "pl": "Oktober",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Oktober",
+       "pl": "Oktobern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Oktober",
+       "pl": "Oktober",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -31113,6 +32455,89 @@
     }
    ]
   },
+  "Samstag": {
+   "url": "https://en.wiktionary.org/wiki/Samstag",
+   "fonte": "Wiktionary (en): Samstag",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzamstaːk/"
+     ],
+     "trecho": "IPA(key): /ˈzamstaːk/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈzamstax/"
+     ],
+     "trecho": "IPA(key): /ˈzamstax/ (northern Germany and parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈzamstaːx/"
+     ],
+     "trecho": "IPA(key): /ˈzamstaːx/ (parts of central Germany; chiefly colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈsamstak/",
+      "[sɑmsd̥ɑɡ̥]"
+     ],
+     "trecho": "IPA(key): /ˈsamstak/, [sɑmsd̥ɑɡ̥] (Southern Germany, Austria, Bavaria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sameȥtac, samȥtac, from Old High German sambaȥtag (“Sabbath day”), from Gothic *𐍃𐌰𐌼𐌱𐌰𐍄𐍉 (*sambatō), an alteration (possibly dialectal) of earlier, Biblical 𐍃𐌰𐌱𐌱𐌰𐍄𐍉 (sabbatō). The altered Gothic form derives from Koine Greek σάββατον (sábbaton, “Sabbath”). Compare French samed"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Samstag m (strong, genitive Samstages or Samstags, plural Samstage)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Samstages",
+      "Samstags"
+     ],
+     "plural": [
+      "Samstage"
+     ],
+     "defs": [
+      "(now dominant except in former East Germany) Saturday"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Samstag",
+       "pl": "Samstage",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Samstages, Samstags",
+       "pl": "Samstage",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Samstag, Samstage1",
+       "pl": "Samstagen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Samstag",
+       "pl": "Samstage",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Satellit": {
    "url": "https://en.wiktionary.org/wiki/Satellit",
    "fonte": "Wiktionary (en): Satellit",
@@ -32579,6 +34004,76 @@
     }
    ]
   },
+  "Sekunde": {
+   "url": "https://en.wiktionary.org/wiki/Sekunde",
+   "fonte": "Wiktionary (en): Sekunde",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zeˈkʊndə/"
+     ],
+     "trecho": "IPA(key): /zeˈkʊndə/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/seˈkʊndɛ/",
+      "[-d̥ɛ]"
+     ],
+     "trecho": "IPA(key): /seˈkʊndɛ/, [-d̥ɛ] (Austria, Southern Germany, Switzerland) Audio:(file)(Austria)"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from Latin secunda. The units of time and angle are from pars minuta secunda (literally “second minute part”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Sekunde f (genitive Sekunde, plural Sekunden, diminutive Sekündchen n or Sekunderl n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Sekunde"
+     ],
+     "plural": [
+      "Sekunden"
+     ],
+     "defs": [
+      "A unit of time; a second.",
+      "A unit of angular measurement; a second.",
+      "(music) A second, an interval of 1 (kleine Sekunde, minor second) or 2 (große Sekunde, major second) semitones."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Sekunde",
+       "pl": "Sekunden",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Sekunde",
+       "pl": "Sekunden",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Sekunde",
+       "pl": "Sekunden",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Sekunde",
+       "pl": "Sekunden",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Semmel": {
    "url": "https://en.wiktionary.org/wiki/Semmel",
    "fonte": "Wiktionary (en): Semmel",
@@ -32640,6 +34135,68 @@
        "sg": "Semmel",
        "pl": "Semmeln",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "September": {
+   "url": "https://en.wiktionary.org/wiki/September",
+   "fonte": "Wiktionary (en): September",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zɛpˈtɛmbɐ/"
+     ],
+     "trecho": "IPA(key): /zɛpˈtɛmbɐ/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German september."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "September m (strong, genitive Septembers or September, plural September)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Septembers",
+      "September"
+     ],
+     "plural": [
+      "September"
+     ],
+     "defs": [
+      "September (the ninth month of the Gregorian calendar, following August and preceding October, containing the southward equinox)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "September",
+       "pl": "September",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Septembers, September",
+       "pl": "September",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "September",
+       "pl": "Septembern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "September",
+       "pl": "September",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -37866,7 +39423,23 @@
      },
      "decl_notas": {}
     }
-   ]
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "vier",
+     "Ordinal": "vierte",
+     "Sequence adverb": "viertens",
+     "Ordinal abbreviation": "4.",
+     "Adverbial": "viermal",
+     "Adverbial abbreviation": "4-mal",
+     "Multiplier": "vierfach",
+     "Multiplier abbreviation": "4-fach",
+     "Fractional": "Viertel",
+     "Polygon": "Viereck",
+     "Polygon abbreviation": "4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+    },
+    "trecho": "Cardinal: vier Ordinal: vierte Sequence adverb: viertens Ordinal abbreviation: 4. Adverbial: viermal Adverbial abbreviation: 4-mal Multiplier: vierfach Multiplier abbreviation: 4-fach Fractional: Viertel Polygon: Viereck Polygon abbreviation: 4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+   }
   },
   "Virus": {
    "url": "https://en.wiktionary.org/wiki/Virus",
@@ -41806,6 +43379,216 @@
     }
    ]
   },
+  "acht": {
+   "url": "https://en.wiktionary.org/wiki/acht",
+   "fonte": "Wiktionary (en): acht",
+   "pronuncia": [
+    {
+     "valores": [
+      "/axt/",
+      "[ʔäχtʰ]"
+     ],
+     "trecho": "IPA(key): /axt/, [ʔäχtʰ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ahte, from Old High German ahto, from Proto-West Germanic *ahtō, from Proto-Germanic *ahtōu, from Proto-Indo-European *oḱtṓw."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "acht",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) eight (numerical value represented by the Arabic numeral 8; or describing a set with eight elements)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "acht",
+     "Ordinal": "achte",
+     "Sequence adverb": "achtens",
+     "Ordinal abbreviation": "8.",
+     "Adverbial": "achtmal",
+     "Adverbial abbreviation": "8-mal",
+     "Multiplier": "achtfach",
+     "Multiplier abbreviation": "8-fach",
+     "Fractional": "Achtel",
+     "Polygon": "Achteck",
+     "Polygon abbreviation": "8-Eck Polygonal adjective: achteckig Polygonal adjective abbreviation: 8-eckig"
+    },
+    "trecho": "Cardinal: acht Ordinal: achte Sequence adverb: achtens Ordinal abbreviation: 8. Adverbial: achtmal Adverbial abbreviation: 8-mal Multiplier: achtfach Multiplier abbreviation: 8-fach Fractional: Achtel Polygon: Achteck Polygon abbreviation: 8-Eck Polygonal adjective: achteckig Polygonal adjective abbreviation: 8-eckig"
+   }
+  },
+  "achte": {
+   "url": "https://en.wiktionary.org/wiki/achte",
+   "fonte": "Wiktionary (en): achte",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈʔaχtə]"
+     ],
+     "trecho": "IPA(key): [ˈʔaχtə]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ahtode, from Old High German ahtodo, from Proto-West Germanic *ahtudō. Equivalent to acht +‎ -te.",
+    "achte"
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "achte (no predicative form, strong nominative masculine singular achter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) eighth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "achter",
+        "achte",
+        "achtes",
+        "achte"
+       ],
+       "genitive": [
+        "achten",
+        "achter",
+        "achten",
+        "achter"
+       ],
+       "dative": [
+        "achtem",
+        "achter",
+        "achtem",
+        "achten"
+       ],
+       "accusative": [
+        "achten",
+        "achte",
+        "achtes",
+        "achte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der achte",
+        "die achte",
+        "das achte",
+        "die achten"
+       ],
+       "genitive": [
+        "des achten",
+        "der achten",
+        "des achten",
+        "der achten"
+       ],
+       "dative": [
+        "dem achten",
+        "der achten",
+        "dem achten",
+        "den achten"
+       ],
+       "accusative": [
+        "den achten",
+        "die achte",
+        "das achte",
+        "die achten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein achter",
+        "eine achte",
+        "ein achtes",
+        "(keine) achten"
+       ],
+       "genitive": [
+        "eines achten",
+        "einer achten",
+        "eines achten",
+        "(keiner) achten"
+       ],
+       "dative": [
+        "einem achten",
+        "einer achten",
+        "einem achten",
+        "(keinen) achten"
+       ],
+       "accusative": [
+        "einen achten",
+        "eine achte",
+        "ein achtes",
+        "(keine) achten"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "achte",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of achten:",
+      "first-person singular present",
+      "first/third-person singular subjunctive I",
+      "singular imperative"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "inflection of achten:",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "acht",
+     "Ordinal": "achte",
+     "Sequence adverb": "achtens",
+     "Ordinal abbreviation": "8.",
+     "Adverbial": "achtmal",
+     "Adverbial abbreviation": "8-mal",
+     "Multiplier": "achtfach",
+     "Multiplier abbreviation": "8-fach",
+     "Fractional": "Achtel",
+     "Polygon": "Achteck",
+     "Polygon abbreviation": "8-Eck Polygonal adjective: achteckig Polygonal adjective abbreviation: 8-eckig"
+    },
+    "trecho": "Cardinal: acht Ordinal: achte Sequence adverb: achtens Ordinal abbreviation: 8. Adverbial: achtmal Adverbial abbreviation: 8-mal Multiplier: achtfach Multiplier abbreviation: 8-fach Fractional: Achtel Polygon: Achteck Polygon abbreviation: 8-Eck Polygonal adjective: achteckig Polygonal adjective abbreviation: 8-eckig"
+   }
+  },
   "achten": {
    "url": "https://en.wiktionary.org/wiki/achten",
    "fonte": "Wiktionary (en): achten",
@@ -42017,6 +43800,103 @@
      "exemplos": []
     }
    ]
+  },
+  "achtzehn": {
+   "url": "https://en.wiktionary.org/wiki/achtzehn",
+   "fonte": "Wiktionary (en): achtzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaxˌt͡seːn/",
+      "/ˈaxt͡sɛn/",
+      "/ˈaxt͡sən/"
+     ],
+     "trecho": "IPA(key): /ˈaxˌt͡seːn/, (also) /ˈaxt͡sɛn/, /ˈaxt͡sən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ahzehen, from Old High German ahtozehan, from Proto-Germanic *ahtōutehun. Equivalent to acht +‎ zehn. Compare Dutch achttien, West Frisian achttjin, English eighteen, Danish atten."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "achtzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) eighteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "achtzehn",
+     "Ordinal": "achtzehnte",
+     "Sequence adverb": "achtzehntens",
+     "Ordinal abbreviation": "18.",
+     "Adverbial": "achtzehnmal",
+     "Adverbial abbreviation": "18-mal",
+     "Multiplier": "achtzehnfach",
+     "Multiplier abbreviation": "18-fach",
+     "Fractional": "Achtzehntel",
+     "Polygon": "Achtzehneck",
+     "Polygon abbreviation": "18-Eck Polygonal adjective: achtzehneckig Polygonal adjective abbreviation: 18-eckig"
+    },
+    "trecho": "Cardinal: achtzehn Ordinal: achtzehnte Sequence adverb: achtzehntens Ordinal abbreviation: 18. Adverbial: achtzehnmal Adverbial abbreviation: 18-mal Multiplier: achtzehnfach Multiplier abbreviation: 18-fach Fractional: Achtzehntel Polygon: Achtzehneck Polygon abbreviation: 18-Eck Polygonal adjective: achtzehneckig Polygonal adjective abbreviation: 18-eckig"
+   }
+  },
+  "achtzig": {
+   "url": "https://en.wiktionary.org/wiki/achtzig",
+   "fonte": "Wiktionary (en): achtzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʔaxt͡sɪç/",
+      "/ˈʔaxt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈʔaxt͡sɪç/, /ˈʔaxt͡sɪk/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈʔaxt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈʔaxt͡sɪk/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ahzec, from Old High German ahtozug, from Proto-Germanic *ahtōutēhundą. Equivalent to acht +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "achtzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) eighty"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "achtzig",
+     "Ordinal": "achtzigste",
+     "Sequence adverb": "achtzigstens",
+     "Ordinal abbreviation": "80.",
+     "Adverbial": "achtzigmal",
+     "Adverbial abbreviation": "80-mal",
+     "Multiplier": "achtzigfach",
+     "Multiplier abbreviation": "80-fach",
+     "Fractional": "Achtzigstel",
+     "Polygon": "Achtzigeck",
+     "Polygon abbreviation": "80-Eck Polygonal adjective: achtzigeckig Polygonal adjective abbreviation: 80-eckig"
+    },
+    "trecho": "Cardinal: achtzig Ordinal: achtzigste Sequence adverb: achtzigstens Ordinal abbreviation: 80. Adverbial: achtzigmal Adverbial abbreviation: 80-mal Multiplier: achtzigfach Multiplier abbreviation: 80-fach Fractional: Achtzigstel Polygon: Achtzigeck Polygon abbreviation: 80-Eck Polygonal adjective: achtzigeckig Polygonal adjective abbreviation: 80-eckig"
+   }
   },
   "alles": {
    "url": "https://en.wiktionary.org/wiki/alles",
@@ -60283,6 +62163,295 @@
     }
    ]
   },
+  "drei": {
+   "url": "https://en.wiktionary.org/wiki/drei",
+   "fonte": "Wiktionary (en): drei",
+   "pronuncia": [
+    {
+     "valores": [
+      "/dʁaɪ̯/",
+      "[dʁaɪ̯]"
+     ],
+     "trecho": "IPA(key): /dʁaɪ̯/, [dʁaɪ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German drī, from Old High German dri, from Proto-West Germanic *þrīʀ, from Proto-Germanic *þrīz, from Proto-Indo-European *tréyes. Compare Dutch drie, English three, Danish tre."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "drei",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) three (numerical value represented by the Arabic numeral 3; or describing a set with three elements)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "drei",
+     "Ordinal": "dritte",
+     "Sequence adverb": "drittens",
+     "Ordinal abbreviation": "3.",
+     "Adverbial": "dreimal",
+     "Adverbial abbreviation": "3-mal",
+     "Multiplier": "dreifach",
+     "Multiplier abbreviation": "3-fach",
+     "Fractional": "Drittel",
+     "Polygon": "Dreieck",
+     "Polygon abbreviation": "3-Eck Polygonal adjective: dreieckig Polygonal adjective abbreviation: 3-eckig"
+    },
+    "trecho": "Cardinal: drei Ordinal: dritte Sequence adverb: drittens Ordinal abbreviation: 3. Adverbial: dreimal Adverbial abbreviation: 3-mal Multiplier: dreifach Multiplier abbreviation: 3-fach Fractional: Drittel Polygon: Dreieck Polygon abbreviation: 3-Eck Polygonal adjective: dreieckig Polygonal adjective abbreviation: 3-eckig"
+   }
+  },
+  "dreizehn": {
+   "url": "https://en.wiktionary.org/wiki/dreizehn",
+   "fonte": "Wiktionary (en): dreizehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdʁaɪ̯t͡seːn/",
+      "/-t͡sn̩/"
+     ],
+     "trecho": "IPA(key): /ˈdʁaɪ̯t͡seːn/, /-t͡sn̩/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German dreizehen, from Old High German drīzehan, akin to Old Saxon thriutein. Ultimately from Proto-Germanic *þritehun. Equivalent to drei +‎ zehn. Compare Dutch dertien, West Frisian trettjin, English thirteen, Danish tretten."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "dreizehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) thirteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "dreizehn",
+     "Ordinal": "dreizehnte",
+     "Sequence adverb": "dreizehntens",
+     "Ordinal abbreviation": "13.",
+     "Adverbial": "dreizehnmal",
+     "Adverbial abbreviation": "13-mal",
+     "Multiplier": "dreizehnfach",
+     "Multiplier abbreviation": "13-fach",
+     "Fractional": "Dreizehntel",
+     "Polygon": "Dreizehneck",
+     "Polygon abbreviation": "13-Eck Polygonal adjective: dreizehneckig Polygonal adjective abbreviation: 13-eckig"
+    },
+    "trecho": "Cardinal: dreizehn Ordinal: dreizehnte Sequence adverb: dreizehntens Ordinal abbreviation: 13. Adverbial: dreizehnmal Adverbial abbreviation: 13-mal Multiplier: dreizehnfach Multiplier abbreviation: 13-fach Fractional: Dreizehntel Polygon: Dreizehneck Polygon abbreviation: 13-Eck Polygonal adjective: dreizehneckig Polygonal adjective abbreviation: 13-eckig"
+   }
+  },
+  "dreißig": {
+   "url": "https://en.wiktionary.org/wiki/dreißig",
+   "fonte": "Wiktionary (en): dreißig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdʁaɪ̯sɪç/"
+     ],
+     "trecho": "IPA(key): /ˈdʁaɪ̯sɪç/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈdʁaɪ̯sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈdʁaɪ̯sɪk/ (common form in southern Germany, Austria, and Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German drīzic, from Old High German drīzzug, from Proto-Germanic *þrīz tigiwiz. Equivalent to drei +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "dreißig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) thirty"
+     ],
+     "exemplos": [
+      [
+       "Er ist noch unter dreißig Jahre alt.",
+       "He is still under thirty years old."
+      ]
+     ]
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal (Germany, Austria)": "dreißig",
+     "Cardinal (Switzerland, Liechtenstein)": "dreissig",
+     "Ordinal (Germany, Austria)": "dreißigste",
+     "Ordinal (Switzerland, Liechtenstein)": "dreissigste",
+     "Sequence adverb (Germany, Austria)": "dreißigstens",
+     "Sequence adverb (Switzerland, Liechtenstein)": "dreissigstens",
+     "Ordinal abbreviation": "30.",
+     "Adverbial (Germany, Austria)": "dreißigmal",
+     "Adverbial (Switzerland, Liechtenstein)": "dreissigmal",
+     "Adverbial abbreviation": "30-mal",
+     "Multiplier (Germany, Austria)": "dreißigfach",
+     "Multiplier (Switzerland, Liechtenstein)": "dreissigfach",
+     "Multiplier abbreviation": "30-fach",
+     "Fractional (Germany, Austria)": "Dreißigstel",
+     "Fractional (Switzerland, Liechtenstein)": "Dreissigstel",
+     "Polygon (Germany, Austria)": "Dreißigeck",
+     "Polygon (Switzerland, Liechtenstein)": "Dreissigeck",
+     "Polygon abbreviation": "30-Eck Polygonal adjective (Germany, Austria): dreißigeckig Polygonal adjective (Switzerland, Liechtenstein): dreissigeckig Polygonal adjective abbreviation: 30-eckig"
+    },
+    "trecho": "Cardinal (Germany, Austria): dreißig Cardinal (Switzerland, Liechtenstein): dreissig Ordinal (Germany, Austria): dreißigste Ordinal (Switzerland, Liechtenstein): dreissigste Sequence adverb (Germany, Austria): dreißigstens Sequence adverb (Switzerland, Liechtenstein): dreissigstens Ordinal abbreviation: 30. Adverbial (Germany, Austria): dreißigmal Adverbial (Switzerland, Liechtenstein): dreissigmal Adverbial abbreviation: 30-mal Multiplier (Germany, Austria): dreißigfach Multiplier (Switzerland,"
+   }
+  },
+  "dritte": {
+   "url": "https://en.wiktionary.org/wiki/dritte",
+   "fonte": "Wiktionary (en): dritte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈdrɪtə/"
+     ],
+     "trecho": "IPA(key): /ˈdrɪtə/"
+    }
+   ],
+   "etimologia": [
+    "From Old High German dritto, akin to Old Saxon thriddio. Equivalent to drei +‎ -te."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "dritte (no predicative form, strong nominative masculine singular dritter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) third"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "dritter",
+        "dritte",
+        "drittes",
+        "dritte"
+       ],
+       "genitive": [
+        "dritten",
+        "dritter",
+        "dritten",
+        "dritter"
+       ],
+       "dative": [
+        "drittem",
+        "dritter",
+        "drittem",
+        "dritten"
+       ],
+       "accusative": [
+        "dritten",
+        "dritte",
+        "drittes",
+        "dritte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der dritte",
+        "die dritte",
+        "das dritte",
+        "die dritten"
+       ],
+       "genitive": [
+        "des dritten",
+        "der dritten",
+        "des dritten",
+        "der dritten"
+       ],
+       "dative": [
+        "dem dritten",
+        "der dritten",
+        "dem dritten",
+        "den dritten"
+       ],
+       "accusative": [
+        "den dritten",
+        "die dritte",
+        "das dritte",
+        "die dritten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein dritter",
+        "eine dritte",
+        "ein drittes",
+        "(keine) dritten"
+       ],
+       "genitive": [
+        "eines dritten",
+        "einer dritten",
+        "eines dritten",
+        "(keiner) dritten"
+       ],
+       "dative": [
+        "einem dritten",
+        "einer dritten",
+        "einem dritten",
+        "(keinen) dritten"
+       ],
+       "accusative": [
+        "einen dritten",
+        "eine dritte",
+        "ein drittes",
+        "(keine) dritten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "drei",
+     "Ordinal": "dritte",
+     "Sequence adverb": "drittens",
+     "Ordinal abbreviation": "3.",
+     "Adverbial": "dreimal",
+     "Adverbial abbreviation": "3-mal",
+     "Multiplier": "dreifach",
+     "Multiplier abbreviation": "3-fach",
+     "Fractional": "Drittel",
+     "Polygon": "Dreieck",
+     "Polygon abbreviation": "3-Eck Polygonal adjective: dreieckig Polygonal adjective abbreviation: 3-eckig"
+    },
+    "trecho": "Cardinal: drei Ordinal: dritte Sequence adverb: drittens Ordinal abbreviation: 3. Adverbial: dreimal Adverbial abbreviation: 3-mal Multiplier: dreifach Multiplier abbreviation: 3-fach Fractional: Drittel Polygon: Dreieck Polygon abbreviation: 3-Eck Polygonal adjective: dreieckig Polygonal adjective abbreviation: 3-eckig"
+   }
+  },
   "du": {
    "url": "https://en.wiktionary.org/wiki/du",
    "fonte": "Wiktionary (en): du",
@@ -61490,7 +63659,21 @@
       "superlative": []
      }
     }
-   ]
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "eins, (before a noun) ein",
+     "Ordinal": "erste",
+     "Sequence adverb": "erstens",
+     "Ordinal abbreviation": "1.",
+     "Adverbial": "einmal",
+     "Adverbial abbreviation": "1-mal",
+     "Multiplier": "einfach",
+     "Multiplier abbreviation": "1-fach",
+     "Fractional": "Ganzes"
+    },
+    "trecho": "Cardinal: eins, (before a noun) ein Ordinal: erste Sequence adverb: erstens Ordinal abbreviation: 1. Adverbial: einmal Adverbial abbreviation: 1-mal Multiplier: einfach Multiplier abbreviation: 1-fach Fractional: Ganzes"
+   }
   },
   "einander": {
    "url": "https://en.wiktionary.org/wiki/einander",
@@ -62392,6 +64575,119 @@
     }
    ]
   },
+  "eins": {
+   "url": "https://en.wiktionary.org/wiki/eins",
+   "fonte": "Wiktionary (en): eins",
+   "pronuncia": [
+    {
+     "valores": [
+      "/aɪ̯ns/",
+      "[ʔaɪ̯nt͡s]"
+     ],
+     "trecho": "IPA(key): /aɪ̯ns/, [ʔaɪ̯nt͡s]"
+    }
+   ],
+   "etimologia": [
+    "Contraction of eines (nominative/accusative neuter of ein), from Middle High German einez, ultimately from Proto-Germanic *ainatō, form of *ainaz (“one”).",
+    "Contraction of eines (genitive neuter of ein), from Middle High German eines, ultimately from Proto-Germanic *ainas, form of *ainaz (“one”). Doublet of einst (“once”). That this use is an original genitive results from the Middle High German spelling as well as from the fact that those dialects with"
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "eins",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) one (numerical value represented by the Arabic numeral 1; first positive number in the set of natural numbers)",
+      "(colloquial) one, one o'clock"
+     ],
+     "exemplos": [
+      [
+       "die Nummer eins",
+       "the number one"
+      ],
+      [
+       "eins plus zwei",
+       "one plus two"
+      ],
+      [
+       "hundert und eins",
+       "one hundred and one"
+      ],
+      [
+       "Absatz eins",
+       "paragraph one"
+      ],
+      [
+       "Es ist eins.",
+       "It's one [o'clock]."
+      ],
+      [
+       "um eins",
+       "at one"
+      ]
+     ]
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "eins",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "alternative form of eines: strong nominative/accusative neuter singular of einer"
+     ],
+     "exemplos": [
+      [
+       "Meine Schwester hat ein Fahrrad und ich will auch eins.",
+       "My sister has a bike and I want one too."
+      ]
+     ]
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "eins",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(slightly informal) only used in (sich) eins sein (“to agree”) and (sich) eins werden (“to arrive at an agreement”)"
+     ],
+     "exemplos": [
+      [
+       "Wir sind über den Preis nicht eins geworden.",
+       "We couldn't agree on the price."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(slightly informal) only used in (sich) eins sein (“to agree”) and (sich) eins werden (“to arrive at an agreement”)",
+       [
+        [
+         "Wir sind über den Preis nicht eins geworden.",
+         "We couldn't agree on the price."
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "eins, (before a noun) ein",
+     "Ordinal": "erste",
+     "Sequence adverb": "erstens",
+     "Ordinal abbreviation": "1.",
+     "Adverbial": "einmal",
+     "Adverbial abbreviation": "1-mal",
+     "Multiplier": "einfach",
+     "Multiplier abbreviation": "1-fach",
+     "Fractional": "Ganzes"
+    },
+    "trecho": "Cardinal: eins, (before a noun) ein Ordinal: erste Sequence adverb: erstens Ordinal abbreviation: 1. Adverbial: einmal Adverbial abbreviation: 1-mal Multiplier: einfach Multiplier abbreviation: 1-fach Fractional: Ganzes"
+   }
+  },
   "einsetzen": {
    "url": "https://en.wiktionary.org/wiki/einsetzen",
    "fonte": "Wiktionary (en): einsetzen",
@@ -62708,6 +65004,101 @@
      }
     }
    ]
+  },
+  "einundzwanzig": {
+   "url": "https://en.wiktionary.org/wiki/einundzwanzig",
+   "fonte": "Wiktionary (en): einundzwanzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaɪ̯nʊntˌt͡svant͡sɪç/"
+     ],
+     "trecho": "IPA(key): /ˈaɪ̯nʊntˌt͡svant͡sɪç/ (standard)"
+    },
+    {
+     "valores": [
+      "/-t͡sɪk/"
+     ],
+     "trecho": "IPA(key): /-t͡sɪk/ (common form in southern Germany, Austria, and Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "ein +‎ und +‎ zwanzig"
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "einundzwanzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) twenty-one"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "einundzwanzig",
+     "Ordinal": "einundzwanzigste",
+     "Sequence adverb": "einundzwanzigstens",
+     "Ordinal abbreviation": "21.",
+     "Adverbial": "einundzwanzigmal",
+     "Adverbial abbreviation": "21-mal",
+     "Multiplier": "einundzwanzigfach",
+     "Multiplier abbreviation": "21-fach",
+     "Fractional": "Einundzwanzigstel",
+     "Polygon": "Einundzwanzigeck",
+     "Polygon abbreviation": "21-Eck Polygonal adjective: einundzwanzigeckig Polygonal adjective abbreviation: 21-eckig"
+    },
+    "trecho": "Cardinal: einundzwanzig Ordinal: einundzwanzigste Sequence adverb: einundzwanzigstens Ordinal abbreviation: 21. Adverbial: einundzwanzigmal Adverbial abbreviation: 21-mal Multiplier: einundzwanzigfach Multiplier abbreviation: 21-fach Fractional: Einundzwanzigstel Polygon: Einundzwanzigeck Polygon abbreviation: 21-Eck Polygonal adjective: einundzwanzigeckig Polygonal adjective abbreviation: 21-eckig"
+   }
+  },
+  "elf": {
+   "url": "https://en.wiktionary.org/wiki/elf",
+   "fonte": "Wiktionary (en): elf",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛlf/",
+      "[ʔɛlf]"
+     ],
+     "trecho": "IPA(key): /ɛlf/, [ʔɛlf]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German eilf, eilef, einlif, from Old High German einlif, from Proto-Germanic *ainalif, a compound of *ainaz and *-lif. Until the 19th century usually written eilf; the monophthongal form is of Central and Low German origin (Middle Low German elf). Compare Dutch elf, West Frisian alv"
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "elf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) eleven"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "elf",
+     "Ordinal": "elfte",
+     "Sequence adverb": "elftens",
+     "Ordinal abbreviation": "11.",
+     "Adverbial": "elfmal",
+     "Adverbial abbreviation": "11-mal",
+     "Multiplier": "elffach",
+     "Multiplier abbreviation": "11-fach",
+     "Fractional": "Elftel",
+     "Polygon": "Elfeck",
+     "Polygon abbreviation": "11-Eck Polygonal adjective: elfeckig Polygonal adjective abbreviation: 11-eckig"
+    },
+    "trecho": "Cardinal: elf Ordinal: elfte Sequence adverb: elftens Ordinal abbreviation: 11. Adverbial: elfmal Adverbial abbreviation: 11-mal Multiplier: elffach Multiplier abbreviation: 11-fach Fractional: Elftel Polygon: Elfeck Polygon abbreviation: 11-Eck Polygonal adjective: elfeckig Polygonal adjective abbreviation: 11-eckig"
+   }
   },
   "empfehlen": {
    "url": "https://en.wiktionary.org/wiki/empfehlen",
@@ -65209,6 +67600,143 @@
      }
     }
    ]
+  },
+  "erste": {
+   "url": "https://en.wiktionary.org/wiki/erste",
+   "fonte": "Wiktionary (en): erste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈeːrstə/",
+      "[ˈʔeːɐ̯stə]",
+      "[ˈʔɛɐ̯stə]"
+     ],
+     "trecho": "IPA(key): /ˈeːrstə/, [ˈʔeːɐ̯stə], [ˈʔɛɐ̯stə]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ērest, from Old High German ērist, from Proto-West Germanic *airist."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "erste (no predicative form, strong nominative masculine singular erster, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) first"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "erster",
+        "erste",
+        "erstes",
+        "erste"
+       ],
+       "genitive": [
+        "ersten",
+        "erster",
+        "ersten",
+        "erster"
+       ],
+       "dative": [
+        "erstem",
+        "erster",
+        "erstem",
+        "ersten"
+       ],
+       "accusative": [
+        "ersten",
+        "erste",
+        "erstes",
+        "erste"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der erste",
+        "die erste",
+        "das erste",
+        "die ersten"
+       ],
+       "genitive": [
+        "des ersten",
+        "der ersten",
+        "des ersten",
+        "der ersten"
+       ],
+       "dative": [
+        "dem ersten",
+        "der ersten",
+        "dem ersten",
+        "den ersten"
+       ],
+       "accusative": [
+        "den ersten",
+        "die erste",
+        "das erste",
+        "die ersten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein erster",
+        "eine erste",
+        "ein erstes",
+        "(keine) ersten"
+       ],
+       "genitive": [
+        "eines ersten",
+        "einer ersten",
+        "eines ersten",
+        "(keiner) ersten"
+       ],
+       "dative": [
+        "einem ersten",
+        "einer ersten",
+        "einem ersten",
+        "(keinen) ersten"
+       ],
+       "accusative": [
+        "einen ersten",
+        "eine erste",
+        "ein erstes",
+        "(keine) ersten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "eins, (before a noun) ein",
+     "Ordinal": "erste",
+     "Sequence adverb": "erstens",
+     "Ordinal abbreviation": "1.",
+     "Adverbial": "einmal",
+     "Adverbial abbreviation": "1-mal",
+     "Multiplier": "einfach",
+     "Multiplier abbreviation": "1-fach",
+     "Fractional": "Ganzes"
+    },
+    "trecho": "Cardinal: eins, (before a noun) ein Ordinal: erste Sequence adverb: erstens Ordinal abbreviation: 1. Adverbial: einmal Adverbial abbreviation: 1-mal Multiplier: einfach Multiplier abbreviation: 1-fach Fractional: Ganzes"
+   }
   },
   "erzählen": {
    "url": "https://en.wiktionary.org/wiki/erzählen",
@@ -69266,6 +71794,287 @@
     }
    ]
   },
+  "fünf": {
+   "url": "https://en.wiktionary.org/wiki/fünf",
+   "fonte": "Wiktionary (en): fünf",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fʏnf/"
+     ],
+     "trecho": "(standard) IPA(key): /fʏnf/"
+    },
+    {
+     "valores": [
+      "/fʏmf/"
+     ],
+     "trecho": "(colloquial, regional) IPA(key): /fʏmf/"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German vünf, from Old High German fimf, from Proto-West Germanic *fimf, from Proto-Germanic *fimf, from Proto-Indo-European *pénkʷe. Formal cognates include Dutch vijf, English five, Yiddish פֿינף (finf), Gothic 𐍆𐌹𐌼𐍆 (fimf) and Icelandic fimm."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "fünf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) five (numerical value represented by the Arabic numeral 5; or describing a set with five elements)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "fünf",
+     "Ordinal": "fünfte",
+     "Sequence adverb": "fünftens",
+     "Ordinal abbreviation": "5.",
+     "Adverbial": "fünfmal",
+     "Adverbial abbreviation": "5-mal",
+     "Multiplier": "fünffach",
+     "Multiplier abbreviation": "5-fach",
+     "Fractional": "Fünftel",
+     "Polygon": "Fünfeck",
+     "Polygon abbreviation": "5-Eck Polygonal adjective: fünfeckig Polygonal adjective abbreviation: 5-eckig"
+    },
+    "trecho": "Cardinal: fünf Ordinal: fünfte Sequence adverb: fünftens Ordinal abbreviation: 5. Adverbial: fünfmal Adverbial abbreviation: 5-mal Multiplier: fünffach Multiplier abbreviation: 5-fach Fractional: Fünftel Polygon: Fünfeck Polygon abbreviation: 5-Eck Polygonal adjective: fünfeckig Polygonal adjective abbreviation: 5-eckig"
+   }
+  },
+  "fünfte": {
+   "url": "https://en.wiktionary.org/wiki/fünfte",
+   "fonte": "Wiktionary (en): fünfte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fʏnftə/"
+     ],
+     "trecho": "IPA(key): /fʏnftə/"
+    }
+   ],
+   "etimologia": [
+    "From Old High German fimfto, from Proto-Germanic *fimftô. Equivalent to fünf +‎ -te. Cognate with English fifth, Dutch vijfde, Old Saxon fīfto."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "fünfte (no predicative form, strong nominative masculine singular fünfter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) fifth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "fünfter",
+        "fünfte",
+        "fünftes",
+        "fünfte"
+       ],
+       "genitive": [
+        "fünften",
+        "fünfter",
+        "fünften",
+        "fünfter"
+       ],
+       "dative": [
+        "fünftem",
+        "fünfter",
+        "fünftem",
+        "fünften"
+       ],
+       "accusative": [
+        "fünften",
+        "fünfte",
+        "fünftes",
+        "fünfte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der fünfte",
+        "die fünfte",
+        "das fünfte",
+        "die fünften"
+       ],
+       "genitive": [
+        "des fünften",
+        "der fünften",
+        "des fünften",
+        "der fünften"
+       ],
+       "dative": [
+        "dem fünften",
+        "der fünften",
+        "dem fünften",
+        "den fünften"
+       ],
+       "accusative": [
+        "den fünften",
+        "die fünfte",
+        "das fünfte",
+        "die fünften"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein fünfter",
+        "eine fünfte",
+        "ein fünftes",
+        "(keine) fünften"
+       ],
+       "genitive": [
+        "eines fünften",
+        "einer fünften",
+        "eines fünften",
+        "(keiner) fünften"
+       ],
+       "dative": [
+        "einem fünften",
+        "einer fünften",
+        "einem fünften",
+        "(keinen) fünften"
+       ],
+       "accusative": [
+        "einen fünften",
+        "eine fünfte",
+        "ein fünftes",
+        "(keine) fünften"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "fünf",
+     "Ordinal": "fünfte",
+     "Sequence adverb": "fünftens",
+     "Ordinal abbreviation": "5.",
+     "Adverbial": "fünfmal",
+     "Adverbial abbreviation": "5-mal",
+     "Multiplier": "fünffach",
+     "Multiplier abbreviation": "5-fach",
+     "Fractional": "Fünftel",
+     "Polygon": "Fünfeck",
+     "Polygon abbreviation": "5-Eck Polygonal adjective: fünfeckig Polygonal adjective abbreviation: 5-eckig"
+    },
+    "trecho": "Cardinal: fünf Ordinal: fünfte Sequence adverb: fünftens Ordinal abbreviation: 5. Adverbial: fünfmal Adverbial abbreviation: 5-mal Multiplier: fünffach Multiplier abbreviation: 5-fach Fractional: Fünftel Polygon: Fünfeck Polygon abbreviation: 5-Eck Polygonal adjective: fünfeckig Polygonal adjective abbreviation: 5-eckig"
+   }
+  },
+  "fünfzehn": {
+   "url": "https://en.wiktionary.org/wiki/fünfzehn",
+   "fonte": "Wiktionary (en): fünfzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfʏnft͡seːn/"
+     ],
+     "trecho": "IPA(key): /ˈfʏnft͡seːn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vünfzehen, from Old High German fimfzehan, from Proto-Germanic *fimftehun. Equivalent to fünf +‎ zehn. Compare Dutch vijftien, West Frisian fyftjin, English fifteen, Danish femten, Gothic 𐍆𐌹𐌼𐍆𐍄𐌰𐌹𐌷𐌿𐌽 (fimftaihun)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "fünfzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) fifteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "fünfzehn",
+     "Ordinal": "fünfzehnte",
+     "Sequence adverb": "fünfzehntens",
+     "Ordinal abbreviation": "15.",
+     "Adverbial": "fünfzehnmal",
+     "Adverbial abbreviation": "15-mal",
+     "Multiplier": "fünfzehnfach",
+     "Multiplier abbreviation": "15-fach",
+     "Fractional": "Fünfzehntel",
+     "Polygon": "Fünfzehneck",
+     "Polygon abbreviation": "15-Eck Polygonal adjective: fünfzehneckig Polygonal adjective abbreviation: 15-eckig"
+    },
+    "trecho": "Cardinal: fünfzehn Ordinal: fünfzehnte Sequence adverb: fünfzehntens Ordinal abbreviation: 15. Adverbial: fünfzehnmal Adverbial abbreviation: 15-mal Multiplier: fünfzehnfach Multiplier abbreviation: 15-fach Fractional: Fünfzehntel Polygon: Fünfzehneck Polygon abbreviation: 15-Eck Polygonal adjective: fünfzehneckig Polygonal adjective abbreviation: 15-eckig"
+   }
+  },
+  "fünfzig": {
+   "url": "https://en.wiktionary.org/wiki/fünfzig",
+   "fonte": "Wiktionary (en): fünfzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfʏnftsɪç/"
+     ],
+     "trecho": "IPA(key): /ˈfʏnftsɪç/ (standard)"
+    },
+    {
+     "valores": [
+      "/ˈfʏnftsɪk/"
+     ],
+     "trecho": "IPA(key): /ˈfʏnftsɪk/ (common form in southern Germany, Austria, and Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vünfzic, from Old High German fimfzug, from Proto-Germanic *fimf tigiwiz. Equivalent to fünf +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "fünfzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) fifty"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "fünfzig",
+     "Ordinal": "fünfzigste",
+     "Sequence adverb": "fünfzigstens",
+     "Ordinal abbreviation": "50.",
+     "Adverbial": "fünfzigmal",
+     "Adverbial abbreviation": "50-mal",
+     "Multiplier": "fünfzigfach",
+     "Multiplier abbreviation": "50-fach",
+     "Fractional": "Fünfzigstel",
+     "Polygon": "Fünfzigeck",
+     "Polygon abbreviation": "50-Eck Polygonal adjective: fünfzigeckig Polygonal adjective abbreviation: 50-eckig"
+    },
+    "trecho": "Cardinal: fünfzig Ordinal: fünfzigste Sequence adverb: fünfzigstens Ordinal abbreviation: 50. Adverbial: fünfzigmal Adverbial abbreviation: 50-mal Multiplier: fünfzigfach Multiplier abbreviation: 50-fach Fractional: Fünfzigstel Polygon: Fünfzigeck Polygon abbreviation: 50-Eck Polygonal adjective: fünfzigeckig Polygonal adjective abbreviation: 50-eckig"
+   }
+  },
   "für": {
    "url": "https://en.wiktionary.org/wiki/für",
    "fonte": "Wiktionary (en): für",
@@ -71717,6 +74526,47 @@
     }
    ]
   },
+  "gestern": {
+   "url": "https://en.wiktionary.org/wiki/gestern",
+   "fonte": "Wiktionary (en): gestern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈɡɛstərn/",
+      "/ˈɡɛstɐn/"
+     ],
+     "trecho": "IPA(key): /ˈɡɛstərn/, /ˈɡɛstɐn/"
+    },
+    {
+     "valores": [
+      "/ˈɡɛstn/"
+     ],
+     "trecho": "IPA(key): /ˈɡɛstn/ (Mecklenburg-Vorpommern)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gestern, from Old High German gesteron, gesteren, from Proto-West Germanic *gesteran. Cognate with English yester, Dutch gisteren."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "gestern",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "yesterday"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "yesterday",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "gesund": {
    "url": "https://en.wiktionary.org/wiki/gesund",
    "fonte": "Wiktionary (en): gesund",
@@ -73437,6 +76287,162 @@
       },
       "aux": "haben"
      }
+    }
+   ]
+  },
+  "halb": {
+   "url": "https://en.wiktionary.org/wiki/halb",
+   "fonte": "Wiktionary (en): halb",
+   "pronuncia": [
+    {
+     "valores": [
+      "/halp/",
+      "/halb/",
+      "[halp̚]",
+      "[halb̥]"
+     ],
+     "trecho": "IPA(key): /halp/, /halb/, [halp̚], [halb̥]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German halp, from Old High German halb, from Proto-West Germanic *halb, from Proto-Germanic *halbaz. Compare Dutch half, English half, Danish halv."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "halb (strong nominative masculine singular halber, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "half, halfway"
+     ],
+     "exemplos": [
+      [
+       "Er ist seit einem halben Monat nicht mehr hier gewesen.",
+       "He hasn’t been here for half a month."
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist halb",
+       "sie ist halb",
+       "es ist halb",
+       "sie sind halb"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "halber",
+        "halbe",
+        "halbes",
+        "halbe"
+       ],
+       "genitive": [
+        "halben",
+        "halber",
+        "halben",
+        "halber"
+       ],
+       "dative": [
+        "halbem",
+        "halber",
+        "halbem",
+        "halben"
+       ],
+       "accusative": [
+        "halben",
+        "halbe",
+        "halbes",
+        "halbe"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der halbe",
+        "die halbe",
+        "das halbe",
+        "die halben"
+       ],
+       "genitive": [
+        "des halben",
+        "der halben",
+        "des halben",
+        "der halben"
+       ],
+       "dative": [
+        "dem halben",
+        "der halben",
+        "dem halben",
+        "den halben"
+       ],
+       "accusative": [
+        "den halben",
+        "die halbe",
+        "das halbe",
+        "die halben"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein halber",
+        "eine halbe",
+        "ein halbes",
+        "(keine) halben"
+       ],
+       "genitive": [
+        "eines halben",
+        "einer halben",
+        "eines halben",
+        "(keiner) halben"
+       ],
+       "dative": [
+        "einem halben",
+        "einer halben",
+        "einem halben",
+        "(keinen) halben"
+       ],
+       "accusative": [
+        "einen halben",
+        "eine halbe",
+        "ein halbes",
+        "(keine) halben"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "halb",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "a half-hour before, thirty minutes before (used with the number of the following hour)"
+     ],
+     "exemplos": [
+      [
+       "Wir treffen uns um halb zwei.",
+       "We’re meeting at one-thirty."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "a half-hour before, thirty minutes before (used with the number of the following hour)",
+       [
+        [
+         "Wir treffen uns um halb zwei.",
+         "We’re meeting at one-thirty."
+        ]
+       ]
+      ]
+     ]
     }
    ]
   },
@@ -76010,6 +79016,48 @@
      }
     }
    ]
+  },
+  "hundert": {
+   "url": "https://en.wiktionary.org/wiki/hundert",
+   "fonte": "Wiktionary (en): hundert",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈhʊndɐt/"
+     ],
+     "trecho": "IPA(key): /ˈhʊndɐt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German hundert, ultimately from Proto-Germanic *hundaradą, from *hundą (< Proto-Indo-European *ḱm̥tóm) + *radą (“count”). The Duden derives Middle High German hundert from Old Saxon hunderod."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "hundert",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) one hundred"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "hundert, einhundert",
+     "Ordinal": "hundertste",
+     "Sequence adverb": "hundertstens",
+     "Ordinal abbreviation": "100.",
+     "Adverbial": "hundertmal",
+     "Adverbial abbreviation": "100-mal",
+     "Multiplier": "hundertfach",
+     "Multiplier abbreviation": "100-fach",
+     "Fractional": "Hundertstel"
+    },
+    "trecho": "Cardinal: hundert, einhundert Ordinal: hundertste Sequence adverb: hundertstens Ordinal abbreviation: 100. Adverbial: hundertmal Adverbial abbreviation: 100-mal Multiplier: hundertfach Multiplier abbreviation: 100-fach Fractional: Hundertstel"
+   }
   },
   "hängen": {
    "url": "https://en.wiktionary.org/wiki/hängen",
@@ -89408,6 +92456,282 @@
     }
    ]
   },
+  "neun": {
+   "url": "https://en.wiktionary.org/wiki/neun",
+   "fonte": "Wiktionary (en): neun",
+   "pronuncia": [
+    {
+     "valores": [
+      "/nɔʏ̯n/"
+     ],
+     "trecho": "IPA(key): /nɔʏ̯n/"
+    }
+   ],
+   "etimologia": [
+    "From Old High German niun, from Proto-Germanic *newun, from Proto-Indo-European *h₁néwn̥. Cognate with German Low German negen, Low German negen, Dutch negen, English nine, West Frisian njoggen, Danish ni, Gothic 𐌽𐌹𐌿𐌽 (niun)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "neun",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) nine"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "neun",
+     "Ordinal": "neunte",
+     "Sequence adverb": "neuntens",
+     "Ordinal abbreviation": "9.",
+     "Adverbial": "neunmal",
+     "Adverbial abbreviation": "9-mal",
+     "Multiplier": "neunfach",
+     "Multiplier abbreviation": "9-fach",
+     "Fractional": "Neuntel",
+     "Polygon": "Neuneck",
+     "Polygon abbreviation": "9-Eck Polygonal adjective: neuneckig Polygonal adjective abbreviation: 9-eckig"
+    },
+    "trecho": "Cardinal: neun Ordinal: neunte Sequence adverb: neuntens Ordinal abbreviation: 9. Adverbial: neunmal Adverbial abbreviation: 9-mal Multiplier: neunfach Multiplier abbreviation: 9-fach Fractional: Neuntel Polygon: Neuneck Polygon abbreviation: 9-Eck Polygonal adjective: neuneckig Polygonal adjective abbreviation: 9-eckig"
+   }
+  },
+  "neunte": {
+   "url": "https://en.wiktionary.org/wiki/neunte",
+   "fonte": "Wiktionary (en): neunte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/nɔɪ̯ntə/"
+     ],
+     "trecho": "IPA(key): /nɔɪ̯ntə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German niunte, from Old High German niunto, from Proto-West Germanic *neundō, from Proto-Germanic *newundô. Equivalent to neun +‎ -te."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "neunte (no predicative form, strong nominative masculine singular neunter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) ninth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "neunter",
+        "neunte",
+        "neuntes",
+        "neunte"
+       ],
+       "genitive": [
+        "neunten",
+        "neunter",
+        "neunten",
+        "neunter"
+       ],
+       "dative": [
+        "neuntem",
+        "neunter",
+        "neuntem",
+        "neunten"
+       ],
+       "accusative": [
+        "neunten",
+        "neunte",
+        "neuntes",
+        "neunte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der neunte",
+        "die neunte",
+        "das neunte",
+        "die neunten"
+       ],
+       "genitive": [
+        "des neunten",
+        "der neunten",
+        "des neunten",
+        "der neunten"
+       ],
+       "dative": [
+        "dem neunten",
+        "der neunten",
+        "dem neunten",
+        "den neunten"
+       ],
+       "accusative": [
+        "den neunten",
+        "die neunte",
+        "das neunte",
+        "die neunten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein neunter",
+        "eine neunte",
+        "ein neuntes",
+        "(keine) neunten"
+       ],
+       "genitive": [
+        "eines neunten",
+        "einer neunten",
+        "eines neunten",
+        "(keiner) neunten"
+       ],
+       "dative": [
+        "einem neunten",
+        "einer neunten",
+        "einem neunten",
+        "(keinen) neunten"
+       ],
+       "accusative": [
+        "einen neunten",
+        "eine neunte",
+        "ein neuntes",
+        "(keine) neunten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "neun",
+     "Ordinal": "neunte",
+     "Sequence adverb": "neuntens",
+     "Ordinal abbreviation": "9.",
+     "Adverbial": "neunmal",
+     "Adverbial abbreviation": "9-mal",
+     "Multiplier": "neunfach",
+     "Multiplier abbreviation": "9-fach",
+     "Fractional": "Neuntel",
+     "Polygon": "Neuneck",
+     "Polygon abbreviation": "9-Eck Polygonal adjective: neuneckig Polygonal adjective abbreviation: 9-eckig"
+    },
+    "trecho": "Cardinal: neun Ordinal: neunte Sequence adverb: neuntens Ordinal abbreviation: 9. Adverbial: neunmal Adverbial abbreviation: 9-mal Multiplier: neunfach Multiplier abbreviation: 9-fach Fractional: Neuntel Polygon: Neuneck Polygon abbreviation: 9-Eck Polygonal adjective: neuneckig Polygonal adjective abbreviation: 9-eckig"
+   }
+  },
+  "neunzehn": {
+   "url": "https://en.wiktionary.org/wiki/neunzehn",
+   "fonte": "Wiktionary (en): neunzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈnɔʏ̯nˌt͡seːn/",
+      "/ˈnɔʏ̯nt͡sɛn/",
+      "/ˈnɔʏ̯nt͡sən/"
+     ],
+     "trecho": "IPA(key): /ˈnɔʏ̯nˌt͡seːn/, (also) /ˈnɔʏ̯nt͡sɛn/, /ˈnɔʏ̯nt͡sən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German niunzëhen, from Old High German niunzehan, from Proto-Germanic *newuntehun. Equivalent to neun +‎ zehn. Compare Dutch negentien, English nineteen, Danish nitten."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "neunzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) nineteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "neunzehn",
+     "Ordinal": "neunzehnte",
+     "Sequence adverb": "neunzehntens",
+     "Ordinal abbreviation": "19.",
+     "Adverbial": "neunzehnmal",
+     "Adverbial abbreviation": "19-mal",
+     "Multiplier": "neunzehnfach",
+     "Multiplier abbreviation": "19-fach",
+     "Fractional": "Neunzehntel",
+     "Polygon": "Neunzehneck",
+     "Polygon abbreviation": "19-Eck Polygonal adjective: neunzehneckig Polygonal adjective abbreviation: 19-eckig"
+    },
+    "trecho": "Cardinal: neunzehn Ordinal: neunzehnte Sequence adverb: neunzehntens Ordinal abbreviation: 19. Adverbial: neunzehnmal Adverbial abbreviation: 19-mal Multiplier: neunzehnfach Multiplier abbreviation: 19-fach Fractional: Neunzehntel Polygon: Neunzehneck Polygon abbreviation: 19-Eck Polygonal adjective: neunzehneckig Polygonal adjective abbreviation: 19-eckig"
+   }
+  },
+  "neunzig": {
+   "url": "https://en.wiktionary.org/wiki/neunzig",
+   "fonte": "Wiktionary (en): neunzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/nɔɪ̯ntsɪç/",
+      "/nɔɪ̯ntsɪk/"
+     ],
+     "trecho": "IPA(key): /nɔɪ̯ntsɪç/, /nɔɪ̯ntsɪk/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/nɔɪ̯ntsɪk/"
+     ],
+     "trecho": "IPA(key): /nɔɪ̯ntsɪk/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German niunzec, from Old High German niunzug, from Proto-West Germanic *neun tigiwi. Equivalent to neun +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "neunzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) ninety"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "neunzig",
+     "Ordinal": "neunzigste",
+     "Sequence adverb": "neunzigstens",
+     "Ordinal abbreviation": "90.",
+     "Adverbial": "neunzigmal",
+     "Adverbial abbreviation": "90-mal",
+     "Multiplier": "neunzigfach",
+     "Multiplier abbreviation": "90-fach",
+     "Fractional": "Neunzigstel"
+    },
+    "trecho": "Cardinal: neunzig Ordinal: neunzigste Sequence adverb: neunzigstens Ordinal abbreviation: 90. Adverbial: neunzigmal Adverbial abbreviation: 90-mal Multiplier: neunzigfach Multiplier abbreviation: 90-fach Fractional: Neunzigstel"
+   }
+  },
   "nichts": {
    "url": "https://en.wiktionary.org/wiki/nichts",
    "fonte": "Wiktionary (en): nichts",
@@ -89729,6 +93053,187 @@
      ]
     }
    ]
+  },
+  "null": {
+   "url": "https://en.wiktionary.org/wiki/null",
+   "fonte": "Wiktionary (en): null",
+   "pronuncia": [
+    {
+     "valores": [
+      "/nʊl/"
+     ],
+     "trecho": "IPA(key): /nʊl/"
+    }
+   ],
+   "etimologia": [
+    "From the noun Null (“the number zero”), from Italian nulla, from Latin nulla, feminine singular of nullus (“no, none”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "null",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) zero; nil; nought; (tennis) love (integer number between −1 and 1, denoting no quantity at all)",
+      "(colloquial) zero; no"
+     ],
+     "exemplos": [
+      [
+       "Null mal null ist null.",
+       "Zero times zero is zero."
+      ],
+      [
+       "Ich hab echt null Bock, da mit dir jetzt drüber zu diskutieren.",
+       "I frankly have zero interest in discussing this with you right now."
+      ]
+     ]
+    },
+    {
+     "classe": "Adjective",
+     "cabeca": "null (strong nominative masculine singular nuller, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(law, chiefly predicative) null, null and void (invalid)"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist null",
+       "sie ist null",
+       "es ist null",
+       "sie sind null"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "nuller",
+        "nulle",
+        "nulles",
+        "nulle"
+       ],
+       "genitive": [
+        "nullen",
+        "nuller",
+        "nullen",
+        "nuller"
+       ],
+       "dative": [
+        "nullem",
+        "nuller",
+        "nullem",
+        "nullen"
+       ],
+       "accusative": [
+        "nullen",
+        "nulle",
+        "nulles",
+        "nulle"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der nulle",
+        "die nulle",
+        "das nulle",
+        "die nullen"
+       ],
+       "genitive": [
+        "des nullen",
+        "der nullen",
+        "des nullen",
+        "der nullen"
+       ],
+       "dative": [
+        "dem nullen",
+        "der nullen",
+        "dem nullen",
+        "den nullen"
+       ],
+       "accusative": [
+        "den nullen",
+        "die nulle",
+        "das nulle",
+        "die nullen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein nuller",
+        "eine nulle",
+        "ein nulles",
+        "(keine) nullen"
+       ],
+       "genitive": [
+        "eines nullen",
+        "einer nullen",
+        "eines nullen",
+        "(keiner) nullen"
+       ],
+       "dative": [
+        "einem nullen",
+        "einer nullen",
+        "einem nullen",
+        "(keinen) nullen"
+       ],
+       "accusative": [
+        "einen nullen",
+        "eine nulle",
+        "ein nulles",
+        "(keine) nullen"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "null",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial) not at all"
+     ],
+     "exemplos": [
+      [
+       "Fußball interessiert mich null.",
+       "I couldn't care less about soccer."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(colloquial) not at all",
+       [
+        [
+         "Fußball interessiert mich null.",
+         "I couldn't care less about soccer."
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "null",
+     "Ordinal": "nullte",
+     "Ordinal abbreviation": "0.",
+     "Adverbial": "nullmal",
+     "Adverbial abbreviation": "0-mal",
+     "Multiplier": "nullfach",
+     "Multiplier abbreviation": "0-fach"
+    },
+    "trecho": "Cardinal: null Ordinal: nullte Ordinal abbreviation: 0. Adverbial: nullmal Adverbial abbreviation: 0-mal Multiplier: nullfach Multiplier abbreviation: 0-fach"
+   }
   },
   "nutzen": {
    "url": "https://en.wiktionary.org/wiki/nutzen",
@@ -96449,6 +99954,297 @@
     }
    ]
   },
+  "sechs": {
+   "url": "https://en.wiktionary.org/wiki/sechs",
+   "fonte": "Wiktionary (en): sechs",
+   "pronuncia": [
+    {
+     "valores": [
+      "/zɛks/"
+     ],
+     "trecho": "IPA(key): /zɛks/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/sɛks/",
+      "[z̥ɛɡ̥s]"
+     ],
+     "trecho": "IPA(key): /sɛks/, [z̥ɛɡ̥s] (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sehs, segs, ses, from Old High German sehs, from Proto-West Germanic *sehs, from Proto-Germanic *sehs, from Proto-Indo-European *swéḱs."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "sechs",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) six (numerical value represented by the Arabic numeral 6; or describing a set with six elements)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sechs",
+     "Ordinal": "sechste",
+     "Sequence adverb": "sechstens",
+     "Ordinal abbreviation": "6.",
+     "Adverbial": "sechsmal",
+     "Adverbial abbreviation": "6-mal",
+     "Multiplier": "sechsfach",
+     "Multiplier abbreviation": "6-fach",
+     "Fractional": "Sechstel",
+     "Polygon": "Sechseck",
+     "Polygon abbreviation": "6-Eck Polygonal adjective: sechseckig Polygonal adjective abbreviation: 6-eckig"
+    },
+    "trecho": "Cardinal: sechs Ordinal: sechste Sequence adverb: sechstens Ordinal abbreviation: 6. Adverbial: sechsmal Adverbial abbreviation: 6-mal Multiplier: sechsfach Multiplier abbreviation: 6-fach Fractional: Sechstel Polygon: Sechseck Polygon abbreviation: 6-Eck Polygonal adjective: sechseckig Polygonal adjective abbreviation: 6-eckig"
+   }
+  },
+  "sechste": {
+   "url": "https://en.wiktionary.org/wiki/sechste",
+   "fonte": "Wiktionary (en): sechste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɛkstə/"
+     ],
+     "trecho": "IPA(key): /ˈzɛkstə/"
+    }
+   ],
+   "etimologia": [
+    "From Old High German sehsto, from Proto-Germanic *sehstô. Equivalent to sechs +‎ -te."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "sechste (no predicative form, strong nominative masculine singular sechster, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) sixth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "sechster",
+        "sechste",
+        "sechstes",
+        "sechste"
+       ],
+       "genitive": [
+        "sechsten",
+        "sechster",
+        "sechsten",
+        "sechster"
+       ],
+       "dative": [
+        "sechstem",
+        "sechster",
+        "sechstem",
+        "sechsten"
+       ],
+       "accusative": [
+        "sechsten",
+        "sechste",
+        "sechstes",
+        "sechste"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der sechste",
+        "die sechste",
+        "das sechste",
+        "die sechsten"
+       ],
+       "genitive": [
+        "des sechsten",
+        "der sechsten",
+        "des sechsten",
+        "der sechsten"
+       ],
+       "dative": [
+        "dem sechsten",
+        "der sechsten",
+        "dem sechsten",
+        "den sechsten"
+       ],
+       "accusative": [
+        "den sechsten",
+        "die sechste",
+        "das sechste",
+        "die sechsten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein sechster",
+        "eine sechste",
+        "ein sechstes",
+        "(keine) sechsten"
+       ],
+       "genitive": [
+        "eines sechsten",
+        "einer sechsten",
+        "eines sechsten",
+        "(keiner) sechsten"
+       ],
+       "dative": [
+        "einem sechsten",
+        "einer sechsten",
+        "einem sechsten",
+        "(keinen) sechsten"
+       ],
+       "accusative": [
+        "einen sechsten",
+        "eine sechste",
+        "ein sechstes",
+        "(keine) sechsten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sechs",
+     "Ordinal": "sechste",
+     "Sequence adverb": "sechstens",
+     "Ordinal abbreviation": "6.",
+     "Adverbial": "sechsmal",
+     "Adverbial abbreviation": "6-mal",
+     "Multiplier": "sechsfach",
+     "Multiplier abbreviation": "6-fach",
+     "Fractional": "Sechstel",
+     "Polygon": "Sechseck",
+     "Polygon abbreviation": "6-Eck Polygonal adjective: sechseckig Polygonal adjective abbreviation: 6-eckig"
+    },
+    "trecho": "Cardinal: sechs Ordinal: sechste Sequence adverb: sechstens Ordinal abbreviation: 6. Adverbial: sechsmal Adverbial abbreviation: 6-mal Multiplier: sechsfach Multiplier abbreviation: 6-fach Fractional: Sechstel Polygon: Sechseck Polygon abbreviation: 6-Eck Polygonal adjective: sechseckig Polygonal adjective abbreviation: 6-eckig"
+   }
+  },
+  "sechzehn": {
+   "url": "https://en.wiktionary.org/wiki/sechzehn",
+   "fonte": "Wiktionary (en): sechzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɛçt͡seːn/",
+      "/ˈzɛçt͡sɛn/"
+     ],
+     "trecho": "IPA(key): /ˈzɛçt͡seːn/, /ˈzɛçt͡sɛn/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsɛçt͡seːn/",
+      "/ˈsɛçt͡sɛn/"
+     ],
+     "trecho": "IPA(key): /ˈsɛçt͡seːn/, /ˈsɛçt͡sɛn/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German seh(s)zehen, from Old High German seh(s)zehan, from Proto-Germanic *sehstehun. Equivalent to sechs +‎ zehn. Compare Dutch zestien, West Frisian sechstjin, English sixteen, Danish seksten."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "sechzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) sixteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sechzehn",
+     "Ordinal": "sechzehnte",
+     "Sequence adverb": "sechzehntens",
+     "Ordinal abbreviation": "16.",
+     "Adverbial": "sechzehnmal",
+     "Adverbial abbreviation": "16-mal",
+     "Multiplier": "sechzehnfach",
+     "Multiplier abbreviation": "16-fach",
+     "Fractional": "Sechzehntel",
+     "Polygon": "Sechzehneck",
+     "Polygon abbreviation": "16-Eck Polygonal adjective: sechzehneckig Polygonal adjective abbreviation: 16-eckig"
+    },
+    "trecho": "Cardinal: sechzehn Ordinal: sechzehnte Sequence adverb: sechzehntens Ordinal abbreviation: 16. Adverbial: sechzehnmal Adverbial abbreviation: 16-mal Multiplier: sechzehnfach Multiplier abbreviation: 16-fach Fractional: Sechzehntel Polygon: Sechzehneck Polygon abbreviation: 16-Eck Polygonal adjective: sechzehneckig Polygonal adjective abbreviation: 16-eckig"
+   }
+  },
+  "sechzig": {
+   "url": "https://en.wiktionary.org/wiki/sechzig",
+   "fonte": "Wiktionary (en): sechzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈzɛçt͡sɪç/",
+      "/ˈzɛçt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈzɛçt͡sɪç/, /ˈzɛçt͡sɪk/ (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsɛçt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈsɛçt͡sɪk/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German seh(s)zec, from Old High German sehszug, from Proto-Germanic *sehs tigiwiz. Equivalent to sechs +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "sechzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) sixty"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sechzig",
+     "Ordinal": "sechzigste",
+     "Sequence adverb": "sechzigstens",
+     "Ordinal abbreviation": "60.",
+     "Adverbial": "sechzigmal",
+     "Adverbial abbreviation": "60-mal",
+     "Multiplier": "sechzigfach",
+     "Multiplier abbreviation": "60-fach",
+     "Fractional": "Sechzigstel",
+     "Polygon": "Sechzigeck",
+     "Polygon abbreviation": "60-Eck Polygonal adjective: sechzigeckig Polygonal adjective abbreviation: 60-eckig"
+    },
+    "trecho": "Cardinal: sechzig Ordinal: sechzigste Sequence adverb: sechzigstens Ordinal abbreviation: 60. Adverbial: sechzigmal Adverbial abbreviation: 60-mal Multiplier: sechzigfach Multiplier abbreviation: 60-fach Fractional: Sechzigstel Polygon: Sechzigeck Polygon abbreviation: 60-Eck Polygonal adjective: sechzigeckig Polygonal adjective abbreviation: 60-eckig"
+   }
+  },
   "segeln": {
    "url": "https://en.wiktionary.org/wiki/segeln",
    "fonte": "Wiktionary (en): segeln",
@@ -98183,6 +101979,517 @@
      "exemplos": []
     }
    ]
+  },
+  "sieben": {
+   "url": "https://en.wiktionary.org/wiki/sieben",
+   "fonte": "Wiktionary (en): sieben",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈziːbən/",
+      "[ˈziːbn̩]",
+      "[ˈziːbm̩]"
+     ],
+     "trecho": "IPA(key): /ˈziːbən/, [ˈziːbn̩], [ˈziːbm̩] (Germany) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsiːbɛn/",
+      "[ˈsiːbm̩]",
+      "[ˈsiːm]"
+     ],
+     "trecho": "IPA(key): /ˈsiːbɛn/, [ˈsiːbm̩], [ˈsiːm] (Austria, Southern Germany, Switzerland)"
+    },
+    {
+     "valores": [
+      "/ˈziːbən/",
+      "[ˈziːbn̩]",
+      "[ˈziːbm̩]"
+     ],
+     "trecho": "IPA(key): /ˈziːbən/, [ˈziːbn̩], [ˈziːbm̩] (standard)"
+    },
+    {
+     "valores": [
+      "/ˈsiːbɛn/",
+      "[ˈsiːbm̩]",
+      "[ˈsiːm]"
+     ],
+     "trecho": "IPA(key): /ˈsiːbɛn/, [ˈsiːbm̩], [ˈsiːm] (Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German siben, from Old High German sibun, from Proto-West Germanic *sebun, from Proto-Germanic *sebun, from earlier Proto-Germanic *sebunt, from Proto-Indo-European *septḿ̥.",
+    "From Middle High German siben or sieben, likely from Old High German sib (“a sieve”). By surface analysis, Sieb +‎ -en."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "sieben",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) seven (numerical value represented by the Arabic numeral 7; or describing a set with seven elements)"
+     ],
+     "exemplos": []
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "sieben (weak, third-person singular present siebt, past tense siebte, past participle gesiebt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to sift; to sieve"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to sift; to sieve",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "siebt"
+      ],
+      "past tense": [
+       "siebte"
+      ],
+      "past participle": [
+       "gesiebt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of sieben (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "sieben"
+       ],
+       "pres|part": [
+        "siebend"
+       ],
+       "past|part": [
+        "gesiebt"
+       ],
+       "1|s|pres": [
+        "ich siebe"
+       ],
+       "1|p|pres": [
+        "wir sieben"
+       ],
+       "1|s|sub:I": [
+        "ich siebe"
+       ],
+       "1|p|sub:I": [
+        "wir sieben"
+       ],
+       "2|s|pres": [
+        "du siebst"
+       ],
+       "2|p|pres": [
+        "ihr siebt"
+       ],
+       "2|s|sub:I": [
+        "du siebest"
+       ],
+       "2|p|sub:I": [
+        "ihr siebet"
+       ],
+       "3|s|pres": [
+        "er siebt"
+       ],
+       "3|p|pres": [
+        "sie sieben"
+       ],
+       "3|s|sub:I": [
+        "er siebe"
+       ],
+       "3|p|sub:I": [
+        "sie sieben"
+       ],
+       "1|s|pret": [
+        "ich siebte"
+       ],
+       "1|p|pret": [
+        "wir siebten"
+       ],
+       "1|s|sub:II": [
+        "ich siebte"
+       ],
+       "1|p|sub:II": [
+        "wir siebten"
+       ],
+       "2|s|pret": [
+        "du siebtest"
+       ],
+       "2|p|pret": [
+        "ihr siebtet"
+       ],
+       "2|s|sub:II": [
+        "du siebtest"
+       ],
+       "2|p|sub:II": [
+        "ihr siebtet"
+       ],
+       "3|s|pret": [
+        "er siebte"
+       ],
+       "3|p|pret": [
+        "sie siebten"
+       ],
+       "3|s|sub:II": [
+        "er siebte"
+       ],
+       "3|p|sub:II": [
+        "sie siebten"
+       ],
+       "s|imp": [
+        "sieb (du)",
+        "siebe (du)"
+       ],
+       "p|imp": [
+        "siebt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sieben",
+     "Ordinal": "siebte",
+     "Sequence adverb": "siebtens",
+     "Ordinal abbreviation": "7.",
+     "Adverbial": "siebenmal",
+     "Adverbial abbreviation": "7-mal",
+     "Multiplier": "siebenfach",
+     "Multiplier abbreviation": "7-fach",
+     "Fractional": "Siebtel",
+     "Polygon": "Siebeneck",
+     "Polygon abbreviation": "7-Eck Polygonal adjective: siebeneckig Polygonal adjective abbreviation: 7-eckig"
+    },
+    "trecho": "Cardinal: sieben Ordinal: siebte Sequence adverb: siebtens Ordinal abbreviation: 7. Adverbial: siebenmal Adverbial abbreviation: 7-mal Multiplier: siebenfach Multiplier abbreviation: 7-fach Fractional: Siebtel Polygon: Siebeneck Polygon abbreviation: 7-Eck Polygonal adjective: siebeneckig Polygonal adjective abbreviation: 7-eckig"
+   }
+  },
+  "siebte": {
+   "url": "https://en.wiktionary.org/wiki/siebte",
+   "fonte": "Wiktionary (en): siebte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈziːptə/"
+     ],
+     "trecho": "(standard) IPA(key): /ˈziːptə/"
+    },
+    {
+     "valores": [
+      "/ˈzɪptə/"
+     ],
+     "trecho": "(colloquial) IPA(key): /ˈzɪptə/"
+    },
+    {
+     "valores": [
+      "/ˈziːptə/"
+     ],
+     "trecho": "IPA(key): /ˈziːptə/"
+    }
+   ],
+   "etimologia": [
+    "Syncope of siebente, from Middle High German sibente, sibende, from Old High German sibunto, from Proto-West Germanic *sebundō, from Proto-Germanic *sebundô. Equivalent to sieben +‎ -te.",
+    "siebte"
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "siebte (no predicative form, strong nominative masculine singular siebter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) seventh"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "siebter",
+        "siebte",
+        "siebtes",
+        "siebte"
+       ],
+       "genitive": [
+        "siebten",
+        "siebter",
+        "siebten",
+        "siebter"
+       ],
+       "dative": [
+        "siebtem",
+        "siebter",
+        "siebtem",
+        "siebten"
+       ],
+       "accusative": [
+        "siebten",
+        "siebte",
+        "siebtes",
+        "siebte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der siebte",
+        "die siebte",
+        "das siebte",
+        "die siebten"
+       ],
+       "genitive": [
+        "des siebten",
+        "der siebten",
+        "des siebten",
+        "der siebten"
+       ],
+       "dative": [
+        "dem siebten",
+        "der siebten",
+        "dem siebten",
+        "den siebten"
+       ],
+       "accusative": [
+        "den siebten",
+        "die siebte",
+        "das siebte",
+        "die siebten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein siebter",
+        "eine siebte",
+        "ein siebtes",
+        "(keine) siebten"
+       ],
+       "genitive": [
+        "eines siebten",
+        "einer siebten",
+        "eines siebten",
+        "(keiner) siebten"
+       ],
+       "dative": [
+        "einem siebten",
+        "einer siebten",
+        "einem siebten",
+        "(keinen) siebten"
+       ],
+       "accusative": [
+        "einen siebten",
+        "eine siebte",
+        "ein siebtes",
+        "(keine) siebten"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "siebte",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "inflection of sieben:",
+      "first/third-person singular preterite",
+      "first/third-person singular subjunctive II"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "inflection of sieben:",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "sieben",
+     "Ordinal": "siebte",
+     "Sequence adverb": "siebtens",
+     "Ordinal abbreviation": "7.",
+     "Adverbial": "siebenmal",
+     "Adverbial abbreviation": "7-mal",
+     "Multiplier": "siebenfach",
+     "Multiplier abbreviation": "7-fach",
+     "Fractional": "Siebtel",
+     "Polygon": "Siebeneck",
+     "Polygon abbreviation": "7-Eck Polygonal adjective: siebeneckig Polygonal adjective abbreviation: 7-eckig"
+    },
+    "trecho": "Cardinal: sieben Ordinal: siebte Sequence adverb: siebtens Ordinal abbreviation: 7. Adverbial: siebenmal Adverbial abbreviation: 7-mal Multiplier: siebenfach Multiplier abbreviation: 7-fach Fractional: Siebtel Polygon: Siebeneck Polygon abbreviation: 7-Eck Polygonal adjective: siebeneckig Polygonal adjective abbreviation: 7-eckig"
+   }
+  },
+  "siebzehn": {
+   "url": "https://en.wiktionary.org/wiki/siebzehn",
+   "fonte": "Wiktionary (en): siebzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈziːp.tseːn/",
+      "/ˈzɪp-/",
+      "/-tsɛn/",
+      "/-tsən/"
+     ],
+     "trecho": "IPA(key): /ˈziːp.tseːn/, /ˈzɪp-/, /-tsɛn/, /-tsən/ (Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsiːp.tseːn/",
+      "/ˈsɪp-/",
+      "/-tsɛn/"
+     ],
+     "trecho": "IPA(key): /ˈsiːp.tseːn/, /ˈsɪp-/, /-tsɛn/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sibenzehen, from Old High German sibunzehan, from Proto-Germanic *sebuntehun. Equivalent to sieben +‎ zehn. Compare Dutch zeventien, West Frisian santjin, English seventeen, Danish sytten."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "siebzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) seventeen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "siebzehn",
+     "Ordinal": "siebzehnte",
+     "Sequence adverb": "siebzehntens",
+     "Ordinal abbreviation": "17.",
+     "Adverbial": "siebzehnmal",
+     "Adverbial abbreviation": "17-mal",
+     "Multiplier": "siebzehnfach",
+     "Multiplier abbreviation": "17-fach",
+     "Fractional": "Siebzehntel",
+     "Polygon": "Siebzehneck",
+     "Polygon abbreviation": "17-Eck Polygonal adjective: siebzehneckig Polygonal adjective abbreviation: 17-eckig"
+    },
+    "trecho": "Cardinal: siebzehn Ordinal: siebzehnte Sequence adverb: siebzehntens Ordinal abbreviation: 17. Adverbial: siebzehnmal Adverbial abbreviation: 17-mal Multiplier: siebzehnfach Multiplier abbreviation: 17-fach Fractional: Siebzehntel Polygon: Siebzehneck Polygon abbreviation: 17-Eck Polygonal adjective: siebzehneckig Polygonal adjective abbreviation: 17-eckig"
+   }
+  },
+  "siebzig": {
+   "url": "https://en.wiktionary.org/wiki/siebzig",
+   "fonte": "Wiktionary (en): siebzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈziːpt͡sɪç/",
+      "/ˈziːpt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈziːpt͡sɪç/, /ˈziːpt͡sɪk/ (Germany)"
+    },
+    {
+     "valores": [
+      "/ˈzɪpt͡sɪç/"
+     ],
+     "trecho": "IPA(key): /ˈzɪpt͡sɪç/ (Germany, more commonly) Audio:(file)(Germany)"
+    },
+    {
+     "valores": [
+      "/ˈsiːpt͡sɪk/",
+      "/ˈsɪpt͡sɪk/"
+     ],
+     "trecho": "IPA(key): /ˈsiːpt͡sɪk/, /ˈsɪpt͡sɪk/ (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German sibenzec, from Old High German sibunzug, from Proto-Germanic *sebuntēhundą. Equivalent to sieben +‎ -zig. Cognate with Hunsrik sibzich."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "siebzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) seventy (70)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "siebzig",
+     "Ordinal": "siebzigste",
+     "Sequence adverb": "siebzigstens",
+     "Ordinal abbreviation": "70.",
+     "Adverbial": "siebzigmal",
+     "Adverbial abbreviation": "70-mal",
+     "Multiplier": "siebzigfach",
+     "Multiplier abbreviation": "70-fach",
+     "Fractional": "Siebzigstel",
+     "Polygon": "Siebzigeck",
+     "Polygon abbreviation": "70-Eck Polygonal adjective: siebzigeckig Polygonal adjective abbreviation: 70-eckig"
+    },
+    "trecho": "Cardinal: siebzig Ordinal: siebzigste Sequence adverb: siebzigstens Ordinal abbreviation: 70. Adverbial: siebzigmal Adverbial abbreviation: 70-mal Multiplier: siebzigfach Multiplier abbreviation: 70-fach Fractional: Siebzigstel Polygon: Siebzigeck Polygon abbreviation: 70-Eck Polygonal adjective: siebzigeckig Polygonal adjective abbreviation: 70-eckig"
+   }
   },
   "singen": {
    "url": "https://en.wiktionary.org/wiki/singen",
@@ -102486,6 +106793,54 @@
      }
     }
    ]
+  },
+  "tausend": {
+   "url": "https://en.wiktionary.org/wiki/tausend",
+   "fonte": "Wiktionary (en): tausend",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtaʊ̯zənt/",
+      "[ˈtʰaʊ̯zn̩t]"
+     ],
+     "trecho": "IPA(key): /ˈtaʊ̯zənt/, [ˈtʰaʊ̯zn̩t] (Germany) Audio:(file)(Germany (Berlin))"
+    },
+    {
+     "valores": [
+      "/ˈtaʊ̯sɛnt/",
+      "[ˈtaʊ̯.sn̩t]"
+     ],
+     "trecho": "IPA(key): /ˈtaʊ̯sɛnt/, [ˈtaʊ̯.sn̩t] (Austria, Southern Germany, Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German tūsunt, from Old High German dūsunt, from Proto-West Germanic *þūsundi, from Proto-Germanic *þūsundī."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "tausend",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) thousand"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "tausend, eintausend",
+     "Ordinal": "tausendste",
+     "Sequence adverb": "tausendstens",
+     "Ordinal abbreviation": "1000.",
+     "Adverbial": "tausendmal",
+     "Multiplier": "tausendfach",
+     "Fractional": "Tausendstel"
+    },
+    "trecho": "Cardinal: tausend, eintausend Ordinal: tausendste Sequence adverb: tausendstens Ordinal abbreviation: 1000. Adverbial: tausendmal Multiplier: tausendfach Fractional: Tausendstel"
+   }
   },
   "teilnehmen": {
    "url": "https://en.wiktionary.org/wiki/teilnehmen",
@@ -110125,6 +114480,328 @@
     }
    ]
   },
+  "vier": {
+   "url": "https://en.wiktionary.org/wiki/vier",
+   "fonte": "Wiktionary (en): vier",
+   "pronuncia": [
+    {
+     "valores": [
+      "/fiːr/",
+      "[fi(ː)ɐ̯]"
+     ],
+     "trecho": "IPA(key): /fiːr/, [fi(ː)ɐ̯]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vier, from Old High German fior, from Proto-West Germanic *feuwar, from Proto-Germanic *fedwōr, from Proto-Indo-European *kʷetwṓr, the neuter form of *kʷetwóres. Compare Dutch vier, English four, Danish fire, Swedish fyra."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "vier",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) four (numerical value represented by the Arabic numeral 4; or describing a set with four elements)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "vier",
+     "Ordinal": "vierte",
+     "Sequence adverb": "viertens",
+     "Ordinal abbreviation": "4.",
+     "Adverbial": "viermal",
+     "Adverbial abbreviation": "4-mal",
+     "Multiplier": "vierfach",
+     "Multiplier abbreviation": "4-fach",
+     "Fractional": "Viertel",
+     "Polygon": "Viereck",
+     "Polygon abbreviation": "4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+    },
+    "trecho": "Cardinal: vier Ordinal: vierte Sequence adverb: viertens Ordinal abbreviation: 4. Adverbial: viermal Adverbial abbreviation: 4-mal Multiplier: vierfach Multiplier abbreviation: 4-fach Fractional: Viertel Polygon: Viereck Polygon abbreviation: 4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+   }
+  },
+  "vierte": {
+   "url": "https://en.wiktionary.org/wiki/vierte",
+   "fonte": "Wiktionary (en): vierte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfiːɐ̯tə/",
+      "/ˈfɪʁtə/"
+     ],
+     "trecho": "IPA(key): /ˈfiːɐ̯tə/, /ˈfɪʁtə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vierde, from Old High German fiordo (akin to Old Saxon fiortho), from Proto-West Germanic *feurþō. Equivalent to vier +‎ -te. Cognate with Dutch vierde, Danish fjerde, English fourth."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "vierte (no predicative form, strong nominative masculine singular vierter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) fourth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "vierter",
+        "vierte",
+        "viertes",
+        "vierte"
+       ],
+       "genitive": [
+        "vierten",
+        "vierter",
+        "vierten",
+        "vierter"
+       ],
+       "dative": [
+        "viertem",
+        "vierter",
+        "viertem",
+        "vierten"
+       ],
+       "accusative": [
+        "vierten",
+        "vierte",
+        "viertes",
+        "vierte"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der vierte",
+        "die vierte",
+        "das vierte",
+        "die vierten"
+       ],
+       "genitive": [
+        "des vierten",
+        "der vierten",
+        "des vierten",
+        "der vierten"
+       ],
+       "dative": [
+        "dem vierten",
+        "der vierten",
+        "dem vierten",
+        "den vierten"
+       ],
+       "accusative": [
+        "den vierten",
+        "die vierte",
+        "das vierte",
+        "die vierten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein vierter",
+        "eine vierte",
+        "ein viertes",
+        "(keine) vierten"
+       ],
+       "genitive": [
+        "eines vierten",
+        "einer vierten",
+        "eines vierten",
+        "(keiner) vierten"
+       ],
+       "dative": [
+        "einem vierten",
+        "einer vierten",
+        "einem vierten",
+        "(keinen) vierten"
+       ],
+       "accusative": [
+        "einen vierten",
+        "eine vierte",
+        "ein viertes",
+        "(keine) vierten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "vier",
+     "Ordinal": "vierte",
+     "Sequence adverb": "viertens",
+     "Ordinal abbreviation": "4.",
+     "Adverbial": "viermal",
+     "Adverbial abbreviation": "4-mal",
+     "Multiplier": "vierfach",
+     "Multiplier abbreviation": "4-fach",
+     "Fractional": "Viertel",
+     "Polygon": "Viereck",
+     "Polygon abbreviation": "4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+    },
+    "trecho": "Cardinal: vier Ordinal: vierte Sequence adverb: viertens Ordinal abbreviation: 4. Adverbial: viermal Adverbial abbreviation: 4-mal Multiplier: vierfach Multiplier abbreviation: 4-fach Fractional: Viertel Polygon: Viereck Polygon abbreviation: 4-Eck Polygonal adjective: viereckig Polygonal adjective abbreviation: 4-eckig"
+   }
+  },
+  "vierzehn": {
+   "url": "https://en.wiktionary.org/wiki/vierzehn",
+   "fonte": "Wiktionary (en): vierzehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfɪʁt͡seːn/"
+     ],
+     "trecho": "IPA(key): /ˈfɪʁt͡seːn/ (Stage German)"
+    },
+    {
+     "valores": [
+      "/ˈfɪɐ̯t͡sɛn/",
+      "[ˈfɪə-]"
+     ],
+     "trecho": "IPA(key): /ˈfɪɐ̯t͡sɛn/, [ˈfɪə-] (Germany)"
+    },
+    {
+     "valores": [
+      "/ˈfɪət͡sn̩/"
+     ],
+     "trecho": "IPA(key): /ˈfɪət͡sn̩/ (Northern Germany, colloquial)"
+    },
+    {
+     "valores": [
+      "/ˈfiːɐ̯t͡seːn/"
+     ],
+     "trecho": "IPA(key): /ˈfiːɐ̯t͡seːn/ (before Stage German and now regionally and by hypercorrection)"
+    },
+    {
+     "valores": [
+      "/ˈfiɐ̯t͡sɛn/",
+      "[-t͡se̞n]"
+     ],
+     "trecho": "IPA(key): /ˈfiɐ̯t͡sɛn/, [-t͡se̞n] (Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vierzehen, from Old High German fiorzehan, from Proto-Germanic *fedurtehun. Equivalent to vier +‎ zehn. Compare Dutch veertien, West Frisian fjirtjin, English fourteen, Danish fjorten, Gothic 𐍆𐌹𐌳𐍅𐍉𐍂𐍄𐌰𐌹𐌷𐌿𐌽 (fidwōrtaihun)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "vierzehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) fourteen"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "vierzehn",
+     "Ordinal": "vierzehnte",
+     "Sequence adverb": "vierzehntens",
+     "Ordinal abbreviation": "14.",
+     "Adverbial": "vierzehnmal",
+     "Adverbial abbreviation": "14-mal",
+     "Multiplier": "vierzehnfach",
+     "Multiplier abbreviation": "14-fach",
+     "Fractional": "Vierzehntel",
+     "Polygon": "Vierzehneck",
+     "Polygon abbreviation": "14-Eck Polygonal adjective: vierzehneckig Polygonal adjective abbreviation: 14-eckig"
+    },
+    "trecho": "Cardinal: vierzehn Ordinal: vierzehnte Sequence adverb: vierzehntens Ordinal abbreviation: 14. Adverbial: vierzehnmal Adverbial abbreviation: 14-mal Multiplier: vierzehnfach Multiplier abbreviation: 14-fach Fractional: Vierzehntel Polygon: Vierzehneck Polygon abbreviation: 14-Eck Polygonal adjective: vierzehneckig Polygonal adjective abbreviation: 14-eckig"
+   }
+  },
+  "vierzig": {
+   "url": "https://en.wiktionary.org/wiki/vierzig",
+   "fonte": "Wiktionary (en): vierzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈfɪʁt͡sɪç/",
+      "[ˈfɪʁt͡sɪç]",
+      "[ˈfɪɐ̯t͡sɪç]"
+     ],
+     "trecho": "IPA(key): /ˈfɪʁt͡sɪç/, [ˈfɪʁt͡sɪç], [ˈfɪɐ̯t͡sɪç] (Germany)"
+    },
+    {
+     "valores": [
+      "/ˈfɪʁt͡sɪç/",
+      "[ˈfɪʁt͡sɪç]"
+     ],
+     "trecho": "IPA(key): /ˈfɪʁt͡sɪç/, [ˈfɪʁt͡sɪç] (Stage German)"
+    },
+    {
+     "valores": [
+      "/ˈfɪʁt͡sɪk/",
+      "[ˈfɪɐ̯t͡sɪk]"
+     ],
+     "trecho": "IPA(key): /ˈfɪʁt͡sɪk/, [ˈfɪɐ̯t͡sɪk] (Southern Germany, Austria, Switzerland)"
+    },
+    {
+     "valores": [
+      "/ˈfiːʁt͡sɪç/",
+      "[ˈfiːɐ̯t͡sɪç]",
+      "/ˈfiːʁt͡sɪk/",
+      "[ˈfiːɐ̯t͡sɪk]"
+     ],
+     "trecho": "IPA(key): /ˈfiːʁt͡sɪç/, [ˈfiːɐ̯t͡sɪç], /ˈfiːʁt͡sɪk/, [ˈfiːɐ̯t͡sɪk] (before Stage German and now regionally and by hypercorrection) Audio:(file)(Germany)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German vierzic, from Old High German fiorzug, from Proto-Germanic *fedwōr tigiwiz, equivalent to vier +‎ -zig."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "vierzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) forty"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "vierzig",
+     "Ordinal": "vierzigste",
+     "Sequence adverb": "vierzigstens",
+     "Ordinal abbreviation": "40.",
+     "Adverbial": "vierzigmal",
+     "Adverbial abbreviation": "40-mal",
+     "Multiplier": "vierzigfach",
+     "Multiplier abbreviation": "40-fach",
+     "Fractional": "Vierzigstel",
+     "Polygon": "Vierzigeck",
+     "Polygon abbreviation": "40-Eck Polygonal adjective: vierzigeckig Polygonal adjective abbreviation: 40-eckig"
+    },
+    "trecho": "Cardinal: vierzig Ordinal: vierzigste Sequence adverb: vierzigstens Ordinal abbreviation: 40. Adverbial: vierzigmal Adverbial abbreviation: 40-mal Multiplier: vierzigfach Multiplier abbreviation: 40-fach Fractional: Vierzigstel Polygon: Vierzigeck Polygon abbreviation: 40-Eck Polygonal adjective: vierzigeckig Polygonal adjective abbreviation: 40-eckig"
+   }
+  },
   "voll": {
    "url": "https://en.wiktionary.org/wiki/voll",
    "fonte": "Wiktionary (en): voll",
@@ -111506,6 +116183,89 @@
       },
       "aux": "sein or haben1"
      }
+    }
+   ]
+  },
+  "wann": {
+   "url": "https://en.wiktionary.org/wiki/wann",
+   "fonte": "Wiktionary (en): wann",
+   "pronuncia": [
+    {
+     "valores": [
+      "/van/"
+     ],
+     "trecho": "IPA(key): /van/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German wanne, Old High German wanne, from Proto-West Germanic *hwannā, *hwan, from Proto-Germanic *hwan. Cognate with English when."
+   ],
+   "entradas": [
+    {
+     "classe": "Adverb",
+     "cabeca": "wann",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(interrogative, standard) when",
+      "(indefinite, colloquial) sometime"
+     ],
+     "exemplos": [
+      [
+       "Wann kommt er?",
+       "When will he arrive?"
+      ],
+      [
+       "Ich weiß nicht, wann er kommt.",
+       "I don’t know when he’ll arrive."
+      ],
+      [
+       "Das sollten wir mal wann besprechen, wenn alle da sind.",
+       "We should discuss this sometime that everybody’s present."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(interrogative, standard) when",
+       [
+        [
+         "Wann kommt er?",
+         "When will he arrive?"
+        ],
+        [
+         "Ich weiß nicht, wann er kommt.",
+         "I don’t know when he’ll arrive."
+        ]
+       ]
+      ],
+      [
+       "(indefinite, colloquial) sometime",
+       [
+        [
+         "Das sollten wir mal wann besprechen, wenn alle da sind.",
+         "We should discuss this sometime that everybody’s present."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "classe": "Conjunction",
+     "cabeca": "wann",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(archaic or dialectal) when; if"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(archaic or dialectal) when; if",
+       []
+      ]
+     ]
     }
    ]
   },
@@ -115797,6 +120557,94 @@
     }
    ]
   },
+  "zehn": {
+   "url": "https://en.wiktionary.org/wiki/zehn",
+   "fonte": "Wiktionary (en): zehn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/t͡seːn/"
+     ],
+     "trecho": "IPA(key): /t͡seːn/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zehen, from Old High German zehan, from Proto-West Germanic and Proto-Germanic *tehun (“ten”), from Proto-Indo-European *déḱm̥ (“ten”). Compare Dutch tien, Low German teihn, English ten, Gothic 𐍄𐌰𐌹𐌷𐌿𐌽 (taihun)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zehn",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) ten (numerical value represented in Arabic numerals as 10)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zehn",
+     "Ordinal": "zehnte",
+     "Sequence adverb": "zehntens",
+     "Ordinal abbreviation": "10.",
+     "Adverbial": "zehnmal",
+     "Adverbial abbreviation": "10-mal",
+     "Multiplier": "zehnfach",
+     "Multiplier abbreviation": "10-fach",
+     "Fractional": "Zehntel",
+     "Polygon": "Zehneck",
+     "Polygon abbreviation": "10-Eck Polygonal adjective: zehneckig Polygonal adjective abbreviation: 10-eckig"
+    },
+    "trecho": "Cardinal: zehn Ordinal: zehnte Sequence adverb: zehntens Ordinal abbreviation: 10. Adverbial: zehnmal Adverbial abbreviation: 10-mal Multiplier: zehnfach Multiplier abbreviation: 10-fach Fractional: Zehntel Polygon: Zehneck Polygon abbreviation: 10-Eck Polygonal adjective: zehneckig Polygonal adjective abbreviation: 10-eckig"
+   }
+  },
+  "zehnte": {
+   "url": "https://en.wiktionary.org/wiki/zehnte",
+   "fonte": "Wiktionary (en): zehnte",
+   "pronuncia": [
+    {
+     "valores": [
+      "/tseːntə/"
+     ],
+     "trecho": "IPA(key): /tseːntə/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zëhente, from Old High German zehanto, from Proto-West Germanic *tehundō, from Proto-Germanic *tehundô. Equivalent to zehn +‎ -te."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zehnte",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) tenth"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zehn",
+     "Ordinal": "zehnte",
+     "Sequence adverb": "zehntens",
+     "Ordinal abbreviation": "10.",
+     "Adverbial": "zehnmal",
+     "Adverbial abbreviation": "10-mal",
+     "Multiplier": "zehnfach",
+     "Multiplier abbreviation": "10-fach",
+     "Fractional": "Zehntel",
+     "Polygon": "Zehneck",
+     "Polygon abbreviation": "10-Eck Polygonal adjective: zehneckig Polygonal adjective abbreviation: 10-eckig"
+    },
+    "trecho": "Cardinal: zehn Ordinal: zehnte Sequence adverb: zehntens Ordinal abbreviation: 10. Adverbial: zehnmal Adverbial abbreviation: 10-mal Multiplier: zehnfach Multiplier abbreviation: 10-fach Fractional: Zehntel Polygon: Zehneck Polygon abbreviation: 10-Eck Polygonal adjective: zehneckig Polygonal adjective abbreviation: 10-eckig"
+   }
+  },
   "zeichnen": {
    "url": "https://en.wiktionary.org/wiki/zeichnen",
    "fonte": "Wiktionary (en): zeichnen",
@@ -118212,6 +123060,250 @@
     }
    ]
   },
+  "zwanzig": {
+   "url": "https://en.wiktionary.org/wiki/zwanzig",
+   "fonte": "Wiktionary (en): zwanzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtsvantsɪç/",
+      "[ˈt͡sʋän.t͡sɪç]"
+     ],
+     "trecho": "(standard) IPA(key): /ˈtsvantsɪç/, [ˈt͡sʋän.t͡sɪç]"
+    },
+    {
+     "valores": [
+      "/ˈtsvantsɪk/"
+     ],
+     "trecho": "(Southern Germany, Austria, Switzerland) IPA(key): /ˈtsvantsɪk/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zweinzec, from Old High German zweinzug, from Proto-Germanic *twaintigaz, *twai tigiwiz. Cognate with Dutch twintig, West Frisian tweintich, English twenty, Danish tyve. The form zwanzig goes back to dialects that had early on lowered Middle High German -ei- to [aɪ̯] (especia"
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zwanzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) twenty"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zwanzig",
+     "Ordinal": "zwanzigste",
+     "Sequence adverb": "zwanzigstens",
+     "Ordinal abbreviation": "20.",
+     "Adverbial": "zwanzigmal",
+     "Adverbial abbreviation": "20-mal",
+     "Multiplier": "zwanzigfach",
+     "Multiplier abbreviation": "20-fach",
+     "Fractional": "Zwanzigstel",
+     "Polygon": "Zwanzigeck",
+     "Polygon abbreviation": "20-Eck Polygonal adjective: zwanzigeckig Polygonal adjective abbreviation: 20-eckig"
+    },
+    "trecho": "Cardinal: zwanzig Ordinal: zwanzigste Sequence adverb: zwanzigstens Ordinal abbreviation: 20. Adverbial: zwanzigmal Adverbial abbreviation: 20-mal Multiplier: zwanzigfach Multiplier abbreviation: 20-fach Fractional: Zwanzigstel Polygon: Zwanzigeck Polygon abbreviation: 20-Eck Polygonal adjective: zwanzigeckig Polygonal adjective abbreviation: 20-eckig"
+   }
+  },
+  "zwanzigste": {
+   "url": "https://en.wiktionary.org/wiki/zwanzigste",
+   "fonte": "Wiktionary (en): zwanzigste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈt͡svant͡sɪçstə/",
+      "/ˈ-t͡sɪk-/"
+     ],
+     "trecho": "IPA(key): /ˈt͡svant͡sɪçstə/, /ˈ-t͡sɪk-/"
+    }
+   ],
+   "etimologia": [
+    "zwanzig +‎ -ste"
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "zwanzigste (no predicative form, strong nominative masculine singular zwanzigster, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) twentieth"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "zwanzigster",
+        "zwanzigste",
+        "zwanzigstes",
+        "zwanzigste"
+       ],
+       "genitive": [
+        "zwanzigsten",
+        "zwanzigster",
+        "zwanzigsten",
+        "zwanzigster"
+       ],
+       "dative": [
+        "zwanzigstem",
+        "zwanzigster",
+        "zwanzigstem",
+        "zwanzigsten"
+       ],
+       "accusative": [
+        "zwanzigsten",
+        "zwanzigste",
+        "zwanzigstes",
+        "zwanzigste"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der zwanzigste",
+        "die zwanzigste",
+        "das zwanzigste",
+        "die zwanzigsten"
+       ],
+       "genitive": [
+        "des zwanzigsten",
+        "der zwanzigsten",
+        "des zwanzigsten",
+        "der zwanzigsten"
+       ],
+       "dative": [
+        "dem zwanzigsten",
+        "der zwanzigsten",
+        "dem zwanzigsten",
+        "den zwanzigsten"
+       ],
+       "accusative": [
+        "den zwanzigsten",
+        "die zwanzigste",
+        "das zwanzigste",
+        "die zwanzigsten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein zwanzigster",
+        "eine zwanzigste",
+        "ein zwanzigstes",
+        "(keine) zwanzigsten"
+       ],
+       "genitive": [
+        "eines zwanzigsten",
+        "einer zwanzigsten",
+        "eines zwanzigsten",
+        "(keiner) zwanzigsten"
+       ],
+       "dative": [
+        "einem zwanzigsten",
+        "einer zwanzigsten",
+        "einem zwanzigsten",
+        "(keinen) zwanzigsten"
+       ],
+       "accusative": [
+        "einen zwanzigsten",
+        "eine zwanzigste",
+        "ein zwanzigstes",
+        "(keine) zwanzigsten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zwanzig",
+     "Ordinal": "zwanzigste",
+     "Sequence adverb": "zwanzigstens",
+     "Ordinal abbreviation": "20.",
+     "Adverbial": "zwanzigmal",
+     "Adverbial abbreviation": "20-mal",
+     "Multiplier": "zwanzigfach",
+     "Multiplier abbreviation": "20-fach",
+     "Fractional": "Zwanzigstel",
+     "Polygon": "Zwanzigeck",
+     "Polygon abbreviation": "20-Eck Polygonal adjective: zwanzigeckig Polygonal adjective abbreviation: 20-eckig"
+    },
+    "trecho": "Cardinal: zwanzig Ordinal: zwanzigste Sequence adverb: zwanzigstens Ordinal abbreviation: 20. Adverbial: zwanzigmal Adverbial abbreviation: 20-mal Multiplier: zwanzigfach Multiplier abbreviation: 20-fach Fractional: Zwanzigstel Polygon: Zwanzigeck Polygon abbreviation: 20-Eck Polygonal adjective: zwanzigeckig Polygonal adjective abbreviation: 20-eckig"
+   }
+  },
+  "zwei": {
+   "url": "https://en.wiktionary.org/wiki/zwei",
+   "fonte": "Wiktionary (en): zwei",
+   "pronuncia": [
+    {
+     "valores": [
+      "/t͡svaɪ̯/",
+      "[t͡sʋaɪ̯]"
+     ],
+     "trecho": "IPA(key): /t͡svaɪ̯/, [t͡sʋaɪ̯]"
+    },
+    {
+     "valores": [
+      "/t͡sfaɪ̯/"
+     ],
+     "trecho": "IPA(key): /t͡sfaɪ̯/"
+    },
+    {
+     "valores": [
+      "/t͡svo/"
+     ],
+     "trecho": "IPA(key): (regionally) /t͡svo/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zwei, from Old High German zwei (neuter of zwēne)."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zwei",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) two (numerical value represented by the Arabic numeral 2; or describing a set with two components)"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zwei",
+     "Ordinal": "zweite",
+     "Sequence adverb": "zweitens",
+     "Ordinal abbreviation": "2.",
+     "Adverbial": "zweimal",
+     "Adverbial abbreviation": "2-mal",
+     "Multiplier": "zweifach",
+     "Multiplier abbreviation": "2-fach",
+     "Fractional": "Hälfte"
+    },
+    "trecho": "Cardinal: zwei Ordinal: zweite Sequence adverb: zweitens Ordinal abbreviation: 2. Adverbial: zweimal Adverbial abbreviation: 2-mal Multiplier: zweifach Multiplier abbreviation: 2-fach Fractional: Hälfte"
+   }
+  },
   "zweifeln": {
    "url": "https://en.wiktionary.org/wiki/zweifeln",
    "fonte": "Wiktionary (en): zweifeln",
@@ -118389,6 +123481,191 @@
     }
    ]
   },
+  "zweite": {
+   "url": "https://en.wiktionary.org/wiki/zweite",
+   "fonte": "Wiktionary (en): zweite",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈtsvaɪ̯tə]"
+     ],
+     "trecho": "IPA(key): [ˈtsvaɪ̯tə]"
+    }
+   ],
+   "etimologia": [
+    "From zwei +‎ -te. Displaced older ander."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "zweite (no predicative form, strong nominative masculine singular zweiter, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(ordinal number) second"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "zweiter",
+        "zweite",
+        "zweites",
+        "zweite"
+       ],
+       "genitive": [
+        "zweiten",
+        "zweiter",
+        "zweiten",
+        "zweiter"
+       ],
+       "dative": [
+        "zweitem",
+        "zweiter",
+        "zweitem",
+        "zweiten"
+       ],
+       "accusative": [
+        "zweiten",
+        "zweite",
+        "zweites",
+        "zweite"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der zweite",
+        "die zweite",
+        "das zweite",
+        "die zweiten"
+       ],
+       "genitive": [
+        "des zweiten",
+        "der zweiten",
+        "des zweiten",
+        "der zweiten"
+       ],
+       "dative": [
+        "dem zweiten",
+        "der zweiten",
+        "dem zweiten",
+        "den zweiten"
+       ],
+       "accusative": [
+        "den zweiten",
+        "die zweite",
+        "das zweite",
+        "die zweiten"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein zweiter",
+        "eine zweite",
+        "ein zweites",
+        "(keine) zweiten"
+       ],
+       "genitive": [
+        "eines zweiten",
+        "einer zweiten",
+        "eines zweiten",
+        "(keiner) zweiten"
+       ],
+       "dative": [
+        "einem zweiten",
+        "einer zweiten",
+        "einem zweiten",
+        "(keinen) zweiten"
+       ],
+       "accusative": [
+        "einen zweiten",
+        "eine zweite",
+        "ein zweites",
+        "(keine) zweiten"
+       ]
+      }
+     }
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zwei",
+     "Ordinal": "zweite",
+     "Sequence adverb": "zweitens",
+     "Ordinal abbreviation": "2.",
+     "Adverbial": "zweimal",
+     "Adverbial abbreviation": "2-mal",
+     "Multiplier": "zweifach",
+     "Multiplier abbreviation": "2-fach",
+     "Fractional": "Hälfte"
+    },
+    "trecho": "Cardinal: zwei Ordinal: zweite Sequence adverb: zweitens Ordinal abbreviation: 2. Adverbial: zweimal Adverbial abbreviation: 2-mal Multiplier: zweifach Multiplier abbreviation: 2-fach Fractional: Hälfte"
+   }
+  },
+  "zweiundzwanzig": {
+   "url": "https://en.wiktionary.org/wiki/zweiundzwanzig",
+   "fonte": "Wiktionary (en): zweiundzwanzig",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˌt͡svaɪ̯ʊntˈt͡svant͡sɪç/"
+     ],
+     "trecho": "IPA(key): /ˌt͡svaɪ̯ʊntˈt͡svant͡sɪç/ (standard)"
+    },
+    {
+     "valores": [
+      "/-t͡sɪk/"
+     ],
+     "trecho": "IPA(key): /-t͡sɪk/ (common form in southern Germany, Austria, and Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "zwei +‎ und +‎ zwanzig"
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zweiundzwanzig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) twenty-two"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zweiundzwanzig",
+     "Ordinal": "zweiundzwanzigste",
+     "Sequence adverb": "zweiundzwanzigstens",
+     "Ordinal abbreviation": "22.",
+     "Adverbial": "zweiundzwanzigmal",
+     "Adverbial abbreviation": "22-mal",
+     "Multiplier": "zweiundzwanzigfach",
+     "Multiplier abbreviation": "22-fach",
+     "Fractional": "Zweiundzwanzigstel",
+     "Polygon": "Zweiundzwanzigeck",
+     "Polygon abbreviation": "22-Eck Polygonal adjective: zweiundzwanzigeckig Polygonal adjective abbreviation: 22-eckig"
+    },
+    "trecho": "Cardinal: zweiundzwanzig Ordinal: zweiundzwanzigste Sequence adverb: zweiundzwanzigstens Ordinal abbreviation: 22. Adverbial: zweiundzwanzigmal Adverbial abbreviation: 22-mal Multiplier: zweiundzwanzigfach Multiplier abbreviation: 22-fach Fractional: Zweiundzwanzigstel Polygon: Zweiundzwanzigeck Polygon abbreviation: 22-Eck Polygonal adjective: zweiundzwanzigeckig Polygonal adjective abbreviation: 22-eckig"
+   }
+  },
   "zwischen": {
    "url": "https://en.wiktionary.org/wiki/zwischen",
    "fonte": "Wiktionary (en): zwischen",
@@ -118424,6 +123701,51 @@
      ]
     }
    ]
+  },
+  "zwölf": {
+   "url": "https://en.wiktionary.org/wiki/zwölf",
+   "fonte": "Wiktionary (en): zwölf",
+   "pronuncia": [
+    {
+     "valores": [
+      "/t͡svœlf/",
+      "[t͡sʋœlf]"
+     ],
+     "trecho": "IPA(key): /t͡svœlf/, [t͡sʋœlf]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zwölf, zwolf, zwelf, zwelif, from Old High German zwelif, from an original *twelif, from Proto-Germanic *twalif. Compare Hunsrik zwellef, Dutch twaalf, English twelve, Norwegian and Danish tolv."
+   ],
+   "entradas": [
+    {
+     "classe": "Numeral",
+     "cabeca": "zwölf",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(cardinal number) twelve"
+     ],
+     "exemplos": []
+    }
+   ],
+   "numbox": {
+    "campos": {
+     "Cardinal": "zwölf",
+     "Ordinal": "zwölfte",
+     "Sequence adverb": "zwölftens",
+     "Ordinal abbreviation": "12.",
+     "Adverbial": "zwölfmal",
+     "Adverbial abbreviation": "12-mal",
+     "Multiplier": "zwölffach",
+     "Multiplier abbreviation": "12-fach",
+     "Fractional": "Zwölftel",
+     "Polygon": "Zwölfeck",
+     "Polygon abbreviation": "12-Eck Polygonal adjective: zwölfeckig Polygonal adjective abbreviation: 12-eckig"
+    },
+    "trecho": "Cardinal: zwölf Ordinal: zwölfte Sequence adverb: zwölftens Ordinal abbreviation: 12. Adverbial: zwölfmal Adverbial abbreviation: 12-mal Multiplier: zwölffach Multiplier abbreviation: 12-fach Fractional: Zwölftel Polygon: Zwölfeck Polygon abbreviation: 12-Eck Polygonal adjective: zwölfeckig Polygonal adjective abbreviation: 12-eckig"
+   }
   },
   "zählen": {
    "url": "https://en.wiktionary.org/wiki/zählen",

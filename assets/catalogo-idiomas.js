@@ -33,7 +33,7 @@ window.CATALOGO.push(
     ["DG18","Orações relativas",[],true],
     ["DG19","Voz passiva",[],true],
     ["DG20","Konjunktiv I e discurso indireto",[],true],
-    ["DG21","Numerais, horas e datas",[]],
+    ["DG21","Numerais, horas e datas",[],true],
   ] },
   { id:"DL", area:"deuleit", letra:"DL", cor:"--mC", nome:"Leitura", desc:"Textos A1–B1, vocabulário de exatas, compostos e textos científicos.", temas:[
     ["DL01","Textos nível A1",[]],
