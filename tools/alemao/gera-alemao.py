@@ -3530,7 +3530,7 @@ def faz_voc(lista, nome):
             x = TV10.get(w) or VERBL.get(w) or faz_verbo(w, en_, pt_)
             if not x: continue
             if w not in TV10 and w not in VERBL: VERBL[w] = x
-            it["part2"] = x.get("part2", [])[:1]; it["er"] = (x.get("pres") or [[], [], []])[2][:1]
+            it["part2"] = list(x.get("part2", [])); it["er"] = list((x.get("pres") or [[], [], []])[2])  # todas as variantes que o dicionário dá (winken: gewunken, gewinkt)
         if (p.get("etimologia") or [None])[0] and "+‎" in p["etimologia"][0]: it["et"] = p["etimologia"][0][:160]
         out.append(it)
     return out
@@ -3727,6 +3727,81 @@ for w, en_, pt_ in CPO_PT:
     CPOUTRA[w] = {"g": gs[0], "pt": pt_, "en": next(d for d in es[0]["defs"] if palavra_en([d], en_))[:90]}
 CPS = {"etim": ETIM, "partes": CPARTES, "outra": CPOUTRA}
 
+# =====================================================================================================================
+# DL07: FALSOS AMIGOS E ARMADILHAS. A única lista das fontes é inglês × alemão: o apêndice do Wiktionary
+# "False friends between English and German" (dadosDL.json, 4 colunas: palavra alemã, tradução inglesa, palavra inglesa parecida,
+# tradução alemã dela). Não há lista português × alemão entre as fontes. Cada falso amigo usado é conferido duas vezes: a chave em
+# inglês tem de estar na coluna 2 da linha do apêndice E numa definição do verbete da palavra.
+#   FA_PT: [palavra, classe, chave em inglês, tradução (do site), palavra inglesa parecida (tem de estar na coluna 3), tradução dela (do site)]
+#   DS_PT: palavras de dois sentidos, comum e técnico, os dois exigidos no verbete:
+#          [palavra, chave do sentido comum, tradução, chave do sentido técnico, tradução]
+# Substantivos e verbos novos ficam em NOMF e VERBF, fora dos bancos que o leitor e as medidas dos outros temas usam.
+# =====================================================================================================================
+FA_PT = [
+    ["aktuell", "Adjective", "current", "atual", "actual", "real, de fato"], ["Allee", "Noun", "avenue", "alameda, avenida com árvores", "alley", "beco, viela"],
+    ["Art", "Noun", "type", "tipo, espécie", "art", "arte"], ["Bad", "Noun", "bath", "banho; banheiro", "bad", "ruim"],
+    ["bald", "Adverb", "soon", "logo, em breve", "bald", "careca"], ["bekommen", "Verb", "get", "receber, ganhar", "become", "tornar-se"],
+    ["Billion", "Noun", "trillion", "trilhão", "billion", "bilhão"], ["Boot", "Noun", "boat", "barco", "boot", "bota"],
+    ["Brand", "Noun", "fire", "incêndio", "brand", "marca"], ["Brief", "Noun", "letter", "carta", "brief", "breve, curto"],
+    ["Chef", "Noun", "boss", "chefe", "chef", "cozinheiro-chefe"], ["Fabrik", "Noun", "factory", "fábrica", "fabric", "tecido"],
+    ["Gift", "Noun", "poison", "veneno", "gift", "presente"], ["Gymnasium", "Noun", "grammar school", "escola secundária que prepara para a universidade", "gymnasium", "ginásio de esportes"],
+    ["Handy", "Noun", "mobile phone", "celular", "handy", "prático, à mão"], ["Mist", "Noun", "manure", "esterco; porcaria", "mist", "névoa"],
+    ["Note", "Noun", "grade", "nota (da escola)", "note", "anotação, bilhete"], ["Pest", "Noun", "plague", "peste", "pest", "praga, bicho que dá prejuízo"],
+    ["Rat", "Noun", "advice", "conselho", "rat", "rato"], ["spenden", "Verb", "donate", "doar", "spend", "gastar"],
+    ["Tag", "Noun", "day", "dia", "tag", "etiqueta"], ["Tier", "Noun", "animal", "animal", "tier", "nível, camada"],
+    ["Wand", "Noun", "wall", "parede", "wand", "varinha"], ["wandern", "Verb", "hike", "fazer trilha, caminhar", "wander", "vagar, perambular"],
+    ["wer", "Pronoun", "who", "quem", "where", "onde"], ["wo", "Adverb", "where", "onde", "who", "quem"], ["wie", "Adverb", "how", "como", "we", "nós"],
+    ["besiegen", "Verb", "defeat", "derrotar, vencer", "besiege", "sitiar, cercar"], ["Hut", "Noun", "hat", "chapéu", "hut", "cabana"],
+    ["Korn", "Noun", "kernel", "grão; cereal", "corn", "milho"], ["Rente", "Noun", "pension", "aposentadoria (o pagamento)", "rent", "aluguel"],
+    ["Stab", "Noun", "rod", "bastão, vara", "stab", "facada; esfaquear"], ["Strand", "Noun", "beach", "praia", "strand", "fio, mecha"],
+    ["Tal", "Noun", "valley", "vale", "tall", "alto"], ["Taste", "Noun", "key", "tecla", "taste", "gosto, sabor"], ["Teil", "Noun", "part", "parte", "tile", "azulejo, ladrilho"],
+    ["übersehen", "Verb", "overlook", "deixar passar, não ver", "oversee", "supervisionar"], ["winken", "Verb", "wave", "acenar", "wink", "piscar um olho"],
+    ["Bürger", "Noun", "citizen", "cidadão", "burger", "hambúrguer"], ["Mörder", "Noun", "murderer", "assassino", "murder", "assassinato"],
+    ["Unternehmer", "Noun", "entrepreneur", "empresário", "undertaker", "agente funerário"], ["locken", "Verb", "lure", "atrair, seduzir", "lock", "trancar"],
+    ["Konzern", "Noun", "business group", "grupo de empresas", "concern", "preocupação"],
+]
+DS_PT = [
+    ["Strom", "a large river", "rio grande, correnteza", "electric current", "corrente elétrica"], ["Spannung", "suspense", "suspense, tensão de quem espera", "voltage", "tensão elétrica"],
+    ["Leistung", "achievement", "desempenho, realização", "power", "potência"], ["Arbeit", "job", "trabalho, tarefa", "energy transmitted", "trabalho (grandeza física)"],
+    ["Menge", "crowd", "multidão", "set", "conjunto"], ["Bruch", "breaking", "quebra, ruptura", "fraction", "fração"],
+    ["Körper", "body (of a person", "corpo (de pessoa, de animal)", "algebraic structure", "corpo (estrutura algébrica)"], ["Folge", "consequence", "consequência", "sequence", "sequência"],
+    ["Widerstand", "act of resisting", "resistência (a alguma coisa)", "resistor", "resistor"], ["Ladung", "cargo", "carga (de transporte)", "electrical", "carga elétrica"],
+    ["Impuls", "stimulus", "estímulo", "(physics) momentum", "quantidade de movimento"], ["Wirkung", "effect", "efeito", "action", "ação (grandeza física)"],
+    ["Ableitung", "derivation", "derivação", "(mathematics) derivative", "derivada"], ["Satz", "sentence", "frase", "theorem", "teorema"],
+    ["Kern", "pit", "caroço", "(physics, chemistry) nucleus", "núcleo"], ["Welle", "wave (of water)", "onda", "shaft", "eixo (peça de máquina)"],
+    ["Ebene", "layer", "nível, camada", "(mathematics) plane", "plano"], ["Seite", "page", "página", "bounding straight edge", "lado (de uma figura)"],
+    ["Raum", "chamber", "sala, cômodo", "(physics) space", "espaço"], ["Größe", "size", "tamanho", "quantity", "grandeza"],
+    ["Zug", "train", "trem", "pull (force", "tração (força que puxa)"], ["Reihe", "row", "fila, fileira", "(mathematics) series", "série"],
+]
+_apx = DL["falsos_amigos"]; _lin = {r["de"]: r for r in _apx["linhas"]}
+_nl0, _vl0 = set(NOML), set(VERBL)
+_fa = faz_voc([[w, cl, en_, pt_, "falsos amigos"] for w, cl, en_, pt_, ing, ingpt in FA_PT] + [[w, "Noun", enB, ptB, "dois sentidos"] for w, enA, ptA, enB, ptB in DS_PT], "DL07")
+NOMF = {w: NOML.pop(w) for w in list(NOML) if w not in _nl0}; VERBF = {w: VERBL.pop(w) for w in list(VERBL) if w not in _vl0}
+ARMA = []; _porw = {x["w"]: x for x in _fa}
+for w, cl, en_, pt_, ing, ingpt in FA_PT:
+    x = _porw.get(w); r = _lin.get(w)
+    if not x: continue
+    if not r: erros.append("FA_PT: %s não está no apêndice" % w); continue
+    if not palavra_en([r["en_de"]], en_): erros.append("FA_PT: %s: '%s' não está na coluna 2 do apêndice (%s)" % (w, en_, r["en_de"])); continue
+    if not palavra_en([r["en"]], ing): erros.append("FA_PT: %s: '%s' não está na coluna 3 do apêndice (%s)" % (w, ing, r["en"])); continue
+    ARMA.append(dict(x, tipo="falso", ing=ing, ingPt=ingpt, ingDe=r["de_en"], apx=r["en_de"]))
+for w, enA, ptA, enB, ptB in DS_PT:
+    x = _porw.get(w); p_ = D["palavras"].get(w)
+    if not x or not p_: continue
+    dA = [d for e in p_["entradas"] if e["classe"] == "Noun" for d in e["defs"] if palavra_en([d], enA)]
+    dB = [d for e in p_["entradas"] if e["classe"] == "Noun" for d in e["defs"] if palavra_en([d], enB)]
+    if not dA or not dB: erros.append("DS_PT: %s sem os dois sentidos no verbete ('%s': %d, '%s': %d)" % (w, enA, len(dA), enB, len(dB))); continue
+    if dA[0] == dB[0]: erros.append("DS_PT: %s: as duas chaves caem na mesma definição (%s)" % (w, dA[0][:60])); continue
+    ARMA.append(dict(x, tipo="dois", en=dB[0][:110], rot=rotulo(dB[0]), comum=ptA, comumEn=dA[0][:110], comumRot=rotulo(dA[0])))
+# a divergência: o apêndice dá schmal como falso amigo de "small"; o verbete de schmal traz "small" numa definição
+_rs = _lin.get("schmal"); _ps = D["palavras"].get("schmal")
+_ds = [d for e in (_ps or {"entradas": []})["entradas"] for d in e["defs"] if palavra_en([d], "small")]
+if not _rs or not _ds or not palavra_en([_rs["en"]], "small"): erros.append("DL07: a divergência de schmal não está como esperado")
+FALS = {"url": _apx.get("url", ""), "fonte": _apx.get("fonte", ""), "cab": _apx.get("cab", []), "n": len(_apx["linhas"]),
+        "diverg": {"w": "schmal", "apx": _rs["en_de"], "ing": _rs["en"], "ingDe": _rs["de_en"], "verbete": _ds[0][:110]} if _rs and _ds else None,
+        "resto": [{"de": r["de"], "en_de": r["en_de"], "en": r["en"], "de_en": r["de_en"]} for r in _apx["linhas"] if r["de"] not in {x["w"] for x in ARMA} and r["de"] != "schmal"]}
+conf.append(("DL07: %d falsos amigos (apêndice e verbete) e %d palavras de dois sentidos; o apêndice tem %d linhas" % (sum(1 for x in ARMA if x["tipo"] == "falso"), sum(1 for x in ARMA if x["tipo"] == "dois"), FALS["n"]), len(ARMA) == len(FA_PT) + len(DS_PT) and FALS["n"] == 64))
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3737,7 +3812,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "NOMC": NOMC, "NOMP": NOMP, "CPS": CPS, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "NOMC": NOMC, "NOMP": NOMP, "CPS": CPS, "ARMA": ARMA, "FALS": FALS, "NOMF": NOMF, "VERBF": VERBF, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))

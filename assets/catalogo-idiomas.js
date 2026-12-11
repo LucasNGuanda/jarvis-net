@@ -42,7 +42,7 @@ window.CATALOGO.push(
     ["DL04","Vocabulário de física em alemão",[],true],
     ["DL05","Vocabulário de matemática em alemão",[],true],
     ["DL06","Palavras compostas: como desmontar",[],true],
-    ["DL07","Falsos amigos",[]],
+    ["DL07","Falsos amigos",[],true],
     ["DL08","Ler um texto científico",[]],
   ] },
   { id:"SG", area:"san", letra:"SG", cor:"--mSA", nome:"Gramática sânscrita", desc:"Do devanágari ao sandhi, aos oito casos, aos verbos e à métrica do śloka.", temas:[

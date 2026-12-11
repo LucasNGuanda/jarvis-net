@@ -15922,6 +15922,140 @@
     }
    ]
   },
+  "Bürger": {
+   "url": "https://en.wiktionary.org/wiki/Bürger",
+   "fonte": "Wiktionary (en): Bürger",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈbʏʁɡɐ/",
+      "/ˈbʏɐ̯ɡɐ/"
+     ],
+     "trecho": "IPA(key): /ˈbʏʁɡɐ/, /ˈbʏɐ̯ɡɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German burger, burgære, from Old High German burgāri. By surface analysis, Burg +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Bürger m (strong, genitive Bürgers, plural Bürger, feminine Bürgerin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Bürgers"
+     ],
+     "plural": [
+      "Bürger"
+     ],
+     "defs": [
+      "citizen, inhabitant, resident; legally recognized inhabitant of a city or state",
+      "bourgeois, burgher, member of the middle class",
+      "(historical) burgher, freeman, usually richer and/or more influential than a peasant/worker but poorer and/or less influential than a nobleman"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Bürger",
+       "pl": "Bürger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Bürgers",
+       "pl": "Bürger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Bürger",
+       "pl": "Bürgern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Bürger",
+       "pl": "Bürger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Bürger m or f (proper noun, surname, masculine genitive Bürgers or (with an article) Bürger, feminine genitive Bürger, plural Bürgers or Bürger)",
+     "generos": [
+      "masculine gender",
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [
+      "Bürgers",
+      "Bürger"
+     ],
+     "defs": [
+      "a German surname"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "bruto": [
+        "(ein)",
+        "(der)",
+        "Bürger",
+        "(eine)",
+        "(die)",
+        "Bürger",
+        "(die)",
+        "Bürgers, Bürger"
+       ]
+      },
+      "genitive": {
+       "bruto": [
+        "(eines)",
+        "(des)",
+        "Bürgers, Bürger1",
+        "(einer)",
+        "(der)",
+        "Bürger",
+        "(der)",
+        "Bürgers, Bürger"
+       ]
+      },
+      "dative": {
+       "bruto": [
+        "(einem)",
+        "(dem)",
+        "Bürger",
+        "(einer)",
+        "(der)",
+        "Bürger",
+        "(den)",
+        "Bürgers, Bürger"
+       ]
+      },
+      "accusative": {
+       "bruto": [
+        "(einen)",
+        "(den)",
+        "Bürger",
+        "(eine)",
+        "(die)",
+        "Bürger",
+        "(die)",
+        "Bürgers, Bürger"
+       ]
+      }
+     },
+     "decl_notas": {
+      "1": "With an article."
+     }
+    }
+   ]
+  },
   "Büro": {
    "url": "https://en.wiktionary.org/wiki/Büro",
    "fonte": "Wiktionary (en): Büro",
@@ -25554,6 +25688,78 @@
     }
    ]
   },
+  "Glut": {
+   "url": "https://en.wiktionary.org/wiki/Glut",
+   "fonte": "Wiktionary (en): Glut",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡluːt/"
+     ],
+     "trecho": "IPA(key): /ɡluːt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gluot, from Old High German gluot, from Proto-Germanic *glōdiz. Cognates include English gleed, Dutch gloed, Icelandic glóð, Swedish glöd.[1]"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Glut f (genitive Glut, plural Gluten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Glut"
+     ],
+     "plural": [
+      "Gluten"
+     ],
+     "defs": [
+      "great heat from (or as if from) something that glows",
+      "embers, a quantity of glowing coals",
+      "^"
+     ],
+     "exemplos": [
+      [
+       "Die Männer schwitzen in der Glut der Abendsonne.",
+       "The men are sweating in the heat of the evening sun."
+      ],
+      [
+       "Ein Würstchen ist vom Rost in die Glut gefallen.",
+       "A sausage has fallen from the gridiron into the hot coals."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Glut",
+       "pl": "Gluten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Glut",
+       "pl": "Gluten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Glut",
+       "pl": "Gluten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Glut",
+       "pl": "Gluten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Gold": {
    "url": "https://en.wiktionary.org/wiki/Gold",
    "fonte": "Wiktionary (en): Gold",
@@ -28096,6 +28302,111 @@
       "1": "Now rare, see notes.",
       "2": "Nonstandard."
      }
+    }
+   ]
+  },
+  "Hut": {
+   "url": "https://en.wiktionary.org/wiki/Hut",
+   "fonte": "Wiktionary (en): Hut",
+   "pronuncia": [
+    {
+     "valores": [
+      "/huːt/"
+     ],
+     "trecho": "IPA(key): /huːt/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German huot, from Old High German huot, from Proto-West Germanic *hōd, from Proto-Germanic *hōdaz, of disputed origin. Cognate to Bavarian Huat, Dutch hoed, English hood.",
+    "From Middle High German huot(e), from Old High German huota, from Proto-West Germanic *hōdu, perhaps related with etymology 1 above; see *hōdijan. Cognate with Bavarian Huat, Dutch hoede, Middle Low German hôde. Also related with English heed."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Hut m (strong, genitive Hutes or Huts, plural Hüte, diminutive Hütchen n or Hütlein n or Huterl n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Hutes",
+      "Huts"
+     ],
+     "plural": [
+      "Hüte"
+     ],
+     "defs": [
+      "hat",
+      "(of mushrooms) cap, head (top part of the fruiting body)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Hut",
+       "pl": "Hüte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Hutes, Huts",
+       "pl": "Hüte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Hut, Hute1",
+       "pl": "Hüten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Hut",
+       "pl": "Hüte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Hut f (genitive Hut, no plural)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Hut"
+     ],
+     "plural": [],
+     "defs": [
+      "(higher register) protection, supervision, guard, ward, keeping, care"
+     ],
+     "exemplos": [
+      [
+       "auf der Hut sein",
+       "to be on guard"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Hut",
+       "art_sg": "die"
+      },
+      "genitive": {
+       "sg": "Hut",
+       "art_sg": "der"
+      },
+      "dative": {
+       "sg": "Hut",
+       "art_sg": "der"
+      },
+      "accusative": {
+       "sg": "Hut",
+       "art_sg": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -31226,6 +31537,70 @@
     }
    ]
   },
+  "Konzern": {
+   "url": "https://en.wiktionary.org/wiki/Konzern",
+   "fonte": "Wiktionary (en): Konzern",
+   "pronuncia": [
+    {
+     "valores": [
+      "/kɔnˈt͡sɛʁn/"
+     ],
+     "trecho": "IPA(key): /kɔnˈt͡sɛʁn/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from English concern (“company”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Konzern m (strong, genitive Konzernes or Konzerns, plural Konzerne)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Konzernes",
+      "Konzerns"
+     ],
+     "plural": [
+      "Konzerne"
+     ],
+     "defs": [
+      "business group, corporate group"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Konzern",
+       "pl": "Konzerne",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Konzernes, Konzerns",
+       "pl": "Konzerne",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Konzern, Konzerne1",
+       "pl": "Konzernen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Konzern",
+       "pl": "Konzerne",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Kopf": {
    "url": "https://en.wiktionary.org/wiki/Kopf",
    "fonte": "Wiktionary (en): Kopf",
@@ -31303,6 +31678,137 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Korn": {
+   "url": "https://en.wiktionary.org/wiki/Korn",
+   "fonte": "Wiktionary (en): Korn",
+   "pronuncia": [
+    {
+     "valores": [
+      "/kɔrn/",
+      "[kɔʁn]",
+      "[kɔɐ̯n]",
+      "[kɔːn]"
+     ],
+     "trecho": "IPA(key): /kɔrn/, [kɔʁn], [kɔɐ̯n], [kɔːn]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German korn, from Old High German korn, from Proto-West Germanic *korn, from Proto-Germanic *kurną, from Proto-Indo-European *ǵr̥h₂nóm.",
+    "Shortened from Kornbrand, whose full form is now rare.",
+    "Cognate with Luxembourgish Kuer."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Korn n (strong, genitive Kornes or Korns, plural Körner, diminutive Körnchen n or Körnlein n or Körndl n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Kornes",
+      "Korns"
+     ],
+     "plural": [
+      "Körner"
+     ],
+     "defs": [
+      "(countable) kernel; single grain",
+      "(uncountable) cereal; corn; grain (type of plant and its fruit)",
+      "(uncountable, dated or regional) rye (as the most common kind of grain in German-speaking Europe)",
+      "(countable, firearms) bead (knob on a gun barrel used for aiming)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Korn",
+       "pl": "Körner",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Kornes, Korns",
+       "pl": "Körner",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Korn, Korne1",
+       "pl": "Körnern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Korn",
+       "pl": "Körner",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Korn m (strong, genitive Korns, plural (servings) Korn or (varieties) Korne or Korns)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Korns"
+     ],
+     "plural": [
+      "Korn"
+     ],
+     "defs": [
+      "Korn (liquor produced from fermented cereal grain seed)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Korn",
+       "pl": "Korn, Korne, Korns",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Korns",
+       "pl": "Korn, Korne, Korns",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Korn",
+       "pl": "Korn, Kornen, Korns",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Korn",
+       "pl": "Korn, Korne, Korns",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Korn f (proper noun, genitive Korn)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Korn"
+     ],
+     "plural": [],
+     "defs": [
+      "Chiers (river)"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -35838,6 +36344,72 @@
     }
    ]
   },
+  "Marmelade": {
+   "url": "https://en.wiktionary.org/wiki/Marmelade",
+   "fonte": "Wiktionary (en): Marmelade",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˌmarməˈlaːdə/",
+      "[ˌmaʁ.məˈlaː.də]",
+      "[ˌmaɐ̯-]",
+      "[ˌma(ː)-]"
+     ],
+     "trecho": "IPA(key): /ˌmarməˈlaːdə/, [ˌmaʁ.məˈlaː.də], [ˌmaɐ̯-], [ˌma(ː)-]"
+    }
+   ],
+   "etimologia": [
+    "16th century, from Middle French marmelade, from Portuguese marmelada."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Marmelade f (genitive Marmelade, plural Marmeladen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Marmelade"
+     ],
+     "plural": [
+      "Marmeladen"
+     ],
+     "defs": [
+      "jam",
+      "(officialese, marketing) marmalade",
+      "^"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Marmelade",
+       "pl": "Marmeladen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Marmelade",
+       "pl": "Marmeladen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Marmelade",
+       "pl": "Marmeladen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Marmelade",
+       "pl": "Marmeladen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Masse": {
    "url": "https://en.wiktionary.org/wiki/Masse",
    "fonte": "Wiktionary (en): Masse",
@@ -39109,6 +39681,67 @@
        "sg": "Möglichkeit",
        "pl": "Möglichkeiten",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Mörder": {
+   "url": "https://en.wiktionary.org/wiki/Mörder",
+   "fonte": "Wiktionary (en): Mörder",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈmœʁdɐ/"
+     ],
+     "trecho": "IPA(key): /ˈmœʁdɐ/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German morder, mordære (also Middle High German morderære), from Old High German murdiro, murdreo (“murderer”), from Proto-Germanic *murþrijô (“murderer”). By surface analysis, morden +‎ -er, or Mord +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Mörder m (strong, genitive Mörders, plural Mörder, feminine Mörderin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Mörders"
+     ],
+     "plural": [
+      "Mörder"
+     ],
+     "defs": [
+      "murderer, assassin, assassinator, killer, slayer (male or of unspecified gender)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Mörder",
+       "pl": "Mörder",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Mörders",
+       "pl": "Mörder",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Mörder",
+       "pl": "Mördern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Mörder",
+       "pl": "Mörder",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -43650,6 +44283,72 @@
       "accusative": {
        "sg": "Reihe",
        "pl": "Reihen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Rente": {
+   "url": "https://en.wiktionary.org/wiki/Rente",
+   "fonte": "Wiktionary (en): Rente",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁɛntə/"
+     ],
+     "trecho": "IPA(key): /ˈʁɛntə/"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from Old French rente, from Early Medieval Latin rendita."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Rente f (genitive Rente, plural Renten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Rente"
+     ],
+     "plural": [
+      "Renten"
+     ],
+     "defs": [
+      "pension, retirement pay"
+     ],
+     "exemplos": [
+      [
+       "in Rente",
+       "on retirement pay"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Rente",
+       "pl": "Renten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Rente",
+       "pl": "Renten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Rente",
+       "pl": "Renten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Rente",
+       "pl": "Renten",
        "art_sg": "die",
        "art_pl": "die"
       }
@@ -48386,6 +49085,73 @@
     }
    ]
   },
+  "Stab": {
+   "url": "https://en.wiktionary.org/wiki/Stab",
+   "fonte": "Wiktionary (en): Stab",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtaːp/"
+     ],
+     "trecho": "IPA(key): /ʃtaːp/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German stap, stab, from Old High German stab, from Proto-West Germanic *stab."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Stab m (strong, genitive Stabes or Stabs, plural Stäbe, diminutive Stäbchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Stabes",
+      "Stabs"
+     ],
+     "plural": [
+      "Stäbe"
+     ],
+     "defs": [
+      "rod, staff, baton",
+      "staff (employees)",
+      "(heraldry) palet",
+      "^"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Stab",
+       "pl": "Stäbe",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Stabes, Stabs",
+       "pl": "Stäbe",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Stab, Stabe1",
+       "pl": "Stäben",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Stab",
+       "pl": "Stäbe",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Stadt": {
    "url": "https://en.wiktionary.org/wiki/Stadt",
    "fonte": "Wiktionary (en): Stadt",
@@ -49241,6 +50007,76 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Strand": {
+   "url": "https://en.wiktionary.org/wiki/Strand",
+   "fonte": "Wiktionary (en): Strand",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtʁant/"
+     ],
+     "trecho": "IPA(key): /ʃtʁant/ (Germany)"
+    },
+    {
+     "valores": [
+      "/ʃtrant/"
+     ],
+     "trecho": "IPA(key): /ʃtrant/ (Austria)"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German strant, from Old High German *strand, from Proto-Germanic *strandō. Cognate with English strand (“shore; beach”). More at strand."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Strand m (strong, genitive Strandes or Strands, plural Strände)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Strandes",
+      "Strands"
+     ],
+     "plural": [
+      "Strände"
+     ],
+     "defs": [
+      "beach"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Strand",
+       "pl": "Strände",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Strandes, Strands",
+       "pl": "Strände",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Strand, Strande1",
+       "pl": "Stränden",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Strand",
+       "pl": "Strände",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -50520,6 +51356,71 @@
     }
    ]
   },
+  "Tal": {
+   "url": "https://en.wiktionary.org/wiki/Tal",
+   "fonte": "Wiktionary (en): Tal",
+   "pronuncia": [
+    {
+     "valores": [
+      "/taːl/",
+      "[tʰäːl]"
+     ],
+     "trecho": "IPA(key): /taːl/, [tʰäːl]"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German tal, from Old High German tal. Cognate with Danish dal, Dutch dal, English dale, Swedish dal."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Tal n (strong, genitive Tales or Tals, plural Täler)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Tales",
+      "Tals"
+     ],
+     "plural": [
+      "Täler"
+     ],
+     "defs": [
+      "valley"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Tal",
+       "pl": "Täler",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Tales, Tals",
+       "pl": "Täler",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Tal, Tale1",
+       "pl": "Tälern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Tal",
+       "pl": "Täler",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Tante": {
    "url": "https://en.wiktionary.org/wiki/Tante",
    "fonte": "Wiktionary (en): Tante",
@@ -50761,6 +51662,67 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Taste": {
+   "url": "https://en.wiktionary.org/wiki/Taste",
+   "fonte": "Wiktionary (en): Taste",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtastə/"
+     ],
+     "trecho": "IPA(key): /ˈtastə/"
+    }
+   ],
+   "etimologia": [
+    "From Italian tasto (“key”), from the verb tastare, from Vulgar Latin *tastāre (“to touch, feel”), from *taxitāre, from Latin taxāre (“to touch sharply”), from tangere (“to touch”). Related with older German tasten, which is from the same Latin verb through Old French."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Taste f (genitive Taste, plural Tasten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Taste"
+     ],
+     "plural": [
+      "Tasten"
+     ],
+     "defs": [
+      "key, button (on a piano, keyboard, etc.)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Taste",
+       "pl": "Tasten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Taste",
+       "pl": "Tasten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Taste",
+       "pl": "Tasten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Taste",
+       "pl": "Tasten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -51062,6 +52024,133 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Teil": {
+   "url": "https://en.wiktionary.org/wiki/Teil",
+   "fonte": "Wiktionary (en): Teil",
+   "pronuncia": [
+    {
+     "valores": [
+      "/taɪ̯l/",
+      "[tʰaɪ̯l]",
+      "[tʰae̯l]",
+      "[d̥ɛɪ̯l]"
+     ],
+     "trecho": "IPA(key): /taɪ̯l/, [tʰaɪ̯l], [tʰae̯l], [d̥ɛɪ̯l]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German teil, from Old High German teil, from Proto-West Germanic *daili, akin to Old Saxon dēl, cognate with English deal, Dutch deel, Low German Deil, Swedish del, Norwegian Bokmål del, Norwegian Nynorsk del, Danish del. Doublet of Deal."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Teil m (strong, genitive Teiles or Teils, plural Teile)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Teiles",
+      "Teils"
+     ],
+     "plural": [
+      "Teile"
+     ],
+     "defs": [
+      "part, piece (of a whole, often in relation to living things or an abstract concept)",
+      "fraction of a whole"
+     ],
+     "exemplos": [
+      [
+       "zum großen Teil",
+       "largely"
+      ],
+      [
+       "Ein großer Teil der Wähler:innen haben für die Partei gestimmt.",
+       "A large chunk of the voterbase voted for the party."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Teil",
+       "pl": "Teile",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Teiles, Teils",
+       "pl": "Teile",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Teil, Teile1",
+       "pl": "Teilen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Teil",
+       "pl": "Teile",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Teil n (strong, genitive Teiles or Teils, plural Teile)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Teiles",
+      "Teils"
+     ],
+     "plural": [
+      "Teile"
+     ],
+     "defs": [
+      "part, piece (a physical object which is used in a greater one, often in relation to inanimate objects)",
+      "(colloquial) thing (any object, not limited to those which are part of a greater object)",
+      "(colloquial) piece of clothing",
+      "(slang) thing (penis)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Teil",
+       "pl": "Teile",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Teiles, Teils",
+       "pl": "Teile",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Teil, Teile1",
+       "pl": "Teilen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Teil",
+       "pl": "Teile",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -52968,6 +54057,69 @@
        "sg": "Universitätsstadt",
        "pl": "Universitätsstädte",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Unternehmer": {
+   "url": "https://en.wiktionary.org/wiki/Unternehmer",
+   "fonte": "Wiktionary (en): Unternehmer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʊntɐˈneːmɐ/"
+     ],
+     "trecho": "IPA(key): /ʊntɐˈneːmɐ/"
+    }
+   ],
+   "etimologia": [
+    "From unternehmen +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Unternehmer m (strong, genitive Unternehmers, plural Unternehmer, feminine Unternehmerin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Unternehmers"
+     ],
+     "plural": [
+      "Unternehmer"
+     ],
+     "defs": [
+      "entrepreneur",
+      "trader, any natural or legal person who is acting, including through any other person acting in that natural or legal person's name or on that person's behalf, for purposes relating to his trade, business, craft or profession",
+      "the redemptor in a locatio conductio operis"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Unternehmer",
+       "pl": "Unternehmer",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Unternehmers",
+       "pl": "Unternehmer",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Unternehmer",
+       "pl": "Unternehmern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Unternehmer",
+       "pl": "Unternehmer",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -73717,6 +74869,174 @@
        ],
        "p|imp": [
         "beschäftigt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "besiegen": {
+   "url": "https://en.wiktionary.org/wiki/besiegen",
+   "fonte": "Wiktionary (en): besiegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈziːɡən/"
+     ],
+     "trecho": "IPA(key): /bəˈziːɡən/"
+    }
+   ],
+   "etimologia": [
+    "be- +‎ Sieg (“victory”) +‎ -en"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "besiegen (weak, third-person singular present besiegt, past tense besiegte, past participle besiegt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to defeat (to overcome in battle or contest)"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to defeat (to overcome in battle or contest)",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "besiegt"
+      ],
+      "past tense": [
+       "besiegte"
+      ],
+      "past participle": [
+       "besiegt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of besiegen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "besiegen"
+       ],
+       "pres|part": [
+        "besiegend"
+       ],
+       "past|part": [
+        "besiegt"
+       ],
+       "1|s|pres": [
+        "ich besiege"
+       ],
+       "1|p|pres": [
+        "wir besiegen"
+       ],
+       "1|s|sub:I": [
+        "ich besiege"
+       ],
+       "1|p|sub:I": [
+        "wir besiegen"
+       ],
+       "2|s|pres": [
+        "du besiegst"
+       ],
+       "2|p|pres": [
+        "ihr besiegt"
+       ],
+       "2|s|sub:I": [
+        "du besiegest"
+       ],
+       "2|p|sub:I": [
+        "ihr besieget"
+       ],
+       "3|s|pres": [
+        "er besiegt"
+       ],
+       "3|p|pres": [
+        "sie besiegen"
+       ],
+       "3|s|sub:I": [
+        "er besiege"
+       ],
+       "3|p|sub:I": [
+        "sie besiegen"
+       ],
+       "1|s|pret": [
+        "ich besiegte"
+       ],
+       "1|p|pret": [
+        "wir besiegten"
+       ],
+       "1|s|sub:II": [
+        "ich besiegte"
+       ],
+       "1|p|sub:II": [
+        "wir besiegten"
+       ],
+       "2|s|pret": [
+        "du besiegtest"
+       ],
+       "2|p|pret": [
+        "ihr besiegtet"
+       ],
+       "2|s|sub:II": [
+        "du besiegtest"
+       ],
+       "2|p|sub:II": [
+        "ihr besiegtet"
+       ],
+       "3|s|pret": [
+        "er besiegte"
+       ],
+       "3|p|pret": [
+        "sie besiegten"
+       ],
+       "3|s|sub:II": [
+        "er besiegte"
+       ],
+       "3|p|sub:II": [
+        "sie besiegten"
+       ],
+       "s|imp": [
+        "besieg (du)",
+        "besiege (du)"
+       ],
+       "p|imp": [
+        "besiegt (ihr)"
        ]
       },
       "marcas": {
@@ -112145,6 +113465,347 @@
     }
    ]
   },
+  "locken": {
+   "url": "https://en.wiktionary.org/wiki/locken",
+   "fonte": "Wiktionary (en): locken",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈlɔkn̩]",
+      "[ˈlɔkŋ̩]"
+     ],
+     "trecho": "IPA(key): [ˈlɔkn̩], [ˈlɔkŋ̩]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German locken, from Old High German lockōn, from Proto-West Germanic *lokkōn, from Proto-Germanic *lukkōną. Cognate with lügen (“to lie”), Latin laciō and Slovak lákať (“to allure”).",
+    "From Old High German lochōn, from Locke (“curl”). The expected form *lochen was analogically reformed based on the noun."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "locken (weak, third-person singular present lockt, past tense lockte, past participle gelockt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to lure, to entice, to tempt",
+      "(transitive, impersonal) to be lured"
+     ],
+     "exemplos": [
+      [
+       "Wir locken den Feind in eine Falle.",
+       "We're luring the enemy into a trap."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to lure, to entice, to tempt",
+       [
+        [
+         "Wir locken den Feind in eine Falle.",
+         "We're luring the enemy into a trap."
+        ]
+       ]
+      ],
+      [
+       "(transitive, impersonal) to be lured",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "lockt"
+      ],
+      "past tense": [
+       "lockte"
+      ],
+      "past participle": [
+       "gelockt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of locken (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "locken"
+       ],
+       "pres|part": [
+        "lockend"
+       ],
+       "past|part": [
+        "gelockt"
+       ],
+       "1|s|pres": [
+        "ich locke"
+       ],
+       "1|p|pres": [
+        "wir locken"
+       ],
+       "1|s|sub:I": [
+        "ich locke"
+       ],
+       "1|p|sub:I": [
+        "wir locken"
+       ],
+       "2|s|pres": [
+        "du lockst"
+       ],
+       "2|p|pres": [
+        "ihr lockt"
+       ],
+       "2|s|sub:I": [
+        "du lockest"
+       ],
+       "2|p|sub:I": [
+        "ihr locket"
+       ],
+       "3|s|pres": [
+        "er lockt"
+       ],
+       "3|p|pres": [
+        "sie locken"
+       ],
+       "3|s|sub:I": [
+        "er locke"
+       ],
+       "3|p|sub:I": [
+        "sie locken"
+       ],
+       "1|s|pret": [
+        "ich lockte"
+       ],
+       "1|p|pret": [
+        "wir lockten"
+       ],
+       "1|s|sub:II": [
+        "ich lockte"
+       ],
+       "1|p|sub:II": [
+        "wir lockten"
+       ],
+       "2|s|pret": [
+        "du locktest"
+       ],
+       "2|p|pret": [
+        "ihr locktet"
+       ],
+       "2|s|sub:II": [
+        "du locktest"
+       ],
+       "2|p|sub:II": [
+        "ihr locktet"
+       ],
+       "3|s|pret": [
+        "er lockte"
+       ],
+       "3|p|pret": [
+        "sie lockten"
+       ],
+       "3|s|sub:II": [
+        "er lockte"
+       ],
+       "3|p|sub:II": [
+        "sie lockten"
+       ],
+       "s|imp": [
+        "lock (du)",
+        "locke (du)"
+       ],
+       "p|imp": [
+        "lockt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "locken (weak, third-person singular present lockt, past tense lockte, past participle gelockt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to curl (something)",
+      "(reflexive) to curl"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to curl (something)",
+       []
+      ],
+      [
+       "(reflexive) to curl",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "lockt"
+      ],
+      "past tense": [
+       "lockte"
+      ],
+      "past participle": [
+       "gelockt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of locken (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "locken"
+       ],
+       "pres|part": [
+        "lockend"
+       ],
+       "past|part": [
+        "gelockt"
+       ],
+       "1|s|pres": [
+        "ich locke"
+       ],
+       "1|p|pres": [
+        "wir locken"
+       ],
+       "1|s|sub:I": [
+        "ich locke"
+       ],
+       "1|p|sub:I": [
+        "wir locken"
+       ],
+       "2|s|pres": [
+        "du lockst"
+       ],
+       "2|p|pres": [
+        "ihr lockt"
+       ],
+       "2|s|sub:I": [
+        "du lockest"
+       ],
+       "2|p|sub:I": [
+        "ihr locket"
+       ],
+       "3|s|pres": [
+        "er lockt"
+       ],
+       "3|p|pres": [
+        "sie locken"
+       ],
+       "3|s|sub:I": [
+        "er locke"
+       ],
+       "3|p|sub:I": [
+        "sie locken"
+       ],
+       "1|s|pret": [
+        "ich lockte"
+       ],
+       "1|p|pret": [
+        "wir lockten"
+       ],
+       "1|s|sub:II": [
+        "ich lockte"
+       ],
+       "1|p|sub:II": [
+        "wir lockten"
+       ],
+       "2|s|pret": [
+        "du locktest"
+       ],
+       "2|p|pret": [
+        "ihr locktet"
+       ],
+       "2|s|sub:II": [
+        "du locktest"
+       ],
+       "2|p|sub:II": [
+        "ihr locktet"
+       ],
+       "3|s|pret": [
+        "er lockte"
+       ],
+       "3|p|pret": [
+        "sie lockten"
+       ],
+       "3|s|sub:II": [
+        "er lockte"
+       ],
+       "3|p|sub:II": [
+        "sie lockten"
+       ],
+       "s|imp": [
+        "lock (du)",
+        "locke (du)"
+       ],
+       "p|imp": [
+        "lockt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "lösen": {
    "url": "https://en.wiktionary.org/wiki/lösen",
    "fonte": "Wiktionary (en): lösen",
@@ -126058,6 +127719,134 @@
        "1": "Rare except in very formal contexts; alternative in würde normally preferred."
       },
       "aux": "haben"
+     }
+    }
+   ]
+  },
+  "schmal": {
+   "url": "https://en.wiktionary.org/wiki/schmal",
+   "fonte": "Wiktionary (en): schmal",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃmaːl/"
+     ],
+     "trecho": "IPA(key): /ʃmaːl/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German smal, from Old High German smal, from Proto-Germanic *smalaz. Cognate with Dutch smal, Low German small, English small."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "schmal (strong nominative masculine singular schmaler, comparative schmaler or schmäler, superlative am schmalsten or am schmälsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "narrow, slender (not wide, comparatively long), small",
+      "(figurative) meagre, scarce"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [
+       "schmaler",
+       "schmäler"
+      ],
+      "superlative": [
+       "am schmalsten",
+       "am schmälsten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist schmal",
+       "sie ist schmal",
+       "es ist schmal",
+       "sie sind schmal"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "schmaler",
+        "schmale",
+        "schmales",
+        "schmale"
+       ],
+       "genitive": [
+        "schmalen",
+        "schmaler",
+        "schmalen",
+        "schmaler"
+       ],
+       "dative": [
+        "schmalem",
+        "schmaler",
+        "schmalem",
+        "schmalen"
+       ],
+       "accusative": [
+        "schmalen",
+        "schmale",
+        "schmales",
+        "schmale"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der schmale",
+        "die schmale",
+        "das schmale",
+        "die schmalen"
+       ],
+       "genitive": [
+        "des schmalen",
+        "der schmalen",
+        "des schmalen",
+        "der schmalen"
+       ],
+       "dative": [
+        "dem schmalen",
+        "der schmalen",
+        "dem schmalen",
+        "den schmalen"
+       ],
+       "accusative": [
+        "den schmalen",
+        "die schmale",
+        "das schmale",
+        "die schmalen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein schmaler",
+        "eine schmale",
+        "ein schmales",
+        "(keine) schmalen"
+       ],
+       "genitive": [
+        "eines schmalen",
+        "einer schmalen",
+        "eines schmalen",
+        "(keiner) schmalen"
+       ],
+       "dative": [
+        "einem schmalen",
+        "einer schmalen",
+        "einem schmalen",
+        "(keinen) schmalen"
+       ],
+       "accusative": [
+        "einen schmalen",
+        "eine schmale",
+        "ein schmales",
+        "(keine) schmalen"
+       ]
+      }
      }
     }
    ]
@@ -148859,6 +150648,187 @@
     }
    ]
   },
+  "winken": {
+   "url": "https://en.wiktionary.org/wiki/winken",
+   "fonte": "Wiktionary (en): winken",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɪŋkn̩/",
+      "/ˈvɪŋkŋ̩/"
+     ],
+     "trecho": "IPA(key): /ˈvɪŋkn̩/, /ˈvɪŋkŋ̩/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German winken, from Old High German winken, from Proto-West Germanic *winkijan, alternative form of *winkōn."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "winken (weak or mixed, third-person singular present winkt, past tense winkte, past participle gewunken or (original but now less common) gewinkt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to wave one's hand",
+      "to beckon",
+      "^",
+      "^"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to wave one's hand",
+       []
+      ],
+      [
+       "to beckon",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "winkt"
+      ],
+      "past tense": [
+       "winkte"
+      ],
+      "past participle": [
+       "gewunken"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of winken (weak or mixed, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "winken"
+       ],
+       "pres|part": [
+        "winkend"
+       ],
+       "past|part": [
+        "gewunken",
+        "gewinkt"
+       ],
+       "1|s|pres": [
+        "ich winke"
+       ],
+       "1|p|pres": [
+        "wir winken"
+       ],
+       "1|s|sub:I": [
+        "ich winke"
+       ],
+       "1|p|sub:I": [
+        "wir winken"
+       ],
+       "2|s|pres": [
+        "du winkst"
+       ],
+       "2|p|pres": [
+        "ihr winkt"
+       ],
+       "2|s|sub:I": [
+        "du winkest"
+       ],
+       "2|p|sub:I": [
+        "ihr winket"
+       ],
+       "3|s|pres": [
+        "er winkt"
+       ],
+       "3|p|pres": [
+        "sie winken"
+       ],
+       "3|s|sub:I": [
+        "er winke"
+       ],
+       "3|p|sub:I": [
+        "sie winken"
+       ],
+       "1|s|pret": [
+        "ich winkte"
+       ],
+       "1|p|pret": [
+        "wir winkten"
+       ],
+       "1|s|sub:II": [
+        "ich winkte"
+       ],
+       "1|p|sub:II": [
+        "wir winkten"
+       ],
+       "2|s|pret": [
+        "du winktest"
+       ],
+       "2|p|pret": [
+        "ihr winktet"
+       ],
+       "2|s|sub:II": [
+        "du winktest"
+       ],
+       "2|p|sub:II": [
+        "ihr winktet"
+       ],
+       "3|s|pret": [
+        "er winkte"
+       ],
+       "3|p|pret": [
+        "sie winkten"
+       ],
+       "3|s|sub:II": [
+        "er winkte"
+       ],
+       "3|p|sub:II": [
+        "sie winkten"
+       ],
+       "s|imp": [
+        "wink (du)",
+        "winke (du)"
+       ],
+       "p|imp": [
+        "winkt (ihr)"
+       ]
+      },
+      "marcas": {
+       "past|part": [
+        1
+       ],
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Original but now less common.",
+       "2": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "wir": {
    "url": "https://en.wiktionary.org/wiki/wir",
    "fonte": "Wiktionary (en): wir",
@@ -155775,6 +157745,433 @@
     }
    ]
   },
+  "überhören": {
+   "url": "https://en.wiktionary.org/wiki/überhören",
+   "fonte": "Wiktionary (en): überhören",
+   "pronuncia": [
+    {
+     "valores": [
+      "/yːbɐˈhøːʁən/"
+     ],
+     "trecho": "IPA(key): (inseparable verb) /yːbɐˈhøːʁən/"
+    },
+    {
+     "valores": [
+      "/ˈyːbɐˌhøːʁən/"
+     ],
+     "trecho": "IPA(key): (separable verb) /ˈyːbɐˌhøːʁən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German überhœren, uberhœren, equivalent to über- (“over-”) +‎ hören (“hear”), but with a different meaning than English overhear. Compare also German Low German overhören, överhören."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "überhören (weak, third-person singular present überhört, past tense überhörte, past participle überhört, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to ignore; to (deliberately) mishear",
+      "(archaic or formal) to listen to attentively",
+      "(civil service law) to visit and observe for staffing decisions (especially the procedural behaviour within a judicial authority)"
+     ],
+     "exemplos": [
+      [
+       "Diese Bemerkung will ich mal überhört haben!",
+       "I will claim that I have not heard this remark"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "to ignore; to (deliberately) mishear",
+       [
+        [
+         "Diese Bemerkung will ich mal überhört haben!",
+         "I will claim that I have not heard this remark"
+        ]
+       ]
+      ],
+      [
+       "(archaic or formal) to listen to attentively",
+       []
+      ],
+      [
+       "(civil service law) to visit and observe for staffing decisions (especially the procedural behaviour within a judicial authority)",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "überhört"
+      ],
+      "past tense": [
+       "überhörte"
+      ],
+      "past participle": [
+       "überhört"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of überhören (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "überhören"
+       ],
+       "pres|part": [
+        "überhörend"
+       ],
+       "past|part": [
+        "überhört"
+       ],
+       "1|s|pres": [
+        "ich überhöre"
+       ],
+       "1|p|pres": [
+        "wir überhören"
+       ],
+       "1|s|sub:I": [
+        "ich überhöre"
+       ],
+       "1|p|sub:I": [
+        "wir überhören"
+       ],
+       "2|s|pres": [
+        "du überhörst"
+       ],
+       "2|p|pres": [
+        "ihr überhört"
+       ],
+       "2|s|sub:I": [
+        "du überhörest"
+       ],
+       "2|p|sub:I": [
+        "ihr überhöret"
+       ],
+       "3|s|pres": [
+        "er überhört"
+       ],
+       "3|p|pres": [
+        "sie überhören"
+       ],
+       "3|s|sub:I": [
+        "er überhöre"
+       ],
+       "3|p|sub:I": [
+        "sie überhören"
+       ],
+       "1|s|pret": [
+        "ich überhörte"
+       ],
+       "1|p|pret": [
+        "wir überhörten"
+       ],
+       "1|s|sub:II": [
+        "ich überhörte"
+       ],
+       "1|p|sub:II": [
+        "wir überhörten"
+       ],
+       "2|s|pret": [
+        "du überhörtest"
+       ],
+       "2|p|pret": [
+        "ihr überhörtet"
+       ],
+       "2|s|sub:II": [
+        "du überhörtest"
+       ],
+       "2|p|sub:II": [
+        "ihr überhörtet"
+       ],
+       "3|s|pret": [
+        "er überhörte"
+       ],
+       "3|p|pret": [
+        "sie überhörten"
+       ],
+       "3|s|sub:II": [
+        "er überhörte"
+       ],
+       "3|p|sub:II": [
+        "sie überhörten"
+       ],
+       "s|imp": [
+        "überhör (du)",
+        "überhöre (du)"
+       ],
+       "p|imp": [
+        "überhört (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "überhören (weak, third-person singular present hört über, past tense hörte über, past participle übergehört, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(colloquial, rare) to listen to something (especially music) excessively",
+      "(otolaryngology) to apperceive, through osteophony, auditory signals, with the wrong ear, as assessed by the Weber test."
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(colloquial, rare) to listen to something (especially music) excessively",
+       []
+      ],
+      [
+       "(otolaryngology) to apperceive, through osteophony, auditory signals, with the wrong ear, as assessed by the Weber test.",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "hört über"
+      ],
+      "past tense": [
+       "hörte über"
+      ],
+      "past participle": [
+       "übergehört"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of überhören (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "überhören"
+       ],
+       "pres|part": [
+        "überhörend"
+       ],
+       "past|part": [
+        "übergehört"
+       ],
+       "zu": [
+        "überzuhören"
+       ],
+       "1|s|pres": [
+        "ich höre über"
+       ],
+       "1|p|pres": [
+        "wir hören über"
+       ],
+       "1|s|sub:I": [
+        "ich höre über"
+       ],
+       "1|p|sub:I": [
+        "wir hören über"
+       ],
+       "2|s|pres": [
+        "du hörst über"
+       ],
+       "2|p|pres": [
+        "ihr hört über"
+       ],
+       "2|s|sub:I": [
+        "du hörest über"
+       ],
+       "2|p|sub:I": [
+        "ihr höret über"
+       ],
+       "3|s|pres": [
+        "er hört über"
+       ],
+       "3|p|pres": [
+        "sie hören über"
+       ],
+       "3|s|sub:I": [
+        "er höre über"
+       ],
+       "3|p|sub:I": [
+        "sie hören über"
+       ],
+       "1|s|pret": [
+        "ich hörte über"
+       ],
+       "1|p|pret": [
+        "wir hörten über"
+       ],
+       "1|s|sub:II": [
+        "ich hörte über"
+       ],
+       "1|p|sub:II": [
+        "wir hörten über"
+       ],
+       "2|s|pret": [
+        "du hörtest über"
+       ],
+       "2|p|pret": [
+        "ihr hörtet über"
+       ],
+       "2|s|sub:II": [
+        "du hörtest über"
+       ],
+       "2|p|sub:II": [
+        "ihr hörtet über"
+       ],
+       "3|s|pret": [
+        "er hörte über"
+       ],
+       "3|p|pret": [
+        "sie hörten über"
+       ],
+       "3|s|sub:II": [
+        "er hörte über"
+       ],
+       "3|p|sub:II": [
+        "sie hörten über"
+       ],
+       "s|imp": [
+        "hör über (du)",
+        "höre über (du)"
+       ],
+       "p|imp": [
+        "hört über (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich überhöre"
+       ],
+       "1|p|dep|pres": [
+        "dass wir überhören"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich überhöre"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir überhören"
+       ],
+       "2|s|dep|pres": [
+        "dass du überhörst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr überhört"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du überhörest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr überhöret"
+       ],
+       "3|s|dep|pres": [
+        "dass er überhört"
+       ],
+       "3|p|dep|pres": [
+        "dass sie überhören"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er überhöre"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie überhören"
+       ],
+       "1|s|dep|pret": [
+        "dass ich überhörte"
+       ],
+       "1|p|dep|pret": [
+        "dass wir überhörten"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich überhörte"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir überhörten"
+       ],
+       "2|s|dep|pret": [
+        "dass du überhörtest"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr überhörtet"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du überhörtest"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr überhörtet"
+       ],
+       "3|s|dep|pret": [
+        "dass er überhörte"
+       ],
+       "3|p|dep|pret": [
+        "dass sie überhörten"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er überhörte"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie überhörten"
+       ]
+      }
+     }
+    }
+   ]
+  },
   "übermorgen": {
    "url": "https://en.wiktionary.org/wiki/übermorgen",
    "fonte": "Wiktionary (en): übermorgen",
@@ -155980,6 +158377,179 @@
        ],
        "2|p|sub:II": [
         0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "übersehen": {
+   "url": "https://en.wiktionary.org/wiki/übersehen",
+   "fonte": "Wiktionary (en): übersehen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˌybəʁˈzeːən/",
+      "[ˌʔybɐˈzeːn]"
+     ],
+     "trecho": "IPA(key): /ˌybəʁˈzeːən/, [ˌʔybɐˈzeːn]"
+    }
+   ],
+   "etimologia": [
+    "über- +‎ sehen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "übersehen (class 5 strong, third-person singular present übersieht, past tense übersah, past participle übersehen, past subjunctive übersähe, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to overlook, disregard, ignore"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to overlook, disregard, ignore",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "übersieht"
+      ],
+      "past tense": [
+       "übersah"
+      ],
+      "past participle": [
+       "übersehen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 5 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of übersehen (class 5 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "übersehen"
+       ],
+       "pres|part": [
+        "übersehend"
+       ],
+       "past|part": [
+        "übersehen"
+       ],
+       "1|s|pres": [
+        "ich übersehe"
+       ],
+       "1|p|pres": [
+        "wir übersehen"
+       ],
+       "1|s|sub:I": [
+        "ich übersehe"
+       ],
+       "1|p|sub:I": [
+        "wir übersehen"
+       ],
+       "2|s|pres": [
+        "du übersiehst"
+       ],
+       "2|p|pres": [
+        "ihr überseht"
+       ],
+       "2|s|sub:I": [
+        "du übersehest"
+       ],
+       "2|p|sub:I": [
+        "ihr übersehet"
+       ],
+       "3|s|pres": [
+        "er übersieht"
+       ],
+       "3|p|pres": [
+        "sie übersehen"
+       ],
+       "3|s|sub:I": [
+        "er übersehe"
+       ],
+       "3|p|sub:I": [
+        "sie übersehen"
+       ],
+       "1|s|pret": [
+        "ich übersah"
+       ],
+       "1|p|pret": [
+        "wir übersahen"
+       ],
+       "1|s|sub:II": [
+        "ich übersähe"
+       ],
+       "1|p|sub:II": [
+        "wir übersähen"
+       ],
+       "2|s|pret": [
+        "du übersahst"
+       ],
+       "2|p|pret": [
+        "ihr übersaht"
+       ],
+       "2|s|sub:II": [
+        "du übersähest",
+        "du übersähst"
+       ],
+       "2|p|sub:II": [
+        "ihr übersähet",
+        "ihr übersäht"
+       ],
+       "3|s|pret": [
+        "er übersah"
+       ],
+       "3|p|pret": [
+        "sie übersahen"
+       ],
+       "3|s|sub:II": [
+        "er übersähe"
+       ],
+       "3|p|sub:II": [
+        "sie übersähen"
+       ],
+       "s|imp": [
+        "übersieh (du)",
+        "übersiehe (du)"
+       ],
+       "p|imp": [
+        "überseht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
        ],
        "3|s|sub:II": [
         0
