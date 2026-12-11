@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-10",
+ "gerado": "2026-12-11",
  "licenca": "Wikipedia e Wiktionary em inglês: CC BY-SA 4.0 e GFDL (lida nas páginas)",
  "alfabeto": [
   {
@@ -11698,6 +11698,71 @@
     }
    ]
   },
+  "Aussage": {
+   "url": "https://en.wiktionary.org/wiki/Aussage",
+   "fonte": "Wiktionary (en): Aussage",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈaʊ̯sˌzaːɡə/",
+      "[ˈʔaʊ̯sˌzaːɡə]",
+      "[ˈʔaʊ̯sˌsaː-]",
+      "[ˈʔaʊ̯ˌsaː-]"
+     ],
+     "trecho": "IPA(key): /ˈaʊ̯sˌzaːɡə/, [ˈʔaʊ̯sˌzaːɡə], [ˈʔaʊ̯sˌsaː-], [ˈʔaʊ̯ˌsaː-]"
+    }
+   ],
+   "etimologia": [
+    "verbal noun of aussagen (“to state”)"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Aussage f (genitive Aussage, plural Aussagen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Aussage"
+     ],
+     "plural": [
+      "Aussagen"
+     ],
+     "defs": [
+      "(logic) proposition",
+      "statement, claim"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Aussage",
+       "pl": "Aussagen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Aussage",
+       "pl": "Aussagen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Aussage",
+       "pl": "Aussagen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Aussage",
+       "pl": "Aussagen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Auto": {
    "url": "https://en.wiktionary.org/wiki/Auto",
    "fonte": "Wiktionary (en): Auto",
@@ -13299,6 +13364,74 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Beziehung": {
+   "url": "https://en.wiktionary.org/wiki/Beziehung",
+   "fonte": "Wiktionary (en): Beziehung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈtsiːʊŋ/"
+     ],
+     "trecho": "IPA(key): /bəˈtsiːʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "From beziehen +‎ -ung."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Beziehung f (genitive Beziehung, plural Beziehungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Beziehung"
+     ],
+     "plural": [
+      "Beziehungen"
+     ],
+     "defs": [
+      "relation, relationship, connection [with zu (+ dative) ‘with something’]",
+      "interpersonal relationship, terms, relations",
+      "romantic relationship"
+     ],
+     "exemplos": [
+      [
+       "eine gute Beziehung haben (mit)",
+       "to be on good terms (with)"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Beziehung",
+       "pl": "Beziehungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Beziehung",
+       "pl": "Beziehungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Beziehung",
+       "pl": "Beziehungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Beziehung",
+       "pl": "Beziehungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -18890,6 +19023,60 @@
     }
    ]
   },
+  "Elektrodynamik": {
+   "url": "https://en.wiktionary.org/wiki/Elektrodynamik",
+   "fonte": "Wiktionary (en): Elektrodynamik",
+   "pronuncia": [],
+   "etimologia": [
+    "From elektro- +‎ Dynamik."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Elektrodynamik f (genitive Elektrodynamik, plural Elektrodynamiken)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Elektrodynamik"
+     ],
+     "plural": [
+      "Elektrodynamiken"
+     ],
+     "defs": [
+      "(physics) electrodynamics"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Elektrodynamik",
+       "pl": "Elektrodynamiken",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Elektrodynamik",
+       "pl": "Elektrodynamiken",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Elektrodynamik",
+       "pl": "Elektrodynamiken",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Elektrodynamik",
+       "pl": "Elektrodynamiken",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Elektron": {
    "url": "https://en.wiktionary.org/wiki/Elektron",
    "fonte": "Wiktionary (en): Elektron",
@@ -19437,6 +19624,77 @@
       "the planet Earth"
      ],
      "exemplos": []
+    }
+   ]
+  },
+  "Ereignis": {
+   "url": "https://en.wiktionary.org/wiki/Ereignis",
+   "fonte": "Wiktionary (en): Ereignis",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɛʁˈaɪ̯ɡnɪs/",
+      "[ʔɛɐ̯ˈʔaɪ̯.ɡnɪs]",
+      "[-ˈʔaɪ̯k.nɪs]",
+      "[-ˈʔaɪ̯ç.nɪs]"
+     ],
+     "trecho": "IPA(key): /ɛʁˈaɪ̯ɡnɪs/, [ʔɛɐ̯ˈʔaɪ̯.ɡnɪs], [-ˈʔaɪ̯k.nɪs], (northern) [-ˈʔaɪ̯ç.nɪs]"
+    }
+   ],
+   "etimologia": [
+    "ereignen +‎ -nis"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Ereignis n (strong, genitive Ereignisses, plural Ereignisse)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Ereignisses"
+     ],
+     "plural": [
+      "Ereignisse"
+     ],
+     "defs": [
+      "event (occurrence of social or personal importance)"
+     ],
+     "exemplos": [
+      [
+       "Auf der Con stand ein wichtiges Ereignis bevor.",
+       "An important event was about to happen at the convention."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Ereignis",
+       "pl": "Ereignisse",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ereignisses",
+       "pl": "Ereignisse",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ereignis, Ereignisse1",
+       "pl": "Ereignissen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ereignis",
+       "pl": "Ereignisse",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -31601,6 +31859,119 @@
     }
    ]
   },
+  "Koordinate": {
+   "url": "https://en.wiktionary.org/wiki/Koordinate",
+   "fonte": "Wiktionary (en): Koordinate",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Koordinate f (genitive Koordinate, plural Koordinaten)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Koordinate"
+     ],
+     "plural": [
+      "Koordinaten"
+     ],
+     "defs": [
+      "coordinate"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Koordinate",
+       "pl": "Koordinaten",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Koordinate",
+       "pl": "Koordinaten",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Koordinate",
+       "pl": "Koordinaten",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Koordinate",
+       "pl": "Koordinaten",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Koordinatensystem": {
+   "url": "https://en.wiktionary.org/wiki/Koordinatensystem",
+   "fonte": "Wiktionary (en): Koordinatensystem",
+   "pronuncia": [
+    {
+     "valores": [
+      "[koʔɔʁdiˈnaːtn̩zʏsˌteːm]"
+     ],
+     "trecho": "IPA(key): [koʔɔʁdiˈnaːtn̩zʏsˌteːm]"
+    }
+   ],
+   "etimologia": [
+    "From Koordinate +‎ -n- +‎ System."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Koordinatensystem n (strong, genitive Koordinatensystems, plural Koordinatensysteme)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Koordinatensystems"
+     ],
+     "plural": [
+      "Koordinatensysteme"
+     ],
+     "defs": [
+      "coordinate system"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Koordinatensystem",
+       "pl": "Koordinatensysteme",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Koordinatensystems",
+       "pl": "Koordinatensysteme",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Koordinatensystem",
+       "pl": "Koordinatensystemen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Koordinatensystem",
+       "pl": "Koordinatensysteme",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Kopf": {
    "url": "https://en.wiktionary.org/wiki/Kopf",
    "fonte": "Wiktionary (en): Kopf",
@@ -34256,6 +34627,120 @@
        "sg": "Leistung",
        "pl": "Leistungen",
        "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
+  "Leiter": {
+   "url": "https://en.wiktionary.org/wiki/Leiter",
+   "fonte": "Wiktionary (en): Leiter",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈlaɪ̯tər/",
+      "[ˈlaɪ̯.tɐ]"
+     ],
+     "trecho": "IPA(key): /ˈlaɪ̯tər/, [ˈlaɪ̯.tɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German leiter(e), from Old High German (h)leitara, from Proto-Germanic *hlaidrijō.",
+    "From Middle High German leitære, from Old High German leitāri. Equivalent to leiten (“to lead”) +‎ -er."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Leiter f (genitive Leiter, plural Leitern, diminutive Leiterchen n or Leiterlein n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Leiter"
+     ],
+     "plural": [
+      "Leitern"
+     ],
+     "defs": [
+      "ladder"
+     ],
+     "exemplos": [
+      [
+       "Er ist von der Leiter gefallen.",
+       "He fell off the ladder."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Leiter",
+       "pl": "Leitern",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Leiter",
+       "pl": "Leitern",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Leiter",
+       "pl": "Leitern",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Leiter",
+       "pl": "Leitern",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Leiter m (strong, genitive Leiters, plural Leiter, feminine Leiterin)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Leiters"
+     ],
+     "plural": [
+      "Leiter"
+     ],
+     "defs": [
+      "agent noun of leiten",
+      "leader, director, manager, head, chief (male or of unspecified sex)",
+      "(physics, electricity, electronics) conductor, lead, wire, line"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Leiter",
+       "pl": "Leiter",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Leiters",
+       "pl": "Leiter",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Leiter",
+       "pl": "Leitern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Leiter",
+       "pl": "Leiter",
+       "art_sg": "den",
        "art_pl": "die"
       }
      },
@@ -41086,6 +41571,234 @@
     }
    ]
   },
+  "Ort": {
+   "url": "https://en.wiktionary.org/wiki/Ort",
+   "fonte": "Wiktionary (en): Ort",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɔʁt/",
+      "[ʔɔʁt]",
+      "[ʔɔɐ̯t]",
+      "[ʔɔːt]"
+     ],
+     "trecho": "IPA(key): /ɔʁt/, [ʔɔʁt], [ʔɔɐ̯t], [ʔɔːt]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ort (“point (of a tool or weapon), corner, end point, boundary, border, site, place”), from Old High German ort (“point, tip, corner”) (8th century), from Proto-West Germanic *oʀd, from Proto-Germanic *uzdaz (“point”).",
+    "Borrowed from Middle Low German ort (“leftover, remainder, small part, fragment”), from Middle Low German orte (“refuse to eat”), ultimately corresponding to Proto-West Germanic *uʀ- + *etan."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Ort m (strong, genitive Ortes or Orts, plural Orte or (jargon) Örter, diminutive Örtchen n)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Ortes",
+      "Orts"
+     ],
+     "plural": [
+      "Orte"
+     ],
+     "defs": [
+      "place, location, point, position",
+      "place of abode, settled dwelling, village, town",
+      "(metonymic) the collective of inhabitants of such a settlement",
+      "(geometry) locus, point (plural Örter)",
+      "(Switzerland, dated) canton (plural Orte; also neuter)"
+     ],
+     "exemplos": [
+      [
+       "vor Ort",
+       "on site"
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Ort",
+       "pl": "Orte, Örter2",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ortes, Orts",
+       "pl": "Orte, Örter2",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ort, Orte1",
+       "pl": "Orten, Örtern2",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ort",
+       "pl": "Orte, Örter2",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes.",
+      "2": "Jargon."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Ort n (strong, genitive Ortes or Orts, plural Örter)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Ortes",
+      "Orts"
+     ],
+     "plural": [
+      "Örter"
+     ],
+     "defs": [
+      "(obsolete) end, limit",
+      "(mining) end of a shaft or adit"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Ort",
+       "pl": "Örter",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ortes, Orts",
+       "pl": "Örter",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ort, Orte1",
+       "pl": "Örtern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ort",
+       "pl": "Örter",
+       "art_sg": "das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Ort m or n (strong, genitive Ortes or Orts, plural Orte)",
+     "generos": [
+      "masculine gender",
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Ortes",
+      "Orts"
+     ],
+     "plural": [
+      "Orte"
+     ],
+     "defs": [
+      "(dated or dialectal) awl",
+      "(obsolete) point (of a weapon), tip"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Ort",
+       "pl": "Orte",
+       "art_sg": "der, das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ortes, Orts",
+       "pl": "Orte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ort, Orte1",
+       "pl": "Orten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ort",
+       "pl": "Orte",
+       "art_sg": "den, das",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    },
+    {
+     "classe": "Noun",
+     "cabeca": "Ort m or n (strong, genitive Ortes or Orts, plural Ort or Orte, diminutive Örtchen n)",
+     "generos": [
+      "masculine gender",
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Ortes",
+      "Orts"
+     ],
+     "plural": [
+      "Ort",
+      "Orte"
+     ],
+     "defs": [
+      "(obsolete or historical) quarter of various units of measure:",
+      "(numismatics) of a Reichstaler (coin)",
+      "of a Quent (unit of mass)",
+      "of a Kanne, Pfanne, Maß (unit of volume)",
+      "^ Niels Nikolaus Falck: Archiv für Geschichte, Statistik, Kunde der Verwaltung und Landesrechte der Herzogthümer Schleswig, Holstein und Lauenburg, Kiel 1842, vol. 2, p. 700. Duden - Das Wörterbuch der sprachlichen Zweifelsfälle: Richtiges und gutes Deutsch, Mannheim 2016, entry \"Ort\"."
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Ort",
+       "pl": "Orte",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Ortes, Orts",
+       "pl": "Orte",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Ort, Orte1",
+       "pl": "Orten",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Ort",
+       "pl": "Orte",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
   "Palast": {
    "url": "https://en.wiktionary.org/wiki/Palast",
    "fonte": "Wiktionary (en): Palast",
@@ -42627,6 +43340,70 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Prozess": {
+   "url": "https://en.wiktionary.org/wiki/Prozess",
+   "fonte": "Wiktionary (en): Prozess",
+   "pronuncia": [
+    {
+     "valores": [
+      "/pʁoˈt͡sɛs/"
+     ],
+     "trecho": "IPA(key): /pʁoˈt͡sɛs/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German process, borrowed from Latin prōcessus."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Prozess m (strong, genitive Prozesses, plural Prozesse)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Prozesses"
+     ],
+     "plural": [
+      "Prozesse"
+     ],
+     "defs": [
+      "lawsuit",
+      "process, procedure (but less widely used than in English, chiefly for processes with rules and several steps)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Prozess",
+       "pl": "Prozesse",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Prozesses",
+       "pl": "Prozesse",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Prozess, Prozesse1",
+       "pl": "Prozessen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Prozess",
+       "pl": "Prozesse",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
     }
    ]
   },
@@ -44649,6 +45426,92 @@
       }
      },
      "decl_notas": {}
+    }
+   ]
+  },
+  "Rolle": {
+   "url": "https://en.wiktionary.org/wiki/Rolle",
+   "fonte": "Wiktionary (en): Rolle",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁɔlə/"
+     ],
+     "trecho": "IPA(key): /ˈʁɔlə/"
+    }
+   ],
+   "etimologia": [
+    "15th century, from Old French rolle, probably through Middle Dutch rolle (as also the verb rollen). Further from Latin rotula, rotulus. The sense “role” from the modern French descendant rôle."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Rolle f (genitive Rolle, plural Rollen, diminutive Röllchen n)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Rolle"
+     ],
+     "plural": [
+      "Rollen"
+     ],
+     "defs": [
+      "roll, reel, spool",
+      "roll, tube",
+      "a relatively small wheel on which something is rolled (as on a wheelie bin)",
+      "(drama, cinematography) role, part",
+      "roller, castor, pulley",
+      "(sports) roll",
+      "(laundry) mangle, wringer",
+      "(cooking) rolling pin",
+      "(sociology) role"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Rolle",
+       "pl": "Rollen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Rolle",
+       "pl": "Rollen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Rolle",
+       "pl": "Rollen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Rolle",
+       "pl": "Rollen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Rolle m or f (proper noun, surname, masculine genitive Rolles or (with an article) Rolle, feminine genitive Rolle, plural Rolles or Rolle)",
+     "generos": [
+      "masculine gender",
+      "feminine gender"
+     ],
+     "genitivo": [],
+     "plural": [
+      "Rolles",
+      "Rolle"
+     ],
+     "defs": [
+      "a surname"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -53799,6 +54662,72 @@
     }
    ]
   },
+  "Umgebung": {
+   "url": "https://en.wiktionary.org/wiki/Umgebung",
+   "fonte": "Wiktionary (en): Umgebung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʊmˈɡeːbʊŋ/"
+     ],
+     "trecho": "IPA(key): /ʊmˈɡeːbʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "From umgeben +‎ -ung. Cognate with Dutch omgeving."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Umgebung f (genitive Umgebung, plural Umgebungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Umgebung"
+     ],
+     "plural": [
+      "Umgebungen"
+     ],
+     "defs": [
+      "environment (area around something), vicinity, surroundings"
+     ],
+     "exemplos": [
+      [
+       "In der Wildnis müssen Sie auf Ihre Umgebung achten.",
+       "In the wild, you need to be aware of your surroundings."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Umgebung",
+       "pl": "Umgebungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Umgebung",
+       "pl": "Umgebungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Umgebung",
+       "pl": "Umgebungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Umgebung",
+       "pl": "Umgebungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    }
+   ]
+  },
   "Unfall": {
    "url": "https://en.wiktionary.org/wiki/Unfall",
    "fonte": "Wiktionary (en): Unfall",
@@ -54187,6 +55116,82 @@
        "sg": "Unterschied",
        "pl": "Unterschiede",
        "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {
+      "1": "Now rare, see notes."
+     }
+    }
+   ]
+  },
+  "Urteil": {
+   "url": "https://en.wiktionary.org/wiki/Urteil",
+   "fonte": "Wiktionary (en): Urteil",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʊʁtaɪ̯l/",
+      "[ˈʊʁtaɪ̯l]",
+      "[ˈʊɐ̯taɪ̯l]"
+     ],
+     "trecho": "IPA(key): /ˈʊʁtaɪ̯l/, [ˈʊʁtaɪ̯l], [ˈʊɐ̯taɪ̯l]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German urteil, from Old High German urteil, urteili, from Proto-Germanic *uzdailiją (“judicial decision; verdict; judgement”). Cognate with Dutch oordeel and English ordeal."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Urteil n (strong, genitive Urteiles or Urteils, plural Urteile, diminutive Urteilchen n)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [
+      "Urteiles",
+      "Urteils"
+     ],
+     "plural": [
+      "Urteile"
+     ],
+     "defs": [
+      "(law) judgment (the preferred spelling in a legal context), verdict, sentence (court decision)",
+      "judgement, opinion, usually one given after detailed consideration"
+     ],
+     "exemplos": [
+      [
+       "Die Staatsanwaltschaft will das Urteil des Gerichts anfechten.",
+       "The prosecutors are going to appeal against the judgment of the court."
+      ],
+      [
+       "Nach dem Urteil des Experten war das Gemälde eine Fälschung.",
+       "The painting was a forgery according to the expert’s judgement."
+      ]
+     ],
+     "decl": {
+      "nominative": {
+       "sg": "Urteil",
+       "pl": "Urteile",
+       "art_sg": "das",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Urteiles, Urteils",
+       "pl": "Urteile",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Urteil, Urteile1",
+       "pl": "Urteilen",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Urteil",
+       "pl": "Urteile",
+       "art_sg": "das",
        "art_pl": "die"
       }
      },
@@ -56455,6 +57460,67 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Wechselwirkung": {
+   "url": "https://en.wiktionary.org/wiki/Wechselwirkung",
+   "fonte": "Wiktionary (en): Wechselwirkung",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈvɛksl̩ˌvɪʁkʊŋ/"
+     ],
+     "trecho": "IPA(key): /ˈvɛksl̩ˌvɪʁkʊŋ/"
+    }
+   ],
+   "etimologia": [
+    "Wechsel +‎ Wirkung"
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Wechselwirkung f (genitive Wechselwirkung, plural Wechselwirkungen)",
+     "generos": [
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Wechselwirkung"
+     ],
+     "plural": [
+      "Wechselwirkungen"
+     ],
+     "defs": [
+      "interaction"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Wechselwirkung",
+       "pl": "Wechselwirkungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Wechselwirkung",
+       "pl": "Wechselwirkungen",
+       "art_sg": "der",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Wechselwirkung",
+       "pl": "Wechselwirkungen",
+       "art_sg": "der",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Wechselwirkung",
+       "pl": "Wechselwirkungen",
+       "art_sg": "die",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
     }
    ]
   },
@@ -59039,6 +60105,89 @@
      "decl_notas": {
       "1": "Now rare, see notes."
      }
+    }
+   ]
+  },
+  "Zeiger": {
+   "url": "https://en.wiktionary.org/wiki/Zeiger",
+   "fonte": "Wiktionary (en): Zeiger",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈtsaɪ̯ɡəʁ/",
+      "[ˈt͡saɪ̯.ɡɐ]"
+     ],
+     "trecho": "IPA(key): /ˈtsaɪ̯ɡəʁ/, [ˈt͡saɪ̯.ɡɐ]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German zeiger, from Old High German zeigāri. By surface analysis, zeigen (“to show, point”) +‎ -er. In the computing sense, a semantic loan from English pointer."
+   ],
+   "entradas": [
+    {
+     "classe": "Noun",
+     "cabeca": "Zeiger m (strong, genitive Zeigers, plural Zeiger)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [
+      "Zeigers"
+     ],
+     "plural": [
+      "Zeiger"
+     ],
+     "defs": [
+      "hand (of a clock or watch)",
+      "pointer (similar device on other objects, typically in the form of a needle or arrow)",
+      "(programming) pointer (variable holding the address of a memory location)"
+     ],
+     "exemplos": [],
+     "decl": {
+      "nominative": {
+       "sg": "Zeiger",
+       "pl": "Zeiger",
+       "art_sg": "der",
+       "art_pl": "die"
+      },
+      "genitive": {
+       "sg": "Zeigers",
+       "pl": "Zeiger",
+       "art_sg": "des",
+       "art_pl": "der"
+      },
+      "dative": {
+       "sg": "Zeiger",
+       "pl": "Zeigern",
+       "art_sg": "dem",
+       "art_pl": "den"
+      },
+      "accusative": {
+       "sg": "Zeiger",
+       "pl": "Zeiger",
+       "art_sg": "den",
+       "art_pl": "die"
+      }
+     },
+     "decl_notas": {}
+    },
+    {
+     "classe": "Proper noun",
+     "cabeca": "Zeiger m or f (proper noun, strong, genitive Zeigers or (with an article) Zeiger, plural Zeigers or Zeiger)",
+     "generos": [
+      "masculine gender",
+      "feminine gender"
+     ],
+     "genitivo": [
+      "Zeigers"
+     ],
+     "plural": [
+      "Zeigers",
+      "Zeiger"
+     ],
+     "defs": [
+      "a surname"
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -62949,6 +64098,100 @@
       "comparative": [],
       "superlative": []
      }
+    }
+   ]
+  },
+  "anderer": {
+   "url": "https://en.wiktionary.org/wiki/anderer",
+   "fonte": "Wiktionary (en): anderer",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈandərər/",
+      "[ˈänd(ə)ʁɐ]",
+      "[ˈand(ə)ʁɐ]",
+      "[ˈänd(ə)ra]"
+     ],
+     "trecho": "(most of Germany, some of Austria) IPA(key): /ˈandərər/, [ˈänd(ə)ʁɐ], [ˈand(ə)ʁɐ], [ˈänd(ə)ra]"
+    },
+    {
+     "valores": [
+      "/ˈandərər/",
+      "[ˈänd(ə)rər]",
+      "[ˈänd(ɛ)rɛr]",
+      "[ˈɑnd(ə)rər]"
+     ],
+     "trecho": "(Switzerland, some of Austria and southern Germany) IPA(key): /ˈandərər/, [ˈänd(ə)rər], [ˈänd(ɛ)rɛr], [ˈɑnd(ə)rər]"
+    }
+   ],
+   "etimologia": [
+    "Inherited from Middle High German ander, from Old High German andar, from Proto-West Germanic *anþar."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "anderer m (feminine andere, neuter anderes)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "other, different",
+      "(archaic) second"
+     ],
+     "exemplos": [
+      [
+       "ein and(e)rer Mann",
+       "another man"
+      ],
+      [
+       "das Geld and(e)rer Leute",
+       "other people's money"
+      ],
+      [
+       "mit jemand ander(e)m sprechen",
+       "to talk with someone else"
+      ],
+      [
+       "etwas völlig anderes",
+       "something completely different"
+      ],
+      [
+       "eine vollkommen andere Person",
+       "a completely different person"
+      ]
+     ],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     }
+    },
+    {
+     "classe": "Pronoun",
+     "cabeca": "anderer m (feminine andere, neuter anderes)",
+     "generos": [
+      "masculine gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "another (one), others"
+     ],
+     "exemplos": [
+      [
+       "Andere (Leute) wussten es früher",
+       "Others know it before"
+      ],
+      [
+       "Wir wollen das andere (Brot)",
+       "We want the other one"
+      ],
+      [
+       "Wir wollen ein anderes (Brot).",
+       "We want another one"
+      ]
+     ]
     }
    ]
   },
@@ -72402,6 +73645,208 @@
     }
    ]
   },
+  "befinden": {
+   "url": "https://en.wiktionary.org/wiki/befinden",
+   "fonte": "Wiktionary (en): befinden",
+   "pronuncia": [
+    {
+     "valores": [
+      "/bəˈfɪndn̩/",
+      "/bəˈfɪndən/"
+     ],
+     "trecho": "IPA(key): /bəˈfɪndn̩/, /bəˈfɪndən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German bevinden, from Old High German bifindan, from Proto-West Germanic *bifinþan. Equivalent to be- +‎ finden."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "befinden (class 3 strong, third-person singular present befindet, past tense befand, past participle befunden, past subjunctive befände, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(reflexive) to occupy a place; to be located; to be situated",
+      "(transitive, formal) to find, to consider, to deem [with es and dass (+ clause) ‘a proposition to be true’ , or else accusative ‘something/someone’ and für (+ adjectival) ‘to be a certain way’]"
+     ],
+     "exemplos": [
+      [
+       "Der Tresor befindet sich hinter dem Bild im Wohnzimmer.",
+       "The safe is situated behind the picture in the living room."
+      ],
+      [
+       "Ich befinde Sie eines Mordes für schuldig",
+       "I find you guilty of murder."
+      ],
+      [
+       "Er befand es für nötig, das früh am Morgen zu machen.",
+       "He felt it necessary to do it early in the morning."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(reflexive) to occupy a place; to be located; to be situated",
+       [
+        [
+         "Der Tresor befindet sich hinter dem Bild im Wohnzimmer.",
+         "The safe is situated behind the picture in the living room."
+        ]
+       ]
+      ],
+      [
+       "(transitive, formal) to find, to consider, to deem [with es and dass (+ clause) ‘a proposition to be true’ , or else accusative ‘something/someone’ and für (+ adjectival) ‘to be a certain way’]",
+       [
+        [
+         "Ich befinde Sie eines Mordes für schuldig",
+         "I find you guilty of murder."
+        ],
+        [
+         "Er befand es für nötig, das früh am Morgen zu machen.",
+         "He felt it necessary to do it early in the morning."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "befindet"
+      ],
+      "past tense": [
+       "befand"
+      ],
+      "past participle": [
+       "befunden"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 3 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of befinden (class 3 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "befinden"
+       ],
+       "pres|part": [
+        "befindend"
+       ],
+       "past|part": [
+        "befunden"
+       ],
+       "1|s|pres": [
+        "ich befinde"
+       ],
+       "1|p|pres": [
+        "wir befinden"
+       ],
+       "1|s|sub:I": [
+        "ich befinde"
+       ],
+       "1|p|sub:I": [
+        "wir befinden"
+       ],
+       "2|s|pres": [
+        "du befindest"
+       ],
+       "2|p|pres": [
+        "ihr befindet"
+       ],
+       "2|s|sub:I": [
+        "du befindest"
+       ],
+       "2|p|sub:I": [
+        "ihr befindet"
+       ],
+       "3|s|pres": [
+        "er befindet"
+       ],
+       "3|p|pres": [
+        "sie befinden"
+       ],
+       "3|s|sub:I": [
+        "er befinde"
+       ],
+       "3|p|sub:I": [
+        "sie befinden"
+       ],
+       "1|s|pret": [
+        "ich befand"
+       ],
+       "1|p|pret": [
+        "wir befanden"
+       ],
+       "1|s|sub:II": [
+        "ich befände"
+       ],
+       "1|p|sub:II": [
+        "wir befänden"
+       ],
+       "2|s|pret": [
+        "du befandest",
+        "du befandst"
+       ],
+       "2|p|pret": [
+        "ihr befandet"
+       ],
+       "2|s|sub:II": [
+        "du befändest"
+       ],
+       "2|p|sub:II": [
+        "ihr befändet"
+       ],
+       "3|s|pret": [
+        "er befand"
+       ],
+       "3|p|pret": [
+        "sie befanden"
+       ],
+       "3|s|sub:II": [
+        "er befände"
+       ],
+       "3|p|sub:II": [
+        "sie befänden"
+       ],
+       "s|imp": [
+        "befind (du)",
+        "befinde (du)"
+       ],
+       "p|imp": [
+        "befindet (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "beginnen": {
    "url": "https://en.wiktionary.org/wiki/beginnen",
    "fonte": "Wiktionary (en): beginnen",
@@ -73957,6 +75402,175 @@
        ],
        "p|imp": [
         "berichtet (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "berücksichtigen": {
+   "url": "https://en.wiktionary.org/wiki/berücksichtigen",
+   "fonte": "Wiktionary (en): berücksichtigen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[bəˈʁʏkzɪçtɪɡn̩]",
+      "[bəˈʁʏkzɪçtɪɡŋ̩]"
+     ],
+     "trecho": "IPA(key): [bəˈʁʏkzɪçtɪɡn̩], [bəˈʁʏkzɪçtɪɡŋ̩]"
+    }
+   ],
+   "etimologia": [
+    "Derived from Rücksicht."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "berücksichtigen (weak, third-person singular present berücksichtigt, past tense berücksichtigte, past participle berücksichtigt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to consider, regard, take into account or consideration"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "to consider, regard, take into account or consideration",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "berücksichtigt"
+      ],
+      "past tense": [
+       "berücksichtigte"
+      ],
+      "past participle": [
+       "berücksichtigt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of berücksichtigen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "berücksichtigen"
+       ],
+       "pres|part": [
+        "berücksichtigend"
+       ],
+       "past|part": [
+        "berücksichtigt"
+       ],
+       "1|s|pres": [
+        "ich berücksichtige"
+       ],
+       "1|p|pres": [
+        "wir berücksichtigen"
+       ],
+       "1|s|sub:I": [
+        "ich berücksichtige"
+       ],
+       "1|p|sub:I": [
+        "wir berücksichtigen"
+       ],
+       "2|s|pres": [
+        "du berücksichtigst"
+       ],
+       "2|p|pres": [
+        "ihr berücksichtigt"
+       ],
+       "2|s|sub:I": [
+        "du berücksichtigest"
+       ],
+       "2|p|sub:I": [
+        "ihr berücksichtiget"
+       ],
+       "3|s|pres": [
+        "er berücksichtigt"
+       ],
+       "3|p|pres": [
+        "sie berücksichtigen"
+       ],
+       "3|s|sub:I": [
+        "er berücksichtige"
+       ],
+       "3|p|sub:I": [
+        "sie berücksichtigen"
+       ],
+       "1|s|pret": [
+        "ich berücksichtigte"
+       ],
+       "1|p|pret": [
+        "wir berücksichtigten"
+       ],
+       "1|s|sub:II": [
+        "ich berücksichtigte"
+       ],
+       "1|p|sub:II": [
+        "wir berücksichtigten"
+       ],
+       "2|s|pret": [
+        "du berücksichtigtest"
+       ],
+       "2|p|pret": [
+        "ihr berücksichtigtet"
+       ],
+       "2|s|sub:II": [
+        "du berücksichtigtest"
+       ],
+       "2|p|sub:II": [
+        "ihr berücksichtigtet"
+       ],
+       "3|s|pret": [
+        "er berücksichtigte"
+       ],
+       "3|p|pret": [
+        "sie berücksichtigten"
+       ],
+       "3|s|sub:II": [
+        "er berücksichtigte"
+       ],
+       "3|p|sub:II": [
+        "sie berücksichtigten"
+       ],
+       "s|imp": [
+        "berücksichtig (du)",
+        "berücksichtige (du)"
+       ],
+       "p|imp": [
+        "berücksichtigt (ihr)"
        ]
       },
       "marcas": {
@@ -76857,6 +78471,193 @@
        ],
        "p|imp": [
         "betragt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "betreffen": {
+   "url": "https://en.wiktionary.org/wiki/betreffen",
+   "fonte": "Wiktionary (en): betreffen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[bəˈtʁɛfɱ̩]",
+      "[bəˈtʁɛfən]"
+     ],
+     "trecho": "IPA(key): [bəˈtʁɛfɱ̩], [bəˈtʁɛfən]"
+    }
+   ],
+   "etimologia": [
+    "From be- +‎ treffen."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "betreffen (class 4 strong, third-person singular present betrifft, past tense betraf, past participle betroffen, past subjunctive beträfe, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to concern, to have to do with or affect a business of",
+      "(dated) to encounter"
+     ],
+     "exemplos": [
+      [
+       "Was die Regierung betrifft, so leistet sie schlechte Arbeit.",
+       "As for the government, they are doing a poor job."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "to concern, to have to do with or affect a business of",
+       [
+        [
+         "Was die Regierung betrifft, so leistet sie schlechte Arbeit.",
+         "As for the government, they are doing a poor job."
+        ]
+       ]
+      ],
+      [
+       "(dated) to encounter",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "betrifft"
+      ],
+      "past tense": [
+       "betraf"
+      ],
+      "past participle": [
+       "betroffen"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "class 4 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of betreffen (class 4 strong, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "betreffen"
+       ],
+       "pres|part": [
+        "betreffend"
+       ],
+       "past|part": [
+        "betroffen"
+       ],
+       "1|s|pres": [
+        "ich betreffe"
+       ],
+       "1|p|pres": [
+        "wir betreffen"
+       ],
+       "1|s|sub:I": [
+        "ich betreffe"
+       ],
+       "1|p|sub:I": [
+        "wir betreffen"
+       ],
+       "2|s|pres": [
+        "du betriffst"
+       ],
+       "2|p|pres": [
+        "ihr betrefft"
+       ],
+       "2|s|sub:I": [
+        "du betreffest"
+       ],
+       "2|p|sub:I": [
+        "ihr betreffet"
+       ],
+       "3|s|pres": [
+        "er betrifft"
+       ],
+       "3|p|pres": [
+        "sie betreffen"
+       ],
+       "3|s|sub:I": [
+        "er betreffe"
+       ],
+       "3|p|sub:I": [
+        "sie betreffen"
+       ],
+       "1|s|pret": [
+        "ich betraf"
+       ],
+       "1|p|pret": [
+        "wir betrafen"
+       ],
+       "1|s|sub:II": [
+        "ich beträfe"
+       ],
+       "1|p|sub:II": [
+        "wir beträfen"
+       ],
+       "2|s|pret": [
+        "du betrafst"
+       ],
+       "2|p|pret": [
+        "ihr betraft"
+       ],
+       "2|s|sub:II": [
+        "du beträfest",
+        "du beträfst"
+       ],
+       "2|p|sub:II": [
+        "ihr beträfet",
+        "ihr beträft"
+       ],
+       "3|s|pret": [
+        "er betraf"
+       ],
+       "3|p|pret": [
+        "sie betrafen"
+       ],
+       "3|s|sub:II": [
+        "er beträfe"
+       ],
+       "3|p|sub:II": [
+        "sie beträfen"
+       ],
+       "s|imp": [
+        "betriff (du)"
+       ],
+       "p|imp": [
+        "betrefft (ihr)"
        ]
       },
       "marcas": {
@@ -82224,6 +84025,47 @@
        []
       ]
      ]
+    }
+   ]
+  },
+  "daß": {
+   "url": "https://en.wiktionary.org/wiki/daß",
+   "fonte": "Wiktionary (en): daß",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Conjunction",
+     "cabeca": "daß",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "Formerly standard spelling of dass which was deprecated in the spelling reform (Rechtschreibreform) of 1996."
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "Formerly standard spelling of dass which was deprecated in the spelling reform (Rechtschreibreform) of 1996.",
+       []
+      ]
+     ]
+    },
+    {
+     "classe": "Article",
+     "cabeca": "daß n (definite)",
+     "generos": [
+      "neuter gender"
+     ],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "obsolete spelling of das",
+      "^ Regeln und Wörterverzeichniß für die deutsche Rechtschreibung, zum Gebrauch in den württembergischen Schulanstalten amtlich festgestellt (Stuttgart, Verlag der J. B. Metzlerschen Buchhandlung, 1861), page 12f.",
+      "^ Regeln und Wörterverzeichnis für die deutsche Rechtschreibung zum Gebrauch in den sächsischen Schulen. Im Auftrage des Königl. Ministeriums des Kultus und öffentlichen Unterrichts herausgegeben. (Generalverordnung vom 9. Oktober 1880.) (Dresden, Verlag von Alwin Huhle (Carl Adlers Buchhandlung), 1880), page 8f.",
+      "^ Regeln und Wörterverzeichnis für die deutsche Rechtschreibung zum Gebrauch in den preußischen Schulen. Herausgegeben im Auftrage des Königlichen Ministeriums der geistlichen, Unterrichts- und Medizinal-Angelegenheiten (Zweiter Neudruck. Berlin, Weidmannsche Buchhandlung, 1883; Zweiter Neudruck. Neu durchgesehen. Berlin, Weidmannsche Buchhandlung, 1887), page 8f."
+     ],
+     "exemplos": []
     }
    ]
   },
@@ -87776,6 +89618,346 @@
     "trecho": "Cardinal: einundzwanzig Ordinal: einundzwanzigste Sequence adverb: einundzwanzigstens Ordinal abbreviation: 21. Adverbial: einundzwanzigmal Adverbial abbreviation: 21-mal Multiplier: einundzwanzigfach Multiplier abbreviation: 21-fach Fractional: Einundzwanzigstel Polygon: Einundzwanzigeck Polygon abbreviation: 21-Eck Polygonal adjective: einundzwanzigeckig Polygonal adjective abbreviation: 21-eckig"
    }
   },
+  "elektrisch": {
+   "url": "https://en.wiktionary.org/wiki/elektrisch",
+   "fonte": "Wiktionary (en): elektrisch",
+   "pronuncia": [],
+   "etimologia": [],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "elektrisch (strong nominative masculine singular elektrischer, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "electric"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist elektrisch",
+       "sie ist elektrisch",
+       "es ist elektrisch",
+       "sie sind elektrisch"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "elektrischer",
+        "elektrische",
+        "elektrisches",
+        "elektrische"
+       ],
+       "genitive": [
+        "elektrischen",
+        "elektrischer",
+        "elektrischen",
+        "elektrischer"
+       ],
+       "dative": [
+        "elektrischem",
+        "elektrischer",
+        "elektrischem",
+        "elektrischen"
+       ],
+       "accusative": [
+        "elektrischen",
+        "elektrische",
+        "elektrisches",
+        "elektrische"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der elektrische",
+        "die elektrische",
+        "das elektrische",
+        "die elektrischen"
+       ],
+       "genitive": [
+        "des elektrischen",
+        "der elektrischen",
+        "des elektrischen",
+        "der elektrischen"
+       ],
+       "dative": [
+        "dem elektrischen",
+        "der elektrischen",
+        "dem elektrischen",
+        "den elektrischen"
+       ],
+       "accusative": [
+        "den elektrischen",
+        "die elektrische",
+        "das elektrische",
+        "die elektrischen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein elektrischer",
+        "eine elektrische",
+        "ein elektrisches",
+        "(keine) elektrischen"
+       ],
+       "genitive": [
+        "eines elektrischen",
+        "einer elektrischen",
+        "eines elektrischen",
+        "(keiner) elektrischen"
+       ],
+       "dative": [
+        "einem elektrischen",
+        "einer elektrischen",
+        "einem elektrischen",
+        "(keinen) elektrischen"
+       ],
+       "accusative": [
+        "einen elektrischen",
+        "eine elektrische",
+        "ein elektrisches",
+        "(keine) elektrischen"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "elektrodynamisch": {
+   "url": "https://en.wiktionary.org/wiki/elektrodynamisch",
+   "fonte": "Wiktionary (en): elektrodynamisch",
+   "pronuncia": [],
+   "etimologia": [
+    "From elektro- +‎ dynamisch or Elektrodynamik +‎ -isch."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "elektrodynamisch (strong nominative masculine singular elektrodynamischer, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(physics) electrodynamic"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist elektrodynamisch",
+       "sie ist elektrodynamisch",
+       "es ist elektrodynamisch",
+       "sie sind elektrodynamisch"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "elektrodynamischer",
+        "elektrodynamische",
+        "elektrodynamisches",
+        "elektrodynamische"
+       ],
+       "genitive": [
+        "elektrodynamischen",
+        "elektrodynamischer",
+        "elektrodynamischen",
+        "elektrodynamischer"
+       ],
+       "dative": [
+        "elektrodynamischem",
+        "elektrodynamischer",
+        "elektrodynamischem",
+        "elektrodynamischen"
+       ],
+       "accusative": [
+        "elektrodynamischen",
+        "elektrodynamische",
+        "elektrodynamisches",
+        "elektrodynamische"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der elektrodynamische",
+        "die elektrodynamische",
+        "das elektrodynamische",
+        "die elektrodynamischen"
+       ],
+       "genitive": [
+        "des elektrodynamischen",
+        "der elektrodynamischen",
+        "des elektrodynamischen",
+        "der elektrodynamischen"
+       ],
+       "dative": [
+        "dem elektrodynamischen",
+        "der elektrodynamischen",
+        "dem elektrodynamischen",
+        "den elektrodynamischen"
+       ],
+       "accusative": [
+        "den elektrodynamischen",
+        "die elektrodynamische",
+        "das elektrodynamische",
+        "die elektrodynamischen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein elektrodynamischer",
+        "eine elektrodynamische",
+        "ein elektrodynamisches",
+        "(keine) elektrodynamischen"
+       ],
+       "genitive": [
+        "eines elektrodynamischen",
+        "einer elektrodynamischen",
+        "eines elektrodynamischen",
+        "(keiner) elektrodynamischen"
+       ],
+       "dative": [
+        "einem elektrodynamischen",
+        "einer elektrodynamischen",
+        "einem elektrodynamischen",
+        "(keinen) elektrodynamischen"
+       ],
+       "accusative": [
+        "einen elektrodynamischen",
+        "eine elektrodynamische",
+        "ein elektrodynamisches",
+        "(keine) elektrodynamischen"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "elektromagnetisch": {
+   "url": "https://en.wiktionary.org/wiki/elektromagnetisch",
+   "fonte": "Wiktionary (en): elektromagnetisch",
+   "pronuncia": [],
+   "etimologia": [
+    "From elektro- +‎ magnetisch or Elektromagnet +‎ -isch."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "elektromagnetisch (strong nominative masculine singular elektromagnetischer, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "electromagnetic"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist elektromagnetisch",
+       "sie ist elektromagnetisch",
+       "es ist elektromagnetisch",
+       "sie sind elektromagnetisch"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "elektromagnetischer",
+        "elektromagnetische",
+        "elektromagnetisches",
+        "elektromagnetische"
+       ],
+       "genitive": [
+        "elektromagnetischen",
+        "elektromagnetischer",
+        "elektromagnetischen",
+        "elektromagnetischer"
+       ],
+       "dative": [
+        "elektromagnetischem",
+        "elektromagnetischer",
+        "elektromagnetischem",
+        "elektromagnetischen"
+       ],
+       "accusative": [
+        "elektromagnetischen",
+        "elektromagnetische",
+        "elektromagnetisches",
+        "elektromagnetische"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der elektromagnetische",
+        "die elektromagnetische",
+        "das elektromagnetische",
+        "die elektromagnetischen"
+       ],
+       "genitive": [
+        "des elektromagnetischen",
+        "der elektromagnetischen",
+        "des elektromagnetischen",
+        "der elektromagnetischen"
+       ],
+       "dative": [
+        "dem elektromagnetischen",
+        "der elektromagnetischen",
+        "dem elektromagnetischen",
+        "den elektromagnetischen"
+       ],
+       "accusative": [
+        "den elektromagnetischen",
+        "die elektromagnetische",
+        "das elektromagnetische",
+        "die elektromagnetischen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein elektromagnetischer",
+        "eine elektromagnetische",
+        "ein elektromagnetisches",
+        "(keine) elektromagnetischen"
+       ],
+       "genitive": [
+        "eines elektromagnetischen",
+        "einer elektromagnetischen",
+        "eines elektromagnetischen",
+        "(keiner) elektromagnetischen"
+       ],
+       "dative": [
+        "einem elektromagnetischen",
+        "einer elektromagnetischen",
+        "einem elektromagnetischen",
+        "(keinen) elektromagnetischen"
+       ],
+       "accusative": [
+        "einen elektromagnetischen",
+        "eine elektromagnetische",
+        "ein elektromagnetisches",
+        "(keine) elektromagnetischen"
+       ]
+      }
+     }
+    }
+   ]
+  },
   "elf": {
    "url": "https://en.wiktionary.org/wiki/elf",
    "fonte": "Wiktionary (en): elf",
@@ -89210,6 +91392,202 @@
     }
    ]
   },
+  "entwickeln": {
+   "url": "https://en.wiktionary.org/wiki/entwickeln",
+   "fonte": "Wiktionary (en): entwickeln",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʔɛntˈvɪkl̩n/",
+      "/ʔɛntˈvɪkəln/"
+     ],
+     "trecho": "IPA(key): /ʔɛntˈvɪkl̩n/, /ʔɛntˈvɪkəln/"
+    }
+   ],
+   "etimologia": [
+    "From ent- (“un-”) +‎ wickeln (“to wrap”). Calque of French développer."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "entwickeln (weak, third-person singular present entwickelt, past tense entwickelte, past participle entwickelt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to develop, to gain (strength, a skill, a talent, an ability, etc.; slowly, often by natural growth or practice)",
+      "(transitive) to develop",
+      "(reflexive) to shape up"
+     ],
+     "exemplos": [
+      [
+       "Hast du endlich einen Sinn für Humor entwickelt?",
+       "Have you finally developed a sense of humor?"
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to develop, to gain (strength, a skill, a talent, an ability, etc.; slowly, often by natural growth or practice)",
+       [
+        [
+         "Hast du endlich einen Sinn für Humor entwickelt?",
+         "Have you finally developed a sense of humor?"
+        ]
+       ]
+      ],
+      [
+       "(transitive) to develop",
+       []
+      ],
+      [
+       "(reflexive) to shape up",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "entwickelt"
+      ],
+      "past tense": [
+       "entwickelte"
+      ],
+      "past participle": [
+       "entwickelt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of entwickeln (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "entwickeln"
+       ],
+       "pres|part": [
+        "entwickelnd"
+       ],
+       "past|part": [
+        "entwickelt"
+       ],
+       "1|s|pres": [
+        "ich entwickle",
+        "ich entwickele",
+        "ich entwickel"
+       ],
+       "1|p|pres": [
+        "wir entwickeln"
+       ],
+       "1|s|sub:I": [
+        "ich entwickele",
+        "ich entwickle"
+       ],
+       "1|p|sub:I": [
+        "wir entwickeln"
+       ],
+       "2|s|pres": [
+        "du entwickelst"
+       ],
+       "2|p|pres": [
+        "ihr entwickelt"
+       ],
+       "2|s|sub:I": [
+        "du entwickelest",
+        "du entwicklest"
+       ],
+       "2|p|sub:I": [
+        "ihr entwickelet",
+        "ihr entwicklet"
+       ],
+       "3|s|pres": [
+        "er entwickelt"
+       ],
+       "3|p|pres": [
+        "sie entwickeln"
+       ],
+       "3|s|sub:I": [
+        "er entwickele",
+        "er entwickle"
+       ],
+       "3|p|sub:I": [
+        "sie entwickeln"
+       ],
+       "1|s|pret": [
+        "ich entwickelte"
+       ],
+       "1|p|pret": [
+        "wir entwickelten"
+       ],
+       "1|s|sub:II": [
+        "ich entwickelte"
+       ],
+       "1|p|sub:II": [
+        "wir entwickelten"
+       ],
+       "2|s|pret": [
+        "du entwickeltest"
+       ],
+       "2|p|pret": [
+        "ihr entwickeltet"
+       ],
+       "2|s|sub:II": [
+        "du entwickeltest"
+       ],
+       "2|p|sub:II": [
+        "ihr entwickeltet"
+       ],
+       "3|s|pret": [
+        "er entwickelte"
+       ],
+       "3|p|pret": [
+        "sie entwickelten"
+       ],
+       "3|s|sub:II": [
+        "er entwickelte"
+       ],
+       "3|p|sub:II": [
+        "sie entwickelten"
+       ],
+       "s|imp": [
+        "entwickle (du)",
+        "entwickel (du)",
+        "entwickele (du)"
+       ],
+       "p|imp": [
+        "entwickelt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "er": {
    "url": "https://en.wiktionary.org/wiki/er",
    "fonte": "Wiktionary (en): er",
@@ -90640,6 +93018,212 @@
     },
     "trecho": "Cardinal: eins, (before a noun) ein Ordinal: erste Sequence adverb: erstens Ordinal abbreviation: 1. Adverbial: einmal Adverbial abbreviation: 1-mal Multiplier: einfach Multiplier abbreviation: 1-fach Fractional: Ganzes"
    }
+  },
+  "erzeugen": {
+   "url": "https://en.wiktionary.org/wiki/erzeugen",
+   "fonte": "Wiktionary (en): erzeugen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ʔɛɐ̯ˈtsɔʏ̯ɡŋ̩]",
+      "[ʔɛɐ̯ˈtsɔʏ̯ɡən]"
+     ],
+     "trecho": "IPA(key): [ʔɛɐ̯ˈtsɔʏ̯ɡŋ̩], [ʔɛɐ̯ˈtsɔʏ̯ɡən]"
+    }
+   ],
+   "etimologia": [
+    "er- +‎ zeugen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "erzeugen (weak, third-person singular present erzeugt, past tense erzeugte, past participle erzeugt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to produce [with accusative ‘something’ and aus (+ dative) ‘out of a source material’]",
+      "(transitive) to generate",
+      "to cause"
+     ],
+     "exemplos": [
+      [
+       "Die Endstücke werden aus Metall oder Plastik erzeugt können.",
+       "Endings can be made of plastic or metal"
+      ],
+      [
+       "Stimmung erzeugen.",
+       "to generate the (right) mood."
+      ],
+      [
+       "Elektrizität erzeugen.",
+       "to generate electricity."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "(transitive) to produce [with accusative ‘something’ and aus (+ dative) ‘out of a source material’]",
+       [
+        [
+         "Die Endstücke werden aus Metall oder Plastik erzeugt können.",
+         "Endings can be made of plastic or metal"
+        ]
+       ]
+      ],
+      [
+       "(transitive) to generate",
+       [
+        [
+         "Stimmung erzeugen.",
+         "to generate the (right) mood."
+        ],
+        [
+         "Elektrizität erzeugen.",
+         "to generate electricity."
+        ]
+       ]
+      ],
+      [
+       "to cause",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "erzeugt"
+      ],
+      "past tense": [
+       "erzeugte"
+      ],
+      "past participle": [
+       "erzeugt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of erzeugen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "erzeugen"
+       ],
+       "pres|part": [
+        "erzeugend"
+       ],
+       "past|part": [
+        "erzeugt"
+       ],
+       "1|s|pres": [
+        "ich erzeuge"
+       ],
+       "1|p|pres": [
+        "wir erzeugen"
+       ],
+       "1|s|sub:I": [
+        "ich erzeuge"
+       ],
+       "1|p|sub:I": [
+        "wir erzeugen"
+       ],
+       "2|s|pres": [
+        "du erzeugst"
+       ],
+       "2|p|pres": [
+        "ihr erzeugt"
+       ],
+       "2|s|sub:I": [
+        "du erzeugest"
+       ],
+       "2|p|sub:I": [
+        "ihr erzeuget"
+       ],
+       "3|s|pres": [
+        "er erzeugt"
+       ],
+       "3|p|pres": [
+        "sie erzeugen"
+       ],
+       "3|s|sub:I": [
+        "er erzeuge"
+       ],
+       "3|p|sub:I": [
+        "sie erzeugen"
+       ],
+       "1|s|pret": [
+        "ich erzeugte"
+       ],
+       "1|p|pret": [
+        "wir erzeugten"
+       ],
+       "1|s|sub:II": [
+        "ich erzeugte"
+       ],
+       "1|p|sub:II": [
+        "wir erzeugten"
+       ],
+       "2|s|pret": [
+        "du erzeugtest"
+       ],
+       "2|p|pret": [
+        "ihr erzeugtet"
+       ],
+       "2|s|sub:II": [
+        "du erzeugtest"
+       ],
+       "2|p|sub:II": [
+        "ihr erzeugtet"
+       ],
+       "3|s|pret": [
+        "er erzeugte"
+       ],
+       "3|p|pret": [
+        "sie erzeugten"
+       ],
+       "3|s|sub:II": [
+        "er erzeugte"
+       ],
+       "3|p|sub:II": [
+        "sie erzeugten"
+       ],
+       "s|imp": [
+        "erzeug (du)",
+        "erzeuge (du)"
+       ],
+       "p|imp": [
+        "erzeugt (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
   },
   "erzählen": {
    "url": "https://en.wiktionary.org/wiki/erzählen",
@@ -99213,6 +101797,149 @@
     }
    ]
   },
+  "gewiss": {
+   "url": "https://en.wiktionary.org/wiki/gewiss",
+   "fonte": "Wiktionary (en): gewiss",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ɡəˈvɪs/"
+     ],
+     "trecho": "IPA(key): /ɡəˈvɪs/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German gewis, from Old High German giwis, from Proto-Germanic *gawissaz (“known, certain, sure”). Cognate with Dutch wis,[1] English iwis."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "gewiss (strong nominative masculine singular gewisser, comparative gewisser, superlative am gewissesten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "certain"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [
+       "gewisser"
+      ],
+      "superlative": [
+       "am gewissesten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist gewiss",
+       "sie ist gewiss",
+       "es ist gewiss",
+       "sie sind gewiss"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "gewisser",
+        "gewisse",
+        "gewisses",
+        "gewisse"
+       ],
+       "genitive": [
+        "gewissen",
+        "gewisser",
+        "gewissen",
+        "gewisser"
+       ],
+       "dative": [
+        "gewissem",
+        "gewisser",
+        "gewissem",
+        "gewissen"
+       ],
+       "accusative": [
+        "gewissen",
+        "gewisse",
+        "gewisses",
+        "gewisse"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der gewisse",
+        "die gewisse",
+        "das gewisse",
+        "die gewissen"
+       ],
+       "genitive": [
+        "des gewissen",
+        "der gewissen",
+        "des gewissen",
+        "der gewissen"
+       ],
+       "dative": [
+        "dem gewissen",
+        "der gewissen",
+        "dem gewissen",
+        "den gewissen"
+       ],
+       "accusative": [
+        "den gewissen",
+        "die gewisse",
+        "das gewisse",
+        "die gewissen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein gewisser",
+        "eine gewisse",
+        "ein gewisses",
+        "(keine) gewissen"
+       ],
+       "genitive": [
+        "eines gewissen",
+        "einer gewissen",
+        "eines gewissen",
+        "(keiner) gewissen"
+       ],
+       "dative": [
+        "einem gewissen",
+        "einer gewissen",
+        "einem gewissen",
+        "(keinen) gewissen"
+       ],
+       "accusative": [
+        "einen gewissen",
+        "eine gewisse",
+        "ein gewisses",
+        "(keine) gewissen"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "gewiss",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "certainly, indeed",
+      "^"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "certainly, indeed",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "gewöhnen": {
    "url": "https://en.wiktionary.org/wiki/gewöhnen",
    "fonte": "Wiktionary (en): gewöhnen",
@@ -99899,6 +102626,160 @@
         [
          "Wie heißt sie gleich?",
          "What's her name again?"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "gleichzeitig": {
+   "url": "https://en.wiktionary.org/wiki/gleichzeitig",
+   "fonte": "Wiktionary (en): gleichzeitig",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈɡlaɪ̯çˌtsaɪ̯tɪç]"
+     ],
+     "trecho": "IPA(key): [ˈɡlaɪ̯çˌtsaɪ̯tɪç] (standard)"
+    },
+    {
+     "valores": [
+      "[-ˌtsaɪ̯tɪk]"
+     ],
+     "trecho": "IPA(key): [-ˌtsaɪ̯tɪk] (common form in southern Germany, Austria, and Switzerland)"
+    }
+   ],
+   "etimologia": [
+    "gleich +‎ Zeit +‎ -ig"
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "gleichzeitig (strong nominative masculine singular gleichzeitiger, not comparable)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "simultaneous, concurrent, coincident, concomitant"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [],
+      "superlative": []
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist gleichzeitig",
+       "sie ist gleichzeitig",
+       "es ist gleichzeitig",
+       "sie sind gleichzeitig"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "gleichzeitiger",
+        "gleichzeitige",
+        "gleichzeitiges",
+        "gleichzeitige"
+       ],
+       "genitive": [
+        "gleichzeitigen",
+        "gleichzeitiger",
+        "gleichzeitigen",
+        "gleichzeitiger"
+       ],
+       "dative": [
+        "gleichzeitigem",
+        "gleichzeitiger",
+        "gleichzeitigem",
+        "gleichzeitigen"
+       ],
+       "accusative": [
+        "gleichzeitigen",
+        "gleichzeitige",
+        "gleichzeitiges",
+        "gleichzeitige"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der gleichzeitige",
+        "die gleichzeitige",
+        "das gleichzeitige",
+        "die gleichzeitigen"
+       ],
+       "genitive": [
+        "des gleichzeitigen",
+        "der gleichzeitigen",
+        "des gleichzeitigen",
+        "der gleichzeitigen"
+       ],
+       "dative": [
+        "dem gleichzeitigen",
+        "der gleichzeitigen",
+        "dem gleichzeitigen",
+        "den gleichzeitigen"
+       ],
+       "accusative": [
+        "den gleichzeitigen",
+        "die gleichzeitige",
+        "das gleichzeitige",
+        "die gleichzeitigen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein gleichzeitiger",
+        "eine gleichzeitige",
+        "ein gleichzeitiges",
+        "(keine) gleichzeitigen"
+       ],
+       "genitive": [
+        "eines gleichzeitigen",
+        "einer gleichzeitigen",
+        "eines gleichzeitigen",
+        "(keiner) gleichzeitigen"
+       ],
+       "dative": [
+        "einem gleichzeitigen",
+        "einer gleichzeitigen",
+        "einem gleichzeitigen",
+        "(keinen) gleichzeitigen"
+       ],
+       "accusative": [
+        "einen gleichzeitigen",
+        "eine gleichzeitige",
+        "ein gleichzeitiges",
+        "(keine) gleichzeitigen"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "gleichzeitig",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "at the same time, simultaneously"
+     ],
+     "exemplos": [
+      [
+       "Ich will abnehmen und gleichzeitig Muskeln aufbauen.",
+       "I want to lose weight and build muscles at the same time."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "at the same time, simultaneously",
+       [
+        [
+         "Ich will abnehmen und gleichzeitig Muskeln aufbauen.",
+         "I want to lose weight and build muscles at the same time."
         ]
        ]
       ]
@@ -114736,6 +117617,277 @@
     }
    ]
   },
+  "materiell": {
+   "url": "https://en.wiktionary.org/wiki/materiell",
+   "fonte": "Wiktionary (en): materiell",
+   "pronuncia": [
+    {
+     "valores": [
+      "/mat(e)ˈri̯ɛl/",
+      "[ˌma.te.ʁiˈɛl]",
+      "[ˌma.tʁiˈɛl]",
+      "[ˌma.tɐˈjɛl]"
+     ],
+     "trecho": "IPA(key): /mat(e)ˈri̯ɛl/, [ˌma.te.ʁiˈɛl], [ˌma.tʁiˈɛl], [ˌma.tɐˈjɛl]"
+    }
+   ],
+   "etimologia": [
+    "Borrowed from French matériel, from Latin māteriālis. By surface analysis, Materie +‎ -ell. Doublet of Material."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "materiell (strong nominative masculine singular materieller, comparative materieller, superlative am materiellsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "material, tangible",
+      "material, bodily, concerning purchasable things"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [
+       "materieller"
+      ],
+      "superlative": [
+       "am materiellsten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist materiell",
+       "sie ist materiell",
+       "es ist materiell",
+       "sie sind materiell"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "materieller",
+        "materielle",
+        "materielles",
+        "materielle"
+       ],
+       "genitive": [
+        "materiellen",
+        "materieller",
+        "materiellen",
+        "materieller"
+       ],
+       "dative": [
+        "materiellem",
+        "materieller",
+        "materiellem",
+        "materiellen"
+       ],
+       "accusative": [
+        "materiellen",
+        "materielle",
+        "materielles",
+        "materielle"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der materielle",
+        "die materielle",
+        "das materielle",
+        "die materiellen"
+       ],
+       "genitive": [
+        "des materiellen",
+        "der materiellen",
+        "des materiellen",
+        "der materiellen"
+       ],
+       "dative": [
+        "dem materiellen",
+        "der materiellen",
+        "dem materiellen",
+        "den materiellen"
+       ],
+       "accusative": [
+        "den materiellen",
+        "die materielle",
+        "das materielle",
+        "die materiellen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein materieller",
+        "eine materielle",
+        "ein materielles",
+        "(keine) materiellen"
+       ],
+       "genitive": [
+        "eines materiellen",
+        "einer materiellen",
+        "eines materiellen",
+        "(keiner) materiellen"
+       ],
+       "dative": [
+        "einem materiellen",
+        "einer materiellen",
+        "einem materiellen",
+        "(keinen) materiellen"
+       ],
+       "accusative": [
+        "einen materiellen",
+        "eine materielle",
+        "ein materielles",
+        "(keine) materiellen"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "mechanisch": {
+   "url": "https://en.wiktionary.org/wiki/mechanisch",
+   "fonte": "Wiktionary (en): mechanisch",
+   "pronuncia": [
+    {
+     "valores": [
+      "/meˈçaːnɪʃ/"
+     ],
+     "trecho": "IPA(key): /meˈçaːnɪʃ/"
+    }
+   ],
+   "etimologia": [
+    "From French méchan(ique) +‎ -isch."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "mechanisch (strong nominative masculine singular mechanischer, comparative mechanischer, superlative am mechanischsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "mechanical"
+     ],
+     "exemplos": [],
+     "adj": {
+      "comparative": [
+       "mechanischer"
+      ],
+      "superlative": [
+       "am mechanischsten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist mechanisch",
+       "sie ist mechanisch",
+       "es ist mechanisch",
+       "sie sind mechanisch"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "mechanischer",
+        "mechanische",
+        "mechanisches",
+        "mechanische"
+       ],
+       "genitive": [
+        "mechanischen",
+        "mechanischer",
+        "mechanischen",
+        "mechanischer"
+       ],
+       "dative": [
+        "mechanischem",
+        "mechanischer",
+        "mechanischem",
+        "mechanischen"
+       ],
+       "accusative": [
+        "mechanischen",
+        "mechanische",
+        "mechanisches",
+        "mechanische"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der mechanische",
+        "die mechanische",
+        "das mechanische",
+        "die mechanischen"
+       ],
+       "genitive": [
+        "des mechanischen",
+        "der mechanischen",
+        "des mechanischen",
+        "der mechanischen"
+       ],
+       "dative": [
+        "dem mechanischen",
+        "der mechanischen",
+        "dem mechanischen",
+        "den mechanischen"
+       ],
+       "accusative": [
+        "den mechanischen",
+        "die mechanische",
+        "das mechanische",
+        "die mechanischen"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein mechanischer",
+        "eine mechanische",
+        "ein mechanisches",
+        "(keine) mechanischen"
+       ],
+       "genitive": [
+        "eines mechanischen",
+        "einer mechanischen",
+        "eines mechanischen",
+        "(keiner) mechanischen"
+       ],
+       "dative": [
+        "einem mechanischen",
+        "einer mechanischen",
+        "einem mechanischen",
+        "(keinen) mechanischen"
+       ],
+       "accusative": [
+        "einen mechanischen",
+        "eine mechanische",
+        "ein mechanisches",
+        "(keine) mechanischen"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Adverb",
+     "cabeca": "mechanisch",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "mechanically"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "mechanically",
+       []
+      ]
+     ]
+    }
+   ]
+  },
   "mehr": {
    "url": "https://en.wiktionary.org/wiki/mehr",
    "fonte": "Wiktionary (en): mehr",
@@ -125745,6 +128897,189 @@
     }
    ]
   },
+  "ruhen": {
+   "url": "https://en.wiktionary.org/wiki/ruhen",
+   "fonte": "Wiktionary (en): ruhen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʁuːən/"
+     ],
+     "trecho": "IPA(key): /ˈʁuːən/"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German ruo(we)n, from Old High German ruowēn. See Ruhe (“rest”)."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "ruhen (weak, third-person singular present ruht, past tense ruhte, past participle geruht, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(intransitive, of something animate) to rest; to sleep",
+      "(intransitive, euphemistic) to be buried, to lie",
+      "(intransitive, of something inanimate) to be positioned; to rest",
+      "(intransitive, of a process or event) to stall; to be suspended"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(intransitive, of something animate) to rest; to sleep",
+       []
+      ],
+      [
+       "(intransitive, euphemistic) to be buried, to lie",
+       []
+      ],
+      [
+       "(intransitive, of something inanimate) to be positioned; to rest",
+       []
+      ],
+      [
+       "(intransitive, of a process or event) to stall; to be suspended",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "ruht"
+      ],
+      "past tense": [
+       "ruhte"
+      ],
+      "past participle": [
+       "geruht"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of ruhen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "ruhen"
+       ],
+       "pres|part": [
+        "ruhend"
+       ],
+       "past|part": [
+        "geruht"
+       ],
+       "1|s|pres": [
+        "ich ruhe"
+       ],
+       "1|p|pres": [
+        "wir ruhen"
+       ],
+       "1|s|sub:I": [
+        "ich ruhe"
+       ],
+       "1|p|sub:I": [
+        "wir ruhen"
+       ],
+       "2|s|pres": [
+        "du ruhst"
+       ],
+       "2|p|pres": [
+        "ihr ruht"
+       ],
+       "2|s|sub:I": [
+        "du ruhest"
+       ],
+       "2|p|sub:I": [
+        "ihr ruhet"
+       ],
+       "3|s|pres": [
+        "er ruht"
+       ],
+       "3|p|pres": [
+        "sie ruhen"
+       ],
+       "3|s|sub:I": [
+        "er ruhe"
+       ],
+       "3|p|sub:I": [
+        "sie ruhen"
+       ],
+       "1|s|pret": [
+        "ich ruhte"
+       ],
+       "1|p|pret": [
+        "wir ruhten"
+       ],
+       "1|s|sub:II": [
+        "ich ruhte"
+       ],
+       "1|p|sub:II": [
+        "wir ruhten"
+       ],
+       "2|s|pret": [
+        "du ruhtest"
+       ],
+       "2|p|pret": [
+        "ihr ruhtet"
+       ],
+       "2|s|sub:II": [
+        "du ruhtest"
+       ],
+       "2|p|sub:II": [
+        "ihr ruhtet"
+       ],
+       "3|s|pret": [
+        "er ruhte"
+       ],
+       "3|p|pret": [
+        "sie ruhten"
+       ],
+       "3|s|sub:II": [
+        "er ruhte"
+       ],
+       "3|p|sub:II": [
+        "sie ruhten"
+       ],
+       "s|imp": [
+        "ruh (du)",
+        "ruhe (du)"
+       ],
+       "p|imp": [
+        "ruht (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
   "sagen": {
    "url": "https://en.wiktionary.org/wiki/sagen",
    "fonte": "Wiktionary (en): sagen",
@@ -135505,6 +138840,164 @@
     }
    ]
   },
+  "starr": {
+   "url": "https://en.wiktionary.org/wiki/starr",
+   "fonte": "Wiktionary (en): starr",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ʃtar/",
+      "[ʃtaʁ]",
+      "[ʃtaɐ̯]",
+      "[ʃtaː]"
+     ],
+     "trecho": "IPA(key): /ʃtar/, [ʃtaʁ], [ʃtaɐ̯], [ʃtaː]"
+    }
+   ],
+   "etimologia": [
+    "From Middle High German star, from Old High German *star, from Proto-West Germanic *star.",
+    "See the lemma."
+   ],
+   "entradas": [
+    {
+     "classe": "Adjective",
+     "cabeca": "starr (strong nominative masculine singular starrer, comparative starrer, superlative am starrsten)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "rigid"
+     ],
+     "exemplos": [
+      [
+       "Er stand ganz starr da.",
+       "He stood there completely still."
+      ]
+     ],
+     "adj": {
+      "comparative": [
+       "starrer"
+      ],
+      "superlative": [
+       "am starrsten"
+      ]
+     },
+     "adj_decl": {
+      "pred": [
+       "er ist starr",
+       "sie ist starr",
+       "es ist starr",
+       "sie sind starr"
+      ],
+      "forte": {
+       "rotulo": "strong declension (without article)",
+       "nominative": [
+        "starrer",
+        "starre",
+        "starres",
+        "starre"
+       ],
+       "genitive": [
+        "starren",
+        "starrer",
+        "starren",
+        "starrer"
+       ],
+       "dative": [
+        "starrem",
+        "starrer",
+        "starrem",
+        "starren"
+       ],
+       "accusative": [
+        "starren",
+        "starre",
+        "starres",
+        "starre"
+       ]
+      },
+      "fraca": {
+       "rotulo": "weak declension (with definite article)",
+       "nominative": [
+        "der starre",
+        "die starre",
+        "das starre",
+        "die starren"
+       ],
+       "genitive": [
+        "des starren",
+        "der starren",
+        "des starren",
+        "der starren"
+       ],
+       "dative": [
+        "dem starren",
+        "der starren",
+        "dem starren",
+        "den starren"
+       ],
+       "accusative": [
+        "den starren",
+        "die starre",
+        "das starre",
+        "die starren"
+       ]
+      },
+      "mista": {
+       "rotulo": "mixed declension (with indefinite article)",
+       "nominative": [
+        "ein starrer",
+        "eine starre",
+        "ein starres",
+        "(keine) starren"
+       ],
+       "genitive": [
+        "eines starren",
+        "einer starren",
+        "eines starren",
+        "(keiner) starren"
+       ],
+       "dative": [
+        "einem starren",
+        "einer starren",
+        "einem starren",
+        "(keinen) starren"
+       ],
+       "accusative": [
+        "einen starren",
+        "eine starre",
+        "ein starres",
+        "(keine) starren"
+       ]
+      }
+     }
+    },
+    {
+     "classe": "Verb",
+     "cabeca": "starr",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "singular imperative of starren"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "singular imperative of starren",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [],
+      "past tense": [],
+      "past participle": [],
+      "auxiliary": []
+     },
+     "classe_verbo": []
+    }
+   ]
+  },
   "statt": {
    "url": "https://en.wiktionary.org/wiki/statt",
    "fonte": "Wiktionary (en): statt",
@@ -137281,6 +140774,191 @@
        ],
        "p|imp": [
         "stört (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0
+       ],
+       "2|p|sub:II": [
+        0
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "Rare except in very formal contexts; alternative in würde normally preferred."
+      },
+      "aux": "haben"
+     }
+    }
+   ]
+  },
+  "stützen": {
+   "url": "https://en.wiktionary.org/wiki/stützen",
+   "fonte": "Wiktionary (en): stützen",
+   "pronuncia": [
+    {
+     "valores": [
+      "/ˈʃtʏtsən/",
+      "[-t͡sən]",
+      "[-t͡sn̩]"
+     ],
+     "trecho": "IPA(key): /ˈʃtʏtsən/, [-t͡sən], [-t͡sn̩]"
+    }
+   ],
+   "etimologia": [
+    "Attested as a simplex since the 17th century. Probably after Middle Low German stütten as a backformation from inherited unterstützen, from Middle High German understüzzen, from Old High German untarstuzzen, eventually from Proto-West Germanic *stuttijan."
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "stützen (weak, third-person singular present stützt, past tense stützte, past participle gestützt, auxiliary haben)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "(transitive) to support, to underpin (to keep from falling)",
+      "(reflexive) (with preposition auf) to use something or someone for support",
+      "(transitive) to corroborate, to abet",
+      "(with preposition auf) to rest, to lean"
+     ],
+     "exemplos": [],
+     "defs_ex": [
+      [
+       "(transitive) to support, to underpin (to keep from falling)",
+       []
+      ],
+      [
+       "(reflexive) (with preposition auf) to use something or someone for support",
+       []
+      ],
+      [
+       "(transitive) to corroborate, to abet",
+       []
+      ],
+      [
+       "(with preposition auf) to rest, to lean",
+       []
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "stützt"
+      ],
+      "past tense": [
+       "stützte"
+      ],
+      "past participle": [
+       "gestützt"
+      ],
+      "auxiliary": [
+       "haben"
+      ]
+     },
+     "classe_verbo": [
+      "weak"
+     ],
+     "conj": {
+      "titulo": "Conjugation of stützen (weak, auxiliary haben)",
+      "formas": {
+       "inf": [
+        "stützen"
+       ],
+       "pres|part": [
+        "stützend"
+       ],
+       "past|part": [
+        "gestützt"
+       ],
+       "1|s|pres": [
+        "ich stütze"
+       ],
+       "1|p|pres": [
+        "wir stützen"
+       ],
+       "1|s|sub:I": [
+        "ich stütze"
+       ],
+       "1|p|sub:I": [
+        "wir stützen"
+       ],
+       "2|s|pres": [
+        "du stützt"
+       ],
+       "2|p|pres": [
+        "ihr stützt"
+       ],
+       "2|s|sub:I": [
+        "du stützest"
+       ],
+       "2|p|sub:I": [
+        "ihr stützet"
+       ],
+       "3|s|pres": [
+        "er stützt"
+       ],
+       "3|p|pres": [
+        "sie stützen"
+       ],
+       "3|s|sub:I": [
+        "er stütze"
+       ],
+       "3|p|sub:I": [
+        "sie stützen"
+       ],
+       "1|s|pret": [
+        "ich stützte"
+       ],
+       "1|p|pret": [
+        "wir stützten"
+       ],
+       "1|s|sub:II": [
+        "ich stützte"
+       ],
+       "1|p|sub:II": [
+        "wir stützten"
+       ],
+       "2|s|pret": [
+        "du stütztest"
+       ],
+       "2|p|pret": [
+        "ihr stütztet"
+       ],
+       "2|s|sub:II": [
+        "du stütztest"
+       ],
+       "2|p|sub:II": [
+        "ihr stütztet"
+       ],
+       "3|s|pret": [
+        "er stützte"
+       ],
+       "3|p|pret": [
+        "sie stützten"
+       ],
+       "3|s|sub:II": [
+        "er stützte"
+       ],
+       "3|p|sub:II": [
+        "sie stützten"
+       ],
+       "s|imp": [
+        "stütz (du)",
+        "stütze (du)"
+       ],
+       "p|imp": [
+        "stützt (ihr)"
        ]
       },
       "marcas": {
@@ -147188,6 +150866,299 @@
        ],
        "3|p|dep|sub:II": [
         "dass sie vorbereiteten"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "vorliegen": {
+   "url": "https://en.wiktionary.org/wiki/vorliegen",
+   "fonte": "Wiktionary (en): vorliegen",
+   "pronuncia": [
+    {
+     "valores": [
+      "[ˈfoːɐ̯ˌliːɡŋ̩]",
+      "[ˈfoːɐ̯ˌliːɡən]"
+     ],
+     "trecho": "IPA(key): [ˈfoːɐ̯ˌliːɡŋ̩], [ˈfoːɐ̯ˌliːɡən]"
+    }
+   ],
+   "etimologia": [
+    "vor- +‎ liegen"
+   ],
+   "entradas": [
+    {
+     "classe": "Verb",
+     "cabeca": "vorliegen (class 5 strong, third-person singular present liegt vor, past tense lag vor, past participle vorgelegen, past subjunctive läge vor, auxiliary haben or sein) (intransitive, somewhat formal)",
+     "generos": [],
+     "genitivo": [],
+     "plural": [],
+     "defs": [
+      "to be available (of documentation/information) [with dative ‘for someone's perusal’]",
+      "to be present, to be the case (of a specific type of situation)"
+     ],
+     "exemplos": [
+      [
+       "Ihre Bewerbungsunterlagen liegen mir bereits vor.",
+       "I already have your application documents. [You don't need to send them again.]"
+      ],
+      [
+       "Aus einem uns vorliegenden Schreiben geht hervor, dass...",
+       "Based on a piece of correspondence made available to us, it is apparent that..."
+      ],
+      [
+       "im vorliegenden Fall",
+       "in the case at hand"
+      ],
+      [
+       "Ich glaube, hier liegt ein Missverständnis vor.",
+       "I believe there might be a misunderstanding here."
+      ]
+     ],
+     "defs_ex": [
+      [
+       "to be available (of documentation/information) [with dative ‘for someone's perusal’]",
+       [
+        [
+         "Ihre Bewerbungsunterlagen liegen mir bereits vor.",
+         "I already have your application documents. [You don't need to send them again.]"
+        ],
+        [
+         "Aus einem uns vorliegenden Schreiben geht hervor, dass...",
+         "Based on a piece of correspondence made available to us, it is apparent that..."
+        ]
+       ]
+      ],
+      [
+       "to be present, to be the case (of a specific type of situation)",
+       [
+        [
+         "im vorliegenden Fall",
+         "in the case at hand"
+        ],
+        [
+         "Ich glaube, hier liegt ein Missverständnis vor.",
+         "I believe there might be a misunderstanding here."
+        ]
+       ]
+      ]
+     ],
+     "verbo": {
+      "third-person singular present": [
+       "liegt vor"
+      ],
+      "past tense": [
+       "lag vor"
+      ],
+      "past participle": [
+       "vorgelegen"
+      ],
+      "auxiliary": [
+       "haben",
+       "sein"
+      ]
+     },
+     "classe_verbo": [
+      "class 5 strong"
+     ],
+     "conj": {
+      "titulo": "Conjugation of vorliegen (class 5 strong, auxiliary haben or sein)",
+      "formas": {
+       "inf": [
+        "vorliegen"
+       ],
+       "pres|part": [
+        "vorliegend"
+       ],
+       "past|part": [
+        "vorgelegen"
+       ],
+       "zu": [
+        "vorzuliegen"
+       ],
+       "1|s|pres": [
+        "ich liege vor"
+       ],
+       "1|p|pres": [
+        "wir liegen vor"
+       ],
+       "1|s|sub:I": [
+        "ich liege vor"
+       ],
+       "1|p|sub:I": [
+        "wir liegen vor"
+       ],
+       "2|s|pres": [
+        "du liegst vor"
+       ],
+       "2|p|pres": [
+        "ihr liegt vor"
+       ],
+       "2|s|sub:I": [
+        "du liegest vor"
+       ],
+       "2|p|sub:I": [
+        "ihr lieget vor"
+       ],
+       "3|s|pres": [
+        "er liegt vor"
+       ],
+       "3|p|pres": [
+        "sie liegen vor"
+       ],
+       "3|s|sub:I": [
+        "er liege vor"
+       ],
+       "3|p|sub:I": [
+        "sie liegen vor"
+       ],
+       "1|s|pret": [
+        "ich lag vor"
+       ],
+       "1|p|pret": [
+        "wir lagen vor"
+       ],
+       "1|s|sub:II": [
+        "ich läge vor"
+       ],
+       "1|p|sub:II": [
+        "wir lägen vor"
+       ],
+       "2|s|pret": [
+        "du lagst vor"
+       ],
+       "2|p|pret": [
+        "ihr lagt vor"
+       ],
+       "2|s|sub:II": [
+        "du lägest vor",
+        "du lägst vor"
+       ],
+       "2|p|sub:II": [
+        "ihr läget vor",
+        "ihr lägt vor"
+       ],
+       "3|s|pret": [
+        "er lag vor"
+       ],
+       "3|p|pret": [
+        "sie lagen vor"
+       ],
+       "3|s|sub:II": [
+        "er läge vor"
+       ],
+       "3|p|sub:II": [
+        "sie lägen vor"
+       ],
+       "s|imp": [
+        "lieg vor (du)",
+        "liege vor (du)"
+       ],
+       "p|imp": [
+        "liegt vor (ihr)"
+       ]
+      },
+      "marcas": {
+       "1|s|sub:II": [
+        0
+       ],
+       "1|p|sub:II": [
+        0
+       ],
+       "2|s|sub:II": [
+        0,
+        1
+       ],
+       "2|p|sub:II": [
+        0,
+        1
+       ],
+       "3|s|sub:II": [
+        0
+       ],
+       "3|p|sub:II": [
+        0
+       ]
+      },
+      "notas": {
+       "1": "This form and alternative in würde both found."
+      },
+      "aux": "haben or sein",
+      "dep": {
+       "1|s|dep|pres": [
+        "dass ich vorliege"
+       ],
+       "1|p|dep|pres": [
+        "dass wir vorliegen"
+       ],
+       "1|s|dep|sub:I": [
+        "dass ich vorliege"
+       ],
+       "1|p|dep|sub:I": [
+        "dass wir vorliegen"
+       ],
+       "2|s|dep|pres": [
+        "dass du vorliegst"
+       ],
+       "2|p|dep|pres": [
+        "dass ihr vorliegt"
+       ],
+       "2|s|dep|sub:I": [
+        "dass du vorliegest"
+       ],
+       "2|p|dep|sub:I": [
+        "dass ihr vorlieget"
+       ],
+       "3|s|dep|pres": [
+        "dass er vorliegt"
+       ],
+       "3|p|dep|pres": [
+        "dass sie vorliegen"
+       ],
+       "3|s|dep|sub:I": [
+        "dass er vorliege"
+       ],
+       "3|p|dep|sub:I": [
+        "dass sie vorliegen"
+       ],
+       "1|s|dep|pret": [
+        "dass ich vorlag"
+       ],
+       "1|p|dep|pret": [
+        "dass wir vorlagen"
+       ],
+       "1|s|dep|sub:II": [
+        "dass ich vorläge"
+       ],
+       "1|p|dep|sub:II": [
+        "dass wir vorlägen"
+       ],
+       "2|s|dep|pret": [
+        "dass du vorlagst"
+       ],
+       "2|p|dep|pret": [
+        "dass ihr vorlagt"
+       ],
+       "2|s|dep|sub:II": [
+        "dass du vorlägest",
+        "dass du vorlägst"
+       ],
+       "2|p|dep|sub:II": [
+        "dass ihr vorläget",
+        "dass ihr vorlägt"
+       ],
+       "3|s|dep|pret": [
+        "dass er vorlag"
+       ],
+       "3|p|dep|pret": [
+        "dass sie vorlagen"
+       ],
+       "3|s|dep|sub:II": [
+        "dass er vorläge"
+       ],
+       "3|p|dep|sub:II": [
+        "dass sie vorlägen"
        ]
       }
      }

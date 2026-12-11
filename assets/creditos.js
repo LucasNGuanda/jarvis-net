@@ -29,7 +29,7 @@
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "alfabeto, tabelas de sons, regras de ortografia e de gramática"],
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras; apêndice de falsos amigos entre o inglês e o alemão"],
       ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura; o autor e o número de cada frase aparecem na página que a usa"],
-      ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884)"],
+      ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884); sete frases de A. Einstein, Zur Elektrodynamik bewegter Körper (Annalen der Physik, 1905), e a tradução inglesa de Meghnad Saha (1920)"],
     ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],

@@ -3802,6 +3802,113 @@ FALS = {"url": _apx.get("url", ""), "fonte": _apx.get("fonte", ""), "cab": _apx.
         "resto": [{"de": r["de"], "en_de": r["en_de"], "en": r["en"], "de_en": r["de_en"]} for r in _apx["linhas"] if r["de"] not in {x["w"] for x in ARMA} and r["de"] != "schmal"]}
 conf.append(("DL07: %d falsos amigos (apêndice e verbete) e %d palavras de dois sentidos; o apêndice tem %d linhas" % (sum(1 for x in ARMA if x["tipo"] == "falso"), sum(1 for x in ARMA if x["tipo"] == "dois"), FALS["n"]), len(ARMA) == len(FA_PT) + len(DS_PT) and FALS["n"] == 64))
 
+# =====================================================================================================================
+# DL08: LER UM TEXTO CIENTÍFICO. Texto: A. Einstein, "Zur Elektrodynamik bewegter Körper" (1905), introdução e começo do § 1
+# (Wikisource em alemão, grafia do original), com a tradução inglesa de Meghnad Saha (1920, Wikisource em inglês); as duas em
+# domínio público, como a própria página da tradução declara (dadosDL.json, textos.einstein.dominio).
+# CI_FR: [frase alemã literal (tem de estar no trecho da fonte), frase inglesa de Saha (idem), tradução do site (feita do
+#         alemão), [[verbo conjugado, infinitivo, papel p | c | r | s, conector ou None, partícula separada ou None]]]
+#   papel: p = oração principal; c = condição com o verbo na frente (sem wenn); r = relativa; s = subordinada com conjunção.
+#   O gerador confere: o verbo é forma conjugada do infinitivo (tabela do dicionário); a partícula está na frase depois dele;
+#   o conector está na frase antes dele.
+# CI_PT: glossário das palavras que os outros bancos não têm: [palavra do dicionário, classe, palavra em inglês que tem de
+#         estar numa definição, tradução do site]. CI_FORMAS: [forma como está no texto, palavra do dicionário]; conferida
+#         contra a tabela (substantivo, verbo) ou pela regra de letras "adjetivo + terminação" (adjetivo).
+CI_FR = [
+ ["Man denke z. B. an die elektrodynamische Wechselwirkung zwischen einem Magneten und einem Leiter.", "Let us think of the mutual action between a magnet and a conductor.",
+  "Pense-se, por exemplo, na interação eletrodinâmica entre um ímã e um condutor.", [["denke", "denken", "p", None, None]]],
+ ["Bewegt sich nämlich der Magnet und ruht der Leiter, so entsteht in der Umgebung des Magneten ein elektrisches Feld von gewissem Energiewerte, welches an den Orten, wo sich Teile des Leiters befinden, einen Strom erzeugt.",
+  "If, for example, the magnet moves and the conductor is at rest, then an electric field of certain energy-value is produced in the neighbourhood of the magnet, which excites a current in those parts of the field where a conductor exists.",
+  "Pois, se o ímã se move e o condutor está em repouso, surge na vizinhança do ímã um campo elétrico de certo valor de energia, que produz uma corrente nos lugares onde há partes do condutor.",
+  [["Bewegt", "bewegen", "c", None, None], ["ruht", "ruhen", "c", None, None], ["entsteht", "entstehen", "p", None, None], ["befinden", "befinden", "s", "wo", None], ["erzeugt", "erzeugen", "r", "welches", None]]],
+ ["Die zu entwickelnde Theorie stützt sich — wie jede andere Elektrodynamik — auf die Kinematik des starren Körpers, da die Aussagen einer jeden Theorie Beziehungen zwischen starren Körpern (Koordinatensystemen), Uhren und elektromagnetischen Prozessen betreffen.",
+  "Like every other theory in electrodynamics, the theory is based on the kinematics of rigid bodies; in the enunciation of every theory, we have to do with relations between rigid bodies (co-ordinate system), clocks, and electromagnetic processes.",
+  "A teoria a ser desenvolvida apoia-se, como qualquer outra eletrodinâmica, na cinemática do corpo rígido, pois as afirmações de toda teoria dizem respeito a relações entre corpos rígidos (sistemas de coordenadas), relógios e processos eletromagnéticos.",
+  [["stützt", "stützen", "p", None, None], ["betreffen", "betreffen", "s", "da", None]]],
+ ["Es liege ein Koordinatensystem vor, in welchem die Newtonschen mechanischen Gleichungen gelten.", "Let us have a co-ordinate system, in which the Newtonian equations hold.",
+  "Seja dado um sistema de coordenadas no qual valem as equações mecânicas de Newton.", [["liege", "vorliegen", "p", None, "vor"], ["gelten", "gelten", "r", "welchem", None]]],
+ ["Wollen wir die Bewegung eines materiellen Punktes beschreiben, so geben wir die Werte seiner Koordinaten in Funktion der Zeit.", "If we wish to describe the motion of a material point, the values of its coordinates must be expressed as functions of time.",
+  "Se queremos descrever o movimento de um ponto material, damos os valores de suas coordenadas em função do tempo.", [["Wollen", "wollen", "c", None, None], ["geben", "geben", "p", None, None]]],
+ ["Wir haben zu berücksichtigen, daß alle unsere Urteile, in welchen die Zeit eine Rolle spielt, immer Urteile über gleichzeitige Ereignisse sind.", "We have to take into consideration the fact that those of our conceptions, in which time plays a part, are always conceptions of synchronism.",
+  "Temos de levar em conta que todos os nossos juízos em que o tempo desempenha um papel são sempre juízos sobre acontecimentos simultâneos.", [["haben", "haben", "p", None, None], ["spielt", "spielen", "r", "welchen", None], ["sind", "sein", "s", "daß", None]]],
+ ["Wenn ich z. B. sage: „Jener Zug kommt hier um 7 Uhr an,“ so heißt dies etwa: „Das Zeigen des kleinen Zeigers meiner Uhr auf 7 und das Ankommen des Zuges sind gleichzeitige Ereignisse.“",
+  "For example, we say that a train arrives here at 7 o'clock ; this means that the exact pointing of the little hand of my watch to 7, and the arrival of the train are synchronous events.",
+  "Quando digo, por exemplo, \"aquele trem chega aqui às 7 horas\", isso quer dizer mais ou menos: \"o ponteiro pequeno do meu relógio apontar para o 7 e o trem chegar são acontecimentos simultâneos\".",
+  [["sage", "sagen", "s", "Wenn", None], ["kommt", "ankommen", "p", None, "an"], ["heißt", "heißen", "p", None, None], ["sind", "sein", "p", None, None]]],
+]
+CI_PT = [
+ ["Wechselwirkung", "Noun", "interaction", "interação"], ["Leiter", "Noun", "conductor", "condutor"], ["Umgebung", "Noun", "vicinity", "vizinhança, arredores"], ["Ort", "Noun", "place", "lugar"],
+ ["Elektrodynamik", "Noun", "electrodynamics", "eletrodinâmica"], ["Aussage", "Noun", "statement", "afirmação"], ["Beziehung", "Noun", "relation", "relação"], ["Koordinatensystem", "Noun", "coordinate system", "sistema de coordenadas"],
+ ["Prozess", "Noun", "process", "processo"], ["Koordinate", "Noun", "coordinate", "coordenada"], ["Urteil", "Noun", "judgement", "juízo, julgamento"], ["Rolle", "Noun", "role", "papel (eine Rolle spielen: desempenhar um papel)"],
+ ["Ereignis", "Noun", "event", "acontecimento, evento"], ["Zeiger", "Noun", "hand (of a clock or watch)", "ponteiro"],
+ ["ruhen", "Verb", "to rest", "repousar, estar em repouso"], ["befinden", "Verb", "to be located", "sich befinden: encontrar-se, estar"], ["erzeugen", "Verb", "to produce", "produzir, gerar"], ["stützen", "Verb", "to support", "apoiar (sich stützen auf: apoiar-se em)"],
+ ["betreffen", "Verb", "to concern", "dizer respeito a"], ["vorliegen", "Verb", "to be present", "estar presente, haver"], ["entwickeln", "Verb", "to develop", "desenvolver"], ["berücksichtigen", "Verb", "take into account", "levar em conta"], ["zeigen", "Verb", "to point", "apontar; mostrar"], ["gelten", "Verb", "to be valid", "valer, ser válido"], ["beschreiben", "Verb", "to describe", "descrever"], ["ankommen", "Verb", "to arrive", "chegar"], ["Teil", "Noun", "part", "parte"], ["jeder", "Determiner", "every", "cada, todo"], ["jener", "Pronoun", "that", "aquele"],
+ ["elektrodynamisch", "Adjective", "electrodynamic", "eletrodinâmico"], ["elektrisch", "Adjective", "electric", "elétrico"], ["gewiss", "Adjective", "certain", "certo, determinado"], ["mechanisch", "Adjective", "mechanical", "mecânico"],
+ ["materiell", "Adjective", "material", "material"], ["gleichzeitig", "Adjective", "simultaneous", "simultâneo"], ["starr", "Adjective", "rigid", "rígido"], ["elektromagnetisch", "Adjective", "electromagnetic", "eletromagnético"], ["anderer", "Adjective", "other", "outro"],
+ ["daß", "Conjunction", "spelling of dass", "que (grafia antiga de dass)"],
+]
+CI_FORMAS = [["elektrodynamische", "elektrodynamisch"], ["Wechselwirkung", "Wechselwirkung"], ["Leiter", "Leiter"], ["Leiters", "Leiter"], ["ruht", "ruhen"], ["Umgebung", "Umgebung"], ["elektrisches", "elektrisch"], ["gewissem", "gewiss"],
+ ["Orten", "Ort"], ["befinden", "befinden"], ["erzeugt", "erzeugen"], ["entwickelnde", "entwickeln"], ["stützt", "stützen"], ["andere", "anderer"], ["Elektrodynamik", "Elektrodynamik"], ["starren", "starr"], ["Aussagen", "Aussage"],
+ ["Beziehungen", "Beziehung"], ["Koordinatensystemen", "Koordinatensystem"], ["Koordinatensystem", "Koordinatensystem"], ["Prozessen", "Prozess"], ["betreffen", "betreffen"], ["liege", "vorliegen"], ["mechanischen", "mechanisch"],
+ ["materiellen", "materiell"], ["Koordinaten", "Koordinate"], ["berücksichtigen", "berücksichtigen"], ["daß", "daß"], ["Urteile", "Urteil"], ["Rolle", "Rolle"], ["gleichzeitige", "gleichzeitig"], ["Ereignisse", "Ereignis"],
+ ["Zeigers", "Zeiger"], ["Zeigen", "zeigen"], ["gelten", "gelten"], ["beschreiben", "beschreiben"], ["Ankommen", "ankommen"], ["Teile", "Teil"], ["jede", "jeder"], ["jeden", "jeder"], ["Jener", "jener"], ["elektromagnetischen", "elektromagnetisch"]]
+CI_PAPEL = {"p": "oração principal", "c": "condição com o verbo na frente", "r": "oração relativa", "s": "subordinada com conjunção"}
+_e8 = DL["textos"].get("einstein"); CIEN = None; NOMT = {}; VERBT = {}
+if not _e8: erros.append("DL08: texto de Einstein não baixado")
+else:
+    _nl0, _vl0 = set(NOML), set(VERBL)
+    _gl = faz_voc([[w, cl, en_, pt_, CL_PT[cl]] for w, cl, en_, pt_ in CI_PT], "DL08")
+    NOMT = {w: NOML.pop(w) for w in list(NOML) if w not in _nl0}; VERBT = {w: VERBL.pop(w) for w in list(VERBL) if w not in _vl0}
+    _tv8 = dict(TV10); _tv8.update(VERBL); _tv8.update(VERBF); _tv8.update(VERBT)
+    _nm8 = dict(BANCO8); _nm8.update(NOML); _nm8.update(NOMT)
+    _glw = {x["w"]: x for x in _gl}; GLOS8 = {}
+    def _fin8(x): return set(finitas16(x, False))
+    for forma, lema in CI_FORMAS:
+        g = _glw.get(lema)
+        if not g: erros.append("CI_FORMAS: %s sem entrada em CI_PT" % lema); continue
+        como = None
+        if g["cl"] == "substantivo":
+            cel = {re.sub(r"\d+$", "", v.strip()) for c in _nm8[lema]["decl"].values() for t in c if t for v in t.split(",")}
+            if forma in cel: como = "forma da tabela de declinação"
+        elif g["cl"] == "verbo":
+            x = _tv8[lema]; fs = _fin8(x)
+            if forma in fs or any(f.split(" ")[0] == forma for f in fs if " " in f): como = "forma conjugada (tabela do dicionário)"
+            elif forma == lema: como = "infinitivo"
+            elif forma[0].isupper() and forma.lower() == lema: como = "infinitivo escrito com maiúscula, usado como substantivo (leitura do site)"
+            elif any(forma.startswith(p1) and forma[len(p1):] in ("e", "en", "em", "er", "es") for p1 in x.get("part1", [])): como = "particípio I (%s) + terminação de adjetivo" % x["part1"][0]
+        elif g["cl"] == "adjetivo":
+            base = lema[:-2] if lema == "anderer" else lema
+            if forma.lower().startswith(base) and forma.lower()[len(base):] in ("", "e", "en", "em", "er", "es"): como = "adjetivo + terminação (regra de letras do site)" if forma.lower() != lema else "forma do dicionário"
+        elif g["cl"] in ("determinante", "pronome") and lema.endswith("er"):
+            if forma.lower().startswith(lema[:-2]) and forma.lower()[len(lema) - 2:] in ("e", "en", "em", "er", "es"): como = "forma do dicionário" if forma.lower() == lema else "mesma palavra com outra terminação (regra de letras do site)"
+        else:
+            if forma == lema: como = "forma do dicionário"
+        if not como: erros.append("CI_FORMAS: '%s' não conferida como forma de %s" % (forma, lema)); continue
+        GLOS8[forma] = {"lema": lema, "cl": g["cl"], "pt": g["pt"], "en": g["en"], "como": como, "url": g["url"]}
+        if g.get("g"): GLOS8[forma]["g"] = g["g"]
+    CIF = []; _pal8 = lambda s: re.findall(r"[A-Za-zÄÖÜäöüß]+", s)
+    for fr, en_, pt_, vbs in CI_FR:
+        if fr not in _e8["de"]: erros.append("CI_FR: frase alemã fora do trecho da fonte: " + fr[:50]); continue
+        if en_ not in _e8["en"]: erros.append("CI_FR: frase inglesa fora da tradução de Saha: " + en_[:50]); continue
+        toks = _pal8(fr); V8 = []; cur = 0; ruim = False
+        for vb, lema, papel, con, part in vbs:
+            x = _tv8.get(lema)
+            if not x: erros.append("CI_FR: verbo %s fora das tabelas" % lema); ruim = True; break
+            if vb not in toks[cur:]: erros.append("CI_FR: '%s' fora de ordem em: %s" % (vb, fr[:40])); ruim = True; break
+            i = toks.index(vb, cur); fs = _fin8(x); cands = [vb, vb[0].lower() + vb[1:]] if i == 0 else [vb]
+            if part: okv = any(c + " " + part in fs for c in cands) and part in toks[i + 1:]
+            else: okv = any(c in fs for c in cands) and not x.get("sep")
+            if not okv: erros.append("CI_FR: '%s'%s não é forma conjugada de %s" % (vb, " … " + part if part else "", lema)); ruim = True; break
+            if papel not in CI_PAPEL or (papel in "pc") != (con is None): erros.append("CI_FR: papel ou conector de '%s'" % vb); ruim = True; break
+            if con and con not in toks[:i]: erros.append("CI_FR: conector '%s' não vem antes de '%s'" % (con, vb)); ruim = True; break
+            V8.append({"t": vb, "i": i, "lema": lema, "pt": x.get("pt") or (_glw.get(lema) or {}).get("pt"), "papel": papel, "con": con, "part": part, "ip": (len(toks) - 1 - toks[::-1].index(part)) if part else None}); cur = i + 1
+        if ruim: continue
+        CIF.append({"de": fr, "en": en_, "pt": pt_, "verbos": V8, "n": len(toks)})
+    conf.append(("DL08: 7 frases do texto de Einstein, com alemão e inglês literais da fonte e %d verbos conjugados conferidos" % sum(len(f["verbos"]) for f in CIF), len(CIF) == len(CI_FR) or bool(erros)))
+    conf.append(("DL08: glossário com %d formas conferidas de %d palavras" % (len(GLOS8), len(_gl)), len(GLOS8) == len(CI_FORMAS) or bool(erros)))
+    CIEN = {"tit": _e8["titulo"], "titEn": _e8["titulo_en"], "fonteDe": _e8["fonte_de"], "fonteEn": _e8["fonte_en"], "urlDe": _e8["url_de"], "urlEn": _e8["url_en"], "grafia": _e8["grafia"], "notaEn": _e8["nota_en"], "dominio": _e8["dominio"],
+            "nDe": len(_e8["de"].split()), "frases": CIF, "glos": GLOS8, "papeis": CI_PAPEL, "cond": L_COND}
+
 # uma chave repetida no dicionário de saída apaga a outra sem aviso (aconteceu com "PASS": a passiva apagou o passado; quem acusou foi o gera-indice)
 _ls = [l for l in open(os.path.abspath(__file__), encoding="utf-8").read().split("\n") if l.startswith("sai = {")]
 _ks = re.findall(r'(?:\{|, )"([A-Z][A-Z0-9_]*)": ', _ls[0]) if len(_ls) == 1 else []
@@ -3812,7 +3919,7 @@ for msg, okk in conf:
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit("%d erros: dados.js NÃO foi gravado" % len(erros))
-sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "NOMC": NOMC, "NOMP": NOMP, "CPS": CPS, "ARMA": ARMA, "FALS": FALS, "NOMF": NOMF, "VERBF": VERBF, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
+sai = {"ALF": ALF, "CONS": CONS, "VOG": VOG, "SONS": SONS, "NOTAS": NOTAS, "PAL": PAL, "NOM": NOM, "GENERO": GENERO, "CLASSES": CLASSES, "COMP": COMP, "DERIV": DERIV, "FORMAS": FORMAS, "ART": ART, "DET": DET, "NOM2": NOM2, "NOM3": NOM3, "NOM4": NOM4, "NOM5": NOM5, "NOM6": NOM6, "PREPS": PREPS, "VERB5": VERB5, "NOM7": NOM7, "RFX": RFX, "ORDEM": ORDEM, "VERB6": VERB6, "SUB": SUB, "VERB7": VERB7, "REL": REL, "VERB8": VERB8, "NOM8": NOM8, "PASSV": PASSV, "VERB9": VERB9, "KONJ1": KONJ1, "NUMS": NUMS, "VERB10": VERB10, "LEIT": LEIT, "VOCM": VOCM, "VOCF": VOCF, "NOML": NOML, "VERBL": VERBL, "NOMC": NOMC, "NOMP": NOMP, "CPS": CPS, "ARMA": ARMA, "FALS": FALS, "NOMF": NOMF, "VERBF": VERBF, "CIEN": CIEN, "NOMT": NOMT, "VERBT": VERBT, "ADJ": ADJ, "ADJS": ADJS, "PRONS": PRONS, "VERB": VERB, "VERBS": VERBS, "VERB2": VERB2, "SEPS": SEPS, "VERB3": VERB3, "PASS": PASS, "VERB4": VERB4, "FUT": FUT, "MODS": MODS, "CASOS": CASOS, "gerado": D["gerado"]}
 dest = os.path.join(RAIZ, "assets", "sims", "alemao", "dados.js"); os.makedirs(os.path.dirname(dest), exist_ok=True)
 open(dest, "w", encoding="utf-8").write("/* GERADO por tools/alemao/gera-alemao.py a partir de tools/alemao/dadosD.json. NÃO editar à mão: corrigir no gerador e rodar de novo.\n   Fontes: Wikipedia em inglês (German orthography; Help:IPA/Standard German) e Wiktionary em inglês (um verbete por palavra). CC BY-SA 4.0.\n   A tradução para o português é do site; o resto é cópia da fonte. */\n(function () { const SIM = (window.SIM = window.SIM || {}); SIM.DE = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + "; })();\n")
 print("dados.js gravado: %d letras, %d linhas de consoantes, %d de vogais, %d sons, %d frases, %d palavras e mais %d substantivos (%d compostos, %d derivados); %d conferências cruzadas sem falha" % (len(ALF), len(CONS), len(VOG), len(SONS), len(NOTAS), len(PAL), len(NOM), len(COMP), len(DERIV), len(conf)))
