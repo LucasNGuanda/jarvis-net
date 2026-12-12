@@ -11,6 +11,7 @@
     /* β 4.2: portão de Brandemburgo com a quadriga (de frente) e ॐ dentro do lótus aberto; traço luminoso como o átomo */
     portao: `<svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="filter:drop-shadow(0 0 1.4px var(--mDE))"><path d="M3.5 28.5h25M5 14h22M5.5 12h21l-1.2-2.3H6.7z" style="stroke:var(--mDE)" stroke-width="1.3"/><path d="M7 14v14.5M10.5 14v14.5M14 14v14.5M18 14v14.5M21.5 14v14.5M25 14v14.5" style="stroke:currentColor" stroke-width="1.25"/><path d="M11.2 9.7V7.4M13.2 9.7V7.4M18.8 9.7V7.4M20.8 9.7V7.4" style="stroke:var(--mDE)" stroke-width="1.3"/><circle cx="11.2" cy="6.6" r=".85" style="fill:var(--mDE)"/><circle cx="13.2" cy="6.6" r=".85" style="fill:var(--mDE)"/><circle cx="18.8" cy="6.6" r=".85" style="fill:var(--mDE)"/><circle cx="20.8" cy="6.6" r=".85" style="fill:var(--mDE)"/><path d="M14.6 9.7L16 6.2l1.4 3.5M16 6.2V2.4M14.6 3.4h2.8" style="stroke:var(--mDE)" stroke-width="1.1"/><circle cx="16" cy="1.9" r=".75" style="stroke:var(--mDE)" stroke-width=".9"/></svg>`,
     om: `<svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true" style="filter:drop-shadow(0 0 1.4px var(--mSA))"><g style="stroke:var(--mSA);fill:color-mix(in srgb,var(--mSA) 10%,transparent)" stroke-width="1.15"><path d="M16 29.5C5.5 29 1.6 23.5 1.2 16.8C7 18 12.8 22 16 29.5Z"/><path d="M16 29.5C26.5 29 30.4 23.5 30.8 16.8C25 18 19.2 22 16 29.5Z"/><path d="M16 29.5C7.4 26.6 4.6 18.6 6.2 9.6C11.4 12.8 15.2 19.6 16 29.5Z"/><path d="M16 29.5C24.6 26.6 27.4 18.6 25.8 9.6C20.6 12.8 16.8 19.6 16 29.5Z"/><path d="M16 29.5C10.2 23.6 10.2 11.4 16 3.6C21.8 11.4 21.8 23.6 16 29.5Z"/></g><text x="16" y="23.2" text-anchor="middle" style="font:700 13px 'Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif;fill:currentColor;stroke:var(--card);stroke-width:2.2px;paint-order:stroke">ॐ</text></svg>`,
+    livro: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9.5c-2.6-1.9-5.9-2.6-10-2.5v16.5c4.1-.1 7.4.6 10 2.5 2.6-1.9 5.9-2.6 10-2.5V7c-4.1-.1-7.4.6-10 2.5z"/><path d="M16 9.5V26"/><path d="M9.5 12.2c1.4.1 2.6.4 3.6.9M9.5 16.2c1.4.1 2.6.4 3.6.9M22.5 12.2c-1.4.1-2.6.4-3.6.9M22.5 16.2c-1.4.1-2.6.4-3.6.9"/></svg>`,
     cirilico: `<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px var(--f-text);fill:currentColor">Я</text><path d="M6 27h20" style="stroke:var(--mR)" stroke-width="2" stroke-linecap="round"/></svg>`,
   };
   /* figura central (β 3.9): o desenho escolhido no painel da engrenagem, com cor e velocidade. Cadastro em assets/figuras.js.
@@ -104,11 +105,18 @@
   document.addEventListener("click", (ev) => { const t = document.querySelector(".jv-titulo.aberto"); if (t && !t.contains(ev.target)) t.classList.remove("aberto"); });
   const AC = () => window.ACESSO;
   const pode = (f, x) => !AC() || AC()[f](x); /* sem o motor de acesso carregado, tudo aberto (como antes da β 4.1) */
-  /* idioma ativo no cartão de idiomas (β 4.1): jarvis:lingua = id de uma matéria com idioma: true (russo, alemão, sânscrito…) */
+  /* línguas (α 8.0): um cartão só, "Línguas", com um livrinho; passar o mouse, focar ou clicar abre o menu lateral com os idiomas
+     (matérias com idioma: true). Com o seletor liberado aparecem todos, e o trancado leva cadeado; sem ele, só os que a pessoa pode abrir.
+     Sem nenhum, o cartão fica trancado como os outros. A chave antiga jarvis:lingua não é mais usada (nem apagada). */
   const IDIOMAS = () => (window.MATERIAS || []).filter((m) => m.idioma);
-  J.lingua = () => { let v = null; try { v = JSON.parse(localStorage.getItem("jarvis:lingua")); } catch (e) {} if (IDIOMAS().find((m) => m.id === v)) return v;
-    const livre = IDIOMAS().find((m) => pode("materia", m.id)); return (livre || IDIOMAS()[0] || {}).id; }; /* β 4.2: sem escolha salva, o primeiro idioma com acesso */
-  J.trocaLingua = (id) => { try { localStorage.setItem("jarvis:lingua", JSON.stringify(id)); } catch (e) {} const pag = document.getElementById("pagina"); if (pag && document.querySelector(".jv")) J.home(pag); };
+  function cartaoLinguas() {
+    const L = window.LINGUAS || { nome: "Línguas", icone: "livro", cor: "--acc" }, todos = IDIOMAS(), itens = pode("idiomas") ? todos : todos.filter((m) => pode("materia", m.id));
+    const miolo = `<span class="jv-ic" style="color:var(${esc(L.cor)})">${ICONE[L.icone] || ""}</span><span class="jv-nome">${esc(L.nome)}</span><span class="jv-desc">${esc(todos.map((m) => m.nome).join(", ").replace(/, ([^,]*)$/, " e $1"))}.</span>`;
+    if (!itens.length) return `<a class="jv-mat sem-acesso" href="#/codigos" style="--cor:var(${esc(L.cor)})" data-materia="linguas">${miolo}<span class="jv-tranca">${AC().CADEADO}</span></a>`;
+    return `<div class="jv-mat-idioma"><button type="button" class="jv-mat jv-ling-bt" style="--cor:var(${esc(L.cor)})" data-materia="linguas" aria-haspopup="true" aria-expanded="false" aria-controls="jv-ling-menu">${miolo}</button>
+      <div class="jv-ling-menu" id="jv-ling-menu" role="group" aria-label="Escolha um idioma">${itens.map((m) => { const livre = pode("materia", m.id);
+        return `<a class="jv-ling-item${livre ? "" : " sem-acesso"}" href="${esc(m.rota)}" data-lingua="${esc(m.id)}" style="--cor:var(${esc(m.cor)})" title="${esc(m.nome)}${livre ? ": " + esc(m.desc || "") : " (trancado)"}"><span class="jv-ling-letra">${esc(m.letra || m.nome[0])}</span><span class="jv-ling-nome">${esc(m.nome)}</span>${livre ? "" : `<span class="jv-ling-cad">${AC().CADEADO}</span>`}</a>`; }).join("")}</div></div>`;
+  }
   function cartao(m) {
     const livre = pode("materia", m.id);
     const conteudo = `<span class="jv-ic" style="color:var(${esc(m.cor)})">${ICONE[m.icone] || ""}</span><span class="jv-nome">${esc(m.nome)}</span><span class="jv-desc">${esc(m.desc || "")}</span>${m.pronta ? "" : `<span class="jv-breve">em breve</span>`}${livre ? "" : `<span class="jv-tranca">${AC().CADEADO}</span>`}`;
@@ -118,12 +126,11 @@
   }
   J.home = (el) => {
     const jarvisLivre = !!(AC() && AC().jarvis() && J.busca); /* β 4.2: busca do Jarvis só com o código (ou ADM) */
-    const P = window.PROJETO || { nome: "Jarvis" }, ling = J.lingua(), mats = (window.MATERIAS || []).filter((m) => !m.idioma || m.id === ling), suf = AC() ? AC().sufixo() : "";
-    const seletor = IDIOMAS().length > 1 && pode("idiomas") ? `<div class="jv-linguas" role="group" aria-label="Idioma da matéria de línguas">${IDIOMAS().map((m) => `<button type="button" data-lingua="${esc(m.id)}" aria-pressed="${m.id === ling}" title="${esc(m.nome)}${pode("materia", m.id) ? "" : " (trancado)"}"${pode("materia", m.id) ? "" : ` class="tranca"`} style="--cor:var(${esc(m.cor)})">${esc(m.letra || m.nome[0])}</button>`).join("")}</div>` : "";
+    const P = window.PROJETO || { nome: "Jarvis" }, mats = (window.MATERIAS || []).filter((m) => !m.idioma), suf = AC() ? AC().sufixo() : "";
     el.innerHTML = `<div class="jv">
       <header class="jv-cab"><div class="jv-titulo" tabindex="-1"><h1 title="Passe o mouse para mudar a cor">${esc(P.nome)}${window.VERSAO ? `<span class="jv-ver">${esc(window.VERSAO)}<span class="jv-suf${suf === ".ADM" ? " adm" : suf === ".tester" ? " tester" : ""}">${esc(suf)}</span></span>` : ""}</h1>
         <div class="jv-cor" role="group" aria-label="Cor do ${esc(P.nome)}"><label>cor<input type="range" min="0" max="${MATIZ_MAX}" step="1" value="50" aria-label="Cor, do vermelho ao lilás"></label><button type="button">voltar à cor original</button></div></div></header>
-      <nav class="jv-materias" aria-label="Matérias">${mats.map((m) => (m.idioma ? `<div class="jv-mat-idioma">${cartao(m)}${seletor}</div>` : cartao(m))).join("")}</nav>
+      <nav class="jv-materias" aria-label="Matérias">${mats.map(cartao).join("")}${IDIOMAS().length ? cartaoLinguas() : ""}</nav>
       <div class="jv-ilu"></div>
       <div class="jv-linha">${AC() ? `<a class="jv-cadeado" href="#/codigos" aria-label="Códigos de acesso" title="Códigos de acesso">${AC().CADEADO}</a>` : ""}${J.botaoAdesivos ? J.botaoAdesivos() : ""}${jarvisLivre ? `<form class="jv-pergunta jv-busca-ativa" role="search" aria-label="Buscar no ${esc(P.nome)}">
         <span class="jv-simb">${J.simboloJarvis ? J.simboloJarvis() : ""}</span><input type="text" placeholder="Perguntar algo ao ${esc(P.nome)}…" aria-label="Buscar no ${esc(P.nome)}" autocomplete="off" spellcheck="false"><kbd class="jv-atalho" title="atalho em qualquer página">Ctrl K</kbd>
@@ -140,7 +147,14 @@
     if (J.adesivos) J.adesivos(el); /* adesivos (β 3.6): camada atrás da interface + painel da engrenagem */
     /* acesso (β 4.1): matérias e engrenagem trancadas mostram o aviso e o duplo clique leva aos códigos */
     if (AC()) { el.querySelectorAll(".jv-mat.sem-acesso").forEach(AC().trancar); if (!pode("engrenagem", "painel")) AC().trancar(el.querySelector(".jv-engrenagem")); }
-    el.querySelectorAll(".jv-linguas [data-lingua]").forEach((b) => b.addEventListener("click", () => J.trocaLingua(b.dataset.lingua)));
+    if (AC()) el.querySelectorAll(".jv-ling-item.sem-acesso").forEach(AC().trancar);
+    { const cx = el.querySelector(".jv-mat-idioma"), bt = cx && cx.querySelector(".jv-ling-bt"); /* menu das línguas: o mouse e o foco abrem pelo CSS; o clique prende aberto */
+      if (bt) { const poe = (v) => { cx.classList.toggle("aberto", v); bt.setAttribute("aria-expanded", String(v)); };
+        bt.addEventListener("click", () => poe(!cx.classList.contains("aberto")));
+        const fora = (e) => { if (!document.body.contains(cx)) { document.removeEventListener("click", fora); document.removeEventListener("keydown", tecla); return; } if (!cx.contains(e.target)) poe(false); };
+        const tecla = (e) => { if (e.key === "Escape" && document.body.contains(cx)) { poe(false); if (cx.contains(document.activeElement)) document.activeElement.blur(); } };
+        cx.addEventListener("mouseleave", () => { if (!cx.classList.contains("aberto") && cx.contains(document.activeElement)) document.activeElement.blur(); }); /* sem isso, o foco de um clique segura o menu aberto */
+        document.addEventListener("click", fora); document.addEventListener("keydown", tecla); } }
     if (jarvisLivre) J.busca.monta(el.querySelector(".jv-pergunta"), "home");
   };
   /* rota de uma matéria registrada que ainda não existe (ex.: #/quimica/inicio): nunca tela em branco */

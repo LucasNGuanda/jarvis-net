@@ -406,6 +406,13 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - Testes: `tests/ge/TG12.js` (10 830 casos: cada grau × vértice × regra, contra seno e cosseno calculados à parte; cliques de verdade) e o bloco `_tg12()` do `confere-ge.py` (as 24 relações em 364 ângulos, inclusive a 0,001° dos pontos em que algo não existe; o bloco prova que acusa uma relação falsa).
 - Lições: (1) exercício sem correção automática reprova o `tvaria`: a demonstração (ex. 16) virou "o que vai na caixa da prova", com alternativas; (2) `.ctrls` é grade e espalha os botões: grupos de botões vão em `.bts` dentro de um `div` comum; (3) a busca por "identidades" acha o TG12 no top 3, não em 1º (o DM04, contagem dupla, vem antes): palavra que tem de ser achada vai no TÍTULO de uma seção.
 
+## α 8.0 (12/12/2026): cartão único "Línguas" com menu lateral (pedido do autor: "apenas uma aba línguas com um livrinho ... quando clica nela ou passa com o mouse em cima aparece o menu lateral para escolher um idioma")
+- A tela inicial tem um cartão só para os idiomas, **"Línguas"**, com um livro como desenho (`window.LINGUAS` em `assets/materias.js`: nome, ícone, cor). Passar o mouse, focar ou clicar abre o **menu lateral** à direita do cartão, com Russo, Alemão e Sânscrito (as matérias com `idioma: true`); clicar num idioma abre a matéria. O clique no cartão prende o menu aberto; Esc ou clique fora fecha. **Isto substitui a barrinha Я / DE / सं e o cartão que trocava de idioma**: o que este arquivo diz sobre eles é história.
+- Acesso: com o seletor liberado (`seletorIdioma`) o menu mostra os três, e o trancado aparece tracejado com cadeado (`AC().trancar`: aviso e duplo clique para os códigos); sem o seletor, só os idiomas que a pessoa pode abrir; sem nenhum, o cartão Línguas fica trancado como os outros e não há menu.
+- A chave `jarvis:lingua` não é mais usada (nem apagada do que já está salvo).
+- Código em `assets/home.js` (`cartaoLinguas`) e `assets/estilo.css` (`.jv-ling-*`). Em tela mais estreita que 1270 px o menu abre embaixo do cartão, para não sair da tela. Testes: `tacesso` (mouse, clique, Esc, clique fora, trancados, cabe em 1280 px), `thome` e `tmaterias`.
+- Lição: o Playwright espera para sempre ao clicar em elemento com `aria-disabled` (item trancado): usar `{ force: true }`.
+
 ## Para quem continuar daqui
 *(Passagem de bastão escrita no fim do chat de 15/11/2026, β 4.7. Tudo o que foi aprendido nesse chat está aqui ou no PROGRESSO.md.)*
 

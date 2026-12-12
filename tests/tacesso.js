@@ -19,7 +19,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
 
   // 1. visitante
   await zera();
-  const vis = await p.evaluate(() => ({ cards: [...document.querySelectorAll('.jv-materias a')].map((a) => a.getAttribute('href') + ':' + a.classList.contains('sem-acesso')).join(' '), roda: !!document.querySelector('.jv-ilu svg, .jv-ilu canvas'), campo: !!document.querySelector('.jv-pergunta input'), cad: document.querySelector('.jv-cadeado') ? document.querySelector('.jv-cadeado').getAttribute('href') : null, linguas: !!document.querySelector('.jv-linguas') }));
+  const vis = await p.evaluate(() => ({ cards: [...document.querySelectorAll('.jv-materias a')].map((a) => a.getAttribute('href') + ':' + a.classList.contains('sem-acesso')).join(' '), roda: !!document.querySelector('.jv-ilu svg, .jv-ilu canvas'), campo: !!document.querySelector('.jv-pergunta input'), cad: document.querySelector('.jv-cadeado') ? document.querySelector('.jv-cadeado').getAttribute('href') : null, linguas: !!document.querySelector('.jv-ling-menu') }));
   conf(/#\/fisica:true/.test(vis.cards) || /#\/inicio:true/.test(vis.cards) || vis.cards.split(' ').every((c) => c.endsWith(':true')), 'visitante: todos os cartões de matéria com cadeado', vis.cards);
   conf(vis.cards.split(' ').filter(Boolean).every((c) => c.endsWith(':true')), 'visitante: nenhum cartão aberto', vis.cards);
   conf(vis.roda && vis.campo, 'visitante: figura central e campo do Jarvis continuam', JSON.stringify([vis.roda, vis.campo]));
@@ -55,7 +55,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
     for (const h of AV[k].fecha) conf(await bloqueada(h), `  ${k}: ${h} continua trancada`);
     await ir('#/home');
     conf(!/\.(ADM|tester)/.test(await versao()), `  ${k}: versão sem sufixo`, await versao());
-    if (k === 'idiomas') conf(!!(await p.$('.jv-linguas')), '  idiomas: barrinha de idiomas aparece');
+    if (k === 'idiomas') conf(!!(await p.$('.jv-ling-menu')), '  idiomas: o cartão Línguas ganha o menu de idiomas');
     if (k === 'config') {
       const g = await p.evaluate(() => ({ trancadas: document.querySelectorAll('.jv .trancado').length, cards: document.querySelectorAll('.jv-materias a.sem-acesso').length }));
       conf(g.cards === 4, '  config: as matérias continuam trancadas', g.cards);
@@ -70,15 +70,34 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   { const r = await p.evaluate(() => ({ msg: document.querySelector('.cod-linha[data-linha=avulso] .cod-msg').textContent, anim: !!document.querySelector('.anim-acesso') })); conf(r.msg === 'código já usado' && !r.anim && (await chaves()) === 'quimica', 'código repetido: "código já usado", sem animação', JSON.stringify(r)); }
   await digita('adm', COD.adm); await pula(); await p.waitForTimeout(9500); await digita('adm', COD.adm);
   conf((await p.evaluate(() => document.querySelector('.cod-linha[data-linha=adm] .cod-msg').textContent)) === 'código já usado', 'ADM repetido também: "código já usado"');
-  // β 4.2: só o código do russo → barrinha com alemão e sânscrito trancados (cadeado), cartão do russo aberto
+  // α 8.0: cartão único "Línguas" com menu lateral. Só o código do russo → menu com os três, alemão e sânscrito trancados (cadeado)
+  const menuL = () => p.evaluate(() => { const m = document.querySelector('.jv-ling-menu'); return { cartao: (document.querySelector('[data-materia=linguas] .jv-nome') || {}).textContent, livro: !!document.querySelector('[data-materia=linguas] .jv-ic svg'), itens: [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua + ':' + a.getAttribute('href') + ':' + (a.classList.contains('sem-acesso') ? 'trancado' : 'livre')).join(' '), visivel: !!m && getComputedStyle(m).visibility === 'visible', semCartaoDeIdioma: !document.querySelector('.jv-materias [data-materia=russo], .jv-materias [data-materia=alemao], .jv-materias [data-materia=sanscrito]'), cards: document.querySelectorAll('.jv-materias .jv-mat').length }; });
   await zera(['idiomas']);
-  { const r = await p.evaluate(() => ({ nome: document.querySelector('.jv-mat-idioma .jv-nome').textContent, tranc: [...document.querySelectorAll('.jv-linguas button.tranca')].map((b) => b.dataset.lingua).join(',') }));
-    conf(r.nome === 'Russo' && r.tranc === 'alemao,sanscrito', 'código do russo: barrinha com alemão e sânscrito trancados', JSON.stringify(r)); }
-  await p.click('.jv-linguas [data-lingua=alemao]'); await p.waitForTimeout(250);
-  conf(await p.evaluate(() => document.querySelector('.jv-mat-idioma .jv-mat').classList.contains('sem-acesso')), 'trocar para o alemão sem o código dele: cartão com cadeado');
-  // só o código do alemão (sem o do russo): a barrinha aparece e o cartão começa no alemão
+  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.livro && r.cards === 4 && r.semCartaoDeIdioma && r.itens === 'russo:#/russo:livre alemao:#/alemao:trancado sanscrito:#/sanscrito:trancado' && !r.visivel, 'código do russo: um cartão só, "Línguas", com o livrinho; menu fechado, com russo livre e alemão e sânscrito trancados', JSON.stringify(r)); }
+  await p.hover('.jv-ling-bt'); await p.waitForTimeout(350);
+  conf((await menuL()).visivel, 'passar o mouse no cartão Línguas abre o menu lateral');
+  { const g = await p.evaluate(() => { const c = document.querySelector('.jv-ling-bt').getBoundingClientRect(), m = document.querySelector('.jv-ling-menu').getBoundingClientRect(); return { aoLado: m.left >= c.right - 1 && m.top < c.bottom && m.bottom > c.top, cabe: m.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth }; });
+    conf(g.aoLado && g.cabe, 'o menu fica ao lado direito do cartão e cabe na tela (1280 px), sem barra de rolagem', JSON.stringify(g)); }
+  await p.hover('.jv-ling-item[data-lingua=alemao]'); await p.waitForTimeout(200);
+  conf((await menuL()).visivel, 'levar o mouse do cartão até um idioma não fecha o menu');
+  await p.click('.jv-ling-item[data-lingua=alemao]', { force: true }); await p.waitForTimeout(300);
+  conf(await p.evaluate(() => location.hash === '#/home' && document.querySelector('.jv-ling-item[data-lingua=alemao]').classList.contains('trancado')), 'clicar no alemão sem o código dele: não sai do lugar (item trancado)');
+  await p.mouse.move(5, 500); await p.waitForTimeout(350);
+  conf(!(await menuL()).visivel, 'tirar o mouse fecha o menu');
+  await p.click('.jv-ling-bt'); await p.mouse.move(5, 500); await p.waitForTimeout(350);
+  conf((await menuL()).visivel && (await p.evaluate(() => document.querySelector('.jv-ling-bt').getAttribute('aria-expanded'))) === 'true', 'clicar no cartão prende o menu aberto, mesmo com o mouse longe');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(350);
+  conf(!(await menuL()).visivel, 'Esc fecha o menu');
+  await p.click('.jv-ling-bt'); await p.mouse.click(300, 600); await p.waitForTimeout(350);
+  conf(!(await menuL()).visivel, 'clicar fora fecha o menu');
+  await p.hover('.jv-ling-bt'); await p.waitForTimeout(300); await p.click('.jv-ling-item[data-lingua=russo]'); await p.waitForTimeout(600);
+  conf(await p.evaluate(() => location.hash === '#/russo'), 'clicar no russo, pelo menu, abre o Russo');
+  // só o código do alemão (sem o do russo): o menu aparece com o alemão livre
   await zera(['alemao']);
-  conf(await p.evaluate(() => !!document.querySelector('.jv-linguas') && document.querySelector('.jv-mat-idioma .jv-nome').textContent === 'Alemão' && !document.querySelector('.jv-mat-idioma .jv-mat').classList.contains('sem-acesso')), 'só o código do alemão: o cartão começa no alemão, aberto');
+  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.itens === 'russo:#/russo:trancado alemao:#/alemao:livre sanscrito:#/sanscrito:trancado', 'só o código do alemão: menu com o alemão livre e os outros dois trancados', JSON.stringify(r)); }
+  // sem nenhum código de idioma: o cartão Línguas fica trancado como os outros e não há menu
+  await zera(['fisica']);
+  conf(await p.evaluate(() => { const c = document.querySelector('[data-materia=linguas]'); return c.classList.contains('sem-acesso') && c.classList.contains('trancado') && !document.querySelector('.jv-ling-menu'); }), 'só o código da física: cartão Línguas trancado, sem menu');
   // Jarvis: sem o código o campo fica desativado com "em breve"; com o código, ativo
   await zera(['fisica']);
   conf(await p.evaluate(() => document.querySelector('.jv-pergunta input').disabled && /em breve/.test(document.querySelector('.jv-pergunta').textContent)), 'sem o código do Jarvis: campo desativado com "em breve"');
@@ -131,8 +150,8 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   conf(/α \d+\.\d+\.ADM$/.test((await versao()).trim()), 'ADM: versão com .ADM', await versao());
   conf(await p.evaluate(() => document.querySelector('.jv-ver .jv-suf').classList.contains('adm') && JARVIS.figuraCfg().id === 'buraconegro' && !!document.querySelector('.jv-ilu svg.jv-bn') && document.querySelector('.jv-ilu').style.visibility !== 'hidden' && !document.getElementById('pagina').style.transform), 'ADM (β 4.4): o buraco negro vira a figura central, ".ADM" dourado, nada escondido nem tremendo no fim');
   conf(await p.evaluate(() => !document.querySelector('.jv-ilu svg.jv-bn').classList.contains('real')), 'ADM (β 4.6): sem o título dourado, depois da explosão fica o buraco negro de arame');
-  const adm = await p.evaluate(() => ({ cards: document.querySelectorAll('.jv-materias a.sem-acesso').length, tr: document.querySelectorAll('.jv .trancado').length, ling: !!document.querySelector('.jv-linguas') }));
-  conf(adm.cards === 0 && adm.tr === 0 && adm.ling, 'ADM: nada trancado e barrinha de idiomas', JSON.stringify(adm));
+  const adm = await p.evaluate(() => ({ cards: document.querySelectorAll('.jv-materias a.sem-acesso').length, tr: document.querySelectorAll('.jv .trancado').length, ling: document.querySelectorAll('.jv-ling-item:not(.sem-acesso)').length }));
+  conf(adm.cards === 0 && adm.tr === 0 && adm.ling === 3, 'ADM: nada trancado e os três idiomas livres no menu das línguas', JSON.stringify(adm));
   for (const h of ['#/inicio', '#/experimental', '#/matematica-olimpiada', '#/quimica-experimentos', '#/russo-leitura', '#/alemao', '#/sanscrito']) conf(!(await bloqueada(h)), `ADM: ${h} abre`);
   await ir('#/codigos'); conf((await p.evaluate(() => [...document.querySelectorAll('.cod-chip')].map((c) => c.textContent).join(','))).length > 0, 'página de códigos mostra o que está destravado', await p.evaluate(() => [...document.querySelectorAll('.cod-chip')].map((c) => c.textContent).join(',')));
 
@@ -164,23 +183,23 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
     if (!ch.includes('tester')) { await p.evaluate(() => localStorage.setItem('jarvis:cor', JSON.stringify('esmeralda'))); await p.reload(); await p.waitForTimeout(500);
       conf(await p.evaluate(() => !document.querySelector('.jv').classList.contains('esmeralda') && !document.querySelector('.jv-excl-esmeralda')), `${nome}: sem o esmeralda (é do tester)`); await p.evaluate(() => localStorage.setItem('jarvis:cor', JSON.stringify('dourado'))); }
   }
-  // 6. troca de idioma (como ADM)
+  // 6. menu das línguas (como ADM): cada idioma com a rota e a cor dele, e o clique abre a matéria
   await ir('#/home');
   for (const [l, nome, rota, cor] of [['alemao', 'Alemão', '#/alemao', '--mDE'], ['sanscrito', 'Sânscrito', '#/sanscrito', '--mSA'], ['russo', 'Russo', '#/russo', '--mR']]) {
-    await p.click(`.jv-linguas [data-lingua=${l}]`); await p.waitForTimeout(250);
-    const r = await p.evaluate(() => { const c = document.querySelector('.jv-mat-idioma a'); return { nome: c.querySelector('.jv-nome').textContent, rota: c.getAttribute('href'), estilo: c.getAttribute('style') || '', salvo: JSON.parse(localStorage.getItem('jarvis:lingua')), apertado: (document.querySelector('.jv-linguas [aria-pressed=true]') || {}).dataset }; });
-    conf(r.nome === nome && r.rota === rota && r.estilo.includes(cor) && r.salvo === l, `troca de idioma → ${nome} (nome, rota, cor ${cor}, salvo)`, JSON.stringify(r));
+    await ir('#/home'); await p.hover('.jv-ling-bt'); await p.waitForTimeout(300);
+    const r = await p.evaluate((l) => { const a = document.querySelector(`.jv-ling-item[data-lingua=${l}]`); return { nome: a.querySelector('.jv-ling-nome').textContent, rota: a.getAttribute('href'), estilo: a.getAttribute('style') || '' }; }, l);
+    await p.click(`.jv-ling-item[data-lingua=${l}]`); await p.waitForTimeout(500);
+    const h = await p.evaluate(() => location.hash);
+    conf(r.nome === nome && r.rota === rota && r.estilo.includes(cor) && h === rota, `menu das línguas → ${nome} (nome, cor ${cor}, abre ${rota})`, JSON.stringify(r) + ' ' + h);
   }
-  await p.click('.jv-linguas [data-lingua=alemao]'); await p.reload(); await p.waitForTimeout(500);
-  conf((await p.evaluate(() => document.querySelector('.jv-mat-idioma .jv-nome').textContent)) === 'Alemão', 'o idioma escolhido continua depois de recarregar');
   await ir('#/alemao'); conf(await p.evaluate(() => document.querySelectorAll('.abas-materia .aba').length === 2 && !!document.querySelector('.jv-anim svg, .hero2 svg')), 'página do alemão: 2 abas e desenho');
 
-  // 7. exportar leva jarvis:acesso e jarvis:lingua
+  // 7. exportar leva jarvis:acesso
   await ir('#/inicio', 700);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bt-exp')]);
   const js = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
   const tem = (k) => Object.keys(js).some((x) => x === k || x.endsWith(k)) || JSON.stringify(js).includes(k);
-  conf(tem('jarvis:acesso') && tem('jarvis:lingua'), 'exportar leva jarvis:acesso e jarvis:lingua', Object.keys(js).filter((k) => /jarvis/.test(k)).join(','));
+  conf(tem('jarvis:acesso'), 'exportar leva jarvis:acesso', Object.keys(js).filter((k) => /jarvis/.test(k)).join(','));
 
   // 8. voltar a visitante
   await ir('#/codigos'); await p.click('[data-a=zerar]'); await p.waitForTimeout(300);
