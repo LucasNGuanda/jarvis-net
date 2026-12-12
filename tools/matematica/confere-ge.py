@@ -1117,5 +1117,87 @@ def _gaal():
     okk("GAAL coplanaridade: w = 2u − v com u = (1; 0; 2), v = (0; 1; 3): w = (2; −1; 1) e produto misto zero", v3dot((2, -1, 1), v3cr((1, 0, 2), (0, 1, 3))) == 0)
 _gaal()
 
+
+# ---------- TG12: hexágono trigonométrico ----------
+def _tg12():
+    from math import sin, cos, radians, degrees, sqrt, atan2
+    def okk(m, c): ok(c, m)
+    from fractions import Fraction as Fr
+    def seis(g):
+        s, c = sin(radians(g)), cos(radians(g)); return {"sen": s, "cos": c, "tg": s / c, "cotg": c / s, "sec": 1 / c, "cossec": 1 / s}
+    def perto(a, b, tol=1e-7): return abs(a - b) <= tol * max(1, abs(a), abs(b))
+    H = ["sen", "cos", "cotg", "cossec", "sec", "tg"]  # sentido horário
+    angs = [g for g in range(1, 360) if g % 90] + [b + d for b in (0, 90, 180, 270) for d in (0.001, -0.001)]
+    # as 24 relações, escritas pela posição no hexágono
+    rel = []
+    for i, x in enumerate(H):
+        X = lambda k: H[(i + k) % 6]
+        if i < 3: rel.append((f"{x}·{X(3)} = 1", lambda v, a=x, b=X(3): (v[a] * v[b], 1)))
+        rel.append((f"{x} = {X(-1)}·{X(1)}", lambda v, a=x, b=X(-1), c=X(1): (v[a], v[b] * v[c])))
+        rel.append((f"{x} = {X(1)}/{X(2)}", lambda v, a=x, b=X(1), c=X(2): (v[a], v[b] / v[c])))
+        rel.append((f"{x} = {X(-1)}/{X(-2)}", lambda v, a=x, b=X(-1), c=X(-2): (v[a], v[b] / v[c])))
+    rel += [("sen² + cos² = 1", lambda v: (v["sen"] ** 2 + v["cos"] ** 2, 1)), ("tg² + 1 = sec²", lambda v: (v["tg"] ** 2 + 1, v["sec"] ** 2)), ("1 + cotg² = cossec²", lambda v: (1 + v["cotg"] ** 2, v["cossec"] ** 2))]
+    okk(f"TG12 o hexágono guarda 3 + 6 + 12 + 3 = 24 relações", len(rel) == 24 and len(set(r[0] for r in rel)) == 24)
+    ruins = [(n, g) for n, f in rel for g in angs if not perto(*f(seis(g)), tol=1e-6)]
+    okk(f"TG12 as 24 relações valem em {len(angs)} ângulos (inteiros de 1° a 359° fora dos eixos e a 0,001° de 0°, 90°, 180° e 270°)" + (f" → {ruins[:4]}" if ruins else ""), not ruins and len(angs) == 364)
+    # a prova de que o conferidor acusa: uma relação falsa (sec = tg·cos) tem de falhar
+    okk("TG12 o conferidor acusa uma relação falsa (sec = tg·cos)", any(not perto(seis(g)["sec"], seis(g)["tg"] * seis(g)["cos"]) for g in angs))
+    # as relações do enunciado do autor, uma a uma
+    for nome, f in [("sen = tg·cos", lambda v: (v["sen"], v["tg"] * v["cos"])), ("cos = sen·cotg", lambda v: (v["cos"], v["sen"] * v["cotg"])), ("sec = tg·cossec", lambda v: (v["sec"], v["tg"] * v["cossec"])), ("tg = sen/cos", lambda v: (v["tg"], v["sen"] / v["cos"])), ("cotg = cos/sen", lambda v: (v["cotg"], v["cos"] / v["sen"]))]:
+        okk(f"TG12 {nome} em todos os ângulos", all(perto(*f(seis(g)), tol=1e-6) for g in angs))
+    # tabela de 30°, 45° e 60°
+    r2, r3 = sqrt(2), sqrt(3)
+    TAB = {30: (1 / 2, r3 / 2, r3 / 3, r3, 2 * r3 / 3, 2), 45: (r2 / 2, r2 / 2, 1, 1, r2, r2), 60: (r3 / 2, 1 / 2, r3, r3 / 3, 2, 2 * r3 / 3)}
+    for g, linha in TAB.items():
+        v = seis(g); okk(f"TG12 tabela de {g}°: sen, cos, tg, cotg, sec, cossec", all(perto(v[k], x) for k, x in zip(["sen", "cos", "tg", "cotg", "sec", "cossec"], linha)))
+    okk("TG12 números primeiro (30°): 1/4 + 3/4 = 1; 1/3 + 1 = 4/3 = (2√3/3)²; 1 + 3 = 4 = 2²", Fr(1, 4) + Fr(3, 4) == 1 and Fr(1, 3) + 1 == Fr(12, 9) == Fr(4, 3) and perto((2 * r3 / 3) ** 2, 4 / 3))
+    # perto dos pontos em que algo não existe: tg e sec explodem em 90°, cotg e cossec em 0°
+    okk("TG12 limites: a 0,001° de 90°, |tg| e |sec| passam de 50 000; a 0,001° de 0°, |cotg| e |cossec| também", all(abs(seis(90 + d)[k]) > 5e4 for d in (0.001, -0.001) for k in ("tg", "sec")) and all(abs(seis(d)[k]) > 5e4 for d in (0.001, -0.001) for k in ("cotg", "cossec")))
+    okk("TG12 |sec| ≥ 1 e |cossec| ≥ 1 em todos os ângulos", all(abs(seis(g)["sec"]) >= 1 - 1e-12 and abs(seis(g)["cossec"]) >= 1 - 1e-12 for g in angs))
+    # as 13 expressões de simplificar (transcritas à mão) e as dos exemplos e do exercício 16
+    SIMP = [("(1 − cos²)·cossec = sen", lambda v: ((1 - v["cos"] ** 2) * v["cossec"], v["sen"])), ("(1 − sen²)·sec = cos", lambda v: ((1 - v["sen"] ** 2) * v["sec"], v["cos"])),
+        ("(sec² − 1)·cotg = tg", lambda v: ((v["sec"] ** 2 - 1) * v["cotg"], v["tg"])), ("(cossec² − 1)·tg = cotg", lambda v: ((v["cossec"] ** 2 - 1) * v["tg"], v["cotg"])),
+        ("tg·cos·cossec = 1", lambda v: (v["tg"] * v["cos"] * v["cossec"], 1)), ("sen·sec·cotg = 1", lambda v: (v["sen"] * v["sec"] * v["cotg"], 1)),
+        ("sec − cos = sen·tg", lambda v: (v["sec"] - v["cos"], v["sen"] * v["tg"])), ("cossec − sen = cos·cotg", lambda v: (v["cossec"] - v["sen"], v["cos"] * v["cotg"])),
+        ("tg + cotg = sec·cossec", lambda v: (v["tg"] + v["cotg"], v["sec"] * v["cossec"])), ("(sec − cos)(cossec − sen) = sen·cos", lambda v: ((v["sec"] - v["cos"]) * (v["cossec"] - v["sen"]), v["sen"] * v["cos"])),
+        ("sec² + cossec² = sec²·cossec²", lambda v: (v["sec"] ** 2 + v["cossec"] ** 2, (v["sec"] * v["cossec"]) ** 2)), ("(1 + tg²)/(1 + cotg²) = tg²", lambda v: ((1 + v["tg"] ** 2) / (1 + v["cotg"] ** 2), v["tg"] ** 2)),
+        ("(sec + tg)(sec − tg) = 1", lambda v: ((v["sec"] + v["tg"]) * (v["sec"] - v["tg"]), 1))]
+    EXS = [("exemplo 2a: (sec − cos)·cotg = sen", lambda v: ((v["sec"] - v["cos"]) * v["cotg"], v["sen"])), ("exemplo 2b: (cossec − sen)·tg = cos", lambda v: ((v["cossec"] - v["sen"]) * v["tg"], v["cos"])),
+        ("exemplo 2c: (tg + cotg)·sen = sec", lambda v: ((v["tg"] + v["cotg"]) * v["sen"], v["sec"])), ("exemplo 3c e chefão (c): sec⁴ − tg⁴ = sec² + tg² = 1 + 2tg²", lambda v: (v["sec"] ** 4 - v["tg"] ** 4, 1 + 2 * v["tg"] ** 2)),
+        ("ex. 16a: sen/cossec + cos/sec = 1", lambda v: (v["sen"] / v["cossec"] + v["cos"] / v["sec"], 1)), ("ex. 16b: (1 + tg²)·cos² = 1", lambda v: ((1 + v["tg"] ** 2) * v["cos"] ** 2, 1)),
+        ("ex. 16c: sec/cos − tg/cotg = 1", lambda v: (v["sec"] / v["cos"] - v["tg"] / v["cotg"], 1))]
+    for nome, f in SIMP + EXS:
+        # perto dos pontos indefinidos os números são enormes: a comparação é relativa ao tamanho dos termos
+        def bate(g):
+            a, b = f(seis(g)); return abs(a - b) <= 1e-6 * max(1, abs(a), abs(b))
+        okk(f"TG12 {nome}, em {len(angs)} ângulos", all(bate(g) for g in angs))
+    okk("TG12 são 13 expressões de simplificar", len(SIMP) == 13)
+    # ternos: as outras cinco a partir de uma, nos quatro quadrantes
+    n = 0
+    for a, b, c in [(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17), (20, 21, 29)]:
+        assert a * a + b * b == c * c
+        for q in (1, 2, 3, 4):
+            al = degrees(atan2(a, b)); g = [0, al, 180 - al, 180 + al, 360 - al][q]; v = seis(g); ss = 1 if q in (1, 2) else -1; sc = 1 if q in (1, 4) else -1
+            esp = {"sen": ss * a / c, "cos": sc * b / c, "tg": ss * sc * a / b, "cotg": ss * sc * b / a, "sec": sc * c / b, "cossec": ss * c / a}
+            if not all(perto(v[k], esp[k]) for k in esp): okk(f"TG12 terno {(a, b, c)} no quadrante {q}", False)
+            n += 1
+    okk(f"TG12 os seis valores de 7 ternos pitagóricos nos 4 quadrantes ({n} casos), com os sinais certos", n == 28)
+    okk("TG12 exemplo 1: tg = 3/4 no 1º quadrante → cotg 4/3, sec 5/4, cos 4/5, sen 3/5, cossec 5/3", Fr(9, 16) + 1 == Fr(25, 16) and Fr(3, 4) * Fr(4, 5) == Fr(3, 5) and Fr(9, 25) + Fr(16, 25) == 1)
+    # ex. 14: tg + cotg = k ⇒ sec² + cossec² = k²; ex. 15: sec − tg = d ⇒ sec = (d + 1/d)/2
+    okk("TG12 tg + cotg = k ⇒ sec² + cossec² = k², em todos os ângulos", all(perto(seis(g)["sec"] ** 2 + seis(g)["cossec"] ** 2, (seis(g)["tg"] + seis(g)["cotg"]) ** 2, tol=1e-6) for g in angs))
+    okk("TG12 sec − tg = d ⇒ sec = (d + 1/d)/2, em todos os ângulos", all(perto(seis(g)["sec"], ((seis(g)["sec"] - seis(g)["tg"]) + 1 / (seis(g)["sec"] - seis(g)["tg"])) / 2, tol=1e-6) for g in angs))
+    okk("TG12 ex. 13: sec² − tg² = 1 e cossec² − cotg² = 1 nos ângulos inteiros", all(perto(seis(g)["sec"] ** 2 - seis(g)["tg"] ** 2, 1, tol=1e-6) and perto(seis(g)["cossec"] ** 2 - seis(g)["cotg"] ** 2, 1, tol=1e-6) for g in angs if g == int(g)))
+    # chefão: a sequência a1 = sen, a2 = cos, a(n+1) = a(n)/a(n−1)
+    bom = True
+    for g in (17, 73, 128, 201, 307):
+        v = seis(g); a = [v["sen"], v["cos"]]
+        for _ in range(12): a.append(a[-1] / a[-2])
+        bom = bom and all(perto(a[i], v[H[i]]) for i in range(6)) and all(perto(a[i + 6], a[i]) for i in range(8)) and all(perto(a[i + 3] * a[i], 1) for i in range(11))
+    okk("TG12 chefão (a): a sequência dá sen, cos, cotg, cossec, sec, tg, repete de 6 em 6 e a(n+3) = 1/a(n), em 5 ângulos", bom)
+    okk("TG12 chefão (d): s + 1/s = 2 só com s = 1 (varredura de s em (0; 1]) e então s¹⁰ + 1/s¹⁰ = 2", all(k / 1000 + 1000 / k > 2 for k in range(1, 1000)) and 1 + 1 == 2)
+    mn = min((seis(g / 10)["tg"] ** 2 + seis(g / 10)["cotg"] ** 2, g / 10) for g in range(1, 900))
+    okk(f"TG12 chefão (e): o mínimo de tg² + cotg² no 1º quadrante é 2, em 45° (varredura de 0,1°) → {mn}", perto(mn[0], 2) and mn[1] == 45)
+_tg12()
+
 print("\n" + ("tudo certo" if not falhas else f"{falhas} FALHA(S)"))
 sys.exit(1 if falhas else 0)

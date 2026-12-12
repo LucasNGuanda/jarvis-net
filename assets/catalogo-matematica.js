@@ -40,6 +40,7 @@ window.CATALOGO.push(
     ["TG01","Arcos e Ângulos",[],true],
     ["TG02","Trigonometria no Triângulo Retângulo",[],true],
     ["TG03","Ciclo Trigonométrico",[],true],
+    ["TG12","Hexágono Trigonométrico",[],true],
     ["TG04","Introdução às Equações Trigonométricas",[],true],
     ["TG05","Arcos Compostos",[],true],
     ["TG06","Transformações Trigonométricas",[],true],

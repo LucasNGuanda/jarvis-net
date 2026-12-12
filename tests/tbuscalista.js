@@ -22,6 +22,9 @@ const LISTA = [
   ['derivda', ['tema:matematica/CI03', 'tema:matematica/CI04', 'tema:F04'], 'letra faltando'],
   /* plural e singular */
   ['matriz', ['tema:matematica/MD01'], 'singular de título no plural'],
+  ['hexágono', ['tema:matematica/TG12'], 'tema novo: hexágono trigonométrico'],
+  ['secante', ['tema:matematica/TG12'], 'função apresentada no TG12'],
+  ['identidades', ['tema:matematica/TG12'], 'as identidades do hexágono'],
   ['determinante', ['tema:matematica/MD02'], 'singular'],
   ['lentes', ['tema:O09'], 'plural exato'],
   ['espelho esferico', ['tema:O07'], 'singular de título no plural'],
