@@ -23,7 +23,7 @@ const U = RAIZ;
       const ruins = [];
       for (const a of document.querySelectorAll('#pagina a[href^="#/"]')) {
         const pd = a.getAttribute('href').slice(2).split('/'), ns = MATERIAS.some((m) => m.id === pd[0] && m.id !== 'fisica') && pd[1], mid = ns ? pd[0] : 'fisica', cod = ns ? pd[1] : pd[0], anc = ns ? pd[2] : pd[1];
-        if (AREAS.some((x) => x.inicio === cod) || cod === 'sumario' || (!ns && MATERIAS.some((m) => m.id === cod))) continue;
+        if (AREAS.some((x) => x.inicio === cod) || cod === 'sumario' || cod === 'creditos' || (!ns && MATERIAS.some((m) => m.id === cod))) continue;
         const info = F.achar(cod, mid);
         if (!info) ruins.push('link para tema inexistente: ' + a.getAttribute('href'));
         else if (anc && info.chave === (mid === 'fisica' ? location.hash.slice(2).split('/')[0] : location.hash.slice(2).split('/').slice(0, 2).join('/')) && !document.getElementById(anc)) ruins.push('âncora sem alvo: ' + a.getAttribute('href'));
