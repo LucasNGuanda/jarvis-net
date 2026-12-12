@@ -133,6 +133,7 @@
         <button type="submit" disabled aria-label="Enviar (em breve)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         <span class="jv-breve">em breve</span>
       </form>`}</div>
+      <p class="jv-cred"><a href="#/creditos">Créditos e licenças</a></p>
     </div>`;
     seletorCor(el.querySelector(".jv"));
     J.desenhaFigura(el.querySelector(".jv-ilu"));
