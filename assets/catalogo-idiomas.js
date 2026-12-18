@@ -87,7 +87,7 @@ window.CATALOGO.push(
     ["JG06","Partículas I: wa, ga, o, no, mo",[],true],
     ["JG07","Partículas II: ni, e, de, to, kara, made",[],true],
     ["JG08","Substantivos, pronomes e a série ko, so, a, do",[],true],
-    ["JG09","Verbos: os grupos e a forma polida",[]],
+    ["JG09","Verbos: os grupos e a forma polida",[],true],
     ["JG10","Passado e negativo",[]],
     ["JG11","Adjetivos em i e em na",[]],
     ["JG12","A forma te",[]],

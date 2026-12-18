@@ -177,6 +177,40 @@ NOTAS_PT.update({
  "dm_anaf": "Quando os demonstrativos se referem a coisas que nem quem fala nem quem ouve está vendo, ou a conceitos (abstratos), eles cumprem um papel aparentado, mas diferente, o anafórico. Os distais anafóricos são usados para informação que quem fala e quem ouve compartilham.",
  "dm_soko": "(Soko em vez de asoko) daria a entender que B não compartilha esse conhecimento sobre Sapporo, o que não combina com o sentido da frase.",
  "dm_medial": "Os mediais anafóricos são usados para falar de experiência ou conhecimento que quem fala e quem ouve não compartilham."})
+NOTAS_PT.update({
+ "vb_fim": "Os verbos (動詞, dōshi) em japonês ficam rigidamente presos ao fim da oração. Isso quer dizer que a posição do predicado é sempre o fim da frase.",
+ "vb_tempos": "Os verbos têm dois tempos indicados pela conjugação: passado e não passado. A diferença de sentido entre presente e futuro não é indicada pela conjugação. Em geral não há ambiguidade, porque o contexto deixa claro se quem fala se refere ao presente ou ao futuro.",
+ "vb_grupos": "No léxico, quase todo verbo japonês pertence a exatamente um dos três grupos regulares de conjugação a seguir.",
+ "vb_2a": "Grupo 2a (上一段, kami ichidan, ao pé da letra \"uma linha de cima\"): verbos com radical terminado em -i. A forma terminal sempre rima com -iru. Exemplos: \"ver\" (見る, miru), \"vestir\" (着る, kiru).",
+ "vb_2b": "Grupo 2b (下一段, shimo ichidan, ao pé da letra \"uma linha de baixo\"): verbos com radical terminado em -e. A forma terminal sempre rima com -eru. Exemplos: \"comer\" (食べる, taberu), \"dar\" (a alguém de posição mais baixa ou mais íntima) (くれる, kureru). (Alguns verbos do Grupo 1 se parecem com os do Grupo 2b, mas o radical deles termina em r-, não em -e.)",
+ "vb_1": "Grupo 1 (五段, godan, ao pé da letra \"cinco linhas\"): verbos com radical terminado em consoante. Quando ela é r- e o verbo termina em -eru, a forma terminal não mostra se o verbo é do Grupo 1 ou do Grupo 2b; por exemplo, \"voltar\" (帰る, kaeru).",
+ "vb_sa": "Grupo sa: tem um só membro, \"fazer\" (する, suru).",
+ "vb_ka": "Grupo ka: também tem um só membro, \"vir\" (来る, kuru).",
+ "vb_masu": "A terminação polida -masu se conjuga como um verbo do grupo 1, só que as formas negativas do imperfectivo e do perfectivo são, respectivamente, -masen e -masen deshita.",
+ "vb_radicais": "As formas acima são só as formas-radical dos verbos; a elas é preciso juntar as várias terminações verbais para obter o verbo conjugado por inteiro.",
+ "st_irr": "Forma irrealis (未然形, mizenkei), -a (e -ō): é usada no negativo simples (dos verbos) e nas construções causativa e passiva. O uso mais comum dessa forma é com o auxiliar -nai, que põe o verbo no negativo.",
+ "st_cont": "Forma continuativa (連用形, ren'yōkei), -i: é usada num papel de ligação (um tipo de construção de verbos em série). É a forma-radical mais produtiva: recebe várias terminações e auxiliares, e pode até aparecer sozinha, num sentido parecido com o da terminação -te.",
+ "st_term": "Forma terminal (終止形, shūshikei), -u: é usada no fim das orações, na posição de predicado. Também é chamada de forma simples (基本形, kihonkei) ou forma de dicionário (辞書形, jishokei): é a forma em que os verbos aparecem num dicionário.",
+ "on_regra": "As conjugações de alguns verbos e adjetivos diferem das regras de formação prescritas por causa de mudanças eufônicas. Quase todas essas mudanças são, elas mesmas, regulares.",
+ "on_iku": "Há uma outra mudança, irregular: \"ir\" (行く, iku), que tem uma forma continuativa excepcional: iki (行き) + te (て) → itte (行って), iki (行き) + ta (た) → itta (行った) etc.",
+ "gi_exc": "Esse sistema de classificação funciona para todos os verbos japoneses, com três exceções: aru (ある) é um verbo de cinco linhas, e tanto shinai (しない) quanto konai (こない) são classificados como verbos irregulares.",
+ "gi_ingenua": "Um porém de classificar os verbos com exatidão é que é preciso já conhecer a forma negativa do verbo. Na prática, as pessoas costumam aprender primeiro a forma simples.",
+ "gi_erro": "Estratégias ingênuas como esta tendem a errar nos verbos de cinco linhas terminados em ru (る): especificamente, quando eles rimam com -iru ou -eru. Por isso, quando a estratégia ingênua conclui que um verbo é de uma linha, é mais eficiente confirmar a classificação num dicionário.",
+ "gi_mais": "Há muito mais verbos de cinco linhas do que verbos de uma linha.",
+ "gi_nao": "Os verbos que não rimam com -iru nem com -eru são verbos de cinco linhas.",
+ "gi_iru": "Dos 112 verbos comuns em -iru listados no JMdict, 70 [cerca de 62%] são verbos de uma linha.",
+ "gi_eru": "Dos 514 verbos comuns em -eru listados no JMdict, 485 [cerca de 94%] são verbos de uma linha.",
+ "gi_2sil": "Verbos com kanji e 2 sílabas são inconclusivos. Por exemplo, ki-ru (切る) e mi-ru (見る) têm ambos 2 sílabas e pertencem a categorias diferentes (cinco linhas e uma linha, respectivamente).",
+ "gi_homo": "Porém há muitos verbos que, apesar de terem a mesma grafia, têm sentidos diferentes e pertencem a grupos diferentes.",
+ "gi_amb": "Porém a ambiguidade costuma desaparecer quando os verbos estão conjugados de algum modo, porque grupos diferentes se conjugam com pronúncias ligeiramente diferentes.",
+ "gi_hira": "Os verbos escritos inteiramente em hiragana são verbos de cinco linhas. Por exemplo, \"levar um susto\" (びびる, bibiru) e \"cair para a frente\" (のめる, nomeru) são verbos de cinco linhas.",
+ "gi_1oku": "Os verbos com kanji, 1 okurigana e 3 sílabas ou mais são verbos de cinco linhas. Por exemplo, \"prometer\" (契る, chi-gi-ru) e \"ridicularizar\" (嘲る, a-za-ke-ru) são verbos de cinco linhas.",
+ "gi_2oku": "Os verbos com kanji e 2 okurigana costumam ser verbos de uma linha. Por exemplo, \"levantar-se\" (起きる, okiru) e \"comer\" (食べる, taberu) são verbos de uma linha.",
+ "cj_grupo": "Nos verbos japoneses, o radical do verbo fica invariável em todas as conjugações. Mas os padrões de conjugação variam conforme a categoria do verbo. Por exemplo, shiru (知る) e kiru (着る) pertencem a categorias diferentes (godan e ichidan, respectivamente) e por isso seguem padrões diferentes. Assim, saber a categoria de um verbo é essencial para conjugá-lo.",
+ "cj_dic": "Os verbos são conjugados a partir da sua \"forma de dicionário\", em que o último kana é retirado ou trocado de algum modo.",
+ "cj_ichi": "Os verbos ichidan são mais simples de conjugar: o último kana, que é sempre ru (る), é simplesmente retirado ou trocado pelo sufixo adequado.",
+ "cj_yomu": "Como se vê acima, o verbo godan \"ler\" (読む, yomu) tem um radical fixo, yo- (読〜), e um radical de conjugação que muda conforme a finalidade: yoma- (読ま〜, linha 1), yomi- (読み〜, linha 2), yomu (読む, linha 3), yome- (読め〜, linha 4) e yomo- (読も〜, linha 5). Ao contrário dos radicais godan, os radicais ichidan já são radicais de conjugação, e o último kana do radical fica fixo em todas as conjugações.",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -630,10 +664,84 @@ for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分"
 NOMS = {"dem": DEMS, "series": [{"s": s_, "pt": SERIE_PT[s_]} for s_ in SERIES], "rodape": [{"en": r_, "pt": ROD_PT.get(r_, "")} for r_ in NM.get("rodape", [])], "pron": PRONS, "niveis": [{"en": n_, "pt": NIVEL_PR.get(n_, "")} for n_ in NM.get("niveis", [])], "resp": RESP, "colet": COLET, "pal": {k: _pal[k]["r"] for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分", "代名詞") if k in _pal}, "medida": MED_DEM}
 
 
+# ---------------------------------------------------------------- verbos (JG09 em diante)
+# Banco de verbos = os verbos de que as fontes dão o GRUPO e a forma de dicionário com a leitura. O grupo de cada um é lido da fonte
+# (tabela, lista ou frase de regra); à mão ficam só a palavra em inglês exigida na glosa da fonte e a tradução.
+VB = D["verbos"]; _N = D["notas"]
+VB_PT = [  # [escrita, leitura, palavra em inglês que tem de estar numa glosa da fonte, tradução do site]
+ ["書く", "kaku", "write", "escrever"], ["見る", "miru", "see", "ver"], ["食べる", "taberu", "eat", "comer"], ["する", "suru", "do", "fazer"], ["来る", "kuru", "come", "vir"],
+ ["使う", "tsukau", "use", "usar"], ["読む", "yomu", "read", "ler"], ["止める", "tomeru", "stop", "parar (algo)"], ["切る", "kiru", "cut", "cortar"], ["着る", "kiru", "wear", "vestir"],
+ ["帰る", "kaeru", "return", "voltar (para casa)"], ["変える", "kaeru", "change", "mudar (algo)"], ["要る", "iru", "need", "precisar"], ["居る", "iru", "exist", "existir, estar"],
+ ["入る", "hairu", "enter", "entrar"], ["走る", "hashiru", "run", "correr"], ["知る", "shiru", "know", "saber"], ["喋る", "shaberu", "talk", "conversar"],
+ ["湿る", "shimeru", "damp", "ficar úmido"], ["閉める", "shimeru", "close", "fechar"], ["くれる", "kureru", "give", "dar (a mim)"], ["ある", "aru", "be", "haver, existir (coisas)"],
+ ["行く", "iku", "go", "ir"], ["起きる", "okiru", "get up", "levantar-se"], ["びびる", "bibiru", "surprised", "levar um susto"], ["のめる", "nomeru", "fall forward", "cair para a frente"],
+ ["契る", "chigiru", "pledge", "prometer"], ["嘲る", "azakeru", "ridicule", "ridicularizar"]]
+# de onde a fonte tira o grupo de cada verbo: (escrita, leitura) → [grupo, onde]
+_grp = {}
+def _poe(k, r, g, onde):
+    ch = (k, r)
+    if ch in _grp: exige(_grp[ch][0] == g, "grupo divergente nas fontes: %s %s (%s × %s)" % (k, r, _grp[ch], g)); _grp[ch][1].append(onde)
+    else: _grp[ch] = [g, [onde]]
+_COLG = {"1": "godan", "1w": "godan", "2a": "ichidan", "2b": "ichidan", "sa": "suru", "ka": "kuru"}
+for (k_, r_), c_ in zip(VB["conj_cab"], ["1", "2a", "2b", "sa", "ka"]): _poe(k_, r_, _COLG[c_], "tabela de conjugação")
+_term = [x for x in VB["radicais"] if x["nome"] == "Terminal"][0]["cols"]
+for c_, v_ in _term.items(): _poe(v_[0][0], v_[0][1].replace(".", ""), _COLG[c_], "tabela das formas-radical")
+for x in VB["grupos"]: _poe(x["verbo"], x["vr"], x["grupo"], "tabela Verb groups")
+for x in VB["comp"]: _poe(x["verbo"], x["vr"], x["grupo"], "tabela de comparação")
+for x in VB["excecoes"]: _poe(x["k"], x["r"], "godan", "lista das exceções comuns")
+for x in VB["pares"]:
+    _poe(x["godan"]["k"], x["r"], "godan", "tabela dos pares"); _poe(x["ichidan"]["k"], x["r"], "ichidan", "tabela dos pares")
+for k_, r_, g_, nk, ped in [["くれる", "kureru", "ichidan", "vb_2b", "(くれる, kureru)"], ["着る", "kiru", "ichidan", "vb_2a", "(着る, kiru)"], ["ある", "aru", "godan", "gi_exc", "aru (ある) is a quinquegrade verb"],
+                            ["起きる", "okiru", "ichidan", "gi_2oku", "(起きる, okiru)"], ["びびる", "bibiru", "godan", "gi_hira", "(びびる, bibiru)"], ["のめる", "nomeru", "godan", "gi_hira", "(のめる, nomeru)"],
+                            ["契る", "chigiru", "godan", "gi_1oku", "(契る, chi-gi-ru)"], ["嘲る", "azakeru", "godan", "gi_1oku", "(嘲る, a-za-ke-ru)"], ["知る", "shiru", "godan", "cj_grupo", "shiru (知る) and kiru (着る) belong to different verb categories (godan and ichidan, respectively)"]]:
+    exige(nk in _N and ped in _N[nk]["en"], "frase de regra sem o verbo: %s em %s" % (k_, nk)); _poe(k_, r_, g_, "frase de regra")
+# 行く: a tabela de classificação dá 行かない como cinco linhas, e a frase da mudança de som escreve 行く (iku)
+exige(any(x["k"] == "行かない" and x["grupo"] == "godan" for x in VB["classe"]) and "(行く, iku)" in _N["on_iku"]["en"], "行く sem apoio na fonte"); _poe("行く", "iku", "godan", "tabela de classificação")
+_FORMA = {"polite imperfective": "masu", "plain perfective": "ta", "plain negative imperfective": "nai", "plain negative perfective": "nakatta", "-te form (gerundive)": "te", "provisional conditional": "ba", "past conditional": "tara",
+          "volitional": "vol", "passive": "pass", "causative": "caus", "potential": "pot", "Negative": "nai", "Polite": "masu", "Polite form": "masu", "Potential": "pot", "Potential form": "pot", "Hortative": "vol", "Volitional form": "vol"}
+FORMA_PT = {"dic": "forma de dicionário", "masu": "polida (-masu)", "nai": "negativa simples (-nai)", "ta": "passado simples (-ta)", "nakatta": "negativa do passado (-nakatta)", "te": "forma -te", "ba": "condicional (-ba)", "tara": "condicional (-tara)",
+            "vol": "volitiva (-ō, -yō)", "pass": "passiva", "caus": "causativa", "pot": "potencial"}
+_formas = {}  # (k, r) → {forma: [{k, r, onde}]}
+_colv = dict(zip(["1", "2a", "2b", "sa", "ka"], [tuple(x) for x in VB["conj_cab"]]))
+REGRA_F = {}
+for c_ in VB["conj"]:
+    exige(c_["forma"] in _FORMA, "forma sem id: " + c_["forma"]); f_ = _FORMA.get(c_["forma"])
+    REGRA_F.setdefault(f_, []); REGRA_F[f_] += [c_["regra"]] if c_["regra"] not in REGRA_F[f_] else []
+    if c_["nota"] == "1" and f_ == "pot": continue   # 出来る: a nota da fonte diz que é outro verbo
+    _formas.setdefault(_colv[c_["col"]], {}).setdefault(f_, []).append({"k": c_["k"].replace("・", ""), "r": c_["r"].replace(".", ""), "corte": c_["r"], "onde": "tabela de conjugação"})
+for x in VB["grupos"] + VB["comp"]:
+    if x["forma"] == "Dictionary": continue
+    exige(x["forma"] in _FORMA, "forma sem id: " + x["forma"]); _formas.setdefault((x["verbo"], x["vr"]), {}).setdefault(_FORMA[x["forma"]], []).append({"k": x["k"], "r": x["r"], "corte": None, "onde": "tabela Verb groups" if x in VB["grupos"] else "tabela de comparação"})
+VERBOS = []
+for k_, r_, en_, pt_ in VB_PT:
+    exige((k_, r_) in _grp, "verbo sem grupo na fonte: %s %s" % (k_, r_)); gl = VB["glosas"].get(k_ + "|" + r_, [])
+    exige(any(en_ in g for g in gl), "verbo sem a glosa exigida: %s %s (%s) %s" % (k_, r_, en_, gl))
+    fs = {}
+    for f_, lst in _formas.get((k_, r_), {}).items():
+        # a mesma forma em duas tabelas: a leitura tem de ser a mesma (ō e ou contam como iguais); a escrita em kana da tabela Verb groups (みない) fica como variante
+        rs = set(x["r"].replace("ō", "ou") for x in lst); exige(len(rs) == 1, "leituras divergentes: %s %s %s" % (k_, f_, [x["r"] for x in lst]))
+        pri = [x for x in lst if x["onde"] == "tabela de conjugação"] or lst
+        fs[f_] = {"k": pri[0]["k"], "r": pri[0]["r"], "corte": pri[0]["corte"], "onde": sorted(set(x["onde"] for x in lst)), "var": sorted(set(x["k"] for x in lst if x["k"] != pri[0]["k"]))}
+    g_ = _grp.get((k_, r_), ["", []])
+    VERBOS.append({"k": k_, "r": r_, "grupo": g_[0], "onde": sorted(set(g_[1])), "en": next((g for g in gl if en_ in g), ""), "pt": pt_, "f": fs})
+exige(len(set((v["k"], v["r"]) for v in VERBOS)) == len(VERBOS), "verbo repetido no banco")
+RAD_PT = {"Irrealis": "irrealis (do negativo)", "Continuative": "continuativa (de ligação)", "Terminal": "terminal (de dicionário)", "Hypothetical": "hipotética", "Imperative": "imperativa"}
+RADS = [{"nome": x["nome"], "pt": RAD_PT[x["nome"]], "ja": x["ja"], "cols": {c: [[a.replace("・", ""), b] for a, b in v] for c, v in x["cols"].items()}} for x in VB["radicais"]]
+ONB_PT = ["vira っ (consoante dobrada)", "vira ん, e o t seguinte fica sonoro (d)", "vira い", "vira い, e o t seguinte fica sonoro (d)"]
+ONB = [{"fins": x["fins"], "en": x["vira"], "pt": ONB_PT[i], "voz": x["voz"], "ex": x["ex"]} for i, x in enumerate(VB["onbin"])]
+CLASSE_PT = {"to not think": "não pensar", "to not go": "não ir", "to not wake up": "não acordar", "to not eat": "não comer"}
+CLASSE = [dict(x, pt=CLASSE_PT[x["en"]]) for x in VB["classe"]]
+_v = {(v["k"], v["r"]): v for v in VERBOS}
+EXC = [{"k": x["k"], "r": x["r"], "en": x["en"], "pt": _v[(x["k"], x["r"])]["pt"]} for x in VB["excecoes"]]
+PARES_V = [{"r": x["r"], "godan": {"k": x["godan"]["k"], "en": x["godan"]["en"], "pt": _v[(x["godan"]["k"], x["r"])]["pt"]}, "ichidan": {"k": x["ichidan"]["k"], "en": x["ichidan"]["en"], "pt": _v[(x["ichidan"]["k"], x["r"])]["pt"]}} for x in VB["pares"]]
+exige("-masen" in _N["vb_masu"]["en"] and "-masen deshita" in _N["vb_masu"]["en"], "frase do -masen mudou")
+VERBS = {"lista": VERBOS, "formaPt": FORMA_PT, "regraF": REGRA_F, "radicais": RADS, "onbin": ONB, "iku": VB["iku"], "classe": CLASSE, "excecoes": EXC, "pares": PARES_V, "rodape": VB["conj_rodape"],
+         "medida": {"verbos": len(VERBOS), "godan": sum(v["grupo"] == "godan" for v in VERBOS), "ichidan": sum(v["grupo"] == "ichidan" for v in VERBOS), "comMasu": sum("masu" in v["f"] for v in VERBOS), "comNai": sum("nai" in v["f"] for v in VERBOS)}}
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

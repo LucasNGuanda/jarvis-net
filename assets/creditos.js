@@ -32,7 +32,7 @@
       ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884); sete frases de A. Einstein, Zur Elektrodynamik bewegter Körper (Annalen der Physik, 1905), e a tradução inglesa de Meghnad Saha (1920)"],
     ] },
     { parte: "Japonês", itens: [
-      ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas do hiragana e do katakana, leitura (romanização Hepburn), pronúncia e regras de escrita; lista dos kanji do primeiro ano com sentido e leituras; frases sobre kanji, leituras on e kun, okurigana e furigana"],
+      ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas do hiragana e do katakana, leitura (romanização Hepburn), pronúncia e regras de escrita; lista dos kanji do primeiro ano com sentido e leituras; frases sobre kanji, leituras on e kun, okurigana e furigana; frases de exemplo com transliteração, regras de gramática, tabelas de partículas, pronomes, demonstrativos e verbos"],
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "o kana de cada leitura dos kanji e as definições das palavras em katakana (um verbete por kanji ou palavra)"],
     ] },
     { parte: "Sânscrito", itens: [

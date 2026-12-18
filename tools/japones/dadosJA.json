@@ -59,6 +59,16 @@
    "nome": "Wikipedia (en), Japanese particles",
    "url": "https://en.wikipedia.org/wiki/Japanese_particles",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese godan and ichidan verbs",
+   "url": "https://en.wikipedia.org/wiki/Japanese_godan_and_ichidan_verbs",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese conjugation",
+   "url": "https://en.wikipedia.org/wiki/Japanese_conjugation",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2321,6 +2331,166 @@
    "en": "The anaphoric medials are used to refer to experience or knowledge that is not shared between the speaker and listener.",
    "pagina": "Japanese grammar",
    "trecho": "The anaphoric medials are used to refer to experience or knowledge that is not shared between the speaker and listener."
+  },
+  "vb_fim": {
+   "en": "Verbs (動詞, dōshi) in Japanese are rigidly constrained to the end of a clause. This means that the predicate position is always located at the end of a sentence.",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|Verbs|動詞|dōshi}} in Japanese are rigidly constrained to the end of a clause. This means that the ''predicate position'' is always located at the end of a sentence."
+  },
+  "vb_tempos": {
+   "en": "Verbs have two tenses indicated by conjugation, past and non-past. The semantic difference between present and future is not indicated by means of conjugation. Usually there is no ambiguity as context makes it clear whether the speaker is referring to the present or future.",
+   "pagina": "Japanese grammar",
+   "trecho": "Verbs have two tenses indicated by conjugation, past and non-past. The semantic difference between present and future is not indicated by means of conjugation. Usually there is no ambiguity as context makes it clear whether the speaker is referring to the present or future."
+  },
+  "vb_grupos": {
+   "en": "Lexically, nearly every verb in Japanese is a member of exactly one of the following three regular conjugation groups",
+   "pagina": "Japanese grammar",
+   "trecho": "Lexically, nearly every verb in Japanese is a member of exactly one of the following three regular ''conjugation groups''"
+  },
+  "vb_2a": {
+   "en": "Group 2a (上一段, kami ichidan, lit. upper 1-row): verbs with a stem ending in -i. The terminal stem form always rhymes with -iru. Examples: \"to see\" (見る, miru), \"to wear\" (着る, kiru).",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|Group 2a|上一段|kami ichidan|lit. upper 1-row}}: verbs with a stem ending in {{transliteration|ja|-i}}. The terminal stem form always rhymes with {{transliteration|ja|-iru}}. Examples: {{nihongo3|\"to see\"|見る|miru}}, {{nihongo3|\"to wear\"|着る|kiru}}."
+  },
+  "vb_2b": {
+   "en": "Group 2b (下一段, shimo ichidan, lit. lower 1-row): verbs with a stem ending in -e. The terminal stem form always rhymes with -eru. Examples: \"to eat\" (食べる, taberu), \"to give\" (to someone of lower or more intimate status) (くれる, kureru). (Some Group 1 verbs resemble Group 2b verbs, but their stems end in r-, not -e.)",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|Group 2b|下一段|shimo ichidan|lit. lower 1-row}}: verbs with a stem ending in {{transliteration|ja|-e}}. The terminal stem form always rhymes with {{transliteration|ja|-eru}}. Examples: {{nihongo3|\"to eat\"|食べる|taberu}}, {{nihongo3|\"to give\" (to someone of lower or more intimate status)|くれる|kureru}}. (Some Group 1 verbs resemble Group 2b verbs, but their stems end in {{transliteration|ja|r-}"
+  },
+  "vb_1": {
+   "en": "Group 1 (五段, godan, lit. 5-row): verbs with a stem ending in a consonant. When this is r- and the verb ends in -eru, it is not apparent from the terminal form whether the verb is Group 1 or Group 2b, e.g. \"to return\" (帰る, kaeru).",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|Group 1|五段|godan|lit. 5-row}}: verbs with a stem ending in a consonant. When this is {{transliteration|ja|r-}} and the verb ends in {{transliteration|ja|-eru}}, it is not apparent from the terminal form whether the verb is Group 1 or Group 2b, e.g. {{nihongo3|\"to return\"|帰る|kaeru}}."
+  },
+  "vb_sa": {
+   "en": "sa-group: which has only one member, \"to do\" (する, suru).",
+   "pagina": "Japanese grammar",
+   "trecho": "{{transliteration|ja|sa}}-group: which has only one member, {{nihongo3|\"to do\"|する|suru}}."
+  },
+  "vb_ka": {
+   "en": "ka-group: which also has one member, \"to come\" (来る, kuru).",
+   "pagina": "Japanese grammar",
+   "trecho": "{{transliteration|ja|ka}}-group: which also has one member, {{nihongo3|\"to come\"|来る|kuru}}."
+  },
+  "vb_masu": {
+   "en": "The polite ending -masu conjugates as a group 1 verb, except that the negative imperfective and perfective forms are -masen and -masen deshita respectively",
+   "pagina": "Japanese grammar",
+   "trecho": "The polite ending {{transliteration|ja|-masu}} conjugates as a group 1 verb, except that the negative imperfective and perfective forms are {{transliteration|ja|-masen}} and {{transliteration|ja|-masen deshita}} respectively"
+  },
+  "vb_radicais": {
+   "en": "The above are only the stem forms of the verbs; to these one must add various verb endings in order to get the fully conjugated verb.",
+   "pagina": "Japanese grammar",
+   "trecho": "The above are only the stem forms of the verbs; to these one must add various verb endings in order to get the fully conjugated verb."
+  },
+  "st_irr": {
+   "en": "Irrealis form (未然形, mizenkei) -a (and -ō): is used for plain negative (of verbs), causative and passive constructions. The most common use of this form is with the -nai auxiliary that turns verbs into their negative (predicate) form.",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|''Irrealis form''|未然形|mizenkei}} {{transliteration|ja|-a}} (and {{transliteration|ja|-ō}}): is used for plain negative (of verbs), causative and passive constructions. The most common use of this form is with the {{transliteration|ja|-nai}} auxiliary that turns verbs into their negative (predicate) form."
+  },
+  "st_cont": {
+   "en": "Continuative form (連用形, ren'yōkei) -i: is used in a linking role (a kind of serial verb construction). This is the most productive stem form, taking on a variety of endings and auxiliaries, and can even occur independently in a sense similar to the -te ending.",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|''Continuative form''|連用形|ren'yōkei}} {{transliteration|ja|-i}}: is used in a linking role (a kind of [[serial verb construction]]). This is the most productive stem form, taking on a variety of endings and auxiliaries, and can even occur independently in a sense similar to the {{transliteration|ja|-te}} ending."
+  },
+  "st_term": {
+   "en": "Terminal form (終止形, shūshikei) -u: is used at the ends of clauses in predicate positions. This form is also variously known as plain form (基本形, kihonkei) or dictionary form (辞書形, jishokei) – it is the form that verbs are listed under in a dictionary.",
+   "pagina": "Japanese grammar",
+   "trecho": "{{nihongo|''Terminal form''|終止形|shūshikei}} {{transliteration|ja|-u}}: is used at the ends of clauses in [[predicate (grammar)|predicate]] positions. This form is also variously known as {{nihongo|''plain form''|基本形|kihonkei}} or {{nihongo|''[[dictionary form]]''|辞書形|jishokei}} – it is the form that verbs are listed under in a dictionary."
+  },
+  "on_regra": {
+   "en": "Conjugations of some verbs and adjectives differ from the prescribed formation rules because of euphonic changes. Nearly all of these euphonic changes are themselves regular.",
+   "pagina": "Japanese grammar",
+   "trecho": "Conjugations of some verbs and adjectives differ from the prescribed formation rules because of euphonic changes. Nearly all of these euphonic changes are themselves regular."
+  },
+  "on_iku": {
+   "en": "There is one other irregular change: to go (行く, iku), for which there is an exceptional continuative form: iki (行き) + te (て) → itte (行って), iki (行き) + ta (た) → itta (行った), etc.",
+   "pagina": "Japanese grammar",
+   "trecho": "There is one other irregular change: {{nihongo3|to go|行く|iku}}, for which there is an exceptional continuative form: {{nihongo||行き|iki}} + {{nihongo||て|te}} → {{nihongo||行って|itte}}, {{nihongo||行き|iki}} + {{nihongo||た|ta}} → {{nihongo||行った|itta}}, etc."
+  },
+  "gi_exc": {
+   "en": "This classification system works for all Japanese verbs, with three exceptions: aru (ある) is a quinquegrade verb, and both shinai (しない) and konai (こない) are instead classified as irregular verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "This classification system works for all Japanese verbs, with three exceptions: {{nihongo||ある|aru}} is a quinquegrade verb, and both {{nihongo||しない|shinai}} and {{nihongo||こない|konai}} are instead classified as [[Japanese irregular verbs|irregular verbs]]."
+  },
+  "gi_ingenua": {
+   "en": "A caveat of accurately classifying verb groups is that you must have pre-existing knowledge of the verb's negative form. In practice, people tend to learn the verb's plain form first.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "A caveat of accurately classifying verb groups is that you must have pre-existing knowledge of the verb's negative form. In practice, people tend to learn the verb's plain form first."
+  },
+  "gi_erro": {
+   "en": "Naive strategies, such as this one, tend to misidentify quinquegrade verbs ending with ru (る)—specifically, when quinquegrade verbs rhyme with -iru (〜ぃる) or -eru (〜ぇる). Therefore, when a unigrade verb is concluded from a naive strategy, it is more efficient to confirm the verb's classification in a dictionary.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Naive strategies, such as this one, tend to misidentify quinquegrade verbs ending with {{nihongo||る|ru}}—specifically, when quinquegrade verbs rhyme with {{nihongo||〜ぃる|-iru}} or {{nihongo||〜ぇる|-eru}}. Therefore, when a unigrade verb is concluded from a naive strategy, it is more efficient to confirm the verb's classification in a dictionary."
+  },
+  "gi_mais": {
+   "en": "There are far more quinquegrade verbs than unigrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "There are far more quinquegrade verbs<ref name=\"jmdictdb-godan\" /> than unigrade verbs."
+  },
+  "gi_nao": {
+   "en": "Verbs that do not rhyme with -iru (〜ぃる) or -eru (〜ぇる) are quinquegrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Verbs that do '''not''' rhyme with {{nihongo||〜ぃる|-iru}} or {{nihongo||〜ぇる|-eru}} are '''quinquegrade verbs'''."
+  },
+  "gi_iru": {
+   "en": "70 of the 112 -iru (〜ぃる) common verbs [ca. 62%] listed in JMdict are unigrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "70 of the 112 {{nihongo||〜ぃる|-iru}} common verbs [ca. 62%] listed in JMdict are unigrade verbs."
+  },
+  "gi_eru": {
+   "en": "485 of the 514 -eru (〜ぇる) common verbs [ca. 94%] listed in JMdict are unigrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "485 of the 514 {{nihongo||〜ぇる|-eru}} common verbs [ca. 94%] listed in JMdict are unigrade verbs."
+  },
+  "gi_2sil": {
+   "en": "Kanji verbs with 2 syllables are inconclusive. For example, ki-ru (切る) and mi-ru (見る) are both 2-syllable verbs, yet belong to different categories (quinquegrade and unigrade, respectively)",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Kanji verbs with 2 syllables are '''inconclusive'''. For example, {{nihongo||切る|ki-ru}} and {{nihongo||見る|mi-ru}} are both 2-syllable verbs, yet belong to different categories (quinquegrade and unigrade, respectively)"
+  },
+  "gi_homo": {
+   "en": "However there are many verbs that, despite having the same spelling, have different meanings and belong to different verb groups.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "However there are many verbs that, despite having the same spelling, have different meanings and belong to different verb groups."
+  },
+  "gi_amb": {
+   "en": "However, ambiguity is usually removed if the verbs have been conjugated somehow, because different word groups conjugate with slightly varying pronunciations.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "However, ambiguity is usually removed if the verbs have been conjugated somehow, because different word groups conjugate with slightly varying pronunciations."
+  },
+  "cj_grupo": {
+   "en": "For Japanese verbs, the verb stem remains invariant among all conjugations. However, conjugation patterns vary according to a verb's category. For example, shiru (知る) and kiru (着る) belong to different verb categories (godan and ichidan, respectively) and therefore follow different conjugation patterns. As such, knowing a verb's category is essential for conjugating Japanese verbs.",
+   "pagina": "Japanese conjugation",
+   "trecho": "For Japanese verbs, the verb stem remains invariant among all conjugations. However, conjugation patterns vary according to a verb's category. For example, {{nihongo||知る|shiru}} and {{nihongo||着る|kiru}} belong to different verb categories (godan and ichidan, respectively) and therefore follow different conjugation patterns. As such, knowing a verb's category is essential for conjugating Japanese v"
+  },
+  "cj_dic": {
+   "en": "Verbs are conjugated from their \"dictionary form\", where the final kana is either removed or changed in some way.",
+   "pagina": "Japanese conjugation",
+   "trecho": "Verbs are conjugated from their \"''dictionary form''\", where the final [[kana]] is either removed or changed in some way."
+  },
+  "cj_ichi": {
+   "en": "Ichidan verbs are simpler to conjugate: the final kana, which is always ru (る), is simply removed or replaced with the appropriate inflectional suffix.",
+   "pagina": "Japanese conjugation",
+   "trecho": "Ichidan verbs are simpler to conjugate: the final kana, which is always {{nihongo||る|ru}}, is simply removed or replaced with the appropriate [[inflectional suffix]]."
+  },
+  "gi_hira": {
+   "en": "Verbs written entirely in hiragana are quinquegrade verbs. For example, to be surprised (びびる, bibiru) and to fall forward (のめる, nomeru) are quinquegrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Verbs written entirely in hiragana are '''quinquegrade verbs'''. For example, {{nihongo|to be surprised|びびる|bibiru}} and {{nihongo|to fall forward|のめる|nomeru}} are quinquegrade verbs."
+  },
+  "gi_1oku": {
+   "en": "Kanji verbs with 1 okurigana and 3+ syllables are quinquegrade verbs. For example, to pledge (契る, chi-gi-ru) and to ridicule (嘲る, a-za-ke-ru) are quinquegrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Kanji verbs with 1 okurigana and 3+ syllables are '''quinquegrade verbs'''. For example, {{nihongo|to pledge|契る|chi-gi-ru}} and {{nihongo|to ridicule|嘲る|a-za-ke-ru}} are quinquegrade verbs."
+  },
+  "gi_2oku": {
+   "en": "Kanji verbs with 2 okurigana are usually unigrade verbs. For example, to get up (起きる, okiru) and to eat (食べる, taberu) are unigrade verbs.",
+   "pagina": "Japanese godan and ichidan verbs",
+   "trecho": "Kanji verbs with 2 okurigana are usually '''unigrade verbs'''. For example, {{nihongo|to get up|起きる|okiru}} and {{nihongo|to eat|食べる|taberu}} are unigrade verbs."
+  },
+  "cj_yomu": {
+   "en": "As can be seen above, the godan verb to read (読む, yomu) has a static verb stem, yo- (読〜), and a dynamic conjugational stem which changes depending on the purpose: yoma‑ (読ま〜, row 1), yomi‑ (読み〜, row 2), yomu (読む, row 3), yome‑ (読め〜, row 4) and yomo‑ (読も〜, row 5). Unlike godan verb stems, ichidan verb stems are also functional conjugational stems, with the final kana of the stem remaining static in all conjugations.",
+   "pagina": "Japanese conjugation",
+   "trecho": "As can be seen above, the godan verb {{nihongo|to read|読む|yomu}} has a static verb stem, {{nihongo||読〜|yo-}}, and a dynamic conjugational stem which changes depending on the purpose: {{nihongo||読'''ま'''〜|yo'''ma'''‑|row 1}}, {{nihongo||読'''み'''〜|yo'''mi'''‑|row 2}}, {{nihongo||読'''む'''|yo'''mu'''|row 3}}, {{nihongo||読'''め'''〜|yo'''me'''‑|row 4}} and {{nihongo||読'''も'''〜|yo'''mo'''‑|row 5}}. Unlike"
   }
  },
  "notas_brutas": {
@@ -16849,5 +17019,1763 @@
    }
   ],
   "trecho": "|+ Demonstratives ! ! ko- !! so- !! a- !! do- |- ! -re | kore{{pb}}this one | sore{{pb}}that one | are{{pb}}that one over there | dore{{pb}}which one? |- ! -no | kono{{pb}}(of) this | sono{{pb}}(of) that | ano{{pb}}(of) that over there | dono{{pb}}(of) what? |- ! -nna | konna{{pb}}like this | sonna{{pb}}like that | anna{{pb}}like that over there | donna{{pb}}what sort of? |- ! -ko | koko{{pb}}here"
+ },
+ "verbos": {
+  "glosas": {
+   "する|suru": [
+    "do",
+    "to do"
+   ],
+   "メモる|memoru": [
+    "write a memo"
+   ],
+   "ミスる|misuru": [
+    "make a mistake"
+   ],
+   "ダブる|daburu": [
+    "to double"
+   ],
+   "禁じる|kinjiru": [
+    "forbid"
+   ],
+   "達する|tassuru": [
+    "reach"
+   ],
+   "あいつ|aitsu": [
+    "pejorative"
+   ],
+   "見る|miru": [
+    "to see",
+    "to look, ma-row"
+   ],
+   "いる|iru": [
+    "to be",
+    "to be [animate]",
+    "to exist"
+   ],
+   "出来る|dekiru": [
+    "to be able to do",
+    "to be possible",
+    "to come out"
+   ],
+   "要る|iru": [
+    "to need"
+   ],
+   "食べる|taberu": [
+    "to eat"
+   ],
+   "飲む|nomu": [
+    "to drink",
+    "to drink/swallow"
+   ],
+   "考える|kangaeru": [
+    "to think"
+   ],
+   "知る|shiru": [
+    "to know"
+   ],
+   "打つ|utsu": [
+    "to hit"
+   ],
+   "好む|konomu": [
+    "to like / to prefer [emotive]"
+   ],
+   "見える|mieru": [
+    "to be visible [non-emotive]"
+   ],
+   "歩く|aruku": [
+    "to walk"
+   ],
+   "帰る|kaeru": [
+    "to return",
+    "to return, to go home",
+    "to go home"
+   ],
+   "着る|kiru": [
+    "to wear",
+    "to put on clothing"
+   ],
+   "くれる|kureru": [
+    "to give (to someone of lower or more intimate status)"
+   ],
+   "切る|kiru": [
+    "to cut"
+   ],
+   "練る|neru": [
+    "to knead"
+   ],
+   "寝る|neru": [
+    "to sleep"
+   ],
+   "来る|kuru": [
+    "to come"
+   ],
+   "死ぬ|shinu": [
+    "to die"
+   ],
+   "往ぬ|inu": [
+    "to go/to die"
+   ],
+   "始める|hajimeru": [
+    "someone or something begins an activity",
+    "to begin"
+   ],
+   "始まる|hajimaru": [
+    "an activity begins"
+   ],
+   "出す|dasu": [
+    "to take/put out",
+    "to emit"
+   ],
+   "出る|deru": [
+    "to exit"
+   ],
+   "消す|kesu": [
+    "to extinguish",
+    "to erase"
+   ],
+   "消える|kieru": [
+    "to go out"
+   ],
+   "開ける|akeru": [
+    "to open [something]",
+    "to open"
+   ],
+   "開く|aku": [
+    "to open/to be open"
+   ],
+   "付ける|tsukeru": [
+    "to attach [something]",
+    "to attach"
+   ],
+   "付く|tsuku": [
+    "to attach/to be attached"
+   ],
+   "閉める|shimeru": [
+    "to close [something]",
+    "to close"
+   ],
+   "閉まる|shimaru": [
+    "to close/to be closed",
+    "to close (intransitive)"
+   ],
+   "見つける|mitsukeru": [
+    "to find"
+   ],
+   "見つかる|mitsukaru": [
+    "to be found"
+   ],
+   "抜く|nuku": [
+    "to extract"
+   ],
+   "抜ける|nukeru": [
+    "to come out",
+    "to shed/spill/desert"
+   ],
+   "起こす|okosu": [
+    "to wake [someone] up"
+   ],
+   "起きる|okiru": [
+    "to wake up",
+    "to get up"
+   ],
+   "生む|umu": [
+    "to give birth"
+   ],
+   "生まれる|umareru": [
+    "to be born"
+   ],
+   "離れる|hanareru": [
+    "to leave"
+   ],
+   "生ける|ikeru": [
+    "living"
+   ],
+   "良かろう|yokarō": [
+    "OK"
+   ],
+   "です|desu": [
+    "polite",
+    "be"
+   ],
+   "行く|iku": [
+    "to go"
+   ],
+   "ござる/御座る|gozaru": [
+    "be"
+   ],
+   "存じる|zonjiru": [
+    "know, think"
+   ],
+   "くださる|kudasaru": [
+    "to get"
+   ],
+   "なさる|nasaru": [
+    "to do"
+   ],
+   "ござる|gozaru": [
+    "to be"
+   ],
+   "いらっしゃる|irassharu": [
+    "to be/come/go"
+   ],
+   "おっしゃる|ossharu": [
+    "to say"
+   ],
+   "弱く|yowaku": [
+    "weakly [adv]"
+   ],
+   "するする|surusuru": [
+    "smoothly (sliding)"
+   ],
+   "会う|au": [
+    "to meet (with)"
+   ],
+   "話す|hanasu": [
+    "to speak (with)",
+    "to speak"
+   ],
+   "書く|kaku": [
+    "to write",
+    "to write; to draw, ka-row"
+   ],
+   "見られる|mirareru": [
+    "to be able to see"
+   ],
+   "食べられる|taberareru": [
+    "to be able to eat"
+   ],
+   "飲まれる|nomareru": [
+    "to be drunk"
+   ],
+   "飲める|nomeru": [
+    "to be able to drink"
+   ],
+   "考えさせる|kangaesaseru": [
+    "to cause to think"
+   ],
+   "思い知る|omoishiru": [
+    "to realize"
+   ],
+   "思い知らせる|omoishiraseru": [
+    "to cause to realize/to teach a lesson"
+   ],
+   "食べれる|tabereru": [
+    "to be able to eat"
+   ],
+   "ある|aru": [
+    "to be [inanimate]",
+    "to be"
+   ],
+   "開く|hiraku": [
+    "to open"
+   ],
+   "開いてある|hiraitearu": [
+    "opened and is still open"
+   ],
+   "寝ている|neteiru": [
+    "is sleeping"
+   ],
+   "閉まっている|shimatteiru": [
+    "is closed"
+   ],
+   "おく|oku": [
+    "to put/place"
+   ],
+   "食べておく|tabeteoku": [
+    "eat in advance"
+   ],
+   "開けておく|aketeoku": [
+    "keep it open"
+   ],
+   "歩いて行く|aruiteiku": [
+    "keep walking"
+   ],
+   "くる|kuru": [
+    "to come"
+   ],
+   "降る|furu": [
+    "fall",
+    "to fall"
+   ],
+   "降ってくる|futtekuru": [
+    "start to fall"
+   ],
+   "生きる|ikiru": [
+    "live"
+   ],
+   "異なる|kotonaru": [
+    "differ"
+   ],
+   "異なってくる|kotonattekuru": [
+    "come to differ"
+   ],
+   "書き始める|kakihajimeru": [
+    "start to write"
+   ],
+   "着く|tsuku": [
+    "to arrive"
+   ],
+   "着き始める|tsukihajimeru": [
+    "have all started to arrive"
+   ],
+   "輝く|kagayaku": [
+    "to shine"
+   ],
+   "輝き出す|kagayakidasu": [
+    "to start shining"
+   ],
+   "みる|miru": [
+    "to see"
+   ],
+   "してみる|shitemiru": [
+    "try to do"
+   ],
+   "なおす|naosu": [
+    "to correct/heal"
+   ],
+   "書きなおす|kakinaosu": [
+    "rewrite"
+   ],
+   "あがる|agaru": [
+    "to rise"
+   ],
+   "立つ|tatsu": [
+    "to stand"
+   ],
+   "立ち上がる|tachiagaru": [
+    "stand up"
+   ],
+   "出来上がる|dekiagaru": [
+    "be completed"
+   ],
+   "あり得る|ariuru": [
+    "is possible"
+   ],
+   "溺れる|oboreru": [
+    "drown"
+   ],
+   "溺れかける|oborekakeru": [
+    "about to drown"
+   ],
+   "きる|kiru": [
+    "to cut"
+   ],
+   "食べきる|tabekiru": [
+    "to eat it all"
+   ],
+   "揉む|momu": [
+    "to rub"
+   ],
+   "揉み消す|momikesu": [
+    "to rub out, to extinguish"
+   ],
+   "込む|komu": [
+    "to enter deeply/plunge"
+   ],
+   "話し込む|hanashikomu": [
+    "to be deep in conversation"
+   ],
+   "下げる|sageru": [
+    "to lower"
+   ],
+   "引く|hiku": [
+    "to pull"
+   ],
+   "引き下げる|hikisageru": [
+    "to pull down"
+   ],
+   "過ぎる|sugiru": [
+    "to exceed"
+   ],
+   "言う|iu": [
+    "to say"
+   ],
+   "言いすぎる|iisugiru": [
+    "to say too much, to overstate"
+   ],
+   "行き付ける|ikitsukeru": [
+    "be used to (going)"
+   ],
+   "続ける|tsuzukeru": [
+    "to continue"
+   ],
+   "降り続ける|furitsuzukeru": [
+    "to keep falling"
+   ],
+   "通す|tōsu": [
+    "to show/thread/lead"
+   ],
+   "読む|yomu": [
+    "to read",
+    "row 3"
+   ],
+   "読み通す|yomitōsu": [
+    "to finish reading"
+   ],
+   "走る|hashiru": [
+    "to run"
+   ],
+   "走り抜ける|hashirinukeru": [
+    "to run through"
+   ],
+   "残す|nokosu": [
+    "to leave behind"
+   ],
+   "思う|omou": [
+    "to think"
+   ],
+   "思い残す|omoinokosu": [
+    "to regret"
+   ],
+   "残る|nokoru": [
+    "to be left behind"
+   ],
+   "生き残る|ikinokoru": [
+    "to survive"
+   ],
+   "分ける|wakeru": [
+    "to divide/split/classify"
+   ],
+   "使う|tsukau": [
+    "use"
+   ],
+   "使い分ける|tsukaiwakeru": [
+    "to indicate the proper way to use"
+   ],
+   "忘れる|wasureru": [
+    "to forget"
+   ],
+   "聞く|kiku": [
+    "to ask"
+   ],
+   "聞き忘れる|kikiwasureru": [
+    "to forget to ask"
+   ],
+   "抱く|daku": [
+    "to hug"
+   ],
+   "抱き合う|dakiau": [
+    "to hug each other"
+   ],
+   "得る|eru": [
+    "to earn, a-row"
+   ],
+   "受ける|ukeru": [
+    "to take"
+   ],
+   "買う|kau": [
+    "to buy"
+   ],
+   "待つ|matsu": [
+    "to wait"
+   ],
+   "かえ・る|kaeru": [
+    "to return"
+   ],
+   "い・る|iru": [
+    "to need"
+   ],
+   "か・える|kaeru": [
+    "to change"
+   ],
+   "入る|hairu": [
+    "to enter"
+   ],
+   "喋る|shaberu": [
+    "to talk"
+   ],
+   "びびる|bibiru": [
+    "to be surprised"
+   ],
+   "のめる|nomeru": [
+    "to fall forward"
+   ],
+   "契る|chigiru": [
+    "to pledge"
+   ],
+   "嘲る|azakeru": [
+    "to ridicule"
+   ],
+   "御座る|gozaru": [
+    "contracted from goza aru"
+   ],
+   "居る|iru": [
+    "to exist"
+   ],
+   "変える|kaeru": [
+    "to change"
+   ],
+   "湿る|shimeru": [
+    "to be damp/wet"
+   ],
+   "止める|tomeru": [
+    "to stop"
+   ]
+  },
+  "radicais": [
+   {
+    "nome": "Irrealis",
+    "ja": [
+     "未然形",
+     "mizenkei"
+    ],
+    "cols": {
+     "1w": [
+      [
+       "使わ",
+       "tsukaw.a"
+      ],
+      [
+       "使お",
+       "tsuka.o"
+      ]
+     ],
+     "1": [
+      [
+       "書か",
+       "kak.a"
+      ],
+      [
+       "書こ",
+       "kak.o"
+      ]
+     ],
+     "2a": [
+      [
+       "見",
+       "mi."
+      ]
+     ],
+     "2b": [
+      [
+       "食べ",
+       "tabe."
+      ]
+     ],
+     "sa": [
+      [
+       "さ",
+       "sa"
+      ],
+      [
+       "し",
+       "shi"
+      ],
+      [
+       "せ",
+       "se"
+      ]
+     ],
+     "ka": [
+      [
+       "来",
+       "ko"
+      ]
+     ]
+    }
+   },
+   {
+    "nome": "Continuative",
+    "ja": [
+     "連用形",
+     "ren'yōkei"
+    ],
+    "cols": {
+     "1w": [
+      [
+       "使い",
+       "tsuka.i"
+      ]
+     ],
+     "1": [
+      [
+       "書き",
+       "kak.i"
+      ]
+     ],
+     "2a": [
+      [
+       "見",
+       "mi."
+      ]
+     ],
+     "2b": [
+      [
+       "食べ",
+       "tabe."
+      ]
+     ],
+     "sa": [
+      [
+       "し",
+       "shi"
+      ]
+     ],
+     "ka": [
+      [
+       "来",
+       "ki"
+      ]
+     ]
+    }
+   },
+   {
+    "nome": "Terminal",
+    "ja": [
+     "終止形",
+     "shūshikei"
+    ],
+    "cols": {
+     "1w": [
+      [
+       "使う",
+       "tsuka.u"
+      ]
+     ],
+     "1": [
+      [
+       "書く",
+       "kak.u"
+      ]
+     ],
+     "2a": [
+      [
+       "見る",
+       "mi.ru"
+      ]
+     ],
+     "2b": [
+      [
+       "食べる",
+       "tabe.ru"
+      ]
+     ],
+     "sa": [
+      [
+       "する",
+       "suru"
+      ]
+     ],
+     "ka": [
+      [
+       "来る",
+       "kuru"
+      ]
+     ]
+    }
+   },
+   {
+    "nome": "Hypothetical",
+    "ja": [
+     "仮定形",
+     "kateikei"
+    ],
+    "cols": {
+     "1w": [
+      [
+       "使え",
+       "tsuka.e"
+      ]
+     ],
+     "1": [
+      [
+       "書け",
+       "kak.e"
+      ]
+     ],
+     "2a": [
+      [
+       "見れ",
+       "mi.re"
+      ]
+     ],
+     "2b": [
+      [
+       "食べれ",
+       "tabe.re"
+      ]
+     ],
+     "sa": [
+      [
+       "すれ",
+       "sure"
+      ]
+     ],
+     "ka": [
+      [
+       "来れ",
+       "kure"
+      ]
+     ]
+    }
+   },
+   {
+    "nome": "Imperative",
+    "ja": [
+     "命令形",
+     "meireikei"
+    ],
+    "cols": {
+     "1w": [
+      [
+       "使え",
+       "tsuka.e"
+      ]
+     ],
+     "1": [
+      [
+       "書け",
+       "kak.e"
+      ]
+     ],
+     "2a": [
+      [
+       "見ろ",
+       "mi.ro"
+      ],
+      [
+       "見よ",
+       "mi.yo"
+      ]
+     ],
+     "2b": [
+      [
+       "食べろ",
+       "tabe.ro"
+      ],
+      [
+       "食べよ",
+       "tabe.yo"
+      ]
+     ],
+     "sa": [
+      [
+       "しろ",
+       "shiro"
+      ],
+      [
+       "せよ",
+       "seyo"
+      ],
+      [
+       "せい",
+       "sei"
+      ]
+     ],
+     "ka": [
+      [
+       "来い",
+       "koi"
+      ]
+     ]
+    }
+   }
+  ],
+  "conj": [
+   {
+    "forma": "polite imperfective",
+    "regra": "cont. + ます (masu)",
+    "col": "1",
+    "k": "書き・ます",
+    "r": "kaki.masu",
+    "nota": null
+   },
+   {
+    "forma": "polite imperfective",
+    "regra": "cont. + ます (masu)",
+    "col": "2a",
+    "k": "見・ます",
+    "r": "mi.masu",
+    "nota": null
+   },
+   {
+    "forma": "polite imperfective",
+    "regra": "cont. + ます (masu)",
+    "col": "2b",
+    "k": "食べ・ます",
+    "r": "tabe.masu",
+    "nota": null
+   },
+   {
+    "forma": "polite imperfective",
+    "regra": "cont. + ます (masu)",
+    "col": "sa",
+    "k": "し・ます",
+    "r": "shi.masu",
+    "nota": null
+   },
+   {
+    "forma": "polite imperfective",
+    "regra": "cont. + ます (masu)",
+    "col": "ka",
+    "k": "来・ます",
+    "r": "ki.masu",
+    "nota": null
+   },
+   {
+    "forma": "plain perfective",
+    "regra": "cont. + た (ta)",
+    "col": "1",
+    "k": "書い・た",
+    "r": "kai.ta",
+    "nota": "2"
+   },
+   {
+    "forma": "plain perfective",
+    "regra": "cont. + た (ta)",
+    "col": "2a",
+    "k": "見・た",
+    "r": "mi.ta",
+    "nota": null
+   },
+   {
+    "forma": "plain perfective",
+    "regra": "cont. + た (ta)",
+    "col": "2b",
+    "k": "食べ・た",
+    "r": "tabe.ta",
+    "nota": null
+   },
+   {
+    "forma": "plain perfective",
+    "regra": "cont. + た (ta)",
+    "col": "sa",
+    "k": "し・た",
+    "r": "shi.ta",
+    "nota": null
+   },
+   {
+    "forma": "plain perfective",
+    "regra": "cont. + た (ta)",
+    "col": "ka",
+    "k": "来・た",
+    "r": "ki.ta",
+    "nota": null
+   },
+   {
+    "forma": "plain negative imperfective",
+    "regra": "irrealis + ない (nai)",
+    "col": "1",
+    "k": "書か・ない",
+    "r": "kaka.nai",
+    "nota": null
+   },
+   {
+    "forma": "plain negative imperfective",
+    "regra": "irrealis + ない (nai)",
+    "col": "2a",
+    "k": "見・ない",
+    "r": "mi.nai",
+    "nota": null
+   },
+   {
+    "forma": "plain negative imperfective",
+    "regra": "irrealis + ない (nai)",
+    "col": "2b",
+    "k": "食べ・ない",
+    "r": "tabe.nai",
+    "nota": null
+   },
+   {
+    "forma": "plain negative imperfective",
+    "regra": "irrealis + ない (nai)",
+    "col": "sa",
+    "k": "し・ない",
+    "r": "shi.nai",
+    "nota": null
+   },
+   {
+    "forma": "plain negative imperfective",
+    "regra": "irrealis + ない (nai)",
+    "col": "ka",
+    "k": "来・ない",
+    "r": "ko.nai",
+    "nota": null
+   },
+   {
+    "forma": "plain negative perfective",
+    "regra": "irrealis + なかった (nakatta)",
+    "col": "1",
+    "k": "書か・なかった",
+    "r": "kaka.nakatta",
+    "nota": null
+   },
+   {
+    "forma": "plain negative perfective",
+    "regra": "irrealis + なかった (nakatta)",
+    "col": "2a",
+    "k": "見・なかった",
+    "r": "mi.nakatta",
+    "nota": null
+   },
+   {
+    "forma": "plain negative perfective",
+    "regra": "irrealis + なかった (nakatta)",
+    "col": "2b",
+    "k": "食べ・なかった",
+    "r": "tabe.nakatta",
+    "nota": null
+   },
+   {
+    "forma": "plain negative perfective",
+    "regra": "irrealis + なかった (nakatta)",
+    "col": "sa",
+    "k": "し・なかった",
+    "r": "shi.nakatta",
+    "nota": null
+   },
+   {
+    "forma": "plain negative perfective",
+    "regra": "irrealis + なかった (nakatta)",
+    "col": "ka",
+    "k": "来・なかった",
+    "r": "ko.nakatta",
+    "nota": null
+   },
+   {
+    "forma": "-te form (gerundive)",
+    "regra": "cont. + て (-te)",
+    "col": "1",
+    "k": "書いて",
+    "r": "kai.te",
+    "nota": "2"
+   },
+   {
+    "forma": "-te form (gerundive)",
+    "regra": "cont. + て (-te)",
+    "col": "2a",
+    "k": "見て",
+    "r": "mi.te",
+    "nota": null
+   },
+   {
+    "forma": "-te form (gerundive)",
+    "regra": "cont. + て (-te)",
+    "col": "2b",
+    "k": "食べて",
+    "r": "tabe.te",
+    "nota": null
+   },
+   {
+    "forma": "-te form (gerundive)",
+    "regra": "cont. + て (-te)",
+    "col": "sa",
+    "k": "して",
+    "r": "shi.te",
+    "nota": null
+   },
+   {
+    "forma": "-te form (gerundive)",
+    "regra": "cont. + て (-te)",
+    "col": "ka",
+    "k": "来て",
+    "r": "ki.te",
+    "nota": null
+   },
+   {
+    "forma": "provisional conditional",
+    "regra": "hyp. + ば (ba)",
+    "col": "1",
+    "k": "書け・ば",
+    "r": "kake.ba",
+    "nota": null
+   },
+   {
+    "forma": "provisional conditional",
+    "regra": "hyp. + ば (ba)",
+    "col": "2a",
+    "k": "見れ・ば",
+    "r": "mire.ba",
+    "nota": null
+   },
+   {
+    "forma": "provisional conditional",
+    "regra": "hyp. + ば (ba)",
+    "col": "2b",
+    "k": "食べれ・ば",
+    "r": "tabere.ba",
+    "nota": null
+   },
+   {
+    "forma": "provisional conditional",
+    "regra": "hyp. + ば (ba)",
+    "col": "sa",
+    "k": "すれ・ば",
+    "r": "sure.ba",
+    "nota": null
+   },
+   {
+    "forma": "provisional conditional",
+    "regra": "hyp. + ば (ba)",
+    "col": "ka",
+    "k": "来れ・ば",
+    "r": "kure.ba",
+    "nota": null
+   },
+   {
+    "forma": "past conditional",
+    "regra": "cont. + たら (tara)",
+    "col": "1",
+    "k": "書いたら",
+    "r": "kai.tara",
+    "nota": "2"
+   },
+   {
+    "forma": "past conditional",
+    "regra": "cont. + たら (tara)",
+    "col": "2a",
+    "k": "見たら",
+    "r": "mi.tara",
+    "nota": null
+   },
+   {
+    "forma": "past conditional",
+    "regra": "cont. + たら (tara)",
+    "col": "2b",
+    "k": "食べたら",
+    "r": "tabe.tara",
+    "nota": null
+   },
+   {
+    "forma": "past conditional",
+    "regra": "cont. + たら (tara)",
+    "col": "sa",
+    "k": "したら",
+    "r": "shi.tara",
+    "nota": null
+   },
+   {
+    "forma": "past conditional",
+    "regra": "cont. + たら (tara)",
+    "col": "ka",
+    "k": "来たら",
+    "r": "ki.tara",
+    "nota": null
+   },
+   {
+    "forma": "volitional",
+    "regra": "irrealis + う (u)",
+    "col": "1",
+    "k": "書こ・う",
+    "r": "kako.u",
+    "nota": null
+   },
+   {
+    "forma": "volitional",
+    "regra": "irrealis + よう (yō)",
+    "col": "2a",
+    "k": "見・よう",
+    "r": "mi.yō",
+    "nota": null
+   },
+   {
+    "forma": "volitional",
+    "regra": "irrealis + よう (yō)",
+    "col": "2b",
+    "k": "食べ・よう",
+    "r": "tabe.yō",
+    "nota": null
+   },
+   {
+    "forma": "volitional",
+    "regra": "irrealis + よう (yō)",
+    "col": "sa",
+    "k": "し・よう",
+    "r": "shi.yō",
+    "nota": null
+   },
+   {
+    "forma": "volitional",
+    "regra": "irrealis + よう (yō)",
+    "col": "ka",
+    "k": "来・よう",
+    "r": "ko.yō",
+    "nota": null
+   },
+   {
+    "forma": "passive",
+    "regra": "irrealis + れる (reru)",
+    "col": "1",
+    "k": "書か・れる",
+    "r": "kaka.reru",
+    "nota": null
+   },
+   {
+    "forma": "passive",
+    "regra": "irrealis + れる (reru)",
+    "col": "sa",
+    "k": "さ・れる",
+    "r": "sa.reru",
+    "nota": null
+   },
+   {
+    "forma": "passive",
+    "regra": "irrealis + られる (rareru)",
+    "col": "2a",
+    "k": "見・られる",
+    "r": "mi.rareru",
+    "nota": null
+   },
+   {
+    "forma": "passive",
+    "regra": "irrealis + られる (rareru)",
+    "col": "2b",
+    "k": "食べ・られる",
+    "r": "tabe.rareru",
+    "nota": null
+   },
+   {
+    "forma": "passive",
+    "regra": "irrealis + られる (rareru)",
+    "col": "ka",
+    "k": "来・られる",
+    "r": "ko.rareru",
+    "nota": null
+   },
+   {
+    "forma": "causative",
+    "regra": "irrealis + せる (seru)",
+    "col": "1",
+    "k": "書か・せる",
+    "r": "kaka.seru",
+    "nota": null
+   },
+   {
+    "forma": "causative",
+    "regra": "irrealis + せる (seru)",
+    "col": "sa",
+    "k": "さ・せる",
+    "r": "sa.seru",
+    "nota": null
+   },
+   {
+    "forma": "causative",
+    "regra": "irrealis + させる (saseru)",
+    "col": "2a",
+    "k": "見・させる",
+    "r": "mi.saseru",
+    "nota": null
+   },
+   {
+    "forma": "causative",
+    "regra": "irrealis + させる (saseru)",
+    "col": "2b",
+    "k": "食べ・させる",
+    "r": "tabe.saseru",
+    "nota": null
+   },
+   {
+    "forma": "causative",
+    "regra": "irrealis + させる (saseru)",
+    "col": "ka",
+    "k": "来・させる",
+    "r": "ko.saseru",
+    "nota": null
+   },
+   {
+    "forma": "potential",
+    "regra": "hyp. + る (ru)",
+    "col": "1",
+    "k": "書け・る",
+    "r": "kake.ru",
+    "nota": null
+   },
+   {
+    "forma": "potential",
+    "regra": "hyp. + る (ru)",
+    "col": "sa",
+    "k": "出来る",
+    "r": "dekiru",
+    "nota": "1"
+   },
+   {
+    "forma": "potential",
+    "regra": "irrealis + られる (rareru)",
+    "col": "2a",
+    "k": "見・られる",
+    "r": "mi.rareru",
+    "nota": null
+   },
+   {
+    "forma": "potential",
+    "regra": "irrealis + られる (rareru)",
+    "col": "2b",
+    "k": "食べ・られる",
+    "r": "tabe.rareru",
+    "nota": null
+   },
+   {
+    "forma": "potential",
+    "regra": "irrealis + られる (rareru)",
+    "col": "ka",
+    "k": "来・られる",
+    "r": "ko.rareru",
+    "nota": null
+   }
+  ],
+  "conj_cab": [
+   [
+    "書く",
+    "kaku"
+   ],
+   [
+    "見る",
+    "miru"
+   ],
+   [
+    "食べる",
+    "taberu"
+   ],
+   [
+    "する",
+    "suru"
+   ],
+   [
+    "来る",
+    "kuru"
+   ]
+  ],
+  "conj_rodape": [
+   "This is an entirely different verb; suru (する) has no potential form.",
+   "These forms change depending on the final syllable of the verb's dictionary form (whether u, ku, gu, su, etc.). For details, see Euphonic changes, below, and the article Japanese verb conjugation."
+  ],
+  "onbin": [
+   {
+    "fins": [
+     [
+      "い",
+      "i"
+     ],
+     [
+      "ち",
+      "chi"
+     ],
+     [
+      "り",
+      "ri"
+     ]
+    ],
+    "vira": "っ (double consonant, sokuon, sokuonbin)",
+    "voz": false,
+    "ex": [
+     {
+      "antes": [
+       "買いて",
+       "kaite"
+      ],
+      "k": "買って",
+      "r": "katte"
+     },
+     {
+      "antes": [
+       "打ちて",
+       "uchite"
+      ],
+      "k": "打って",
+      "r": "utte"
+     },
+     {
+      "antes": [
+       "知りて",
+       "shirite"
+      ],
+      "k": "知って",
+      "r": "shitte"
+     }
+    ]
+   },
+   {
+    "fins": [
+     [
+      "び",
+      "bi"
+     ],
+     [
+      "み",
+      "mi"
+     ],
+     [
+      "に",
+      "ni"
+     ]
+    ],
+    "vira": "syllabic n (ん) (hatsuon, hatsuonbin), with the following t (タ) sound voiced",
+    "voz": true,
+    "ex": [
+     {
+      "antes": [
+       "遊びて",
+       "asobite"
+      ],
+      "k": "遊んで",
+      "r": "asonde"
+     },
+     {
+      "antes": [
+       "住みて",
+       "sumite"
+      ],
+      "k": "住んで",
+      "r": "sunde"
+     },
+     {
+      "antes": [
+       "死にて",
+       "shinite"
+      ],
+      "k": "死んで",
+      "r": "shinde"
+     }
+    ]
+   },
+   {
+    "fins": [
+     [
+      "き",
+      "ki"
+     ]
+    ],
+    "vira": "i (い) (i-onbin)",
+    "voz": false,
+    "ex": [
+     {
+      "antes": [
+       "書きて",
+       "kakite"
+      ],
+      "k": "書いて",
+      "r": "kaite"
+     }
+    ]
+   },
+   {
+    "fins": [
+     [
+      "ぎ",
+      "gi"
+     ]
+    ],
+    "vira": "i (い), with the following t (タ) sound voiced",
+    "voz": true,
+    "ex": [
+     {
+      "antes": [
+       "泳ぎて",
+       "oyogite"
+      ],
+      "k": "泳いで",
+      "r": "oyoide"
+     }
+    ]
+   }
+  ],
+  "iku": [
+   [
+    "行く",
+    "iku"
+   ],
+   [
+    "行き",
+    "iki"
+   ],
+   [
+    "て",
+    "te"
+   ],
+   [
+    "行って",
+    "itte"
+   ],
+   [
+    "行き",
+    "iki"
+   ],
+   [
+    "た",
+    "ta"
+   ],
+   [
+    "行った",
+    "itta"
+   ]
+  ],
+  "classe": [
+   {
+    "en": "to not think",
+    "k": "思わない",
+    "r": "omowanai",
+    "ult": [
+     "わ",
+     "wa"
+    ],
+    "grupo": "godan"
+   },
+   {
+    "en": "to not go",
+    "k": "行かない",
+    "r": "ikanai",
+    "ult": [
+     "か",
+     "ka"
+    ],
+    "grupo": "godan"
+   },
+   {
+    "en": "to not wake up",
+    "k": "起きない",
+    "r": "okinai",
+    "ult": [
+     "き",
+     "ki"
+    ],
+    "grupo": "ichidan"
+   },
+   {
+    "en": "to not eat",
+    "k": "食べない",
+    "r": "tabenai",
+    "ult": [
+     "べ",
+     "be"
+    ],
+    "grupo": "ichidan"
+   }
+  ],
+  "excecoes": [
+   {
+    "en": "to need",
+    "k": "要る",
+    "r": "iru"
+   },
+   {
+    "en": "to enter",
+    "k": "入る",
+    "r": "hairu"
+   },
+   {
+    "en": "to run",
+    "k": "走る",
+    "r": "hashiru"
+   },
+   {
+    "en": "to return, to go home",
+    "k": "帰る",
+    "r": "kaeru"
+   },
+   {
+    "en": "to cut",
+    "k": "切る",
+    "r": "kiru"
+   },
+   {
+    "en": "to know",
+    "k": "知る",
+    "r": "shiru"
+   },
+   {
+    "en": "to talk",
+    "k": "喋る",
+    "r": "shaberu"
+   }
+  ],
+  "pares": [
+   {
+    "r": "iru",
+    "godan": {
+     "en": "to need",
+     "k": "要る"
+    },
+    "ichidan": {
+     "en": "to exist",
+     "k": "居る"
+    }
+   },
+   {
+    "r": "kiru",
+    "godan": {
+     "en": "to cut",
+     "k": "切る"
+    },
+    "ichidan": {
+     "en": "to put on clothing",
+     "k": "着る"
+    }
+   },
+   {
+    "r": "kaeru",
+    "godan": {
+     "en": "to go home",
+     "k": "帰る"
+    },
+    "ichidan": {
+     "en": "to change",
+     "k": "変える"
+    }
+   },
+   {
+    "r": "shimeru",
+    "godan": {
+     "en": "to be damp/wet",
+     "k": "湿る"
+    },
+    "ichidan": {
+     "en": "to close",
+     "k": "閉める"
+    }
+   }
+  ],
+  "comp": [
+   {
+    "forma": "Negative",
+    "verbo": "切る",
+    "vr": "kiru",
+    "grupo": "godan",
+    "k": "切らない",
+    "r": "kiranai"
+   },
+   {
+    "forma": "Negative",
+    "verbo": "着る",
+    "vr": "kiru",
+    "grupo": "ichidan",
+    "k": "着ない",
+    "r": "kinai"
+   },
+   {
+    "forma": "Negative",
+    "verbo": "帰る",
+    "vr": "kaeru",
+    "grupo": "godan",
+    "k": "帰らない",
+    "r": "kaeranai"
+   },
+   {
+    "forma": "Negative",
+    "verbo": "変える",
+    "vr": "kaeru",
+    "grupo": "ichidan",
+    "k": "変えない",
+    "r": "kaenai"
+   },
+   {
+    "forma": "Polite form",
+    "verbo": "切る",
+    "vr": "kiru",
+    "grupo": "godan",
+    "k": "切ります",
+    "r": "kirimasu"
+   },
+   {
+    "forma": "Polite form",
+    "verbo": "着る",
+    "vr": "kiru",
+    "grupo": "ichidan",
+    "k": "着ます",
+    "r": "kimasu"
+   },
+   {
+    "forma": "Polite form",
+    "verbo": "帰る",
+    "vr": "kaeru",
+    "grupo": "godan",
+    "k": "帰ります",
+    "r": "kaerimasu"
+   },
+   {
+    "forma": "Polite form",
+    "verbo": "変える",
+    "vr": "kaeru",
+    "grupo": "ichidan",
+    "k": "変えます",
+    "r": "kaemasu"
+   },
+   {
+    "forma": "Potential form",
+    "verbo": "切る",
+    "vr": "kiru",
+    "grupo": "godan",
+    "k": "切れる",
+    "r": "kireru"
+   },
+   {
+    "forma": "Potential form",
+    "verbo": "着る",
+    "vr": "kiru",
+    "grupo": "ichidan",
+    "k": "着られる",
+    "r": "kirareru"
+   },
+   {
+    "forma": "Potential form",
+    "verbo": "帰る",
+    "vr": "kaeru",
+    "grupo": "godan",
+    "k": "帰れる",
+    "r": "kaereru"
+   },
+   {
+    "forma": "Potential form",
+    "verbo": "変える",
+    "vr": "kaeru",
+    "grupo": "ichidan",
+    "k": "変えられる",
+    "r": "kaerareru"
+   },
+   {
+    "forma": "Volitional form",
+    "verbo": "切る",
+    "vr": "kiru",
+    "grupo": "godan",
+    "k": "切ろう",
+    "r": "kirō"
+   },
+   {
+    "forma": "Volitional form",
+    "verbo": "着る",
+    "vr": "kiru",
+    "grupo": "ichidan",
+    "k": "着よう",
+    "r": "kiyō"
+   },
+   {
+    "forma": "Volitional form",
+    "verbo": "帰る",
+    "vr": "kaeru",
+    "grupo": "godan",
+    "k": "帰ろう",
+    "r": "kaerō"
+   },
+   {
+    "forma": "Volitional form",
+    "verbo": "変える",
+    "vr": "kaeru",
+    "grupo": "ichidan",
+    "k": "変えよう",
+    "r": "kaeyō"
+   }
+  ],
+  "grupos": [
+   {
+    "forma": "Negative",
+    "verbo": "読む",
+    "vr": "yomu",
+    "grupo": "godan",
+    "k": "読まない",
+    "r": "yomanai"
+   },
+   {
+    "forma": "Negative",
+    "verbo": "見る",
+    "vr": "miru",
+    "grupo": "ichidan",
+    "k": "みない",
+    "r": "minai"
+   },
+   {
+    "forma": "Negative",
+    "verbo": "止める",
+    "vr": "tomeru",
+    "grupo": "ichidan",
+    "k": "止めない",
+    "r": "tomenai"
+   },
+   {
+    "forma": "Polite",
+    "verbo": "読む",
+    "vr": "yomu",
+    "grupo": "godan",
+    "k": "読みます",
+    "r": "yomimasu"
+   },
+   {
+    "forma": "Polite",
+    "verbo": "見る",
+    "vr": "miru",
+    "grupo": "ichidan",
+    "k": "みます",
+    "r": "mimasu"
+   },
+   {
+    "forma": "Polite",
+    "verbo": "止める",
+    "vr": "tomeru",
+    "grupo": "ichidan",
+    "k": "止めます",
+    "r": "tomemasu"
+   },
+   {
+    "forma": "Dictionary",
+    "verbo": "読む",
+    "vr": "yomu",
+    "grupo": "godan",
+    "k": "読む",
+    "r": "yomu"
+   },
+   {
+    "forma": "Dictionary",
+    "verbo": "見る",
+    "vr": "miru",
+    "grupo": "ichidan",
+    "k": "みる",
+    "r": "miru"
+   },
+   {
+    "forma": "Dictionary",
+    "verbo": "止める",
+    "vr": "tomeru",
+    "grupo": "ichidan",
+    "k": "止める",
+    "r": "tomeru"
+   },
+   {
+    "forma": "Potential",
+    "verbo": "読む",
+    "vr": "yomu",
+    "grupo": "godan",
+    "k": "読める",
+    "r": "yomeru"
+   },
+   {
+    "forma": "Potential",
+    "verbo": "見る",
+    "vr": "miru",
+    "grupo": "ichidan",
+    "k": "みられる",
+    "r": "mirareru"
+   },
+   {
+    "forma": "Potential",
+    "verbo": "止める",
+    "vr": "tomeru",
+    "grupo": "ichidan",
+    "k": "止められる",
+    "r": "tomerareru"
+   },
+   {
+    "forma": "Hortative",
+    "verbo": "読む",
+    "vr": "yomu",
+    "grupo": "godan",
+    "k": "読もう",
+    "r": "yomō"
+   },
+   {
+    "forma": "Hortative",
+    "verbo": "見る",
+    "vr": "miru",
+    "grupo": "ichidan",
+    "k": "みよう",
+    "r": "miyō"
+   },
+   {
+    "forma": "Hortative",
+    "verbo": "止める",
+    "vr": "tomeru",
+    "grupo": "ichidan",
+    "k": "止めよう",
+    "r": "tomeyō"
+   }
+  ]
  }
 }

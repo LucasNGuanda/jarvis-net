@@ -675,6 +675,148 @@ for m in re.finditer(NIH, nn):
     if k and k not in visto: visto.add(k); pal.append({"en": limpa(pre9(m.group(1))).strip("'\" "), "k": k, "r": m.group(3).replace("'''", "")})
 sai["nomes"] = {"resp": resp, "pron": pron, "niveis": niveis, "dem": dem, "rodape": rod, "pal": pal, "trecho": re.sub(r"\s+", " ", td)[:400]}
 
+# ---------------------------------------------------------------- 12. verbos (JG09 em diante): grupos, formas-radical, tabela de conjugação, mudanças de som
+# Fontes: "Japanese grammar" (seções Stem forms, Verbs e Euphonic changes), "Japanese godan and ichidan verbs" e "Japanese conjugation" (seção Verb groups).
+va = gr.find("===Stem forms==="); vb_ = gr.find("===Adjectival verbs and nouns==="); oa = gr.find("====Verb conjugations===="); ob = gr.find("====Polite forms of adjectives====")
+if min(va, vb_, oa, ob) < 0: erros.append("seções de verbos não achadas")
+vv = gr[va:vb_]; on = gr[oa:ob]
+def _inv(s):
+    s = re.sub(r"\{\{#invoke:Nihongo\|nihongo(?:_krt|3)?\|", "{{nihongo|", s); s = re.sub(r"\{\{#invoke:lang\|lang\|ja\|([^{}]*)\}\}", r"\1", s)
+    return re.sub(r"\{\{[Nn]ihongo krt\|", "{{nihongo|", s)
+gi = _inv(le("Japanese_godan_and_ichidan_verbs")); cj = _inv(le("Japanese_conjugation"))
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese godan and ichidan verbs", "url": URL + "Japanese_godan_and_ichidan_verbs", "lic": LIC})
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese conjugation", "url": URL + "Japanese_conjugation", "lic": LIC})
+for c, t, pag, a, b in [
+    ("vb_fim", vv, "Japanese grammar", "{{nihongo|Verbs|動詞|dōshi}} in Japanese are rigidly", "end of a sentence."),
+    ("vb_tempos", vv, "Japanese grammar", "Verbs have two tenses indicated by conjugation", "present or future."),
+    ("vb_grupos", vv, "Japanese grammar", "Lexically, nearly every verb in Japanese", "''conjugation groups''"),
+    ("vb_2a", vv, "Japanese grammar", "{{nihongo|Group 2a|", "|kiru}}."),
+    ("vb_2b", vv, "Japanese grammar", "{{nihongo|Group 2b|", "not {{transliteration|ja|-e}}.)"),
+    ("vb_1", vv, "Japanese grammar", "{{nihongo|Group 1|五段", "|kaeru}}."),
+    ("vb_sa", vv, "Japanese grammar", "{{transliteration|ja|sa}}-group: which has only one member", "|suru}}."),
+    ("vb_ka", vv, "Japanese grammar", "{{transliteration|ja|ka}}-group: which also has one member", "|kuru}}."),
+    ("vb_masu", vv, "Japanese grammar", "The polite ending {{transliteration|ja|-masu}} conjugates", "respectively"),
+    ("vb_radicais", vv, "Japanese grammar", "The above are only the stem forms of the verbs", "fully conjugated verb."),
+    ("st_irr", vv, "Japanese grammar", "{{nihongo|''Irrealis form''|未然形|mizenkei}}", "(predicate) form."),
+    ("st_cont", vv, "Japanese grammar", "{{nihongo|''Continuative form''|連用形|ren'yōkei}}", "{{transliteration|ja|-te}} ending."),
+    ("st_term", vv, "Japanese grammar", "{{nihongo|''Terminal form''|終止形|shūshikei}}", "in a dictionary."),
+    ("on_regra", on, "Japanese grammar", "Conjugations of some verbs and adjectives differ", "themselves regular."),
+    ("on_iku", on, "Japanese grammar", "There is one other irregular change:", "|itta}}, etc."),
+    ("gi_exc", gi, "Japanese godan and ichidan verbs", "This classification system works for all Japanese verbs", "[[Japanese irregular verbs|irregular verbs]]."),
+    ("gi_ingenua", gi, "Japanese godan and ichidan verbs", "A caveat of accurately classifying verb groups", "plain form first."),
+    ("gi_erro", gi, "Japanese godan and ichidan verbs", "Naive strategies, such as this one, tend to misidentify", "in a dictionary."),
+    ("gi_mais", gi, "Japanese godan and ichidan verbs", "There are far more quinquegrade verbs", "than unigrade verbs."),
+    ("gi_nao", gi, "Japanese godan and ichidan verbs", "Verbs that do '''not''' rhyme with", "'''quinquegrade verbs'''."),
+    ("gi_iru", gi, "Japanese godan and ichidan verbs", "70 of the 112", "are unigrade verbs."),
+    ("gi_eru", gi, "Japanese godan and ichidan verbs", "485 of the 514", "are unigrade verbs."),
+    ("gi_2sil", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 2 syllables are", "respectively)"),
+    ("gi_homo", gi, "Japanese godan and ichidan verbs", "However there are many verbs that, despite having the same spelling", "different verb groups."),
+    ("gi_amb", gi, "Japanese godan and ichidan verbs", "However, ambiguity is usually removed", "varying pronunciations."),
+    ("cj_grupo", cj, "Japanese conjugation", "For Japanese verbs, the verb stem remains invariant", "conjugating Japanese verbs."),
+    ("cj_dic", cj, "Japanese conjugation", "Verbs are conjugated from their", "changed in some way."),
+    ("cj_ichi", cj, "Japanese conjugation", "Ichidan verbs are simpler to conjugate:", "[[inflectional suffix]]."),
+    ("gi_hira", gi, "Japanese godan and ichidan verbs", "Verbs written entirely in hiragana are", "are quinquegrade verbs."),
+    ("gi_1oku", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 1 okurigana and 3+ syllables are", "are quinquegrade verbs."),
+    ("gi_2oku", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 2 okurigana are usually", "are unigrade verbs."),
+    ("cj_yomu", cj, "Japanese conjugation", "As can be seen above, the godan verb", "in all conjugations.")]: nota10(c, t, pag, a, b)
+NIH3 = r"\{\{nihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}"
+def _pares(s): return [[m.group(2), m.group(3)] for m in re.finditer(NIH3, s)]
+def _linhas_tab(t):
+    """linhas de uma tabela wiki: cada linha = lista de (é cabeçalho?, texto da célula, colspan)"""
+    L = []; at = None
+    for l in t.split("\n"):
+        if l.startswith("|-"): at = []; L.append(at); continue
+        if at is None or not l or l[0] not in "!|" or l.startswith("|}") or l.startswith("|+"): continue
+        cab = l[0] == "!"; corpo = l[1:]
+        for cel in (re.split(r"\s+!!\s+", corpo) if cab else re.split(r"\s+\|\|\s+", corpo)):  # com espaços: "||" colado é de dentro de {{nihongo||…}}
+            m = re.match(r"\s*((?:(?:rowspan|colspan|style)\s*=\s*\"?[^|\"]*\"?\s*)+)\|(.*)$", cel, flags=re.S); cs = 1
+            if m:
+                c2 = re.search(r"colspan\s*=\s*\"?(\d+)", m.group(1)); cs = int(c2.group(1)) if c2 else 1; cel = m.group(2)
+            at.append((cab, cel.strip(), cs))
+    return [x for x in L if x]
+# 12a. formas-radical (6 linhas × 6 colunas)
+ta = vv.find("!Group"); tb = vv.find("|}", ta); radic = []; COLS_R = ["1w", "1", "2a", "2b", "sa", "ka"]
+for lin in _linhas_tab("|-\n" + vv[ta:tb]):
+    cab = [c for c in lin if c[0]]; cel = [c for c in lin if not c[0]]
+    m = re.search(r"(Irrealis|Continuative|Terminal|Hypothetical|Imperative) form", cab[0][1]) if cab else None
+    if m and len(cel) == 6: radic.append({"nome": m.group(1), "ja": _pares(cab[0][1].replace("<sup>1</sup>{{pb}}", "").replace("{{pb}}", ""))[0] if _pares(cab[0][1].replace("<sup>1</sup>{{pb}}", "").replace("{{pb}}", "")) else None, "cols": {COLS_R[i]: _pares(cel[i][1]) for i in range(6)}})
+if len(radic) != 5: erros.append("formas-radical: li %d linhas" % len(radic))
+# 12b. tabela de conjugação (kaku, miru, taberu, suru, kuru)
+ca = vv.find('! rowspan="2"| &nbsp;'); cb = vv.find("|}", ca); conj = []; COLS_C = ["1", "2a", "2b", "sa", "ka"]; nome = None
+def _nome(s): return re.sub(r"\s+", " ", limpa(pre9(s.replace("{{pb}}", " ")))).strip()
+for lin in _linhas_tab("|-\n" + vv[ca:cb])[2:]:
+    cab = [c for c in lin if c[0]]; cel = []
+    for c in lin:
+        if not c[0]: cel += [c[1]] + [""] * (c[2] - 1)
+    if cab: nome = _nome(cab[0][1])
+    if len(cel) != 6: erros.append("conjugação: linha %s com %d células" % (nome, len(cel))); continue
+    regra = _nome(re.sub(NIH3, lambda m: "%s (%s)" % (m.group(2), m.group(3)), cel[0]))
+    for i in range(5):
+        p = _pares(cel[i + 1])
+        if p: conj.append({"forma": nome, "regra": regra, "col": COLS_C[i], "k": p[0][0], "r": p[0][1], "nota": (re.search(r"<sup>(\d)</sup>", cel[i + 1]) or [None, None])[1]})
+if len(conj) < 45: erros.append("conjugação: li só %d formas" % len(conj))
+cab_c = [_pares(c[1])[0] for c in _linhas_tab("|-\n" + vv[ca:cb])[1] if _pares(c[1])]
+if [x[1] for x in cab_c] != ["kaku", "miru", "taberu", "suru", "kuru"]: erros.append("conjugação: cabeçalho %s" % cab_c)
+rod_c = [limpa(pre9(x)) for x in re.findall(r"^# (.*)$", vv[cb:cb + 700], flags=re.M)]
+# 12c. mudanças de som (onbin)
+oa2 = on.find("! Continuative ending"); ob2 = on.find("|}", oa2); onb = []
+for lin in _linhas_tab("|-\n" + on[oa2:ob2]):
+    cel = [c[1] for c in lin if not c[0]]
+    if len(cel) != 3: continue
+    exs = []
+    for e in cel[2].split("{{pb}}"):
+        p = _pares(e)
+        if len(p) == 2: exs.append({"antes": [p[0][0].lstrip("＊"), p[0][1].lstrip("*")], "k": p[1][0], "r": p[1][1]})
+    onb.append({"fins": _pares(cel[0]), "vira": limpa(pre9(cel[1])), "voz": "voiced" in cel[1], "ex": exs})
+if len(onb) != 4 or sum(len(x["ex"]) for x in onb) != 8: erros.append("onbin: li %s" % [(len(x["fins"]), len(x["ex"])) for x in onb])
+iku = _pares(on[on.find("There is one other irregular change:"):on.find("|itta}}, etc.") + 10])
+# 12d. classificação pelo negativo, estratégia ingênua, pares de mesma leitura, comparação kiru / kaeru
+NIH2 = r"\{\{nihongo\|([^|{}]*)\|([^|{}]*)\}\}"
+tcl = gi[gi.find("! Negative verb"):]; tcl = tcl[:tcl.find("|}")]; cls = []
+for l in tcl.split("\n"):
+    c = [x.strip() for x in l.lstrip("| ").split(" || ")]
+    if len(c) == 4 and ("Quinquegrade" in c[3] or "Unigrade" in c[3]):
+        m = re.search(NIH3, c[0]); u = re.search(NIH3, c[1])
+        cls.append({"en": m.group(1), "k": m.group(2).replace("'''", ""), "r": m.group(3).replace("'''", ""), "ult": [u.group(2), u.group(3)], "grupo": "godan" if "Quinquegrade" in c[3] else "ichidan"})
+if len(cls) != 4: erros.append("classificação pelo negativo: li %d" % len(cls))
+li = gi[gi.find("Is the verb one of the most common exceptions?"):]; li = li[:li.find("\n|", 60)]; exc = [{"en": m.group(1), "k": m.group(2), "r": m.group(3)} for m in re.finditer(NIH3, li)]
+if len(exc) != 7: erros.append("exceções comuns: li %d" % len(exc))
+tp_ = gi[gi.find("! Quinquegrade verbs\n! Transcription"):]; tp_ = tp_[:tp_.find("|}")]; pares = []
+for bl in tp_.split("|-")[1:]:
+    a2 = re.findall(NIH2, bl); r2 = re.search(r"''([a-z]+)''", bl)
+    if len(a2) == 2 and r2: pares.append({"r": r2.group(1), "godan": {"en": a2[0][0], "k": a2[0][1]}, "ichidan": {"en": a2[1][0], "k": a2[1][1]}})
+if len(pares) != 4: erros.append("pares de mesma leitura: li %d" % len(pares))
+tk = gi[gi.find("! rowspan=\"2\" | Verb <br /> conjugation"):]; tk = tk[:tk.find("|}")]; comp = []; VK = [["切る", "kiru", "godan"], ["着る", "kiru", "ichidan"], ["帰る", "kaeru", "godan"], ["変える", "kaeru", "ichidan"]]
+for bl in tk.split("|-")[2:]:
+    h = re.search(r"^! (Negative|Polite form|Potential form|Volitional form)\s*$", bl, flags=re.M); ks = re.findall(r"\{\{nihongo2\|([^{}]*)\}\}", bl); rs = re.findall(r"\{\{nihongo\|\|\|([^{}]*)\}\}", bl)
+    if h and len(ks) == 4 and len(rs) == 4:
+        for i in range(4): comp.append({"forma": h.group(1), "verbo": VK[i][0], "vr": VK[i][1], "grupo": VK[i][2], "k": ks[i].replace("'''", ""), "r": rs[i].replace("'''", "")})
+if len(comp) != 16: erros.append("comparação kiru/kaeru: li %d" % len(comp))
+# 12e. tabela "Verb groups" da página de conjugação (yomu, miru, tomeru)
+tg = cj[cj.find("== Verb groups =="):cj.find("== Verb bases ==")]; tg = tg[tg.find("{| class"):tg.find("\n|}")]; grp = []; VG = [["読む", "yomu", "godan"], ["見る", "miru", "ichidan"], ["止める", "tomeru", "ichidan"]]
+for bl in tg.split("|-")[1:]:
+    h = re.search(r"^! (Negative|Polite|Dictionary|Potential|Hortative)", bl, flags=re.M); fs = re.findall(r"\| (?:style=text-align:center \| )?([^{}|<\n]+?)(?:<span[^\n]*?</span>)?<br/>\{\{nihongo\|\|\|([^{}]*)\}\}", bl)
+    if h and len(fs) == 3:
+        for i in range(3): grp.append({"forma": h.group(1), "verbo": VG[i][0], "vr": VG[i][1], "grupo": VG[i][2], "k": fs[i][0].replace("'''", "").strip(), "r": fs[i][1].replace("'''", "")})
+if len(grp) != 15: erros.append("tabela Verb groups: li %d" % len(grp))
+# 12f. glosas em inglês que as três páginas dão a cada verbo (modelos nihongo com sentido, escrita e leitura)
+glosas = {}
+def _gl(en, k, r):
+    k = k.replace("'''", "").strip(); r = re.sub(r"['.\-·]", "", r).strip().lower(); en = re.sub(r"\s+", " ", re.sub(r"['\"]", "", en)).strip()
+    if en and k and re.fullmatch(r"[a-zāīūēō]+", r or "") and re.search(r"[うくぐすつぬぶむる]$", k): glosas.setdefault(k + "|" + r, [])
+    if en and k + "|" + r in glosas and en not in glosas[k + "|" + r]: glosas[k + "|" + r].append(en)
+for pagina_ in (gr, gi, cj):
+    for m in re.finditer(r"\{\{[Nn]ihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)(?:\|([^|{}]*))?\}\}", re.sub(r"\{\{[Nn]ihongo krt\|", "{{nihongo|", pagina_)):
+        _gl(m.group(1), m.group(2), m.group(3))
+        if m.group(4) and not m.group(1): _gl(m.group(4), m.group(2), m.group(3))
+for x in pares:
+    for g_ in ("godan", "ichidan"): glosas.setdefault(x[g_]["k"] + "|" + x["r"], []); glosas[x[g_]["k"] + "|" + x["r"]] += [x[g_]["en"]] if x[g_]["en"] not in glosas[x[g_]["k"] + "|" + x["r"]] else []
+tgc = cj[cj.find("== Verb groups =="):cj.find("== Verb bases ==")]
+for m in re.finditer(r"\{\{nihongo\|'''([^'|{}]*)'''\|'''([^'|{}]*)'''\|?\}\}", tgc):
+    for v_ in VG:
+        if v_[0] == m.group(2): glosas.setdefault(v_[0] + "|" + v_[1], []); glosas[v_[0] + "|" + v_[1]] += [m.group(1)] if m.group(1) not in glosas[v_[0] + "|" + v_[1]] else []
+sai["verbos"] = {"glosas": glosas, "radicais": radic, "conj": conj, "conj_cab": cab_c, "conj_rodape": rod_c, "onbin": onb, "iku": iku, "classe": cls, "excecoes": exc, "pares": pares, "comp": comp, "grupos": grp}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
