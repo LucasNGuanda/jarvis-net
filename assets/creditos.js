@@ -31,6 +31,10 @@
       ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura; o autor e o número de cada frase aparecem na página que a usa"],
       ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884); sete frases de A. Einstein, Zur Elektrodynamik bewegter Körper (Annalen der Physik, 1905), e a tradução inglesa de Meghnad Saha (1920)"],
     ] },
+    { parte: "Japonês", itens: [
+      ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas do hiragana e do katakana, leitura (romanização Hepburn), pronúncia e regras de escrita; lista dos kanji do primeiro ano com sentido e leituras; frases sobre kanji, leituras on e kun, okurigana e furigana; frases de exemplo com transliteração, regras de gramática, tabelas de partículas, pronomes, demonstrativos e verbos"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "o kana de cada leitura dos kanji e as definições das palavras em katakana (um verbete por kanji ou palavra)"],
+    ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas de declinação e de conjugação, definições e o apêndice de sandhi"],
@@ -46,6 +50,7 @@
     ["Inter", "fonte do texto", "SIL Open Font License 1.1", "assets/fonts/LICENSE-inter.txt"],
     ["Lora", "fonte dos detalhes em itálico", "SIL Open Font License 1.1", "assets/fonts/LICENSE-lora.txt"],
     ["Noto Sans Devanagari", "fonte do sânscrito", "SIL Open Font License 1.1", "assets/fonts/LICENSE-noto-sans-devanagari.txt"],
+    ["Noto Sans JP", "fonte do japonês (recortada: só os caracteres que o site usa)", "SIL Open Font License 1.1", "assets/fonts/LICENSE-noto-sans-jp.txt"],
     ["UnifrakturMaguntia", "letras góticas", "SIL Open Font License 1.1", "assets/fonts/LICENSE-unifrakturmaguntia.txt"],
   ];
 
@@ -56,7 +61,7 @@
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;
-    if (info.mat === "russo" || info.mat === "sanscrito" || info.mat === "alemao") return "wiki";
+    if (info.mat === "russo" || info.mat === "sanscrito" || info.mat === "alemao" || info.mat === "japones") return "wiki";
     if (info.mat === "quimica") { if (/^[F-J]\d/.test(info.cod) || C.EQ_OPENSTAX.includes(info.cod)) return "ncsa"; if (/^E\d/.test(info.cod) || /^EQ\d/.test(info.cod)) return "wiki"; }
     return null;
   };

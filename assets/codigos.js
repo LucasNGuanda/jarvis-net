@@ -320,6 +320,17 @@
           h += `<path d="${petala(L * esc * (0.45 + 0.55 * u), L * larg * esc * (0.5 + 0.5 * u))}" transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(p.a * u)})" style="fill:color-mix(in srgb,var(--mSA) ${Math.round(14 + 14 * u)}%,transparent);stroke:var(--mSA);stroke-width:2.2;opacity:${(u * (1 - some)).toFixed(2)}"/>`; }));
         if (om > 0) h += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(L * 0.42)}" style="fill:var(--mSA);opacity:${((0.35 + 0.25 * pulsa) * om * (1 - some)).toFixed(2)};filter:url(#fx-o)"/><text x="${f1(cx)}" y="${f1(cy + L * 0.2)}" text-anchor="middle" style="font:700 ${f1(L * 0.62)}px ${DEVA};fill:#fff;stroke:var(--mSA);stroke-width:2;opacity:${(om * (1 - some)).toFixed(2)}">ॐ</text>`;
         return h; }; },
+    /* α 8.1 · japonês: o sol nasce atrás de um portal (torii) em traço simples e as letras do hiragana sobem em volta */
+    japones(W, H) { const cx = W / 2, cy = H / 2, L = Math.min(W, H) * 0.3, JA = "'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif", KANA = [..."あいうえおかきくけこ"];
+      try { document.fonts && document.fonts.load("700 40px 'Noto Sans JP'", "あ"); } catch (e) {}
+      return (t) => { const some = suave((t - 2.05) / 0.6), sobe = suave(t / 1.3), porta = suave((t - 0.25) / 0.7), op = 1 - some, sy = cy + L * (0.55 - 0.75 * sobe);
+        let h = `<defs><filter id="fx-ja" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="cl-ja"><rect x="0" y="0" width="${f1(W)}" height="${f1(cy + L * 0.62)}"/></clipPath></defs>`;
+        h += `<g clip-path="url(#cl-ja)"><circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(L * 0.5)}" style="fill:var(--mJA);opacity:${(0.4 * op * sobe).toFixed(2)};filter:url(#fx-ja)"/><circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(L * 0.36)}" style="fill:color-mix(in srgb,var(--mJA) 30%,transparent);stroke:var(--mJA);stroke-width:2.4;opacity:${(op * sobe).toFixed(2)}"/></g>`;
+        const x1 = cx - L * 0.42, x2 = cx + L * 0.42, y0 = cy - L * 0.3, yb = cy + L * 0.62, c = L * 0.62 * porta;
+        h += `<path d="M${f1(cx - c)} ${f1(y0 - L * 0.06)}Q${f1(cx)} ${f1(y0 + L * 0.04)} ${f1(cx + c)} ${f1(y0 - L * 0.06)}M${f1(cx - c * 0.84)} ${f1(y0 + L * 0.16)}H${f1(cx + c * 0.84)}M${f1(x1)} ${f1(y0)}V${f1(y0 + (yb - y0) * porta)}M${f1(x2)} ${f1(y0)}V${f1(y0 + (yb - y0) * porta)}" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:${(op * porta).toFixed(2)}"/>`;
+        KANA.forEach((k, i) => { const u = suave((t - 0.5 - i * 0.09) / 0.6); if (u <= 0) return; const lado = i % 2 ? 1 : -1, x = cx + lado * L * (0.75 + 0.14 * (i % 3)), y = cy + L * 0.55 - u * L * (0.35 + 0.13 * i);
+          h += `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" style="font:700 ${f1(L * 0.17)}px ${JA};fill:var(--mJA);opacity:${(u * op * 0.9).toFixed(2)}">${k}</text>`; });
+        return h; }; },
     /* β 4.2 · Jarvis: o símbolo pisca como uma luz que acorda (falha, falha, acende) e os anéis giram */
     jarvis(W, H) { const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.16, liga = [[0.15, 0.22, 0.5], [0.3, 0.36, 0.25], [0.5, 0.62, 0.8], [0.72, 9, 1]];
       return (t) => { let luz = 0; liga.forEach(([a, b, v]) => { if (t >= a && t < b) luz = v; }); const some = suave((t - 2.05) / 0.6), gira = suave((t - 0.72) / 0.6), op = luz * (1 - some);

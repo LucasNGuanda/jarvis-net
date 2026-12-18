@@ -31,7 +31,7 @@ const BASE = 'file://' + require('path').resolve(__dirname, '..', 'index.html') 
   /* tela inicial: Matemática e Química viram links; Russo continua em breve */
   await p.goto(BASE + 'home'); await p.waitForTimeout(500);
   const h = await p.evaluate(() => [...document.querySelectorAll('.jv-mat')].map((m) => [m.dataset.materia, m.tagName, m.getAttribute('href')]));
-  ok(JSON.stringify(h) === JSON.stringify([['fisica', 'A', '#/inicio'], ['quimica', 'A', '#/quimica'], ['matematica', 'A', '#/matematica'], ['linguas', 'BUTTON', null]]) && JSON.stringify([...await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.getAttribute('href')))]) === JSON.stringify(['#/russo', '#/alemao', '#/sanscrito']), 'tela inicial: três matérias abrem direto e o cartão Línguas traz russo, alemão e sânscrito no menu ' + JSON.stringify(h));
+  ok(JSON.stringify(h) === JSON.stringify([['fisica', 'A', '#/inicio'], ['quimica', 'A', '#/quimica'], ['matematica', 'A', '#/matematica'], ['linguas', 'BUTTON', null]]) && JSON.stringify([...await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.getAttribute('href')))]) === JSON.stringify(['#/russo', '#/alemao', '#/sanscrito', '#/japones']), 'tela inicial: três matérias abrem direto e o cartão Línguas traz russo, alemão, sânscrito e japonês no menu ' + JSON.stringify(h));
   await p.click('.jv-mat[data-materia=quimica]'); await p.waitForTimeout(500); ok(await p.evaluate(() => location.hash === '#/quimica' && F.area === 'qui'), 'botão Química da tela inicial leva para #/quimica');
   await p.goto(BASE + 'quimica/inicio'); await p.waitForTimeout(500); ok(await p.evaluate(() => location.hash === '#/quimica'), 'link antigo #/quimica/inicio → #/quimica');
   /* mhchem */

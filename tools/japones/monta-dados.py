@@ -1,0 +1,825 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Monta tools/japones/dadosJA.json a partir do texto bruto (wikitexto) de artigos da Wikipedia em inglês.
+Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt da Wikipedia> [pasta com os verbetes brutos do Wiktionary]
+Cada valor guardado vem com o TRECHO literal da fonte de onde saiu. Nada aqui é escrito de memória.
+Baixar: https://en.wikipedia.org/w/index.php?title=<Artigo>&action=raw (um pedido a cada ~10 s)."""
+import json, os, re, sys
+
+PASTA = sys.argv[1]
+AQUI = os.path.dirname(os.path.abspath(__file__))
+URL = "https://en.wikipedia.org/wiki/"
+LIC = "CC BY-SA 4.0"
+
+def le(nome):
+    with open(os.path.join(PASTA, nome + ".txt"), encoding="utf-8") as f:
+        return f.read()
+
+def secao(txt, ini, fim):
+    a = txt.index(ini); b = txt.index(fim, a + len(ini))
+    return txt[a:b]
+
+erros = []
+sai = {"fontes": [], "kana": {}, "notas": {}}
+
+# ---------------------------------------------------------------- 1. tabela de romanização (hiragana, katakana, Hepburn)
+hep = le("Hepburn_romanization")
+sai["fontes"].append({"nome": "Wikipedia (en), Hepburn romanization", "url": URL + "Hepburn_romanization", "lic": LIC})
+tab = secao(hep, "== Romanization charts ==", "=== Extended katakana ===")
+assert "Each entry contains [[hiragana]], [[katakana]], and Hepburn romanization, in that order." in tab
+CEL = re.compile(r"(?:\{\{(red|blue)\|)?(\S+?) (\S+?) \{\{transliteration\|ja\|hepburn\|([^}|]+)\}\}")
+linhas = []
+bloco = 0  # 0 = sem marca; 1 = com dakuten / handakuten (depois da linha vazia do meio da tabela)
+viu = False
+for pedaco in tab.split("\n|-")[1:]:
+    ls = [x for x in pedaco.split("\n")[1:] if x.strip()]
+    if not ls:
+        continue
+    if ls[0].strip() == '|colspan="8"|':
+        if viu and linhas:
+            bloco = 1 if any(x["mono"] for x in linhas) and len(linhas) > 5 else bloco
+        continue
+    if not CEL.search(pedaco):
+        continue
+    viu = True
+    prim = ls[0]
+    cels = prim.lstrip("|").split("||")
+    mono = []
+    col = 0
+    for c in cels:
+        m = CEL.search(c)
+        span = re.search(r'colspan="(\d+)"', c)
+        if m:
+            mono.append({"col": col, "h": m.group(2), "k": m.group(3), "r": m.group(4), "marca": {"red": "antiga", "blue": "rara"}.get(m.group(1)), "trecho": c.strip()})
+            col += 1
+        else:
+            col += int(span.group(1)) if span else 1
+    comb = []
+    for x in ls[1:]:
+        m = CEL.search(x.split("|")[-1] if "transliteration" in x.split("|")[-1] else x[x.rfind("|", 0, x.find("{{transliteration")) + 1:])
+        if m:
+            comb.append({"col": len(comb), "h": m.group(2), "k": m.group(3), "r": m.group(4), "trecho": x.strip()})
+    linhas.append({"bloco": bloco, "mono": mono, "comb": comb})
+sai["kana"]["linhas"] = linhas
+sai["kana"]["legenda"] = [x.strip() for x in tab.split("\n") if x.startswith("* ")]
+sai["kana"]["legenda"] = [re.sub(r"<ref.*?(</ref>|/>)", "", x) for x in sai["kana"]["legenda"]]
+
+# ---------------------------------------------------------------- 2. tabela do hiragana com a pronúncia (IPA)
+hi = le("Hiragana")
+sai["fontes"].append({"nome": "Wikipedia (en), Hiragana", "url": URL + "Hiragana", "lic": LIC})
+th = secao(hi, "==Table of hiragana==", "=== Spelling–phonology correspondence ===")
+IPA = re.compile(r"\{\{big\|(?:\[\[)?([^\]}|<]+?)(?:\]\])?(?:<ref[^>]*/>)?\}\}<br ?/?>\s*([^{<]*?)\s*(?:\{\{efn\|.*?\.\}\})?\s*(?:<br ?/>)?\s*\{\{IPA\|ja\|([^|}]*)\|")
+ipa = {}
+for m in IPA.finditer(th):
+    k = m.group(1).strip()
+    if k in ipa:
+        erros.append("IPA repetido: " + k)
+    ipa[k] = {"rom": m.group(2).replace("'", "").strip(), "ipa": m.group(3).strip(), "trecho": m.group(0)}
+sai["kana"]["ipa"] = ipa
+
+# ---------------------------------------------------------------- 3. frases de regra (notas), guardadas ao pé da letra
+def limpa(s):
+    s = re.sub(r"<ref[^>]*?/>", "", s); s = re.sub(r"<ref.*?</ref>", "", s, flags=re.S)
+    s = re.sub(r"\{\{(?:lang|nihongo2)\|(?:ja\|)?(?:\{\{nowrap\|)?([^{}|]+)\}*", r"\1", s)
+    s = re.sub(r"\{\{IPA\|ja\|([^|}]*)\|?\}\}", r"[\1]", s); s = re.sub(r"\{\{IPA\|([^|}]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{(?:translit|[Tt]ransliteration)\|ja\|(?:hepburn\|)?([^|}]*)(?:\|[^}]*)?\}\}", r"\1", s)
+    s = re.sub(r"\{\{nowrap\|([^{}]*)\}\}", r"\1", s); s = s.replace("{{nowrap|", "")
+    s = re.sub(r"\{\{(?:red|blue)\|([^{}]*)\}\}", r"\1", s); s = re.sub(r"^\* ", "", s)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = s.replace("&nbsp;", " ").replace("'''", "").replace("''", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+def nota(chave, pagina, txt, comeco, fim=None):
+    """guarda a frase da fonte que começa em `comeco` (até o ponto final seguinte, ou até `fim`)"""
+    a = txt.find(comeco)
+    if a < 0:
+        erros.append("nota sem trecho: " + chave); return
+    b = txt.index(fim, a) + len(fim) if fim else txt.index(". ", a) + 1
+    bruto = txt[a:b]
+    sai["notas"][chave] = {"en": limpa(bruto), "pagina": pagina, "trecho": bruto[:400]}
+
+nota("mora", "Hiragana", hi, "With few exceptions, each [[mora (linguistics)|mora]]", "in each system.")
+nota("dakuten", "Hiragana", hi, "By adding a ''[[dakuten]]'' marker", "(also [[U (kana)|''u'']]→''v(u)'').")
+nota("handakuten", "Hiragana", hi, "Hiragana beginning with an ''h'' (or ''f'') sound can also add", "to a ''p''.")
+nota("yoon", "Hiragana", hi, "A small version of the hiragana for ''ya'', ''yu'', or ''yo''", "to hiragana ending in ''i''.")
+nota("yoon2", "Hiragana", hi, "This changes the ''i'' vowel sound to a glide", "to ''a'', ''u'' or ''o''.")
+nota("sokuon", "Hiragana", hi, "A small ''tsu'' {{lang|ja|っ}}, called a ''[[sokuon]]''", "(doubled).")
+nota("sokuon_n", "Hiragana", hi, "However, it cannot be used to double an ''n''", "\"all\").")
+nota("ha", "Hiragana", hi, "* {{lang|ja|[[は]]}} is pronounced", "{{IPA|ja|ha|}}).")
+nota("he", "Hiragana", hi, "* {{lang|ja|[[へ]]}} is pronounced", "{{IPA|ja|he|}}).")
+nota("wo", "Hiragana", hi, "{{lang|ja|を}} is transliterated as", "[[Nippon-shiki]].")
+nota("grade", "Hiragana", hi, "These are conceived as a 5×10 grid", "\"Fifty Sounds\")")
+ka = le("Katakana")
+sai["fontes"].append({"nome": "Wikipedia (en), Katakana", "url": URL + "Katakana", "lic": LIC})
+nota("kata_parecidas", "Katakana", ka, "Characters {{translit|ja|shi}} {{lang|ja|シ}}", "the slant and stroke shape.")
+nota("hep_wo", "Hepburn romanization", hep, "* ‡ — The characters in {{blue|blue}} are rarely used", "in modern Japanese,")
+nota("hep_antigas", "Hepburn romanization", hep, "* † — The characters in {{red|red}} are historical characters", "in modern Japanese.")
+sai["notas_brutas"] = {"katakana_uso": [limpa(x) for x in secao(ka, "====Usage====", "=== Ainu ===").split("\n") if len(x) > 80][:14],
+                       "hiragana_uso": [limpa(x) for x in secao(hi, "==Writing system==", "==Table of hiragana==").split("\n") if len(x) > 80][:14]}
+
+# ---------------------------------------------------------------- 4. palavras de exemplo da página de romanização (kana, leitura, sentido)
+def chaves(txt, ini):
+    """conteúdo de {{...}} que começa em `ini` (conta as chaves aninhadas)"""
+    n = 0; i = ini
+    while i < len(txt):
+        if txt.startswith("{{", i): n += 1; i += 2; continue
+        if txt.startswith("}}", i):
+            n -= 1; i += 2
+            if n == 0: return txt[ini + 2:i - 2]
+            continue
+        i += 1
+    return ""
+def kana_de(c):
+    """de '{{Ruby|数|すう}}{{Ruby|学|がく}}' ou '案内（あんない）' tira a escrita em kana e a escrita com kanji"""
+    c = c.split("|", 1)[1] if c.startswith("nihongo2|") else c
+    m = re.search(r"（(.+?)）", c)
+    if m: return m.group(1), c[:m.start()]
+    return re.sub(r"\{\{Ruby\|[^|{}]*\|([^{}]*)\}\}", r"\1", c), re.sub(r"\{\{Ruby\|([^|{}]*)\|[^{}]*\}\}", r"\1", c)
+TR = re.compile(r"\{\{transliteration\|ja\|hepburn\|([^}|]+)\}\}")
+ASPA = chr(39)
+def sem_modelos(t):
+    for _ in range(4): t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    return re.sub(r"<ref.*?(</ref>|/>)", "", t).replace(ASPA * 3, "").replace(ASPA * 2, "")
+exs = []
+def ex(grupo, pedaco, qual):
+    """qual: índice da transliteração que é a palavra inteira (-1 = a última)"""
+    i = pedaco.find("{{nihongo2|")
+    if i < 0: return
+    k, kj = kana_de(chaves(pedaco, i))
+    resto = pedaco[i:].split("<br>")[0]
+    trs = TR.findall(resto)
+    if not trs: return
+    limpo = sem_modelos(re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", resto))
+    g = re.search(ASPA + "([^" + ASPA + "]+)" + ASPA, limpo)
+    en = g.group(1).strip() if g else limpo.split("\u2013")[-1].strip(" :()")
+    exs.append({"grupo": grupo, "kana": k, "kanji": kj if kj != k else "", "rom": trs[qual], "en": en, "trecho": resto.strip()[:300]})
+lv = secao(hep, "=== Long vowels ===", "==== Variations ====")
+t1 = secao(lv, "|+ Vowels part of the same morpheme", "|}")
+for linha in t1.split("\n|-")[1:]:
+    cel = [c for c in linha.split("\n") if c.startswith("|")]
+    if cel: ex("longa_mesmo", cel[-1], -1)
+t2 = secao(lv, "|+Vowels part of separate morphemes", "|}")
+for linha in t2.split("\n|-")[1:]:
+    cel = [c for c in linha.split("\n") if c.startswith("|")]
+    if cel: ex("longa_sep", cel[-1], 2)
+for l in secao(lv, "All other vowel combinations", "==== Loanwords ====").split("\n"):
+    if l.startswith("* "): ex("outras", l, 2 if l.count("{{transliteration") >= 3 else -1)
+lw = secao(lv, "==== Loanwords ====", "Adjacent vowels in loanwords")
+for l in lw.split("\n"):
+    if l.startswith("* "): ex("emprest", l, -1)
+for l in lv[lv.index("Adjacent vowels in loanwords"):].split("\n"):
+    if l.startswith("* "): ex("emprest_sep", l, -1)
+sn = secao(hep, "=== Syllabic " + ASPA * 2 + "n" + ASPA * 2 + " ===", "=== Long consonants ===")
+for l in sn[sn.index("In " + ASPA * 3 + "modified Hepburn" + ASPA * 3):].split("\n"):
+    if l.startswith("* "): ex("n", l, 0)
+lc = secao(hep, "=== Long consonants ===", "== Romanization charts ==")
+for l in lc.split("\n"):
+    if l.startswith("* "): ex("sokuon", l, 0)
+sai["hepburn_ex"] = exs
+nota("hep_longa", "Hepburn romanization", hep, "In Hepburn, vowel combinations that form a long sound", "are written separately:")
+nota("hep_emprest", "Hepburn romanization", hep, "In foreign [[loanword]]s, long vowels followed by", "with macrons:")
+nota("hep_n", "Hepburn romanization", hep, "It is written " + ASPA * 2 + "n" + ASPA * 3 + " (with an apostrophe)", "y" + ASPA * 2 + ".")
+nota("hep_sokuon", "Hepburn romanization", hep, "Elongated (or \"[[gemination|geminate]]\") consonant sounds", "tch" + ASPA * 2 + ".")
+nota("hep_wa", "Hepburn romanization", hep, "* When {{nihongo2|は}} is used as a particle, it is written", "{{transliteration|ja|hepburn|wa}}.")
+
+# ---------------------------------------------------------------- 5. kanji do primeiro ano (lista "Kyōiku kanji") e as leituras em kana do Wiktionary
+# Segundo argumento (opcional): pasta com o texto bruto dos verbetes do Wiktionary em inglês, um arquivo <kanji>.txt por verbete
+# (https://en.wiktionary.org/w/index.php?title=<kanji>&action=raw, um pedido a cada 30 s).
+kk = le("Kyōiku_kanji")
+sai["fontes"].append({"nome": "Wikipedia (en), Kyōiku kanji", "url": URL + "Ky%C5%8Diku_kanji", "lic": LIC})
+g1 = secao(kk, "===First grade (80 kanji)===", "===Second grade")
+tracos = {}
+for m in re.finditer(r"\|\s*(\d+)\s*\|\|\s*\d+\s*\|\|\s*\{\{lang\|ja\|([^}]+)\}\}", secao(kk, "==List by number of strokes==", "|}")):
+    for c in m.group(2): tracos[c] = int(m.group(1))
+kanji = []
+for bloco in g1.split("|-")[1:]:
+    b = bloco.strip()
+    m = re.match(r"\|\s*(\d+)\s*\|\|\s*\{\{lang\|ja\|\[\[wikt:(.)#Japanese\|(.)\]\](?:\|italic=no)?\}\}\s*\|\|(.*?)\|\|(.*?)\|\|(.*?)(?:\|\|\s*(\d+)\s*|\n\s*\|\s*(\d+)\s*)(?:\n\|\})?$", b, re.S)
+    if not m: erros.append("linha de kanji que não sei ler: " + b[:80]); continue
+    n, k, k2, sent, on, kun, t1, t2 = m.groups()
+    lst = lambda x: [y.strip() for y in x.split(",") if y.strip()]
+    tr = int(t1 or t2)
+    if k != k2: erros.append("kanji do link diferente do mostrado: " + b[:60])
+    if tracos.get(k) != tr: erros.append("traços de %s: tabela %s, lista por traços %s" % (k, tr, tracos.get(k)))
+    kanji.append({"n": int(n), "k": k, "en": sent.strip(), "on": lst(on), "kun": lst(kun), "tracos": tr, "trecho": re.sub(r"\s+", " ", b)})
+if len(kanji) != 80 or [x["n"] for x in kanji] != list(range(1, 81)): erros.append("esperava os 80 kanji do primeiro ano em ordem, li %d" % len(kanji))
+nota("kj_lista", "Kyōiku kanji", kk, "The {{nihongo|", "sixth grade.")
+sai["kanji1"] = kanji
+
+WT = sys.argv[2] if len(sys.argv) > 2 else None
+wt = {}
+def sec_ja(s):
+    i = s.find("==Japanese==")
+    if i < 0: return None
+    m = re.search(r"\n==[^=\n]+==\n", s[i + 12:])
+    return s[i:i + 12 + m.start()] if m else s[i:]
+if WT:
+    sai["fontes"].append({"nome": "Wiktionary (en), verbetes dos kanji", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
+    for x in kanji:
+        cam = os.path.join(WT, x["k"] + ".txt")
+        if not os.path.exists(cam): continue
+        bruto = open(cam, encoding="utf-8").read()
+        if "<!DOCTYPE html>" in bruto[:200]: continue  # página de erro do servidor: baixar de novo
+        t = sec_ja(bruto)
+        if not t: erros.append("verbete de %s sem seção Japanese" % x["k"]); continue
+        ms = list(re.finditer(r"\{\{ja-readings(.*?)\n\}\}", t, re.S)) or list(re.finditer(r"\{\{ja-readings(.*?)\}\}", t, re.S))
+        if not ms: erros.append("verbete de %s sem {{ja-readings}}" % x["k"]); continue
+        m = ms[-1]   # um verbete pode trazer mais de um bloco (糸: o primeiro é do caractere antigo de mesma forma); as leituras de todos são guardadas
+        lei = {}
+        for campo, val in re.findall(r"\|\s*(goon|kanon|toon|kanyoon|soon|on|kun|nanori)\s*=\s*([^|\n}]*)", "\n".join(x_.group(1) for x_ in ms)):
+            itens = []
+            for it in val.split(","):
+                it = it.strip()
+                if not it: continue
+                moderno = it.split("<")[0].strip()
+                itens.append({"bruto": it, "kana": re.sub(r"[-.\s]", "", moderno), "corte": moderno})
+            lei[campo] = lei.get(campo, []) + itens
+        g = re.search(r"\{\{ja-kanji\|[^}]*grade=(\w+)", t)
+        nomes = sorted(set(re.findall(r"\{\{ja-noun\|([ぁ-ゖー]+)[|}]", t)))
+        wt[x["k"]] = {"leituras": lei, "grade": g.group(1) if g else None, "substantivos": nomes, "trecho": re.sub(r"\s+", " ", m.group(0))[:900]}
+sai["kanji_wt"] = wt
+
+# ---------------------------------------------------------------- 6. katakana: usos, extensões e palavras com a leitura
+kat = le("Katakana")
+uso = secao(kat, "====Usage====", "=== Ainu ===")
+nota("kt_uso", "Katakana", uso, "In modern Japanese, katakana is most often used", "gairaigo''.")
+nota("kt_nomes", "Katakana", uso, "Similarly, katakana is usually used for country names", "personal names.")
+nota("kt_onomat", "Katakana", uso, "Katakana are also used for onomatopoeia", "represent sounds")
+nota("kt_cient", "Katakana", uso, "Technical and scientific terms", "written in katakana.")
+nota("kt_empresas", "Katakana", uso, "Katakana are often (but not always) used for transcription of Japanese company names.", None)
+nota("kt_placas", "Katakana", uso, "Katakana are commonly used on signs", "billboards]])")
+ext_txt = secao(kat, "===== Extensions =====", "====Usage====")
+nota("kt_ext", "Katakana", ext_txt, "More often, they are used in katakana as", "standard katakana.")
+nota("hep_ext", "Hepburn romanization", hep, "These combinations are used mainly to represent the sounds", "other languages.")
+kex = []
+for m in re.finditer(r"\{\{[Nn]ihongo krt\|([^|}]*)\|([ァ-ヺー]+)\|([^|}]*)[^}]*\}\}", uso):
+    a = max(0, m.start() - 160)
+    kex.append({"k": m.group(2), "r": m.group(3), "en": m.group(1).strip('"'), "trecho": limpa(uso[a:m.end()])[-260:], "de": "uso"})
+for m in re.finditer(r"([ァ-ヺー]{3,}) ''([A-Za-zāīūēō]+)'' \(\"([^\"]+)\"\)", ext_txt):
+    kex.append({"k": m.group(1), "r": m.group(2), "en": m.group(3), "trecho": m.group(0), "de": "ext"})
+m = re.search(r"in (ウィキペディア) ''(Wikipedia)''", ext_txt)
+if m: kex.append({"k": m.group(1), "r": m.group(2), "en": "Wikipedia", "trecho": m.group(0), "de": "ext"})
+if len(kex) < 9: erros.append("esperava pelo menos 9 palavras em katakana com leitura na página Katakana, li %d" % len(kex))
+sai["kata_ex"] = kex
+et = secao(hep, "=== Extended katakana ===", "\n|}")
+tabx = et[et.index("{|"):]
+CORES = {"#fc9": "geral", "#9cf": "precisa"}
+extk = []
+for row in tabx.split("\n|-")[1:]:
+    m = re.match(r"\s*style=\"[^\"]*background:(#\w+)", row); rc = m.group(1) if m else None
+    for cel in re.findall(r"^\|(.*)$", row, re.M):
+        mm = re.search(r"(?:style=\"background:(#\w+);\"[^|]*\|)?\s*([ァ-ヺー]+) \{\{transliteration\|ja\|hepburn\|([^}]+)\}\}(\S*)", cel)
+        if mm: extk.append({"k": mm.group(2), "r": mm.group(3), "cor": CORES.get(mm.group(1) or rc, "outra"), "marca": mm.group(4), "trecho": cel.strip()[:160]})
+if len(extk) != 64: erros.append("esperava 64 combinações estendidas, li %d" % len(extk))
+sai["kata_ext"] = extk
+sai["kata_ext_legenda"] = limpa(et[et.index("Digraphs with"):et.index("{|")])
+# palavras em katakana do Wiktionary (terceiro uso da pasta dos verbetes brutos): leitura = a própria palavra; sentido e origem do verbete
+kwt = {}
+if WT:
+    for nome in sorted(os.listdir(WT)):
+        w = nome[:-4]
+        if not nome.endswith(".txt") or not re.fullmatch(r"[ァ-ヺー]{2,}", w): continue
+        bruto = open(os.path.join(WT, nome), encoding="utf-8").read()
+        if "<!DOCTYPE html>" in bruto[:200]: continue
+        t = sec_ja(bruto)
+        if not t: continue
+        defs = [limpa(re.sub(r"\{\{[^{}]*\}\}", "", d)).strip(" :;,") for d in re.findall(r"^# ([^\n]+)", t, re.M)]
+        defs = [d for d in defs if d]
+        em = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|(\w[\w-]*)\|([^|}]+)", t)
+        cl = re.search(r"\{\{ja-(noun|pos\|proper|pos\|[a-z]+|verb|adj)", t)
+        if not defs: continue
+        kwt[w] = {"defs": defs[:4], "lingua": em.group(1) if em else None, "origem": em.group(2) if em else None, "classe": cl.group(1) if cl else None, "trecho": (em.group(0) + " … " if em else "") + "# " + defs[0]}
+sai["kata_wt"] = kwt
+
+# ---------------------------------------------------------------- 7. kanji: leituras on e kun, okurigana, furigana e as palavras que a fonte escreve com a leitura
+def pre7(s):
+    s = re.sub(r"</?nowiki>", "", s); s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"\{\{translit\|ja\|([^{}|\[\]]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{lang\|ja\|\[\[(?:[^\]|]*\|)?([^\]]*)\]\]\}\}", r"\1", s)
+    s = re.sub(r"\{\{ruby-ja\|([^|}]*)\|([^|}]*)\}\}", r"\1 (\2)", s)
+    s = re.sub(r"\{\{(?:abbr)\|([^|}]*)\|[^}]*\}\}", r"\1", s)
+    s = re.sub(r"\{\{(?:em|lit|gloss)\|([^{}|]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{[Nn]ihongo2\|(?:\[\[(?:[^\]|]*\|)?)?([^{}|\]]+)(?:\]\])?\}\}", r"\1", s)
+    s = re.sub(r"\{\{translit\|ja\|\[\[(?:[^\]|]*\|)?([^\]]*)\]\]\}\}", r"\1", s)
+    def nih(m):
+        p = [x.strip() for x in m.group(1).split("|") if not x.startswith("lead=")]
+        p += [""] * (3 - len(p)); en, ja, ro = p[0], p[1], p[2]; extra = p[3] if len(p) > 3 else ""
+        cab = en or ro; den = ", ".join(x for x in [ja, ro if en else "", extra] if x)
+        return cab + (" (" + den + ")" if den else "")
+    for _ in range(2): s = re.sub(r"\{\{[Nn]ihongo\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", nih, s)
+    return s
+def nota7(chave, pagina, txt, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre7(bruto))
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": pagina, "trecho": bruto[:400]}
+kj = le("Kanji"); onp = le("On'yomi"); kup = le("Kun'yomi"); okp = le("Okurigana"); fup = le("Furigana")
+for nome in ["Kanji", "On'yomi", "Kun'yomi", "Okurigana", "Furigana"]:
+    sai["fontes"].append({"nome": "Wikipedia (en), " + nome, "url": URL + nome.replace(" ", "_"), "lic": LIC})
+T = "{{translit|ja|"
+for c, a, b in [
+    ("kj_def", "are [[logographic]] [[Chinese characters]]", "[[Japanese language|Japanese]]."),
+    ("kj_com_kana", "They comprised a major part", "{{translit|ja|[[katakana]]}}."),
+    ("kj_duas", "Most ''Kanji'' characters have two [[pronunciation]]s", "[[written Chinese]]."),
+    ("kj_leituras", "Individual kanji may be used to write one or more different words", "\"readings.\""),
+    ("kj_categ", "Readings are categorized as either", "borrowed from Chinese."),
+    ("kj_ambas", "Most kanji have at least a single reading of each category", T + "kun'yomi}} readings."),
+    ("kj_sei", "Some common kanji have ten or more possible readings", "counted as distinct."),
+    ("kj_kyo", "For example, {{lang|ja|今日}} is mostly read", "\"nowadays\"."),
+    ("kj_oku_sempre", "A single kanji followed by " + T + "okurigana}}", "indicates " + T + "kun'yomi}}."),
+    ("kj_taberu", T + "Okurigana}} can indicate which", "both meaning \"(to) open\"."),
+    ("kj_comp", "Kanji compounds (" + T + "jukuji}})", T + "kan-on}}."),
+    ("kj_niku", "{{Nihongo2|牛肉}} (" + T + "gyū-niku}}; beef)", T + "kun-on}} readings."),
+    ("kj_kunkomp", "Examples of fully ''kun'yomi'' compounds include", "divine wind)."),
+    ("kj_sozinho", "Kanji in isolation are typically read", "mark, dot)."),
+    ("kj_kin", "For kanji with multiple common isolated readings", "intended reading."),
+    ("kj_norte", "Alone, {{Nihongo2|北}} (north)", T + "hokutō}}."),
+    ("kj_sensei", "Inconsistencies also occur between compounds", "(both ''on'yomi'')."),
+    ("kj_jozu", "One example is {{Nihongo2|上手}}", T + "umai}} (skilled)."),
+    ("kj_ashita", "More subtly, {{Nihongo2|明日}}", "(formal)."),
+    ("kj_kyoiku", "The {{Nihongo||教育漢字|kyōiku kanji", "sixth grade."),
+    ("kj_joyo", "The {{Nihongo||常用漢字|jōyō kanji|regular-use kanji}} are 2,136", "high school."),
+    ("kj_furi", "Because of the ambiguities involved", "foreign learners.")]: nota7(c, "Kanji", kj, a, b)
+for c, a, b in [
+    ("on_varias", "A single ''kanji'' might have multiple ''on'yomi'' pronunciations", "periods or regions."),
+    ("on_uso", "Generally, ''on'yomi'' pronunciations are used for technical", "simpler words."),
+    ("on_jukugo", "''On'yomi'' primarily occur in", "native words."),
+    ("on_forma", "Thus most ''on'yomi'' are composed of two", "Middle Chinese.")]: nota7(c, "On'yomi", onp, a, b)
+for c, a, b in [
+    ("kun_def", "is the way of reading [[kanji]] characters using", "when it was introduced."),
+    ("kun_uso", "Generally, ''kun'yomi'' readings are used for simple", "technical words."),
+    ("kun_tam", "Most noun or adjective ''kun'yomi'' are two to three syllables long", "called ''[[okurigana]]''."),
+    ("kun_oku", "''Okurigana'' are not considered to be part", "of the word."),
+    ("kun_sem", "As with ''[[on'yomi]]'', there can be multiple", "at all."),
+    ("kun_leste", "For instance, the character for [[east]]", "as ''kun'yomi''.")]: nota7(c, "Kun'yomi", kup, a, b)
+for c, a, b in [
+    ("oku_def", "are [[kana]] suffixes following [[kanji]] stems", "written words."),
+    ("oku_dois", "They serve two purposes", "read a certain way."),
+    ("oku_ex", "For example, the plain verb form", "[[hiragana]] script."),
+    ("oku_hira", "In modern usage, okurigana are almost invariably written", "in the past.")]: nota7(c, "Okurigana", okp, a, b)
+for c, a, b in [
+    ("fu_def", "is a [[Japanese language|Japanese]] reading aid", "some cases meaning."),
+    ("fu_uso", "it is usually used in children's", "[[kanji readings]]."),
+    ("fu_hira", "Furigana is most often written in [[hiragana]]", "[[katakana]]."),
+    ("fu_onde", "In vertical text,", "above the text"),
+    ("fu_ex", "In the example above,", "the pronunciation."),
+    ("fu_tam", "Furigana are generally sized so that", "1 kanji.")]: nota7(c, "Furigana", fup, a, b)
+# palavras que as fontes escrevem com a leitura: [palavra, leitura como a fonte escreve, sentido em inglês da fonte, pedaço literal que tem de estar na página]
+PALF = [
+ ("赤い", "akai", "red", "Kanji", "赤い (''akai''; red)"), ("見る", "miru", "to see", "Kanji", "見る (''miru''; to see)"),
+ ("見た", "mita", "saw", "Okurigana", "(''mita'', \"saw\")"),
+ ("食べる", "ta-beru", "(to) eat", "Kanji", "{{Nihongo2|食べる}} (" + T + "ta-beru}})"), ("食う", "ku-u", "(to) eat", "Kanji", "{{Nihongo2|食う}} (" + T + "ku-u}})"),
+ ("開く", "a-ku", "(to) open", "Kanji", T + "a-ku}} or " + T + "hira-ku}}"), ("開く", "hira-ku", "(to) open", "Kanji", T + "a-ku}} or " + T + "hira-ku}}"),
+ ("牛肉", "gyū-niku", "beef", "Kanji", "{{Nihongo2|牛肉}} (" + T + "gyū-niku}}; beef)"), ("羊肉", "yō-niku", "mutton", "Kanji", "{{Nihongo2|羊肉}} (" + T + "yō-niku}}; mutton)"),
+ ("豚肉", "buta-niku", "pork", "Kanji", "{{Nihongo2|豚肉}} (" + T + "buta-niku}}; pork)"), ("鶏肉", "tori-niku", "poultry", "Kanji", "{{Nihongo2|鶏肉}} (" + T + "tori-niku}}; poultry)"),
+ ("手紙", "tegami", "letter", "Kanji", "{{Nihongo2|手紙}} (" + T + "tegami}}; letter)"), ("日傘", "higasa", "parasol", "Kanji", "{{Nihongo2|日傘}} (" + T + "higasa}}; parasol)"),
+ ("神風", "kamikaze", "divine wind", "Kanji", "{{Nihongo2|神風}} (" + T + "[[kamikaze]]}}; divine wind)"),
+ ("愛", "ai", "love", "Kanji", "{{Nihongo2|愛}} (" + T + "ai}}; love)"), ("点", "ten", "mark, dot", "Kanji", "{{Nihongo2|点}} (" + T + "ten}}; mark, dot)"),
+ ("金", "kin", "gold", "Kanji", T + "kin}} (gold)"), ("金", "kane", "money, metal", "Kanji", T + "kane}} (money, metal)"),
+ ("北", "kita", "north", "Kanji", "{{Nihongo2|北}} (north)"), ("東", "higashi", "east", "Kanji", "{{Nihongo2|東}} (east)"), ("北東", "hokutō", "northeast", "Kanji", "{{Nihongo2|北東}} (northeast)"),
+ ("先生", "sensei", "teacher", "Kanji", "{{Nihongo2|先生}} (" + T + "sensei}}; teacher)"), ("一生", "isshō", "one's whole life", "Kanji", "{{Nihongo2|一生}} (" + T + "isshō}}; one's whole life)"),
+ ("上手", "jōzu", "skilled", "Kanji", T + "jōzu}} (skilled)"), ("上手", "uwate", "upper part", "Kanji", T + "uwate}} (upper part)"),
+ ("明日", "ashita", "tomorrow (casual)", "Kanji", T + "ashita}} (casual)"), ("明日", "asu", "tomorrow (polite)", "Kanji", T + "asu}} (polite)"), ("明日", "myōnichi", "tomorrow (formal)", "Kanji", T + "myōnichi}} (formal)"),
+ ("今日", "kyō", "today", "Kanji", "mostly read " + T + "kyō}}, meaning \"today\""), ("今日", "konnichi", "nowadays", "Kanji", "it is read " + T + "konnichi}}, meaning \"nowadays\"")]
+pgs = {"Kanji": kj, "Okurigana": okp}; kpal = []
+for w, r, en, pg, ped in PALF:
+    t = pgs[pg]; i = t.find(ped)
+    if i < 0 or w not in t or r not in t: erros.append("palavra de kanji sem trecho na fonte: %s %s" % (w, r)); continue
+    ini = max(t.rfind(". ", 0, i), t.rfind("\n", 0, i)) + 1; fim = t.find(". ", i + len(ped)); fim = len(t) if fim < 0 else fim + 1
+    kpal.append({"w": w, "r": r, "en": en, "pagina": pg, "trecho": limpa(pre7(t[ini:fim]))[:420]})
+m = re.search(r"\{\{lang\|ja\|(日本語)\}\} are the kanji and (にほんご) is the furigana", fup)
+if not m: erros.append("exemplo de furigana (日本語) não achado")
+else: sai["furi_ex"] = {"w": m.group(1), "kana": m.group(2), "trecho": limpa(m.group(0))}
+sai["kanji_pal"] = kpal
+
+# ---------------------------------------------------------------- 8. frases com transliteração (e glosa palavra a palavra, quando a fonte dá): modelo {{fs interlinear}}
+def inter_blocos(s, ini="{{fs interlinear"):
+    i = 0
+    while True:
+        a = s.find(ini, i)
+        if a < 0: return
+        n = 0; j = a
+        while j < len(s):
+            if s.startswith("{{", j): n += 1; j += 2; continue
+            if s.startswith("}}", j):
+                n -= 1; j += 2
+                if n == 0: break
+                continue
+            j += 1
+        yield a, s[a:j]; i = j
+def inter_partes(b):
+    b = b[2:-2]; out = []; n = 0; cur = ""; k = 0
+    while k < len(b):
+        if b.startswith("{{", k) or b.startswith("[[", k): n += 1; cur += b[k:k + 2]; k += 2; continue
+        if b.startswith("}}", k) or b.startswith("]]", k): n -= 1; cur += b[k:k + 2]; k += 2; continue
+        if b[k] == "|" and n == 0: out.append(cur); cur = ""; k += 1; continue
+        cur += b[k]; k += 1
+    out.append(cur); return [x.strip() for x in out]
+def inter_limpa(t):
+    t = re.sub(r"\{\{no gloss\|([^{}]*)\}\}", r"\1", t); t = re.sub(r"\{\{(?:transliteration|translit)\|ja\|([^{}|]*)\}\}", r"\1", t)
+    t = re.sub(r"\{\{lang\|ja\|([^{}|]*)\}\}", r"\1", t); t = re.sub(r"\{\{gcl\|([^{}|]*)(?:\|[^{}]*)?\}\}", r"\1", t); t = re.sub(r"\{\{[Ee]fn\|[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t); t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t.replace("'''", "").replace("''", "")).strip()
+inter = []; plistas = []
+for nome in ["Japanese grammar", "Japanese particles"]:
+    try: s8 = le(nome.replace(" ", "_"))
+    except Exception: erros.append("página sem arquivo: " + nome); continue
+    sai["fontes"].append({"nome": "Wikipedia (en), " + nome, "url": URL + nome.replace(" ", "_"), "lic": LIC})
+    s8 = re.sub(r"<ref[^>]*?/>", "", s8); s8 = re.sub(r"<ref.*?</ref>", "", s8, flags=re.S)
+    heads = [(m.start(), inter_limpa(m.group(1))) for m in re.finditer(r"^==+\s*(.*?)\s*==+\s*$", s8, flags=re.M)]
+    for a, b in inter_blocos(s8):
+        pos = [x for x in inter_partes(b)[1:] if not re.match(r"^[a-z0-9 ]+=", x)]
+        if len(pos) < 3: continue
+        corta = lambda t: [x.strip("{} ") for x in re.findall(r"\{[^{}]*\}|\S+", t)]
+        jp, ro = corta(inter_limpa(pos[0])), corta(inter_limpa(pos[1])); t3 = inter_limpa(pos[2]); t4 = inter_limpa(pos[3]) if len(pos) > 3 else ""
+        if jp and "," in jp[0] and len(jp) == len(ro):                      # as listas de partículas da página "Japanese particles": tipo → partículas com a leitura
+            sec = [h for p_, h in heads if p_ < a]
+            plistas.append({"secao": sec[-1] if sec else "", "itens": [[j.strip(","), r.strip(",")] for j, r in zip(jp, ro)], "trecho": re.sub(r"\s+", " ", b)[:300]}); continue
+        if len(jp) != len(ro) or not jp: continue          # blocos desalinhados ficam fora
+        gl = corta(t3) if len(corta(t3)) == len(jp) and (t4 or len(pos) > 3) else None
+        en = (t4 if gl else t3).strip().strip('"')
+        marca = [i for i, w in enumerate(re.sub(r"\{\{[^{}]*\}\}", "x", pos[0]).split()) if w.startswith("'''")]
+        sec = [h for p_, h in heads if p_ < a]
+        inter.append({"id": "%s%03d" % ("g" if nome.endswith("grammar") else "p", len(inter) + 1), "pagina": nome, "secao": sec[-1] if sec else "", "jp": jp, "ro": ro, "gl": gl, "en": en, "negrito": marca, "trecho": re.sub(r"\s+", " ", b)[:500]})
+if len(inter) < 60: erros.append("esperava pelo menos 60 frases com transliteração, li %d" % len(inter))
+sai["inter"] = inter
+sai["part_listas"] = plistas
+if len(plistas) < 6: erros.append("esperava as listas de partículas por tipo, li %d" % len(plistas))
+
+# ---------------------------------------------------------------- 9. a frase japonesa (JG05): ordem, tópico, sujeito omitido, cópula
+gr = le("Japanese_grammar")
+TR = "{{transliteration|ja|"
+def pre9(s): return pre7(re.sub(r"\{\{transliteration\|ja\|([^{}|]*)\}\}", r"\1", s))
+def nota9(chave, txt, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre9(bruto))
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": "Japanese grammar", "trecho": bruto[:400]}
+for c, a, b in [
+    ("go_final", "By contrast, the Japanese language is consistently", "head-final"),
+    ("go_verbo", "The reason for this is that in Japanese, sentences", TR + "yo}}."),
+    ("go_ka", "The particle " + TR + "ka}} turns a statement into a question", "the statement."),
+    ("go_artigo", "Note that Japanese has no articles", "''who''."),
+    ("go_topico", "In [[discourse]] [[pragmatics]], the term ''topic'' refers", "is about."),
+    ("go_duas", "Starting with [[Early Middle Japanese|Middle Japanese]]", "change form)."),
+    ("go_ga_wa", "Once a [[referent]] has been established", TR + "wa}}."),
+    ("go_cao", "To better explain the difference, the first sentence can be translated", "it's eating a sandwich\""),
+    ("go_cao2", "The first sentence answers the question", "doing?\""),
+    ("go_omite", "The grammatical [[Subject (grammar)|subject]] is", "in Japanese"),
+    ("go_omite2", "Subjects are mentioned when a topic is introduced", "their omission."),
+    ("go_omite3", "The preceding example sentence would most likely", "(or written)."),
+    ("go_espaco", "Like [[Chinese language|Chinese]] and classical", "in [[English language|English]]."),
+    ("go_frase", "Phrases have a ''single'' meaning-bearing word", "grammatical role."),
+    ("go_copula", "The [[Copula (linguistics)|copula]] " + TR + "da}} behaves", "conjugation."),
+    ("go_cop_sem", "Note that there are no potential", "adjectives."),
+    ("go_ja", "In continuative conjugations, {{nihongo||では|de wa}} is often contracted", "only possibility.")]: nota9(c, gr, a, b)
+# tabela "Conjugations of the copula": tempo × nível → formas (kana, leitura). "cont. +" = forma continuativa (で) + o que segue, como a fonte escreve.
+ta = gr.find("|+ Conjugations of the copula"); tb = gr.find("|}", ta); cop = []
+if ta < 0: erros.append("tabela da cópula não achada")
+else:
+    tempo = None
+    for linha in re.sub(r"\{\{transliteration\|ja\|([^{}|]*)\}\}", r"\1", gr[ta:tb]).split("|-")[1:]:
+        cels = [c.strip() for c in re.split(r"\n[!|]", "\n" + linha.strip()) if c.strip()]
+        if not cels: continue
+        if cels[0].startswith("rowspan"): tempo = cels[0].split("|", 1)[1].strip(); cels = cels[1:]
+        if not cels: continue
+        nivel = cels[0]; formas = []
+        for c in cels[1:]:
+            c = re.sub(r"^rowspan=\"\d+\"\|\s*", "", c)
+            for parte in c.split("{{pb}}"):
+                m = re.search(r"\{\{nihongo\|\|([^|}]*)\|\|?([^|}]*)\}\}", parte); pref = parte[:m.start()].strip() if m else parte.strip()
+                formas.append({"pre": pref, "kana": m.group(1) if m else None, "r": m.group(2) if m else None})
+        cop.append({"tempo": tempo, "nivel": nivel, "formas": formas})
+    if len(cop) < 15: erros.append("tabela da cópula: esperava 15 linhas ou mais, li %d" % len(cop))
+sai["copula"] = {"linhas": cop, "trecho": re.sub(r"\s+", " ", gr[ta:ta + 600])}
+tr = gr.find("|+ Stem forms of the copula"); trf = gr.find("|}", tr)
+sai["copula"]["radicais"] = [{"en": m.group(1), "ja": m.group(2), "nome": m.group(3), "formas": [{"kana": f.group(1), "r": f.group(2), "nivel": f.group(3) or ""} for f in re.finditer(r"\{\{nihongo\|\|([^|}]*)\|([^|}]*)\|?([^|}]*)\}\}", m.group(4))]} for m in re.finditer(r"! \{\{nihongo\|([^|}]*)\|([^|}]*)\|([^|}]*)\}\}\n\| (.*)", gr[tr:trf])]
+# exemplos em {{blockquote}}: frase, transliteração, tradução
+bq = []
+for m in re.finditer(r"\{\{blockquote\|\{\{lang\|ja\|([^{}]*)\}\}\s*\n\{\{transliteration\|ja\|([^{}]*)\}\}\s*\n\"?(.*?)\"?\}\}", gr, flags=re.S):
+    bq.append({"jp": m.group(1).replace("'''", ""), "ro": m.group(2).replace("'''", ""), "en": limpa(m.group(3)).strip('"'), "negrito": re.findall(r"'''(.*?)'''", m.group(1)), "trecho": re.sub(r"\s+", " ", m.group(0))[:300]})
+if len(bq) < 2: erros.append("exemplos da cópula (blockquote) não achados")
+sai["copula"]["ex"] = bq
+
+# ---------------------------------------------------------------- 10. partículas (JG06, JG07): frases de regra, tabela de usos e contrastes
+def nota10(chave, txt, pagina, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre9(re.sub(r"<ref.*?</ref>|<ref[^>]*/>|\{\{explain[^{}]*\}\}|\{\{rp\|[^{}]*\}\}", "", bruto.replace("{{nihongo3|", "{{nihongo|"), flags=re.S))).replace("'''", "")
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": pagina, "trecho": bruto[:400]}
+NH = "{{nihongo||"
+for c, a, b in [
+    ("pa_pos", "Particles in Japanese are postpositional", "modified component."),
+    ("pa_leit", "Both the pronunciation and spelling differs", "rather than spelling."),
+    ("pa_elef", "The clause " + NH + "象は鼻が長い", "its nose is long\""),
+    ("pa_foco", "As an abstract and rough approximation", "subject of the action."),
+    ("pa_novo", "The topic marker, " + TR + "wa}}, is used to declare", "asking for new information."),
+    ("pa_falando", "In these sorts of sentences, the steadfast translation", "\"on the topic of X\""),
+    ("pa_enguia", "A common linguistic joke shows", "no intended humour."),
+    ("pa_enguia2", "This is because the sentence should be literally read", "not its subject."),
+    ("pa_contr", "Related to the role of " + TR + "wa}} in introducing themes", "\"as for X, …\"."),
+    ("pa_indef", "Because of its contrastive nature", "undefined."),
+    ("pa_exaust", "Unlike " + TR + "wa}}, the subject particle", "satisfier of the predicate."),
+    ("pa_pergunta", "The distinction between each example sentence may be made easier", "could answer."),
+    ("pa_objga", "For certain verbs, " + TR + "ga}} is typically used", "direct object in English"),
+    ("pa_objga2", "These same ideas are expressed in Japanese using adjectives", "|kirai da}}."),
+    ("pa_wakaru", "As an example, the Japanese verb", "\"to be understandable\"."),
+    ("pa_o", "The direct object of transitive verbs is indicated", "|o}}."),
+    ("pa_o2", "This particle can also mean \"through\"", "motion verbs"),
+    ("pa_mo", "The additive particle " + NH + "も|mo}}", "clauses."),
+    ("pa_de", "The general instrumental particle is", "\"by\""),
+    ("pa_ni", "The general locative particle is", "|ni}}."),
+    ("pa_e", "In this function it is interchangeable with", "|e}}."),
+    ("pa_ni2", "However, " + TR + "ni}} has additional uses", "\"at (prolonged)\""),
+    ("pa_ni3", "\"In (some year)\"", "point in time)\""),
+    ("pa_de2", "This particle also has other uses: \"at\"", "(temporary location)"),
+    ("pa_de3", "\"With\" or \"in (the span of)\"", "span of)\""),
+    ("pa_to", "To conjoin nouns, ", "is used."),
+    ("pa_ya", "For an incomplete list of conjuncts", "is used."),
+    ("pa_kara", "Quantities are listed between", "|made}}."),
+    ("pa_kara2", "Because " + TR + "kara}} indicates starting point", "as \"because\""),
+    ("pa_yori", TR + "Yori}} is also used", "\"than\"."),
+    ("pa_cita", "The particle " + NH + "と|to}} is used to set off", "quotations.")]: nota10(c, gr, "Japanese grammar", a, b)
+jp_ = le("Japanese_particles")
+for c, a, b in [
+    ("pc_nide", "''Ni'' and ''de'' can both be used to show", "mutually exclusive."),
+    ("pc_ni", "''Ni'', when used to show location, is used only", "\"to live, inhabit.\""),
+    ("pc_de", "''De'' is used with [[Dynamic verb|action verbs]]", "location of being."),
+    ("pc_nie", "As long as ''ni'' is used directionally", "replaced by ''e''"),
+    ("pc_dia", "It must be used with days of the week", "movement (京都)."),
+    ("pc_gao", "In some cases, ''ga'' and ''o'' are seemingly", "either of the following"),
+    ("pc_amigo", "where {{lang|ja|友達}} ''tomodachi''", "not a destination."),
+    ("pc_comprar", "where {{lang|ja|買いに}} ''kai ni''", "not destination."),
+    ("pc_neru", "''Gakkō-ni neru.''", "not usually used."),
+    ("pc_pref", "Indicating direction, using ''e'' instead of ''ni'' is preferred", "in proximity"),
+    ("pc_yato", "''Ya'' is used for incomplete lists, whereas", "complete ones.")]: nota10(c, jp_, "Japanese particles", a, b)
+# o par do elefante, como a nota o escreve
+m = re.search(r"\{\{nihongo\|\|象は鼻が長い\|([^{}|]*)\}\}", gr); m2 = re.search(r"\{\{nihongo\|\|象'''の'''鼻'''は'''長い\|([^{}]*)\}\}", gr)
+if not (m and m2): erros.append("par do elefante não achado")
+else: sai["elefante"] = [{"jp": "象は鼻が長い", "ro": m.group(1)}, {"jp": "象の鼻は長い", "ro": m2.group(1).replace("'''", "")}]
+# tabela "Meaning and usage": uma cabeça por partícula (leitura, escrita, descrição) e as linhas de uso (elemento, exemplo, leitura, tradução)
+ua = jp_.find("===Meaning and usage==="); ub = jp_.find("==Contrast==")
+if ua < 0 or ub < 0: erros.append("tabela de usos das partículas não achada")
+def _blocos(t):
+    i = 0; out = []
+    while True:
+        a = t.find("{{Japanese particle", i)
+        if a < 0: break
+        n = 0; j = a
+        while j < len(t):
+            if t.startswith("{{", j): n += 1; j += 2
+            elif t.startswith("}}", j):
+                n -= 1; j += 2
+                if n == 0: break
+            else: j += 1
+        out.append(t[a:j]); i = j
+    return out
+def _campos(b):
+    d = {}; cur = None
+    for l in b[2:-2].split("\n"):
+        mm = re.match(r"\|\s*([a-z0-9-]+)\s*=\s?(.*)", l)
+        if mm: cur = mm.group(1); d[cur] = mm.group(2)
+        elif cur: d[cur] += "\n" + l
+    return d
+def _neg(s): return [x.strip("' ") for x in re.findall(r"'''(.*?)'''", s) if x.strip("' ")]
+def _sem(s): return re.sub(r"\s+", " ", s.replace("'", "")).strip()
+def _txt(s):
+    s = re.sub(r"<ref.*?</ref>|<ref[^>]*/>|\{\{sfnp[^{}]*\}\}|\{\{Anchor[^{}]*\}\}", "", s, flags=re.S); s = re.sub(r"<br\s*/?>", " ", s)
+    s = limpa(pre9(s)).replace("'''", "").replace("''", ""); return re.sub(r"\s+", " ", s).strip()
+pus = []
+for b in _blocos(jp_[ua:ub]):
+    d = _campos(b)
+    if b.startswith("{{Japanese particle|head"):
+        info = _txt(d.get("info", ""))
+        if "{{" in info: info = info[:info.find("{{")].strip()
+        pus.append({"r": d.get("particle", "").strip(), "k": d.get("joshi", "").strip(), "info": info, "usos": [], "trecho": re.sub(r"\s+", " ", b)[:300]})
+    elif "element" in d and pus:
+        for suf in ("", "2", "3"):
+            if ("rei" + suf) not in d or ("example" + suf) not in d: continue
+            rei = d["rei" + suf].strip(); exr = d["example" + suf].strip(); tr = d.get("translation" + suf, "").strip()
+            pus[-1]["usos"].append({"el": _txt(d["element"]), "jp": _sem(rei), "ro": _sem(exr), "en": _txt(tr), "negJ": _neg(rei), "negR": _neg(exr.replace("'''''", "'''")), "n": suf or "1", "trecho": re.sub(r"\s+", " ", b)[:400]})
+if len(pus) < 50 or sum(len(p["usos"]) for p in pus) < 100: erros.append("tabela de usos: esperava 50 partículas e 100 exemplos, li %d e %d" % (len(pus), sum(len(p["usos"]) for p in pus)))
+sai["part_usos"] = pus
+# exemplos da seção "Contrast": frase japonesa, (leitura "tradução")
+ca = jp_.find("==Contrast=="); cb = jp_.find("=== Historical particles ===")
+sai["part_contr"] = [{"jp": m.group(1), "ro": m.group(2), "en": m.group(3), "trecho": m.group(0)[:300]} for m in re.finditer(r"\{\{lang\|ja\|([^{}]*)\}\} \(''([^']*)'' \"([^\"]*)\"\)", jp_[ca:cb])]
+if len(sai["part_contr"]) < 8: erros.append("exemplos de contraste: li %d" % len(sai["part_contr"]))
+
+# ---------------------------------------------------------------- 11. substantivos, pronomes e demonstrativos (JG08)
+na = gr.find("==Nouns=="); nb = gr.find("==Conjugable words==")
+if na < 0 or nb < 0: erros.append("seção Nouns não achada")
+nn = gr[na:nb]
+for c, a, b in [
+    ("nn_sem", "Japanese has no [[grammatical gender]]", "translatable as \"the\"."),
+    ("nn_neko", "Thus, linguists agree that Japanese", "depending on context."),
+    ("nn_pref", "Nouns take politeness prefixes", "Sino-Japanese nouns."),
+    ("nn_massa", "Lacking grammatical number", "[[mass noun]]s."),
+    ("nn_redup", "A small number of nouns have", "|hitobito}}."),
+    ("nn_colet", "Words in Japanese referring to more than one", "\"two people\"."),
+    ("nn_grupo", "A limited number of nouns have collective forms", "|bokura}}."),
+    ("nn_tachi", "The suffixes {{nihongo3||達|-tachi}}", "collectivizing suffixes."),
+    ("nn_taro", "These are, again, not pluralizing suffixes", "as the representative."),
+    ("nn_caso", "[[Grammatical case]]s in Japanese are marked", "after the nouns."),
+    ("pn_sem", "Although many grammars and textbooks mention", "lacks true pronouns."),
+    ("pn_mod", "Strictly speaking, pronouns cannot take adjectives", "is grammatical in Japanese."),
+    ("pn_aberta", "Also, unlike true pronouns, Japanese", "over time"),
+    ("pn_trad", "A large number of ", "most common uses."),
+    ("pn_raro", "Like other [[subject (grammar)|subject]]s, personal", "in a translation"),
+    ("pn_ordem", "The possible referents of ", "order of occurrence."),
+    ("dm_series", "[[Demonstrative]]s occur in the", "interrogative form."),
+    ("dm_antes", "Demonstratives limit, and therefore precede, nouns", "\"that/your book\"."),
+    ("dm_anaf", "When demonstratives are used to refer to things not visible", "the listener."),
+    ("dm_soko", "would imply that B does not share", "the sentence."),
+    ("dm_medial", "The anaphoric medials are used", "speaker and listener.")]: nota10(c, nn, "Japanese grammar", a, b)
+def _tab(t, titulo):
+    a = t.find("|+ " + titulo); b = t.find("|}", a)
+    if a < 0 or b < 0: erros.append("tabela não achada: " + titulo); return ""
+    return t[a:b]
+NIH = r"\{\{nihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}"
+resp = []
+for l in _tab(nn, "Respectful forms of nouns").split("\n"):
+    c = [x.strip() for x in l.lstrip("| ").split(" || ")]
+    if len(c) == 3 and re.search(NIH, c[1]): resp.append({"en": c[0], "simples": [[m.group(2), m.group(3)] for m in re.finditer(NIH, c[1])], "resp": [[m.group(2), m.group(3)] for m in re.finditer(NIH, c[2])]})
+if len(resp) != 4: erros.append("formas respeitosas: li %d" % len(resp))
+tp = _tab(nn, "Common pronouns"); pron = []; niveis = [x.strip() for x in re.sub(r"^!", "", [l for l in tp.split("\n") if "very informal" in l][0]).split("!!")]
+pessoa = None; col = 0
+for l in tp.split("\n"):
+    m = re.match(r"! (first|second|third)\s*$", l)
+    if m: pessoa = m.group(1); col = 0; continue
+    if pessoa and l.startswith("|") and not l.startswith("|-"):
+        for m in re.finditer(NIH, l): pron.append({"pessoa": pessoa, "nivel": niveis[col], "nota": m.group(1).strip(), "k": m.group(2), "r": m.group(3)})
+        col += 1
+if len(pron) < 15 or len(niveis) != 3: erros.append("pronomes: li %d em %d níveis" % (len(pron), len(niveis)))
+td = re.sub(r"\{\{transliteration\|ja\|([^{}]*)\}\}", r"\1", _tab(nn, "Demonstratives")); dem = []; atual = None
+for l in td.split("\n"):
+    m = re.match(r"! (-\w+)\s*(?:<sup>(\d)</sup>)?\s*$", l)
+    if m: atual = {"suf": m.group(1), "nota": m.group(2), "itens": []}; dem.append(atual); continue
+    m = re.match(r"\| ([^{<|]+?)\s*(?:<sup>(\d)</sup>)?\{\{pb\}\}(.*)$", l)
+    if m and atual is not None: atual["itens"].append({"r": m.group(1).strip(), "nota": m.group(2), "en": m.group(3).strip()})
+if len(dem) != 7 or any(len(x["itens"]) != 4 for x in dem): erros.append("demonstrativos: li %s" % [(x["suf"], len(x["itens"])) for x in dem])
+dr = gr.find("|}", gr.find("|+ Demonstratives")); rod = [re.sub(r"\{\{transliteration\|ja\|([^{}]*)\}\}", r"\1", x) for x in re.findall(r"^# (.*)$", gr[dr:dr + 300], flags=re.M)]
+if len(rod) != 3: erros.append("rodapé dos demonstrativos: li %d" % len(rod))
+pal = []; visto = set()
+for m in re.finditer(NIH, nn):
+    k = m.group(2).replace("'''", "")
+    if k and k not in visto: visto.add(k); pal.append({"en": limpa(pre9(m.group(1))).strip("'\" "), "k": k, "r": m.group(3).replace("'''", "")})
+sai["nomes"] = {"resp": resp, "pron": pron, "niveis": niveis, "dem": dem, "rodape": rod, "pal": pal, "trecho": re.sub(r"\s+", " ", td)[:400]}
+
+# ---------------------------------------------------------------- 12. verbos (JG09 em diante): grupos, formas-radical, tabela de conjugação, mudanças de som
+# Fontes: "Japanese grammar" (seções Stem forms, Verbs e Euphonic changes), "Japanese godan and ichidan verbs" e "Japanese conjugation" (seção Verb groups).
+va = gr.find("===Stem forms==="); vb_ = gr.find("===Adjectival verbs and nouns==="); oa = gr.find("====Verb conjugations===="); ob = gr.find("====Polite forms of adjectives====")
+if min(va, vb_, oa, ob) < 0: erros.append("seções de verbos não achadas")
+vv = gr[va:vb_]; on = gr[oa:ob]
+def _inv(s):
+    s = re.sub(r"\{\{#invoke:Nihongo\|nihongo(?:_krt|3)?\|", "{{nihongo|", s); s = re.sub(r"\{\{#invoke:lang\|lang\|ja\|([^{}]*)\}\}", r"\1", s)
+    return re.sub(r"\{\{[Nn]ihongo krt\|", "{{nihongo|", s)
+gi = _inv(le("Japanese_godan_and_ichidan_verbs")); cj = _inv(le("Japanese_conjugation"))
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese godan and ichidan verbs", "url": URL + "Japanese_godan_and_ichidan_verbs", "lic": LIC})
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese conjugation", "url": URL + "Japanese_conjugation", "lic": LIC})
+for c, t, pag, a, b in [
+    ("vb_fim", vv, "Japanese grammar", "{{nihongo|Verbs|動詞|dōshi}} in Japanese are rigidly", "end of a sentence."),
+    ("vb_tempos", vv, "Japanese grammar", "Verbs have two tenses indicated by conjugation", "present or future."),
+    ("vb_grupos", vv, "Japanese grammar", "Lexically, nearly every verb in Japanese", "''conjugation groups''"),
+    ("vb_2a", vv, "Japanese grammar", "{{nihongo|Group 2a|", "|kiru}}."),
+    ("vb_2b", vv, "Japanese grammar", "{{nihongo|Group 2b|", "not {{transliteration|ja|-e}}.)"),
+    ("vb_1", vv, "Japanese grammar", "{{nihongo|Group 1|五段", "|kaeru}}."),
+    ("vb_sa", vv, "Japanese grammar", "{{transliteration|ja|sa}}-group: which has only one member", "|suru}}."),
+    ("vb_ka", vv, "Japanese grammar", "{{transliteration|ja|ka}}-group: which also has one member", "|kuru}}."),
+    ("vb_masu", vv, "Japanese grammar", "The polite ending {{transliteration|ja|-masu}} conjugates", "respectively"),
+    ("vb_radicais", vv, "Japanese grammar", "The above are only the stem forms of the verbs", "fully conjugated verb."),
+    ("st_irr", vv, "Japanese grammar", "{{nihongo|''Irrealis form''|未然形|mizenkei}}", "(predicate) form."),
+    ("st_cont", vv, "Japanese grammar", "{{nihongo|''Continuative form''|連用形|ren'yōkei}}", "{{transliteration|ja|-te}} ending."),
+    ("st_term", vv, "Japanese grammar", "{{nihongo|''Terminal form''|終止形|shūshikei}}", "in a dictionary."),
+    ("on_regra", on, "Japanese grammar", "Conjugations of some verbs and adjectives differ", "themselves regular."),
+    ("on_iku", on, "Japanese grammar", "There is one other irregular change:", "|itta}}, etc."),
+    ("gi_exc", gi, "Japanese godan and ichidan verbs", "This classification system works for all Japanese verbs", "[[Japanese irregular verbs|irregular verbs]]."),
+    ("gi_ingenua", gi, "Japanese godan and ichidan verbs", "A caveat of accurately classifying verb groups", "plain form first."),
+    ("gi_erro", gi, "Japanese godan and ichidan verbs", "Naive strategies, such as this one, tend to misidentify", "in a dictionary."),
+    ("gi_mais", gi, "Japanese godan and ichidan verbs", "There are far more quinquegrade verbs", "than unigrade verbs."),
+    ("gi_nao", gi, "Japanese godan and ichidan verbs", "Verbs that do '''not''' rhyme with", "'''quinquegrade verbs'''."),
+    ("gi_iru", gi, "Japanese godan and ichidan verbs", "70 of the 112", "are unigrade verbs."),
+    ("gi_eru", gi, "Japanese godan and ichidan verbs", "485 of the 514", "are unigrade verbs."),
+    ("gi_2sil", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 2 syllables are", "respectively)"),
+    ("gi_homo", gi, "Japanese godan and ichidan verbs", "However there are many verbs that, despite having the same spelling", "different verb groups."),
+    ("gi_amb", gi, "Japanese godan and ichidan verbs", "However, ambiguity is usually removed", "varying pronunciations."),
+    ("cj_grupo", cj, "Japanese conjugation", "For Japanese verbs, the verb stem remains invariant", "conjugating Japanese verbs."),
+    ("cj_dic", cj, "Japanese conjugation", "Verbs are conjugated from their", "changed in some way."),
+    ("cj_ichi", cj, "Japanese conjugation", "Ichidan verbs are simpler to conjugate:", "[[inflectional suffix]]."),
+    ("gi_hira", gi, "Japanese godan and ichidan verbs", "Verbs written entirely in hiragana are", "are quinquegrade verbs."),
+    ("gi_1oku", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 1 okurigana and 3+ syllables are", "are quinquegrade verbs."),
+    ("gi_2oku", gi, "Japanese godan and ichidan verbs", "Kanji verbs with 2 okurigana are usually", "are unigrade verbs."),
+    ("cj_yomu", cj, "Japanese conjugation", "As can be seen above, the godan verb", "in all conjugations.")]: nota10(c, t, pag, a, b)
+NIH3 = r"\{\{nihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}"
+def _pares(s): return [[m.group(2), m.group(3)] for m in re.finditer(NIH3, s)]
+def _linhas_tab(t):
+    """linhas de uma tabela wiki: cada linha = lista de (é cabeçalho?, texto da célula, colspan)"""
+    L = []; at = None
+    for l in t.split("\n"):
+        if l.startswith("|-"): at = []; L.append(at); continue
+        if at is None or not l or l[0] not in "!|" or l.startswith("|}") or l.startswith("|+"): continue
+        cab = l[0] == "!"; corpo = l[1:]
+        for cel in (re.split(r"\s+!!\s+", corpo) if cab else re.split(r"\s+\|\|\s+", corpo)):  # com espaços: "||" colado é de dentro de {{nihongo||…}}
+            m = re.match(r"\s*((?:(?:rowspan|colspan|style)\s*=\s*\"?[^|\"]*\"?\s*)+)\|(.*)$", cel, flags=re.S); cs = 1
+            if m:
+                c2 = re.search(r"colspan\s*=\s*\"?(\d+)", m.group(1)); cs = int(c2.group(1)) if c2 else 1; cel = m.group(2)
+            at.append((cab, cel.strip(), cs))
+    return [x for x in L if x]
+# 12a. formas-radical (6 linhas × 6 colunas)
+ta = vv.find("!Group"); tb = vv.find("|}", ta); radic = []; COLS_R = ["1w", "1", "2a", "2b", "sa", "ka"]
+for lin in _linhas_tab("|-\n" + vv[ta:tb]):
+    cab = [c for c in lin if c[0]]; cel = [c for c in lin if not c[0]]
+    m = re.search(r"(Irrealis|Continuative|Terminal|Hypothetical|Imperative) form", cab[0][1]) if cab else None
+    if m and len(cel) == 6: radic.append({"nome": m.group(1), "ja": _pares(cab[0][1].replace("<sup>1</sup>{{pb}}", "").replace("{{pb}}", ""))[0] if _pares(cab[0][1].replace("<sup>1</sup>{{pb}}", "").replace("{{pb}}", "")) else None, "cols": {COLS_R[i]: _pares(cel[i][1]) for i in range(6)}})
+if len(radic) != 5: erros.append("formas-radical: li %d linhas" % len(radic))
+# 12b. tabela de conjugação (kaku, miru, taberu, suru, kuru)
+ca = vv.find('! rowspan="2"| &nbsp;'); cb = vv.find("|}", ca); conj = []; COLS_C = ["1", "2a", "2b", "sa", "ka"]; nome = None
+def _nome(s): return re.sub(r"\s+", " ", limpa(pre9(s.replace("{{pb}}", " ")))).strip()
+for lin in _linhas_tab("|-\n" + vv[ca:cb])[2:]:
+    cab = [c for c in lin if c[0]]; cel = []
+    for c in lin:
+        if not c[0]: cel += [c[1]] + [""] * (c[2] - 1)
+    if cab: nome = _nome(cab[0][1])
+    if len(cel) != 6: erros.append("conjugação: linha %s com %d células" % (nome, len(cel))); continue
+    regra = _nome(re.sub(NIH3, lambda m: "%s (%s)" % (m.group(2), m.group(3)), cel[0]))
+    for i in range(5):
+        p = _pares(cel[i + 1])
+        if p: conj.append({"forma": nome, "regra": regra, "col": COLS_C[i], "k": p[0][0], "r": p[0][1], "nota": (re.search(r"<sup>(\d)</sup>", cel[i + 1]) or [None, None])[1]})
+if len(conj) < 45: erros.append("conjugação: li só %d formas" % len(conj))
+cab_c = [_pares(c[1])[0] for c in _linhas_tab("|-\n" + vv[ca:cb])[1] if _pares(c[1])]
+if [x[1] for x in cab_c] != ["kaku", "miru", "taberu", "suru", "kuru"]: erros.append("conjugação: cabeçalho %s" % cab_c)
+rod_c = [limpa(pre9(x)) for x in re.findall(r"^# (.*)$", vv[cb:cb + 700], flags=re.M)]
+# 12c. mudanças de som (onbin)
+oa2 = on.find("! Continuative ending"); ob2 = on.find("|}", oa2); onb = []
+for lin in _linhas_tab("|-\n" + on[oa2:ob2]):
+    cel = [c[1] for c in lin if not c[0]]
+    if len(cel) != 3: continue
+    exs = []
+    for e in cel[2].split("{{pb}}"):
+        p = _pares(e)
+        if len(p) == 2: exs.append({"antes": [p[0][0].lstrip("＊"), p[0][1].lstrip("*")], "k": p[1][0], "r": p[1][1]})
+    onb.append({"fins": _pares(cel[0]), "vira": limpa(pre9(cel[1])), "voz": "voiced" in cel[1], "ex": exs})
+if len(onb) != 4 or sum(len(x["ex"]) for x in onb) != 8: erros.append("onbin: li %s" % [(len(x["fins"]), len(x["ex"])) for x in onb])
+iku = _pares(on[on.find("There is one other irregular change:"):on.find("|itta}}, etc.") + 10])
+# 12d. classificação pelo negativo, estratégia ingênua, pares de mesma leitura, comparação kiru / kaeru
+NIH2 = r"\{\{nihongo\|([^|{}]*)\|([^|{}]*)\}\}"
+tcl = gi[gi.find("! Negative verb"):]; tcl = tcl[:tcl.find("|}")]; cls = []
+for l in tcl.split("\n"):
+    c = [x.strip() for x in l.lstrip("| ").split(" || ")]
+    if len(c) == 4 and ("Quinquegrade" in c[3] or "Unigrade" in c[3]):
+        m = re.search(NIH3, c[0]); u = re.search(NIH3, c[1])
+        cls.append({"en": m.group(1), "k": m.group(2).replace("'''", ""), "r": m.group(3).replace("'''", ""), "ult": [u.group(2), u.group(3)], "grupo": "godan" if "Quinquegrade" in c[3] else "ichidan"})
+if len(cls) != 4: erros.append("classificação pelo negativo: li %d" % len(cls))
+li = gi[gi.find("Is the verb one of the most common exceptions?"):]; li = li[:li.find("\n|", 60)]; exc = [{"en": m.group(1), "k": m.group(2), "r": m.group(3)} for m in re.finditer(NIH3, li)]
+if len(exc) != 7: erros.append("exceções comuns: li %d" % len(exc))
+tp_ = gi[gi.find("! Quinquegrade verbs\n! Transcription"):]; tp_ = tp_[:tp_.find("|}")]; pares = []
+for bl in tp_.split("|-")[1:]:
+    a2 = re.findall(NIH2, bl); r2 = re.search(r"''([a-z]+)''", bl)
+    if len(a2) == 2 and r2: pares.append({"r": r2.group(1), "godan": {"en": a2[0][0], "k": a2[0][1]}, "ichidan": {"en": a2[1][0], "k": a2[1][1]}})
+if len(pares) != 4: erros.append("pares de mesma leitura: li %d" % len(pares))
+tk = gi[gi.find("! rowspan=\"2\" | Verb <br /> conjugation"):]; tk = tk[:tk.find("|}")]; comp = []; VK = [["切る", "kiru", "godan"], ["着る", "kiru", "ichidan"], ["帰る", "kaeru", "godan"], ["変える", "kaeru", "ichidan"]]
+for bl in tk.split("|-")[2:]:
+    h = re.search(r"^! (Negative|Polite form|Potential form|Volitional form)\s*$", bl, flags=re.M); ks = re.findall(r"\{\{nihongo2\|([^{}]*)\}\}", bl); rs = re.findall(r"\{\{nihongo\|\|\|([^{}]*)\}\}", bl)
+    if h and len(ks) == 4 and len(rs) == 4:
+        for i in range(4): comp.append({"forma": h.group(1), "verbo": VK[i][0], "vr": VK[i][1], "grupo": VK[i][2], "k": ks[i].replace("'''", ""), "r": rs[i].replace("'''", "")})
+if len(comp) != 16: erros.append("comparação kiru/kaeru: li %d" % len(comp))
+# 12e. tabela "Verb groups" da página de conjugação (yomu, miru, tomeru)
+tg = cj[cj.find("== Verb groups =="):cj.find("== Verb bases ==")]; tg = tg[tg.find("{| class"):tg.find("\n|}")]; grp = []; VG = [["読む", "yomu", "godan"], ["見る", "miru", "ichidan"], ["止める", "tomeru", "ichidan"]]
+for bl in tg.split("|-")[1:]:
+    h = re.search(r"^! (Negative|Polite|Dictionary|Potential|Hortative)", bl, flags=re.M); fs = re.findall(r"\| (?:style=text-align:center \| )?([^{}|<\n]+?)(?:<span[^\n]*?</span>)?<br/>\{\{nihongo\|\|\|([^{}]*)\}\}", bl)
+    if h and len(fs) == 3:
+        for i in range(3): grp.append({"forma": h.group(1), "verbo": VG[i][0], "vr": VG[i][1], "grupo": VG[i][2], "k": fs[i][0].replace("'''", "").strip(), "r": fs[i][1].replace("'''", "")})
+if len(grp) != 15: erros.append("tabela Verb groups: li %d" % len(grp))
+# 12f. glosas em inglês que as três páginas dão a cada verbo (modelos nihongo com sentido, escrita e leitura)
+glosas = {}
+def _gl(en, k, r):
+    k = k.replace("'''", "").strip(); r = re.sub(r"['.\-·]", "", r).strip().lower(); en = re.sub(r"\s+", " ", re.sub(r"['\"]", "", en)).strip()
+    if en and k and re.fullmatch(r"[a-zāīūēō]+", r or "") and re.search(r"[うくぐすつぬぶむる]$", k): glosas.setdefault(k + "|" + r, [])
+    if en and k + "|" + r in glosas and en not in glosas[k + "|" + r]: glosas[k + "|" + r].append(en)
+for pagina_ in (gr, gi, cj):
+    for m in re.finditer(r"\{\{[Nn]ihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)(?:\|([^|{}]*))?\}\}", re.sub(r"\{\{[Nn]ihongo krt\|", "{{nihongo|", pagina_)):
+        _gl(m.group(1), m.group(2), m.group(3))
+        if m.group(4) and not m.group(1): _gl(m.group(4), m.group(2), m.group(3))
+for x in pares:
+    for g_ in ("godan", "ichidan"): glosas.setdefault(x[g_]["k"] + "|" + x["r"], []); glosas[x[g_]["k"] + "|" + x["r"]] += [x[g_]["en"]] if x[g_]["en"] not in glosas[x[g_]["k"] + "|" + x["r"]] else []
+tgc = cj[cj.find("== Verb groups =="):cj.find("== Verb bases ==")]
+for m in re.finditer(r"\{\{nihongo\|'''([^'|{}]*)'''\|'''([^'|{}]*)'''\|?\}\}", tgc):
+    for v_ in VG:
+        if v_[0] == m.group(2): glosas.setdefault(v_[0] + "|" + v_[1], []); glosas[v_[0] + "|" + v_[1]] += [m.group(1)] if m.group(1) not in glosas[v_[0] + "|" + v_[1]] else []
+sai["verbos"] = {"glosas": glosas, "radicais": radic, "conj": conj, "conj_cab": cab_c, "conj_rodape": rod_c, "onbin": onb, "iku": iku, "classe": cls, "excecoes": exc, "pares": pares, "comp": comp, "grupos": grp}
+
+if erros:
+    print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
+with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
+    json.dump(sai, f, ensure_ascii=False, indent=1)
+n = sum(len(x["mono"]) + len(x["comb"]) for x in linhas)
+print("ok: %d linhas da tabela, %d entradas de kana, %d com pronúncia, %d notas, %d kanji (%d com verbete do Wiktionary)" % (len(linhas), n, len(ipa), len(sai["notas"]), len(kanji), len(wt)))

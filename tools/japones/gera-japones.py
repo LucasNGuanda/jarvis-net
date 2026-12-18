@@ -1,0 +1,758 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Gera assets/sims/japones/dados.js (SIM.JA) a partir de tools/japones/dadosJA.json. Só grava sem erro.
+À mão ficam só: a tradução para o português das frases de regra (NOTAS_PT, declarada na tela como tradução do site)
+e os nomes em português das linhas. Letra, leitura e pronúncia vêm das tabelas das fontes.
+Conferências que impedem a gravação:
+  1. katakana = hiragana + 0x60 no Unicode, letra por letra (confere o par que a tabela da fonte dá);
+  2. toda letra com marca se decompõe (Unicode, NFD) em letra da tabela + dakuten (U+3099) ou handakuten (U+309A);
+  3. todo som combinado é letra da coluna i + ゃ, ゅ ou ょ pequeno, e a regra de leitura do site refaz a leitura da fonte;
+  4. a leitura (Hepburn) da tabela de romanização é igual à da tabela do hiragana, e toda letra tem pronúncia;
+  5. a vogal de cada coluna (a, i, u, e, o) é a última letra da leitura; contagens 46 + 2 antigas, 25, 36."""
+import json, os, re, sys, unicodedata
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+D = json.load(open(os.path.join(AQUI, "dadosJA.json"), encoding="utf-8"))
+erros = []
+def exige(c, msg):
+    if not c: erros.append(msg)
+
+VOG = "aiueo"
+PEQ = {"ゃ": "a", "ゅ": "u", "ょ": "o"}
+ipa = D["kana"]["ipa"]
+
+# tradução do site das frases de regra (a frase em inglês da fonte vai ao lado, na tela)
+NOTAS_PT = {
+ "go_final": "Em contraste, a língua japonesa é consistentemente de núcleo no fim.",
+ "go_verbo": "A razão é que, em japonês, as frases (fora uma ou outra frase invertida ou com um acréscimo depois) terminam sempre num verbo (ou em outra palavra predicativa, como os verbos adjetivos, os substantivos adjetivos e os verbos auxiliares); as únicas exceções são umas poucas partículas de fim de frase, como ka, ne e yo.",
+ "go_ka": "A partícula ka transforma uma afirmação em pergunta, enquanto as outras exprimem a atitude de quem fala diante da afirmação.",
+ "go_artigo": "Note que o japonês não tem artigos, e que a ordem diferente das palavras dispensa o pronome relativo \"que\" (who).",
+ "go_topico": "Na pragmática do discurso, o termo tópico se refere àquilo de que um trecho do discurso trata.",
+ "go_duas": "A partir do japonês médio, a gramática evoluiu de modo a distinguir explicitamente os tópicos dos não tópicos. Isso é feito por duas partículas distintas (palavras curtas que não mudam de forma).",
+ "go_ga_wa": "Uma vez que um referente foi estabelecido como tópico do monólogo ou do diálogo em curso, no japonês moderno (formal) a marca dele muda de ga para wa.",
+ "go_cao": "Para explicar melhor a diferença, a primeira frase pode ser traduzida por \"Há um cachorro comendo um sanduíche\", e a segunda por \"Falando do cachorro, ele está comendo um sanduíche\".",
+ "go_cao2": "A primeira frase responde à pergunta \"O que está acontecendo?\", e a segunda responde à pergunta \"O que o cachorro está fazendo?\"",
+ "go_omite": "O sujeito gramatical é comumente omitido em japonês.",
+ "go_omite2": "O sujeito é mencionado quando um tópico é introduzido, ou em situações em que a omissão poderia causar ambiguidade.",
+ "go_omite3": "A frase do exemplo seria dita, muito provavelmente, no meio de um discurso, em que quem \"foi ao Japão\" já está claro pelo que foi dito (ou escrito) antes.",
+ "go_espaco": "Como o chinês e o coreano clássico, o japonês escrito em geral não separa as palavras com espaços; a sua natureza aglutinante, além disso, torna o conceito de palavra bem diferente do das palavras do inglês.",
+ "go_frase": "Cada sintagma tem uma única palavra portadora de sentido, seguida de uma fila de sufixos, verbos auxiliares e partículas que modificam o sentido dela e indicam o seu papel gramatical.",
+ "go_copula": "A cópula da se comporta de modo muito parecido com um verbo ou um adjetivo quanto à conjugação.",
+ "go_cop_sem": "Note que a cópula não tem formas potencial, causativa nem passiva, tal como os adjetivos.",
+ "go_ja": "Nas conjugações continuativas, de wa (では) é muitas vezes contraído na fala em ja (じゃ); em certos tipos de fala informal, ja é preferível a de wa, ou é a única possibilidade.",
+ "kj_def": "[Os kanji] são caracteres chineses logográficos, adaptados historicamente das escritas chinesas, usados na escrita do japonês.",
+ "kj_com_kana": "Eles foram uma parte importante do sistema de escrita japonês no tempo do japonês antigo e ainda são usados hoje, junto com as escritas silábicas (fonográficas) derivadas depois, o hiragana e o katakana.",
+ "kj_duas": "A maioria dos kanji tem duas pronúncias: kun'yomi, baseada nos sons do japonês vernáculo, em que o kanji é muitas vezes transcrito foneticamente com furigana; e on'yomi, baseada na imitação do som original do chinês médio, de quando foi emprestado do chinês escrito.",
+ "kj_leituras": "Um mesmo kanji pode ser usado para escrever uma ou mais palavras ou morfemas diferentes, o que leva a pronúncias diferentes, as \"leituras\".",
+ "kj_categ": "As leituras são classificadas em kun'yomi (訓読み, literalmente \"leitura do sentido\"), japonesa nativa, ou on'yomi (音読み, literalmente \"leitura do som\"), emprestada do chinês.",
+ "kj_ambas": "A maioria dos kanji tem pelo menos uma leitura de cada categoria, embora alguns tenham só uma, como kiku (菊, \"crisântemo\", leitura on) ou iwashi (鰯, \"sardinha\", leitura kun); os kanji criados no Japão (kokuji) muitas vezes só têm leituras kun'yomi.",
+ "kj_sei": "Alguns kanji comuns têm dez ou mais leituras possíveis; o exemplo comum mais complexo é 生, que se lê sei, shō, nama, ki, o-u, i-kiru, i-kasu, i-keru, u-mu, u-mareru, ha-eru e ha-yasu: oito leituras básicas (as duas primeiras são on, o resto é kun), ou 12 se os verbos aparentados forem contados em separado.",
+ "kj_kyo": "Por exemplo, 今日 se lê quase sempre kyō, \"hoje\", mas na escrita formal se lê konnichi, \"hoje em dia\".",
+ "kj_oku_sempre": "Um kanji sozinho seguido de okurigana (hiragana que faz parte da palavra), como os sufixos que se flexionam e formam verbos e adjetivos nativos, por exemplo 赤い (akai; vermelho) e 見る (miru; ver), indica sempre kun'yomi.",
+ "kj_taberu": "O okurigana pode indicar qual kun'yomi usar, como em 食べる (ta-beru) contra 食う (ku-u), os dois \"comer\"; mas isso nem sempre basta, como em 開く, que pode ser lido a-ku ou hira-ku, os dois \"abrir\".",
+ "kj_comp": "Os compostos de kanji (jukuji), em especial os yojijukugo, usam em geral, mas não sempre, o on'yomi, em geral (mas não sempre) o kan-on.",
+ "kj_niku": "牛肉 (gyū-niku; carne de boi) e 羊肉 (yō-niku; carne de carneiro) têm leituras on-on, mas 豚肉 (buta-niku; carne de porco) e 鶏肉 (tori-niku; carne de ave) têm leituras kun-on.",
+ "kj_kunkomp": "Exemplos de compostos lidos só com kun'yomi: 手紙 (tegami; carta), 日傘 (higasa; sombrinha) e o famoso 神風 (kamikaze; vento divino).",
+ "kj_sozinho": "Um kanji isolado é lido tipicamente com o kun'yomi; as exceções incluem os on'yomi 愛 (ai; amor), 禅 (Zen) e 点 (ten; marca, ponto).",
+ "kj_kin": "Nos kanji com mais de uma leitura isolada comum, como 金, que pode ser lido kin (ouro) ou kane (dinheiro, metal), só o contexto decide a leitura pretendida.",
+ "kj_norte": "Sozinhos, 北 (norte) e 東 (leste) usam os kun'yomi kita e higashi, mas 北東 (nordeste) usa o on'yomi hokutō.",
+ "kj_sensei": "Também há inconsistências entre os compostos: 生 se lê sei em 先生 (sensei; professor) mas shō em 一生 (isshō; a vida inteira), os dois on'yomi.",
+ "kj_jozu": "Um exemplo é 上手, que pode ser lido de três modos: jōzu (hábil), uwate (parte de cima) ou kamite (o lado esquerdo do palco, visto da plateia). Além disso, 上手い tem a leitura umai (hábil).",
+ "kj_ashita": "De modo mais sutil, 明日 tem três leituras, todas \"amanhã\": ashita (informal), asu (polida) e myōnichi (formal).",
+ "kj_kyoiku": "Os kyōiku kanji (教育漢字, \"kanji da educação\") são os 1.026 primeiros kanji que as crianças japonesas aprendem na escola primária, do primeiro ao sexto ano.",
+ "kj_joyo": "Os jōyō kanji (常用漢字, kanji de uso regular) são 2.136 caracteres: todos os kyōiku kanji e mais 1.110 ensinados nos anos seguintes da escola.",
+ "kj_furi": "Por causa das ambiguidades, os kanji às vezes trazem a pronúncia daquele contexto escrita em caracteres pequenos chamados furigana (kana pequeno escrito em cima ou à direita do caractere, como em 振仮名 (ふりがな)) ou kumimoji (kana pequeno escrito na linha, depois do caractere). Isso vale em especial nos textos para crianças ou para estrangeiros que estão aprendendo.",
+ "on_varias": "Um mesmo kanji pode ter vários on'yomi, que refletem as pronúncias chinesas de épocas ou regiões diferentes.",
+ "on_uso": "Em geral, os on'yomi são usados em palavras técnicas e compostas, na maioria empréstimos da China antiga, enquanto o kun'yomi nativo é usado em palavras simples, sozinhas.",
+ "on_jukugo": "Os on'yomi aparecem sobretudo nas palavras compostas de vários kanji (熟語, jukugo), muitas delas resultado da adoção, junto com os próprios kanji, de palavras chinesas para conceitos que não existiam em japonês ou que não se diziam com a mesma elegância com palavras nativas.",
+ "on_forma": "Assim, a maioria dos on'yomi tem duas moras (batidas), e a segunda é o alongamento da vogal da primeira (para ei, ō ou ū), a vogal i, uma das sílabas ku, ki, tsu, chi, fu (esta, histórica; depois se fundiu em ō e ū) ou o n moraico, escolhidas por se aproximarem das consoantes finais do chinês médio.",
+ "kun_def": "[O kun'yomi] é o modo de ler os kanji com a palavra japonesa nativa que correspondia ao sentido do caractere chinês quando ele foi introduzido.",
+ "kun_uso": "Em geral, as leituras kun'yomi são usadas em palavras simples, sozinhas, inclusive na maioria dos verbos, enquanto as on'yomi são usadas em palavras compostas, técnicas.",
+ "kun_tam": "A maioria dos kun'yomi de substantivo ou de adjetivo tem duas ou três sílabas, e os de verbo costumam ter de uma a três, sem contar o hiragana que vem depois, chamado okurigana.",
+ "kun_oku": "O okurigana não é considerado parte da leitura interna do caractere, embora faça parte da leitura da palavra.",
+ "kun_sem": "Como nos on'yomi, pode haver vários kun'yomi para o mesmo kanji, e alguns kanji não têm kun'yomi nenhum.",
+ "kun_leste": "Por exemplo, o caractere de leste, 東, tem o on'yomi tō, do chinês médio tung. Mas o japonês já tinha duas palavras para \"leste\": higashi e azuma. Assim, o kanji 東 ganhou essas duas leituras como kun'yomi.",
+ "oku_def": "[Okurigana] são sufixos em kana que vêm depois dos radicais em kanji nas palavras escritas do japonês.",
+ "oku_dois": "Eles servem a dois propósitos: flexionar adjetivos e verbos, e forçar um kanji a ter um sentido específico e a ser lido de um certo modo.",
+ "oku_ex": "Por exemplo, o verbo na forma simples 見る (miru, \"ver\") passa ao passado 見た (mita, \"viu\"): 見 é o radical em kanji, e る e た são okurigana, escritos em hiragana.",
+ "oku_hira": "No uso moderno, o okurigana é escrito quase sempre em hiragana; no passado o katakana também era comum.",
+ "fu_def": "[Furigana] é um auxílio de leitura do japonês: kana pequeno (hiragana ou katakana), em geral impresso em cima ou ao lado do kanji, ou às vezes de outros caracteres, para indicar a pronúncia ou, em alguns casos, o sentido.",
+ "fu_uso": "[No japonês moderno,] é usado em geral em materiais para crianças ou para quem está aprendendo, ou para indicar leituras raras, fora do padrão ou ambíguas.",
+ "fu_hira": "O furigana é escrito quase sempre em hiragana, embora em certos casos venha em katakana.",
+ "fu_onde": "No texto vertical (tategaki, 縦書き), o furigana fica em geral à direita do texto; no horizontal (yokogaki, 横書き), em geral em cima do texto.",
+ "fu_ex": "No exemplo acima, 日本語 são os kanji e にほんご é o furigana, escrito em hiragana para indicar a pronúncia.",
+ "fu_tam": "O furigana tem em geral um tamanho tal que 2 letras de kana cabem em cima de 1 kanji.",
+ "mora": "Com poucas exceções, cada mora do japonês é representada por um caractere (ou por um dígrafo) em cada sistema.",
+ "dakuten": "Com a marca dakuten ( ゛), uma consoante surda vira sonora: k→g, ts/s→z, t→d, h/f→b e ch/sh→j (e também u→v(u)).",
+ "handakuten": "O hiragana que começa com som de h (ou f) também pode receber a marca handakuten ( ゜), que troca o h (f) por p.",
+ "yoon": "Uma versão pequena do hiragana de ya, yu ou yo (ゃ, ゅ ou ょ) pode ser acrescentada ao hiragana que termina em i.",
+ "yoon2": "Isso troca o som da vogal i por um deslize (palatalização) para a, u ou o.",
+ "sokuon": "Um tsu pequeno, っ, chamado sokuon, indica que a consoante seguinte é geminada (dobrada).",
+ "sokuon_n": "Mas ele não serve para dobrar um n: para isso põe-se o n sozinho (ん) antes da sílaba, como em みんな (minna, \"todos\").",
+ "ha": "は é pronunciado [wa] quando usado como partícula (nos outros casos, [ha]).",
+ "he": "へ é pronunciado [e] quando usado como partícula (nos outros casos, [he]).",
+ "wo": "を é transliterado como o no Hepburn modificado e no Kunrei, e como wo no Hepburn tradicional e no Nippon-shiki.",
+ "grade": "Elas são pensadas como uma grade de 5 × 10 (gojūon, 五十音, \"cinquenta sons\").",
+ "kata_parecidas": "Os caracteres shi シ, tsu ツ, so ソ e n ン são muito parecidos na letra impressa, a não ser pela inclinação e pela forma do traço.",
+ "hep_wo": "Os caracteres em azul (na tabela da fonte: を e ヲ) raramente são usados fora do papel de partícula no japonês moderno.",
+ "hep_longa": "No Hepburn, as combinações de vogais que formam um som longo costumam ser indicadas com um mácron (◌̄). Outras vogais vizinhas, como as separadas por uma fronteira de morfema, são escritas separadas.",
+ "hep_emprest": "Nas palavras emprestadas de outras línguas, as vogais longas seguidas de um chōonpu (ー) são indicadas com mácron.",
+ "hep_n": "Escreve-se n' (com apóstrofo) antes de vogais e de y.",
+ "hep_sokuon": "Os sons de consoante alongada (ou \"geminada\") são marcados dobrando a consoante que vem depois de um sokuon, っ; nas consoantes que são dígrafos no Hepburn (sh, ts), só a primeira letra do grupo é dobrada, menos em ch, que é trocado por tch.",
+ "hep_wa": "Quando は é usado como partícula, escreve-se wa.",
+ "kt_uso": "No japonês moderno, o katakana é usado na maioria das vezes para transcrever palavras de línguas estrangeiras ou empréstimos (menos as palavras importadas historicamente do chinês), chamados gairaigo.",
+ "kt_nomes": "Do mesmo modo, o katakana costuma ser usado para nomes de países, lugares estrangeiros e nomes de pessoas estrangeiras.",
+ "kt_onomat": "O katakana também é usado para onomatopeias, palavras usadas para representar sons.",
+ "kt_cient": "Termos técnicos e científicos, como os nomes de espécies de animais e plantas e de minerais, também costumam ser escritos em katakana.",
+ "kt_empresas": "O katakana é usado com frequência (mas não sempre) para transcrever nomes de empresas japonesas.",
+ "kt_placas": "O katakana é comum em placas, anúncios e outdoors.",
+ "kt_ext": "Com mais frequência, elas [as vogais pequenas] são usadas no katakana em dígrafos estendidos, parecidos com os sons combinados, para transcrever para o japonês uma sílaba (ou mora) que não pode ser escrita com o katakana padrão.",
+ "hep_ext": "Estas combinações são usadas principalmente para representar os sons de palavras de outras línguas.",
+ "kj_lista": "Os kyōiku kanji (教育漢字, literalmente \"kanji da educação\") são os kanji que os alunos japoneses do ensino fundamental devem aprender do primeiro ao sexto ano.",
+ "hep_antigas": "Os caracteres em vermelho (na tabela da fonte: ゐ, ゑ, ヰ, ヱ) são históricos e estão obsoletos no japonês moderno.",
+}
+NOTAS_PT.update({
+ "pa_pos": "As partículas em japonês são pospostas: vêm logo depois do elemento que modificam.",
+ "pa_leit": "A pronúncia e a grafia são diferentes nas partículas wa (は), e (へ) e o (を), e elas são romanizadas pela pronúncia, não pela grafia.",
+ "pa_elef": "A oração zō-wa hana-ga nagai (象は鼻が長い) é famosa por parecer ter dois sujeitos. Ela não quer dizer simplesmente \"o nariz do elefante é comprido\", que se pode traduzir por zō-no hana-wa nagai (象の鼻は長い). Uma tradução mais literal seria \"(falando do) elefante, o nariz dele é comprido\".",
+ "pa_foco": "Como aproximação abstrata e grosseira, a diferença entre wa e ga é uma questão de foco: wa põe o foco na ação da frase, isto é, no verbo ou adjetivo, enquanto ga põe o foco no sujeito da ação.",
+ "pa_novo": "O marcador de tópico, wa, é usado para declarar ou afirmar algo. O marcador de sujeito, ga, é usado para informação nova, ou para pedir informação nova.",
+ "pa_falando": "Nesse tipo de frase, a tradução fiel para o inglês usa construções como \"falando de X\" ou \"sobre o tópico X\".",
+ "pa_enguia": "Uma piada comum entre linguistas mostra a insuficiência da tradução mecânica com a frase boku wa unagi da (僕はウナギだ), que pelo padrão se traduziria \"eu sou uma enguia\". No entanto, num restaurante essa frase pode ser usada com toda a naturalidade para dizer \"meu pedido é enguia\" (ou \"eu queria pedir enguia\"), sem nenhuma intenção de humor.",
+ "pa_enguia2": "Isso acontece porque a frase deve ser lida literalmente \"quanto a mim, é enguia\", em que o que \"é enguia\" é o pedido de quem fala. O tópico da frase claramente não é o sujeito dela.",
+ "pa_contr": "Ligado ao papel de wa de introduzir temas está o uso dele para contrastar o tópico atual e seus aspectos com outros tópicos possíveis e os aspectos deles. O padrão sugestivo é \"X, mas…\" ou \"quanto a X, …\".",
+ "pa_indef": "Por causa da sua natureza contrastiva, o tópico não pode ser indefinido.",
+ "pa_exaust": "Ao contrário de wa, a partícula de sujeito ga aponta o seu referente como o único que satisfaz o predicado.",
+ "pa_pergunta": "A diferença entre as duas frases de exemplo fica mais fácil de entender pensando na pergunta a que cada uma poderia responder.",
+ "pa_objga": "Com certos verbos, usa-se tipicamente ga em vez de o para marcar o que em inglês seria o objeto direto.",
+ "pa_objga2": "Essas mesmas ideias se exprimem em japonês com adjetivos e verbos intransitivos que descrevem um sujeito, em vez de ações que acontecem a um objeto: \"ser possível\" (出来る, dekiru), \"ser desejado/desejável\" (ほしい, hoshii), \"ser gostado\" (好きだ, suki da), \"ser detestado\" (嫌いだ, kirai da).",
+ "pa_wakaru": "Por exemplo, o verbo japonês wakaru (分かる) costuma ser glosado pelo verbo transitivo inglês \"to understand\" (entender). Mas wakaru é um verbo intransitivo que descreve um sujeito, e uma glosa mais literal seria \"ser compreensível\".",
+ "pa_o": "O objeto direto dos verbos transitivos é indicado pela partícula de objeto o (を).",
+ "pa_o2": "Essa partícula também pode significar \"através de\", \"ao longo de\" ou \"para fora de\" quando usada com verbos de movimento.",
+ "pa_mo": "A partícula aditiva mo (も) pode ser usada para juntar nominais maiores e orações.",
+ "pa_de": "A partícula instrumental geral é de (で), que se pode traduzir por \"usando\" ou \"por meio de\".",
+ "pa_ni": "A partícula locativa geral é ni (に).",
+ "pa_e": "Nessa função ela é intercambiável com e (へ).",
+ "pa_to": "Para juntar substantivos, usa-se と to.",
+ "pa_ya": "Para uma lista incompleta de itens, usa-se ya (や).",
+ "pa_kara": "As quantidades são listadas entre \"de\" (から, kara) e \"até\" (まで, made).",
+ "pa_kara2": "Como kara indica ponto de partida ou origem, tem um uso aparentado como \"porque\".",
+ "pa_yori": "Yori também é usado no sentido de \"do que\".",
+ "pa_cita": "A partícula to (と) é usada para destacar citações.",
+ "pc_nide": "Ni e de podem, as duas, indicar lugar, correspondendo às preposições \"in\" ou \"at\" do inglês (em). Os usos delas são mutuamente exclusivos.",
+ "pc_ni": "Ni, quando indica lugar, só é usada com verbos de estado, como iru, \"estar, existir\"; aru, \"estar, existir, ter\"; e sumu, \"morar, habitar\".",
+ "pc_de": "De é usada com verbos de ação para dizer o lugar da ação, em oposição ao lugar onde se está.",
+ "pc_nie": "Sempre que ni é usada com sentido de direção, é possível pôr e no lugar dela. Ni usada em outros sentidos não pode ser trocada por e.",
+ "pc_dia": "Ela tem de ser usada com os dias da semana, como em 日曜日に京都にいきます (Nichiyoubi ni Kyoto ni ikimasu, \"vou a Quioto no domingo\"), em que ni marca tanto o dia da semana (日曜日) quanto o destino do movimento (京都).",
+ "pc_gao": "Em alguns casos, ga e o parecem intercambiáveis. Por exemplo, com a forma tai, que significa \"querer\", é possível dizer qualquer uma das duas frases seguintes.",
+ "pc_amigo": "(…) em que 友達 tomodachi, \"amigos\", é o objeto indireto de 会う au, \"encontrar\"; não é um destino.",
+ "pc_comprar": "(…) em que 買いに kai ni, \"para comprar\", mostra finalidade ou intenção, e é um advérbio verbal; não é destino.",
+ "pc_pref": "Para indicar direção, prefere-se e em vez de ni quando há por perto um ni usado sem sentido de direção.",
+ "pa_ni2": "No entanto, ni tem outros usos: \"em (por muito tempo)\".",
+ "pa_ni3": "\"Em (certo ano)\", \"em (certo momento)\".",
+ "pa_de2": "Esta partícula também tem outros usos: \"em\" (lugar temporário).",
+ "pa_de3": "\"Com\" ou \"em (no espaço de)\".",
+ "pc_neru": "Gakkō-ni neru, ao pé da letra \"durmo para a escola\", não é usada em geral.",
+ "pc_yato": "Ya é usada para listas incompletas, enquanto to é usada para as completas."})
+NOTAS_PT.update({
+ "nn_sem": "O japonês não tem gênero gramatical, número nem artigos; mas o demonstrativo \"esse, esses\" (その, sono) muitas vezes se traduz por \"o\".",
+ "nn_neko": "Assim, os linguistas concordam que os substantivos japoneses não se flexionam: neko (猫) pode ser traduzido por \"gato\", \"gatos\", \"um gato\", \"o gato\", \"alguns gatos\" e assim por diante, conforme o contexto.",
+ "nn_pref": "Os substantivos recebem prefixos de polidez (que não são considerados flexões): o- para os substantivos nativos e go- para os sino-japoneses.",
+ "nn_massa": "Sem número gramatical, o japonês não distingue substantivos contáveis de incontáveis.",
+ "nn_redup": "Um pequeno número de substantivos tem coletivos formados por reduplicação (às vezes com sonorização e processos parecidos, o rendaku); por exemplo: \"pessoa\" (人, hito) e \"pessoas\" (人々, hitobito).",
+ "nn_colet": "As palavras japonesas que se referem a mais de uma coisa são coletivos, não plurais. Hitobito, por exemplo, quer dizer \"muita gente\" ou \"as pessoas em geral\"; nunca se usa para dizer \"duas pessoas\".",
+ "nn_grupo": "Um número limitado de substantivos tem formas coletivas que se referem a grupos de pessoas. Exemplos: \"nós\" (私たち, watashi-tachi); \"vocês\" (あなたたち, anata-tachi); \"nós\" (menos formal, mais masculino) (僕ら, bokura).",
+ "nn_tachi": "Os sufixos -tachi (達) e -ra (等) são de longe os sufixos coletivizadores mais comuns.",
+ "nn_taro": "Eles não são, repita-se, sufixos de plural: tarō-tachi não quer dizer \"certo número de pessoas chamadas Taro\", e sim o grupo que inclui Taro. Conforme o contexto, tarō-tachi pode ser traduzido por \"Taro e os amigos\", \"Taro e os irmãos\", \"Taro e a família\", ou qualquer outro agrupamento lógico que tenha Taro como representante.",
+ "nn_caso": "Os casos gramaticais em japonês são marcados por partículas postas depois dos substantivos.",
+ "pn_sem": "Embora muitas gramáticas e livros didáticos falem em pronomes (代名詞, daimeishi), o japonês não tem pronomes de verdade.",
+ "pn_mod": "A rigor, pronomes não podem receber adjetivos nem certas outras classes de palavras como modificadores, mas os daimeishi japoneses podem. Por exemplo, ao pé da letra \"ele alto\" (背の高い彼, se no takai kare) é gramatical em japonês.",
+ "pn_aberta": "Além disso, ao contrário dos pronomes de verdade, os daimeishi japoneses não são uma classe fechada; novos daimeishi aparecem com frequência, e os antigos caem em desuso relativamente rápido ou mudam de nível de polidez com o tempo.",
+ "pn_trad": "Um grande número de daimeishi que se referem a pessoas é traduzido por pronomes nos seus usos mais comuns.",
+ "pn_raro": "Como os outros sujeitos, os daimeishi pessoais são pouco usados e têm pouca ênfase em japonês. Em parte porque as frases japonesas nem sempre pedem sujeito explícito, e em parte porque nomes ou títulos são usados muitas vezes onde numa tradução apareceriam pronomes.",
+ "pn_ordem": "Os referentes possíveis dos daimeishi às vezes são limitados pela ordem em que aparecem.",
+ "dm_series": "Os demonstrativos aparecem nas séries ko-, so- e a-. A série ko- (proximal) se refere a coisas mais perto de quem fala do que de quem ouve; a série so- (medial), a coisas mais perto de quem ouve; e a série a- (distal), a coisas distantes de quem fala e de quem ouve. Com do-, os demonstrativos viram a forma interrogativa correspondente.",
+ "dm_antes": "Os demonstrativos limitam os substantivos, e por isso vêm antes deles; assim, kono hon (この本) para \"este / meu livro\" e sono hon (その本) para \"esse / seu livro\".",
+ "dm_anaf": "Quando os demonstrativos se referem a coisas que nem quem fala nem quem ouve está vendo, ou a conceitos (abstratos), eles cumprem um papel aparentado, mas diferente, o anafórico. Os distais anafóricos são usados para informação que quem fala e quem ouve compartilham.",
+ "dm_soko": "(Soko em vez de asoko) daria a entender que B não compartilha esse conhecimento sobre Sapporo, o que não combina com o sentido da frase.",
+ "dm_medial": "Os mediais anafóricos são usados para falar de experiência ou conhecimento que quem fala e quem ouve não compartilham."})
+NOTAS_PT.update({
+ "vb_fim": "Os verbos (動詞, dōshi) em japonês ficam rigidamente presos ao fim da oração. Isso quer dizer que a posição do predicado é sempre o fim da frase.",
+ "vb_tempos": "Os verbos têm dois tempos indicados pela conjugação: passado e não passado. A diferença de sentido entre presente e futuro não é indicada pela conjugação. Em geral não há ambiguidade, porque o contexto deixa claro se quem fala se refere ao presente ou ao futuro.",
+ "vb_grupos": "No léxico, quase todo verbo japonês pertence a exatamente um dos três grupos regulares de conjugação a seguir.",
+ "vb_2a": "Grupo 2a (上一段, kami ichidan, ao pé da letra \"uma linha de cima\"): verbos com radical terminado em -i. A forma terminal sempre rima com -iru. Exemplos: \"ver\" (見る, miru), \"vestir\" (着る, kiru).",
+ "vb_2b": "Grupo 2b (下一段, shimo ichidan, ao pé da letra \"uma linha de baixo\"): verbos com radical terminado em -e. A forma terminal sempre rima com -eru. Exemplos: \"comer\" (食べる, taberu), \"dar\" (a alguém de posição mais baixa ou mais íntima) (くれる, kureru). (Alguns verbos do Grupo 1 se parecem com os do Grupo 2b, mas o radical deles termina em r-, não em -e.)",
+ "vb_1": "Grupo 1 (五段, godan, ao pé da letra \"cinco linhas\"): verbos com radical terminado em consoante. Quando ela é r- e o verbo termina em -eru, a forma terminal não mostra se o verbo é do Grupo 1 ou do Grupo 2b; por exemplo, \"voltar\" (帰る, kaeru).",
+ "vb_sa": "Grupo sa: tem um só membro, \"fazer\" (する, suru).",
+ "vb_ka": "Grupo ka: também tem um só membro, \"vir\" (来る, kuru).",
+ "vb_masu": "A terminação polida -masu se conjuga como um verbo do grupo 1, só que as formas negativas do imperfectivo e do perfectivo são, respectivamente, -masen e -masen deshita.",
+ "vb_radicais": "As formas acima são só as formas-radical dos verbos; a elas é preciso juntar as várias terminações verbais para obter o verbo conjugado por inteiro.",
+ "st_irr": "Forma irrealis (未然形, mizenkei), -a (e -ō): é usada no negativo simples (dos verbos) e nas construções causativa e passiva. O uso mais comum dessa forma é com o auxiliar -nai, que põe o verbo no negativo.",
+ "st_cont": "Forma continuativa (連用形, ren'yōkei), -i: é usada num papel de ligação (um tipo de construção de verbos em série). É a forma-radical mais produtiva: recebe várias terminações e auxiliares, e pode até aparecer sozinha, num sentido parecido com o da terminação -te.",
+ "st_term": "Forma terminal (終止形, shūshikei), -u: é usada no fim das orações, na posição de predicado. Também é chamada de forma simples (基本形, kihonkei) ou forma de dicionário (辞書形, jishokei): é a forma em que os verbos aparecem num dicionário.",
+ "on_regra": "As conjugações de alguns verbos e adjetivos diferem das regras de formação prescritas por causa de mudanças eufônicas. Quase todas essas mudanças são, elas mesmas, regulares.",
+ "on_iku": "Há uma outra mudança, irregular: \"ir\" (行く, iku), que tem uma forma continuativa excepcional: iki (行き) + te (て) → itte (行って), iki (行き) + ta (た) → itta (行った) etc.",
+ "gi_exc": "Esse sistema de classificação funciona para todos os verbos japoneses, com três exceções: aru (ある) é um verbo de cinco linhas, e tanto shinai (しない) quanto konai (こない) são classificados como verbos irregulares.",
+ "gi_ingenua": "Um porém de classificar os verbos com exatidão é que é preciso já conhecer a forma negativa do verbo. Na prática, as pessoas costumam aprender primeiro a forma simples.",
+ "gi_erro": "Estratégias ingênuas como esta tendem a errar nos verbos de cinco linhas terminados em ru (る): especificamente, quando eles rimam com -iru ou -eru. Por isso, quando a estratégia ingênua conclui que um verbo é de uma linha, é mais eficiente confirmar a classificação num dicionário.",
+ "gi_mais": "Há muito mais verbos de cinco linhas do que verbos de uma linha.",
+ "gi_nao": "Os verbos que não rimam com -iru nem com -eru são verbos de cinco linhas.",
+ "gi_iru": "Dos 112 verbos comuns em -iru listados no JMdict, 70 [cerca de 62%] são verbos de uma linha.",
+ "gi_eru": "Dos 514 verbos comuns em -eru listados no JMdict, 485 [cerca de 94%] são verbos de uma linha.",
+ "gi_2sil": "Verbos com kanji e 2 sílabas são inconclusivos. Por exemplo, ki-ru (切る) e mi-ru (見る) têm ambos 2 sílabas e pertencem a categorias diferentes (cinco linhas e uma linha, respectivamente).",
+ "gi_homo": "Porém há muitos verbos que, apesar de terem a mesma grafia, têm sentidos diferentes e pertencem a grupos diferentes.",
+ "gi_amb": "Porém a ambiguidade costuma desaparecer quando os verbos estão conjugados de algum modo, porque grupos diferentes se conjugam com pronúncias ligeiramente diferentes.",
+ "gi_hira": "Os verbos escritos inteiramente em hiragana são verbos de cinco linhas. Por exemplo, \"levar um susto\" (びびる, bibiru) e \"cair para a frente\" (のめる, nomeru) são verbos de cinco linhas.",
+ "gi_1oku": "Os verbos com kanji, 1 okurigana e 3 sílabas ou mais são verbos de cinco linhas. Por exemplo, \"prometer\" (契る, chi-gi-ru) e \"ridicularizar\" (嘲る, a-za-ke-ru) são verbos de cinco linhas.",
+ "gi_2oku": "Os verbos com kanji e 2 okurigana costumam ser verbos de uma linha. Por exemplo, \"levantar-se\" (起きる, okiru) e \"comer\" (食べる, taberu) são verbos de uma linha.",
+ "cj_grupo": "Nos verbos japoneses, o radical do verbo fica invariável em todas as conjugações. Mas os padrões de conjugação variam conforme a categoria do verbo. Por exemplo, shiru (知る) e kiru (着る) pertencem a categorias diferentes (godan e ichidan, respectivamente) e por isso seguem padrões diferentes. Assim, saber a categoria de um verbo é essencial para conjugá-lo.",
+ "cj_dic": "Os verbos são conjugados a partir da sua \"forma de dicionário\", em que o último kana é retirado ou trocado de algum modo.",
+ "cj_ichi": "Os verbos ichidan são mais simples de conjugar: o último kana, que é sempre ru (る), é simplesmente retirado ou trocado pelo sufixo adequado.",
+ "cj_yomu": "Como se vê acima, o verbo godan \"ler\" (読む, yomu) tem um radical fixo, yo- (読〜), e um radical de conjugação que muda conforme a finalidade: yoma- (読ま〜, linha 1), yomi- (読み〜, linha 2), yomu (読む, linha 3), yome- (読め〜, linha 4) e yomo- (読も〜, linha 5). Ao contrário dos radicais godan, os radicais ichidan já são radicais de conjugação, e o último kana do radical fica fixo em todas as conjugações.",
+})
+for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
+for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
+
+def comb_regra(base_rom, peq):
+    """regra de leitura do site para letra em -i + ゃ/ゅ/ょ: depois de sh, ch e j some o i; nos outros, o i vira y"""
+    v = PEQ[peq]
+    raiz = base_rom[:-1]
+    return raiz + v if raiz in ("sh", "ch", "j") else raiz + "y" + v
+
+KANA, LINHAS = [], []
+por_h = {}
+for li, L in enumerate(D["kana"]["linhas"]):
+    mono = L["mono"]
+    cons = "n'" if mono[0]["h"] == "ん" else mono[0]["r"][:-1]
+    LINHAS.append({"c": cons if cons != "n'" else "n", "so": mono[0]["h"] == "ん", "marca": bool(L["bloco"])})
+    for c in mono:
+        so = c["h"] == "ん"
+        exige(len(c["h"]) == 1 and len(c["k"]) == 1 and ord(c["k"]) == ord(c["h"]) + 0x60, "par hiragana/katakana: " + c["h"] + c["k"])
+        exige(so or c["r"][-1] == VOG[c["col"]], "vogal da coluna: " + c["h"])
+        exige(c["h"] in ipa, "sem pronúncia: " + c["h"])
+        exige(c["h"] not in ipa or ipa[c["h"]]["rom"] == c["r"], "leitura difere entre as tabelas: " + c["h"])
+        dec = unicodedata.normalize("NFD", c["h"])
+        if L["bloco"]:
+            exige(len(dec) == 2 and dec[1] in "\u3099\u309a" and dec[0] in por_h, "marca: " + c["h"])
+        else:
+            exige(len(dec) == 1, "letra sem marca que se decompõe: " + c["h"])
+        e = {"h": c["h"], "k": c["k"], "r": c["r"], "ipa": ipa.get(c["h"], {}).get("ipa", ""), "lin": li, "col": None if so else c["col"],
+             "tipo": "marca" if L["bloco"] else "base"}
+        if L["bloco"] and len(dec) == 2: e["de"] = dec[0]; e["sinal"] = "dakuten" if dec[1] == "\u3099" else "handakuten"
+        if c.get("marca"): e["obs"] = c["marca"]
+        KANA.append(e); por_h[c["h"]] = e
+    for c in L["comb"]:
+        h = c["h"]
+        exige(len(h) == 2 and h[1] in PEQ and h[0] in por_h and por_h[h[0]]["col"] == 1, "som combinado: " + h)
+        exige(all(ord(b) == ord(a) + 0x60 for a, b in zip(h, c["k"])), "par do combinado: " + h)
+        exige(h in ipa and ipa[h]["rom"] == c["r"], "combinado sem pronúncia ou com leitura diferente: " + h)
+        if h[0] in por_h: exige(comb_regra(por_h[h[0]]["r"], h[1]) == c["r"], "regra do combinado não refaz a fonte: " + h + " " + c["r"])
+        KANA.append({"h": h, "k": c["k"], "r": c["r"], "ipa": ipa.get(h, {}).get("ipa", ""), "lin": li, "col": 5 + c["col"], "tipo": "comb", "de": h[0], "peq": h[1], "marcada": bool(L["bloco"])})
+
+base = [x for x in KANA if x["tipo"] == "base"]
+exige(len([x for x in base if not x.get("obs") == "antiga"]) == 46, "letras de hoje: %d" % len(base))
+exige(len([x for x in base if x.get("obs") == "antiga"]) == 2, "letras antigas")
+exige(len([x for x in KANA if x["tipo"] == "marca"]) == 25, "letras com marca")
+exige(len([x for x in KANA if x["tipo"] == "comb"]) == 36, "sons combinados")
+exige([x["h"] for x in base if x.get("obs") == "rara"] == ["を"], "letra rara")
+
+# ---------------------------------------------------------------- palavras de exemplo da página de romanização
+# tradução do site, feita do sentido em inglês da fonte (que vai junto, na tela). Uma entrada por palavra; sobra ou falta impede a gravação.
+EX_PT = {
+ "おばあさん": "avó", "にいがた": "Niigata (nome de cidade)", "すうがく": "matemática", "おねえさん": "irmã mais velha", "とおまわり": "desvio (caminho mais longo)", "べんきょう": "estudo",
+ "じゃあく": "mau, maligno", "はいいろ": "cinza", "みずうみ": "lago", "ぬれえん": "varanda aberta", "こおどり": "dança de alegria", "こうし": "bezerro",
+ "せいふく": "uniforme", "かるい": "leve (de peso)", "おい": "sobrinho",
+ "セーラー": "marinheiro", "タクシー": "táxi", "コンクール": "concurso", "バレーボール": "vôlei", "ソール": "sola (de sapato)",
+ "バレエ": "balé", "ミイラ": "múmia", "ソウル": "alma (soul)",
+ "あんない": "guia, orientação", "ぐんま": "Gunma (nome de lugar)", "かんい": "simples", "しんよう": "confiança",
+ "けっか": "resultado", "さっさと": "depressa", "ずっと": "o tempo todo", "きっぷ": "bilhete, passagem", "ざっし": "revista", "いっしょ": "junto", "こっち": "por aqui", "まっちゃ": "matcha", "みっつ": "três",
+}
+GRUPO_EX = ["longa_mesmo", "longa_sep", "outras", "emprest", "emprest_sep", "n", "sokuon"]
+EX = []
+for e in D["hepburn_ex"]:
+    exige(e["kana"] in EX_PT, "palavra sem tradução: " + e["kana"])
+    exige(e["grupo"] in GRUPO_EX, "grupo desconhecido: " + e["grupo"])
+    exige(all(0x3040 <= ord(c) <= 0x30FF for c in e["kana"]), "palavra com letra fora do kana: " + e["kana"])
+    EX.append({"k": e["kana"], "kj": e["kanji"], "r": e["rom"], "en": e["en"], "pt": EX_PT.get(e["kana"], ""), "g": e["grupo"]})
+for k in EX_PT: exige(any(e["kana"] == k for e in D["hepburn_ex"]), "tradução sem palavra: " + k)
+exige(len(EX) == len(set(e["k"] for e in EX)), "palavra repetida")
+exige([sum(1 for e in EX if e["g"] == g) for g in GRUPO_EX] == [6, 6, 3, 5, 3, 4, 9], "contagem dos grupos de exemplo")
+
+EXT_TAB = {}  # combinações estendidas do katakana (preenchida mais abaixo, antes de qualquer palavra que as use)
+def romaji(kana, junta=True):
+    """A MESMA regra de leitura do site (SIM.ja.romaji, em assets/sims/japones/escrita.js), aqui para medir antes de gravar."""
+    kata = any(0x30A1 <= ord(c) <= 0x30FA for c in kana)
+    h = "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in kana)
+    mor = []; ori = []
+    for c0, c in zip(kana, h):
+        if c in "ゃゅょ" and mor: mor[-1] += c; ori[-1] += c0
+        elif c0 in "ァィゥェォヮ" and ori and (ori[-1] + c0) in EXT_TAB: mor[-1] += c; ori[-1] += c0
+        else: mor.append(c); ori.append(c0)
+    tab = {x["h"]: x["r"] for x in KANA if x.get("obs") != "antiga"}
+    out = []; dobra = False
+    for i, m in enumerate(mor):
+        if m == "っ": dobra = True; continue
+        if m == "ー":
+            if not out: return None
+            v = out[-1][-1]; out[-1] = out[-1][:-1] + {"a": "ā", "i": "ī", "u": "ū", "e": "ē", "o": "ō"}.get(v, v); continue
+        if m == "ん":
+            prox = tab.get(mor[i + 1]) if i + 1 < len(mor) else None
+            out.append("n'" if prox and prox[0] in "aiueoy" else "n"); continue
+        r = EXT_TAB.get(ori[i]) or tab.get(m)
+        if r is None: return None
+        if dobra: r = ("t" if r.startswith("ch") else r[0]) + r; dobra = False
+        if junta and not kata and m in "あいうえお" and out:
+            a = out[-1][-1]
+            if (a, r) in (("a", "a"), ("u", "u"), ("e", "e"), ("o", "o"), ("o", "u")):
+                out[-1] = out[-1][:-1] + {"a": "ā", "u": "ū", "e": "ē", "o": "ō"}[a]; continue
+        out.append(r)
+    return "".join(out)
+MED_ROM = {}
+for g in GRUPO_EX:
+    lista = [e for e in EX if e["g"] == g]
+    MED_ROM[g] = [sum(1 for e in lista if romaji(e["k"]) == e["r"].lower()), sum(1 for e in lista if romaji(e["k"], False) == e["r"].lower()), len(lista)]
+# a regra tem de acertar tudo o que não depende de saber onde uma palavra se divide
+for g in ("longa_mesmo", "outras", "emprest", "emprest_sep", "n", "sokuon"):
+    exige(MED_ROM[g][0] == MED_ROM[g][2], "regra de leitura erra no grupo %s: %s" % (g, MED_ROM[g]))
+exige(MED_ROM["longa_sep"][1] == 6, "sem juntar vogais, as palavras de pedaços separados deveriam sair todas: %s" % MED_ROM["longa_sep"])
+
+# ---------------------------------------------------------------- kanji do primeiro ano
+# Sentido, leituras on e kun (em letras latinas) e número de traços: tabela "First grade" da Wikipedia "Kyōiku kanji" (traços conferidos, no coletor,
+# com a lista por traços da mesma página). A leitura EM KANA vem do verbete do Wiktionary: só entra a que, lida pela regra do site, dá a mesma
+# leitura latina da Wikipedia (as duas fontes de acordo); leitura da Wikipedia sem par no Wiktionary fica só em letras latinas (kana: None).
+# Tradução do sentido: do site, feita do inglês da fonte. Uma entrada por kanji; sobra ou falta impede a gravação.
+KJ_PT = {
+ "一": "um", "二": "dois", "三": "três", "四": "quatro", "五": "cinco", "六": "seis", "七": "sete", "八": "oito", "九": "nove", "十": "dez",
+ "百": "cem", "千": "mil", "上": "topo, em cima", "下": "fundo, embaixo", "左": "esquerda", "右": "direita", "中": "dentro, meio", "大": "grande", "小": "pequeno",
+ "月": "mês, lua", "日": "dia, sol", "年": "ano", "早": "cedo", "木": "árvore", "林": "mata", "山": "montanha", "川": "rio", "土": "solo", "空": "céu, vazio",
+ "田": "arrozal", "天": "paraíso, céu", "生": "vivo, nascimento, cru", "花": "flor", "草": "capim", "虫": "inseto", "犬": "cachorro", "人": "pessoa", "名": "nome",
+ "女": "mulher (feminino)", "男": "homem (masculino)", "子": "criança", "目": "olho", "耳": "orelha", "口": "boca", "手": "mão", "足": "pé, bastar", "見": "ver", "音": "som",
+ "力": "força, poder", "気": "espírito, ar", "円": "iene, círculo", "入": "entrar", "出": "sair", "立": "ficar de pé", "休": "descansar", "先": "anterior", "夕": "anoitecer",
+ "本": "livro", "文": "texto", "字": "caractere", "学": "estudar", "校": "escola", "村": "aldeia", "町": "cidade pequena", "森": "floresta", "正": "correto",
+ "水": "água", "火": "fogo", "玉": "joia, bola", "王": "rei", "石": "pedra", "竹": "bambu", "糸": "fio", "貝": "marisco", "車": "veículo", "金": "ouro, dinheiro",
+ "雨": "chuva", "赤": "vermelho", "青": "azul", "白": "branco" }
+K1 = D.get("kanji1", []); KW = D.get("kanji_wt", {})
+exige(len(K1) == 80, "esperava 80 kanji do primeiro ano")
+exige(set(KJ_PT) == set(x["k"] for x in K1), "KJ_PT e a lista da fonte não têm os mesmos kanji: %s" % sorted(set(KJ_PT) ^ set(x["k"] for x in K1)))
+def par_kana(rom, itens):
+    alvo = rom.replace("-", "").replace("'", "").lower()  # a tabela dos kanji escreve on'na; a regra do Hepburn só põe apóstrofo antes de vogal e y
+    for it in itens:
+        k = it["kana"]
+        if not k or not all(("ぁ" <= c <= "ゖ") or c == "ー" for c in k): continue
+        if (romaji(k, True) or "").replace("'", "") == alvo or (romaji(k, False) or "").replace("'", "") == alvo: return it
+    return None
+KANJI = []; MED_KJ = {"on": [0, 0], "kun": [0, 0], "verbetes": len(KW)}
+for x in K1:
+    w = KW.get(x["k"]); L = w["leituras"] if w else {}
+    ons = [i for c in ("goon", "kanon", "toon", "kanyoon", "soon", "on") for i in L.get(c, [])]
+    o = {"k": x["k"], "n": x["n"], "en": x["en"], "pt": KJ_PT.get(x["k"], ""), "tracos": x["tracos"], "on": [], "kun": [], "wt": bool(w)}
+    for r in x["on"]:
+        it = par_kana(r, ons) if w else None; o["on"].append({"r": r, "kana": it["kana"] if it else None})
+        if w: MED_KJ["on"][1] += 1; MED_KJ["on"][0] += 1 if it else 0
+    for r in x["kun"]:
+        it = par_kana(r, L.get("kun", [])) if w else None; o["kun"].append({"r": r, "kana": it["kana"] if it else None, "corte": it["corte"] if it else None})
+        if w: MED_KJ["kun"][1] += 1; MED_KJ["kun"][0] += 1 if it else 0
+    if w and w.get("grade") not in (None, "1"): exige(False, "o verbete de %s dá outra série: %s" % (x["k"], w["grade"]))
+    KANJI.append(o)
+semp = [(o["k"], [l["r"] for l in o["on"] + o["kun"] if not l["kana"]]) for o in KANJI if o["wt"] and any(not l["kana"] for l in o["on"] + o["kun"])]
+
+# ---------------------------------------------------------------- katakana: combinações estendidas e palavras com leitura
+# EXT: tabela "Extended katakana" da "Hepburn romanization" (cor "geral" = as de uso geral em empréstimos, segundo a legenda da fonte).
+EXT = [{"k": x["k"], "r": x["r"], "cor": x["cor"]} for x in D.get("kata_ext", [])]
+exige(len(EXT) == 64 and sum(1 for x in EXT if x["cor"] == "geral") == 13, "esperava 64 combinações estendidas, 13 de uso geral")
+EXT_TAB.update({x["k"]: x["r"] for x in EXT})
+# tradução do site (do inglês da fonte ou do que a frase da fonte diz); uma por palavra
+KT_PT = {"アイスクリーム": ["sorvete", "emprestada"], "アメリカ": ["Estados Unidos", "nome"], "ピンポン": ["o som da campainha (ding-dong)", "onomatopeia"], "ヒト": ["ser humano (a espécie)", "cientifico"],
+ "ココ": ["aqui", "placa"], "ゴミ": ["lixo", "placa"], "メガネ": ["óculos", "placa"], "チェンジ": ["mudança", "emprestada"], "ファミリー": ["família", "emprestada"], "ウィキペディア": ["Wikipédia", "nome"]}
+KATA = []
+exige(set(KT_PT) == set(x["k"] for x in D.get("kata_ex", [])), "KT_PT e as palavras da página Katakana não batem: %s" % sorted(set(KT_PT) ^ set(x["k"] for x in D.get("kata_ex", []))))
+for x in D.get("kata_ex", []):
+    r = romaji(x["k"])
+    exige(r == x["r"].lower(), "a regra não refaz a leitura da fonte de %s: %s × %s" % (x["k"], r, x["r"]))
+    KATA.append({"k": x["k"], "r": x["r"], "en": x["en"], "pt": KT_PT.get(x["k"], ["", ""])[0], "g": KT_PT.get(x["k"], ["", ""])[1], "de": "wp"})
+# palavras do Wiktionary: sentido = primeira definição do verbete; língua de origem = o modelo de empréstimo da etimologia. Tradução do site.
+KW_PT = {"テレビ": "televisão", "カメラ": "câmera", "パン": "pão", "コーヒー": "café", "ノート": "caderno", "ペン": "caneta", "バス": "ônibus", "タクシー": "táxi", "ホテル": "hotel",
+ "アメリカ": "América, Estados Unidos", "ブラジル": "Brasil", "ドイツ": "Alemanha", "ロシア": "Rússia", "インド": "Índia", "レストラン": "restaurante", "コンピューター": "computador",
+ "アイスクリーム": "sorvete", "ジュース": "suco", "テーブル": "mesa", "ドア": "porta", "ナイフ": "faca", "フォーク": "garfo", "スプーン": "colher", "ミルク": "leite", "ギター": "violão, guitarra",
+ "ピアノ": "piano", "サッカー": "futebol", "テニス": "tênis", "ニュース": "notícia", "メール": "e-mail"}
+KW_EN = {"テレビ": "TV", "カメラ": "camera", "パン": "bread", "コーヒー": "coffee", "ノート": "notebook", "ペン": "pen", "バス": "bus", "タクシー": "taxi", "ホテル": "hotel", "アメリカ": "America",
+ "ブラジル": "Brazil", "ドイツ": "Germany", "ロシア": "Russia", "インド": "India", "レストラン": "restaurant", "コンピューター": "computer", "アイスクリーム": "ice cream", "ジュース": "juice", "テーブル": "table",
+ "ドア": "door", "ナイフ": "knife", "フォーク": "fork", "スプーン": "spoon", "ミルク": "milk", "ギター": "guitar", "ピアノ": "piano", "サッカー": "soccer", "テニス": "tennis", "ニュース": "news", "メール": "mail"}
+LING = {"en": "inglês", "pt": "português", "de": "alemão", "fr": "francês", "nl": "holandês", "ru": "russo", "it": "italiano", "es": "espanhol", "la": "latim", "sa": "sânscrito", "zh": "chinês", "cmn": "chinês"}
+ja_tem = set(x["k"] for x in KATA); fora_wt = []
+for w, v in sorted(D.get("kata_wt", {}).items()):
+    if w not in KW_PT or w in ja_tem: continue
+    alvo = KW_EN[w].lower()
+    d = next((t for t in v["defs"] if alvo in t.lower()), None)
+    r = romaji(w)
+    if not d or r is None: fora_wt.append(w); continue   # a palavra em inglês exigida não está em nenhuma definição do verbete: fica fora
+    KATA.append({"k": w, "r": r, "en": d[:80], "pt": KW_PT[w], "g": "nome" if w in ("ブラジル", "ドイツ", "ロシア", "インド", "アメリカ") else "emprestada", "de": "wt", "lingua": LING.get(v.get("lingua") or "", v.get("lingua")), "origem": v.get("origem")})
+
+# ---------------------------------------------------------------- kanji em palavras: o que as fontes escrevem com a leitura (JG04)
+# (palavra, leitura) → [tradução do site, o que a FONTE diz da leitura (kun | on | on-on | kun-on | None = a frase não diz), nota em que está, pedaço da nota que sustenta]
+KW4_PT = {("赤い", "akai"): ["vermelho", "kun", "kj_oku_sempre", "always indicates kun'yomi"], ("見る", "miru"): ["ver", "kun", "kj_oku_sempre", "always indicates kun'yomi"],
+ ("見た", "mita"): ["viu", "kun", "oku_ex", "are okurigana"], ("食べる", "ta-beru"): ["comer", "kun", "kj_taberu", "which kun'yomi to use"], ("食う", "ku-u"): ["comer", "kun", "kj_taberu", "which kun'yomi to use"],
+ ("開く", "a-ku"): ["abrir", "kun", "kj_taberu", "which kun'yomi to use"], ("開く", "hira-ku"): ["abrir", "kun", "kj_taberu", "which kun'yomi to use"],
+ ("牛肉", "gyū-niku"): ["carne de boi", "on-on", "kj_niku", "have on-on readings"], ("羊肉", "yō-niku"): ["carne de carneiro", "on-on", "kj_niku", "have on-on readings"],
+ ("豚肉", "buta-niku"): ["carne de porco", "kun-on", "kj_niku", "have kun-on readings"], ("鶏肉", "tori-niku"): ["carne de ave", "kun-on", "kj_niku", "have kun-on readings"],
+ ("手紙", "tegami"): ["carta", "kun", "kj_kunkomp", "fully kun'yomi compounds"], ("日傘", "higasa"): ["sombrinha", "kun", "kj_kunkomp", "fully kun'yomi compounds"], ("神風", "kamikaze"): ["vento divino", "kun", "kj_kunkomp", "fully kun'yomi compounds"],
+ ("愛", "ai"): ["amor", "on", "kj_sozinho", "exceptions include the on'yomi"], ("点", "ten"): ["marca, ponto", "on", "kj_sozinho", "exceptions include the on'yomi"],
+ ("金", "kin"): ["ouro", None, "kj_kin", "kin (gold)"], ("金", "kane"): ["dinheiro, metal", None, "kj_kin", "kane (money, metal)"],
+ ("北", "kita"): ["norte", "kun", "kj_norte", "use the kun'yomi kita and higashi"], ("東", "higashi"): ["leste", "kun", "kj_norte", "use the kun'yomi kita and higashi"], ("北東", "hokutō"): ["nordeste", "on", "kj_norte", "uses the on'yomi hokutō"],
+ ("先生", "sensei"): ["professor", "on", "kj_sensei", "(both on'yomi)"], ("一生", "isshō"): ["a vida inteira", "on", "kj_sensei", "(both on'yomi)"],
+ ("上手", "jōzu"): ["hábil", None, "kj_jozu", "jōzu (skilled)"], ("上手", "uwate"): ["parte de cima", None, "kj_jozu", "uwate (upper part)"],
+ ("明日", "ashita"): ["amanhã (informal)", None, "kj_ashita", "ashita (casual)"], ("明日", "asu"): ["amanhã (polida)", None, "kj_ashita", "asu (polite)"], ("明日", "myōnichi"): ["amanhã (formal)", None, "kj_ashita", "myōnichi (formal)"],
+ ("今日", "kyō"): ["hoje", None, "kj_kyo", "kyō, meaning \"today\""], ("今日", "konnichi"): ["hoje em dia", None, "kj_kyo", "konnichi, meaning \"nowadays\""]}
+KP = D.get("kanji_pal", [])
+exige(set(KW4_PT) == set((x["w"], x["r"]) for x in KP), "KW4_PT e as palavras de kanji da fonte não batem: %s" % sorted(set(KW4_PT) ^ set((x["w"], x["r"]) for x in KP)))
+KJW = []
+for x in KP:
+    pt, tipo, nk, ped = KW4_PT[(x["w"], x["r"])]
+    exige(nk in D["notas"] and ped in D["notas"][nk]["en"], "a nota %s não sustenta %s %s: falta \"%s\"" % (nk, x["w"], x["r"], ped))
+    exige(x["w"] in D["notas"][nk]["en"], "a nota %s não traz a palavra %s" % (nk, x["w"]))
+    o = next((y for y in KJW if y["w"] == x["w"]), None)
+    if not o: o = {"w": x["w"], "l": []}; KJW.append(o)
+    o["l"].append({"r": x["r"], "en": x["en"], "pt": pt, "fonte": tipo, "nota": nk})
+FE = D.get("furi_ex"); exige(FE and romaji(FE["kana"]) == "nihongo", "o exemplo de furigana da fonte não se lê nihongo")
+FURI = {"w": FE["w"], "kana": FE["kana"], "r": romaji(FE["kana"]), "nota": "fu_ex"}
+# as três contas que a página mostra (lidas das frases, para não escrever número à mão)
+
+def _num(nk, padrao):
+    m = re.search(padrao, D["notas"][nk]["en"]); exige(m, "número não achado na nota " + nk); return int(m.group(1).replace(",", ""))
+KJN = {"kyoiku": _num("kj_kyoiku", r"are the ([\d,]+) first kanji"), "joyo": _num("kj_joyo", r"are ([\d,]+) characters"), "mais": _num("kj_joyo", r"plus ([\d,]+) additional"), "ano1": len(K1)}
+exige(KJN["kyoiku"] + KJN["mais"] == KJN["joyo"], "as contas das listas de kanji não fecham")
+
+# ---------------------------------------------------------------- frases da fonte com transliteração (JG05 em diante) e a cópula
+# id da frase → [tradução do site (feita do inglês da fonte), temas que a usam, nota de onde vem o inglês quando o bloco da frase não o traz]
+FR_PT = {
+ "g001": ["a cor do gato", ["JG05", "JG06"]], "g002": ["no Japão", ["JG05", "JG07"]], "g003": ["maior que Y", ["JG05"]], "g004": ["gato preto", ["JG05"], "glosa"],
+ "g005": ["Há um cachorro comendo um sanduíche.", ["JG05", "JG06"], "go_cao:There's a dog eating a sandwich"], "g006": ["Falando do cachorro, ele está comendo um sanduíche.", ["JG05", "JG06"], "go_cao:Speaking of the dog, it's eating a sandwich"],
+ "g007": ["foi ao Japão (a frase não diz quem)", ["JG05", "JG07"]], "g008": ["O sol nasce no céu do leste.", ["JG05", "JG07"]], "g018": ["Este é o senhor Hayashi.", ["JG05", "JG08"]],
+ "g025": ["Um gato come peixe.", ["JG05", "JG06"]], "g027": ["O professor começa a aula.", ["JG05", "JG06"]], "g028": ["A aula começa.", ["JG05"]], "g031": ["Eu saio de Tóquio.", ["JG05"]],
+ "g044": ["(Quanto ao) John, (ele) é estudante.", ["JG05", "JG06"]], "g048": ["John é estudante. (Pode haver outros estudantes entre as pessoas de quem falamos.)", ["JG05", "JG06"]],
+ "g049": ["(De todas as pessoas de quem falamos) é John que é o estudante.", ["JG05", "JG06"]], "g050": ["Qual é a profissão de John?", ["JG05", "JG06"]], "g051": ["Qual (deles) é o estudante?", ["JG05", "JG06"]],
+ "g052": ["As enguias são para mim (não para essas outras pessoas).", ["JG05", "JG06"]], "g055": ["John está usando um suéter azul.", ["JG05", "JG06"]], "g056": ["Mary estava andando por uma estrada estreita.", ["JG05", "JG06"]],
+ "g059": ["Vamos de trem.", ["JG05", "JG07"]], "g060": ["(Eu) encontrei meu professor na esquina.", ["JG05", "JG07"]], "g062": ["A peça termina com a morte do protagonista.", ["JG05", "JG07"]], "g063": ["Vou ganhar em dois segundos.", ["JG05", "JG07"]],
+ "g064": ["Vamos a Tóquio.", ["JG05", "JG07"]], "g066": ["O gelo flutua na água.", ["JG05", "JG07"]], "g069": ["Johann é alemão. Brigitte também é alemã.", ["JG05", "JG06"]], "g084": ["Por acaso você é americano?", ["JG05"]],
+ "g009": ["(falando com o senhor Kobayashi) O senhor é bem alto, não é?", ["JG08"]], "g011": ["(Eu) encontrei Honda e devolvi o livro dele. (“Dele” aqui pode ser Honda.)", ["JG08"]],
+ "g012": ["(Eu) encontrei-o e devolvi o livro de Honda. (Aqui, “o” não pode ser Honda.)", ["JG08"]], "g019": ["A: Visitei Sapporo outro dia.", ["JG08"]],
+ "g020": ["B: É, aquele é um ótimo lugar para ir a qualquer momento.", ["JG08"]], "g023": ["Sato: É por isso que eu perguntei… ele não era um antigo vizinho seu?", []], "g024": ["Mas o que é isto, afinal?", ["JG08"]],
+ "g045": ["A chuva está caindo, mas…", ["JG06"]], "g046": ["*Alguém está lendo o livro. (frase que a fonte marca com * como não aceitável)", []], "g053": ["John sabe francês.", ["JG06"]],
+ "g054": ["John entende japonês. (Mais ao pé da letra: quanto a John, o japonês é compreensível.)", ["JG06"]], "g057": ["(O trem) saiu do longo túnel da fronteira e entrou no país da neve.", []],
+ "g070": ["Ele é astro de cinema e também político.", []],
+ "g058": ["A carne deve ser cortada com faca.", ["JG07"]], "g061": ["Nadar no mar é difícil.", ["JG07"]], "g065": ["Eu moro em Ōtemachi itchōme, número 99.", ["JG07"]], "g067": ["Numa tarde de primavera…", ["JG07"]],
+ "g068": ["Tenho três livros didáticos e cinco mangás na bolsa.", ["JG07"]], "g071": ["Chame Boris, Ivan etc.", ["JG07"]], "g073": ["Uma temperatura entre 92 e 96 graus Fahrenheit não é preocupante.", []],
+ "g075": ["Nossa loja abre a partir das 7.", ["JG07"]], "g076": ["Você é mais barulhento que a minha irmã mais velha!", ["JG07"]], "g078": ["O gato faz miau, miau.", ["JG07"]], "p091": ["Está em cima da mesa.", ["JG07"]]}
+PONT = "。、「」()（）？?！!…\"."
+def _limpo(t): return t.strip(PONT)
+INTER = {x["id"]: x for x in D.get("inter", [])}
+FRASES = []; MED_FR = {"kana": 0, "igual": 0, "difere": {}}
+for fid, v in FR_PT.items():
+    exige(fid in INTER, "frase sem bloco na fonte: " + fid)
+    if fid not in INTER: continue
+    x = INTER[fid]; en = x["en"]
+    if len(v) > 2 and v[2] == "glosa": en = " ".join(x["gl"])
+    elif len(v) > 2:
+        nk, ped = v[2].split(":", 1); exige(ped in D["notas"][nk]["en"], "a nota %s não traz a tradução de %s" % (nk, fid)); en = ped
+    exige(en, "frase sem tradução inglesa na fonte: " + fid)
+    lid = []
+    for i, (j, r) in enumerate(zip(x["jp"], x["ro"])):
+        jl = _limpo(j)
+        if not jl or not all(("ぁ" <= c <= "ゖ") or ("ァ" <= c <= "ヺ") or c == "ー" for c in jl): continue
+        rr = _limpo(r).lower().replace("-", ""); li = romaji(jl); lid.append([i, li, li == rr])
+        if "JG05" not in v[1]: continue
+        MED_FR["kana"] += 1
+        if li == rr: MED_FR["igual"] += 1
+        else: MED_FR["difere"].setdefault(jl + " " + str(li) + "≠" + rr, []).append(fid)
+    FRASES.append({"id": fid, "sec": x["secao"], "jp": x["jp"], "ro": x["ro"], "gl": x["gl"], "en": en, "pt": v[0], "temas": v[1], "negrito": x["negrito"], "lido": lid})
+# partículas: as palavras que a fonte glosa com uma etiqueta gramatical em maiúsculas, mais as três de fim de frase que a nota go_verbo nomeia
+PART_GL = {}
+for x in D.get("inter", []):
+    if not x["gl"]: continue
+    for j, r, g in zip(x["jp"], x["ro"], x["gl"]):
+        if g.isupper() and len(g) > 1 and all(("ぁ" <= c <= "ゖ") for c in _limpo(j)): PART_GL.setdefault(_limpo(j), {"r": _limpo(r).lower(), "gl": []}); PART_GL[_limpo(j)]["gl"].append(g) if g not in PART_GL[_limpo(j)]["gl"] else None
+exige(all(k in PART_GL for k in "のがはをに"), "esperava as partículas の が は を に glosadas pela fonte: %s" % sorted(PART_GL))
+exige(all(w in D["notas"]["go_verbo"]["en"] for w in ("ka", "ne", "yo")), "a nota go_verbo não nomeia ka, ne, yo")
+PART_PT = {"GEN": "genitivo (de)", "POSS": "posse (de)", "NONTOPIC": "não tópico", "SBJ": "sujeito", "TOPIC": "tópico", "OBJ": "objeto", "OBJECT": "objeto", "LOC": "lugar"}
+for k, v in PART_GL.items():
+    for g in v["gl"]: exige(g in PART_PT, "etiqueta de glosa sem tradução: " + g)
+PARTS = {"glosadas": [{"k": k, "r": v["r"], "gl": v["gl"], "pt": [PART_PT[g] for g in v["gl"]]} for k, v in PART_GL.items()], "finais": [{"k": "か", "r": "ka"}, {"k": "ね", "r": "ne"}, {"k": "よ", "r": "yo"}]}
+for f in PARTS["finais"]: exige(romaji(f["k"]) == f["r"], "partícula final lida errado: " + f["k"])
+# os oito tipos de partícula da página "Japanese particles" (nome em português: do site)
+TIPOP_PT = {"Case markers": "marcadores de caso", "Parallel markers": "marcadores de paralelo", "Sentence ending particles": "partículas de fim de frase", "Interjectory particles": "partículas interjetivas",
+ "Adverbial particles": "partículas adverbiais", "Binding particles": "partículas de ligação", "Conjunctive particles": "partículas conjuntivas", "Phrasal particles": "partículas de sintagma"}
+PARTS["tipos"] = []
+for l in D.get("part_listas", []):
+    m = re.match(r"\{\{nihongo\|([^|}]*)\|([^|}]*)\|([^|}]*)\}\}", l["secao"]); exige(m and m.group(1) in TIPOP_PT, "tipo de partícula sem tradução: " + l["secao"])
+    if not m: continue
+    PARTS["tipos"].append({"en": m.group(1), "ja": m.group(2), "nome": m.group(3), "pt": TIPOP_PT.get(m.group(1), ""), "itens": [{"k": k, "r": r, "regra": romaji(k)} for k, r in l["itens"]]})
+exige(len(PARTS["tipos"]) == 8, "esperava 8 tipos de partícula")
+PARTS["todas"] = sorted(set(i["k"] for t in PARTS["tipos"] for i in t["itens"]))
+exige(all(x["k"] in PARTS["todas"] for x in PARTS["glosadas"]) and all(x["k"] in PARTS["todas"] for x in PARTS["finais"]), "partícula glosada fora das listas")
+# cópula: tabela "Conjugations of the copula" (só as formas escritas por inteiro, sem "cont. +")
+CP = D.get("copula", {}); TEMPO_PT = {"nonpast": "não passado", "past": "passado", "negative nonpast": "negativo, não passado", "negative past": "negativo, passado", "conditional": "condicional", "provisional": "provisional", "volitional": "volitivo"}
+NIVEL_PT = {"informal": "informal", "polite": "polida", "respectful": "respeitosa"}
+COP = {"formas": [], "compostas": [], "ex": [], "ja": {"de": "では", "para": "じゃ"}}
+for l in CP.get("linhas", []):
+    if l["tempo"] not in TEMPO_PT or l["nivel"] not in NIVEL_PT: continue
+    for f in l["formas"]:
+        if not f["kana"]: continue
+        o = {"tempo": l["tempo"], "tempoPt": TEMPO_PT[l["tempo"]], "nivel": l["nivel"], "nivelPt": NIVEL_PT[l["nivel"]], "kana": f["kana"], "r": f["r"], "regra": romaji(f["kana"])}
+        o["bate"] = f["r"].replace(" ", "") in (romaji(f["kana"], True), romaji(f["kana"], False))
+        (COP["compostas"] if f["pre"] else COP["formas"]).append(dict(o, pre=f["pre"]) if f["pre"] else o)
+exige(len(COP["formas"]) == 16, "esperava 16 formas diretas da cópula, li %d" % len(COP["formas"]))
+exige(any(f["kana"] == "だ" and f["tempo"] == "nonpast" and f["nivel"] == "informal" for f in COP["formas"]) and any(f["kana"] == "です" and f["nivel"] == "polite" for f in COP["formas"]), "だ e です não estão onde a tabela os põe")
+exige("では" in D["notas"]["go_ja"]["en"] and "じゃ" in D["notas"]["go_ja"]["en"], "a nota go_ja não traz では e じゃ")
+CEX_PT = {"ジョンは学生だ。": "John é estudante.", "明日も晴れなら、ピクニックしよう。": "Se amanhã também fizer tempo bom, vamos fazer um piquenique."}
+for e in CP.get("ex", []):
+    exige(e["jp"] in CEX_PT, "exemplo da cópula sem tradução: " + e["jp"]); COP["ex"].append({"jp": e["jp"], "ro": e["ro"], "en": e["en"], "pt": CEX_PT.get(e["jp"], ""), "negrito": e["negrito"]})
+
+# ---------------------------------------------------------------- partículas (JG06, JG07): tabela de usos da "Japanese particles", contrastes e o par do elefante
+for k in [k for k in D["notas"] if k[:3] in ("pa_", "pc_")]: exige(k in NOTAS_PT, "nota de partícula sem tradução: " + k)
+PU_TEMA = {"wa": "JG06", "ga": "JG06", "o": "JG06", "no": "JG06", "mo": "JG06", "ni": "JG07", "e": "JG07", "de": "JG07", "to": "JG07", "kara": "JG07", "made": "JG07", "ya": "JG07"}
+PU_K = {"wa": "は", "ga": "が", "o": "を", "no": "の", "mo": "も", "ni": "に", "e": "へ", "de": "で", "to": "と", "kara": "から", "made": "まで", "ya": "や"}
+PINFO_PT = {
+ "wa": "は wa é um marcador de tópico. Na convenção atual escreve-se com a grafia histórica は, apesar da pronúncia moderna.",
+ "ga": "Funciona como: identificador (identifica algo não especificado) e conjunção (\"mas\"). Não confundir com a partícula は.",
+ "o": "Funciona como: objeto direto. Traduz-se também por \"através de, de, por\" (só com verbos de movimento).",
+ "no": "Funciona como: indicador de posse, ligação entre substantivos, marcador de sujeito (em orações subordinadas), nominalização.",
+ "mo": "Traduz-se por \"também\". Mo sempre substitui wa e ga, mas pode vir depois de outras partículas.",
+ "ni": "Traduz-se por \"a, em, para\"; objeto indireto, direção; depois de um adjetivo em na, forma um advérbio.",
+ "e": "Traduz-se por \"a, para\"; direção. Na convenção atual escreve-se com a grafia histórica へ, apesar da pronúncia moderna.",
+ "de": "De pode ser usada como \"em\" ou \"por meio de\".",
+ "to": "Traduz-se por \"e\" (conjunção); \"com\" (preposição); \"se\"; citação.",
+ "kara": "Traduz-se por \"de, depois de, porque\".",
+ "made": "Traduz-se por \"até\". Indica um tempo ou um lugar como limite.",
+ "ya": "Ya é usada para fazer listas incompletas de coisas (em geral substantivos). Para uma lista completa, usa-se a partícula to."}
+# trecho em inglês que tem de estar na descrição da fonte, para a frase do site valer
+PINFO_EN = {"wa": "topic marker", "ga": "identifier", "o": "direct object", "no": "possession indicator", "mo": "always replaces wa and ga", "ni": "indirect object", "e": "direction", "de": "\"at\" or \"by\"", "to": "quotation", "kara": "from, after, because", "made": "as a limit", "ya": "incomplete lists"}
+# (partícula/índice na tabela da fonte) → [rótulo do uso em português, tradução do exemplo]; quem não está aqui fica fora, com o motivo em PU_FORA
+PU_PT = {
+ "ga/0": ["sujeito (responde a uma pergunta)", "O gato comeu a ração. [Responde: \"O que comeu a ração?\"]"], "ga/1": ["sujeito (responde a uma pergunta)", "Eu gosto de cachorros. [Responde: \"Do que você gosta?\"]"],
+ "ga/2": ["ligação antiga entre substantivos", "meu / nosso país"], "ga/3": ["ligação antiga entre substantivos", "Colina da Vista do Fuji"], "ga/4": ["ligação antiga entre substantivos", "Planície do Portão (lugar da batalha de Sekigahara)"],
+ "ga/5": ["conjunção (mas…)", "Gosto de cachorros, mas detesto gatos."],
+ "o/0": ["objeto direto", "O gato comeu a comida."], "o/1": ["por onde se passa (movimento)", "voar pelo céu"],
+ "no/0": ["posse", "o carro do professor"], "no/1": ["posse", "meu computador"], "no/2": ["posse", "sua lição de casa"], "no/3": ["ligação entre substantivos", "a Toyota, a [empresa] de carros"],
+ "no/4": ["sujeito em oração subordinada", "O bolo que ele fez estava gostoso."], "no/5": ["transforma adjetivo em substantivo", "O (mais) barato é este."], "no/6": ["transforma verbo em substantivo", "Adoro comer."],
+ "no/7": ["fim de frase: pergunta ou ênfase", "Você já comeu?"], "no/8": ["fim de frase: pergunta ou ênfase", "É um carro?"], "no/9": ["fim de frase: pergunta ou ênfase", "Eu já dei para ele!"],
+ "mo/0": ["também", "Deram (algo) para mim também."],
+ "ni/0": ["lugar onde se está", "Estou na escola."], "ni/1": ["direção", "Vou à escola."], "ni/2": ["objeto indireto", "Devolva para mim."], "ni/3": ["agente da passiva", "Fui picado por um mosquito."],
+ "ni/4": ["finalidade", "Vou ver um filme."], "ni/5": ["forma advérbio", "educado, educadamente"],
+ "e/0": ["direção", "Bem-vindo ao Japão!"],
+ "de/0": ["instrumento", "Vamos de bicicleta."], "de/1": ["lugar da ação", "Quero descansar aqui."], "de/2": ["língua", "Escrevi a carta em japonês."], "de/3": ["forma te da cópula: \"é, e por isso…\"", "Você é querido (e por isso) fico feliz. / Que bom que eu gosto de você."],
+ "to/0": ["e (junta substantivos)", "aquilo e isto"], "to/3": ["com", "Quer ir comigo?"], "to/4": ["se", "Se você estudar, vai entender."], "to/5": ["citação", "\"Até o mar!\", gritou."],
+ "kara/0": ["de (origem)", "Ele voltou de Tóquio."], "kara/1": ["de (origem)", "uma conversa de muito tempo atrás"], "kara/2": ["depois de", "Venha depois de terminar."], "kara/3": ["porque", "Como ele não come carne, lámen não dá."],
+ "made/0": ["até (lugar ou tempo)", "Este trem vai até Shimonoseki."], "made/1": ["até (com verbo)", "Vou esperar até você voltar para casa."],
+ "ya/0": ["lista incompleta", "Minhas comidas preferidas são doces, pão, tangerina etc."]}
+PU_FORA = {"to/1": "a tradução da fonte (\"that or this\") não combina com o rótulo \"conjunction\" da mesma linha", "to/2": "combinação へ と, fora do alcance do tema"}
+PUSOS = {}
+def _sp(s): return s.replace(" ", "").replace("　", "")
+for r, tema in PU_TEMA.items():
+    cand = [p for p in D.get("part_usos", []) if p["r"].split("\n")[0].strip() == r and p["k"].split()[0].startswith(PU_K[r])]
+    exige(len(cand) == 1, "partícula %s: esperava uma cabeça na tabela de usos, achei %d" % (r, len(cand)))
+    if len(cand) != 1: continue
+    p = cand[0]; k = PU_K[r]
+    exige(PINFO_EN[r] in p["info"], "a descrição da fonte de %s não traz \"%s\"" % (r, PINFO_EN[r]))
+    lido = romaji(k)
+    ent = {"k": k, "r": r, "tema": tema, "info": p["info"][:420], "infoPt": PINFO_PT[r], "regra": lido, "usos": []}
+    for i, u in enumerate(p["usos"]):
+        ch = "%s/%d" % (r, i)
+        if ch in PU_FORA: continue
+        exige(ch in PU_PT, "uso sem tradução: %s %s | %s" % (ch, u["jp"], u["en"]))
+        if ch not in PU_PT: continue
+        jp = _sp(u["jp"]); neg = _sp(u["negJ"][0]) if u["negJ"] else None
+        if neg:
+            a = jp.find(neg); exige(a >= 0 and neg.endswith(k), "uso %s: o negrito da fonte não termina na partícula (%s)" % (ch, neg)); pos = a + len(neg) - len(k); ini = a
+            exige(u["negR"] and _limpo(u["negR"][0]).lower().endswith(r), "uso %s: o negrito da leitura não termina em %s" % (ch, r))
+        else:
+            pos = jp.find(k); ini = pos; exige(pos >= 0, "uso %s: partícula não achada no exemplo" % ch)
+        exige(jp[pos:pos + len(k)] == k, "uso %s: posição da partícula errada" % ch)
+        exige(re.search(r"(^|[ ,!「])" + r + r"($|[ ,.?!])", u["ro"].lower()) is not None, "uso %s: a leitura da fonte não traz %s como palavra" % (ch, r))
+        ent["usos"].append({"i": i, "el": u["el"], "elPt": PU_PT[ch][0], "jp": jp, "ro": u["ro"], "en": u["en"], "pt": PU_PT[ch][1], "ini": ini, "pos": pos})
+    PUSOS[r] = ent
+exige(set(PU_PT) | set(PU_FORA) >= set("%s/%d" % (r, i) for r in PU_TEMA for p in D.get("part_usos", []) if p["r"].split("\n")[0].strip() == r and p["k"].split()[0].startswith(PU_K[r]) for i in range(len(p["usos"]))), "há uso da fonte sem decisão (nem tradução nem motivo de ficar fora)")
+for ch in PU_PT: exige(ch.split("/")[0] in PUSOS and any(u["i"] == int(ch.split("/")[1]) for u in PUSOS[ch.split("/")[0]]["usos"]), "tradução sem uso na fonte: " + ch)
+# contrastes (frase da seção "Contrast", com a leitura e a tradução da fonte)
+# cada frase vem MARCADA à mão: [partícula] entre colchetes; o gerador confere que, tirando os colchetes, sobra a frase da fonte, e que a leitura de cada partícula marcada aparece como palavra na leitura da fonte
+PCT_PT = {"日本[に]住んでいる。": ["Moro no Japão.", "JG07", "lugar"], "学校[に]いる。": ["Estou na escola.", "JG07", "lugar"], "学校[で]寝る。": ["Durmo na escola.", "JG07", "lugar"], "学校[に]行く。": ["Vou à escola.", "JG07", "direcao"],
+ "友達[に]会う。": ["Vou encontrar meus amigos.", "JG07", "direcao"], "本[を]買い[に]行った。": ["Fui comprar um livro.", "JG07", "direcao"], "友達[に]会い[に]京都[へ]行った。": ["Fui a Quioto para encontrar meus amigos.", "JG07", "direcao"],
+ "十一時[に]寝ます": ["Vou dormir às 11 horas.", "JG07", "tempo"], "私[は]昨日仕事[に]行きませんでした": ["Não fui trabalhar ontem.", "JG07", "tempo"], "ご飯[が]食べたい。": ["Quero comer arroz.", "JG06", "querer"], "ご飯[を]食べたい。": ["Quero comer arroz.", "JG06", "querer"]}
+K_R = {v: k for k, v in PU_K.items()}
+def _marcas(m, ro, onde):
+    limpo = ""; mk = []; i = 0
+    while i < len(m):
+        if m[i] == "[":
+            f = m.index("]", i); k = m[i + 1:f]; exige(k in K_R, "%s: partícula marcada desconhecida %s" % (onde, k)); mk.append([len(limpo), len(k), K_R.get(k, "")]); limpo += k; i = f + 1
+        else: limpo += m[i]; i += 1
+    pal = [w for w in re.split(r"[ \-.,?!\"]+", ro.lower()) if w]
+    for a, n, r in mk: exige(pal.count(r) >= sum(1 for x in mk if x[2] == r), "%s: a leitura da fonte não traz %s tantas vezes quantas a marca" % (onde, r))
+    return limpo, mk
+PCONTR = []; _v = {}
+for m, t in PCT_PT.items(): _v[m.replace("[", "").replace("]", "")] = (m, t)
+_u = set()
+for c in D.get("part_contr", []):
+    if c["jp"] in _u: continue
+    _u.add(c["jp"]); exige(c["jp"] in _v, "exemplo de contraste sem tradução: " + c["jp"])
+    if c["jp"] not in _v: continue
+    m, t = _v[c["jp"]]; limpo, mk = _marcas(m, c["ro"], c["jp"]); PCONTR.append({"jp": c["jp"], "ro": c["ro"], "en": c["en"], "pt": t[0], "tema": t[1], "grupo": t[2], "marcas": mk})
+for j in _v: exige(j in _u, "tradução de contraste sem frase na fonte: " + j)
+EL = D.get("elefante", []); exige(len(EL) == 2 and "its nose is long" in D["notas"]["pa_elef"]["en"] and "the elephant's nose is long" in D["notas"]["pa_elef"]["en"], "par do elefante incompleto")
+ELEF = []
+if len(EL) == 2:
+    for e, m, en, pt in [(EL[0], "象[は]鼻[が]長い", "(speaking of) the elephant, its nose is long", "(Falando do) elefante, o nariz dele é comprido."), (EL[1], "象[の]鼻[は]長い", "the elephant's nose is long", "O nariz do elefante é comprido.")]:
+        limpo, mk = _marcas(m, e["ro"], e["jp"]); exige(limpo == e["jp"], "elefante: a marca não refaz a frase"); ELEF.append({"jp": e["jp"], "ro": e["ro"], "en": en, "pt": pt, "tema": "JG06", "grupo": "elefante", "marcas": mk})
+
+
+# ---------------------------------------------------------------- substantivos, pronomes e demonstrativos (JG08)
+NM = D.get("nomes", {})
+SERIES = ["ko", "so", "a", "do"]
+SERIE_PT = {"ko": "perto de quem fala", "so": "perto de quem ouve", "a": "longe dos dois", "do": "pergunta"}
+exige(all(w in D["notas"]["dm_series"]["en"] for w in ("closer to the speaker", "closer to the hearer", "distant to both", "interrogative")), "a nota dm_series não sustenta as quatro séries")
+SUF_PT = {"-re": "coisa", "-no": "antes de substantivo", "-nna": "tipo", "-ko": "lugar", "-chira": "direção, lado", "-u": "modo", "-itsu": "pessoa"}
+DEM_PT = {"this one": "este (aqui)", "that one": "esse (aí)", "that one over there": "aquele (lá)", "which one?": "qual?", "(of) this": "este … (antes do nome)", "(of) that": "esse … (antes do nome)", "(of) that over there": "aquele … (antes do nome)", "(of) what?": "qual …? (antes do nome)",
+ "like this": "assim, deste tipo", "like that": "desse tipo", "like that over there": "daquele tipo", "what sort of?": "de que tipo?", "here": "aqui", "there": "aí", "over there": "lá", "where?": "onde?",
+ "this way": "para cá, deste lado", "that way": "para aí, desse lado", "that way over there": "para lá, daquele lado", "which way?": "para que lado?", "in this manner": "deste modo", "in that manner": "desse modo", "in that (other) manner": "daquele (outro) modo", "how? in what manner?": "como? de que modo?",
+ "this person": "este sujeito", "that person": "esse sujeito", "that (other) person": "aquele (outro) sujeito", "who?": "quem?"}
+ROD_PT = {"irregular formation": "formação irregular", "colloquially contracted to -cchi": "na fala informal, contraído em -cchi", "-ou is represented by -ō": "-ou é escrito -ō"}
+# kana montado pelo site a partir da leitura (a tabela da fonte só traz letras latinas); só vale se, lido de volta pela regra, der a mesma leitura
+_HIRA = {}
+for e in KANA:
+    if e.get("h") and e.get("r") and e["r"] not in _HIRA: _HIRA[e["r"]] = e["h"]
+def de_romaji(r):
+    s = r.replace("ō", "ou"); out = ""; i = 0
+    while i < len(s):
+        if s[i] == "n" and (i + 1 == len(s) or s[i + 1] not in "aiueoy"): out += "ん"; i += 1; continue
+        if i + 1 < len(s) and s[i] == s[i + 1] and s[i] not in "aiueon": out += "っ"; i += 1; continue
+        for n in (3, 2, 1):
+            if s[i:i + n] in _HIRA: out += _HIRA[s[i:i + n]]; i += n; break
+        else: return None
+    return out
+DEMS = []; MED_DEM = {"total": 0, "kana": 0, "sem": []}
+for x in NM.get("dem", []):
+    exige(x["suf"] in SUF_PT, "terminação de demonstrativo sem tradução: " + x["suf"]); li = {"suf": x["suf"], "sufPt": SUF_PT.get(x["suf"], ""), "nota": x["nota"], "itens": []}
+    for s_, it in zip(SERIES, x["itens"]):
+        exige(it["en"] in DEM_PT, "demonstrativo sem tradução: " + it["en"]); exige(it["r"].startswith(s_[0]) or it["r"] == "ā", "demonstrativo fora da série: " + it["r"])
+        kana = None if it["r"] == "ā" else de_romaji(it["r"]); MED_DEM["total"] += 1
+        if kana and romaji(kana) == it["r"]: MED_DEM["kana"] += 1
+        else: kana = None; MED_DEM["sem"].append(it["r"])
+        li["itens"].append({"r": it["r"], "serie": s_, "kana": kana, "en": it["en"], "pt": DEM_PT.get(it["en"], ""), "nota": it["nota"]})
+    DEMS.append(li)
+exige(MED_DEM["sem"] == ["ā"], "demonstrativos sem kana conferido: %s" % MED_DEM["sem"])
+# "naFonte": a fonte escreve essa forma em kana, como palavra inteira de uma frase com transliteração ou numa palavra citada (この本)
+_tok_fonte = set(w.strip("。、？！?!「」（）()＊…") for x in D.get("inter", []) for w in x["jp"]) | set(p["k"] for p in NM.get("pal", []))
+for li in DEMS:
+    for it in li["itens"]: it["naFonte"] = bool(it["kana"]) and (it["kana"] in _tok_fonte or it["kana"] + "本" in _tok_fonte)
+for r_ in NM.get("rodape", []): exige(r_ in ROD_PT, "rodapé de demonstrativo sem tradução: " + r_)
+NIVEL_PR = {"very informal": "muito informal", "plain, informal": "informal", "polite": "polido"}
+PESSOA_PT = {"first": "1ª pessoa", "second": "2ª pessoa", "third": "3ª pessoa"}
+NOTA_PR = {"": "", "male": "homem", "female": "mulher", "gender neutral": "neutro", "pejorative": "pejorativo", "referring to males": "falando de homem", "referring to females": "falando de mulher"}
+PRONS = []
+for q in NM.get("pron", []):
+    exige(q["nivel"] in NIVEL_PR and q["nota"] in NOTA_PR, "pronome com rótulo sem tradução: %s" % q); PRONS.append({"pessoa": q["pessoa"], "pessoaPt": PESSOA_PT[q["pessoa"]], "nivel": q["nivel"], "nivelPt": NIVEL_PR.get(q["nivel"], ""), "nota": q["nota"], "notaPt": NOTA_PR.get(q["nota"], ""), "k": q["k"], "r": q["r"]})
+RESP_PT = {"meal": "refeição, arroz", "money": "dinheiro", "body": "corpo", "word(s)": "palavra(s)"}
+RESP = [{"en": x["en"], "pt": RESP_PT[x["en"]], "simples": x["simples"][0], "resp": x["resp"]} for x in NM.get("resp", []) if x["en"] in RESP_PT]
+exige(len(RESP) == 4, "formas respeitosas incompletas")
+# palavras que as frases de regra escrevem com a leitura: [tradução do site, grupo]; base → coletivo
+COL_PT = [["人", "人々", "pessoa", "muita gente, as pessoas em geral"], ["私", "私たち", "eu", "nós"], ["あなた", "あなたたち", "você", "vocês"], ["僕", "僕ら", "eu (rapaz)", "nós (menos formal, mais masculino)"], ["我", "我々", "eu (pouco usado)", "nós"], ["子供", "子供たち", "criança", "crianças"], ["友達", "友達たち", "amigo", "amigos (pouco comum)"], ["車", "車たち", "carro", "carros (coloquial, não aceito como padrão)"]]
+_pal = {p["k"]: p for p in NM.get("pal", [])}
+COLET = []
+for a, b, pa, pb in COL_PT:
+    exige(a in _pal and b in _pal, "coletivo sem par na fonte: %s %s" % (a, b))
+    if a in _pal and b in _pal: COLET.append({"base": a, "baseR": _pal[a]["r"], "basePt": pa, "col": b, "colR": _pal[b]["r"], "colPt": pb, "tipo": "redup" if b == a + "々" else ("ra" if b.endswith("ら") else "tachi")})
+for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分", "代名詞"): exige(k in _pal, "palavra citada pelo tema fora da fonte: " + k)
+NOMS = {"dem": DEMS, "series": [{"s": s_, "pt": SERIE_PT[s_]} for s_ in SERIES], "rodape": [{"en": r_, "pt": ROD_PT.get(r_, "")} for r_ in NM.get("rodape", [])], "pron": PRONS, "niveis": [{"en": n_, "pt": NIVEL_PR.get(n_, "")} for n_ in NM.get("niveis", [])], "resp": RESP, "colet": COLET, "pal": {k: _pal[k]["r"] for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分", "代名詞") if k in _pal}, "medida": MED_DEM}
+
+
+# ---------------------------------------------------------------- verbos (JG09 em diante)
+# Banco de verbos = os verbos de que as fontes dão o GRUPO e a forma de dicionário com a leitura. O grupo de cada um é lido da fonte
+# (tabela, lista ou frase de regra); à mão ficam só a palavra em inglês exigida na glosa da fonte e a tradução.
+VB = D["verbos"]; _N = D["notas"]
+VB_PT = [  # [escrita, leitura, palavra em inglês que tem de estar numa glosa da fonte, tradução do site]
+ ["書く", "kaku", "write", "escrever"], ["見る", "miru", "see", "ver"], ["食べる", "taberu", "eat", "comer"], ["する", "suru", "do", "fazer"], ["来る", "kuru", "come", "vir"],
+ ["使う", "tsukau", "use", "usar"], ["読む", "yomu", "read", "ler"], ["止める", "tomeru", "stop", "parar (algo)"], ["切る", "kiru", "cut", "cortar"], ["着る", "kiru", "wear", "vestir"],
+ ["帰る", "kaeru", "return", "voltar (para casa)"], ["変える", "kaeru", "change", "mudar (algo)"], ["要る", "iru", "need", "precisar"], ["居る", "iru", "exist", "existir, estar"],
+ ["入る", "hairu", "enter", "entrar"], ["走る", "hashiru", "run", "correr"], ["知る", "shiru", "know", "saber"], ["喋る", "shaberu", "talk", "conversar"],
+ ["湿る", "shimeru", "damp", "ficar úmido"], ["閉める", "shimeru", "close", "fechar"], ["くれる", "kureru", "give", "dar (a mim)"], ["ある", "aru", "be", "haver, existir (coisas)"],
+ ["行く", "iku", "go", "ir"], ["起きる", "okiru", "get up", "levantar-se"], ["びびる", "bibiru", "surprised", "levar um susto"], ["のめる", "nomeru", "fall forward", "cair para a frente"],
+ ["契る", "chigiru", "pledge", "prometer"], ["嘲る", "azakeru", "ridicule", "ridicularizar"]]
+# de onde a fonte tira o grupo de cada verbo: (escrita, leitura) → [grupo, onde]
+_grp = {}
+def _poe(k, r, g, onde):
+    ch = (k, r)
+    if ch in _grp: exige(_grp[ch][0] == g, "grupo divergente nas fontes: %s %s (%s × %s)" % (k, r, _grp[ch], g)); _grp[ch][1].append(onde)
+    else: _grp[ch] = [g, [onde]]
+_COLG = {"1": "godan", "1w": "godan", "2a": "ichidan", "2b": "ichidan", "sa": "suru", "ka": "kuru"}
+for (k_, r_), c_ in zip(VB["conj_cab"], ["1", "2a", "2b", "sa", "ka"]): _poe(k_, r_, _COLG[c_], "tabela de conjugação")
+_term = [x for x in VB["radicais"] if x["nome"] == "Terminal"][0]["cols"]
+for c_, v_ in _term.items(): _poe(v_[0][0], v_[0][1].replace(".", ""), _COLG[c_], "tabela das formas-radical")
+for x in VB["grupos"]: _poe(x["verbo"], x["vr"], x["grupo"], "tabela Verb groups")
+for x in VB["comp"]: _poe(x["verbo"], x["vr"], x["grupo"], "tabela de comparação")
+for x in VB["excecoes"]: _poe(x["k"], x["r"], "godan", "lista das exceções comuns")
+for x in VB["pares"]:
+    _poe(x["godan"]["k"], x["r"], "godan", "tabela dos pares"); _poe(x["ichidan"]["k"], x["r"], "ichidan", "tabela dos pares")
+for k_, r_, g_, nk, ped in [["くれる", "kureru", "ichidan", "vb_2b", "(くれる, kureru)"], ["着る", "kiru", "ichidan", "vb_2a", "(着る, kiru)"], ["ある", "aru", "godan", "gi_exc", "aru (ある) is a quinquegrade verb"],
+                            ["起きる", "okiru", "ichidan", "gi_2oku", "(起きる, okiru)"], ["びびる", "bibiru", "godan", "gi_hira", "(びびる, bibiru)"], ["のめる", "nomeru", "godan", "gi_hira", "(のめる, nomeru)"],
+                            ["契る", "chigiru", "godan", "gi_1oku", "(契る, chi-gi-ru)"], ["嘲る", "azakeru", "godan", "gi_1oku", "(嘲る, a-za-ke-ru)"], ["知る", "shiru", "godan", "cj_grupo", "shiru (知る) and kiru (着る) belong to different verb categories (godan and ichidan, respectively)"]]:
+    exige(nk in _N and ped in _N[nk]["en"], "frase de regra sem o verbo: %s em %s" % (k_, nk)); _poe(k_, r_, g_, "frase de regra")
+# 行く: a tabela de classificação dá 行かない como cinco linhas, e a frase da mudança de som escreve 行く (iku)
+exige(any(x["k"] == "行かない" and x["grupo"] == "godan" for x in VB["classe"]) and "(行く, iku)" in _N["on_iku"]["en"], "行く sem apoio na fonte"); _poe("行く", "iku", "godan", "tabela de classificação")
+_FORMA = {"polite imperfective": "masu", "plain perfective": "ta", "plain negative imperfective": "nai", "plain negative perfective": "nakatta", "-te form (gerundive)": "te", "provisional conditional": "ba", "past conditional": "tara",
+          "volitional": "vol", "passive": "pass", "causative": "caus", "potential": "pot", "Negative": "nai", "Polite": "masu", "Polite form": "masu", "Potential": "pot", "Potential form": "pot", "Hortative": "vol", "Volitional form": "vol"}
+FORMA_PT = {"dic": "forma de dicionário", "masu": "polida (-masu)", "nai": "negativa simples (-nai)", "ta": "passado simples (-ta)", "nakatta": "negativa do passado (-nakatta)", "te": "forma -te", "ba": "condicional (-ba)", "tara": "condicional (-tara)",
+            "vol": "volitiva (-ō, -yō)", "pass": "passiva", "caus": "causativa", "pot": "potencial"}
+_formas = {}  # (k, r) → {forma: [{k, r, onde}]}
+_colv = dict(zip(["1", "2a", "2b", "sa", "ka"], [tuple(x) for x in VB["conj_cab"]]))
+REGRA_F = {}
+for c_ in VB["conj"]:
+    exige(c_["forma"] in _FORMA, "forma sem id: " + c_["forma"]); f_ = _FORMA.get(c_["forma"])
+    REGRA_F.setdefault(f_, []); REGRA_F[f_] += [c_["regra"]] if c_["regra"] not in REGRA_F[f_] else []
+    if c_["nota"] == "1" and f_ == "pot": continue   # 出来る: a nota da fonte diz que é outro verbo
+    _formas.setdefault(_colv[c_["col"]], {}).setdefault(f_, []).append({"k": c_["k"].replace("・", ""), "r": c_["r"].replace(".", ""), "corte": c_["r"], "onde": "tabela de conjugação"})
+for x in VB["grupos"] + VB["comp"]:
+    if x["forma"] == "Dictionary": continue
+    exige(x["forma"] in _FORMA, "forma sem id: " + x["forma"]); _formas.setdefault((x["verbo"], x["vr"]), {}).setdefault(_FORMA[x["forma"]], []).append({"k": x["k"], "r": x["r"], "corte": None, "onde": "tabela Verb groups" if x in VB["grupos"] else "tabela de comparação"})
+VERBOS = []
+for k_, r_, en_, pt_ in VB_PT:
+    exige((k_, r_) in _grp, "verbo sem grupo na fonte: %s %s" % (k_, r_)); gl = VB["glosas"].get(k_ + "|" + r_, [])
+    exige(any(en_ in g for g in gl), "verbo sem a glosa exigida: %s %s (%s) %s" % (k_, r_, en_, gl))
+    fs = {}
+    for f_, lst in _formas.get((k_, r_), {}).items():
+        # a mesma forma em duas tabelas: a leitura tem de ser a mesma (ō e ou contam como iguais); a escrita em kana da tabela Verb groups (みない) fica como variante
+        rs = set(x["r"].replace("ō", "ou") for x in lst); exige(len(rs) == 1, "leituras divergentes: %s %s %s" % (k_, f_, [x["r"] for x in lst]))
+        pri = [x for x in lst if x["onde"] == "tabela de conjugação"] or lst
+        fs[f_] = {"k": pri[0]["k"], "r": pri[0]["r"], "corte": pri[0]["corte"], "onde": sorted(set(x["onde"] for x in lst)), "var": sorted(set(x["k"] for x in lst if x["k"] != pri[0]["k"]))}
+    g_ = _grp.get((k_, r_), ["", []])
+    VERBOS.append({"k": k_, "r": r_, "grupo": g_[0], "onde": sorted(set(g_[1])), "en": next((g for g in gl if en_ in g), ""), "pt": pt_, "f": fs})
+exige(len(set((v["k"], v["r"]) for v in VERBOS)) == len(VERBOS), "verbo repetido no banco")
+RAD_PT = {"Irrealis": "irrealis (do negativo)", "Continuative": "continuativa (de ligação)", "Terminal": "terminal (de dicionário)", "Hypothetical": "hipotética", "Imperative": "imperativa"}
+RADS = [{"nome": x["nome"], "pt": RAD_PT[x["nome"]], "ja": x["ja"], "cols": {c: [[a.replace("・", ""), b] for a, b in v] for c, v in x["cols"].items()}} for x in VB["radicais"]]
+ONB_PT = ["vira っ (consoante dobrada)", "vira ん, e o t seguinte fica sonoro (d)", "vira い", "vira い, e o t seguinte fica sonoro (d)"]
+ONB = [{"fins": x["fins"], "en": x["vira"], "pt": ONB_PT[i], "voz": x["voz"], "ex": x["ex"]} for i, x in enumerate(VB["onbin"])]
+CLASSE_PT = {"to not think": "não pensar", "to not go": "não ir", "to not wake up": "não acordar", "to not eat": "não comer"}
+CLASSE = [dict(x, pt=CLASSE_PT[x["en"]]) for x in VB["classe"]]
+_v = {(v["k"], v["r"]): v for v in VERBOS}
+EXC = [{"k": x["k"], "r": x["r"], "en": x["en"], "pt": _v[(x["k"], x["r"])]["pt"]} for x in VB["excecoes"]]
+PARES_V = [{"r": x["r"], "godan": {"k": x["godan"]["k"], "en": x["godan"]["en"], "pt": _v[(x["godan"]["k"], x["r"])]["pt"]}, "ichidan": {"k": x["ichidan"]["k"], "en": x["ichidan"]["en"], "pt": _v[(x["ichidan"]["k"], x["r"])]["pt"]}} for x in VB["pares"]]
+exige("-masen" in _N["vb_masu"]["en"] and "-masen deshita" in _N["vb_masu"]["en"], "frase do -masen mudou")
+VERBS = {"lista": VERBOS, "formaPt": FORMA_PT, "regraF": REGRA_F, "radicais": RADS, "onbin": ONB, "iku": VB["iku"], "classe": CLASSE, "excecoes": EXC, "pares": PARES_V, "rodape": VB["conj_rodape"],
+         "medida": {"verbos": len(VERBOS), "godan": sum(v["grupo"] == "godan" for v in VERBOS), "ichidan": sum(v["grupo"] == "ichidan" for v in VERBOS), "comMasu": sum("masu" in v["f"] for v in VERBOS), "comNai": sum("nai" in v["f"] for v in VERBOS)}}
+
+NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
+sai = {
+    "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS,
+    "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
+}
+chaves = list(sai)
+exige(len(chaves) == len(set(chaves)), "chave repetida")
+if erros:
+    print("\n".join("ERRO " + e for e in erros)); print("NADA GRAVADO"); sys.exit(1)
+dest = os.path.join(RAIZ, "assets", "sims", "japones", "dados.js")
+with open(dest, "w", encoding="utf-8") as f:
+    f.write("/* GERADO por tools/japones/gera-japones.py a partir de tools/japones/dadosJA.json. NÃO EDITAR À MÃO.\n   Letras, leituras e pronúncia: tabelas da Wikipedia em inglês (CC BY-SA 4.0); ver SIM.JA.FONTES. */\n")
+    f.write("window.SIM = window.SIM || {};\nwindow.SIM.JA = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + ";\n")
+print("leitura das palavras da fonte (juntando vogais, sem juntar, total):", MED_ROM)
+print("ok: %d entradas (%d base, 25 com marca, 36 combinadas), %d notas; regra dos combinados 36 de 36" % (len(KANA), len(base), len(NOTAS)))
+print("kanji: %d verbetes do Wiktionary; leituras da Wikipedia com par em kana: on %s, kun %s; sem par: %s" % (MED_KJ["verbetes"], MED_KJ["on"], MED_KJ["kun"], semp))
+print("katakana: %d combinações estendidas; %d palavras com leitura (%d da Wikipedia, %d do Wiktionary); verbetes fora por não trazerem a palavra exigida: %s" % (len(EXT), len(KATA), sum(1 for x in KATA if x["de"] == "wp"), sum(1 for x in KATA if x["de"] == "wt"), fora_wt))
