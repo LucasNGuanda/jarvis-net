@@ -83,7 +83,7 @@ window.CATALOGO.push(
     ["JG02","Sons marcados, sons combinados, consoante dobrada e vogal longa",[],true],
     ["JG03","Katakana e as palavras estrangeiras",[],true],
     ["JG04","Kanji: o que são, leituras on e kun, okurigana e furigana",[],true],
-    ["JG05","A frase japonesa: ordem das palavras, a cópula e o tópico",[]],
+    ["JG05","A frase japonesa: ordem das palavras, a cópula e o tópico",[],true],
     ["JG06","Partículas I: wa, ga, o, no, mo",[]],
     ["JG07","Partículas II: ni, e, de, to, kara, made",[]],
     ["JG08","Substantivos, pronomes e a série ko, so, a, do",[]],

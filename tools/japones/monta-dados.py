@@ -424,7 +424,7 @@ def inter_limpa(t):
     t = re.sub(r"\{\{lang\|ja\|([^{}|]*)\}\}", r"\1", t); t = re.sub(r"\{\{gcl\|([^{}|]*)(?:\|[^{}]*)?\}\}", r"\1", t); t = re.sub(r"\{\{[Ee]fn\|[^{}]*\}\}", "", t)
     t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t); t = re.sub(r"<[^>]+>", "", t)
     return re.sub(r"\s+", " ", t.replace("'''", "").replace("''", "")).strip()
-inter = []
+inter = []; plistas = []
 for nome in ["Japanese grammar", "Japanese particles"]:
     try: s8 = le(nome.replace(" ", "_"))
     except Exception: erros.append("página sem arquivo: " + nome); continue
@@ -436,7 +436,10 @@ for nome in ["Japanese grammar", "Japanese particles"]:
         if len(pos) < 3: continue
         corta = lambda t: [x.strip("{} ") for x in re.findall(r"\{[^{}]*\}|\S+", t)]
         jp, ro = corta(inter_limpa(pos[0])), corta(inter_limpa(pos[1])); t3 = inter_limpa(pos[2]); t4 = inter_limpa(pos[3]) if len(pos) > 3 else ""
-        if len(jp) != len(ro) or not jp or "," in jp[0]: continue          # listas de partículas e blocos desalinhados ficam fora
+        if jp and "," in jp[0] and len(jp) == len(ro):                      # as listas de partículas da página "Japanese particles": tipo → partículas com a leitura
+            sec = [h for p_, h in heads if p_ < a]
+            plistas.append({"secao": sec[-1] if sec else "", "itens": [[j.strip(","), r.strip(",")] for j, r in zip(jp, ro)], "trecho": re.sub(r"\s+", " ", b)[:300]}); continue
+        if len(jp) != len(ro) or not jp: continue          # blocos desalinhados ficam fora
         gl = corta(t3) if len(corta(t3)) == len(jp) and (t4 or len(pos) > 3) else None
         en = (t4 if gl else t3).strip().strip('"')
         marca = [i for i, w in enumerate(re.sub(r"\{\{[^{}]*\}\}", "x", pos[0]).split()) if w.startswith("'''")]
@@ -444,6 +447,8 @@ for nome in ["Japanese grammar", "Japanese particles"]:
         inter.append({"id": "%s%03d" % ("g" if nome.endswith("grammar") else "p", len(inter) + 1), "pagina": nome, "secao": sec[-1] if sec else "", "jp": jp, "ro": ro, "gl": gl, "en": en, "negrito": marca, "trecho": re.sub(r"\s+", " ", b)[:500]})
 if len(inter) < 60: erros.append("esperava pelo menos 60 frases com transliteração, li %d" % len(inter))
 sai["inter"] = inter
+sai["part_listas"] = plistas
+if len(plistas) < 6: erros.append("esperava as listas de partículas por tipo, li %d" % len(plistas))
 
 # ---------------------------------------------------------------- 9. a frase japonesa (JG05): ordem, tópico, sujeito omitido, cópula
 gr = le("Japanese_grammar")

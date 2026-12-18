@@ -9,7 +9,7 @@ Conferências que impedem a gravação:
   3. todo som combinado é letra da coluna i + ゃ, ゅ ou ょ pequeno, e a regra de leitura do site refaz a leitura da fonte;
   4. a leitura (Hepburn) da tabela de romanização é igual à da tabela do hiragana, e toda letra tem pronúncia;
   5. a vogal de cada coluna (a, i, u, e, o) é a última letra da leitura; contagens 46 + 2 antigas, 25, 36."""
-import json, os, sys, unicodedata
+import json, os, re, sys, unicodedata
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -318,16 +318,91 @@ for x in KP:
 FE = D.get("furi_ex"); exige(FE and romaji(FE["kana"]) == "nihongo", "o exemplo de furigana da fonte não se lê nihongo")
 FURI = {"w": FE["w"], "kana": FE["kana"], "r": romaji(FE["kana"]), "nota": "fu_ex"}
 # as três contas que a página mostra (lidas das frases, para não escrever número à mão)
-import re as _re
+
 def _num(nk, padrao):
-    m = _re.search(padrao, D["notas"][nk]["en"]); exige(m, "número não achado na nota " + nk); return int(m.group(1).replace(",", ""))
+    m = re.search(padrao, D["notas"][nk]["en"]); exige(m, "número não achado na nota " + nk); return int(m.group(1).replace(",", ""))
 KJN = {"kyoiku": _num("kj_kyoiku", r"are the ([\d,]+) first kanji"), "joyo": _num("kj_joyo", r"are ([\d,]+) characters"), "mais": _num("kj_joyo", r"plus ([\d,]+) additional"), "ano1": len(K1)}
 exige(KJN["kyoiku"] + KJN["mais"] == KJN["joyo"], "as contas das listas de kanji não fecham")
+
+# ---------------------------------------------------------------- frases da fonte com transliteração (JG05 em diante) e a cópula
+# id da frase → [tradução do site (feita do inglês da fonte), temas que a usam, nota de onde vem o inglês quando o bloco da frase não o traz]
+FR_PT = {
+ "g001": ["a cor do gato", ["JG05"]], "g002": ["no Japão", ["JG05"]], "g003": ["maior que Y", ["JG05"]], "g004": ["gato preto", ["JG05"], "glosa"],
+ "g005": ["Há um cachorro comendo um sanduíche.", ["JG05"], "go_cao:There's a dog eating a sandwich"], "g006": ["Falando do cachorro, ele está comendo um sanduíche.", ["JG05"], "go_cao:Speaking of the dog, it's eating a sandwich"],
+ "g007": ["foi ao Japão (a frase não diz quem)", ["JG05"]], "g008": ["O sol nasce no céu do leste.", ["JG05"]], "g018": ["Este é o senhor Hayashi.", ["JG05"]],
+ "g025": ["Um gato come peixe.", ["JG05"]], "g027": ["O professor começa a aula.", ["JG05"]], "g028": ["A aula começa.", ["JG05"]], "g031": ["Eu saio de Tóquio.", ["JG05"]],
+ "g044": ["(Quanto ao) John, (ele) é estudante.", ["JG05"]], "g048": ["John é estudante. (Pode haver outros estudantes entre as pessoas de quem falamos.)", ["JG05"]],
+ "g049": ["(De todas as pessoas de quem falamos) é John que é o estudante.", ["JG05"]], "g050": ["Qual é a profissão de John?", ["JG05"]], "g051": ["Qual (deles) é o estudante?", ["JG05"]],
+ "g052": ["As enguias são para mim (não para essas outras pessoas).", ["JG05"]], "g055": ["John está usando um suéter azul.", ["JG05"]], "g056": ["Mary estava andando por uma estrada estreita.", ["JG05"]],
+ "g059": ["Vamos de trem.", ["JG05"]], "g060": ["(Eu) encontrei meu professor na esquina.", ["JG05"]], "g062": ["A peça termina com a morte do protagonista.", ["JG05"]], "g063": ["Vou ganhar em dois segundos.", ["JG05"]],
+ "g064": ["Vamos a Tóquio.", ["JG05"]], "g066": ["O gelo flutua na água.", ["JG05"]], "g069": ["Johann é alemão. Brigitte também é alemã.", ["JG05"]], "g084": ["Por acaso você é americano?", ["JG05"]]}
+PONT = "。、「」()（）？?！!…\"."
+def _limpo(t): return t.strip(PONT)
+INTER = {x["id"]: x for x in D.get("inter", [])}
+FRASES = []; MED_FR = {"kana": 0, "igual": 0, "difere": {}}
+for fid, v in FR_PT.items():
+    exige(fid in INTER, "frase sem bloco na fonte: " + fid)
+    if fid not in INTER: continue
+    x = INTER[fid]; en = x["en"]
+    if len(v) > 2 and v[2] == "glosa": en = " ".join(x["gl"])
+    elif len(v) > 2:
+        nk, ped = v[2].split(":", 1); exige(ped in D["notas"][nk]["en"], "a nota %s não traz a tradução de %s" % (nk, fid)); en = ped
+    exige(en, "frase sem tradução inglesa na fonte: " + fid)
+    lid = []
+    for i, (j, r) in enumerate(zip(x["jp"], x["ro"])):
+        jl = _limpo(j)
+        if not jl or not all(("ぁ" <= c <= "ゖ") or ("ァ" <= c <= "ヺ") or c == "ー" for c in jl): continue
+        rr = _limpo(r).lower().replace("-", ""); li = romaji(jl); MED_FR["kana"] += 1
+        if li == rr: MED_FR["igual"] += 1
+        else: MED_FR["difere"].setdefault(jl + " " + str(li) + "≠" + rr, []).append(fid)
+        lid.append([i, li, li == rr])
+    FRASES.append({"id": fid, "sec": x["secao"], "jp": x["jp"], "ro": x["ro"], "gl": x["gl"], "en": en, "pt": v[0], "temas": v[1], "negrito": x["negrito"], "lido": lid})
+# partículas: as palavras que a fonte glosa com uma etiqueta gramatical em maiúsculas, mais as três de fim de frase que a nota go_verbo nomeia
+PART_GL = {}
+for x in D.get("inter", []):
+    if not x["gl"]: continue
+    for j, r, g in zip(x["jp"], x["ro"], x["gl"]):
+        if g.isupper() and len(g) > 1 and all(("ぁ" <= c <= "ゖ") for c in _limpo(j)): PART_GL.setdefault(_limpo(j), {"r": _limpo(r).lower(), "gl": []}); PART_GL[_limpo(j)]["gl"].append(g) if g not in PART_GL[_limpo(j)]["gl"] else None
+exige(all(k in PART_GL for k in "のがはをに"), "esperava as partículas の が は を に glosadas pela fonte: %s" % sorted(PART_GL))
+exige(all(w in D["notas"]["go_verbo"]["en"] for w in ("ka", "ne", "yo")), "a nota go_verbo não nomeia ka, ne, yo")
+PART_PT = {"GEN": "genitivo (de)", "POSS": "posse (de)", "NONTOPIC": "não tópico", "SBJ": "sujeito", "TOPIC": "tópico", "OBJ": "objeto", "OBJECT": "objeto", "LOC": "lugar"}
+for k, v in PART_GL.items():
+    for g in v["gl"]: exige(g in PART_PT, "etiqueta de glosa sem tradução: " + g)
+PARTS = {"glosadas": [{"k": k, "r": v["r"], "gl": v["gl"], "pt": [PART_PT[g] for g in v["gl"]]} for k, v in PART_GL.items()], "finais": [{"k": "か", "r": "ka"}, {"k": "ね", "r": "ne"}, {"k": "よ", "r": "yo"}]}
+for f in PARTS["finais"]: exige(romaji(f["k"]) == f["r"], "partícula final lida errado: " + f["k"])
+# os oito tipos de partícula da página "Japanese particles" (nome em português: do site)
+TIPOP_PT = {"Case markers": "marcadores de caso", "Parallel markers": "marcadores de paralelo", "Sentence ending particles": "partículas de fim de frase", "Interjectory particles": "partículas interjetivas",
+ "Adverbial particles": "partículas adverbiais", "Binding particles": "partículas de ligação", "Conjunctive particles": "partículas conjuntivas", "Phrasal particles": "partículas de sintagma"}
+PARTS["tipos"] = []
+for l in D.get("part_listas", []):
+    m = re.match(r"\{\{nihongo\|([^|}]*)\|([^|}]*)\|([^|}]*)\}\}", l["secao"]); exige(m and m.group(1) in TIPOP_PT, "tipo de partícula sem tradução: " + l["secao"])
+    if not m: continue
+    PARTS["tipos"].append({"en": m.group(1), "ja": m.group(2), "nome": m.group(3), "pt": TIPOP_PT.get(m.group(1), ""), "itens": [{"k": k, "r": r, "regra": romaji(k)} for k, r in l["itens"]]})
+exige(len(PARTS["tipos"]) == 8, "esperava 8 tipos de partícula")
+PARTS["todas"] = sorted(set(i["k"] for t in PARTS["tipos"] for i in t["itens"]))
+exige(all(x["k"] in PARTS["todas"] for x in PARTS["glosadas"]) and all(x["k"] in PARTS["todas"] for x in PARTS["finais"]), "partícula glosada fora das listas")
+# cópula: tabela "Conjugations of the copula" (só as formas escritas por inteiro, sem "cont. +")
+CP = D.get("copula", {}); TEMPO_PT = {"nonpast": "não passado", "past": "passado", "negative nonpast": "negativo, não passado", "negative past": "negativo, passado", "conditional": "condicional", "provisional": "provisional", "volitional": "volitivo"}
+NIVEL_PT = {"informal": "informal", "polite": "polida", "respectful": "respeitosa"}
+COP = {"formas": [], "compostas": [], "ex": [], "ja": {"de": "では", "para": "じゃ"}}
+for l in CP.get("linhas", []):
+    if l["tempo"] not in TEMPO_PT or l["nivel"] not in NIVEL_PT: continue
+    for f in l["formas"]:
+        if not f["kana"]: continue
+        o = {"tempo": l["tempo"], "tempoPt": TEMPO_PT[l["tempo"]], "nivel": l["nivel"], "nivelPt": NIVEL_PT[l["nivel"]], "kana": f["kana"], "r": f["r"], "regra": romaji(f["kana"])}
+        o["bate"] = f["r"].replace(" ", "") in (romaji(f["kana"], True), romaji(f["kana"], False))
+        (COP["compostas"] if f["pre"] else COP["formas"]).append(dict(o, pre=f["pre"]) if f["pre"] else o)
+exige(len(COP["formas"]) == 16, "esperava 16 formas diretas da cópula, li %d" % len(COP["formas"]))
+exige(any(f["kana"] == "だ" and f["tempo"] == "nonpast" and f["nivel"] == "informal" for f in COP["formas"]) and any(f["kana"] == "です" and f["nivel"] == "polite" for f in COP["formas"]), "だ e です não estão onde a tabela os põe")
+exige("では" in D["notas"]["go_ja"]["en"] and "じゃ" in D["notas"]["go_ja"]["en"], "a nota go_ja não traz では e じゃ")
+CEX_PT = {"ジョンは学生だ。": "John é estudante.", "明日も晴れなら、ピクニックしよう。": "Se amanhã também fizer tempo bom, vamos fazer um piquenique."}
+for e in CP.get("ex", []):
+    exige(e["jp"] in CEX_PT, "exemplo da cópula sem tradução: " + e["jp"]); COP["ex"].append({"jp": e["jp"], "ro": e["ro"], "en": e["en"], "pt": CEX_PT.get(e["jp"], ""), "negrito": e["negrito"]})
 
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

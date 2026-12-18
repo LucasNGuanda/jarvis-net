@@ -12,7 +12,9 @@
   /* palavras em katakana com leitura: as da página Katakana, as emprestadas da página de romanização e as dos verbetes do Wiktionary */
   Z.palavrasKata = () => { const o = [], v = new Set(); (J().KATA || []).concat(Z.ex(["emprest", "emprest_sep"]).map((e) => ({ ...e, de: "wp" }))).forEach((w) => { if (!v.has(w.k)) { v.add(w.k); o.push({ ...w, curto: w.pt }); } }); return o; };
   /* leituras erradas de uma palavra em katakana: os tropeços (sem traço, sem dobrar) e as trocas de letra vizinha */
-  Z.erradasKata = (e) => [...new Set(Z.leiturasErradas(e).concat(Z.leiturasTroca(e)))].filter((x) => x !== e.r.toLowerCase());
+  /* palavra curta (パン, ペン) tem poucas trocas possíveis: completa com a leitura de outras palavras do banco, as de tamanho mais próximo */
+  Z.erradasKata = (e) => { const c = e.r.toLowerCase(), a = [...new Set(Z.leiturasErradas(e).concat(Z.leiturasTroca(e)))].filter((x) => x !== c); if (a.length >= 4) return a;
+    const o = Z.palavrasKata().map((x) => x.r.toLowerCase()).filter((x) => x !== c && !a.includes(x)).sort((x, y) => Math.abs(x.length - c.length) - Math.abs(y.length - c.length) || (x < y ? -1 : 1)); return a.concat(o.slice(0, 4 - a.length)); };
   /* a letra pequena lida como letra grande: ティ → "tei" */
   Z.extIngenua = (k) => [...k].map((c) => { const big = { ァ: "ア", ィ: "イ", ゥ: "ウ", ェ: "エ", ォ: "オ", ャ: "ヤ", ュ: "ユ", ョ: "ヨ", ヮ: "ワ" }[c] || c, x = Z.de(big); return x ? x.r : Z.ext(c) || ""; }).join("");
   Z.parecidas = () => ["シ", "ツ", "ソ", "ン"].map((k) => Z.de(k));

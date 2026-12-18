@@ -9763,6 +9763,24 @@
    "classe": "noun",
    "trecho": "{{bor+|ja|en|camera … # camera"
   },
+  "コーヒー": {
+   "defs": [
+    "coffee"
+   ],
+   "lingua": "nl",
+   "origem": "koffie",
+   "classe": "noun",
+   "trecho": "{{bor|ja|nl|koffie … # coffee"
+  },
+  "タクシー": {
+   "defs": [
+    "a taxi, a taxicab, a cab"
+   ],
+   "lingua": "en",
+   "origem": "taxi",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|taxi … # a taxi, a taxicab, a cab"
+  },
   "テレビ": {
    "defs": [
     "a TV"
@@ -9771,6 +9789,59 @@
    "origem": null,
    "classe": "noun",
    "trecho": "# a TV"
+  },
+  "ノート": {
+   "defs": [
+    "a note",
+    "a treasury bill or bond",
+    "to take a note, to write something down"
+   ],
+   "lingua": "en",
+   "origem": "note",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|note … # a note"
+  },
+  "バス": {
+   "defs": [
+    "bus",
+    "bus",
+    "bath",
+    "bass"
+   ],
+   "lingua": "en",
+   "origem": "bus",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|bus … # bus"
+  },
+  "パン": {
+   "defs": [
+    "bread, pastries, any baked good with a crust",
+    "a pan",
+    "a pan shot",
+    "to pan"
+   ],
+   "lingua": "pt",
+   "origem": "pão",
+   "classe": "noun",
+   "trecho": "{{bor|ja|pt|pão … # bread, pastries, any baked good with a crust"
+  },
+  "ペン": {
+   "defs": [
+    "a pen"
+   ],
+   "lingua": "nl",
+   "origem": "pen",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|nl|pen … # a pen"
+  },
+  "ホテル": {
+   "defs": [
+    "a hotel"
+   ],
+   "lingua": "en",
+   "origem": "hotel",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|hotel … # a hotel"
   }
  },
  "furi_ex": {
@@ -12568,6 +12639,272 @@
     3
    ],
    "trecho": "{{fs interlinear|lang=ja|indent=3|glossing=no abbr |あの 人は、 ギター'''に''' '''ついて''' 何でも わかる。 |Ano hito-wa, gitā-'''ni''' '''tsuite''' nandemo wakaru. |That person-TOPIC guitar-TO concerning anything knows. |\"That person knows everything '''about''' guitars.\"}}"
+  }
+ ],
+ "part_listas": [
+  {
+   "secao": "{{nihongo|Case markers|格助詞|kakujoshi}}",
+   "itens": [
+    [
+     "が",
+     "ga"
+    ],
+    [
+     "の",
+     "no"
+    ],
+    [
+     "を",
+     "o"
+    ],
+    [
+     "に",
+     "ni"
+    ],
+    [
+     "へ",
+     "e"
+    ],
+    [
+     "と",
+     "to"
+    ],
+    [
+     "で",
+     "de"
+    ],
+    [
+     "から",
+     "kara"
+    ],
+    [
+     "より",
+     "yori"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |が, の, を, に, へ, と, で, から, より |ga, no, o,{{Efn|name=a}} ni, e,{{Efn|name=a}} to, de, kara, yori|}}"
+  },
+  {
+   "secao": "{{nihongo|Parallel markers|並立助詞|heiritsu-joshi}}",
+   "itens": [
+    [
+     "か",
+     "ka"
+    ],
+    [
+     "の",
+     "no"
+    ],
+    [
+     "や",
+     "ya"
+    ],
+    [
+     "に",
+     "ni"
+    ],
+    [
+     "と",
+     "to"
+    ],
+    [
+     "やら",
+     "yara"
+    ],
+    [
+     "なり",
+     "nari"
+    ],
+    [
+     "だの",
+     "dano"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |か, の, や, に, と, やら, なり, だの |ka, no, ya, ni, to, yara, nari, dano|}}"
+  },
+  {
+   "secao": "{{nihongo|Sentence ending particles|終助詞|shūjoshi}}",
+   "itens": [
+    [
+     "か",
+     "ka"
+    ],
+    [
+     "の",
+     "no"
+    ],
+    [
+     "や",
+     "ya"
+    ],
+    [
+     "な",
+     "na"
+    ],
+    [
+     "わ",
+     "wa"
+    ],
+    [
+     "とも",
+     "tomo"
+    ],
+    [
+     "かしら",
+     "kashira"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |か, の, や, な, わ, とも, かしら |ka, no, ya, na, wa, tomo, kashira|}}"
+  },
+  {
+   "secao": "{{nihongo|Interjectory particles|間投助詞|kantō-joshi}}",
+   "itens": [
+    [
+     "さ",
+     "sa"
+    ],
+    [
+     "よ",
+     "yo"
+    ],
+    [
+     "ね",
+     "ne"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |さ, よ, ね |sa, yo, ne|}}"
+  },
+  {
+   "secao": "{{nihongo|Adverbial particles|副助詞|fukujoshi}}",
+   "itens": [
+    [
+     "ばかり",
+     "bakari"
+    ],
+    [
+     "まで",
+     "made"
+    ],
+    [
+     "だけ",
+     "dake"
+    ],
+    [
+     "ほど",
+     "hodo"
+    ],
+    [
+     "くらい",
+     "kurai"
+    ],
+    [
+     "など",
+     "nado"
+    ],
+    [
+     "なり",
+     "nari"
+    ],
+    [
+     "やら",
+     "yara"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |ばかり, まで, だけ, ほど, くらい, など, なり, やら |bakari, made, dake, hodo, kurai, nado, nari, yara|}}"
+  },
+  {
+   "secao": "{{nihongo|Binding particles|係助詞|kakarijoshi, keijoshi}}",
+   "itens": [
+    [
+     "は",
+     "wa"
+    ],
+    [
+     "も",
+     "mo"
+    ],
+    [
+     "こそ",
+     "koso"
+    ],
+    [
+     "でも",
+     "demo"
+    ],
+    [
+     "しか",
+     "shika"
+    ],
+    [
+     "さえ",
+     "sae"
+    ],
+    [
+     "だに",
+     "dani"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |は, も, こそ, でも, しか, さえ, だに |wa,{{Efn|name=a}} mo, koso, demo, shika, sae, dani|}}"
+  },
+  {
+   "secao": "{{nihongo|Conjunctive particles|接続助詞|setsuzoku-joshi}}",
+   "itens": [
+    [
+     "ば",
+     "ba"
+    ],
+    [
+     "や",
+     "ya"
+    ],
+    [
+     "が",
+     "ga"
+    ],
+    [
+     "て",
+     "te"
+    ],
+    [
+     "のに",
+     "noni"
+    ],
+    [
+     "ので",
+     "node"
+    ],
+    [
+     "から",
+     "kara"
+    ],
+    [
+     "ところが",
+     "tokoroga"
+    ],
+    [
+     "けれども",
+     "keredomo"
+    ],
+    [
+     "くせに",
+     "kuseni"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |ば, や, が, て, のに, ので, から, ところが, けれども, くせに |ba, ya, ga, te, noni, node, kara, tokoroga, keredomo, kuseni|}}"
+  },
+  {
+   "secao": "{{nihongo|Phrasal particles|準体助詞|juntai-joshi}}",
+   "itens": [
+    [
+     "の",
+     "no"
+    ],
+    [
+     "から",
+     "kara"
+    ]
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=2 |の, から |no, kara|}}"
   }
  ],
  "copula": {
