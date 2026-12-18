@@ -30,7 +30,7 @@
   /* escritas erradas por troca de letra (para "qual palavra se lê assim?") */
   Z.escritasTroca = (e) => { const o = new Set(); [...e.k].forEach((c, i) => { const x = Z.de(c); if (!x || x.tipo !== "base") return; J().KANA.filter((y) => y.tipo === "base" && y.obs !== "antiga" && y !== x && (y.lin === x.lin || y.col === x.col)).forEach((y) => o.add(e.k.slice(0, i) + (Z.ehKata(c) ? y.k : y.h) + e.k.slice(i + 1))); }); o.delete(e.k); return [...o].filter((k) => Z.romaji(k) !== Z.romaji(e.k)); };
 
-  /* nome: "A grade do kana: linha e coluna" · matéria: Japonês · tema: JG01 */
+  /* nome: "A grade do kana: linha e coluna" · matéria: Japonês · tema: JG01, JG03 */
   SIM.jaGrade = (el, F, o = {}) => { const G = Z.grade(); let il = 1, ic = 0, esc = o.esc === "k" ? "k" : "h";
     el.insertAdjacentHTML("beforeend", `<div style="margin:0 0 6px"><div class="bts escolha" style="flex-wrap:wrap;gap:4px">linha (consoante): ${bts("l", G.map((L) => (L.so ? "ん" : L.c || "∅")), il)}</div><div class="bts escolha" style="margin-top:8px">coluna (vogal): ${bts("c", VOG, ic)}</div><div class="bts escolha" style="margin-top:8px">${bts("e", ["hiragana", "katakana"], esc === "h" ? 0 : 1)}</div></div><div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);

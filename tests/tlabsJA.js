@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), erros = []; let falhas = 0;
   await require('./adm')(p); p.on('pageerror', (e) => erros.push(e.message));
-  const ok = (c, m) => { console.log((c ? 'ok ' : 'FALHA ') + m); if (!c) falhas++; };
+  const ok = (c, m, x) => { console.log((c ? "ok " : "FALHA ") + m + (c || !x ? "" : " → " + x)); if (!c) falhas++; };
   const pedidos = process.argv.slice(2), dir = path.resolve(__dirname, 'ja');
   const temas = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => f.replace('.js', '')).filter((c) => !pedidos.length || pedidos.includes(c)).sort();
   const abre = async (cod) => { await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '#/japones/' + cod); await p.waitForSelector('.ex', { timeout: 20000 }); await p.waitForTimeout(500); };

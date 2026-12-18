@@ -238,6 +238,58 @@ if WT:
         wt[x["k"]] = {"leituras": lei, "grade": g.group(1) if g else None, "substantivos": nomes, "trecho": re.sub(r"\s+", " ", m.group(0))[:900]}
 sai["kanji_wt"] = wt
 
+# ---------------------------------------------------------------- 6. katakana: usos, extensões e palavras com a leitura
+kat = le("Katakana")
+uso = secao(kat, "====Usage====", "=== Ainu ===")
+nota("kt_uso", "Katakana", uso, "In modern Japanese, katakana is most often used", "gairaigo''.")
+nota("kt_nomes", "Katakana", uso, "Similarly, katakana is usually used for country names", "personal names.")
+nota("kt_onomat", "Katakana", uso, "Katakana are also used for onomatopoeia", "represent sounds")
+nota("kt_cient", "Katakana", uso, "Technical and scientific terms", "written in katakana.")
+nota("kt_empresas", "Katakana", uso, "Katakana are often (but not always) used for transcription of Japanese company names.", None)
+nota("kt_placas", "Katakana", uso, "Katakana are commonly used on signs", "billboards]])")
+ext_txt = secao(kat, "===== Extensions =====", "====Usage====")
+nota("kt_ext", "Katakana", ext_txt, "More often, they are used in katakana as", "standard katakana.")
+nota("hep_ext", "Hepburn romanization", hep, "These combinations are used mainly to represent the sounds", "other languages.")
+kex = []
+for m in re.finditer(r"\{\{[Nn]ihongo krt\|([^|}]*)\|([ァ-ヺー]+)\|([^|}]*)[^}]*\}\}", uso):
+    a = max(0, m.start() - 160)
+    kex.append({"k": m.group(2), "r": m.group(3), "en": m.group(1).strip('"'), "trecho": limpa(uso[a:m.end()])[-260:], "de": "uso"})
+for m in re.finditer(r"([ァ-ヺー]{3,}) ''([A-Za-zāīūēō]+)'' \(\"([^\"]+)\"\)", ext_txt):
+    kex.append({"k": m.group(1), "r": m.group(2), "en": m.group(3), "trecho": m.group(0), "de": "ext"})
+m = re.search(r"in (ウィキペディア) ''(Wikipedia)''", ext_txt)
+if m: kex.append({"k": m.group(1), "r": m.group(2), "en": "Wikipedia", "trecho": m.group(0), "de": "ext"})
+if len(kex) < 9: erros.append("esperava pelo menos 9 palavras em katakana com leitura na página Katakana, li %d" % len(kex))
+sai["kata_ex"] = kex
+et = secao(hep, "=== Extended katakana ===", "\n|}")
+tabx = et[et.index("{|"):]
+CORES = {"#fc9": "geral", "#9cf": "precisa"}
+extk = []
+for row in tabx.split("\n|-")[1:]:
+    m = re.match(r"\s*style=\"[^\"]*background:(#\w+)", row); rc = m.group(1) if m else None
+    for cel in re.findall(r"^\|(.*)$", row, re.M):
+        mm = re.search(r"(?:style=\"background:(#\w+);\"[^|]*\|)?\s*([ァ-ヺー]+) \{\{transliteration\|ja\|hepburn\|([^}]+)\}\}(\S*)", cel)
+        if mm: extk.append({"k": mm.group(2), "r": mm.group(3), "cor": CORES.get(mm.group(1) or rc, "outra"), "marca": mm.group(4), "trecho": cel.strip()[:160]})
+if len(extk) != 64: erros.append("esperava 64 combinações estendidas, li %d" % len(extk))
+sai["kata_ext"] = extk
+sai["kata_ext_legenda"] = limpa(et[et.index("Digraphs with"):et.index("{|")])
+# palavras em katakana do Wiktionary (terceiro uso da pasta dos verbetes brutos): leitura = a própria palavra; sentido e origem do verbete
+kwt = {}
+if WT:
+    for nome in sorted(os.listdir(WT)):
+        w = nome[:-4]
+        if not nome.endswith(".txt") or not re.fullmatch(r"[ァ-ヺー]{2,}", w): continue
+        bruto = open(os.path.join(WT, nome), encoding="utf-8").read()
+        if "<!DOCTYPE html>" in bruto[:200]: continue
+        t = sec_ja(bruto)
+        if not t: continue
+        defs = [limpa(re.sub(r"\{\{[^{}]*\}\}", "", d)).strip(" :;,") for d in re.findall(r"^# ([^\n]+)", t, re.M)]
+        defs = [d for d in defs if d]
+        em = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|(\w[\w-]*)\|([^|}]+)", t)
+        cl = re.search(r"\{\{ja-(noun|pos\|proper|pos\|[a-z]+|verb|adj)", t)
+        if not defs: continue
+        kwt[w] = {"defs": defs[:4], "lingua": em.group(1) if em else None, "origem": em.group(2) if em else None, "classe": cl.group(1) if cl else None, "trecho": (em.group(0) + " … " if em else "") + "# " + defs[0]}
+sai["kata_wt"] = kwt
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

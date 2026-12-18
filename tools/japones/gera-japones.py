@@ -42,6 +42,14 @@ NOTAS_PT = {
  "hep_n": "Escreve-se n' (com apóstrofo) antes de vogais e de y.",
  "hep_sokuon": "Os sons de consoante alongada (ou \"geminada\") são marcados dobrando a consoante que vem depois de um sokuon, っ; nas consoantes que são dígrafos no Hepburn (sh, ts), só a primeira letra do grupo é dobrada, menos em ch, que é trocado por tch.",
  "hep_wa": "Quando は é usado como partícula, escreve-se wa.",
+ "kt_uso": "No japonês moderno, o katakana é usado na maioria das vezes para transcrever palavras de línguas estrangeiras ou empréstimos (menos as palavras importadas historicamente do chinês), chamados gairaigo.",
+ "kt_nomes": "Do mesmo modo, o katakana costuma ser usado para nomes de países, lugares estrangeiros e nomes de pessoas estrangeiras.",
+ "kt_onomat": "O katakana também é usado para onomatopeias, palavras usadas para representar sons.",
+ "kt_cient": "Termos técnicos e científicos, como os nomes de espécies de animais e plantas e de minerais, também costumam ser escritos em katakana.",
+ "kt_empresas": "O katakana é usado com frequência (mas não sempre) para transcrever nomes de empresas japonesas.",
+ "kt_placas": "O katakana é comum em placas, anúncios e outdoors.",
+ "kt_ext": "Com mais frequência, elas [as vogais pequenas] são usadas no katakana em dígrafos estendidos, parecidos com os sons combinados, para transcrever para o japonês uma sílaba (ou mora) que não pode ser escrita com o katakana padrão.",
+ "hep_ext": "Estas combinações são usadas principalmente para representar os sons de palavras de outras línguas.",
  "kj_lista": "Os kyōiku kanji (教育漢字, literalmente \"kanji da educação\") são os kanji que os alunos japoneses do ensino fundamental devem aprender do primeiro ao sexto ano.",
  "hep_antigas": "Os caracteres em vermelho (na tabela da fonte: ゐ, ゑ, ヰ, ヱ) são históricos e estão obsoletos no japonês moderno.",
 }
@@ -113,14 +121,16 @@ for k in EX_PT: exige(any(e["kana"] == k for e in D["hepburn_ex"]), "tradução 
 exige(len(EX) == len(set(e["k"] for e in EX)), "palavra repetida")
 exige([sum(1 for e in EX if e["g"] == g) for g in GRUPO_EX] == [6, 6, 3, 5, 3, 4, 9], "contagem dos grupos de exemplo")
 
+EXT_TAB = {}  # combinações estendidas do katakana (preenchida mais abaixo, antes de qualquer palavra que as use)
 def romaji(kana, junta=True):
     """A MESMA regra de leitura do site (SIM.ja.romaji, em assets/sims/japones/escrita.js), aqui para medir antes de gravar."""
     kata = any(0x30A1 <= ord(c) <= 0x30FA for c in kana)
     h = "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in kana)
-    mor = []
-    for c in h:
-        if c in "ゃゅょ" and mor: mor[-1] += c
-        else: mor.append(c)
+    mor = []; ori = []
+    for c0, c in zip(kana, h):
+        if c in "ゃゅょ" and mor: mor[-1] += c; ori[-1] += c0
+        elif c0 in "ァィゥェォヮ" and ori and (ori[-1] + c0) in EXT_TAB: mor[-1] += c; ori[-1] += c0
+        else: mor.append(c); ori.append(c0)
     tab = {x["h"]: x["r"] for x in KANA if x.get("obs") != "antiga"}
     out = []; dobra = False
     for i, m in enumerate(mor):
@@ -131,7 +141,7 @@ def romaji(kana, junta=True):
         if m == "ん":
             prox = tab.get(mor[i + 1]) if i + 1 < len(mor) else None
             out.append("n'" if prox and prox[0] in "aiueoy" else "n"); continue
-        r = tab.get(m)
+        r = EXT_TAB.get(ori[i]) or tab.get(m)
         if r is None: return None
         if dobra: r = ("t" if r.startswith("ch") else r[0]) + r; dobra = False
         if junta and not kata and m in "あいうえお" and out:
@@ -168,11 +178,11 @@ K1 = D.get("kanji1", []); KW = D.get("kanji_wt", {})
 exige(len(K1) == 80, "esperava 80 kanji do primeiro ano")
 exige(set(KJ_PT) == set(x["k"] for x in K1), "KJ_PT e a lista da fonte não têm os mesmos kanji: %s" % sorted(set(KJ_PT) ^ set(x["k"] for x in K1)))
 def par_kana(rom, itens):
-    alvo = rom.replace("-", "").lower()
+    alvo = rom.replace("-", "").replace("'", "").lower()  # a tabela dos kanji escreve on'na; a regra do Hepburn só põe apóstrofo antes de vogal e y
     for it in itens:
         k = it["kana"]
         if not k or not all(("ぁ" <= c <= "ゖ") or c == "ー" for c in k): continue
-        if romaji(k, True) == alvo or romaji(k, False) == alvo: return it
+        if (romaji(k, True) or "").replace("'", "") == alvo or (romaji(k, False) or "").replace("'", "") == alvo: return it
     return None
 KANJI = []; MED_KJ = {"on": [0, 0], "kun": [0, 0], "verbetes": len(KW)}
 for x in K1:
@@ -189,10 +199,42 @@ for x in K1:
     KANJI.append(o)
 semp = [(o["k"], [l["r"] for l in o["on"] + o["kun"] if not l["kana"]]) for o in KANJI if o["wt"] and any(not l["kana"] for l in o["on"] + o["kun"])]
 
+# ---------------------------------------------------------------- katakana: combinações estendidas e palavras com leitura
+# EXT: tabela "Extended katakana" da "Hepburn romanization" (cor "geral" = as de uso geral em empréstimos, segundo a legenda da fonte).
+EXT = [{"k": x["k"], "r": x["r"], "cor": x["cor"]} for x in D.get("kata_ext", [])]
+exige(len(EXT) == 64 and sum(1 for x in EXT if x["cor"] == "geral") == 13, "esperava 64 combinações estendidas, 13 de uso geral")
+EXT_TAB.update({x["k"]: x["r"] for x in EXT})
+# tradução do site (do inglês da fonte ou do que a frase da fonte diz); uma por palavra
+KT_PT = {"アイスクリーム": ["sorvete", "emprestada"], "アメリカ": ["Estados Unidos", "nome"], "ピンポン": ["o som da campainha (ding-dong)", "onomatopeia"], "ヒト": ["ser humano (a espécie)", "cientifico"],
+ "ココ": ["aqui", "placa"], "ゴミ": ["lixo", "placa"], "メガネ": ["óculos", "placa"], "チェンジ": ["mudança", "emprestada"], "ファミリー": ["família", "emprestada"], "ウィキペディア": ["Wikipédia", "nome"]}
+KATA = []
+exige(set(KT_PT) == set(x["k"] for x in D.get("kata_ex", [])), "KT_PT e as palavras da página Katakana não batem: %s" % sorted(set(KT_PT) ^ set(x["k"] for x in D.get("kata_ex", []))))
+for x in D.get("kata_ex", []):
+    r = romaji(x["k"])
+    exige(r == x["r"].lower(), "a regra não refaz a leitura da fonte de %s: %s × %s" % (x["k"], r, x["r"]))
+    KATA.append({"k": x["k"], "r": x["r"], "en": x["en"], "pt": KT_PT.get(x["k"], ["", ""])[0], "g": KT_PT.get(x["k"], ["", ""])[1], "de": "wp"})
+# palavras do Wiktionary: sentido = primeira definição do verbete; língua de origem = o modelo de empréstimo da etimologia. Tradução do site.
+KW_PT = {"テレビ": "televisão", "カメラ": "câmera", "パン": "pão", "コーヒー": "café", "ノート": "caderno", "ペン": "caneta", "バス": "ônibus", "タクシー": "táxi", "ホテル": "hotel",
+ "アメリカ": "América, Estados Unidos", "ブラジル": "Brasil", "ドイツ": "Alemanha", "ロシア": "Rússia", "インド": "Índia", "レストラン": "restaurante", "コンピューター": "computador",
+ "アイスクリーム": "sorvete", "ジュース": "suco", "テーブル": "mesa", "ドア": "porta", "ナイフ": "faca", "フォーク": "garfo", "スプーン": "colher", "ミルク": "leite", "ギター": "violão, guitarra",
+ "ピアノ": "piano", "サッカー": "futebol", "テニス": "tênis", "ニュース": "notícia", "メール": "e-mail"}
+KW_EN = {"テレビ": "television", "カメラ": "camera", "パン": "bread", "コーヒー": "coffee", "ノート": "notebook", "ペン": "pen", "バス": "bus", "タクシー": "taxi", "ホテル": "hotel", "アメリカ": "America",
+ "ブラジル": "Brazil", "ドイツ": "Germany", "ロシア": "Russia", "インド": "India", "レストラン": "restaurant", "コンピューター": "computer", "アイスクリーム": "ice cream", "ジュース": "juice", "テーブル": "table",
+ "ドア": "door", "ナイフ": "knife", "フォーク": "fork", "スプーン": "spoon", "ミルク": "milk", "ギター": "guitar", "ピアノ": "piano", "サッカー": "soccer", "テニス": "tennis", "ニュース": "news", "メール": "mail"}
+LING = {"en": "inglês", "pt": "português", "de": "alemão", "fr": "francês", "nl": "holandês", "ru": "russo", "it": "italiano", "es": "espanhol", "la": "latim", "sa": "sânscrito", "zh": "chinês", "cmn": "chinês"}
+ja_tem = set(x["k"] for x in KATA); fora_wt = []
+for w, v in sorted(D.get("kata_wt", {}).items()):
+    if w not in KW_PT or w in ja_tem: continue
+    alvo = KW_EN[w].lower()
+    d = next((t for t in v["defs"] if alvo in t.lower()), None)
+    r = romaji(w)
+    if not d or r is None: fora_wt.append(w); continue   # a palavra em inglês exigida não está em nenhuma definição do verbete: fica fora
+    KATA.append({"k": w, "r": r, "en": d[:80], "pt": KW_PT[w], "g": "nome" if w in ("ブラジル", "ドイツ", "ロシア", "インド", "アメリカ") else "emprestada", "de": "wt", "lingua": LING.get(v.get("lingua") or "", v.get("lingua")), "origem": v.get("origem")})
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)
@@ -206,3 +248,4 @@ with open(dest, "w", encoding="utf-8") as f:
 print("leitura das palavras da fonte (juntando vogais, sem juntar, total):", MED_ROM)
 print("ok: %d entradas (%d base, 25 com marca, 36 combinadas), %d notas; regra dos combinados 36 de 36" % (len(KANA), len(base), len(NOTAS)))
 print("kanji: %d verbetes do Wiktionary; leituras da Wikipedia com par em kana: on %s, kun %s; sem par: %s" % (MED_KJ["verbetes"], MED_KJ["on"], MED_KJ["kun"], semp))
+print("katakana: %d combinações estendidas; %d palavras com leitura (%d da Wikipedia, %d do Wiktionary); verbetes fora por não trazerem a palavra exigida: %s" % (len(EXT), len(KATA), sum(1 for x in KATA if x["de"] == "wp"), sum(1 for x in KATA if x["de"] == "wt"), fora_wt))

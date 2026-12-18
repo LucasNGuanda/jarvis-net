@@ -21,8 +21,11 @@
   Z.hoje = () => J().KANA.filter((x) => x.obs !== "antiga");
   Z.simples = () => J().KANA.filter((x) => x.tipo === "base" && x.obs !== "antiga");
   /* corta uma palavra em moras escritas: ゃ ゅ ょ pequenos grudam na letra de antes; っ, ん e ー são moras sozinhas */
-  Z.moras = (s) => { const m = []; for (const c of String(s)) { if ("ゃゅょャュョ".includes(c) && m.length) m[m.length - 1] += c; else m.push(c); } return m; };
-  Z.tipoMora = (m) => { const h = Z.paraHira(m); return h === "っ" ? "dobra" : h === "ん" ? "n" : m === "ー" ? "longa" : h.length === 2 ? "comb" : (Z.de(h) || {}).tipo || "?"; };
+  /* combinações estendidas do katakana (ティ, ファ, チェ…): tabela da fonte, SIM.JA.EXT; a vogal pequena gruda na letra de antes só se o par está na tabela */
+  let _ext = null; const EXT = () => _ext || (_ext = Object.fromEntries((J().EXT || []).map((x) => [x.k, x.r])));
+  Z.ext = (m) => EXT()[m] || null;
+  Z.moras = (s) => { const m = []; for (const c of String(s)) { if ("ゃゅょャュョ".includes(c) && m.length) m[m.length - 1] += c; else if ("ァィゥェォヮ".includes(c) && m.length && EXT()[m[m.length - 1] + c]) m[m.length - 1] += c; else m.push(c); } return m; };
+  Z.tipoMora = (m) => { const h = Z.paraHira(m); return EXT()[m] ? "ext" : h === "っ" ? "dobra" : h === "ん" ? "n" : m === "ー" ? "longa" : h.length === 2 ? "comb" : (Z.de(h) || {}).tipo || "?"; };
   const MAC = { a: "ā", i: "ī", u: "ū", e: "ē", o: "ō" };
   /* leitura em letras latinas. junta = true: junta as vogais que a fonte diz formarem som longo (a+a, u+u, e+e, o+o, o+u) quando a palavra
      está em hiragana; em katakana, vogal longa só com ー. Devolve também os passos, mora por mora. null = letra fora da tabela. */
@@ -31,7 +34,7 @@
       if (h === "っ") { dobra = true; passos.push({ m: mor[i], r: "", t: "dobra" }); continue; }
       if (h === "ー") { if (!out.length) return null; const v = out[out.length - 1].slice(-1); out[out.length - 1] = out[out.length - 1].slice(0, -1) + (MAC[v] || v); passos.push({ m: mor[i], r: "", t: "longa" }); continue; }
       if (h === "ん") { const px = i + 1 < hs.length ? Z.de(hs[i + 1]) : null, r = px && px.obs !== "antiga" && "aiueoy".includes(px.r[0]) ? "n'" : "n"; out.push(r); passos.push({ m: mor[i], r, t: "n" }); continue; }
-      const K = Z.de(h); if (!K || K.obs === "antiga") return null; let r = K.r, t = K.tipo;
+      const X = EXT()[mor[i]], K = X ? null : Z.de(h); if (!X && (!K || K.obs === "antiga")) return null; let r = X || K.r, t = X ? "ext" : K.tipo;
       if (dobra) { r = (r.startsWith("ch") ? "t" : r[0]) + r; dobra = false; t = "dobrada"; }
       if (junta && !kata && "あいうえお".includes(h) && out.length) { const a = out[out.length - 1].slice(-1);
         if ((a === r && "aueo".includes(a)) || (a === "o" && r === "u")) { out[out.length - 1] = out[out.length - 1].slice(0, -1) + MAC[a]; passos.push({ m: mor[i], r: "", t: "junta" }); continue; } }

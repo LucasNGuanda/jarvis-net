@@ -1636,6 +1636,46 @@
    "en": "The {{nihongo|kyōiku kanji|教育漢字||literally \"education kanji\"}} are kanji which Japanese elementary school students should learn from first through sixth grade.",
    "pagina": "Kyōiku kanji",
    "trecho": "The {{nihongo|'''''kyōiku'' kanji'''|教育漢字||literally \"education kanji\"}} are [[kanji]] which Japanese [[elementary school]] students should learn from first through sixth grade."
+  },
+  "kt_uso": {
+   "en": "In modern Japanese, katakana is most often used for transcription of words from foreign languages or loanwords (other than words historically imported from Chinese), called gairaigo.",
+   "pagina": "Katakana",
+   "trecho": "In modern Japanese, katakana is most often used for transcription of words from foreign languages or loanwords (other than words historically imported from Chinese), called ''gairaigo''."
+  },
+  "kt_nomes": {
+   "en": "Similarly, katakana is usually used for country names, foreign places, and foreign personal names.",
+   "pagina": "Katakana",
+   "trecho": "Similarly, katakana is usually used for country names, foreign places, and foreign personal names."
+  },
+  "kt_onomat": {
+   "en": "Katakana are also used for onomatopoeia, words used to represent sounds",
+   "pagina": "Katakana",
+   "trecho": "Katakana are also used for onomatopoeia,<ref name=\"Contemporary Japanese' 1993, page 29\"/> words used to represent sounds"
+  },
+  "kt_cient": {
+   "en": "Technical and scientific terms, such as the names of animal and plant species and minerals, are also commonly written in katakana.",
+   "pagina": "Katakana",
+   "trecho": "Technical and scientific terms, such as the names of animal and plant species and minerals, are also commonly written in katakana."
+  },
+  "kt_empresas": {
+   "en": "Katakana are often (but not always) used for transcription of Japanese company names.",
+   "pagina": "Katakana",
+   "trecho": "Katakana are often (but not always) used for transcription of Japanese company names."
+  },
+  "kt_placas": {
+   "en": "Katakana are commonly used on signs, advertisements, and hoardings (i.e., billboards)",
+   "pagina": "Katakana",
+   "trecho": "Katakana are commonly used on signs, advertisements, and hoardings (i.e., [[billboard (advertising)|billboards]])"
+  },
+  "kt_ext": {
+   "en": "More often, they are used in katakana as Yōon-like extended digraphs, for transcribing into Japanese a syllable (or mora) that cannot be written with standard katakana.",
+   "pagina": "Katakana",
+   "trecho": "More often, they are used in katakana as [[Yōon]]-like extended digraphs, for [[Transcription_into_Japanese#Extended_katakana|transcribing into Japanese]] a syllable (or mora) that cannot be written with standard katakana."
+  },
+  "hep_ext": {
+   "en": "These combinations are used mainly to represent the sounds in words in other languages.",
+   "pagina": "Hepburn romanization",
+   "trecho": "These combinations are used mainly to represent the sounds in words in other languages."
   }
  },
  "notas_brutas": {
@@ -6004,6 +6044,832 @@
    ],
    "trecho": "{{ja-readings |goon=そう<さう |kanon=そう<さう |kun=くさ- |nanori=そ, や, かや, しげ }}"
   },
+  "虫": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "じゅう<ぢゆう",
+      "kana": "じゅう",
+      "corte": "じゅう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ちゅう<ちゆう",
+      "kana": "ちゅう",
+      "corte": "ちゅう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "むし-",
+      "kana": "むし",
+      "corte": "むし-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "むし"
+   ],
+   "trecho": "{{ja-readings |goon=じゅう<ぢゆう |kanon=ちゅう<ちゆう |kun=むし- }}"
+  },
+  "犬": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "けん<けん<くゑん",
+      "kana": "けん",
+      "corte": "けん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "けん<けん<くゑん",
+      "kana": "けん",
+      "corte": "けん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "いぬ-",
+      "kana": "いぬ",
+      "corte": "いぬ-"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [],
+   "trecho": "{{ja-readings |goon=けん<けん<くゑん |kanon=けん<けん<くゑん |kun=いぬ- }}"
+  },
+  "人": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "にん",
+      "kana": "にん",
+      "corte": "にん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "じん",
+      "kana": "じん",
+      "corte": "じん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ひと-",
+      "kana": "ひと",
+      "corte": "ひと-"
+     },
+     {
+      "bruto": "たり-",
+      "kana": "たり",
+      "corte": "たり-"
+     },
+     {
+      "bruto": "り-",
+      "kana": "り",
+      "corte": "り-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "きよ",
+      "kana": "きよ",
+      "corte": "きよ"
+     },
+     {
+      "bruto": "さね",
+      "kana": "さね",
+      "corte": "さね"
+     },
+     {
+      "bruto": "じ",
+      "kana": "じ",
+      "corte": "じ"
+     },
+     {
+      "bruto": "たみ",
+      "kana": "たみ",
+      "corte": "たみ"
+     },
+     {
+      "bruto": "と",
+      "kana": "と",
+      "corte": "と"
+     },
+     {
+      "bruto": "ね",
+      "kana": "ね",
+      "corte": "ね"
+     },
+     {
+      "bruto": "ひこ",
+      "kana": "ひこ",
+      "corte": "ひこ"
+     },
+     {
+      "bruto": "ひとし",
+      "kana": "ひとし",
+      "corte": "ひとし"
+     },
+     {
+      "bruto": "ふと",
+      "kana": "ふと",
+      "corte": "ふと"
+     },
+     {
+      "bruto": "ふみ",
+      "kana": "ふみ",
+      "corte": "ふみ"
+     },
+     {
+      "bruto": "むと",
+      "kana": "むと",
+      "corte": "むと"
+     },
+     {
+      "bruto": "め",
+      "kana": "め",
+      "corte": "め"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "にん",
+    "ひと"
+   ],
+   "trecho": "{{ja-readings |goon=にん |kanon=じん |kun=ひと-, たり-, り- |nanori=きよ, さね, じ, たみ, と, ね, ひこ, ひとし, ふと, ふみ, むと, め }}"
+  },
+  "名": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "みょう<みやう",
+      "kana": "みょう",
+      "corte": "みょう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "めい",
+      "kana": "めい",
+      "corte": "めい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "な-",
+      "kana": "な",
+      "corte": "な-"
+     },
+     {
+      "bruto": "なのる-",
+      "kana": "なのる",
+      "corte": "なのる-"
+     },
+     {
+      "bruto": "なづ-ける",
+      "kana": "なづける",
+      "corte": "なづ-ける"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あきら",
+      "kana": "あきら",
+      "corte": "あきら"
+     },
+     {
+      "bruto": "かた",
+      "kana": "かた",
+      "corte": "かた"
+     },
+     {
+      "bruto": "なづく",
+      "kana": "なづく",
+      "corte": "なづく"
+     },
+     {
+      "bruto": "もり",
+      "kana": "もり",
+      "corte": "もり"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "な",
+    "めい"
+   ],
+   "trecho": "{{ja-readings |goon=みょう<みやう |kanon=めい |kun=な-, なのる-, なづ-ける |nanori=あきら, かた, なづく, もり }}"
+  },
+  "女": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "にょ",
+      "kana": "にょ",
+      "corte": "にょ"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "じょ<ぢよ",
+      "kana": "じょ",
+      "corte": "じょ"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "にょう",
+      "kana": "にょう",
+      "corte": "にょう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "おんな-<をんな-<をみな-",
+      "kana": "おんな",
+      "corte": "おんな-"
+     },
+     {
+      "bruto": "め-",
+      "kana": "め",
+      "corte": "め-"
+     },
+     {
+      "bruto": "おうな-<をうな-",
+      "kana": "おうな",
+      "corte": "おうな-"
+     },
+     {
+      "bruto": "おな-<をな-",
+      "kana": "おな",
+      "corte": "おな-"
+     },
+     {
+      "bruto": "おなあ-<をなあ-",
+      "kana": "おなあ",
+      "corte": "おなあ-"
+     },
+     {
+      "bruto": "むすめ-",
+      "kana": "むすめ",
+      "corte": "むすめ-"
+     },
+     {
+      "bruto": "なんじ-<なんぢ-",
+      "kana": "なんじ",
+      "corte": "なんじ-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "おな",
+      "kana": "おな",
+      "corte": "おな"
+     },
+     {
+      "bruto": "た",
+      "kana": "た",
+      "corte": "た"
+     },
+     {
+      "bruto": "つき",
+      "kana": "つき",
+      "corte": "つき"
+     },
+     {
+      "bruto": "な",
+      "kana": "な",
+      "corte": "な"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "おうな",
+    "おな",
+    "おなあ",
+    "おみな",
+    "おんな",
+    "じょ",
+    "め"
+   ],
+   "trecho": "{{ja-readings |goon=にょ |kanon=じょ<ぢよ |kanyoon=にょう |kun=おんな-<をんな-<をみな-, め-, おうな-<をうな-, おな-<をな-, おなあ-<をなあ-, むすめ-, なんじ-<なんぢ- |nanori=おな, た, つき, な }}"
+  },
+  "男": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "なん<なん<なむ",
+      "kana": "なん",
+      "corte": "なん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "だん<だん<だむ",
+      "kana": "だん",
+      "corte": "だん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "おとこ-<をとこ-",
+      "kana": "おとこ",
+      "corte": "おとこ-"
+     },
+     {
+      "bruto": "お-<を-",
+      "kana": "お",
+      "corte": "お-"
+     },
+     {
+      "bruto": "おのこ-",
+      "kana": "おのこ",
+      "corte": "おのこ-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "いさみ",
+      "kana": "いさみ",
+      "corte": "いさみ"
+     },
+     {
+      "bruto": "いさむ",
+      "kana": "いさむ",
+      "corte": "いさむ"
+     },
+     {
+      "bruto": "おと<をと",
+      "kana": "おと",
+      "corte": "おと"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "お",
+    "おとこ",
+    "おのこ",
+    "だん",
+    "なん"
+   ],
+   "trecho": "{{ja-readings |goon=なん<なん<なむ |kanon=だん<だん<だむ |kun=おとこ-<をとこ-, お-<を-, おのこ- |nanori=いさみ, いさむ, おと<をと }}"
+  },
+  "子": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     }
+    ],
+    "toon": [
+     {
+      "bruto": "す",
+      "kana": "す",
+      "corte": "す"
+     },
+     {
+      "bruto": "つ",
+      "kana": "つ",
+      "corte": "つ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "こ-",
+      "kana": "こ",
+      "corte": "こ-"
+     },
+     {
+      "bruto": "ね-",
+      "kana": "ね",
+      "corte": "ね-"
+     },
+     {
+      "bruto": "み-",
+      "kana": "み",
+      "corte": "み-"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "ず",
+      "kana": "ず",
+      "corte": "ず"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "このえ",
+      "kana": "このえ",
+      "corte": "このえ"
+     },
+     {
+      "bruto": "さね",
+      "kana": "さね",
+      "corte": "さね"
+     },
+     {
+      "bruto": "しげ",
+      "kana": "しげ",
+      "corte": "しげ"
+     },
+     {
+      "bruto": "しげる",
+      "kana": "しげる",
+      "corte": "しげる"
+     },
+     {
+      "bruto": "たか",
+      "kana": "たか",
+      "corte": "たか"
+     },
+     {
+      "bruto": "ただ",
+      "kana": "ただ",
+      "corte": "ただ"
+     },
+     {
+      "bruto": "たね",
+      "kana": "たね",
+      "corte": "たね"
+     },
+     {
+      "bruto": "ちか",
+      "kana": "ちか",
+      "corte": "ちか"
+     },
+     {
+      "bruto": "つぐ",
+      "kana": "つぐ",
+      "corte": "つぐ"
+     },
+     {
+      "bruto": "とし",
+      "kana": "とし",
+      "corte": "とし"
+     },
+     {
+      "bruto": "みる",
+      "kana": "みる",
+      "corte": "みる"
+     },
+     {
+      "bruto": "やす",
+      "kana": "やす",
+      "corte": "やす"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "こ"
+   ],
+   "trecho": "{{ja-readings |goon=し |kanon=し |toon=す, つ |kun=こ-, ね-, み- |kanyoon=ず |nanori=このえ, さね, しげ, しげる, たか, ただ, たね, ちか, つぐ, とし, みる, やす }}"
+  },
+  "目": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "もく",
+      "kana": "もく",
+      "corte": "もく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ぼく",
+      "kana": "ぼく",
+      "corte": "ぼく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "め-",
+      "kana": "め",
+      "corte": "め-"
+     },
+     {
+      "bruto": "ま-",
+      "kana": "ま",
+      "corte": "ま-"
+     },
+     {
+      "bruto": "まなこ-",
+      "kana": "まなこ",
+      "corte": "まなこ-"
+     },
+     {
+      "bruto": "かなめ-",
+      "kana": "かなめ",
+      "corte": "かなめ-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "さかん",
+      "kana": "さかん",
+      "corte": "さかん"
+     },
+     {
+      "bruto": "さがん",
+      "kana": "さがん",
+      "corte": "さがん"
+     },
+     {
+      "bruto": "さっか",
+      "kana": "さっか",
+      "corte": "さっか"
+     },
+     {
+      "bruto": "さつか",
+      "kana": "さつか",
+      "corte": "さつか"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "め",
+    "もく"
+   ],
+   "trecho": "{{ja-readings |goon=もく |kanon=ぼく |kun=め-, ま-, まなこ-, かなめ- |nanori=さかん, さがん, さっか, さつか }}"
+  },
+  "耳": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "に",
+      "kana": "に",
+      "corte": "に"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "じ",
+      "kana": "じ",
+      "corte": "じ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "みみ-",
+      "kana": "みみ",
+      "corte": "みみ-"
+     },
+     {
+      "bruto": "のみ-",
+      "kana": "のみ",
+      "corte": "のみ-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "みみ"
+   ],
+   "trecho": "{{ja-readings |goon=に |kanon=じ |kun=みみ-, のみ- }}"
+  },
+  "口": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "く<く",
+      "kana": "く",
+      "corte": "く"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "こう<こう",
+      "kana": "こう",
+      "corte": "こう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "くち-",
+      "kana": "くち",
+      "corte": "くち-"
+     },
+     {
+      "bruto": "くつ-",
+      "kana": "くつ",
+      "corte": "くつ-"
+     },
+     {
+      "bruto": "ふり-",
+      "kana": "ふり",
+      "corte": "ふり-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あき",
+      "kana": "あき",
+      "corte": "あき"
+     },
+     {
+      "bruto": "くち",
+      "kana": "くち",
+      "corte": "くち"
+     },
+     {
+      "bruto": "ひろ",
+      "kana": "ひろ",
+      "corte": "ひろ"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "く"
+   ],
+   "trecho": "{{ja-readings |goon=く<く |kanon=こう<こう |kun=くち-, くつ-, ふり- |nanori=あき, くち, ひろ }}"
+  },
+  "手": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しゅ<しゆ",
+      "kana": "しゅ",
+      "corte": "しゅ"
+     },
+     {
+      "bruto": "す",
+      "kana": "す",
+      "corte": "す"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "しゅう<しう",
+      "kana": "しゅう",
+      "corte": "しゅう"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "ず",
+      "kana": "ず",
+      "corte": "ず"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "て-",
+      "kana": "て",
+      "corte": "て-"
+     },
+     {
+      "bruto": "た-",
+      "kana": "た",
+      "corte": "た-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "て"
+   ],
+   "trecho": "{{ja-readings |goon=しゅ<しゆ, す |kanon=しゅう<しう |kanyoon=ず |kun=て-, た- }}"
+  },
+  "足": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "す",
+      "kana": "す",
+      "corte": "す"
+     },
+     {
+      "bruto": "そく",
+      "kana": "そく",
+      "corte": "そく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "しゅ",
+      "kana": "しゅ",
+      "corte": "しゅ"
+     },
+     {
+      "bruto": "しょく",
+      "kana": "しょく",
+      "corte": "しょく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あし-",
+      "kana": "あし",
+      "corte": "あし-"
+     },
+     {
+      "bruto": "た-る",
+      "kana": "たる",
+      "corte": "た-る"
+     },
+     {
+      "bruto": "た-りる",
+      "kana": "たりる",
+      "corte": "た-りる"
+     },
+     {
+      "bruto": "た-す",
+      "kana": "たす",
+      "corte": "た-す"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "なり",
+      "kana": "なり",
+      "corte": "なり"
+     },
+     {
+      "bruto": "みつ",
+      "kana": "みつ",
+      "corte": "みつ"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "あし"
+   ],
+   "trecho": "{{ja-readings |goon=す, そく |kanon=しゅ, しょく |kun=あし-, た-る, た-りる, た-す |nanori=なり, みつ }}"
+  },
+  "見": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "けん",
+      "kana": "けん",
+      "corte": "けん"
+     },
+     {
+      "bruto": "げん",
+      "kana": "げん",
+      "corte": "げん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "けん",
+      "kana": "けん",
+      "corte": "けん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "み-る",
+      "kana": "みる",
+      "corte": "み-る"
+     },
+     {
+      "bruto": "み-える",
+      "kana": "みえる",
+      "corte": "み-える"
+     },
+     {
+      "bruto": "まみ-える",
+      "kana": "まみえる",
+      "corte": "まみ-える"
+     },
+     {
+      "bruto": "み-せる",
+      "kana": "みせる",
+      "corte": "み-せる"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "けん",
+    "み"
+   ],
+   "trecho": "{{ja-readings |goon=けん, げん |kanon=けん |kun=み-る, み-える, まみ-える, み-せる }}"
+  },
   "水": {
    "leituras": {
     "goon": [
@@ -6118,5 +6984,529 @@
    ],
    "trecho": "{{ja-readings |goon=すい<すい<すゐ |kanon=すい<すい<すゐ |kun=みず-<みづ-, み-, みな-, もい-, かわ- |nanori=うず, ずみ, たいら<たひら, つ, ど, な, なか, みさ, みつ, みん, ゆ, ゆく }}"
   }
- }
+ },
+ "kata_ex": [
+  {
+   "k": "アイスクリーム",
+   "r": "aisukurīmu",
+   "en": "",
+   "trecho": "m (2) Katakana\", p. 29 in Yookoso! An Invitation to Contemporary Japanese. McGraw-Hill, 1993, {{ISBN|0070722935}}</ref> For example, \"ice cream\" is written {{Nihongo krt||アイスクリーム|aisukurīmu}}",
+   "de": "uso"
+  },
+  {
+   "k": "アメリカ",
+   "r": "Amerika",
+   "en": "",
+   "trecho": "}}. Similarly, katakana is usually used for country names, foreign places, and foreign personal names. For example, the United States is usually referred to as {{Nihongo krt||アメリカ|Amerika}}",
+   "de": "uso"
+  },
+  {
+   "k": "ピンポン",
+   "r": "pinpon",
+   "en": "",
+   "trecho": "krt||亜米利加|Amerika}}. Katakana are also used for onomatopoeia, words used to represent sounds – for example, {{Nihongo krt||ピンポン|pinpon}}",
+   "de": "uso"
+  },
+  {
+   "k": "ヒト",
+   "r": "hito",
+   "en": "",
+   "trecho": "agana, Katakana & Kanji|date=8 September 2010|publisher=Japanese Word Characters|access-date=15 October 2011}}</ref> Homo sapiens, as a species, is written {{Nihongo krt||ヒト|hito}}",
+   "de": "uso"
+  },
+  {
+   "k": "ココ",
+   "r": "koko",
+   "en": "here",
+   "trecho": "names from surnames in writing. Katakana are commonly used on signs, advertisements, and hoardings (i.e., billboards), for example, {{nihongo krt|\"here\"|ココ|koko}}",
+   "de": "uso"
+  },
+  {
+   "k": "ゴミ",
+   "r": "gomi",
+   "en": "trash",
+   "trecho": "Katakana are commonly used on signs, advertisements, and hoardings (i.e., billboards), for example, {{nihongo krt|\"here\"|ココ|koko}}, {{nihongo krt|\"trash\"|ゴミ|gomi}}",
+   "de": "uso"
+  },
+  {
+   "k": "メガネ",
+   "r": "megane",
+   "en": "glasses",
+   "trecho": "advertisements, and hoardings (i.e., billboards), for example, {{nihongo krt|\"here\"|ココ|koko}}, {{nihongo krt|\"trash\"|ゴミ|gomi}}, or {{nihongo krt|\"glasses\"|メガネ|megane}}",
+   "de": "uso"
+  },
+  {
+   "k": "チェンジ",
+   "r": "chenji",
+   "en": "change",
+   "trecho": "チェンジ ''chenji'' (\"change\")",
+   "de": "ext"
+  },
+  {
+   "k": "ファミリー",
+   "r": "famirī",
+   "en": "family",
+   "trecho": "ファミリー ''famirī'' (\"family\")",
+   "de": "ext"
+  },
+  {
+   "k": "ウィキペディア",
+   "r": "Wikipedia",
+   "en": "Wikipedia",
+   "trecho": "in ウィキペディア ''Wikipedia''",
+   "de": "ext"
+  }
+ ],
+ "kata_ext": [
+  {
+   "k": "イィ",
+   "r": "yi",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#e1a1ff;\"|イィ {{transliteration|ja|hepburn|yi}}"
+  },
+  {
+   "k": "イェ",
+   "r": "ye",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "イェ {{transliteration|ja|hepburn|ye}}"
+  },
+  {
+   "k": "ウァ",
+   "r": "wa",
+   "cor": "outra",
+   "marca": "*",
+   "trecho": "style=\"background:#eee8aa;\"|ウァ {{transliteration|ja|hepburn|wa}}*"
+  },
+  {
+   "k": "ウィ",
+   "r": "wi",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ウィ {{transliteration|ja|hepburn|wi}}"
+  },
+  {
+   "k": "ウゥ",
+   "r": "wu",
+   "cor": "outra",
+   "marca": "*",
+   "trecho": "style=\"background:#e1a1ff;\"|ウゥ {{transliteration|ja|hepburn|wu}}*"
+  },
+  {
+   "k": "ウェ",
+   "r": "we",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ウェ {{transliteration|ja|hepburn|we}}"
+  },
+  {
+   "k": "ウォ",
+   "r": "wo",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ウォ {{transliteration|ja|hepburn|wo}}"
+  },
+  {
+   "k": "ウュ",
+   "r": "wyu",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ウュ {{transliteration|ja|hepburn|wyu}}"
+  },
+  {
+   "k": "ヴァ",
+   "r": "va",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ヴァ {{transliteration|ja|hepburn|va}}"
+  },
+  {
+   "k": "ヴィ",
+   "r": "vi",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ヴィ {{transliteration|ja|hepburn|vi}}"
+  },
+  {
+   "k": "ヴ",
+   "r": "vu",
+   "cor": "precisa",
+   "marca": "⁑",
+   "trecho": "ヴ {{transliteration|ja|hepburn|vu}}⁑"
+  },
+  {
+   "k": "ヴェ",
+   "r": "ve",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ヴェ {{transliteration|ja|hepburn|ve}}"
+  },
+  {
+   "k": "ヴォ",
+   "r": "vo",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "ヴォ {{transliteration|ja|hepburn|vo}}"
+  },
+  {
+   "k": "ヴャ",
+   "r": "vya",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "ヴャ {{transliteration|ja|hepburn|vya}}"
+  },
+  {
+   "k": "ヴュ",
+   "r": "vyu",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|ヴュ {{transliteration|ja|hepburn|vyu}}"
+  },
+  {
+   "k": "ヴィェ",
+   "r": "vye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "ヴィェ {{transliteration|ja|hepburn|vye}}"
+  },
+  {
+   "k": "ヴョ",
+   "r": "vyo",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "ヴョ {{transliteration|ja|hepburn|vyo}}"
+  },
+  {
+   "k": "キェ",
+   "r": "kye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|キェ {{transliteration|ja|hepburn|kye}}"
+  },
+  {
+   "k": "ギェ",
+   "r": "gye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ギェ {{transliteration|ja|hepburn|gye}}"
+  },
+  {
+   "k": "クァ",
+   "r": "kwa",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "クァ {{transliteration|ja|hepburn|kwa}}"
+  },
+  {
+   "k": "クィ",
+   "r": "kwi",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "クィ {{transliteration|ja|hepburn|kwi}}"
+  },
+  {
+   "k": "クェ",
+   "r": "kwe",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "クェ {{transliteration|ja|hepburn|kwe}}"
+  },
+  {
+   "k": "クォ",
+   "r": "kwo",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "クォ {{transliteration|ja|hepburn|kwo}}"
+  },
+  {
+   "k": "クヮ",
+   "r": "kwa",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|クヮ {{transliteration|ja|hepburn|kwa}}"
+  },
+  {
+   "k": "グァ",
+   "r": "gwa",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|グァ {{transliteration|ja|hepburn|gwa}}"
+  },
+  {
+   "k": "グィ",
+   "r": "gwi",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "グィ {{transliteration|ja|hepburn|gwi}}"
+  },
+  {
+   "k": "グェ",
+   "r": "gwe",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "グェ {{transliteration|ja|hepburn|gwe}}"
+  },
+  {
+   "k": "グォ",
+   "r": "gwo",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "グォ {{transliteration|ja|hepburn|gwo}}"
+  },
+  {
+   "k": "グヮ",
+   "r": "gwa",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|グヮ {{transliteration|ja|hepburn|gwa}}"
+  },
+  {
+   "k": "シェ",
+   "r": "she",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "style=\"background:#fc9;\"|シェ {{transliteration|ja|hepburn|she}}"
+  },
+  {
+   "k": "ジェ",
+   "r": "je",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "style=\"background:#fc9;\"|ジェ {{transliteration|ja|hepburn|je}}"
+  },
+  {
+   "k": "スィ",
+   "r": "si",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#e1a1ff;\"|スィ {{transliteration|ja|hepburn|si}}"
+  },
+  {
+   "k": "ズィ",
+   "r": "zi",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#e1a1ff;\"|ズィ {{transliteration|ja|hepburn|zi}}"
+  },
+  {
+   "k": "チェ",
+   "r": "che",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "style=\"background:#fc9;\"|チェ {{transliteration|ja|hepburn|che}}"
+  },
+  {
+   "k": "ツァ",
+   "r": "tsa",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "ツァ {{transliteration|ja|hepburn|tsa}}"
+  },
+  {
+   "k": "ツィ",
+   "r": "tsi",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|ツィ {{transliteration|ja|hepburn|tsi}}"
+  },
+  {
+   "k": "ツェ",
+   "r": "tse",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "ツェ {{transliteration|ja|hepburn|tse}}"
+  },
+  {
+   "k": "ツォ",
+   "r": "tso",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "ツォ {{transliteration|ja|hepburn|tso}}"
+  },
+  {
+   "k": "ツュ",
+   "r": "tsyu",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ツュ {{transliteration|ja|hepburn|tsyu}}"
+  },
+  {
+   "k": "ティ",
+   "r": "ti",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "style=\"background:#fc9;\"|ティ {{transliteration|ja|hepburn|ti}}"
+  },
+  {
+   "k": "トゥ",
+   "r": "tu",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|トゥ {{transliteration|ja|hepburn|tu}}"
+  },
+  {
+   "k": "テュ",
+   "r": "tyu",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "テュ {{transliteration|ja|hepburn|tyu}}"
+  },
+  {
+   "k": "ディ",
+   "r": "di",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "style=\"background:#fc9;\"|ディ {{transliteration|ja|hepburn|di}}"
+  },
+  {
+   "k": "ドゥ",
+   "r": "du",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|ドゥ {{transliteration|ja|hepburn|du}}"
+  },
+  {
+   "k": "デュ",
+   "r": "dyu",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "デュ {{transliteration|ja|hepburn|dyu}}"
+  },
+  {
+   "k": "ニェ",
+   "r": "nye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ニェ {{transliteration|ja|hepburn|nye}}"
+  },
+  {
+   "k": "ヒェ",
+   "r": "hye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ヒェ {{transliteration|ja|hepburn|hye}}"
+  },
+  {
+   "k": "ビェ",
+   "r": "bye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ビェ {{transliteration|ja|hepburn|bye}}"
+  },
+  {
+   "k": "ピェ",
+   "r": "pye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ピェ {{transliteration|ja|hepburn|pye}}"
+  },
+  {
+   "k": "ファ",
+   "r": "fa",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "ファ {{transliteration|ja|hepburn|fa}}"
+  },
+  {
+   "k": "フィ",
+   "r": "fi",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "フィ {{transliteration|ja|hepburn|fi}}"
+  },
+  {
+   "k": "フェ",
+   "r": "fe",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "フェ {{transliteration|ja|hepburn|fe}}"
+  },
+  {
+   "k": "フォ",
+   "r": "fo",
+   "cor": "geral",
+   "marca": "",
+   "trecho": "フォ {{transliteration|ja|hepburn|fo}}"
+  },
+  {
+   "k": "フャ",
+   "r": "fya",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "フャ {{transliteration|ja|hepburn|fya}}"
+  },
+  {
+   "k": "フュ",
+   "r": "fyu",
+   "cor": "precisa",
+   "marca": "",
+   "trecho": "style=\"background:#9cf;\"|フュ {{transliteration|ja|hepburn|fyu}}"
+  },
+  {
+   "k": "フィェ",
+   "r": "fye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "フィェ {{transliteration|ja|hepburn|fye}}"
+  },
+  {
+   "k": "フョ",
+   "r": "fyo",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "フョ {{transliteration|ja|hepburn|fyo}}"
+  },
+  {
+   "k": "ホゥ",
+   "r": "hu",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#e1a1ff;\"|ホゥ {{transliteration|ja|hepburn|hu}}"
+  },
+  {
+   "k": "ミェ",
+   "r": "mye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|ミェ {{transliteration|ja|hepburn|mye}}"
+  },
+  {
+   "k": "リェ",
+   "r": "rye",
+   "cor": "outra",
+   "marca": "",
+   "trecho": "style=\"background:#eee8aa;\"|リェ {{transliteration|ja|hepburn|rye}}"
+  },
+  {
+   "k": "ヷ",
+   "r": "va",
+   "cor": "outra",
+   "marca": "}}⁂",
+   "trecho": "{{green|ヷ {{transliteration|ja|hepburn|va}}}}⁂"
+  },
+  {
+   "k": "ヸ",
+   "r": "vi",
+   "cor": "outra",
+   "marca": "}}⁂",
+   "trecho": "{{green|ヸ {{transliteration|ja|hepburn|vi}}}}⁂"
+  },
+  {
+   "k": "ヹ",
+   "r": "ve",
+   "cor": "outra",
+   "marca": "}}⁂",
+   "trecho": "{{green|ヹ {{transliteration|ja|hepburn|ve}}}}⁂"
+  },
+  {
+   "k": "ヺ",
+   "r": "vo",
+   "cor": "outra",
+   "marca": "}}⁂",
+   "trecho": "{{green|ヺ {{transliteration|ja|hepburn|vo}}}}⁂"
+  }
+ ],
+ "kata_ext_legenda": "Digraphs with <span style=\"background:#fc9;\">orange</span> backgrounds are the general ones used for loanwords or foreign places or names, and those with <span style=\"background:#9cf;\">blue</span> backgrounds are used for more accurate transliterations of foreign sounds, suggested by the Cabinet of Japan's Ministry of Education, Culture, Sports, Science and Technology. Katakana combinations with <span style=\"background:#eee8aa;\">beige</span> backgrounds are suggested by the American National Standards Institute and the British Standards Institution as possible uses. Ones with <span style=\"background:#e1a1ff;\">purple</span> backgrounds appear on the 1974 version of the Hyōjun-shiki formatting.",
+ "kata_wt": {}
 }
