@@ -615,6 +615,66 @@ ca = jp_.find("==Contrast=="); cb = jp_.find("=== Historical particles ===")
 sai["part_contr"] = [{"jp": m.group(1), "ro": m.group(2), "en": m.group(3), "trecho": m.group(0)[:300]} for m in re.finditer(r"\{\{lang\|ja\|([^{}]*)\}\} \(''([^']*)'' \"([^\"]*)\"\)", jp_[ca:cb])]
 if len(sai["part_contr"]) < 8: erros.append("exemplos de contraste: li %d" % len(sai["part_contr"]))
 
+# ---------------------------------------------------------------- 11. substantivos, pronomes e demonstrativos (JG08)
+na = gr.find("==Nouns=="); nb = gr.find("==Conjugable words==")
+if na < 0 or nb < 0: erros.append("seção Nouns não achada")
+nn = gr[na:nb]
+for c, a, b in [
+    ("nn_sem", "Japanese has no [[grammatical gender]]", "translatable as \"the\"."),
+    ("nn_neko", "Thus, linguists agree that Japanese", "depending on context."),
+    ("nn_pref", "Nouns take politeness prefixes", "Sino-Japanese nouns."),
+    ("nn_massa", "Lacking grammatical number", "[[mass noun]]s."),
+    ("nn_redup", "A small number of nouns have", "|hitobito}}."),
+    ("nn_colet", "Words in Japanese referring to more than one", "\"two people\"."),
+    ("nn_grupo", "A limited number of nouns have collective forms", "|bokura}}."),
+    ("nn_tachi", "The suffixes {{nihongo3||達|-tachi}}", "collectivizing suffixes."),
+    ("nn_taro", "These are, again, not pluralizing suffixes", "as the representative."),
+    ("nn_caso", "[[Grammatical case]]s in Japanese are marked", "after the nouns."),
+    ("pn_sem", "Although many grammars and textbooks mention", "lacks true pronouns."),
+    ("pn_mod", "Strictly speaking, pronouns cannot take adjectives", "is grammatical in Japanese."),
+    ("pn_aberta", "Also, unlike true pronouns, Japanese", "over time"),
+    ("pn_trad", "A large number of ", "most common uses."),
+    ("pn_raro", "Like other [[subject (grammar)|subject]]s, personal", "in a translation"),
+    ("pn_ordem", "The possible referents of ", "order of occurrence."),
+    ("dm_series", "[[Demonstrative]]s occur in the", "interrogative form."),
+    ("dm_antes", "Demonstratives limit, and therefore precede, nouns", "\"that/your book\"."),
+    ("dm_anaf", "When demonstratives are used to refer to things not visible", "the listener."),
+    ("dm_soko", "would imply that B does not share", "the sentence."),
+    ("dm_medial", "The anaphoric medials are used", "speaker and listener.")]: nota10(c, nn, "Japanese grammar", a, b)
+def _tab(t, titulo):
+    a = t.find("|+ " + titulo); b = t.find("|}", a)
+    if a < 0 or b < 0: erros.append("tabela não achada: " + titulo); return ""
+    return t[a:b]
+NIH = r"\{\{nihongo3?\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}"
+resp = []
+for l in _tab(nn, "Respectful forms of nouns").split("\n"):
+    c = [x.strip() for x in l.lstrip("| ").split(" || ")]
+    if len(c) == 3 and re.search(NIH, c[1]): resp.append({"en": c[0], "simples": [[m.group(2), m.group(3)] for m in re.finditer(NIH, c[1])], "resp": [[m.group(2), m.group(3)] for m in re.finditer(NIH, c[2])]})
+if len(resp) != 4: erros.append("formas respeitosas: li %d" % len(resp))
+tp = _tab(nn, "Common pronouns"); pron = []; niveis = [x.strip() for x in re.sub(r"^!", "", [l for l in tp.split("\n") if "very informal" in l][0]).split("!!")]
+pessoa = None; col = 0
+for l in tp.split("\n"):
+    m = re.match(r"! (first|second|third)\s*$", l)
+    if m: pessoa = m.group(1); col = 0; continue
+    if pessoa and l.startswith("|") and not l.startswith("|-"):
+        for m in re.finditer(NIH, l): pron.append({"pessoa": pessoa, "nivel": niveis[col], "nota": m.group(1).strip(), "k": m.group(2), "r": m.group(3)})
+        col += 1
+if len(pron) < 15 or len(niveis) != 3: erros.append("pronomes: li %d em %d níveis" % (len(pron), len(niveis)))
+td = re.sub(r"\{\{transliteration\|ja\|([^{}]*)\}\}", r"\1", _tab(nn, "Demonstratives")); dem = []; atual = None
+for l in td.split("\n"):
+    m = re.match(r"! (-\w+)\s*(?:<sup>(\d)</sup>)?\s*$", l)
+    if m: atual = {"suf": m.group(1), "nota": m.group(2), "itens": []}; dem.append(atual); continue
+    m = re.match(r"\| ([^{<|]+?)\s*(?:<sup>(\d)</sup>)?\{\{pb\}\}(.*)$", l)
+    if m and atual is not None: atual["itens"].append({"r": m.group(1).strip(), "nota": m.group(2), "en": m.group(3).strip()})
+if len(dem) != 7 or any(len(x["itens"]) != 4 for x in dem): erros.append("demonstrativos: li %s" % [(x["suf"], len(x["itens"])) for x in dem])
+dr = gr.find("|}", gr.find("|+ Demonstratives")); rod = [re.sub(r"\{\{transliteration\|ja\|([^{}]*)\}\}", r"\1", x) for x in re.findall(r"^# (.*)$", gr[dr:dr + 300], flags=re.M)]
+if len(rod) != 3: erros.append("rodapé dos demonstrativos: li %d" % len(rod))
+pal = []; visto = set()
+for m in re.finditer(NIH, nn):
+    k = m.group(2).replace("'''", "")
+    if k and k not in visto: visto.add(k); pal.append({"en": limpa(pre9(m.group(1))).strip("'\" "), "k": k, "r": m.group(3).replace("'''", "")})
+sai["nomes"] = {"resp": resp, "pron": pron, "niveis": niveis, "dem": dem, "rodape": rod, "pal": pal, "trecho": re.sub(r"\s+", " ", td)[:400]}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

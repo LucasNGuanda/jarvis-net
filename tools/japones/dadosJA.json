@@ -2216,6 +2216,111 @@
    "en": "Ya is used for incomplete lists, whereas to is used for complete ones.",
    "pagina": "Japanese particles",
    "trecho": "''Ya'' is used for incomplete lists, whereas ''to'' is used for complete ones."
+  },
+  "nn_sem": {
+   "en": "Japanese has no grammatical gender, number, or articles; though the demonstrative \"that, those\" (その, sono), is often translatable as \"the\".",
+   "pagina": "Japanese grammar",
+   "trecho": "Japanese has no [[grammatical gender]], [[grammatical number|number]], or [[article (grammar)|article]]s; though the demonstrative {{nihongo3|\"that, those\"|その|sono}}, is often translatable as \"the\"."
+  },
+  "nn_neko": {
+   "en": "Thus, linguists agree that Japanese nouns are noninflecting: neko (猫) can be translated as \"cat\", \"cats\", \"a cat\", \"the cat\", \"some cats\" and so forth, depending on context.",
+   "pagina": "Japanese grammar",
+   "trecho": "Thus, linguists agree that Japanese [[noun]]s are [[inflection|noninflecting]]: {{nihongo||猫|neko}} can be translated as \"cat\", \"cats\", \"a cat\", \"the cat\", \"some cats\" and so forth, depending on context."
+  },
+  "nn_pref": {
+   "en": "Nouns take politeness prefixes (which have not been regarded as inflections): o- for native nouns, and go- for Sino-Japanese nouns.",
+   "pagina": "Japanese grammar",
+   "trecho": "Nouns take politeness prefixes (which have not been regarded as inflections): {{transliteration|ja|o-}} for native nouns, and {{transliteration|ja|go-}} for Sino-Japanese nouns."
+  },
+  "nn_massa": {
+   "en": "Lacking grammatical number, Japanese does not differentiate between count and mass nouns.",
+   "pagina": "Japanese grammar",
+   "trecho": "Lacking grammatical number, Japanese does not differentiate between [[count noun|count]] and [[mass noun]]s."
+  },
+  "nn_redup": {
+   "en": "A small number of nouns have collectives formed by reduplication (possibly accompanied by voicing and related processes (rendaku)); for example: 'person' (人, hito) and 'people' (人々, hitobito).",
+   "pagina": "Japanese grammar",
+   "trecho": "A small number of nouns have [[collective number|collective]]s formed by [[reduplication]] (possibly accompanied by voicing and related processes ([[rendaku]])); for example: {{nihongo3|'person'|人|hito}} and {{nihongo3|'people'|人々|hitobito}}."
+  },
+  "nn_colet": {
+   "en": "Words in Japanese referring to more than one of something are collectives, not plurals. Hitobito, for example, means \"a lot of people\" or \"people in general\"; it is never used to mean \"two people\".",
+   "pagina": "Japanese grammar",
+   "trecho": "Words in Japanese referring to more than one of something are collectives, not [[plural]]s. {{transliteration|ja|Hitobito}}, for example, means \"a lot of people\" or \"people in general\"; it is never used to mean \"two people\"."
+  },
+  "nn_grupo": {
+   "en": "A limited number of nouns have collective forms that refer to groups of people. Examples include 'we' (私たち, watashi-tachi); 'you' [plural] (あなたたち, anata-tachi); 'we' (less formal, more masculine) (僕ら, bokura).",
+   "pagina": "Japanese grammar",
+   "trecho": "A limited number of nouns have collective forms that refer to groups of people. Examples include {{nihongo3|'we'|私たち|watashi-tachi}}; {{nihongo3|'you' [plural]|あなたたち|anata-tachi}}; {{nihongo3|'we' (less formal, more masculine)|僕ら|bokura}}."
+  },
+  "nn_tachi": {
+   "en": "The suffixes -tachi (達) and -ra (等) are by far the most common collectivizing suffixes.",
+   "pagina": "Japanese grammar",
+   "trecho": "The suffixes {{nihongo3||達|-tachi}} and {{nihongo3||等|-ra}} are by far the most common collectivizing suffixes."
+  },
+  "nn_taro": {
+   "en": "These are, again, not pluralizing suffixes: tarō-tachi does not mean \"some number of people named Taro\", but instead indicates the group including Taro. Depending on context, tarō-tachi might be translated into \"Taro and his friends\", \"Taro and his siblings\", \"Taro and his family\", or any other logical grouping that has Taro as the representative.",
+   "pagina": "Japanese grammar",
+   "trecho": "These are, again, not pluralizing suffixes: {{transliteration|ja|tarō-tachi}} does not mean \"some number of people named Taro\", but instead indicates the group including Taro. Depending on context, {{transliteration|ja|tarō-tachi}} might be translated into \"Taro and his friends\", \"Taro and his siblings\", \"Taro and his family\", or any other logical grouping that has Taro as the representative."
+  },
+  "nn_caso": {
+   "en": "Grammatical cases in Japanese are marked by particles placed after the nouns.",
+   "pagina": "Japanese grammar",
+   "trecho": "[[Grammatical case]]s in Japanese are marked by [[Japanese particles|particles]] placed after the nouns."
+  },
+  "pn_sem": {
+   "en": "Although many grammars and textbooks mention pronouns (代名詞, daimeishi), Japanese lacks true pronouns.",
+   "pagina": "Japanese grammar",
+   "trecho": "Although many grammars and textbooks mention {{nihongo|[[pronoun]]s|代名詞|daimeishi}}, Japanese lacks true pronouns."
+  },
+  "pn_mod": {
+   "en": "Strictly speaking, pronouns cannot take adjectives or other certain parts of speech as modifiers, but Japanese daimeishi can. For example, lit. \"tall he\" (背の高い彼, se no takai kare) is grammatical in Japanese.",
+   "pagina": "Japanese grammar",
+   "trecho": "Strictly speaking, pronouns cannot take adjectives or other certain parts of speech as modifiers, but Japanese {{transliteration|ja|daimeishi}} can. For example, {{nihongo3|lit. \"tall he\"|背の高い彼|se no takai kare}} is grammatical in Japanese."
+  },
+  "pn_aberta": {
+   "en": "Also, unlike true pronouns, Japanese daimeishi are not a closed class; new daimeishi are commonly introduced, and old ones go out of use relatively quickly or shift in politeness level over time",
+   "pagina": "Japanese grammar",
+   "trecho": "Also, unlike true pronouns, Japanese {{transliteration|ja|daimeishi}} are not a [[closed-class word|closed class]]; new {{transliteration|ja|daimeishi}} are commonly introduced, and old ones go out of use relatively quickly or shift in politeness level over time"
+  },
+  "pn_trad": {
+   "en": "A large number of daimeishi referring to people are translated as pronouns in their most common uses.",
+   "pagina": "Japanese grammar",
+   "trecho": "A large number of {{transliteration|ja|daimeishi}} referring to people are translated as pronouns in their most common uses."
+  },
+  "pn_raro": {
+   "en": "Like other subjects, personal daimeishi are seldom used and are de-emphasized in Japanese. This is partly because Japanese sentences do not always require explicit subjects, and partly because names or titles are often used where pronouns would appear in a translation",
+   "pagina": "Japanese grammar",
+   "trecho": "Like other [[subject (grammar)|subject]]s, personal {{transliteration|ja|daimeishi}} are seldom used and are de-emphasized in Japanese. This is partly because Japanese sentences do not always require explicit subjects, and partly because names or titles are often used where pronouns would appear in a translation"
+  },
+  "pn_ordem": {
+   "en": "The possible referents of daimeishi are sometimes constrained depending on the order of occurrence.",
+   "pagina": "Japanese grammar",
+   "trecho": "The possible referents of {{transliteration|ja|daimeishi}} are sometimes constrained depending on the order of occurrence."
+  },
+  "dm_series": {
+   "en": "Demonstratives occur in the ko-, so-, and a- series. The ko- (proximal) series refers to things closer to the speaker than the hearer, the so- (medial) series for things closer to the hearer, and the a- (distal) series for things distant to both the speaker and the hearer. With do-, demonstratives turn into the corresponding interrogative form.",
+   "pagina": "Japanese grammar",
+   "trecho": "[[Demonstrative]]s occur in the {{transliteration|ja|ko-}}, {{transliteration|ja|so-}}, and {{transliteration|ja|a-}} series. The {{transliteration|ja|ko-}} (proximal) series refers to things closer to the speaker than the hearer, the {{transliteration|ja|so-}} (medial) series for things closer to the hearer, and the {{transliteration|ja|a-}} (distal) series for things distant to both the speaker "
+  },
+  "dm_antes": {
+   "en": "Demonstratives limit, and therefore precede, nouns; thus kono hon (この本) for \"this/my book\", and sono hon (その本) for \"that/your book\".",
+   "pagina": "Japanese grammar",
+   "trecho": "Demonstratives limit, and therefore precede, nouns; thus {{nihongo||この本|kono hon}} for \"this/my book\", and {{nihongo||その本|sono hon}} for \"that/your book\"."
+  },
+  "dm_anaf": {
+   "en": "When demonstratives are used to refer to things not visible to the speaker or the hearer, or to (abstract) concepts, they fulfill a related but different anaphoric role. The anaphoric distals are used for shared information between the speaker and the listener.",
+   "pagina": "Japanese grammar",
+   "trecho": "When demonstratives are used to refer to things not visible to the speaker or the hearer, or to (abstract) concepts, they fulfill a related but different [[Anaphora (linguistics)|anaphoric]] role. The anaphoric distals are used for shared information between the speaker and the listener."
+  },
+  "dm_soko": {
+   "en": "would imply that B does not share this knowledge about Sapporo, which is inconsistent with the meaning of the sentence.",
+   "pagina": "Japanese grammar",
+   "trecho": "would imply that B does not share this knowledge about Sapporo, which is inconsistent with the meaning of the sentence."
+  },
+  "dm_medial": {
+   "en": "The anaphoric medials are used to refer to experience or knowledge that is not shared between the speaker and listener.",
+   "pagina": "Japanese grammar",
+   "trecho": "The anaphoric medials are used to refer to experience or knowledge that is not shared between the speaker and listener."
   }
  },
  "notas_brutas": {
@@ -16059,5 +16164,690 @@
    "en": "I want to eat rice.",
    "trecho": "{{lang|ja|ご飯を食べたい。}} (''Gohan o tabetai.'' \"I want to eat rice.\")"
   }
- ]
+ ],
+ "nomes": {
+  "resp": [
+   {
+    "en": "meal",
+    "simples": [
+     [
+      "飯",
+      "meshi"
+     ]
+    ],
+    "resp": [
+     [
+      "ご飯",
+      "go-han"
+     ]
+    ]
+   },
+   {
+    "en": "money",
+    "simples": [
+     [
+      "金",
+      "kane"
+     ]
+    ],
+    "resp": [
+     [
+      "お金",
+      "o-kane"
+     ]
+    ]
+   },
+   {
+    "en": "body",
+    "simples": [
+     [
+      "体",
+      "karada"
+     ]
+    ],
+    "resp": [
+     [
+      "お体",
+      "o-karada"
+     ],
+     [
+      "御身",
+      "onmi"
+     ]
+    ]
+   },
+   {
+    "en": "word(s)",
+    "simples": [
+     [
+      "言葉",
+      "kotoba"
+     ]
+    ],
+    "resp": [
+     [
+      "お言葉",
+      "o-kotoba"
+     ],
+     [
+      "詔",
+      "mikotonori"
+     ]
+    ]
+   }
+  ],
+  "pron": [
+   {
+    "pessoa": "first",
+    "nivel": "very informal",
+    "nota": "male",
+    "k": "俺",
+    "r": "ore"
+   },
+   {
+    "pessoa": "first",
+    "nivel": "very informal",
+    "nota": "female",
+    "k": "あたし",
+    "r": "atashi"
+   },
+   {
+    "pessoa": "first",
+    "nivel": "plain, informal",
+    "nota": "male",
+    "k": "僕",
+    "r": "boku"
+   },
+   {
+    "pessoa": "first",
+    "nivel": "plain, informal",
+    "nota": "gender neutral",
+    "k": "私",
+    "r": "watashi"
+   },
+   {
+    "pessoa": "first",
+    "nivel": "polite",
+    "nota": "",
+    "k": "私",
+    "r": "watashi"
+   },
+   {
+    "pessoa": "first",
+    "nivel": "polite",
+    "nota": "",
+    "k": "私",
+    "r": "watakushi"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "very informal",
+    "nota": "",
+    "k": "あんた",
+    "r": "anta"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "very informal",
+    "nota": "",
+    "k": "お前",
+    "r": "omae"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "plain, informal",
+    "nota": "",
+    "k": "君",
+    "r": "kimi"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "plain, informal",
+    "nota": "",
+    "k": "あなた",
+    "r": "anata"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "polite",
+    "nota": "",
+    "k": "貴方",
+    "r": "anata"
+   },
+   {
+    "pessoa": "second",
+    "nivel": "polite",
+    "nota": "",
+    "k": "そちら",
+    "r": "sochira"
+   },
+   {
+    "pessoa": "third",
+    "nivel": "very informal",
+    "nota": "pejorative",
+    "k": "あいつ",
+    "r": "aitsu"
+   },
+   {
+    "pessoa": "third",
+    "nivel": "plain, informal",
+    "nota": "referring to males",
+    "k": "彼",
+    "r": "kare"
+   },
+   {
+    "pessoa": "third",
+    "nivel": "plain, informal",
+    "nota": "referring to females",
+    "k": "彼女",
+    "r": "kanojo"
+   },
+   {
+    "pessoa": "third",
+    "nivel": "plain, informal",
+    "nota": "",
+    "k": "あの人",
+    "r": "ano hito"
+   },
+   {
+    "pessoa": "third",
+    "nivel": "polite",
+    "nota": "",
+    "k": "あの方",
+    "r": "ano kata"
+   }
+  ],
+  "niveis": [
+   "very informal",
+   "plain, informal",
+   "polite"
+  ],
+  "dem": [
+   {
+    "suf": "-re",
+    "nota": null,
+    "itens": [
+     {
+      "r": "kore",
+      "nota": null,
+      "en": "this one"
+     },
+     {
+      "r": "sore",
+      "nota": null,
+      "en": "that one"
+     },
+     {
+      "r": "are",
+      "nota": null,
+      "en": "that one over there"
+     },
+     {
+      "r": "dore",
+      "nota": null,
+      "en": "which one?"
+     }
+    ]
+   },
+   {
+    "suf": "-no",
+    "nota": null,
+    "itens": [
+     {
+      "r": "kono",
+      "nota": null,
+      "en": "(of) this"
+     },
+     {
+      "r": "sono",
+      "nota": null,
+      "en": "(of) that"
+     },
+     {
+      "r": "ano",
+      "nota": null,
+      "en": "(of) that over there"
+     },
+     {
+      "r": "dono",
+      "nota": null,
+      "en": "(of) what?"
+     }
+    ]
+   },
+   {
+    "suf": "-nna",
+    "nota": null,
+    "itens": [
+     {
+      "r": "konna",
+      "nota": null,
+      "en": "like this"
+     },
+     {
+      "r": "sonna",
+      "nota": null,
+      "en": "like that"
+     },
+     {
+      "r": "anna",
+      "nota": null,
+      "en": "like that over there"
+     },
+     {
+      "r": "donna",
+      "nota": null,
+      "en": "what sort of?"
+     }
+    ]
+   },
+   {
+    "suf": "-ko",
+    "nota": null,
+    "itens": [
+     {
+      "r": "koko",
+      "nota": null,
+      "en": "here"
+     },
+     {
+      "r": "soko",
+      "nota": null,
+      "en": "there"
+     },
+     {
+      "r": "asoko",
+      "nota": "1",
+      "en": "over there"
+     },
+     {
+      "r": "doko",
+      "nota": null,
+      "en": "where?"
+     }
+    ]
+   },
+   {
+    "suf": "-chira",
+    "nota": "2",
+    "itens": [
+     {
+      "r": "kochira",
+      "nota": null,
+      "en": "this way"
+     },
+     {
+      "r": "sochira",
+      "nota": null,
+      "en": "that way"
+     },
+     {
+      "r": "achira",
+      "nota": null,
+      "en": "that way over there"
+     },
+     {
+      "r": "dochira",
+      "nota": null,
+      "en": "which way?"
+     }
+    ]
+   },
+   {
+    "suf": "-u",
+    "nota": "3",
+    "itens": [
+     {
+      "r": "kō",
+      "nota": null,
+      "en": "in this manner"
+     },
+     {
+      "r": "sō",
+      "nota": null,
+      "en": "in that manner"
+     },
+     {
+      "r": "ā",
+      "nota": "1",
+      "en": "in that (other) manner"
+     },
+     {
+      "r": "dō",
+      "nota": null,
+      "en": "how? in what manner?"
+     }
+    ]
+   },
+   {
+    "suf": "-itsu",
+    "nota": null,
+    "itens": [
+     {
+      "r": "koitsu",
+      "nota": null,
+      "en": "this person"
+     },
+     {
+      "r": "soitsu",
+      "nota": null,
+      "en": "that person"
+     },
+     {
+      "r": "aitsu",
+      "nota": null,
+      "en": "that (other) person"
+     },
+     {
+      "r": "doitsu",
+      "nota": null,
+      "en": "who?"
+     }
+    ]
+   }
+  ],
+  "rodape": [
+   "irregular formation",
+   "colloquially contracted to -cchi",
+   "-ou is represented by -ō"
+  ],
+  "pal": [
+   {
+    "en": "that, those",
+    "k": "その",
+    "r": "sono"
+   },
+   {
+    "en": "",
+    "k": "猫",
+    "r": "neko"
+   },
+   {
+    "en": "",
+    "k": "お〜",
+    "r": "o-"
+   },
+   {
+    "en": "",
+    "k": "ご〜",
+    "r": "go-"
+   },
+   {
+    "en": "",
+    "k": "飯",
+    "r": "meshi"
+   },
+   {
+    "en": "",
+    "k": "ご飯",
+    "r": "go-han"
+   },
+   {
+    "en": "",
+    "k": "金",
+    "r": "kane"
+   },
+   {
+    "en": "",
+    "k": "お金",
+    "r": "o-kane"
+   },
+   {
+    "en": "",
+    "k": "体",
+    "r": "karada"
+   },
+   {
+    "en": "",
+    "k": "お体",
+    "r": "o-karada"
+   },
+   {
+    "en": "",
+    "k": "御身",
+    "r": "onmi"
+   },
+   {
+    "en": "",
+    "k": "言葉",
+    "r": "kotoba"
+   },
+   {
+    "en": "",
+    "k": "お言葉",
+    "r": "o-kotoba"
+   },
+   {
+    "en": "",
+    "k": "詔",
+    "r": "mikotonori"
+   },
+   {
+    "en": "person",
+    "k": "人",
+    "r": "hito"
+   },
+   {
+    "en": "people",
+    "k": "人々",
+    "r": "hitobito"
+   },
+   {
+    "en": "we",
+    "k": "私たち",
+    "r": "watashi-tachi"
+   },
+   {
+    "en": "you' [plural]",
+    "k": "あなたたち",
+    "r": "anata-tachi"
+   },
+   {
+    "en": "we' (less formal, more masculine)",
+    "k": "僕ら",
+    "r": "bokura"
+   },
+   {
+    "en": "I', or in some cases, 'you",
+    "k": "我",
+    "r": "ware"
+   },
+   {
+    "en": "we",
+    "k": "我々",
+    "r": "wareware"
+   },
+   {
+    "en": "",
+    "k": "達",
+    "r": "-tachi"
+   },
+   {
+    "en": "",
+    "k": "等",
+    "r": "-ra"
+   },
+   {
+    "en": "child",
+    "k": "子供",
+    "r": "kodomo"
+   },
+   {
+    "en": "friend",
+    "k": "友達",
+    "r": "tomodachi"
+   },
+   {
+    "en": "children",
+    "k": "子供たち",
+    "r": "kodomo-tachi"
+   },
+   {
+    "en": "friends",
+    "k": "友達たち",
+    "r": "tomodachi-tachi"
+   },
+   {
+    "en": "car",
+    "k": "車",
+    "r": "kuruma"
+   },
+   {
+    "en": "cars",
+    "k": "車たち",
+    "r": "kuruma-tachi"
+   },
+   {
+    "en": "",
+    "k": "が",
+    "r": "ga"
+   },
+   {
+    "en": "",
+    "k": "は",
+    "r": "wa"
+   },
+   {
+    "en": "",
+    "k": "の",
+    "r": "no"
+   },
+   {
+    "en": "",
+    "k": "に",
+    "r": "ni"
+   },
+   {
+    "en": "",
+    "k": "を",
+    "r": "o"
+   },
+   {
+    "en": "",
+    "k": "へ",
+    "r": "e"
+   },
+   {
+    "en": "",
+    "k": "から",
+    "r": "kara"
+   },
+   {
+    "en": "",
+    "k": "で",
+    "r": "de"
+   },
+   {
+    "en": "male",
+    "k": "俺",
+    "r": "ore"
+   },
+   {
+    "en": "female",
+    "k": "あたし",
+    "r": "atashi"
+   },
+   {
+    "en": "male",
+    "k": "僕",
+    "r": "boku"
+   },
+   {
+    "en": "gender neutral",
+    "k": "私",
+    "r": "watashi"
+   },
+   {
+    "en": "",
+    "k": "あんた",
+    "r": "anta"
+   },
+   {
+    "en": "",
+    "k": "お前",
+    "r": "omae"
+   },
+   {
+    "en": "",
+    "k": "君",
+    "r": "kimi"
+   },
+   {
+    "en": "",
+    "k": "あなた",
+    "r": "anata"
+   },
+   {
+    "en": "",
+    "k": "貴方",
+    "r": "anata"
+   },
+   {
+    "en": "",
+    "k": "そちら",
+    "r": "sochira"
+   },
+   {
+    "en": "pejorative",
+    "k": "あいつ",
+    "r": "aitsu"
+   },
+   {
+    "en": "referring to males",
+    "k": "彼",
+    "r": "kare"
+   },
+   {
+    "en": "referring to females",
+    "k": "彼女",
+    "r": "kanojo"
+   },
+   {
+    "en": "",
+    "k": "あの人",
+    "r": "ano hito"
+   },
+   {
+    "en": "",
+    "k": "あの方",
+    "r": "ano kata"
+   },
+   {
+    "en": "pronouns",
+    "k": "代名詞",
+    "r": "daimeishi"
+   },
+   {
+    "en": "lit. \"tall he",
+    "k": "背の高い彼",
+    "r": "se no takai kare"
+   },
+   {
+    "en": "I (exceedingly humble)",
+    "k": "己",
+    "r": "onore"
+   },
+   {
+    "en": "",
+    "k": "おのれ",
+    "r": "onore"
+   },
+   {
+    "en": "",
+    "k": "自分",
+    "r": "jibun"
+   },
+   {
+    "en": "",
+    "k": "この本",
+    "r": "kono hon"
+   },
+   {
+    "en": "",
+    "k": "その本",
+    "r": "sono hon"
+   }
+  ],
+  "trecho": "|+ Demonstratives ! ! ko- !! so- !! a- !! do- |- ! -re | kore{{pb}}this one | sore{{pb}}that one | are{{pb}}that one over there | dore{{pb}}which one? |- ! -no | kono{{pb}}(of) this | sono{{pb}}(of) that | ano{{pb}}(of) that over there | dono{{pb}}(of) what? |- ! -nna | konna{{pb}}like this | sonna{{pb}}like that | anna{{pb}}like that over there | donna{{pb}}what sort of? |- ! -ko | koko{{pb}}here"
+ }
 }

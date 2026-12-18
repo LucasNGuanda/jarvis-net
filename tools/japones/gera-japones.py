@@ -155,6 +155,28 @@ NOTAS_PT.update({
  "pa_de3": "\"Com\" ou \"em (no espaço de)\".",
  "pc_neru": "Gakkō-ni neru, ao pé da letra \"durmo para a escola\", não é usada em geral.",
  "pc_yato": "Ya é usada para listas incompletas, enquanto to é usada para as completas."})
+NOTAS_PT.update({
+ "nn_sem": "O japonês não tem gênero gramatical, número nem artigos; mas o demonstrativo \"esse, esses\" (その, sono) muitas vezes se traduz por \"o\".",
+ "nn_neko": "Assim, os linguistas concordam que os substantivos japoneses não se flexionam: neko (猫) pode ser traduzido por \"gato\", \"gatos\", \"um gato\", \"o gato\", \"alguns gatos\" e assim por diante, conforme o contexto.",
+ "nn_pref": "Os substantivos recebem prefixos de polidez (que não são considerados flexões): o- para os substantivos nativos e go- para os sino-japoneses.",
+ "nn_massa": "Sem número gramatical, o japonês não distingue substantivos contáveis de incontáveis.",
+ "nn_redup": "Um pequeno número de substantivos tem coletivos formados por reduplicação (às vezes com sonorização e processos parecidos, o rendaku); por exemplo: \"pessoa\" (人, hito) e \"pessoas\" (人々, hitobito).",
+ "nn_colet": "As palavras japonesas que se referem a mais de uma coisa são coletivos, não plurais. Hitobito, por exemplo, quer dizer \"muita gente\" ou \"as pessoas em geral\"; nunca se usa para dizer \"duas pessoas\".",
+ "nn_grupo": "Um número limitado de substantivos tem formas coletivas que se referem a grupos de pessoas. Exemplos: \"nós\" (私たち, watashi-tachi); \"vocês\" (あなたたち, anata-tachi); \"nós\" (menos formal, mais masculino) (僕ら, bokura).",
+ "nn_tachi": "Os sufixos -tachi (達) e -ra (等) são de longe os sufixos coletivizadores mais comuns.",
+ "nn_taro": "Eles não são, repita-se, sufixos de plural: tarō-tachi não quer dizer \"certo número de pessoas chamadas Taro\", e sim o grupo que inclui Taro. Conforme o contexto, tarō-tachi pode ser traduzido por \"Taro e os amigos\", \"Taro e os irmãos\", \"Taro e a família\", ou qualquer outro agrupamento lógico que tenha Taro como representante.",
+ "nn_caso": "Os casos gramaticais em japonês são marcados por partículas postas depois dos substantivos.",
+ "pn_sem": "Embora muitas gramáticas e livros didáticos falem em pronomes (代名詞, daimeishi), o japonês não tem pronomes de verdade.",
+ "pn_mod": "A rigor, pronomes não podem receber adjetivos nem certas outras classes de palavras como modificadores, mas os daimeishi japoneses podem. Por exemplo, ao pé da letra \"ele alto\" (背の高い彼, se no takai kare) é gramatical em japonês.",
+ "pn_aberta": "Além disso, ao contrário dos pronomes de verdade, os daimeishi japoneses não são uma classe fechada; novos daimeishi aparecem com frequência, e os antigos caem em desuso relativamente rápido ou mudam de nível de polidez com o tempo.",
+ "pn_trad": "Um grande número de daimeishi que se referem a pessoas é traduzido por pronomes nos seus usos mais comuns.",
+ "pn_raro": "Como os outros sujeitos, os daimeishi pessoais são pouco usados e têm pouca ênfase em japonês. Em parte porque as frases japonesas nem sempre pedem sujeito explícito, e em parte porque nomes ou títulos são usados muitas vezes onde numa tradução apareceriam pronomes.",
+ "pn_ordem": "Os referentes possíveis dos daimeishi às vezes são limitados pela ordem em que aparecem.",
+ "dm_series": "Os demonstrativos aparecem nas séries ko-, so- e a-. A série ko- (proximal) se refere a coisas mais perto de quem fala do que de quem ouve; a série so- (medial), a coisas mais perto de quem ouve; e a série a- (distal), a coisas distantes de quem fala e de quem ouve. Com do-, os demonstrativos viram a forma interrogativa correspondente.",
+ "dm_antes": "Os demonstrativos limitam os substantivos, e por isso vêm antes deles; assim, kono hon (この本) para \"este / meu livro\" e sono hon (その本) para \"esse / seu livro\".",
+ "dm_anaf": "Quando os demonstrativos se referem a coisas que nem quem fala nem quem ouve está vendo, ou a conceitos (abstratos), eles cumprem um papel aparentado, mas diferente, o anafórico. Os distais anafóricos são usados para informação que quem fala e quem ouve compartilham.",
+ "dm_soko": "(Soko em vez de asoko) daria a entender que B não compartilha esse conhecimento sobre Sapporo, o que não combina com o sentido da frase.",
+ "dm_medial": "Os mediais anafóricos são usados para falar de experiência ou conhecimento que quem fala e quem ouve não compartilham."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -372,13 +394,16 @@ exige(KJN["kyoiku"] + KJN["mais"] == KJN["joyo"], "as contas das listas de kanji
 FR_PT = {
  "g001": ["a cor do gato", ["JG05", "JG06"]], "g002": ["no Japão", ["JG05", "JG07"]], "g003": ["maior que Y", ["JG05"]], "g004": ["gato preto", ["JG05"], "glosa"],
  "g005": ["Há um cachorro comendo um sanduíche.", ["JG05", "JG06"], "go_cao:There's a dog eating a sandwich"], "g006": ["Falando do cachorro, ele está comendo um sanduíche.", ["JG05", "JG06"], "go_cao:Speaking of the dog, it's eating a sandwich"],
- "g007": ["foi ao Japão (a frase não diz quem)", ["JG05", "JG07"]], "g008": ["O sol nasce no céu do leste.", ["JG05", "JG07"]], "g018": ["Este é o senhor Hayashi.", ["JG05"]],
+ "g007": ["foi ao Japão (a frase não diz quem)", ["JG05", "JG07"]], "g008": ["O sol nasce no céu do leste.", ["JG05", "JG07"]], "g018": ["Este é o senhor Hayashi.", ["JG05", "JG08"]],
  "g025": ["Um gato come peixe.", ["JG05", "JG06"]], "g027": ["O professor começa a aula.", ["JG05", "JG06"]], "g028": ["A aula começa.", ["JG05"]], "g031": ["Eu saio de Tóquio.", ["JG05"]],
  "g044": ["(Quanto ao) John, (ele) é estudante.", ["JG05", "JG06"]], "g048": ["John é estudante. (Pode haver outros estudantes entre as pessoas de quem falamos.)", ["JG05", "JG06"]],
  "g049": ["(De todas as pessoas de quem falamos) é John que é o estudante.", ["JG05", "JG06"]], "g050": ["Qual é a profissão de John?", ["JG05", "JG06"]], "g051": ["Qual (deles) é o estudante?", ["JG05", "JG06"]],
  "g052": ["As enguias são para mim (não para essas outras pessoas).", ["JG05", "JG06"]], "g055": ["John está usando um suéter azul.", ["JG05", "JG06"]], "g056": ["Mary estava andando por uma estrada estreita.", ["JG05", "JG06"]],
  "g059": ["Vamos de trem.", ["JG05", "JG07"]], "g060": ["(Eu) encontrei meu professor na esquina.", ["JG05", "JG07"]], "g062": ["A peça termina com a morte do protagonista.", ["JG05", "JG07"]], "g063": ["Vou ganhar em dois segundos.", ["JG05", "JG07"]],
  "g064": ["Vamos a Tóquio.", ["JG05", "JG07"]], "g066": ["O gelo flutua na água.", ["JG05", "JG07"]], "g069": ["Johann é alemão. Brigitte também é alemã.", ["JG05", "JG06"]], "g084": ["Por acaso você é americano?", ["JG05"]],
+ "g009": ["(falando com o senhor Kobayashi) O senhor é bem alto, não é?", ["JG08"]], "g011": ["(Eu) encontrei Honda e devolvi o livro dele. (“Dele” aqui pode ser Honda.)", ["JG08"]],
+ "g012": ["(Eu) encontrei-o e devolvi o livro de Honda. (Aqui, “o” não pode ser Honda.)", ["JG08"]], "g019": ["A: Visitei Sapporo outro dia.", ["JG08"]],
+ "g020": ["B: É, aquele é um ótimo lugar para ir a qualquer momento.", ["JG08"]], "g023": ["Sato: É por isso que eu perguntei… ele não era um antigo vizinho seu?", []], "g024": ["Mas o que é isto, afinal?", ["JG08"]],
  "g045": ["A chuva está caindo, mas…", ["JG06"]], "g046": ["*Alguém está lendo o livro. (frase que a fonte marca com * como não aceitável)", []], "g053": ["John sabe francês.", ["JG06"]],
  "g054": ["John entende japonês. (Mais ao pé da letra: quanto a John, o japonês é compreensível.)", ["JG06"]], "g057": ["(O trem) saiu do longo túnel da fronteira e entrou no país da neve.", []],
  "g070": ["Ele é astro de cinema e também político.", []],
@@ -545,10 +570,70 @@ if len(EL) == 2:
         limpo, mk = _marcas(m, e["ro"], e["jp"]); exige(limpo == e["jp"], "elefante: a marca não refaz a frase"); ELEF.append({"jp": e["jp"], "ro": e["ro"], "en": en, "pt": pt, "tema": "JG06", "grupo": "elefante", "marcas": mk})
 
 
+# ---------------------------------------------------------------- substantivos, pronomes e demonstrativos (JG08)
+NM = D.get("nomes", {})
+SERIES = ["ko", "so", "a", "do"]
+SERIE_PT = {"ko": "perto de quem fala", "so": "perto de quem ouve", "a": "longe dos dois", "do": "pergunta"}
+exige(all(w in D["notas"]["dm_series"]["en"] for w in ("closer to the speaker", "closer to the hearer", "distant to both", "interrogative")), "a nota dm_series não sustenta as quatro séries")
+SUF_PT = {"-re": "coisa", "-no": "antes de substantivo", "-nna": "tipo", "-ko": "lugar", "-chira": "direção, lado", "-u": "modo", "-itsu": "pessoa"}
+DEM_PT = {"this one": "este (aqui)", "that one": "esse (aí)", "that one over there": "aquele (lá)", "which one?": "qual?", "(of) this": "este … (antes do nome)", "(of) that": "esse … (antes do nome)", "(of) that over there": "aquele … (antes do nome)", "(of) what?": "qual …? (antes do nome)",
+ "like this": "assim, deste tipo", "like that": "desse tipo", "like that over there": "daquele tipo", "what sort of?": "de que tipo?", "here": "aqui", "there": "aí", "over there": "lá", "where?": "onde?",
+ "this way": "para cá, deste lado", "that way": "para aí, desse lado", "that way over there": "para lá, daquele lado", "which way?": "para que lado?", "in this manner": "deste modo", "in that manner": "desse modo", "in that (other) manner": "daquele (outro) modo", "how? in what manner?": "como? de que modo?",
+ "this person": "este sujeito", "that person": "esse sujeito", "that (other) person": "aquele (outro) sujeito", "who?": "quem?"}
+ROD_PT = {"irregular formation": "formação irregular", "colloquially contracted to -cchi": "na fala informal, contraído em -cchi", "-ou is represented by -ō": "-ou é escrito -ō"}
+# kana montado pelo site a partir da leitura (a tabela da fonte só traz letras latinas); só vale se, lido de volta pela regra, der a mesma leitura
+_HIRA = {}
+for e in KANA:
+    if e.get("h") and e.get("r") and e["r"] not in _HIRA: _HIRA[e["r"]] = e["h"]
+def de_romaji(r):
+    s = r.replace("ō", "ou"); out = ""; i = 0
+    while i < len(s):
+        if s[i] == "n" and (i + 1 == len(s) or s[i + 1] not in "aiueoy"): out += "ん"; i += 1; continue
+        if i + 1 < len(s) and s[i] == s[i + 1] and s[i] not in "aiueon": out += "っ"; i += 1; continue
+        for n in (3, 2, 1):
+            if s[i:i + n] in _HIRA: out += _HIRA[s[i:i + n]]; i += n; break
+        else: return None
+    return out
+DEMS = []; MED_DEM = {"total": 0, "kana": 0, "sem": []}
+for x in NM.get("dem", []):
+    exige(x["suf"] in SUF_PT, "terminação de demonstrativo sem tradução: " + x["suf"]); li = {"suf": x["suf"], "sufPt": SUF_PT.get(x["suf"], ""), "nota": x["nota"], "itens": []}
+    for s_, it in zip(SERIES, x["itens"]):
+        exige(it["en"] in DEM_PT, "demonstrativo sem tradução: " + it["en"]); exige(it["r"].startswith(s_[0]) or it["r"] == "ā", "demonstrativo fora da série: " + it["r"])
+        kana = None if it["r"] == "ā" else de_romaji(it["r"]); MED_DEM["total"] += 1
+        if kana and romaji(kana) == it["r"]: MED_DEM["kana"] += 1
+        else: kana = None; MED_DEM["sem"].append(it["r"])
+        li["itens"].append({"r": it["r"], "serie": s_, "kana": kana, "en": it["en"], "pt": DEM_PT.get(it["en"], ""), "nota": it["nota"]})
+    DEMS.append(li)
+exige(MED_DEM["sem"] == ["ā"], "demonstrativos sem kana conferido: %s" % MED_DEM["sem"])
+# "naFonte": a fonte escreve essa forma em kana, como palavra inteira de uma frase com transliteração ou numa palavra citada (この本)
+_tok_fonte = set(w.strip("。、？！?!「」（）()＊…") for x in D.get("inter", []) for w in x["jp"]) | set(p["k"] for p in NM.get("pal", []))
+for li in DEMS:
+    for it in li["itens"]: it["naFonte"] = bool(it["kana"]) and (it["kana"] in _tok_fonte or it["kana"] + "本" in _tok_fonte)
+for r_ in NM.get("rodape", []): exige(r_ in ROD_PT, "rodapé de demonstrativo sem tradução: " + r_)
+NIVEL_PR = {"very informal": "muito informal", "plain, informal": "informal", "polite": "polido"}
+PESSOA_PT = {"first": "1ª pessoa", "second": "2ª pessoa", "third": "3ª pessoa"}
+NOTA_PR = {"": "", "male": "homem", "female": "mulher", "gender neutral": "neutro", "pejorative": "pejorativo", "referring to males": "falando de homem", "referring to females": "falando de mulher"}
+PRONS = []
+for q in NM.get("pron", []):
+    exige(q["nivel"] in NIVEL_PR and q["nota"] in NOTA_PR, "pronome com rótulo sem tradução: %s" % q); PRONS.append({"pessoa": q["pessoa"], "pessoaPt": PESSOA_PT[q["pessoa"]], "nivel": q["nivel"], "nivelPt": NIVEL_PR.get(q["nivel"], ""), "nota": q["nota"], "notaPt": NOTA_PR.get(q["nota"], ""), "k": q["k"], "r": q["r"]})
+RESP_PT = {"meal": "refeição, arroz", "money": "dinheiro", "body": "corpo", "word(s)": "palavra(s)"}
+RESP = [{"en": x["en"], "pt": RESP_PT[x["en"]], "simples": x["simples"][0], "resp": x["resp"]} for x in NM.get("resp", []) if x["en"] in RESP_PT]
+exige(len(RESP) == 4, "formas respeitosas incompletas")
+# palavras que as frases de regra escrevem com a leitura: [tradução do site, grupo]; base → coletivo
+COL_PT = [["人", "人々", "pessoa", "muita gente, as pessoas em geral"], ["私", "私たち", "eu", "nós"], ["あなた", "あなたたち", "você", "vocês"], ["僕", "僕ら", "eu (rapaz)", "nós (menos formal, mais masculino)"], ["我", "我々", "eu (pouco usado)", "nós"], ["子供", "子供たち", "criança", "crianças"], ["友達", "友達たち", "amigo", "amigos (pouco comum)"], ["車", "車たち", "carro", "carros (coloquial, não aceito como padrão)"]]
+_pal = {p["k"]: p for p in NM.get("pal", [])}
+COLET = []
+for a, b, pa, pb in COL_PT:
+    exige(a in _pal and b in _pal, "coletivo sem par na fonte: %s %s" % (a, b))
+    if a in _pal and b in _pal: COLET.append({"base": a, "baseR": _pal[a]["r"], "basePt": pa, "col": b, "colR": _pal[b]["r"], "colPt": pb, "tipo": "redup" if b == a + "々" else ("ra" if b.endswith("ら") else "tachi")})
+for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分", "代名詞"): exige(k in _pal, "palavra citada pelo tema fora da fonte: " + k)
+NOMS = {"dem": DEMS, "series": [{"s": s_, "pt": SERIE_PT[s_]} for s_ in SERIES], "rodape": [{"en": r_, "pt": ROD_PT.get(r_, "")} for r_ in NM.get("rodape", [])], "pron": PRONS, "niveis": [{"en": n_, "pt": NIVEL_PR.get(n_, "")} for n_ in NM.get("niveis", [])], "resp": RESP, "colet": COLET, "pal": {k: _pal[k]["r"] for k in ("猫", "その", "この本", "その本", "背の高い彼", "自分", "代名詞") if k in _pal}, "medida": MED_DEM}
+
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

@@ -86,7 +86,7 @@ window.CATALOGO.push(
     ["JG05","A frase japonesa: ordem das palavras, a cópula e o tópico",[],true],
     ["JG06","Partículas I: wa, ga, o, no, mo",[],true],
     ["JG07","Partículas II: ni, e, de, to, kara, made",[],true],
-    ["JG08","Substantivos, pronomes e a série ko, so, a, do",[]],
+    ["JG08","Substantivos, pronomes e a série ko, so, a, do",[],true],
     ["JG09","Verbos: os grupos e a forma polida",[]],
     ["JG10","Passado e negativo",[]],
     ["JG11","Adjetivos em i e em na",[]],
