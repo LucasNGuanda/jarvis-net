@@ -2,6 +2,7 @@
    Tudo "em breve", sem conteúdo. Rota de um tema: #/alemao/<COD>, #/sanscrito/<COD>. Acesso: só o código próprio de cada um ou o ADM
    (ver assets/acesso-config.js). Módulos: DG, DL (alemão); SG, SL (sânscrito). */
 (function () {
+const JA = "'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif";
 const DEVA = "'Noto Sans Devanagari','Nirmala UI','Mangal','FreeSans',sans-serif";
 window.AREAS.push(
   { id:"deu", materia:"alemao", nome:"Gramática", inicio:"alemao", titulo:"Gramática alemã", anim:"letraEszett", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px var(--f-text);fill:currentColor">ß</text><path d="M6 27h20" style="stroke:var(--mDE)" stroke-width="2" stroke-linecap="round"/></svg>` },
@@ -10,6 +11,10 @@ window.AREAS.push(
   { id:"sanalf", materia:"sanscrito", nome:"Alfabeto", inicio:"sanscrito-alfabeto", titulo:"Alfabeto devanágari", pagina:"alfabetoSa", chaves:"alfabeto devanágari devanagari letras letra sânscrito escrita vogais consoantes varnamala pronúncia", anim:"letraSam", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 18px ${DEVA};fill:currentColor">क</text><path d="M6 27h20" style="stroke:var(--mSA)" stroke-width="2" stroke-linecap="round"/></svg>` },
   { id:"san", materia:"sanscrito", nome:"Gramática", inicio:"sanscrito", titulo:"Gramática do sânscrito", anim:"letraSam", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="22" text-anchor="middle" style="font:700 16px ${DEVA};fill:currentColor">सं</text><path d="M6 27h20" style="stroke:var(--mSA)" stroke-width="2" stroke-linecap="round"/></svg>` },
   { id:"sanleit", materia:"sanscrito", nome:"Leitura e tradução", inicio:"sanscrito-leitura", titulo:"Leitura e tradução", anim:"om", icone:`<svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 9C12 6 7 6 4 7v18c3-1 8-1 12 2 4-3 9-3 12-2V7c-3-1-8-1-12 2z" style="stroke:currentColor" stroke-width="1.8"/><path d="M16 9v18" style="stroke:currentColor" stroke-width="1.4"/><path d="M7 12h5M7 16h6M20 12h5M19 16h6" style="stroke:var(--mSA)" stroke-width="1.6" stroke-linecap="round"/></svg>` },
+  /* Japonês (α 8.1): aba-ferramenta Kana (window.PAGINAS.kanaJa, assets/kana-ja.js), Gramática e Leitura. Rotas: #/japones-kana, #/japones, #/japones-leitura. */
+  { id:"japkana", materia:"japones", nome:"Kana", inicio:"japones-kana", titulo:"Hiragana e katakana", pagina:"kanaJa", chaves:"kana hiragana katakana alfabeto japonês letras sílabas silabário escrita gojuon dakuten", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">あ</text></svg>` },
+  { id:"jap", materia:"japones", nome:"Gramática", inicio:"japones", titulo:"Gramática do japonês", anim:"letraA", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">文</text></svg>` },
+  { id:"japleit", materia:"japones", nome:"Leitura e tradução", inicio:"japones-leitura", titulo:"Leitura e tradução", anim:"letraHon", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">本</text></svg>` },
 );
 window.CATALOGO.push(
   { id:"DG", area:"deu", letra:"DG", cor:"--mDE", nome:"Gramática alemã", desc:"Do alfabeto aos casos, à declinação dos adjetivos, à posição do verbo e ao discurso indireto.", temas:[
@@ -70,6 +75,39 @@ window.CATALOGO.push(
     ["SL05","Vocabulário filosófico",[],true],
     ["SL06","Como usar um dicionário sânscrito",[],true],
     ["SL07","Comparar traduções diferentes do mesmo verso",[],true],
+  ] },
+  /* Japonês: lista proposta na α 8.1 (o autor pode trocar). Tema sem "true" no fim = "em breve". */
+  { id:"JG", area:"jap", letra:"JG", cor:"--mJA", nome:"Gramática japonesa", desc:"Das três escritas às partículas, aos verbos, aos adjetivos e aos níveis de polidez.", temas:[
+    ["JG01","Hiragana: as 46 letras e os sons",[]],
+    ["JG02","Sons marcados, sons combinados, consoante dobrada e vogal longa",[]],
+    ["JG03","Katakana e as palavras estrangeiras",[]],
+    ["JG04","Kanji: o que são, leituras on e kun, okurigana e furigana",[]],
+    ["JG05","A frase japonesa: ordem das palavras, a cópula e o tópico",[]],
+    ["JG06","Partículas I: wa, ga, o, no, mo",[]],
+    ["JG07","Partículas II: ni, e, de, to, kara, made",[]],
+    ["JG08","Substantivos, pronomes e a série ko, so, a, do",[]],
+    ["JG09","Verbos: os grupos e a forma polida",[]],
+    ["JG10","Passado e negativo",[]],
+    ["JG11","Adjetivos em i e em na",[]],
+    ["JG12","A forma te",[]],
+    ["JG13","Forma de dicionário e fala informal",[]],
+    ["JG14","Numerais e contadores",[]],
+    ["JG15","Horas, datas e tempo",[]],
+    ["JG16","Existir e estar: aru e iru",[]],
+    ["JG17","Querer, poder e dever",[]],
+    ["JG18","Perguntas e palavras interrogativas",[]],
+    ["JG19","Juntar orações: conectores e orações que explicam um substantivo",[]],
+    ["JG20","Keigo: os níveis de polidez",[]],
+  ] },
+  { id:"JL", area:"japleit", letra:"JL", cor:"--mK3", nome:"Leitura", desc:"Frases e textos curtos, os kanji do primeiro ano e o vocabulário de exatas.", temas:[
+    ["JL01","Frases só em kana",[]],
+    ["JL02","Os kanji do primeiro ano em palavras",[]],
+    ["JL03","Textos curtos com furigana",[]],
+    ["JL04","Vocabulário de matemática em japonês",[]],
+    ["JL05","Vocabulário de física em japonês",[]],
+    ["JL06","Palavras emprestadas em katakana",[]],
+    ["JL07","Frases para o dia a dia de um intercâmbio",[]],
+    ["JL08","Como usar um dicionário de kanji",[]],
   ] },
 );
 })();

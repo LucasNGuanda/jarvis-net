@@ -9,6 +9,7 @@ window.MATERIAS = [
   { id: "russo", nome: "Russo", desc: "25 temas de gramática e leitura.", rota: "#/russo", cor: "--mR", icone: "cirilico", pronta: true, prefixo: "rus", idioma: true, letra: "Я" },
   { id: "alemao", nome: "Alemão", desc: "29 temas de gramática e leitura.", rota: "#/alemao", cor: "--mDE", icone: "portao", pronta: true, prefixo: "ale", idioma: true, letra: "DE" },
   { id: "sanscrito", nome: "Sânscrito", desc: "22 temas de gramática e leitura, e o alfabeto.", rota: "#/sanscrito", cor: "--mSA", icone: "om", pronta: true, prefixo: "san", idioma: true, letra: "सं" },
+  { id: "japones", nome: "Japonês", desc: "Kana, kanji, gramática e leitura.", rota: "#/japones", cor: "--mJA", icone: "torii", pronta: true, prefixo: "jap", idioma: true, letra: "あ" },
 ];
 /* cartão único das línguas na tela inicial (α 8.0): passar o mouse ou clicar abre o menu lateral com os idiomas (os de idioma: true, acima) */
 window.LINGUAS = { nome: "Línguas", icone: "livro", cor: "--acc" };

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Monta tools/japones/dadosJA.json a partir do texto bruto (wikitexto) de artigos da Wikipedia em inglês.
+Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt baixados>
+Cada valor guardado vem com o TRECHO literal da fonte de onde saiu. Nada aqui é escrito de memória.
+Baixar: https://en.wikipedia.org/w/index.php?title=<Artigo>&action=raw (um pedido a cada ~10 s)."""
+import json, os, re, sys
+
+PASTA = sys.argv[1]
+AQUI = os.path.dirname(os.path.abspath(__file__))
+URL = "https://en.wikipedia.org/wiki/"
+LIC = "CC BY-SA 4.0"
+
+def le(nome):
+    with open(os.path.join(PASTA, nome + ".txt"), encoding="utf-8") as f:
+        return f.read()
+
+def secao(txt, ini, fim):
+    a = txt.index(ini); b = txt.index(fim, a + len(ini))
+    return txt[a:b]
+
+erros = []
+sai = {"fontes": [], "kana": {}, "notas": {}}
+
+# ---------------------------------------------------------------- 1. tabela de romanização (hiragana, katakana, Hepburn)
+hep = le("Hepburn_romanization")
+sai["fontes"].append({"nome": "Wikipedia (en), Hepburn romanization", "url": URL + "Hepburn_romanization", "lic": LIC})
+tab = secao(hep, "== Romanization charts ==", "=== Extended katakana ===")
+assert "Each entry contains [[hiragana]], [[katakana]], and Hepburn romanization, in that order." in tab
+CEL = re.compile(r"(?:\{\{(red|blue)\|)?(\S+?) (\S+?) \{\{transliteration\|ja\|hepburn\|([^}|]+)\}\}")
+linhas = []
+bloco = 0  # 0 = sem marca; 1 = com dakuten / handakuten (depois da linha vazia do meio da tabela)
+viu = False
+for pedaco in tab.split("\n|-")[1:]:
+    ls = [x for x in pedaco.split("\n")[1:] if x.strip()]
+    if not ls:
+        continue
+    if ls[0].strip() == '|colspan="8"|':
+        if viu and linhas:
+            bloco = 1 if any(x["mono"] for x in linhas) and len(linhas) > 5 else bloco
+        continue
+    if not CEL.search(pedaco):
+        continue
+    viu = True
+    prim = ls[0]
+    cels = prim.lstrip("|").split("||")
+    mono = []
+    col = 0
+    for c in cels:
+        m = CEL.search(c)
+        span = re.search(r'colspan="(\d+)"', c)
+        if m:
+            mono.append({"col": col, "h": m.group(2), "k": m.group(3), "r": m.group(4), "marca": {"red": "antiga", "blue": "rara"}.get(m.group(1)), "trecho": c.strip()})
+            col += 1
+        else:
+            col += int(span.group(1)) if span else 1
+    comb = []
+    for x in ls[1:]:
+        m = CEL.search(x.split("|")[-1] if "transliteration" in x.split("|")[-1] else x[x.rfind("|", 0, x.find("{{transliteration")) + 1:])
+        if m:
+            comb.append({"col": len(comb), "h": m.group(2), "k": m.group(3), "r": m.group(4), "trecho": x.strip()})
+    linhas.append({"bloco": bloco, "mono": mono, "comb": comb})
+sai["kana"]["linhas"] = linhas
+sai["kana"]["legenda"] = [x.strip() for x in tab.split("\n") if x.startswith("* ")]
+sai["kana"]["legenda"] = [re.sub(r"<ref.*?(</ref>|/>)", "", x) for x in sai["kana"]["legenda"]]
+
+# ---------------------------------------------------------------- 2. tabela do hiragana com a pronúncia (IPA)
+hi = le("Hiragana")
+sai["fontes"].append({"nome": "Wikipedia (en), Hiragana", "url": URL + "Hiragana", "lic": LIC})
+th = secao(hi, "==Table of hiragana==", "=== Spelling–phonology correspondence ===")
+IPA = re.compile(r"\{\{big\|(?:\[\[)?([^\]}|<]+?)(?:\]\])?(?:<ref[^>]*/>)?\}\}<br ?/?>\s*([^{<]*?)\s*(?:\{\{efn\|.*?\.\}\})?\s*(?:<br ?/>)?\s*\{\{IPA\|ja\|([^|}]*)\|")
+ipa = {}
+for m in IPA.finditer(th):
+    k = m.group(1).strip()
+    if k in ipa:
+        erros.append("IPA repetido: " + k)
+    ipa[k] = {"rom": m.group(2).replace("'", "").strip(), "ipa": m.group(3).strip(), "trecho": m.group(0)}
+sai["kana"]["ipa"] = ipa
+
+# ---------------------------------------------------------------- 3. frases de regra (notas), guardadas ao pé da letra
+def limpa(s):
+    s = re.sub(r"<ref[^>]*?/>", "", s); s = re.sub(r"<ref.*?</ref>", "", s, flags=re.S)
+    s = re.sub(r"\{\{(?:lang|nihongo2)\|(?:ja\|)?(?:\{\{nowrap\|)?([^{}|]+)\}*", r"\1", s)
+    s = re.sub(r"\{\{IPA\|ja\|([^|}]*)\|?\}\}", r"[\1]", s); s = re.sub(r"\{\{IPA\|([^|}]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{(?:translit|[Tt]ransliteration)\|ja\|(?:hepburn\|)?([^|}]*)(?:\|[^}]*)?\}\}", r"\1", s)
+    s = re.sub(r"\{\{nowrap\|([^{}]*)\}\}", r"\1", s); s = s.replace("{{nowrap|", "")
+    s = re.sub(r"\{\{(?:red|blue)\|([^{}]*)\}\}", r"\1", s); s = re.sub(r"^\* ", "", s)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = s.replace("&nbsp;", " ").replace("'''", "").replace("''", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+def nota(chave, pagina, txt, comeco, fim=None):
+    """guarda a frase da fonte que começa em `comeco` (até o ponto final seguinte, ou até `fim`)"""
+    a = txt.find(comeco)
+    if a < 0:
+        erros.append("nota sem trecho: " + chave); return
+    b = txt.index(fim, a) + len(fim) if fim else txt.index(". ", a) + 1
+    bruto = txt[a:b]
+    sai["notas"][chave] = {"en": limpa(bruto), "pagina": pagina, "trecho": bruto[:400]}
+
+nota("mora", "Hiragana", hi, "With few exceptions, each [[mora (linguistics)|mora]]", "in each system.")
+nota("dakuten", "Hiragana", hi, "By adding a ''[[dakuten]]'' marker", "(also [[U (kana)|''u'']]→''v(u)'').")
+nota("handakuten", "Hiragana", hi, "Hiragana beginning with an ''h'' (or ''f'') sound can also add", "to a ''p''.")
+nota("yoon", "Hiragana", hi, "A small version of the hiragana for ''ya'', ''yu'', or ''yo''", "to hiragana ending in ''i''.")
+nota("yoon2", "Hiragana", hi, "This changes the ''i'' vowel sound to a glide", "to ''a'', ''u'' or ''o''.")
+nota("sokuon", "Hiragana", hi, "A small ''tsu'' {{lang|ja|っ}}, called a ''[[sokuon]]''", "(doubled).")
+nota("sokuon_n", "Hiragana", hi, "However, it cannot be used to double an ''n''", "\"all\").")
+nota("ha", "Hiragana", hi, "* {{lang|ja|[[は]]}} is pronounced", "{{IPA|ja|ha|}}).")
+nota("he", "Hiragana", hi, "* {{lang|ja|[[へ]]}} is pronounced", "{{IPA|ja|he|}}).")
+nota("wo", "Hiragana", hi, "{{lang|ja|を}} is transliterated as", "[[Nippon-shiki]].")
+nota("grade", "Hiragana", hi, "These are conceived as a 5×10 grid", "\"Fifty Sounds\")")
+ka = le("Katakana")
+sai["fontes"].append({"nome": "Wikipedia (en), Katakana", "url": URL + "Katakana", "lic": LIC})
+nota("kata_parecidas", "Katakana", ka, "Characters {{translit|ja|shi}} {{lang|ja|シ}}", "the slant and stroke shape.")
+nota("hep_wo", "Hepburn romanization", hep, "* ‡ — The characters in {{blue|blue}} are rarely used", "in modern Japanese,")
+nota("hep_antigas", "Hepburn romanization", hep, "* † — The characters in {{red|red}} are historical characters", "in modern Japanese.")
+sai["notas_brutas"] = {"katakana_uso": [limpa(x) for x in secao(ka, "====Usage====", "=== Ainu ===").split("\n") if len(x) > 80][:14],
+                       "hiragana_uso": [limpa(x) for x in secao(hi, "==Writing system==", "==Table of hiragana==").split("\n") if len(x) > 80][:14]}
+
+if erros:
+    print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
+with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
+    json.dump(sai, f, ensure_ascii=False, indent=1)
+n = sum(len(x["mono"]) + len(x["comb"]) for x in linhas)
+print("ok: %d linhas da tabela, %d entradas de kana, %d com pronúncia, %d notas" % (len(linhas), n, len(ipa), len(sai["notas"])))

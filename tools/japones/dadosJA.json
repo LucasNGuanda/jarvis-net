@@ -1,0 +1,1634 @@
+{
+ "fontes": [
+  {
+   "nome": "Wikipedia (en), Hepburn romanization",
+   "url": "https://en.wikipedia.org/wiki/Hepburn_romanization",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Hiragana",
+   "url": "https://en.wikipedia.org/wiki/Hiragana",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Katakana",
+   "url": "https://en.wikipedia.org/wiki/Katakana",
+   "lic": "CC BY-SA 4.0"
+  }
+ ],
+ "kana": {
+  "linhas": [
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "あ",
+      "k": "ア",
+      "r": "a",
+      "marca": null,
+      "trecho": "あ ア {{transliteration|ja|hepburn|a}}"
+     },
+     {
+      "col": 1,
+      "h": "い",
+      "k": "イ",
+      "r": "i",
+      "marca": null,
+      "trecho": "い イ {{transliteration|ja|hepburn|i}}"
+     },
+     {
+      "col": 2,
+      "h": "う",
+      "k": "ウ",
+      "r": "u",
+      "marca": null,
+      "trecho": "う ウ {{transliteration|ja|hepburn|u}}"
+     },
+     {
+      "col": 3,
+      "h": "え",
+      "k": "エ",
+      "r": "e",
+      "marca": null,
+      "trecho": "え エ {{transliteration|ja|hepburn|e}}"
+     },
+     {
+      "col": 4,
+      "h": "お",
+      "k": "オ",
+      "r": "o",
+      "marca": null,
+      "trecho": "お オ {{transliteration|ja|hepburn|o}}"
+     }
+    ],
+    "comb": []
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "か",
+      "k": "カ",
+      "r": "ka",
+      "marca": null,
+      "trecho": "か カ {{transliteration|ja|hepburn|ka}}"
+     },
+     {
+      "col": 1,
+      "h": "き",
+      "k": "キ",
+      "r": "ki",
+      "marca": null,
+      "trecho": "き キ {{transliteration|ja|hepburn|ki}}"
+     },
+     {
+      "col": 2,
+      "h": "く",
+      "k": "ク",
+      "r": "ku",
+      "marca": null,
+      "trecho": "く ク {{transliteration|ja|hepburn|ku}}"
+     },
+     {
+      "col": 3,
+      "h": "け",
+      "k": "ケ",
+      "r": "ke",
+      "marca": null,
+      "trecho": "け ケ {{transliteration|ja|hepburn|ke}}"
+     },
+     {
+      "col": 4,
+      "h": "こ",
+      "k": "コ",
+      "r": "ko",
+      "marca": null,
+      "trecho": "こ コ {{transliteration|ja|hepburn|ko}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "きゃ",
+      "k": "キャ",
+      "r": "kya",
+      "trecho": "| style=\"background:#f3f5de;\"|きゃ キャ {{transliteration|ja|hepburn|kya}}"
+     },
+     {
+      "col": 1,
+      "h": "きゅ",
+      "k": "キュ",
+      "r": "kyu",
+      "trecho": "| style=\"background:#f3f5de;\"|きゅ キュ {{transliteration|ja|hepburn|kyu}}"
+     },
+     {
+      "col": 2,
+      "h": "きょ",
+      "k": "キョ",
+      "r": "kyo",
+      "trecho": "| style=\"background:#f3f5de;\"|きょ キョ {{transliteration|ja|hepburn|kyo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "さ",
+      "k": "サ",
+      "r": "sa",
+      "marca": null,
+      "trecho": "さ サ {{transliteration|ja|hepburn|sa}}"
+     },
+     {
+      "col": 1,
+      "h": "し",
+      "k": "シ",
+      "r": "shi",
+      "marca": null,
+      "trecho": "し シ {{transliteration|ja|hepburn|shi}}"
+     },
+     {
+      "col": 2,
+      "h": "す",
+      "k": "ス",
+      "r": "su",
+      "marca": null,
+      "trecho": "す ス {{transliteration|ja|hepburn|su}}"
+     },
+     {
+      "col": 3,
+      "h": "せ",
+      "k": "セ",
+      "r": "se",
+      "marca": null,
+      "trecho": "せ セ {{transliteration|ja|hepburn|se}}"
+     },
+     {
+      "col": 4,
+      "h": "そ",
+      "k": "ソ",
+      "r": "so",
+      "marca": null,
+      "trecho": "そ ソ {{transliteration|ja|hepburn|so}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "しゃ",
+      "k": "シャ",
+      "r": "sha",
+      "trecho": "| style=\"background:#f3f5de;\"|しゃ シャ {{transliteration|ja|hepburn|sha}}"
+     },
+     {
+      "col": 1,
+      "h": "しゅ",
+      "k": "シュ",
+      "r": "shu",
+      "trecho": "| style=\"background:#f3f5de;\"|しゅ シュ {{transliteration|ja|hepburn|shu}}"
+     },
+     {
+      "col": 2,
+      "h": "しょ",
+      "k": "ショ",
+      "r": "sho",
+      "trecho": "| style=\"background:#f3f5de;\"|しょ ショ {{transliteration|ja|hepburn|sho}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "た",
+      "k": "タ",
+      "r": "ta",
+      "marca": null,
+      "trecho": "た タ {{transliteration|ja|hepburn|ta}}"
+     },
+     {
+      "col": 1,
+      "h": "ち",
+      "k": "チ",
+      "r": "chi",
+      "marca": null,
+      "trecho": "ち チ {{transliteration|ja|hepburn|chi}}"
+     },
+     {
+      "col": 2,
+      "h": "つ",
+      "k": "ツ",
+      "r": "tsu",
+      "marca": null,
+      "trecho": "つ ツ {{transliteration|ja|hepburn|tsu}}"
+     },
+     {
+      "col": 3,
+      "h": "て",
+      "k": "テ",
+      "r": "te",
+      "marca": null,
+      "trecho": "て テ {{transliteration|ja|hepburn|te}}"
+     },
+     {
+      "col": 4,
+      "h": "と",
+      "k": "ト",
+      "r": "to",
+      "marca": null,
+      "trecho": "と ト {{transliteration|ja|hepburn|to}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "ちゃ",
+      "k": "チャ",
+      "r": "cha",
+      "trecho": "| style=\"background:#f3f5de;\"|ちゃ チャ {{transliteration|ja|hepburn|cha}}"
+     },
+     {
+      "col": 1,
+      "h": "ちゅ",
+      "k": "チュ",
+      "r": "chu",
+      "trecho": "| style=\"background:#f3f5de;\"|ちゅ チュ {{transliteration|ja|hepburn|chu}}"
+     },
+     {
+      "col": 2,
+      "h": "ちょ",
+      "k": "チョ",
+      "r": "cho",
+      "trecho": "| style=\"background:#f3f5de;\"|ちょ チョ {{transliteration|ja|hepburn|cho}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "な",
+      "k": "ナ",
+      "r": "na",
+      "marca": null,
+      "trecho": "な ナ {{transliteration|ja|hepburn|na}}"
+     },
+     {
+      "col": 1,
+      "h": "に",
+      "k": "ニ",
+      "r": "ni",
+      "marca": null,
+      "trecho": "に ニ {{transliteration|ja|hepburn|ni}}"
+     },
+     {
+      "col": 2,
+      "h": "ぬ",
+      "k": "ヌ",
+      "r": "nu",
+      "marca": null,
+      "trecho": "ぬ ヌ {{transliteration|ja|hepburn|nu}}"
+     },
+     {
+      "col": 3,
+      "h": "ね",
+      "k": "ネ",
+      "r": "ne",
+      "marca": null,
+      "trecho": "ね ネ {{transliteration|ja|hepburn|ne}}"
+     },
+     {
+      "col": 4,
+      "h": "の",
+      "k": "ノ",
+      "r": "no",
+      "marca": null,
+      "trecho": "の ノ {{transliteration|ja|hepburn|no}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "にゃ",
+      "k": "ニャ",
+      "r": "nya",
+      "trecho": "| style=\"background:#f3f5de;\"|にゃ ニャ {{transliteration|ja|hepburn|nya}}"
+     },
+     {
+      "col": 1,
+      "h": "にゅ",
+      "k": "ニュ",
+      "r": "nyu",
+      "trecho": "| style=\"background:#f3f5de;\"|にゅ ニュ {{transliteration|ja|hepburn|nyu}}"
+     },
+     {
+      "col": 2,
+      "h": "にょ",
+      "k": "ニョ",
+      "r": "nyo",
+      "trecho": "| style=\"background:#f3f5de;\"|にょ ニョ {{transliteration|ja|hepburn|nyo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "は",
+      "k": "ハ",
+      "r": "ha",
+      "marca": null,
+      "trecho": "は ハ {{transliteration|ja|hepburn|ha}}"
+     },
+     {
+      "col": 1,
+      "h": "ひ",
+      "k": "ヒ",
+      "r": "hi",
+      "marca": null,
+      "trecho": "ひ ヒ {{transliteration|ja|hepburn|hi}}"
+     },
+     {
+      "col": 2,
+      "h": "ふ",
+      "k": "フ",
+      "r": "fu",
+      "marca": null,
+      "trecho": "ふ フ {{transliteration|ja|hepburn|fu}}"
+     },
+     {
+      "col": 3,
+      "h": "へ",
+      "k": "ヘ",
+      "r": "he",
+      "marca": null,
+      "trecho": "へ ヘ {{transliteration|ja|hepburn|he}}"
+     },
+     {
+      "col": 4,
+      "h": "ほ",
+      "k": "ホ",
+      "r": "ho",
+      "marca": null,
+      "trecho": "ほ ホ {{transliteration|ja|hepburn|ho}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "ひゃ",
+      "k": "ヒャ",
+      "r": "hya",
+      "trecho": "| style=\"background:#f3f5de;\"|ひゃ ヒャ {{transliteration|ja|hepburn|hya}}"
+     },
+     {
+      "col": 1,
+      "h": "ひゅ",
+      "k": "ヒュ",
+      "r": "hyu",
+      "trecho": "| style=\"background:#f3f5de;\"|ひゅ ヒュ {{transliteration|ja|hepburn|hyu}}"
+     },
+     {
+      "col": 2,
+      "h": "ひょ",
+      "k": "ヒョ",
+      "r": "hyo",
+      "trecho": "| style=\"background:#f3f5de;\"|ひょ ヒョ {{transliteration|ja|hepburn|hyo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "ま",
+      "k": "マ",
+      "r": "ma",
+      "marca": null,
+      "trecho": "ま マ {{transliteration|ja|hepburn|ma}}"
+     },
+     {
+      "col": 1,
+      "h": "み",
+      "k": "ミ",
+      "r": "mi",
+      "marca": null,
+      "trecho": "み ミ {{transliteration|ja|hepburn|mi}}"
+     },
+     {
+      "col": 2,
+      "h": "む",
+      "k": "ム",
+      "r": "mu",
+      "marca": null,
+      "trecho": "む ム {{transliteration|ja|hepburn|mu}}"
+     },
+     {
+      "col": 3,
+      "h": "め",
+      "k": "メ",
+      "r": "me",
+      "marca": null,
+      "trecho": "め メ {{transliteration|ja|hepburn|me}}"
+     },
+     {
+      "col": 4,
+      "h": "も",
+      "k": "モ",
+      "r": "mo",
+      "marca": null,
+      "trecho": "も モ {{transliteration|ja|hepburn|mo}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "みゃ",
+      "k": "ミャ",
+      "r": "mya",
+      "trecho": "| style=\"background:#f3f5de;\"|みゃ ミャ {{transliteration|ja|hepburn|mya}}"
+     },
+     {
+      "col": 1,
+      "h": "みゅ",
+      "k": "ミュ",
+      "r": "myu",
+      "trecho": "| style=\"background:#f3f5de;\"|みゅ ミュ {{transliteration|ja|hepburn|myu}}"
+     },
+     {
+      "col": 2,
+      "h": "みょ",
+      "k": "ミョ",
+      "r": "myo",
+      "trecho": "| style=\"background:#f3f5de;\"|みょ ミョ {{transliteration|ja|hepburn|myo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "や",
+      "k": "ヤ",
+      "r": "ya",
+      "marca": null,
+      "trecho": "や ヤ {{transliteration|ja|hepburn|ya}}"
+     },
+     {
+      "col": 2,
+      "h": "ゆ",
+      "k": "ユ",
+      "r": "yu",
+      "marca": null,
+      "trecho": "ゆ ユ {{transliteration|ja|hepburn|yu}}"
+     },
+     {
+      "col": 4,
+      "h": "よ",
+      "k": "ヨ",
+      "r": "yo",
+      "marca": null,
+      "trecho": "よ ヨ {{transliteration|ja|hepburn|yo}}"
+     }
+    ],
+    "comb": []
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "ら",
+      "k": "ラ",
+      "r": "ra",
+      "marca": null,
+      "trecho": "ら ラ {{transliteration|ja|hepburn|ra}}"
+     },
+     {
+      "col": 1,
+      "h": "り",
+      "k": "リ",
+      "r": "ri",
+      "marca": null,
+      "trecho": "り リ {{transliteration|ja|hepburn|ri}}"
+     },
+     {
+      "col": 2,
+      "h": "る",
+      "k": "ル",
+      "r": "ru",
+      "marca": null,
+      "trecho": "る ル {{transliteration|ja|hepburn|ru}}"
+     },
+     {
+      "col": 3,
+      "h": "れ",
+      "k": "レ",
+      "r": "re",
+      "marca": null,
+      "trecho": "れ レ {{transliteration|ja|hepburn|re}}"
+     },
+     {
+      "col": 4,
+      "h": "ろ",
+      "k": "ロ",
+      "r": "ro",
+      "marca": null,
+      "trecho": "ろ ロ {{transliteration|ja|hepburn|ro}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "りゃ",
+      "k": "リャ",
+      "r": "rya",
+      "trecho": "| style=\"background:#f3f5de;\"|りゃ リャ {{transliteration|ja|hepburn|rya}}"
+     },
+     {
+      "col": 1,
+      "h": "りゅ",
+      "k": "リュ",
+      "r": "ryu",
+      "trecho": "| style=\"background:#f3f5de;\"|りゅ リュ {{transliteration|ja|hepburn|ryu}}"
+     },
+     {
+      "col": 2,
+      "h": "りょ",
+      "k": "リョ",
+      "r": "ryo",
+      "trecho": "| style=\"background:#f3f5de;\"|りょ リョ {{transliteration|ja|hepburn|ryo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 0,
+      "h": "わ",
+      "k": "ワ",
+      "r": "wa",
+      "marca": null,
+      "trecho": "わ ワ {{transliteration|ja|hepburn|wa}}"
+     },
+     {
+      "col": 1,
+      "h": "ゐ",
+      "k": "ヰ",
+      "r": "i",
+      "marca": "antiga",
+      "trecho": "{{red|ゐ ヰ {{transliteration|ja|hepburn|i}}}}&nbsp;†"
+     },
+     {
+      "col": 3,
+      "h": "ゑ",
+      "k": "ヱ",
+      "r": "e",
+      "marca": "antiga",
+      "trecho": "{{red|ゑ ヱ {{transliteration|ja|hepburn|e}}}}&nbsp;†"
+     },
+     {
+      "col": 4,
+      "h": "を",
+      "k": "ヲ",
+      "r": "o",
+      "marca": "rara",
+      "trecho": "{{blue|を ヲ {{transliteration|ja|hepburn|o}}}}&nbsp;‡"
+     }
+    ],
+    "comb": []
+   },
+   {
+    "bloco": 0,
+    "mono": [
+     {
+      "col": 4,
+      "h": "ん",
+      "k": "ン",
+      "r": "n",
+      "marca": null,
+      "trecho": "ん ン {{transliteration|ja|hepburn|n}}&nbsp;/{{transliteration|ja|hepburn|n'}}"
+     }
+    ],
+    "comb": []
+   },
+   {
+    "bloco": 1,
+    "mono": [
+     {
+      "col": 0,
+      "h": "が",
+      "k": "ガ",
+      "r": "ga",
+      "marca": null,
+      "trecho": "が ガ {{transliteration|ja|hepburn|ga}}"
+     },
+     {
+      "col": 1,
+      "h": "ぎ",
+      "k": "ギ",
+      "r": "gi",
+      "marca": null,
+      "trecho": "ぎ ギ {{transliteration|ja|hepburn|gi}}"
+     },
+     {
+      "col": 2,
+      "h": "ぐ",
+      "k": "グ",
+      "r": "gu",
+      "marca": null,
+      "trecho": "ぐ グ {{transliteration|ja|hepburn|gu}}"
+     },
+     {
+      "col": 3,
+      "h": "げ",
+      "k": "ゲ",
+      "r": "ge",
+      "marca": null,
+      "trecho": "げ ゲ {{transliteration|ja|hepburn|ge}}"
+     },
+     {
+      "col": 4,
+      "h": "ご",
+      "k": "ゴ",
+      "r": "go",
+      "marca": null,
+      "trecho": "ご ゴ {{transliteration|ja|hepburn|go}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "ぎゃ",
+      "k": "ギャ",
+      "r": "gya",
+      "trecho": "| style=\"background:#f3f5de;\"|ぎゃ ギャ {{transliteration|ja|hepburn|gya}}"
+     },
+     {
+      "col": 1,
+      "h": "ぎゅ",
+      "k": "ギュ",
+      "r": "gyu",
+      "trecho": "| style=\"background:#f3f5de;\"|ぎゅ ギュ {{transliteration|ja|hepburn|gyu}}"
+     },
+     {
+      "col": 2,
+      "h": "ぎょ",
+      "k": "ギョ",
+      "r": "gyo",
+      "trecho": "| style=\"background:#f3f5de;\"|ぎょ ギョ {{transliteration|ja|hepburn|gyo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 1,
+    "mono": [
+     {
+      "col": 0,
+      "h": "ざ",
+      "k": "ザ",
+      "r": "za",
+      "marca": null,
+      "trecho": "ざ ザ {{transliteration|ja|hepburn|za}}"
+     },
+     {
+      "col": 1,
+      "h": "じ",
+      "k": "ジ",
+      "r": "ji",
+      "marca": null,
+      "trecho": "じ ジ {{transliteration|ja|hepburn|ji}}"
+     },
+     {
+      "col": 2,
+      "h": "ず",
+      "k": "ズ",
+      "r": "zu",
+      "marca": null,
+      "trecho": "ず ズ {{transliteration|ja|hepburn|zu}}"
+     },
+     {
+      "col": 3,
+      "h": "ぜ",
+      "k": "ゼ",
+      "r": "ze",
+      "marca": null,
+      "trecho": "ぜ ゼ {{transliteration|ja|hepburn|ze}}"
+     },
+     {
+      "col": 4,
+      "h": "ぞ",
+      "k": "ゾ",
+      "r": "zo",
+      "marca": null,
+      "trecho": "ぞ ゾ {{transliteration|ja|hepburn|zo}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "じゃ",
+      "k": "ジャ",
+      "r": "ja",
+      "trecho": "| style=\"background:#f3f5de;\"|じゃ ジャ {{transliteration|ja|hepburn|ja}}"
+     },
+     {
+      "col": 1,
+      "h": "じゅ",
+      "k": "ジュ",
+      "r": "ju",
+      "trecho": "| style=\"background:#f3f5de;\"|じゅ ジュ {{transliteration|ja|hepburn|ju}}"
+     },
+     {
+      "col": 2,
+      "h": "じょ",
+      "k": "ジョ",
+      "r": "jo",
+      "trecho": "| style=\"background:#f3f5de;\"|じょ ジョ {{transliteration|ja|hepburn|jo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 1,
+    "mono": [
+     {
+      "col": 0,
+      "h": "だ",
+      "k": "ダ",
+      "r": "da",
+      "marca": null,
+      "trecho": "だ ダ {{transliteration|ja|hepburn|da}}"
+     },
+     {
+      "col": 1,
+      "h": "ぢ",
+      "k": "ヂ",
+      "r": "ji",
+      "marca": null,
+      "trecho": "ぢ ヂ {{transliteration|ja|hepburn|ji}}"
+     },
+     {
+      "col": 2,
+      "h": "づ",
+      "k": "ヅ",
+      "r": "zu",
+      "marca": null,
+      "trecho": "づ ヅ {{transliteration|ja|hepburn|zu}}"
+     },
+     {
+      "col": 3,
+      "h": "で",
+      "k": "デ",
+      "r": "de",
+      "marca": null,
+      "trecho": "で デ {{transliteration|ja|hepburn|de}}"
+     },
+     {
+      "col": 4,
+      "h": "ど",
+      "k": "ド",
+      "r": "do",
+      "marca": null,
+      "trecho": "ど ド {{transliteration|ja|hepburn|do}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "ぢゃ",
+      "k": "ヂャ",
+      "r": "ja",
+      "trecho": "| style=\"background:#f3f5de;\"|ぢゃ ヂャ {{transliteration|ja|hepburn|ja}}"
+     },
+     {
+      "col": 1,
+      "h": "ぢゅ",
+      "k": "ヂュ",
+      "r": "ju",
+      "trecho": "| style=\"background:#f3f5de;\"|ぢゅ ヂュ {{transliteration|ja|hepburn|ju}}"
+     },
+     {
+      "col": 2,
+      "h": "ぢょ",
+      "k": "ヂョ",
+      "r": "jo",
+      "trecho": "| style=\"background:#f3f5de;\"|ぢょ ヂョ {{transliteration|ja|hepburn|jo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 1,
+    "mono": [
+     {
+      "col": 0,
+      "h": "ば",
+      "k": "バ",
+      "r": "ba",
+      "marca": null,
+      "trecho": "ば バ {{transliteration|ja|hepburn|ba}}"
+     },
+     {
+      "col": 1,
+      "h": "び",
+      "k": "ビ",
+      "r": "bi",
+      "marca": null,
+      "trecho": "び ビ {{transliteration|ja|hepburn|bi}}"
+     },
+     {
+      "col": 2,
+      "h": "ぶ",
+      "k": "ブ",
+      "r": "bu",
+      "marca": null,
+      "trecho": "ぶ ブ {{transliteration|ja|hepburn|bu}}"
+     },
+     {
+      "col": 3,
+      "h": "べ",
+      "k": "ベ",
+      "r": "be",
+      "marca": null,
+      "trecho": "べ ベ {{transliteration|ja|hepburn|be}}"
+     },
+     {
+      "col": 4,
+      "h": "ぼ",
+      "k": "ボ",
+      "r": "bo",
+      "marca": null,
+      "trecho": "ぼ ボ {{transliteration|ja|hepburn|bo}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "びゃ",
+      "k": "ビャ",
+      "r": "bya",
+      "trecho": "| style=\"background:#f3f5de;\"|びゃ ビャ {{transliteration|ja|hepburn|bya}}"
+     },
+     {
+      "col": 1,
+      "h": "びゅ",
+      "k": "ビュ",
+      "r": "byu",
+      "trecho": "| style=\"background:#f3f5de;\"|びゅ ビュ {{transliteration|ja|hepburn|byu}}"
+     },
+     {
+      "col": 2,
+      "h": "びょ",
+      "k": "ビョ",
+      "r": "byo",
+      "trecho": "| style=\"background:#f3f5de;\"|びょ ビョ {{transliteration|ja|hepburn|byo}}"
+     }
+    ]
+   },
+   {
+    "bloco": 1,
+    "mono": [
+     {
+      "col": 0,
+      "h": "ぱ",
+      "k": "パ",
+      "r": "pa",
+      "marca": null,
+      "trecho": "ぱ パ {{transliteration|ja|hepburn|pa}}"
+     },
+     {
+      "col": 1,
+      "h": "ぴ",
+      "k": "ピ",
+      "r": "pi",
+      "marca": null,
+      "trecho": "ぴ ピ {{transliteration|ja|hepburn|pi}}"
+     },
+     {
+      "col": 2,
+      "h": "ぷ",
+      "k": "プ",
+      "r": "pu",
+      "marca": null,
+      "trecho": "ぷ プ {{transliteration|ja|hepburn|pu}}"
+     },
+     {
+      "col": 3,
+      "h": "ぺ",
+      "k": "ペ",
+      "r": "pe",
+      "marca": null,
+      "trecho": "ぺ ペ {{transliteration|ja|hepburn|pe}}"
+     },
+     {
+      "col": 4,
+      "h": "ぽ",
+      "k": "ポ",
+      "r": "po",
+      "marca": null,
+      "trecho": "ぽ ポ {{transliteration|ja|hepburn|po}}"
+     }
+    ],
+    "comb": [
+     {
+      "col": 0,
+      "h": "ぴゃ",
+      "k": "ピャ",
+      "r": "pya",
+      "trecho": "| style=\"background:#f3f5de;\"|ぴゃ ピャ {{transliteration|ja|hepburn|pya}}"
+     },
+     {
+      "col": 1,
+      "h": "ぴゅ",
+      "k": "ピュ",
+      "r": "pyu",
+      "trecho": "| style=\"background:#f3f5de;\"|ぴゅ ピュ {{transliteration|ja|hepburn|pyu}}"
+     },
+     {
+      "col": 2,
+      "h": "ぴょ",
+      "k": "ピョ",
+      "r": "pyo",
+      "trecho": "| style=\"background:#f3f5de;\"|ぴょ ピョ {{transliteration|ja|hepburn|pyo}}"
+     }
+    ]
+   }
+  ],
+  "legenda": [
+   "* Each entry contains [[hiragana]], [[katakana]], and Hepburn romanization, in that order.",
+   "* † — The characters in {{red|red}} are historical characters and are obsolete in modern Japanese. In modern Hepburn romanization, they are often undefined.",
+   "* ‡ — The characters in {{blue|blue}} are rarely used outside of their status as a particle in modern Japanese, and romanization follows the rules [[#Particles|above]]."
+  ],
+  "ipa": {
+   "あ": {
+    "rom": "a",
+    "ipa": "a",
+    "trecho": "{{big|[[あ]]}}<br /> a {{IPA|ja|a|"
+   },
+   "い": {
+    "rom": "i",
+    "ipa": "i",
+    "trecho": "{{big|[[い]]}}<br /> i {{IPA|ja|i|"
+   },
+   "う": {
+    "rom": "u",
+    "ipa": "ɯ",
+    "trecho": "{{big|[[う]]}}<br /> u {{IPA|ja|ɯ|"
+   },
+   "え": {
+    "rom": "e",
+    "ipa": "e",
+    "trecho": "{{big|[[え]]}}<br /> e {{IPA|ja|e|"
+   },
+   "お": {
+    "rom": "o",
+    "ipa": "o",
+    "trecho": "{{big|[[お]]}}<br /> o {{IPA|ja|o|"
+   },
+   "か": {
+    "rom": "ka",
+    "ipa": "ka",
+    "trecho": "{{big|[[か]]}}<br /> ka {{IPA|ja|ka|"
+   },
+   "き": {
+    "rom": "ki",
+    "ipa": "ki",
+    "trecho": "{{big|[[き]]}}<br /> ki {{IPA|ja|ki|"
+   },
+   "く": {
+    "rom": "ku",
+    "ipa": "kɯ",
+    "trecho": "{{big|[[く]]}}<br /> ku {{IPA|ja|kɯ|"
+   },
+   "け": {
+    "rom": "ke",
+    "ipa": "ke",
+    "trecho": "{{big|[[け]]}}<br /> ke {{IPA|ja|ke|"
+   },
+   "こ": {
+    "rom": "ko",
+    "ipa": "ko",
+    "trecho": "{{big|[[こ]]}}<br /> ko {{IPA|ja|ko|"
+   },
+   "きゃ": {
+    "rom": "kya",
+    "ipa": "kʲa",
+    "trecho": "{{big|[[きゃ]]}}<br /> kya {{IPA|ja|kʲa|"
+   },
+   "きゅ": {
+    "rom": "kyu",
+    "ipa": "kʲɯ",
+    "trecho": "{{big|[[きゅ]]}}<br /> kyu {{IPA|ja|kʲɯ|"
+   },
+   "きょ": {
+    "rom": "kyo",
+    "ipa": "kʲo",
+    "trecho": "{{big|[[きょ]]}}<br /> kyo {{IPA|ja|kʲo|"
+   },
+   "さ": {
+    "rom": "sa",
+    "ipa": "sa",
+    "trecho": "{{big|[[さ]]}}<br /> sa {{IPA|ja|sa|"
+   },
+   "し": {
+    "rom": "shi",
+    "ipa": "ɕi",
+    "trecho": "{{big|[[し]]}}<br /> '''shi''' {{IPA|ja|ɕi|"
+   },
+   "す": {
+    "rom": "su",
+    "ipa": "sɯ",
+    "trecho": "{{big|[[す]]}}<br /> su {{IPA|ja|sɯ|"
+   },
+   "せ": {
+    "rom": "se",
+    "ipa": "se",
+    "trecho": "{{big|[[せ]]}}<br /> se {{IPA|ja|se|"
+   },
+   "そ": {
+    "rom": "so",
+    "ipa": "so",
+    "trecho": "{{big|[[そ]]}}<br /> so {{IPA|ja|so|"
+   },
+   "しゃ": {
+    "rom": "sha",
+    "ipa": "ɕa",
+    "trecho": "{{big|[[しゃ]]}}<br /> '''sha''' {{IPA|ja|ɕa|"
+   },
+   "しゅ": {
+    "rom": "shu",
+    "ipa": "ɕɯ",
+    "trecho": "{{big|[[しゅ]]}}<br /> '''shu''' {{IPA|ja|ɕɯ|"
+   },
+   "しょ": {
+    "rom": "sho",
+    "ipa": "ɕo",
+    "trecho": "{{big|[[しょ]]}}<br /> '''sho''' {{IPA|ja|ɕo|"
+   },
+   "た": {
+    "rom": "ta",
+    "ipa": "ta",
+    "trecho": "{{big|[[た]]}}<br /> ta {{IPA|ja|ta|"
+   },
+   "ち": {
+    "rom": "chi",
+    "ipa": "tɕi",
+    "trecho": "{{big|[[ち]]}}<br /> '''chi''' {{IPA|ja|tɕi|"
+   },
+   "つ": {
+    "rom": "tsu",
+    "ipa": "tsɯ",
+    "trecho": "{{big|[[つ]]}}<br /> '''tsu''' {{IPA|ja|tsɯ|"
+   },
+   "て": {
+    "rom": "te",
+    "ipa": "te",
+    "trecho": "{{big|[[て]]}}<br /> te {{IPA|ja|te|"
+   },
+   "と": {
+    "rom": "to",
+    "ipa": "to",
+    "trecho": "{{big|[[と]]}}<br /> to {{IPA|ja|to|"
+   },
+   "ちゃ": {
+    "rom": "cha",
+    "ipa": "tɕa",
+    "trecho": "{{big|[[ちゃ]]}}<br /> '''cha''' {{IPA|ja|tɕa|"
+   },
+   "ちゅ": {
+    "rom": "chu",
+    "ipa": "tɕɯ",
+    "trecho": "{{big|[[ちゅ]]}}<br /> '''chu''' {{IPA|ja|tɕɯ|"
+   },
+   "ちょ": {
+    "rom": "cho",
+    "ipa": "tɕo",
+    "trecho": "{{big|[[ちょ]]}}<br /> '''cho''' {{IPA|ja|tɕo|"
+   },
+   "な": {
+    "rom": "na",
+    "ipa": "na",
+    "trecho": "{{big|[[な]]}}<br /> na {{IPA|ja|na|"
+   },
+   "に": {
+    "rom": "ni",
+    "ipa": "ɲi",
+    "trecho": "{{big|[[に]]}}<br /> ni {{IPA|ja|ɲi|"
+   },
+   "ぬ": {
+    "rom": "nu",
+    "ipa": "nɯ",
+    "trecho": "{{big|[[ぬ]]}}<br /> nu {{IPA|ja|nɯ|"
+   },
+   "ね": {
+    "rom": "ne",
+    "ipa": "ne",
+    "trecho": "{{big|[[ね]]}}<br /> ne {{IPA|ja|ne|"
+   },
+   "の": {
+    "rom": "no",
+    "ipa": "no",
+    "trecho": "{{big|[[の]]}}<br /> no {{IPA|ja|no|"
+   },
+   "にゃ": {
+    "rom": "nya",
+    "ipa": "ɲa",
+    "trecho": "{{big|[[にゃ]]}}<br /> '''nya''' {{IPA|ja|ɲa|"
+   },
+   "にゅ": {
+    "rom": "nyu",
+    "ipa": "ɲɯ",
+    "trecho": "{{big|[[にゅ]]}}<br /> '''nyu''' {{IPA|ja|ɲɯ|"
+   },
+   "にょ": {
+    "rom": "nyo",
+    "ipa": "ɲo",
+    "trecho": "{{big|[[にょ]]}}<br /> '''nyo''' {{IPA|ja|ɲo|"
+   },
+   "は": {
+    "rom": "ha",
+    "ipa": "ha",
+    "trecho": "{{big|[[は]]}}<br /> ha {{IPA|ja|ha|"
+   },
+   "ひ": {
+    "rom": "hi",
+    "ipa": "çi",
+    "trecho": "{{big|[[ひ]]}}<br /> hi {{IPA|ja|çi|"
+   },
+   "ふ": {
+    "rom": "fu",
+    "ipa": "ɸɯ",
+    "trecho": "{{big|[[ふ]]}}<br /> '''fu''' {{IPA|ja|ɸɯ|"
+   },
+   "へ": {
+    "rom": "he",
+    "ipa": "he",
+    "trecho": "{{big|[[へ]]}}<br /> he {{IPA|ja|he|"
+   },
+   "ほ": {
+    "rom": "ho",
+    "ipa": "ho",
+    "trecho": "{{big|[[ほ]]}}<br /> ho {{IPA|ja|ho|"
+   },
+   "ひゃ": {
+    "rom": "hya",
+    "ipa": "ça",
+    "trecho": "{{big|[[ひゃ]]}}<br /> '''hya''' {{IPA|ja|ça|"
+   },
+   "ひゅ": {
+    "rom": "hyu",
+    "ipa": "çɯ",
+    "trecho": "{{big|[[ひゅ]]}}<br /> '''hyu''' {{IPA|ja|çɯ|"
+   },
+   "ひょ": {
+    "rom": "hyo",
+    "ipa": "ço",
+    "trecho": "{{big|[[ひょ]]}}<br /> '''hyo''' {{IPA|ja|ço|"
+   },
+   "ま": {
+    "rom": "ma",
+    "ipa": "ma",
+    "trecho": "{{big|[[ま]]}}<br /> ma {{IPA|ja|ma|"
+   },
+   "み": {
+    "rom": "mi",
+    "ipa": "mi",
+    "trecho": "{{big|[[み]]}}<br /> mi {{IPA|ja|mi|"
+   },
+   "む": {
+    "rom": "mu",
+    "ipa": "mɯ",
+    "trecho": "{{big|[[む]]}}<br /> mu {{IPA|ja|mɯ|"
+   },
+   "め": {
+    "rom": "me",
+    "ipa": "me",
+    "trecho": "{{big|[[め]]}}<br /> me {{IPA|ja|me|"
+   },
+   "も": {
+    "rom": "mo",
+    "ipa": "mo",
+    "trecho": "{{big|[[も]]}}<br /> mo {{IPA|ja|mo|"
+   },
+   "みゃ": {
+    "rom": "mya",
+    "ipa": "mʲa",
+    "trecho": "{{big|[[みゃ]]}}<br /> mya {{IPA|ja|mʲa|"
+   },
+   "みゅ": {
+    "rom": "myu",
+    "ipa": "mʲɯ",
+    "trecho": "{{big|[[みゅ]]}}<br /> myu {{IPA|ja|mʲɯ|"
+   },
+   "みょ": {
+    "rom": "myo",
+    "ipa": "mʲo",
+    "trecho": "{{big|[[みょ]]}}<br /> myo {{IPA|ja|mʲo|"
+   },
+   "や": {
+    "rom": "ya",
+    "ipa": "ja",
+    "trecho": "{{big|[[や]]}}<br /> ya {{IPA|ja|ja|"
+   },
+   "ゆ": {
+    "rom": "yu",
+    "ipa": "jɯ",
+    "trecho": "{{big|[[ゆ]]}}<br /> yu {{IPA|ja|jɯ|"
+   },
+   "よ": {
+    "rom": "yo",
+    "ipa": "jo",
+    "trecho": "{{big|[[よ]]}}<br /> yo {{IPA|ja|jo|"
+   },
+   "ら": {
+    "rom": "ra",
+    "ipa": "ɾa",
+    "trecho": "{{big|[[ら]]}}<br /> ra {{IPA|ja|ɾa|"
+   },
+   "り": {
+    "rom": "ri",
+    "ipa": "ɾi",
+    "trecho": "{{big|[[り]]}}<br /> ri {{IPA|ja|ɾi|"
+   },
+   "る": {
+    "rom": "ru",
+    "ipa": "ɾɯ",
+    "trecho": "{{big|[[る]]}}<br /> ru {{IPA|ja|ɾɯ|"
+   },
+   "れ": {
+    "rom": "re",
+    "ipa": "ɾe",
+    "trecho": "{{big|[[れ]]}}<br /> re {{IPA|ja|ɾe|"
+   },
+   "ろ": {
+    "rom": "ro",
+    "ipa": "ɾo",
+    "trecho": "{{big|[[ろ]]}}<br /> ro {{IPA|ja|ɾo|"
+   },
+   "りゃ": {
+    "rom": "rya",
+    "ipa": "ɾʲa",
+    "trecho": "{{big|[[りゃ]]}}<br /> rya {{IPA|ja|ɾʲa|"
+   },
+   "りゅ": {
+    "rom": "ryu",
+    "ipa": "ɾʲɯ",
+    "trecho": "{{big|[[りゅ]]}}<br /> ryu {{IPA|ja|ɾʲɯ|"
+   },
+   "りょ": {
+    "rom": "ryo",
+    "ipa": "ɾʲo",
+    "trecho": "{{big|[[りょ]]}}<br /> ryo {{IPA|ja|ɾʲo|"
+   },
+   "わ": {
+    "rom": "wa",
+    "ipa": "wa",
+    "trecho": "{{big|[[わ]]}}<br /> wa {{IPA|ja|wa|"
+   },
+   "ゐ": {
+    "rom": "i",
+    "ipa": "i",
+    "trecho": "{{big|[[ゐ]]<ref name=\"obsolete\" />}}<br /> '''i''' {{IPA|ja|i|"
+   },
+   "𛄟": {
+    "rom": "u",
+    "ipa": "ɯ",
+    "trecho": "{{big|[[𛄟]]<ref name=\"obsolete\" />}}<br /> '''u''' {{IPA|ja|ɯ|"
+   },
+   "ゑ": {
+    "rom": "e",
+    "ipa": "e",
+    "trecho": "{{big|[[ゑ]]<ref name=\"obsolete\" />}}<br /> '''e''' {{IPA|ja|e|"
+   },
+   "を": {
+    "rom": "o",
+    "ipa": "o",
+    "trecho": "{{big|[[を]]}}<br /> '''o'''{{efn|{{lang|ja|を}} is transliterated as ''{{Transliteration|ja|o}}'' in [[Hepburn romanization|Modified Hepburn]] and [[Kunrei]] and as ''{{Transliteration|ja|wo}}'' in Traditional Hepburn and [[Nippon-shiki]].}} {{IPA|ja|o|"
+   },
+   "が": {
+    "rom": "ga",
+    "ipa": "ɡa",
+    "trecho": "{{big|[[が]]}}<br /> ga {{IPA|ja|ɡa|"
+   },
+   "ぎ": {
+    "rom": "gi",
+    "ipa": "ɡi",
+    "trecho": "{{big|[[ぎ]]}}<br /> gi {{IPA|ja|ɡi|"
+   },
+   "ぐ": {
+    "rom": "gu",
+    "ipa": "ɡɯ",
+    "trecho": "{{big|[[ぐ]]}}<br /> gu {{IPA|ja|ɡɯ|"
+   },
+   "げ": {
+    "rom": "ge",
+    "ipa": "ɡe",
+    "trecho": "{{big|[[げ]]}}<br /> ge {{IPA|ja|ɡe|"
+   },
+   "ご": {
+    "rom": "go",
+    "ipa": "ɡo",
+    "trecho": "{{big|[[ご]]}}<br /> go {{IPA|ja|ɡo|"
+   },
+   "ぎゃ": {
+    "rom": "gya",
+    "ipa": "ɡʲa",
+    "trecho": "{{big|[[ぎゃ]]}}<br /> gya {{IPA|ja|ɡʲa|"
+   },
+   "ぎゅ": {
+    "rom": "gyu",
+    "ipa": "ɡʲɯ",
+    "trecho": "{{big|[[ぎゅ]]}}<br /> gyu {{IPA|ja|ɡʲɯ|"
+   },
+   "ぎょ": {
+    "rom": "gyo",
+    "ipa": "ɡʲo",
+    "trecho": "{{big|[[ぎょ]]}}<br /> gyo {{IPA|ja|ɡʲo|"
+   },
+   "ざ": {
+    "rom": "za",
+    "ipa": "(d)za",
+    "trecho": "{{big|[[ざ]]}}<br /> za {{IPA|ja|(d)za|"
+   },
+   "じ": {
+    "rom": "ji",
+    "ipa": "(d)ʑi",
+    "trecho": "{{big|[[じ]]}}<br /> '''ji''' {{IPA|ja|(d)ʑi|"
+   },
+   "ず": {
+    "rom": "zu",
+    "ipa": "(d)zɯ",
+    "trecho": "{{big|[[ず]]}}<br /> zu {{IPA|ja|(d)zɯ|"
+   },
+   "ぜ": {
+    "rom": "ze",
+    "ipa": "(d)ze",
+    "trecho": "{{big|[[ぜ]]}}<br /> ze {{IPA|ja|(d)ze|"
+   },
+   "ぞ": {
+    "rom": "zo",
+    "ipa": "(d)zo",
+    "trecho": "{{big|[[ぞ]]}}<br /> zo {{IPA|ja|(d)zo|"
+   },
+   "じゃ": {
+    "rom": "ja",
+    "ipa": "(d)ʑa",
+    "trecho": "{{big|[[じゃ]]}}<br /> '''ja''' {{IPA|ja|(d)ʑa|"
+   },
+   "じゅ": {
+    "rom": "ju",
+    "ipa": "(d)ʑɯ",
+    "trecho": "{{big|[[じゅ]]}}<br /> '''ju''' {{IPA|ja|(d)ʑɯ|"
+   },
+   "じょ": {
+    "rom": "jo",
+    "ipa": "(d)ʑo",
+    "trecho": "{{big|[[じょ]]}}<br /> '''jo''' {{IPA|ja|(d)ʑo|"
+   },
+   "だ": {
+    "rom": "da",
+    "ipa": "da",
+    "trecho": "{{big|[[だ]]}}<br /> da {{IPA|ja|da|"
+   },
+   "ぢ": {
+    "rom": "ji",
+    "ipa": "(d)ʑi",
+    "trecho": "{{big|[[ぢ]]}}<br /> '''ji''' {{IPA|ja|(d)ʑi|"
+   },
+   "づ": {
+    "rom": "zu",
+    "ipa": "(d)zɯ",
+    "trecho": "{{big|[[づ]]}}<br /> '''zu''' {{IPA|ja|(d)zɯ|"
+   },
+   "で": {
+    "rom": "de",
+    "ipa": "de",
+    "trecho": "{{big|[[で]]}}<br /> de {{IPA|ja|de|"
+   },
+   "ど": {
+    "rom": "do",
+    "ipa": "do",
+    "trecho": "{{big|[[ど]]}}<br /> do {{IPA|ja|do|"
+   },
+   "ぢゃ": {
+    "rom": "ja",
+    "ipa": "(d)ʑa",
+    "trecho": "{{big|[[ぢゃ]]}}<br /> '''ja''' {{IPA|ja|(d)ʑa|"
+   },
+   "ぢゅ": {
+    "rom": "ju",
+    "ipa": "(d)ʑɯ",
+    "trecho": "{{big|[[ぢゅ]]}}<br /> '''ju''' {{IPA|ja|(d)ʑɯ|"
+   },
+   "ぢょ": {
+    "rom": "jo",
+    "ipa": "(d)ʑo",
+    "trecho": "{{big|[[ぢょ]]}}<br /> '''jo''' {{IPA|ja|(d)ʑo|"
+   },
+   "ば": {
+    "rom": "ba",
+    "ipa": "ba",
+    "trecho": "{{big|[[ば]]}}<br /> ba {{IPA|ja|ba|"
+   },
+   "び": {
+    "rom": "bi",
+    "ipa": "bi",
+    "trecho": "{{big|[[び]]}}<br /> bi {{IPA|ja|bi|"
+   },
+   "ぶ": {
+    "rom": "bu",
+    "ipa": "bɯ",
+    "trecho": "{{big|[[ぶ]]}}<br /> bu {{IPA|ja|bɯ|"
+   },
+   "べ": {
+    "rom": "be",
+    "ipa": "be",
+    "trecho": "{{big|[[べ]]}}<br /> be {{IPA|ja|be|"
+   },
+   "ぼ": {
+    "rom": "bo",
+    "ipa": "bo",
+    "trecho": "{{big|[[ぼ]]}}<br /> bo {{IPA|ja|bo|"
+   },
+   "びゃ": {
+    "rom": "bya",
+    "ipa": "bʲa",
+    "trecho": "{{big|[[びゃ]]}}<br /> bya {{IPA|ja|bʲa|"
+   },
+   "びゅ": {
+    "rom": "byu",
+    "ipa": "bʲɯ",
+    "trecho": "{{big|[[びゅ]]}}<br /> byu {{IPA|ja|bʲɯ|"
+   },
+   "びょ": {
+    "rom": "byo",
+    "ipa": "bʲo",
+    "trecho": "{{big|[[びょ]]}}<br /> byo {{IPA|ja|bʲo|"
+   },
+   "ぱ": {
+    "rom": "pa",
+    "ipa": "pa",
+    "trecho": "{{big|[[ぱ]]}}<br /> pa {{IPA|ja|pa|"
+   },
+   "ぴ": {
+    "rom": "pi",
+    "ipa": "pi",
+    "trecho": "{{big|[[ぴ]]}}<br /> pi {{IPA|ja|pi|"
+   },
+   "ぷ": {
+    "rom": "pu",
+    "ipa": "pɯ",
+    "trecho": "{{big|[[ぷ]]}}<br /> pu {{IPA|ja|pɯ|"
+   },
+   "ぺ": {
+    "rom": "pe",
+    "ipa": "pe",
+    "trecho": "{{big|[[ぺ]]}}<br /> pe {{IPA|ja|pe|"
+   },
+   "ぽ": {
+    "rom": "po",
+    "ipa": "po",
+    "trecho": "{{big|[[ぽ]]}}<br /> po {{IPA|ja|po|"
+   },
+   "ぴゃ": {
+    "rom": "pya",
+    "ipa": "pʲa",
+    "trecho": "{{big|[[ぴゃ]]}}<br /> pya {{IPA|ja|pʲa|"
+   },
+   "ぴゅ": {
+    "rom": "pyu",
+    "ipa": "pʲɯ",
+    "trecho": "{{big|[[ぴゅ]]}}<br /> pyu {{IPA|ja|pʲɯ|"
+   },
+   "ぴょ": {
+    "rom": "pyo",
+    "ipa": "pʲo",
+    "trecho": "{{big|[[ぴょ]]}}<br /> pyo {{IPA|ja|pʲo|"
+   },
+   "ん": {
+    "rom": "n",
+    "ipa": "m n ɲ ŋ ɴ ɰ̃",
+    "trecho": "{{big|[[ん]]}}<br /> n <br />{{IPA|ja|m n ɲ ŋ ɴ ɰ̃|"
+   },
+   "ゟ": {
+    "rom": "yori",
+    "ipa": "joɾi",
+    "trecho": "{{big|[[ゟ]]}}<br /> yori {{IPA|ja|joɾi|"
+   }
+  }
+ },
+ "notas": {
+  "mora": {
+   "en": "With few exceptions, each mora in the Japanese language is represented by one character (or one digraph) in each system.",
+   "pagina": "Hiragana",
+   "trecho": "With few exceptions, each [[mora (linguistics)|mora]] in the [[Japanese language]] is represented by one [[Character (symbol)|character]] (or one [[Digraph (orthography)|digraph]]) in each system."
+  },
+  "dakuten": {
+   "en": "By adding a dakuten marker ( ゛), a voiceless consonant is turned into a voiced consonant: k→g, ts/s→z, t→d, h/f→b and ch/sh→j (also u→v(u)).",
+   "pagina": "Hiragana",
+   "trecho": "By adding a ''[[dakuten]]'' marker (&nbsp;゛), a [[Obstruent|voiceless consonant]] is turned into a [[sonorant|voiced consonant]]: ''k''→''g'', ''ts/s''→''z'', ''t''→''d'', ''h/f''→''b'' and ''ch''/''sh''→''j'' (also [[U (kana)|''u'']]→''v(u)'')."
+  },
+  "handakuten": {
+   "en": "Hiragana beginning with an h (or f) sound can also add a handakuten marker ( ゜) changing the h (f) to a p.",
+   "pagina": "Hiragana",
+   "trecho": "Hiragana beginning with an ''h'' (or ''f'') sound can also add a ''[[handakuten]]'' marker (&nbsp;゜) changing the ''h'' (''f'') to a ''p''."
+  },
+  "yoon": {
+   "en": "A small version of the hiragana for ya, yu, or yo (ゃ, ゅ, or ょ respectively) may be added to hiragana ending in i.",
+   "pagina": "Hiragana",
+   "trecho": "A small version of the hiragana for ''ya'', ''yu'', or ''yo'' ({{lang|ja|ゃ}}, {{lang|ja|ゅ}}, or {{lang|ja|ょ}} respectively) may be added to hiragana ending in ''i''."
+  },
+  "yoon2": {
+   "en": "This changes the i vowel sound to a glide (palatalization) to a, u or o.",
+   "pagina": "Hiragana",
+   "trecho": "This changes the ''i'' vowel sound to a glide ([[Palatalization (phonetics)|palatalization]]) to ''a'', ''u'' or ''o''."
+  },
+  "sokuon": {
+   "en": "A small tsu っ, called a sokuon, indicates that the following consonant is geminated (doubled).",
+   "pagina": "Hiragana",
+   "trecho": "A small ''tsu'' {{lang|ja|っ}}, called a ''[[sokuon]]'', indicates that the following consonant is [[geminated]] (doubled)."
+  },
+  "sokuon_n": {
+   "en": "However, it cannot be used to double an n – for this purpose, the singular n (ん) is added in front of the syllable, as in みんな (minna, \"all\").",
+   "pagina": "Hiragana",
+   "trecho": "However, it cannot be used to double an ''n'' – for this purpose, the singular ''n'' ({{lang|ja|ん}}) is added in front of the syllable, as in {{lang|ja|みんな}} (''minna'', \"all\")."
+  },
+  "ha": {
+   "en": "は is pronounced [wa] when used as a particle (otherwise, [ha]).",
+   "pagina": "Hiragana",
+   "trecho": "* {{lang|ja|[[は]]}} is pronounced {{IPA|ja|wa|}} when used as a particle (otherwise, {{IPA|ja|ha|}})."
+  },
+  "he": {
+   "en": "へ is pronounced [e] when used as a particle (otherwise, [he]).",
+   "pagina": "Hiragana",
+   "trecho": "* {{lang|ja|[[へ]]}} is pronounced {{IPA|ja|e|}} when used as a particle (otherwise, {{IPA|ja|he|}})."
+  },
+  "wo": {
+   "en": "を is transliterated as o in Modified Hepburn and Kunrei and as wo in Traditional Hepburn and Nippon-shiki.",
+   "pagina": "Hiragana",
+   "trecho": "{{lang|ja|を}} is transliterated as ''{{Transliteration|ja|o}}'' in [[Hepburn romanization|Modified Hepburn]] and [[Kunrei]] and as ''{{Transliteration|ja|wo}}'' in Traditional Hepburn and [[Nippon-shiki]]."
+  },
+  "grade": {
+   "en": "These are conceived as a 5×10 grid (gojūon, 五十音, \"Fifty Sounds\")",
+   "pagina": "Hiragana",
+   "trecho": "These are conceived as a 5×10 grid (''[[gojūon]]'', {{nowrap|{{lang|ja|五十音}}}}, \"Fifty Sounds\")"
+  },
+  "kata_parecidas": {
+   "en": "Characters shi シ, tsu ツ, so ソ, and n ン look very similar in print except for the slant and stroke shape.",
+   "pagina": "Katakana",
+   "trecho": "Characters {{translit|ja|shi}} {{lang|ja|シ}}, {{translit|ja|tsu}} {{lang|ja|ツ}}, {{translit|ja|so}} {{lang|ja|ソ}}, and {{translit|ja|n}} {{lang|ja|ン}} look very similar in print except for the slant and stroke shape."
+  },
+  "hep_wo": {
+   "en": "‡ — The characters in blue are rarely used outside of their status as a particle in modern Japanese,",
+   "pagina": "Hepburn romanization",
+   "trecho": "* ‡ — The characters in {{blue|blue}} are rarely used outside of their status as a particle in modern Japanese,"
+  },
+  "hep_antigas": {
+   "en": "† — The characters in red are historical characters and are obsolete in modern Japanese.",
+   "pagina": "Hepburn romanization",
+   "trecho": "* † — The characters in {{red|red}} are historical characters and are obsolete in modern Japanese."
+  }
+ },
+ "notas_brutas": {
+  "katakana_uso": [
+   "thumb|Collection of poems by priest [[Myōe, 1248]]",
+   "In modern Japanese, katakana is most often used for transcription of words from foreign languages or loanwords (other than words historically imported from Chinese), called gairaigo. For example, \"ice cream\" is written {{Nihongo krt||アイスクリーム|aisukurīmu}}. Similarly, katakana is usually used for country names, foreign places, and foreign personal names. For example, the United States is usually referred to as {{Nihongo krt||アメリカ|Amerika}}, rather than in its ateji kanji spelling of {{Nihongo krt||亜米利加|Amerika}}.",
+   "Katakana are also used for onomatopoeia, words used to represent sounds – for example, {{Nihongo krt||ピンポン|pinpon}}, the \"ding-dong\" sound of a doorbell.",
+   "Technical and scientific terms, such as the names of animal and plant species and minerals, are also commonly written in katakana. Homo sapiens, as a species, is written {{Nihongo krt||ヒト|hito}}, rather than its kanji 人.",
+   "Katakana are often (but not always) used for transcription of Japanese company names. For example, Suzuki is written スズキ, and Toyota is written トヨタ. As these are common family names, Suzuki being the second most common in Japan,<ref name=\"japan2\">{{cite press release",
+   "| title = 明治安田生命 全国同姓調査 [Meiji Yasuda Life Insurance Company – National same family name investigation]",
+   "| archive-url = https://web.archive.org/web/20120117124916/http://www.meijiyasuda.co.jp/profile/release/2008/pdf/20080924.pdf",
+   "}}</ref> using katakana helps distinguish company names from surnames in writing. Katakana are commonly used on signs, advertisements, and hoardings (i.e., billboards), for example, {{nihongo krt|\"here\"|ココ|koko}}, {{nihongo krt|\"trash\"|ゴミ|gomi}}, or {{nihongo krt|\"glasses\"|メガネ|megane}}. Words the writer wishes to emphasize in a sentence are also sometimes written in katakana, mirroring the usage of italics in European languages.",
+   "Pre–World War II official documents mix katakana and kanji in the same way that hiragana and kanji are mixed in modern Japanese texts, that is, katakana were used for okurigana and particles such as wa or o.",
+   "Katakana was also used for telegrams in Japan before 1988, and for computer systems – before the introduction of multibyte characters – in the 1980s. Most computers of that era used katakana instead of kanji or hiragana for output.",
+   "Although words borrowed from ancient Chinese are usually written in kanji, loanwords from modern Chinese varieties that are borrowed directly use katakana instead.",
+   "! Japanese !!title=\"Hepburn romanization of Japanese kana\"| Hepburn !! Meaning !! Chinese !!title=\"modern Hànyǔ Pīnyīn romanization of Chinese Hanzi\"| Pinyin/Yale !! Source language",
+   "|{{Lang|ja|マージャン}}||mājan||mahjong||{{Lang|zh-hant|麻將}}||májiàng||rowspan=3|Mandarin",
+   "|{{Lang|ja|ウーロン茶}}||ūroncha||Oolong tea||{{Lang|zh-hant|烏龍茶}}||wūlóngchá"
+  ],
+  "hiragana_uso": [
+   "|{{big|わ}}||style=\"background:#DDDDF6\"|{{big|ゐ}}||",
+   "|{{big|っ}}||{{big|ゝ}}|| colspan=\"2\" |{{big|゛}}|| colspan=\"2\" |{{big|゜}}",
+   "|{{Color box|#DDDDF6;|border=darkgray}} en|Only used in some proper names}}",
+   "After the 1900 script reform, which deemed hundreds of characters hentaigana, the hiragana syllabary consists of 48 base characters, of which two (ゐ and ゑ) are only used in some proper names:",
+   "5 singular vowels: あ /a/, い /i/, う /u/, え /e/, お /o/ (respectively pronounced [a], [i], [ɯ], [e] and [o])",
+   "42 consonant–vowel unions: for example き /ki/, て /te/, ほ /ho/, ゆ /yu/, わ /wa/ (respectively pronounced [ki], [te], [ho], [jɯ] and [wa])",
+   "These are conceived as a 5×10 grid (gojūon, 五十音, \"Fifty Sounds\"), as illustrated in the adjacent table, read あ (a), い (i), う (u), え (e), お (o), か (ka), き (ki), く (ku), け (ke), こ (ko) and so forth (but si→shi, ti→chi, tu→tsu, hu→fu, wi→i, we→e, wo→o). Of the 50 theoretically possible combinations, yi, ye, and wu are completely unused. On the w row, ゐ and ゑ, pronounced [i] and [e] respectively, are uncommon in modern Japanese, while を, pronounced [o], is common as a particle but otherwise rare. Strictly speaking, the singular consonant ん (n) is considered to be outside the ja-Latn|gojūon}}.",
+   "These basic characters can be modified in various ways. By adding a dakuten marker ( ゛), a voiceless consonant is turned into a voiced consonant: k→g, ts/s→z, t→d, h/f→b and ch/sh→j (also u→v(u)). For example, か (ka) becomes が (ga). Hiragana beginning with an h (or f) sound can also add a handakuten marker ( ゜) changing the h (f) to a p. For example, は (ha) becomes ぱ (pa).",
+   "A small version of the hiragana for ya, yu, or yo (ゃ, ゅ, or ょ respectively) may be added to hiragana ending in i. This changes the i vowel sound to a glide (palatalization) to a, u or o. For example, き (ki) plus ゃ (small ya) becomes きゃ (kya). The addition of the small y kana is called yōon.",
+   "A small tsu っ, called a sokuon, indicates that the following consonant is geminated (doubled). In Japanese this is an important distinction in pronunciation; for example, compare さか, saka, \"hill\" with さっか, sakka, \"author\". However, it cannot be used to double an n – for this purpose, the singular n (ん) is added in front of the syllable, as in みんな (minna, \"all\"). The sokuon also sometimes appears at the end of utterances, where it denotes a glottal stop, as in いてっ! ([iteʔ], \"Ouch!\").",
+   "は is pronounced [wa] when used as a particle (otherwise, [ha]).",
+   "へ is pronounced [e] when used as a particle (otherwise, [he]).",
+   "Hiragana usually spells long vowels with the addition of a second vowel kana; for example, おかあさん (o-ka-a-sa-n, \"mother\"). The chōonpu (long vowel mark) (ー) used in katakana is rarely used with hiragana, for example in the word らーめん, rāmen, but this usage is considered non-standard in Japanese. However, the Okinawan language uses chōonpu with hiragana. In informal writing, small versions (ぁぃぅぇぉ) of the five vowel kana are sometimes used to represent trailing off sounds (はぁ, haa, ねぇ, nee). Plain (clear) and voiced iteration marks are written in hiragana as ゝ and ゞ, respectively. These marks are rarely used nowadays."
+  ]
+ }
+}
