@@ -79,7 +79,7 @@ window.CATALOGO.push(
   /* Japonês: lista proposta na α 8.1 (o autor pode trocar). Tema sem "true" no fim = "em breve". */
   { id:"JG", area:"jap", letra:"JG", cor:"--mJA", nome:"Gramática japonesa", desc:"Das três escritas às partículas, aos verbos, aos adjetivos e aos níveis de polidez.", temas:[
     ["JG01","Hiragana: as 46 letras e os sons",[]],
-    ["JG02","Sons marcados, sons combinados, consoante dobrada e vogal longa",[]],
+    ["JG02","Sons marcados, sons combinados, consoante dobrada e vogal longa",[],true],
     ["JG03","Katakana e as palavras estrangeiras",[]],
     ["JG04","Kanji: o que são, leituras on e kun, okurigana e furigana",[]],
     ["JG05","A frase japonesa: ordem das palavras, a cópula e o tópico",[]],
