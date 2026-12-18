@@ -492,3 +492,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - Escreve rápido, com erro de digitação e muitas vezes manda captura de tela marcando o que quer. Entender a intenção e não corrigir a escrita dele.
 - Gosta de testar antes: quer o ZIP e a lista do que testar, e aprova ou pede ajuste. Responde "deu certinho junta lá" quando aprova.
 - Quer honestidade sem enfeite: dizer o que ficou diferente do pedido, o que não foi testado e qual número veio do teste.
+
+## α 8.1 (18/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("agora coloca lá no site público"): japonês com as abas Kana e Kanji e os temas JG01 a JG09 (JG10 a JG20 e JL01 a JL08 continuam "em breve"). **O que a "Sessão do japonês" diz estar só na branch já está no `main` e publicado.**
