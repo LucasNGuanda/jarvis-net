@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Monta tools/japones/dadosJA.json a partir do texto bruto (wikitexto) de artigos da Wikipedia em inglês.
-Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt baixados>
+Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt da Wikipedia> [pasta com os verbetes brutos do Wiktionary]
 Cada valor guardado vem com o TRECHO literal da fonte de onde saiu. Nada aqui é escrito de memória.
 Baixar: https://en.wikipedia.org/w/index.php?title=<Artigo>&action=raw (um pedido a cada ~10 s)."""
 import json, os, re, sys
@@ -182,9 +182,65 @@ nota("hep_n", "Hepburn romanization", hep, "It is written " + ASPA * 2 + "n" + A
 nota("hep_sokuon", "Hepburn romanization", hep, "Elongated (or \"[[gemination|geminate]]\") consonant sounds", "tch" + ASPA * 2 + ".")
 nota("hep_wa", "Hepburn romanization", hep, "* When {{nihongo2|は}} is used as a particle, it is written", "{{transliteration|ja|hepburn|wa}}.")
 
+# ---------------------------------------------------------------- 5. kanji do primeiro ano (lista "Kyōiku kanji") e as leituras em kana do Wiktionary
+# Segundo argumento (opcional): pasta com o texto bruto dos verbetes do Wiktionary em inglês, um arquivo <kanji>.txt por verbete
+# (https://en.wiktionary.org/w/index.php?title=<kanji>&action=raw, um pedido a cada 30 s).
+kk = le("Kyōiku_kanji")
+sai["fontes"].append({"nome": "Wikipedia (en), Kyōiku kanji", "url": URL + "Ky%C5%8Diku_kanji", "lic": LIC})
+g1 = secao(kk, "===First grade (80 kanji)===", "===Second grade")
+tracos = {}
+for m in re.finditer(r"\|\s*(\d+)\s*\|\|\s*\d+\s*\|\|\s*\{\{lang\|ja\|([^}]+)\}\}", secao(kk, "==List by number of strokes==", "|}")):
+    for c in m.group(2): tracos[c] = int(m.group(1))
+kanji = []
+for bloco in g1.split("|-")[1:]:
+    b = bloco.strip()
+    m = re.match(r"\|\s*(\d+)\s*\|\|\s*\{\{lang\|ja\|\[\[wikt:(.)#Japanese\|(.)\]\](?:\|italic=no)?\}\}\s*\|\|(.*?)\|\|(.*?)\|\|(.*?)(?:\|\|\s*(\d+)\s*|\n\s*\|\s*(\d+)\s*)(?:\n\|\})?$", b, re.S)
+    if not m: erros.append("linha de kanji que não sei ler: " + b[:80]); continue
+    n, k, k2, sent, on, kun, t1, t2 = m.groups()
+    lst = lambda x: [y.strip() for y in x.split(",") if y.strip()]
+    tr = int(t1 or t2)
+    if k != k2: erros.append("kanji do link diferente do mostrado: " + b[:60])
+    if tracos.get(k) != tr: erros.append("traços de %s: tabela %s, lista por traços %s" % (k, tr, tracos.get(k)))
+    kanji.append({"n": int(n), "k": k, "en": sent.strip(), "on": lst(on), "kun": lst(kun), "tracos": tr, "trecho": re.sub(r"\s+", " ", b)})
+if len(kanji) != 80 or [x["n"] for x in kanji] != list(range(1, 81)): erros.append("esperava os 80 kanji do primeiro ano em ordem, li %d" % len(kanji))
+nota("kj_lista", "Kyōiku kanji", kk, "The {{nihongo|", "sixth grade.")
+sai["kanji1"] = kanji
+
+WT = sys.argv[2] if len(sys.argv) > 2 else None
+wt = {}
+def sec_ja(s):
+    i = s.find("==Japanese==")
+    if i < 0: return None
+    m = re.search(r"\n==[^=\n]+==\n", s[i + 12:])
+    return s[i:i + 12 + m.start()] if m else s[i:]
+if WT:
+    sai["fontes"].append({"nome": "Wiktionary (en), verbetes dos kanji", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
+    for x in kanji:
+        cam = os.path.join(WT, x["k"] + ".txt")
+        if not os.path.exists(cam): continue
+        bruto = open(cam, encoding="utf-8").read()
+        if "<!DOCTYPE html>" in bruto[:200]: continue  # página de erro do servidor: baixar de novo
+        t = sec_ja(bruto)
+        if not t: erros.append("verbete de %s sem seção Japanese" % x["k"]); continue
+        m = re.search(r"\{\{ja-readings(.*?)\n\}\}", t, re.S) or re.search(r"\{\{ja-readings(.*?)\}\}", t, re.S)
+        if not m: erros.append("verbete de %s sem {{ja-readings}}" % x["k"]); continue
+        lei = {}
+        for campo, val in re.findall(r"\|\s*(goon|kanon|toon|kanyoon|soon|on|kun|nanori)\s*=\s*([^|\n}]*)", m.group(1)):
+            itens = []
+            for it in val.split(","):
+                it = it.strip()
+                if not it: continue
+                moderno = it.split("<")[0].strip()
+                itens.append({"bruto": it, "kana": re.sub(r"[-.\s]", "", moderno), "corte": moderno})
+            lei[campo] = itens
+        g = re.search(r"\{\{ja-kanji\|[^}]*grade=(\w+)", t)
+        nomes = sorted(set(re.findall(r"\{\{ja-noun\|([ぁ-ゖー]+)[|}]", t)))
+        wt[x["k"]] = {"leituras": lei, "grade": g.group(1) if g else None, "substantivos": nomes, "trecho": re.sub(r"\s+", " ", m.group(0))[:900]}
+sai["kanji_wt"] = wt
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
     json.dump(sai, f, ensure_ascii=False, indent=1)
 n = sum(len(x["mono"]) + len(x["comb"]) for x in linhas)
-print("ok: %d linhas da tabela, %d entradas de kana, %d com pronúncia, %d notas" % (len(linhas), n, len(ipa), len(sai["notas"])))
+print("ok: %d linhas da tabela, %d entradas de kana, %d com pronúncia, %d notas, %d kanji (%d com verbete do Wiktionary)" % (len(linhas), n, len(ipa), len(sai["notas"]), len(kanji), len(wt)))

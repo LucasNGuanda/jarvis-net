@@ -11,8 +11,9 @@ window.AREAS.push(
   { id:"sanalf", materia:"sanscrito", nome:"Alfabeto", inicio:"sanscrito-alfabeto", titulo:"Alfabeto devanágari", pagina:"alfabetoSa", chaves:"alfabeto devanágari devanagari letras letra sânscrito escrita vogais consoantes varnamala pronúncia", anim:"letraSam", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 18px ${DEVA};fill:currentColor">क</text><path d="M6 27h20" style="stroke:var(--mSA)" stroke-width="2" stroke-linecap="round"/></svg>` },
   { id:"san", materia:"sanscrito", nome:"Gramática", inicio:"sanscrito", titulo:"Gramática do sânscrito", anim:"letraSam", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="22" text-anchor="middle" style="font:700 16px ${DEVA};fill:currentColor">सं</text><path d="M6 27h20" style="stroke:var(--mSA)" stroke-width="2" stroke-linecap="round"/></svg>` },
   { id:"sanleit", materia:"sanscrito", nome:"Leitura e tradução", inicio:"sanscrito-leitura", titulo:"Leitura e tradução", anim:"om", icone:`<svg viewBox="0 0 32 32" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M16 9C12 6 7 6 4 7v18c3-1 8-1 12 2 4-3 9-3 12-2V7c-3-1-8-1-12 2z" style="stroke:currentColor" stroke-width="1.8"/><path d="M16 9v18" style="stroke:currentColor" stroke-width="1.4"/><path d="M7 12h5M7 16h6M20 12h5M19 16h6" style="stroke:var(--mSA)" stroke-width="1.6" stroke-linecap="round"/></svg>` },
-  /* Japonês (α 8.1): aba-ferramenta Kana (window.PAGINAS.kanaJa, assets/kana-ja.js), Gramática e Leitura. Rotas: #/japones-kana, #/japones, #/japones-leitura. */
+  /* Japonês (α 8.1): abas-ferramenta Kana (window.PAGINAS.kanaJa, assets/kana-ja.js) e Kanji (window.PAGINAS.kanjiJa, assets/kanji-ja.js), Gramática e Leitura. Rotas: #/japones-kana, #/japones-kanji, #/japones, #/japones-leitura. */
   { id:"japkana", materia:"japones", nome:"Kana", inicio:"japones-kana", titulo:"Hiragana e katakana", pagina:"kanaJa", chaves:"kana hiragana katakana alfabeto japonês letras sílabas silabário escrita gojuon dakuten", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">あ</text></svg>` },
+  { id:"japkanji", materia:"japones", nome:"Kanji", inicio:"japones-kanji", titulo:"Kanji: os 80 do primeiro ano", pagina:"kanjiJa", chaves:"kanji ideogramas caracteres chineses japonês primeiro ano kyoiku leitura on kun traços", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">字</text></svg>` },
   { id:"jap", materia:"japones", nome:"Gramática", inicio:"japones", titulo:"Gramática do japonês", anim:"letraA", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">文</text></svg>` },
   { id:"japleit", materia:"japones", nome:"Leitura e tradução", inicio:"japones-leitura", titulo:"Leitura e tradução", anim:"letraHon", icone:`<svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="23" text-anchor="middle" style="font:700 19px ${JA};fill:currentColor">本</text></svg>` },
 );
@@ -78,7 +79,7 @@ window.CATALOGO.push(
   ] },
   /* Japonês: lista proposta na α 8.1 (o autor pode trocar). Tema sem "true" no fim = "em breve". */
   { id:"JG", area:"jap", letra:"JG", cor:"--mJA", nome:"Gramática japonesa", desc:"Das três escritas às partículas, aos verbos, aos adjetivos e aos níveis de polidez.", temas:[
-    ["JG01","Hiragana: as 46 letras e os sons",[]],
+    ["JG01","Hiragana: as 46 letras e os sons",[],true],
     ["JG02","Sons marcados, sons combinados, consoante dobrada e vogal longa",[],true],
     ["JG03","Katakana e as palavras estrangeiras",[]],
     ["JG04","Kanji: o que são, leituras on e kun, okurigana e furigana",[]],

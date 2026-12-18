@@ -42,6 +42,7 @@ NOTAS_PT = {
  "hep_n": "Escreve-se n' (com apóstrofo) antes de vogais e de y.",
  "hep_sokuon": "Os sons de consoante alongada (ou \"geminada\") são marcados dobrando a consoante que vem depois de um sokuon, っ; nas consoantes que são dígrafos no Hepburn (sh, ts), só a primeira letra do grupo é dobrada, menos em ch, que é trocado por tch.",
  "hep_wa": "Quando は é usado como partícula, escreve-se wa.",
+ "kj_lista": "Os kyōiku kanji (教育漢字, literalmente \"kanji da educação\") são os kanji que os alunos japoneses do ensino fundamental devem aprender do primeiro ao sexto ano.",
  "hep_antigas": "Os caracteres em vermelho (na tabela da fonte: ゐ, ゑ, ヰ, ヱ) são históricos e estão obsoletos no japonês moderno.",
 }
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
@@ -148,11 +149,51 @@ for g in ("longa_mesmo", "outras", "emprest", "emprest_sep", "n", "sokuon"):
     exige(MED_ROM[g][0] == MED_ROM[g][2], "regra de leitura erra no grupo %s: %s" % (g, MED_ROM[g]))
 exige(MED_ROM["longa_sep"][1] == 6, "sem juntar vogais, as palavras de pedaços separados deveriam sair todas: %s" % MED_ROM["longa_sep"])
 
+# ---------------------------------------------------------------- kanji do primeiro ano
+# Sentido, leituras on e kun (em letras latinas) e número de traços: tabela "First grade" da Wikipedia "Kyōiku kanji" (traços conferidos, no coletor,
+# com a lista por traços da mesma página). A leitura EM KANA vem do verbete do Wiktionary: só entra a que, lida pela regra do site, dá a mesma
+# leitura latina da Wikipedia (as duas fontes de acordo); leitura da Wikipedia sem par no Wiktionary fica só em letras latinas (kana: None).
+# Tradução do sentido: do site, feita do inglês da fonte. Uma entrada por kanji; sobra ou falta impede a gravação.
+KJ_PT = {
+ "一": "um", "二": "dois", "三": "três", "四": "quatro", "五": "cinco", "六": "seis", "七": "sete", "八": "oito", "九": "nove", "十": "dez",
+ "百": "cem", "千": "mil", "上": "topo, em cima", "下": "fundo, embaixo", "左": "esquerda", "右": "direita", "中": "dentro, meio", "大": "grande", "小": "pequeno",
+ "月": "mês, lua", "日": "dia, sol", "年": "ano", "早": "cedo", "木": "árvore", "林": "mata", "山": "montanha", "川": "rio", "土": "solo", "空": "céu, vazio",
+ "田": "arrozal", "天": "paraíso, céu", "生": "vivo, nascimento, cru", "花": "flor", "草": "capim", "虫": "inseto", "犬": "cachorro", "人": "pessoa", "名": "nome",
+ "女": "mulher (feminino)", "男": "homem (masculino)", "子": "criança", "目": "olho", "耳": "orelha", "口": "boca", "手": "mão", "足": "pé, bastar", "見": "ver", "音": "som",
+ "力": "força, poder", "気": "espírito, ar", "円": "iene, círculo", "入": "entrar", "出": "sair", "立": "ficar de pé", "休": "descansar", "先": "anterior", "夕": "anoitecer",
+ "本": "livro", "文": "texto", "字": "caractere", "学": "estudar", "校": "escola", "村": "aldeia", "町": "cidade pequena", "森": "floresta", "正": "correto",
+ "水": "água", "火": "fogo", "玉": "joia, bola", "王": "rei", "石": "pedra", "竹": "bambu", "糸": "fio", "貝": "marisco", "車": "veículo", "金": "ouro, dinheiro",
+ "雨": "chuva", "赤": "vermelho", "青": "azul", "白": "branco" }
+K1 = D.get("kanji1", []); KW = D.get("kanji_wt", {})
+exige(len(K1) == 80, "esperava 80 kanji do primeiro ano")
+exige(set(KJ_PT) == set(x["k"] for x in K1), "KJ_PT e a lista da fonte não têm os mesmos kanji: %s" % sorted(set(KJ_PT) ^ set(x["k"] for x in K1)))
+def par_kana(rom, itens):
+    alvo = rom.replace("-", "").lower()
+    for it in itens:
+        k = it["kana"]
+        if not k or not all(("ぁ" <= c <= "ゖ") or c == "ー" for c in k): continue
+        if romaji(k, True) == alvo or romaji(k, False) == alvo: return it
+    return None
+KANJI = []; MED_KJ = {"on": [0, 0], "kun": [0, 0], "verbetes": len(KW)}
+for x in K1:
+    w = KW.get(x["k"]); L = w["leituras"] if w else {}
+    ons = [i for c in ("goon", "kanon", "toon", "kanyoon", "soon", "on") for i in L.get(c, [])]
+    o = {"k": x["k"], "n": x["n"], "en": x["en"], "pt": KJ_PT.get(x["k"], ""), "tracos": x["tracos"], "on": [], "kun": [], "wt": bool(w)}
+    for r in x["on"]:
+        it = par_kana(r, ons) if w else None; o["on"].append({"r": r, "kana": it["kana"] if it else None})
+        if w: MED_KJ["on"][1] += 1; MED_KJ["on"][0] += 1 if it else 0
+    for r in x["kun"]:
+        it = par_kana(r, L.get("kun", [])) if w else None; o["kun"].append({"r": r, "kana": it["kana"] if it else None, "corte": it["corte"] if it else None})
+        if w: MED_KJ["kun"][1] += 1; MED_KJ["kun"][0] += 1 if it else 0
+    if w and w.get("grade") not in (None, "1"): exige(False, "o verbete de %s dá outra série: %s" % (x["k"], w["grade"]))
+    KANJI.append(o)
+semp = [(o["k"], [l["r"] for l in o["on"] + o["kun"] if not l["kana"]]) for o in KANJI if o["wt"] and any(not l["kana"] for l in o["on"] + o["kun"])]
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX,
-    "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM},
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI,
+    "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)
 exige(len(chaves) == len(set(chaves)), "chave repetida")
@@ -164,3 +205,4 @@ with open(dest, "w", encoding="utf-8") as f:
     f.write("window.SIM = window.SIM || {};\nwindow.SIM.JA = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print("leitura das palavras da fonte (juntando vogais, sem juntar, total):", MED_ROM)
 print("ok: %d entradas (%d base, 25 com marca, 36 combinadas), %d notas; regra dos combinados 36 de 36" % (len(KANA), len(base), len(NOTAS)))
+print("kanji: %d verbetes do Wiktionary; leituras da Wikipedia com par em kana: on %s, kun %s; sem par: %s" % (MED_KJ["verbetes"], MED_KJ["on"], MED_KJ["kun"], semp))

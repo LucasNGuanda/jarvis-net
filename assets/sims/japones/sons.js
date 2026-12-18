@@ -52,7 +52,7 @@
     SIM.jaCombina._ult = { poe, est, n: BS.length }; desenha(); };
 
   const EXPL = { base: "letra simples", marca: "letra com marca", comb: "som combinado: uma mora só", dobra: "っ pequeno: não se lê, dobra a consoante seguinte", dobrada: "vem depois do っ: a consoante dobra", n: "o ん, sozinho numa mora", longa: "ー: alonga a vogal de antes", junta: "vogal que alonga a de antes" };
-  /* nome: "Ler uma palavra, mora por mora" · matéria: Japonês · tema: JG02 */
+  /* nome: "Ler uma palavra, mora por mora" · matéria: Japonês · tema: JG01, JG02 */
   SIM.jaMorasLab = (el, F, o = {}) => { const P = o.lista || Z.ex(); let k = 0, ver = 0, junta = true;
     const q = base(el, `<div class="bts"><button class="bt peq" data-a="ant">← anterior</button><button class="bt peq" data-a="prox">próxima →</button><button class="bt peq" data-a="mais">mostrar a próxima mora</button><button class="bt peq" data-a="tudo">mostrar tudo</button></div><div class="bts escolha" style="margin-top:8px">vogais vizinhas: ${bts("j", ["juntar (som longo)", "deixar separadas"], 0)}</div><div style="margin-top:8px" data-v="ouv"></div>`);
     const est = () => { const p = P[k], l = Z.leitura(p.k, junta), ms = Z.moras(p.k); return { palavra: p.k, moras: ms, n: ms.length, passos: l ? l.passos.map((x) => x.r) : [], tipos: l ? l.passos.map((x) => x.t) : [], leitura: l ? l.r : null, fonte: p.r, bate: !!l && l.r === p.r.toLowerCase(), visto: ver, pt: p.pt, junta, k, total: P.length, grupo: p.g }; };
@@ -79,15 +79,15 @@
     el.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => poe({ grupo: +b.dataset.g })));
     SIM.jaRegraLeitura._ult = { poe, est }; desenha(); };
 
-  /* nome: "Qual é a leitura?" · matéria: Japonês · tema: JG02 */
-  SIM.jaLeQuiz = (el, F, o = {}) => { const P = (o.lista || Z.ex()).filter((e) => Z.leiturasErradas(e).length >= 3); let rnd = Math.random, k = -1, ops = [], certas = 0, total = 0, feito = false;
+  /* nome: "Qual é a leitura?" · matéria: Japonês · tema: JG01, JG02 */
+  SIM.jaLeQuiz = (el, F, o = {}) => { const ER = o.erradas || Z.leiturasErradas, P = (o.lista || Z.ex()).filter((e) => ER(e).length >= 3); let rnd = Math.random, k = -1, ops = [], certas = 0, total = 0, feito = false;
     const q = base(el, `<div class="bts"><button class="bt peq" data-a="prox">outra palavra</button></div>`);
     const est = () => ({ palavra: P[k].k, certa: P[k].r.toLowerCase(), ops: ops.slice(), certas, total, feito, n: P.length });
     const desenha = (msg) => { q("[data-v=pal]").innerHTML = `<div>${grande(P[k].k)}</div><div class="bts" style="justify-content:center;flex-wrap:wrap;margin-top:8px">${ops.map((t, i) => `<button class="bt" data-o="${i}" style="min-width:120px">${t}</button>`).join("")}</div>`;
       el.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => responde(+b.dataset.o)));
       q("[data-v=lt]").innerHTML = vis("acertos nesta sessão", `${certas} de ${total}`) + vis("moras", Z.moras(P[k].k).length);
-      q("[data-v=st]").innerHTML = msg || "Escolha a leitura. As erradas são os tropeços de sempre: esquecer de dobrar a consoante, esquecer a vogal longa, ler o っ como <i>tsu</i>."; };
-    const nova = () => { let n; do { n = Math.floor(rnd() * P.length); } while (P.length > 1 && n === k); k = n; feito = false; const er = Z.leiturasErradas(P[k]).slice(); for (let i = er.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [er[i], er[j]] = [er[j], er[i]]; }
+      q("[data-v=st]").innerHTML = msg || o.ajuda || "Escolha a leitura. As erradas são os tropeços de sempre: esquecer de dobrar a consoante, esquecer a vogal longa, ler o っ como <i>tsu</i>."; };
+    const nova = () => { let n; do { n = Math.floor(rnd() * P.length); } while (P.length > 1 && n === k); k = n; feito = false; const er = ER(P[k]).slice(); for (let i = er.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [er[i], er[j]] = [er[j], er[i]]; }
       ops = er.slice(0, 3).concat([P[k].r.toLowerCase()]); for (let i = ops.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [ops[i], ops[j]] = [ops[j], ops[i]]; } desenha(); };
     const responde = (i) => { if (feito) return; feito = true; total++; const ok = ops[i] === P[k].r.toLowerCase(); if (ok) certas++; const l = Z.leitura(P[k].k, Z.confere(P[k], true));
       desenha(`${ok ? "<b>Certo.</b>" : "<b>Ainda não.</b>"} ${grande(P[k].k, 20)} = ${Z.moras(P[k].k).map((m, j) => `${grande(m, 18)} ${l.passos[j].r || "(" + (l.passos[j].t === "dobra" ? "dobra" : "alonga") + ")"}`).join(" · ")} = <b>${P[k].r.toLowerCase()}</b>: ${P[k].pt}.`);
@@ -95,7 +95,7 @@
     el.querySelector("[data-a=prox]").addEventListener("click", nova);
     SIM.jaLeQuiz._ult = { est, nova, responde, semente: (n) => { rnd = gera(n); certas = 0; total = 0; k = -1; nova(); } }; nova(); };
 
-  /* nome: "Escreva a leitura em letras latinas" · matéria: Japonês · tema: JG02 */
+  /* nome: "Escreva a leitura em letras latinas" · matéria: Japonês · tema: JG01, JG02 */
   SIM.jaEscreveLeitura = (el, F, o = {}) => { const P = o.lista || Z.ex(); let rnd = Math.random, k = -1, certas = 0, total = 0, feito = false;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="padding:10px 0;text-align:center"></div><div class="bts" style="justify-content:center;flex-wrap:wrap;margin:6px 0"><input data-v="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="leitura em letras latinas" style="font:600 20px var(--f-text);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:280px"><button class="bt" data-v="ok">conferir</button><button class="bt peq" data-v="prox">outra palavra</button></div><div data-v="tec"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); Z.teclado(inp, q("[data-v=tec]"));
