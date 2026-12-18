@@ -49,6 +49,16 @@
    "nome": "Wikipedia (en), Furigana",
    "url": "https://en.wikipedia.org/wiki/Furigana",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese grammar",
+   "url": "https://en.wikipedia.org/wiki/Japanese_grammar",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese particles",
+   "url": "https://en.wikipedia.org/wiki/Japanese_particles",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -1911,6 +1921,91 @@
    "en": "Furigana are generally sized so that 2 kana characters fit over 1 kanji.",
    "pagina": "Furigana",
    "trecho": "Furigana are generally sized so that 2 kana characters fit over 1 kanji."
+  },
+  "go_final": {
+   "en": "By contrast, the Japanese language is consistently head-final",
+   "pagina": "Japanese grammar",
+   "trecho": "By contrast, the Japanese language is consistently head-final"
+  },
+  "go_verbo": {
+   "en": "The reason for this is that in Japanese, sentences (other than occasional inverted sentences or sentences containing afterthoughts) always end in a verb (or other predicative words like adjectival verbs, adjectival nouns, auxiliary verbs)—the only exceptions being a few sentence-ending particles such as ka, ne, and yo.",
+   "pagina": "Japanese grammar",
+   "trecho": "The reason for this is that in Japanese, sentences (other than occasional inverted sentences or sentences containing afterthoughts) always end in a verb (or other predicative words like adjectival verbs, adjectival nouns, auxiliary verbs)—the only exceptions being a few sentence-ending particles such as {{transliteration|ja|ka}}, {{transliteration|ja|ne}}, and {{transliteration|ja|yo}}."
+  },
+  "go_ka": {
+   "en": "The particle ka turns a statement into a question, while the others express the speaker's attitude towards the statement.",
+   "pagina": "Japanese grammar",
+   "trecho": "The particle {{transliteration|ja|ka}} turns a statement into a question, while the others express the speaker's attitude towards the statement."
+  },
+  "go_artigo": {
+   "en": "Note that Japanese has no articles, and the different word order obviates any need for the relative pronoun who.",
+   "pagina": "Japanese grammar",
+   "trecho": "Note that Japanese has no articles, and the different word order obviates any need for the relative pronoun ''who''."
+  },
+  "go_topico": {
+   "en": "In discourse pragmatics, the term topic refers to what a section of discourse is about.",
+   "pagina": "Japanese grammar",
+   "trecho": "In [[discourse]] [[pragmatics]], the term ''topic'' refers to what a section of discourse is about."
+  },
+  "go_duas": {
+   "en": "Starting with Middle Japanese, the grammar evolved so as to explicitly distinguish topics from nontopics. This is done by two distinct particles (short words which do not change form).",
+   "pagina": "Japanese grammar",
+   "trecho": "Starting with [[Early Middle Japanese|Middle Japanese]], the grammar evolved so as to explicitly distinguish topics from nontopics. This is done by two distinct [[Japanese particles|particles]] (short words which do not change form)."
+  },
+  "go_ga_wa": {
+   "en": "Once a referent has been established as the topic of the current monolog or dialog, then in (formal) modern Japanese its marking will change from ga to wa.",
+   "pagina": "Japanese grammar",
+   "trecho": "Once a [[referent]] has been established as the topic of the current monolog or dialog, then in (formal) modern Japanese its marking will change from {{transliteration|ja|ga}} to {{transliteration|ja|wa}}."
+  },
+  "go_cao": {
+   "en": "To better explain the difference, the first sentence can be translated to \"There's a dog eating a sandwich\", while the second sentence can be translated to \"Speaking of the dog, it's eating a sandwich\"",
+   "pagina": "Japanese grammar",
+   "trecho": "To better explain the difference, the first sentence can be translated to \"There's a dog eating a sandwich\", while the second sentence can be translated to \"Speaking of the dog, it's eating a sandwich\""
+  },
+  "go_cao2": {
+   "en": "The first sentence answers the question \"What is going on?,\" whereas the second sentence answers the question \"What is the dog doing?\"",
+   "pagina": "Japanese grammar",
+   "trecho": "The first sentence answers the question \"What is going on?,\" whereas the second sentence answers the question \"What is the dog doing?\""
+  },
+  "go_omite": {
+   "en": "The grammatical subject is commonly omitted in Japanese",
+   "pagina": "Japanese grammar",
+   "trecho": "The grammatical [[Subject (grammar)|subject]] is [[null-subject language|commonly omitted]] in Japanese"
+  },
+  "go_omite2": {
+   "en": "Subjects are mentioned when a topic is introduced, or in situations where an ambiguity might result from their omission.",
+   "pagina": "Japanese grammar",
+   "trecho": "Subjects are mentioned when a topic is introduced, or in situations where an ambiguity might result from their omission."
+  },
+  "go_omite3": {
+   "en": "The preceding example sentence would most likely be uttered in the middle of a discourse, where who it is that \"went to Japan\" will be clear from what has already been said (or written).",
+   "pagina": "Japanese grammar",
+   "trecho": "The preceding example sentence would most likely be uttered in the middle of a discourse, where who it is that \"went to Japan\" will be clear from what has already been said (or written)."
+  },
+  "go_espaco": {
+   "en": "Like Chinese and classical Korean, written Japanese does not typically demarcate words with spaces; its agglutinative nature further makes the concept of a word rather different from words in English.",
+   "pagina": "Japanese grammar",
+   "trecho": "Like [[Chinese language|Chinese]] and classical [[Korean language|Korean]], written Japanese does not typically demarcate words with spaces; its agglutinative nature further makes the concept of a ''[[word]]'' rather different from words in [[English language|English]]."
+  },
+  "go_frase": {
+   "en": "Phrases have a single meaning-bearing word, followed by a string of suffixes, auxiliary verbs and particles to modify its meaning and designate its grammatical role.",
+   "pagina": "Japanese grammar",
+   "trecho": "Phrases have a ''single'' meaning-bearing word, followed by a string of [[suffix]]es, [[auxiliary verb]]s and [[Grammatical particle|particles]] to modify its meaning and designate its grammatical role."
+  },
+  "go_copula": {
+   "en": "The copula da behaves very much like a verb or an adjective in terms of conjugation.",
+   "pagina": "Japanese grammar",
+   "trecho": "The [[Copula (linguistics)|copula]] {{transliteration|ja|da}} behaves very much like a verb or an adjective in terms of conjugation."
+  },
+  "go_cop_sem": {
+   "en": "Note that there are no potential, causative, or passive forms of the copula, just as with adjectives.",
+   "pagina": "Japanese grammar",
+   "trecho": "Note that there are no potential, causative, or passive forms of the copula, just as with adjectives."
+  },
+  "go_ja": {
+   "en": "In continuative conjugations, de wa (では) is often contracted in speech to ja (じゃ); for some kinds of informal speech ja is preferable to de wa, or is the only possibility.",
+   "pagina": "Japanese grammar",
+   "trecho": "In continuative conjugations, {{nihongo||では|de wa}} is often contracted in speech to {{nihongo||じゃ|ja}}; for some kinds of informal speech {{transliteration|ja|ja}} is preferable to {{transliteration|ja|de wa}}, or is the only possibility."
   }
  },
  "notas_brutas": {
@@ -6286,6 +6381,11 @@
       "bruto": "じゅう<ぢゆう",
       "kana": "じゅう",
       "corte": "じゅう"
+     },
+     {
+      "bruto": "け<け<くゑ",
+      "kana": "け",
+      "corte": "け"
      }
     ],
     "kanon": [
@@ -6293,6 +6393,11 @@
       "bruto": "ちゅう<ちゆう",
       "kana": "ちゅう",
       "corte": "ちゅう"
+     },
+     {
+      "bruto": "き<き<くゐ",
+      "kana": "き",
+      "corte": "き"
      }
     ],
     "kun": [
@@ -6300,6 +6405,11 @@
       "bruto": "むし-",
       "kana": "むし",
       "corte": "むし-"
+     },
+     {
+      "bruto": "まむし-",
+      "kana": "まむし",
+      "corte": "まむし-"
      }
     ]
    },
@@ -6307,7 +6417,7 @@
    "substantivos": [
     "むし"
    ],
-   "trecho": "{{ja-readings |goon=じゅう<ぢゆう |kanon=ちゅう<ちゆう |kun=むし- }}"
+   "trecho": "{{ja-readings |goon=け<け<くゑ |kanon=き<き<くゐ |kun=まむし- }}"
   },
   "犬": {
    "leituras": {
@@ -7779,6 +7889,513 @@
    ],
    "trecho": "{{ja-readings |goon=せん |kanon=せん |kun=さき-, さき-んじる, ま-ず }}"
   },
+  "夕": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "じゃく<じやく",
+      "kana": "じゃく",
+      "corte": "じゃく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せき",
+      "kana": "せき",
+      "corte": "せき"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ゆう-<ゆふ-",
+      "kana": "ゆう",
+      "corte": "ゆう-"
+     },
+     {
+      "bruto": "ゆう-べ<ゆふ-べ",
+      "kana": "ゆうべ",
+      "corte": "ゆう-べ"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "ゆう"
+   ],
+   "trecho": "{{ja-readings |goon=じゃく<じやく |kanon=せき |kun=ゆう-<ゆふ-, ゆう-べ<ゆふ-べ }}"
+  },
+  "本": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "ほん",
+      "kana": "ほん",
+      "corte": "ほん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ほん",
+      "kana": "ほん",
+      "corte": "ほん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "もと-",
+      "kana": "もと",
+      "corte": "もと-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "なり",
+      "kana": "なり",
+      "corte": "なり"
+     },
+     {
+      "bruto": "はじめ",
+      "kana": "はじめ",
+      "corte": "はじめ"
+     },
+     {
+      "bruto": "もと",
+      "kana": "もと",
+      "corte": "もと"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "ほん",
+    "もと"
+   ],
+   "trecho": "{{ja-readings |goon=ほん |kanon=ほん |kun=もと- |nanori=なり, はじめ, もと }}"
+  },
+  "文": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "もん",
+      "kana": "もん",
+      "corte": "もん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ぶん",
+      "kana": "ぶん",
+      "corte": "ぶん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ふみ-",
+      "kana": "ふみ",
+      "corte": "ふみ-"
+     },
+     {
+      "bruto": "あや-",
+      "kana": "あや",
+      "corte": "あや-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あき",
+      "kana": "あき",
+      "corte": "あき"
+     },
+     {
+      "bruto": "いと",
+      "kana": "いと",
+      "corte": "いと"
+     },
+     {
+      "bruto": "とも",
+      "kana": "とも",
+      "corte": "とも"
+     },
+     {
+      "bruto": "のぶ",
+      "kana": "のぶ",
+      "corte": "のぶ"
+     },
+     {
+      "bruto": "のり",
+      "kana": "のり",
+      "corte": "のり"
+     },
+     {
+      "bruto": "ひさ",
+      "kana": "ひさ",
+      "corte": "ひさ"
+     },
+     {
+      "bruto": "ひとし",
+      "kana": "ひとし",
+      "corte": "ひとし"
+     },
+     {
+      "bruto": "ふむ",
+      "kana": "ふむ",
+      "corte": "ふむ"
+     },
+     {
+      "bruto": "み",
+      "kana": "み",
+      "corte": "み"
+     },
+     {
+      "bruto": "や",
+      "kana": "や",
+      "corte": "や"
+     },
+     {
+      "bruto": "やす",
+      "kana": "やす",
+      "corte": "やす"
+     },
+     {
+      "bruto": "ゆき",
+      "kana": "ゆき",
+      "corte": "ゆき"
+     },
+     {
+      "bruto": "よし",
+      "kana": "よし",
+      "corte": "よし"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "あや",
+    "ふみ",
+    "ぶん",
+    "もん"
+   ],
+   "trecho": "{{ja-readings |goon=もん |kanon=ぶん |kun=ふみ-, あや- |nanori=あき, いと, とも, のぶ, のり, ひさ, ひとし, ふむ, み, や, やす, ゆき, よし }}"
+  },
+  "字": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "じ",
+      "kana": "じ",
+      "corte": "じ"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あざ-",
+      "kana": "あざ",
+      "corte": "あざ-"
+     },
+     {
+      "bruto": "あざな-",
+      "kana": "あざな",
+      "corte": "あざな-"
+     },
+     {
+      "bruto": "う-む",
+      "kana": "うむ",
+      "corte": "う-む"
+     },
+     {
+      "bruto": "ま-す",
+      "kana": "ます",
+      "corte": "ま-す"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "あざ",
+    "あざな",
+    "じ"
+   ],
+   "trecho": "{{ja-readings |goon=じ |kanon=し |kun=あざ-, あざな-, う-む, ま-す }}"
+  },
+  "学": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "がく",
+      "kana": "がく",
+      "corte": "がく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "かく",
+      "kana": "かく",
+      "corte": "かく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "まな-ぶ",
+      "kana": "まなぶ",
+      "corte": "まな-ぶ"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "たか",
+      "kana": "たか",
+      "corte": "たか"
+     },
+     {
+      "bruto": "のり",
+      "kana": "のり",
+      "corte": "のり"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "がく"
+   ],
+   "trecho": "{{ja-readings |goon=がく |kanon=かく |kun=まな-ぶ |nanori=たか, のり }}"
+  },
+  "校": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "きょう",
+      "kana": "きょう",
+      "corte": "きょう"
+     },
+     {
+      "bruto": "ぎょう",
+      "kana": "ぎょう",
+      "corte": "ぎょう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "こう",
+      "kana": "こう",
+      "corte": "こう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あぜ-",
+      "kana": "あぜ",
+      "corte": "あぜ-"
+     },
+     {
+      "bruto": "かせ-",
+      "kana": "かせ",
+      "corte": "かせ-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [],
+   "trecho": "{{ja-readings |goon=きょう, ぎょう |kanon=こう |kun=あぜ-, かせ- }}"
+  },
+  "村": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "そん",
+      "kana": "そん",
+      "corte": "そん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "そん",
+      "kana": "そん",
+      "corte": "そん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "むら-",
+      "kana": "むら",
+      "corte": "むら-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "すえ",
+      "kana": "すえ",
+      "corte": "すえ"
+     },
+     {
+      "bruto": "つね",
+      "kana": "つね",
+      "corte": "つね"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "むら"
+   ],
+   "trecho": "{{ja-readings |goon=そん |kanon=そん |kun=むら- |nanori=すえ, つね }}"
+  },
+  "町": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "ちょう<ちやう",
+      "kana": "ちょう",
+      "corte": "ちょう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "てい",
+      "kana": "てい",
+      "corte": "てい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "まち-",
+      "kana": "まち",
+      "corte": "まち-"
+     },
+     {
+      "bruto": "あぜみち-",
+      "kana": "あぜみち",
+      "corte": "あぜみち-"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "まち"
+   ],
+   "trecho": "{{ja-readings |goon=ちょう<ちやう |kanon=てい |kun=まち-, あぜみち- }}"
+  },
+  "森": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しん<しん<しむ",
+      "kana": "しん",
+      "corte": "しん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "しん<しん<しむ",
+      "kana": "しん",
+      "corte": "しん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "もり-",
+      "kana": "もり",
+      "corte": "もり-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "しげ",
+      "kana": "しげ",
+      "corte": "しげ"
+     },
+     {
+      "bruto": "しげる",
+      "kana": "しげる",
+      "corte": "しげる"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "もり"
+   ],
+   "trecho": "{{ja-readings |goon=しん<しん<しむ |kanon=しん<しん<しむ |kun=もり- |nanori=しげ, しげる }}"
+  },
+  "正": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しょう<しやう",
+      "kana": "しょう",
+      "corte": "しょう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せい",
+      "kana": "せい",
+      "corte": "せい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ただ-し.い",
+      "kana": "ただしい",
+      "corte": "ただ-し.い"
+     },
+     {
+      "bruto": "ただ-す",
+      "kana": "ただす",
+      "corte": "ただ-す"
+     },
+     {
+      "bruto": "まさ-",
+      "kana": "まさ",
+      "corte": "まさ-"
+     },
+     {
+      "bruto": "まさ- に",
+      "kana": "まさに",
+      "corte": "まさ- に"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "おお",
+      "kana": "おお",
+      "corte": "おお"
+     },
+     {
+      "bruto": "くに",
+      "kana": "くに",
+      "corte": "くに"
+     },
+     {
+      "bruto": "ま",
+      "kana": "ま",
+      "corte": "ま"
+     },
+     {
+      "bruto": "まさし",
+      "kana": "まさし",
+      "corte": "まさし"
+     },
+     {
+      "bruto": "ただし",
+      "kana": "ただし",
+      "corte": "ただし"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "せい",
+    "まさ"
+   ],
+   "trecho": "{{ja-readings |goon=しょう<しやう |kanon=せい |kun=ただ-し.い, ただ-す, まさ-, まさ- に |nanori=おお, くに,ま, まさし, ただし}} ====Compounds==== {{col-top|3|com}} {{ja-r/multi|data= * {{ja-r/args|正%覚|しょう%がく}} * {{ja-r/args|正%月|しょう%がつ}} * {{ja-r/args|正%客|しょう%きゃく}} * {{ja-r/args|正%直|しょう%じき}} * {{ja-r/args|正%体|しょう%たい}} * {{ja-r/args|正%札|しょう%ふだ}} * {{ja-r/args|正%法|しょう%ぶ}} * {{ja-r/args|正%本|しょう%ほん}} * {{ja-r/args|正%味|しょう%み}} * {{ja-r/args|正%面|しょう%めん}} * {{ja-r/args|正%夢|まさ%ゆめ}} * {{ja-r/args|正門|せいもん}} }}"
+  },
   "水": {
    "leituras": {
     "goon": [
@@ -7892,6 +8509,722 @@
     "もい"
    ],
    "trecho": "{{ja-readings |goon=すい<すい<すゐ |kanon=すい<すい<すゐ |kun=みず-<みづ-, み-, みな-, もい-, かわ- |nanori=うず, ずみ, たいら<たひら, つ, ど, な, なか, みさ, みつ, みん, ゆ, ゆく }}"
+  },
+  "火": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "か<くわ",
+      "kana": "か",
+      "corte": "か"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "か<くわ",
+      "kana": "か",
+      "corte": "か"
+     }
+    ],
+    "toon": [
+     {
+      "bruto": "こ",
+      "kana": "こ",
+      "corte": "こ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ひ-",
+      "kana": "ひ",
+      "corte": "ひ-"
+     },
+     {
+      "bruto": "ほ-",
+      "kana": "ほ",
+      "corte": "ほ-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "か",
+    "ひ",
+    "ほ"
+   ],
+   "trecho": "{{ja-readings |goon=か<くわ |kanon=か<くわ |toon=こ |kun=ひ-, ほ- }}"
+  },
+  "玉": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "ごく",
+      "kana": "ごく",
+      "corte": "ごく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ぎょく<ぎよく",
+      "kana": "ぎょく",
+      "corte": "ぎょく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "たま-",
+      "kana": "たま",
+      "corte": "たま-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "おく",
+      "kana": "おく",
+      "corte": "おく"
+     },
+     {
+      "bruto": "きよ",
+      "kana": "きよ",
+      "corte": "きよ"
+     },
+     {
+      "bruto": "ひかる",
+      "kana": "ひかる",
+      "corte": "ひかる"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "ぎょく",
+    "たま"
+   ],
+   "trecho": "{{ja-readings |goon=ごく |kanon=ぎょく<ぎよく |kun=たま- |nanori=おく, きよ, ひかる }}"
+  },
+  "王": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "おう<わう",
+      "kana": "おう",
+      "corte": "おう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "おう<わう",
+      "kana": "おう",
+      "corte": "おう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "おおきみ-<おほきみ-",
+      "kana": "おおきみ",
+      "corte": "おおきみ-"
+     },
+     {
+      "bruto": "きみ-",
+      "kana": "きみ",
+      "corte": "きみ-"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "おう"
+   ],
+   "trecho": "{{ja-readings |goon=おう<わう |kanon=おう<わう |kun=おおきみ-<おほきみ-, きみ- }}"
+  },
+  "石": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "じゃく<じやく",
+      "kana": "じゃく",
+      "corte": "じゃく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せき",
+      "kana": "せき",
+      "corte": "せき"
+     }
+    ],
+    "toon": [
+     {
+      "bruto": "しく",
+      "kana": "しく",
+      "corte": "しく"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "こく",
+      "kana": "こく",
+      "corte": "こく"
+     },
+     {
+      "bruto": "しゃく<しやく",
+      "kana": "しゃく",
+      "corte": "しゃく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "いし-",
+      "kana": "いし",
+      "corte": "いし-"
+     },
+     {
+      "bruto": "いわ<いは",
+      "kana": "いわ",
+      "corte": "いわ"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あつ",
+      "kana": "あつ",
+      "corte": "あつ"
+     },
+     {
+      "bruto": "いさ",
+      "kana": "いさ",
+      "corte": "いさ"
+     },
+     {
+      "bruto": "いす",
+      "kana": "いす",
+      "corte": "いす"
+     },
+     {
+      "bruto": "いそ",
+      "kana": "いそ",
+      "corte": "いそ"
+     },
+     {
+      "bruto": "かた",
+      "kana": "かた",
+      "corte": "かた"
+     },
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     },
+     {
+      "bruto": "せっく",
+      "kana": "せっく",
+      "corte": "せっく"
+     },
+     {
+      "bruto": "と",
+      "kana": "と",
+      "corte": "と"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "いし",
+    "こく",
+    "せき"
+   ],
+   "trecho": "{{ja-readings |goon=じゃく<じやく |kanon=せき |toon=しく |kanyoon=こく,しゃく<しやく |kun=いし-,いわ<いは |nanori=あつ,いさ,いす,いそ,かた,し,せっく,と }}"
+  },
+  "竹": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "ちく",
+      "kana": "ちく",
+      "corte": "ちく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "ちく",
+      "kana": "ちく",
+      "corte": "ちく"
+     }
+    ],
+    "toon": [
+     {
+      "bruto": "しつ",
+      "kana": "しつ",
+      "corte": "しつ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "たけ-",
+      "kana": "たけ",
+      "corte": "たけ-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "たか",
+      "kana": "たか",
+      "corte": "たか"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "たけ"
+   ],
+   "trecho": "{{ja-readings |goon=ちく |kanon=ちく |toon=しつ |kun=たけ- |nanori=たか }}"
+  },
+  "糸": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "みゃく",
+      "kana": "みゃく",
+      "corte": "みゃく"
+     },
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "べき",
+      "kana": "べき",
+      "corte": "べき"
+     },
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "いと-",
+      "kana": "いと",
+      "corte": "いと-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "いと"
+   ],
+   "trecho": "{{ja-readings |goon=し |kanon=し |kun=いと- }}"
+  },
+  "貝": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "はい",
+      "kana": "はい",
+      "corte": "はい"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "はい",
+      "kana": "はい",
+      "corte": "はい"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "ばい",
+      "kana": "ばい",
+      "corte": "ばい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "かい-<かひ-",
+      "kana": "かい",
+      "corte": "かい-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "かい",
+    "ばい"
+   ],
+   "trecho": "{{ja-readings |goon=はい |kanon=はい |kanyoon=ばい |kun=かい-<かひ- }}"
+  },
+  "車": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しゃ<しや",
+      "kana": "しゃ",
+      "corte": "しゃ"
+     },
+     {
+      "bruto": "こ",
+      "kana": "こ",
+      "corte": "こ"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "しゃ<しや",
+      "kana": "しゃ",
+      "corte": "しゃ"
+     },
+     {
+      "bruto": "きょ<きよ",
+      "kana": "きょ",
+      "corte": "きょ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "くるま-",
+      "kana": "くるま",
+      "corte": "くるま-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [],
+   "trecho": "{{ja-readings |goon=しゃ<しや, こ |kanon=しゃ<しや, きょ<きよ |kun=くるま- }}"
+  },
+  "金": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "こん<こん<こむ",
+      "kana": "こん",
+      "corte": "こん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "きん<きん<きむ",
+      "kana": "きん",
+      "corte": "きん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "かね-",
+      "kana": "かね",
+      "corte": "かね-"
+     },
+     {
+      "bruto": "かな-",
+      "kana": "かな",
+      "corte": "かな-"
+     },
+     {
+      "bruto": "こがね-",
+      "kana": "こがね",
+      "corte": "こがね-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "か",
+      "kana": "か",
+      "corte": "か"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "かね",
+    "きん",
+    "こん"
+   ],
+   "trecho": "{{ja-readings |goon=こん<こん<こむ |kanon=きん<きん<きむ |kun=かね-, かな-, こがね- |nanori=か }}"
+  },
+  "雨": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "う",
+      "kana": "う",
+      "corte": "う"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "う",
+      "kana": "う",
+      "corte": "う"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あめ-",
+      "kana": "あめ",
+      "corte": "あめ-"
+     },
+     {
+      "bruto": "あま-",
+      "kana": "あま",
+      "corte": "あま-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "さめ",
+      "kana": "さめ",
+      "corte": "さめ"
+     },
+     {
+      "bruto": "ふる",
+      "kana": "ふる",
+      "corte": "ふる"
+     }
+    ]
+   },
+   "grade": null,
+   "substantivos": [
+    "あま",
+    "あめ"
+   ],
+   "trecho": "{{ja-readings |goon=う |kanon=う |kun=あめ-, あま- |nanori=さめ, ふる }}"
+  },
+  "赤": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しゃく",
+      "kana": "しゃく",
+      "corte": "しゃく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せき",
+      "kana": "せき",
+      "corte": "せき"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あか-",
+      "kana": "あか",
+      "corte": "あか-"
+     },
+     {
+      "bruto": "あか-い",
+      "kana": "あかい",
+      "corte": "あか-い"
+     },
+     {
+      "bruto": "あか-らむ",
+      "kana": "あからむ",
+      "corte": "あか-らむ"
+     },
+     {
+      "bruto": "あか-らめる",
+      "kana": "あからめる",
+      "corte": "あか-らめる"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あ",
+      "kana": "あ",
+      "corte": "あ"
+     },
+     {
+      "bruto": "あこ",
+      "kana": "あこ",
+      "corte": "あこ"
+     },
+     {
+      "bruto": "あま",
+      "kana": "あま",
+      "corte": "あま"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "あか"
+   ],
+   "trecho": "{{ja-readings |goon=しゃく |kanon=せき |kun=あか-, あか-い, あか-らむ, あか-らめる |nanori=あ, あこ, あま }}"
+  },
+  "青": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しょう<しやう",
+      "kana": "しょう",
+      "corte": "しょう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せい<!--",
+      "kana": "せい",
+      "corte": "せい"
+     }
+    ],
+    "toon": [
+     {
+      "bruto": "しん-->",
+      "kana": "しん>",
+      "corte": "しん-->"
+     }
+    ],
+    "soon": [
+     {
+      "bruto": "し.い",
+      "kana": "しい",
+      "corte": "し.い"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "あお-<あを-",
+      "kana": "あお",
+      "corte": "あお-"
+     },
+     {
+      "bruto": "あお-い<あを-い",
+      "kana": "あおい",
+      "corte": "あお-い"
+     },
+     {
+      "bruto": "さお-<さを-",
+      "kana": "さお",
+      "corte": "さお-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "お",
+      "kana": "お",
+      "corte": "お"
+     },
+     {
+      "bruto": "きよ",
+      "kana": "きよ",
+      "corte": "きよ"
+     },
+     {
+      "bruto": "はる",
+      "kana": "はる",
+      "corte": "はる"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "あお",
+    "せい"
+   ],
+   "trecho": "{{ja-readings |goon=しょう<しやう |kanon=せい<!-- |toon=しん--> |soon=し.い |kun=あお-<あを-, あお-い<あを-い, さお-<さを- |nanori=お, きよ, はる }}"
+  },
+  "白": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "びゃく",
+      "kana": "びゃく",
+      "corte": "びゃく"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "はく",
+      "kana": "はく",
+      "corte": "はく"
+     }
+    ],
+    "soon": [
+     {
+      "bruto": "ぱい",
+      "kana": "ぱい",
+      "corte": "ぱい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "しろ-",
+      "kana": "しろ",
+      "corte": "しろ-"
+     },
+     {
+      "bruto": "しら-",
+      "kana": "しら",
+      "corte": "しら-"
+     },
+     {
+      "bruto": "しろ-い",
+      "kana": "しろい",
+      "corte": "しろ-い"
+     },
+     {
+      "bruto": "もう-す<まう-す<まを-す",
+      "kana": "もうす",
+      "corte": "もう-す"
+     },
+     {
+      "bruto": "しら-む",
+      "kana": "しらむ",
+      "corte": "しら-む"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "あき",
+      "kana": "あき",
+      "corte": "あき"
+     },
+     {
+      "bruto": "あきら",
+      "kana": "あきら",
+      "corte": "あきら"
+     },
+     {
+      "bruto": "か",
+      "kana": "か",
+      "corte": "か"
+     },
+     {
+      "bruto": "きよ",
+      "kana": "きよ",
+      "corte": "きよ"
+     },
+     {
+      "bruto": "きよし",
+      "kana": "きよし",
+      "corte": "きよし"
+     },
+     {
+      "bruto": "し",
+      "kana": "し",
+      "corte": "し"
+     },
+     {
+      "bruto": "しろし",
+      "kana": "しろし",
+      "corte": "しろし"
+     },
+     {
+      "bruto": "はっ",
+      "kana": "はっ",
+      "corte": "はっ"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "しろ",
+    "はく"
+   ],
+   "trecho": "{{ja-readings |goon=びゃく |kanon=はく |soon=ぱい |kun=しろ-, しら-, しろ-い, もう-す<まう-す<まを-す, しら-む |nanori=あき, あきら, か, きよ, きよし, し, しろし, はっ }}"
   }
  },
  "kata_ex": [
@@ -8417,7 +9750,29 @@
   }
  ],
  "kata_ext_legenda": "Digraphs with <span style=\"background:#fc9;\">orange</span> backgrounds are the general ones used for loanwords or foreign places or names, and those with <span style=\"background:#9cf;\">blue</span> backgrounds are used for more accurate transliterations of foreign sounds, suggested by the Cabinet of Japan's Ministry of Education, Culture, Sports, Science and Technology. Katakana combinations with <span style=\"background:#eee8aa;\">beige</span> backgrounds are suggested by the American National Standards Institute and the British Standards Institution as possible uses. Ones with <span style=\"background:#e1a1ff;\">purple</span> backgrounds appear on the 1974 version of the Hyōjun-shiki formatting.",
- "kata_wt": {},
+ "kata_wt": {
+  "カメラ": {
+   "defs": [
+    "camera",
+    "video camera",
+    "movie camera",
+    "surveillance camera"
+   ],
+   "lingua": "en",
+   "origem": "camera",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|camera … # camera"
+  },
+  "テレビ": {
+   "defs": [
+    "a TV"
+   ],
+   "lingua": null,
+   "origem": null,
+   "classe": "noun",
+   "trecho": "# a TV"
+  }
+ },
  "furi_ex": {
   "w": "日本語",
   "kana": "にほんご",
@@ -8634,5 +9989,2981 @@
    "pagina": "Kanji",
    "trecho": "For example, 今日 is mostly read kyō, meaning \"today\", but in formal writing it is read konnichi, meaning \"nowadays\"."
   }
- ]
+ ],
+ "inter": [
+  {
+   "id": "g001",
+   "pagina": "Japanese grammar",
+   "secao": "Word order: head-final and left-branching",
+   "jp": [
+    "猫",
+    "の",
+    "色"
+   ],
+   "ro": [
+    "neko",
+    "no",
+    "iro"
+   ],
+   "gl": [
+    "cat",
+    "GEN",
+    "color"
+   ],
+   "en": "the cat's (neko no) color (iro)",
+   "negrito": [
+    2
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |猫 の '''色''' |neko no '''iro''' |cat GEN color |\"the cat's ({{transliteration|ja|neko no}}) '''color''' ({{transliteration|ja|iro}})\"}}"
+  },
+  {
+   "id": "g002",
+   "pagina": "Japanese grammar",
+   "secao": "Word order: head-final and left-branching",
+   "jp": [
+    "日本",
+    "に"
+   ],
+   "ro": [
+    "nihon",
+    "ni"
+   ],
+   "gl": [
+    "Japan",
+    "in"
+   ],
+   "en": "in Japan",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |日本 '''に''' |nihon '''ni''' |Japan in |\"'''in''' Japan\"}}"
+  },
+  {
+   "id": "g003",
+   "pagina": "Japanese grammar",
+   "secao": "Word order: head-final and left-branching",
+   "jp": [
+    "Y",
+    "より",
+    "大きい"
+   ],
+   "ro": [
+    "Y",
+    "yori",
+    "ookii"
+   ],
+   "gl": [
+    "Y",
+    "than",
+    "big"
+   ],
+   "en": "bigger than Y",
+   "negrito": [
+    2
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |Y より '''大きい''' |Y yori '''ookii''' |{{no gloss|Y}} than big |\"'''big'''ger than Y\"}}"
+  },
+  {
+   "id": "g004",
+   "pagina": "Japanese grammar",
+   "secao": "Word order: head-final and left-branching",
+   "jp": [
+    "黒い",
+    "猫"
+   ],
+   "ro": [
+    "kuroi",
+    "neko"
+   ],
+   "gl": [
+    "black",
+    "cat"
+   ],
+   "en": "",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |黒い '''猫''' |kuroi '''neko''' |black '''cat'''|}}"
+  },
+  {
+   "id": "g005",
+   "pagina": "Japanese grammar",
+   "secao": "Japanese as a topic-prominent language",
+   "jp": [
+    "犬",
+    "が",
+    "サンド",
+    "を",
+    "食べている。"
+   ],
+   "ro": [
+    "inu",
+    "ga",
+    "sando",
+    "o",
+    "tabeteiru"
+   ],
+   "gl": [
+    "dog",
+    "NONTOPIC",
+    "sandwich",
+    "OBJ",
+    "eat"
+   ],
+   "en": "",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|indent=3|lang=ja|transl=Hepburn|glossing=no abbr |犬 '''が''' サンド を 食べている。 |inu '''ga''' sando o tabeteiru |dog NONTOPIC sandwich OBJ eat|}}"
+  },
+  {
+   "id": "g006",
+   "pagina": "Japanese grammar",
+   "secao": "Japanese as a topic-prominent language",
+   "jp": [
+    "犬",
+    "は",
+    "サンド",
+    "を",
+    "食べている。"
+   ],
+   "ro": [
+    "inu",
+    "wa",
+    "sando",
+    "o",
+    "tabeteiru"
+   ],
+   "gl": [
+    "dog",
+    "TOPIC",
+    "sandwich",
+    "OBJ",
+    "eat"
+   ],
+   "en": "",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|indent=3|lang=ja|transl=Hepburn|glossing=no abbr |犬 '''は''' サンド を 食べている。 |inu '''wa''' sando o tabeteiru |dog TOPIC sandwich OBJ eat|}}"
+  },
+  {
+   "id": "g007",
+   "pagina": "Japanese grammar",
+   "secao": "Liberal omission of the subject of a sentence",
+   "jp": [
+    "日本",
+    "に",
+    "行きました"
+   ],
+   "ro": [
+    "nihon",
+    "ni",
+    "ikimashita"
+   ],
+   "gl": [
+    "Japan",
+    "LOC",
+    "go-POL-PFV"
+   ],
+   "en": "went to Japan",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja|transl=Hepburn |日本 に 行きました |nihon ni ikimashita |Japan LOC go-POL-PFV |went to Japan}}"
+  },
+  {
+   "id": "g008",
+   "pagina": "Japanese grammar",
+   "secao": "Sentences, phrases and words",
+   "jp": [
+    "太陽が",
+    "東の",
+    "空に",
+    "昇る。"
+   ],
+   "ro": [
+    "taiyō ga",
+    "higashi no",
+    "sora ni",
+    "noboru"
+   ],
+   "gl": [
+    "sun SBJ",
+    "east POSS",
+    "sky LOC",
+    "rise"
+   ],
+   "en": "The sun rises in the eastern sky.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja|transl=Hepburn |太陽が 東の 空に 昇る。 |{taiyō ga} {higashi no} {sora ni} noboru |{sun SBJ} {east POSS} {sky LOC} rise |The sun rises in the eastern sky.}}"
+  },
+  {
+   "id": "g009",
+   "pagina": "Japanese grammar",
+   "secao": "Pronouns",
+   "jp": [
+    "「小林さん",
+    "は、",
+    "背",
+    "が",
+    "高い",
+    "です",
+    "ね。」"
+   ],
+   "ro": [
+    "\"Kobayashi-san",
+    "wa,",
+    "se",
+    "ga",
+    "takai",
+    "desu",
+    "ne.\""
+   ],
+   "gl": null,
+   "en": "(addressing Mr. Kobayashi) \"You're pretty tall, aren't you?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |「小林さん は、 背 が 高い です ね。」 |\"Kobayashi-san wa, se ga takai desu ne.\" |(addressing Mr. Kobayashi) \"You're pretty tall, aren't you?\"}}"
+  },
+  {
+   "id": "g010",
+   "pagina": "Japanese grammar",
+   "secao": "Pronouns",
+   "jp": [
+    "「専務、",
+    "明日",
+    "福岡市",
+    "西区",
+    "の",
+    "山本商事",
+    "の",
+    "社長",
+    "に",
+    "会って",
+    "いただけます",
+    "か？」"
+   ],
+   "ro": [
+    "\"Senmu,",
+    "asu",
+    "Fukuoka-shi",
+    "nishi-ku",
+    "no",
+    "Yamamoto-shōji",
+    "no",
+    "shachō",
+    "ni",
+    "atte",
+    "itadakemasu",
+    "ka?\""
+   ],
+   "gl": null,
+   "en": "(addressing the managing director) \"Would it be possible for you to meet the president of Yamamoto Trading Co. in West Ward, Fukuoka tomorrow?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |「専務、 明日 福岡市 西区 の 山本商事 の 社長 に 会って いただけます か？」 |\"Senmu, asu Fukuoka-shi nishi-ku no Yamamoto-shōji no shachō ni atte itadakemasu ka?\" |(addressing the managing director) \"Would it be possible for you to meet the president of Yamamoto Trading Co. in [[Nishi-ku, Fukuoka|West Ward, Fukuoka]] tomorrow?\"}}"
+  },
+  {
+   "id": "g011",
+   "pagina": "Japanese grammar",
+   "secao": "Pronouns",
+   "jp": [
+    "本田君",
+    "に",
+    "会って、",
+    "彼",
+    "の",
+    "本",
+    "を",
+    "返した。"
+   ],
+   "ro": [
+    "Honda-kun",
+    "ni",
+    "atte,",
+    "kare",
+    "no",
+    "hon",
+    "o",
+    "kaeshita"
+   ],
+   "gl": null,
+   "en": "(I) met Honda and returned his book. (\"His\" here can refer to Honda.)",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |本田君 に 会って、 彼 の 本 を 返した。 |Honda-kun ni atte, kare no hon o kaeshita |(I) met Honda and returned his book. (\"His\" here can refer to Honda.)}}"
+  },
+  {
+   "id": "g012",
+   "pagina": "Japanese grammar",
+   "secao": "Pronouns",
+   "jp": [
+    "彼",
+    "に",
+    "会って、",
+    "本田君",
+    "の",
+    "本",
+    "を",
+    "返した。"
+   ],
+   "ro": [
+    "Kare",
+    "ni",
+    "atte,",
+    "Honda-kun",
+    "no",
+    "hon",
+    "o",
+    "kaeshita"
+   ],
+   "gl": null,
+   "en": "(I) met him and returned Honda's book. (Here, \"him\" cannot refer to Honda.)",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |彼 に 会って、 本田君 の 本 を 返した。 |Kare ni atte, Honda-kun no hon o kaeshita |(I) met him and returned Honda's book. (Here, \"him\" cannot refer to Honda.)}}"
+  },
+  {
+   "id": "g013",
+   "pagina": "Japanese grammar",
+   "secao": "Reflexive pronouns",
+   "jp": [
+    "＊",
+    "歴史",
+    "は",
+    "自分",
+    "を",
+    "繰り返す。"
+   ],
+   "ro": [
+    "*",
+    "Rekishi",
+    "wa",
+    "jibun",
+    "o",
+    "kurikaesu."
+   ],
+   "gl": null,
+   "en": "History repeats itself.",
+   "negrito": [
+    3
+   ],
+   "trecho": "{{fs interlinear|lang=ja|＊ 歴史 は '''自分''' を 繰り返す。|* Rekishi wa '''jibun''' o kurikaesu.|History repeats itself.}}"
+  },
+  {
+   "id": "g014",
+   "pagina": "Japanese grammar",
+   "secao": "Reflexive pronouns",
+   "jp": [
+    "ひろし",
+    "は",
+    "健司",
+    "に",
+    "自分",
+    "の",
+    "こと",
+    "を",
+    "話した。"
+   ],
+   "ro": [
+    "Hiroshi",
+    "wa",
+    "Kenji",
+    "ni",
+    "jibun",
+    "no",
+    "koto",
+    "o",
+    "hanashita."
+   ],
+   "gl": null,
+   "en": "Hiroshi talked to Kenji about himself ({{=}}Hiroshi).",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|ひろし は 健司 に 自分 の こと を 話した。|Hiroshi wa Kenji ni jibun no koto o hanashita.|Hiroshi talked to Kenji about himself ({{=}}Hiroshi).}}"
+  },
+  {
+   "id": "g015",
+   "pagina": "Japanese grammar",
+   "secao": "Reflexive pronouns",
+   "jp": [
+    "？？",
+    "誠",
+    "は",
+    "静子",
+    "が",
+    "自分",
+    "を",
+    "大事",
+    "に",
+    "する",
+    "こと",
+    "を",
+    "期待",
+    "して",
+    "いる。"
+   ],
+   "ro": [
+    "??",
+    "Makoto",
+    "wa",
+    "Shizuko",
+    "ga",
+    "jibun",
+    "o",
+    "daiji",
+    "ni",
+    "suru",
+    "koto",
+    "o",
+    "kitai",
+    "shite",
+    "iru."
+   ],
+   "gl": null,
+   "en": "*Makoto expects that Shizuko will take good care of himself ({{=}}Makoto; note that Shizuko is female).",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|？？ 誠 は 静子 が 自分 を 大事 に する こと を 期待 して いる。|?? Makoto wa Shizuko ga jibun o daiji ni suru koto o kitai shite iru.|*Makoto expects that Shizuko will take good care of himself ({{=}}Makoto; note that Shizuko is female).}}"
+  },
+  {
+   "id": "g016",
+   "pagina": "Japanese grammar",
+   "secao": "Reflexive pronouns",
+   "jp": [
+    "誠",
+    "は",
+    "静子",
+    "に",
+    "自分",
+    "の",
+    "家",
+    "で",
+    "本",
+    "を",
+    "読ませた。"
+   ],
+   "ro": [
+    "Makoto",
+    "wa",
+    "Shizuko",
+    "ni",
+    "jibun",
+    "no",
+    "uchi",
+    "de",
+    "hon",
+    "o",
+    "yomaseta."
+   ],
+   "gl": null,
+   "en": "Makoto made Shizuko read book(s) in her house.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |誠 は 静子 に 自分 の 家 で 本 を 読ませた。 |Makoto wa Shizuko ni jibun no uchi de hon o yomaseta. |Makoto made Shizuko read book(s) in her house.}}"
+  },
+  {
+   "id": "g017",
+   "pagina": "Japanese grammar",
+   "secao": "Reflexive pronouns",
+   "jp": [
+    "機械",
+    "が",
+    "ひとりでに",
+    "動き出した。"
+   ],
+   "ro": [
+    "kikai",
+    "ga",
+    "hitorideni",
+    "ugokidashita."
+   ],
+   "gl": null,
+   "en": "The machine started operating by itself.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |機械 が ひとりでに 動き出した。 |kikai ga hitorideni ugokidashita. |The machine started operating by itself.}}"
+  },
+  {
+   "id": "g018",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "「こちら",
+    "は",
+    "林さん",
+    "です。」"
+   ],
+   "ro": [
+    "\"Kochira",
+    "wa",
+    "Hayashi-san",
+    "desu.\""
+   ],
+   "gl": null,
+   "en": "This is Mr. Hayashi.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |「こちら は 林さん です。」 |\"Kochira wa Hayashi-san desu.\" |\"This is Mr. Hayashi.\"}}"
+  },
+  {
+   "id": "g019",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "A：",
+    "先日、",
+    "札幌",
+    "に",
+    "行って",
+    "来ました。"
+   ],
+   "ro": [
+    "A:",
+    "Senjitsu,",
+    "Sapporo",
+    "ni",
+    "itte",
+    "kimashita."
+   ],
+   "gl": null,
+   "en": "A: I visited Sapporo recently.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |A： 先日、 札幌 に 行って 来ました。 |A: Senjitsu, Sapporo ni itte kimashita. |A: I visited Sapporo recently.}}"
+  },
+  {
+   "id": "g020",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "B：",
+    "あそこ",
+    "（＊そこ）",
+    "は",
+    "いつ",
+    "行って",
+    "も",
+    "いい",
+    "所",
+    "です",
+    "ね。"
+   ],
+   "ro": [
+    "B:",
+    "Asoko",
+    "(*Soko)",
+    "wa",
+    "itsu",
+    "itte",
+    "mo",
+    "ii",
+    "tokoro",
+    "desu",
+    "ne."
+   ],
+   "gl": null,
+   "en": "B: Yeah, that's a great place to visit whenever you go.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |B： あそこ （＊そこ） は いつ 行って も いい 所 です ね。 |B: Asoko (*Soko) wa itsu itte mo ii tokoro desu ne. |B: Yeah, that's a great place to visit whenever you go.}}"
+  },
+  {
+   "id": "g021",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "佐藤：",
+    "田中",
+    "と",
+    "いう",
+    "人",
+    "が",
+    "昨日",
+    "死んだ",
+    "ん",
+    "だ",
+    "って。"
+   ],
+   "ro": [
+    "Satō:",
+    "Tanaka",
+    "to",
+    "iu",
+    "hito",
+    "ga",
+    "kinō",
+    "shinda",
+    "n",
+    "da",
+    "tte..."
+   ],
+   "gl": null,
+   "en": "Sato: I heard that a man called Tanaka died yesterday...",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |佐藤： 田中 と いう 人 が 昨日 死んだ ん だ って。 |Satō: Tanaka to iu hito ga kinō shinda n da tte... |Sato: I heard that a man called Tanaka died yesterday...}}"
+  },
+  {
+   "id": "g022",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "森：",
+    "えっ、",
+    "本当？"
+   ],
+   "ro": [
+    "Mori:",
+    "E',",
+    "hontō?"
+   ],
+   "gl": null,
+   "en": "Mori: Oh, really?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |森： えっ、 本当？ |Mori: E', hontō? |Mori: Oh, really?}}"
+  },
+  {
+   "id": "g023",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "佐藤：",
+    "だから、",
+    "その",
+    "（＊あの）",
+    "人、",
+    "森さん",
+    "の",
+    "昔",
+    "の",
+    "隣人",
+    "じゃ",
+    "なかった",
+    "っけ？"
+   ],
+   "ro": [
+    "Satō:",
+    "Dakara,",
+    "sono",
+    "(*ano)",
+    "hito,",
+    "Mori-san",
+    "no",
+    "mukashi",
+    "no",
+    "rinjin",
+    "ja",
+    "nakatta",
+    "kke?"
+   ],
+   "gl": null,
+   "en": "Sato: It's why I asked... wasn't he an old neighbour of yours?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |佐藤： だから、 その （＊あの） 人、 森さん の 昔 の 隣人 じゃ なかった っけ？ |Satō: Dakara, sono (*ano) hito, Mori-san no mukashi no rinjin ja nakatta kke? |Sato: It's why I asked... wasn't he an old neighbour of yours?}}"
+  },
+  {
+   "id": "g024",
+   "pagina": "Japanese grammar",
+   "secao": "Demonstratives",
+   "jp": [
+    "一体",
+    "何",
+    "です",
+    "か、",
+    "これ",
+    "（＊あれ）",
+    "は"
+   ],
+   "ro": [
+    "Ittai",
+    "nan",
+    "desu",
+    "ka,",
+    "kore",
+    "(*are)",
+    "wa?"
+   ],
+   "gl": null,
+   "en": "What on earth is this?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|indent=3|lang=ja |一体 何 です か、 これ （＊あれ） は |Ittai nan desu ka, kore (*are) wa? |What on earth is this?}}"
+  },
+  {
+   "id": "g025",
+   "pagina": "Japanese grammar",
+   "secao": "Verbs",
+   "jp": [
+    "猫",
+    "は",
+    "魚",
+    "を",
+    "食べる"
+   ],
+   "ro": [
+    "Neko",
+    "wa",
+    "sakana",
+    "o",
+    "taberu"
+   ],
+   "gl": [
+    "Cat",
+    "TOPIC",
+    "fish",
+    "OBJECT",
+    "eat"
+   ],
+   "en": "A cat eats fish",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3|glossing=no abbr |猫 は 魚 を 食べる |Neko wa sakana o taberu |Cat TOPIC fish OBJECT eat |\"A cat eats fish\"}}"
+  },
+  {
+   "id": "g026",
+   "pagina": "Japanese grammar",
+   "secao": "Verbs",
+   "jp": [
+    "僕",
+    "は",
+    "姉",
+    "に",
+    "納豆",
+    "を",
+    "食べさせられた。"
+   ],
+   "ro": [
+    "Boku",
+    "wa",
+    "ane",
+    "ni",
+    "nattō",
+    "o",
+    "tabesaserareta."
+   ],
+   "gl": null,
+   "en": "I was made to eat nattō by my (elder) sister.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |僕 は 姉 に 納豆 を 食べさせられた。 |Boku wa ane ni nattō o tabe'''saserareta'''. |I '''was made to''' eat {{transliteration|ja|[[nattō]]}} by my (elder) sister.}}"
+  },
+  {
+   "id": "g027",
+   "pagina": "Japanese grammar",
+   "secao": "Transitive and intransitive verbs",
+   "jp": [
+    "先生",
+    "が",
+    "授業",
+    "を",
+    "始める。"
+   ],
+   "ro": [
+    "Sensei",
+    "ga",
+    "jugyō",
+    "o",
+    "hajimeru."
+   ],
+   "gl": null,
+   "en": "The teacher starts the class.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|先生 が 授業 を 始める。|Sensei ga jugyō o hajimeru.|The teacher starts the class.}}"
+  },
+  {
+   "id": "g028",
+   "pagina": "Japanese grammar",
+   "secao": "Transitive and intransitive verbs",
+   "jp": [
+    "授業",
+    "が",
+    "始まる。"
+   ],
+   "ro": [
+    "Jugyō",
+    "ga",
+    "hajimaru."
+   ],
+   "gl": null,
+   "en": "The class starts.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|授業 が 始まる。|Jugyō ga hajimaru.|The class starts.}}"
+  },
+  {
+   "id": "g029",
+   "pagina": "Japanese grammar",
+   "secao": "Transitive and intransitive verbs",
+   "jp": [
+    "車",
+    "に",
+    "何",
+    "か",
+    "を",
+    "入れる"
+   ],
+   "ro": [
+    "Kuruma",
+    "ni",
+    "nani",
+    "ka",
+    "o",
+    "ireru"
+   ],
+   "gl": null,
+   "en": "To put something in the car",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|車 に 何 か を 入れる|Kuruma ni nani ka o ireru|To put something in the car}}"
+  },
+  {
+   "id": "g030",
+   "pagina": "Japanese grammar",
+   "secao": "Transitive and intransitive verbs",
+   "jp": [
+    "車",
+    "に",
+    "入る"
+   ],
+   "ro": [
+    "Kuruma",
+    "ni",
+    "hairu"
+   ],
+   "gl": null,
+   "en": "To enter the car",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|車 に 入る|Kuruma ni hairu|To enter the car}}"
+  },
+  {
+   "id": "g031",
+   "pagina": "Japanese grammar",
+   "secao": "Transitive and intransitive verbs",
+   "jp": [
+    "私",
+    "は",
+    "東京",
+    "を",
+    "離れる。"
+   ],
+   "ro": [
+    "Watashi",
+    "wa",
+    "Tōkyō",
+    "o",
+    "hanareru."
+   ],
+   "gl": null,
+   "en": "I leave Tokyo.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |私 は 東京 を 離れる。 |Watashi wa Tōkyō o hanareru. |I leave Tokyo.}}"
+  },
+  {
+   "id": "g032",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "負けて",
+    "しまう",
+    "→",
+    "負けちゃう",
+    "/",
+    "負けちまう"
+   ],
+   "ro": [
+    "makete",
+    "shimau",
+    "",
+    "makechau",
+    "/",
+    "makechimau"
+   ],
+   "gl": null,
+   "en": "'lose'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 負け'''て''' '''しまう''' → 負け'''ちゃう''' / 負け'''ちまう''' | make'''te''' '''shimau''' {} make'''chau''' / make'''chimau''' | 'lose'}}"
+  },
+  {
+   "id": "g033",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "死んで",
+    "しまう",
+    "→",
+    "死んじゃう",
+    "/",
+    "死んじまう"
+   ],
+   "ro": [
+    "shinde",
+    "shimau",
+    "",
+    "shinjau",
+    "/",
+    "shinjimau"
+   ],
+   "gl": null,
+   "en": "'die'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 死ん'''で''' '''しまう''' → 死ん'''じゃう''' / 死ん'''じまう''' | shin'''de''' '''shimau''' {} shin'''jau''' / shin'''jimau''' | 'die'}}"
+  },
+  {
+   "id": "g034",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "食べて",
+    "は",
+    "いけない",
+    "→",
+    "食べちゃ",
+    "いけない"
+   ],
+   "ro": [
+    "tabete",
+    "wa",
+    "ikenai",
+    "",
+    "tabecha",
+    "ikenai"
+   ],
+   "gl": null,
+   "en": "'must not eat'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 食べ'''て''' '''は''' いけない → 食べ'''ちゃ''' いけない | tabe'''te''' '''wa''' ikenai {} tabe'''cha''' ikenai | 'must not eat'}}"
+  },
+  {
+   "id": "g035",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "飲んで",
+    "は",
+    "いけない",
+    "→",
+    "飲んじゃ",
+    "いけない"
+   ],
+   "ro": [
+    "nonde",
+    "wa",
+    "ikenai",
+    "",
+    "nonja",
+    "ikenai"
+   ],
+   "gl": null,
+   "en": "'must not drink'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 飲ん'''で''' '''は''' いけない → 飲ん'''じゃ''' いけない | non'''de''' '''wa''' ikenai {} non'''ja''' ikenai | 'must not drink'}}"
+  },
+  {
+   "id": "g036",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "寝て",
+    "いる",
+    "→",
+    "寝てる"
+   ],
+   "ro": [
+    "nete",
+    "iru",
+    "",
+    "neteru"
+   ],
+   "gl": null,
+   "en": "'is sleeping'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 寝'''て''' '''いる''' → 寝'''てる''' | ne'''te''' '''iru''' {} ne'''teru''' | 'is sleeping'}}"
+  },
+  {
+   "id": "g037",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "して",
+    "おく",
+    "→",
+    "しとく"
+   ],
+   "ro": [
+    "shite",
+    "oku",
+    "",
+    "shitoku"
+   ],
+   "gl": null,
+   "en": "'will do it so'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | し'''て''' '''おく''' → し'''とく''' | shi'''te''' '''oku''' {} shi'''toku''' | 'will do it so'}}"
+  },
+  {
+   "id": "g038",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "出て",
+    "行け",
+    "→",
+    "出てけ"
+   ],
+   "ro": [
+    "dete",
+    "ike",
+    "",
+    "deteke"
+   ],
+   "gl": null,
+   "en": "'get out!'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 出'''て''' '''行け''' → 出'''てけ''' | de'''te''' '''ike''' {} de'''teke''' | 'get out!'}}"
+  },
+  {
+   "id": "g039",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "買って",
+    "あげる",
+    "→",
+    "買ったげる"
+   ],
+   "ro": [
+    "katte",
+    "ageru",
+    "",
+    "kattageru"
+   ],
+   "gl": null,
+   "en": "'buy something (for someone)'",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 買っ'''て''' '''あげる''' → 買っ'''たげる''' | kat'''te''' '''ageru''' {} kat'''tageru''' | 'buy something (for someone)'}}"
+  },
+  {
+   "id": "g040",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "何",
+    "して",
+    "いる",
+    "の",
+    "→",
+    "何",
+    "してんの"
+   ],
+   "ro": [
+    "nani",
+    "shite",
+    "iru",
+    "no",
+    "",
+    "nani",
+    "shitenno"
+   ],
+   "gl": null,
+   "en": "'what are you doing?'",
+   "negrito": [
+    3
+   ],
+   "trecho": "{{fs interlinear|lang=ja | 何 して い'''る''' '''の''' → 何 して'''んの''' | nani shite i'''ru''' '''no''' {} nani shite'''nno''' | 'what are you doing?'}}"
+  },
+  {
+   "id": "g041",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "やりなさい",
+    "→",
+    "やんなさい"
+   ],
+   "ro": [
+    "yarinasai",
+    "",
+    "yannasai"
+   ],
+   "gl": null,
+   "en": "'do it!'",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja | や'''りなさい''' → や'''んなさい''' | ya'''rinasai''' {} ya'''nnasai''' | 'do it!'}}"
+  },
+  {
+   "id": "g042",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "やるな",
+    "→",
+    "やんな"
+   ],
+   "ro": [
+    "yaruna",
+    "",
+    "yanna"
+   ],
+   "gl": null,
+   "en": "'don't do it!'",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja | や'''るな''' → や'''んな''' | ya'''runa''' {} ya'''nna''' | 'don't do it!'}}"
+  },
+  {
+   "id": "g043",
+   "pagina": "Japanese grammar",
+   "secao": "Colloquial contractions",
+   "jp": [
+    "どう",
+    "すれば",
+    "いい",
+    "の",
+    "だろう",
+    "→",
+    "どう",
+    "すりゃ(あ）",
+    "いいん",
+    "だろう"
+   ],
+   "ro": [
+    "dou",
+    "sureba",
+    "ii",
+    "no",
+    "darou",
+    "",
+    "dou",
+    "surya",
+    "iin",
+    "darou"
+   ],
+   "gl": null,
+   "en": "'what should I do?'",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja | どう す'''れば''' いい の だろう → どう す'''りゃ'''(あ） いいん だろう | dou su'''reba''' ii no darou {} dou su'''rya''' iin darou | 'what should I do?'}}"
+  },
+  {
+   "id": "g044",
+   "pagina": "Japanese grammar",
+   "secao": "Thematic wa",
+   "jp": [
+    "ジョン",
+    "は",
+    "学生",
+    "です。"
+   ],
+   "ro": [
+    "JON",
+    "wa",
+    "gakusei",
+    "desu"
+   ],
+   "gl": null,
+   "en": "(On the topic of) John, (he) is a student.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョン は 学生 です。 |JON wa gakusei desu |(On the topic of) John, (he) is a student.}}"
+  },
+  {
+   "id": "g045",
+   "pagina": "Japanese grammar",
+   "secao": "Contrastive wa",
+   "jp": [
+    "雨",
+    "は",
+    "降って",
+    "います",
+    "が…"
+   ],
+   "ro": [
+    "ame",
+    "wa",
+    "futte",
+    "imasu",
+    "ga…"
+   ],
+   "gl": null,
+   "en": "The rain is falling, but…",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |雨 は 降って います が… |ame wa futte imasu ga… |The rain is falling, but…}}"
+  },
+  {
+   "id": "g046",
+   "pagina": "Japanese grammar",
+   "secao": "Contrastive wa",
+   "jp": [
+    "＊誰か",
+    "は",
+    "本",
+    "を",
+    "読んで",
+    "いる。"
+   ],
+   "ro": [
+    "*dareka",
+    "wa",
+    "hon",
+    "o",
+    "yonde",
+    "iru"
+   ],
+   "gl": null,
+   "en": "*Someone is reading the book.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |＊誰か は 本 を 読んで いる。 |*dareka wa hon o yonde iru |*Someone is reading the book.}}"
+  },
+  {
+   "id": "g047",
+   "pagina": "Japanese grammar",
+   "secao": "Contrastive wa",
+   "jp": [
+    "僕",
+    "が",
+    "知って",
+    "いる",
+    "人",
+    "は",
+    "誰も",
+    "来なかった。"
+   ],
+   "ro": [
+    "boku",
+    "ga",
+    "shitte",
+    "iru",
+    "hito",
+    "wa",
+    "daremo",
+    "konakatta"
+   ],
+   "gl": null,
+   "en": "(1) Of all the people I know, none came. (2) (People came but), there weren't any of the people I know.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |僕 が 知って いる 人 は 誰も 来なかった。 |boku ga shitte iru hito wa daremo konakatta |(1) Of all the people I know, none came.<br /> (2) (People came but), there weren't any of the people I know.}}"
+  },
+  {
+   "id": "g048",
+   "pagina": "Japanese grammar",
+   "secao": "Exhaustive ga",
+   "jp": [
+    "ジョンさん",
+    "は",
+    "学生",
+    "です。"
+   ],
+   "ro": [
+    "Jon-san",
+    "wa",
+    "gakusei",
+    "desu"
+   ],
+   "gl": null,
+   "en": "John is a student. (There may be other students among the people we're talking about.)",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョンさん は 学生 です。 |Jon-san wa gakusei desu |John is a student. (There may be other students among the people we're talking about.)}}"
+  },
+  {
+   "id": "g049",
+   "pagina": "Japanese grammar",
+   "secao": "Exhaustive ga",
+   "jp": [
+    "(この",
+    "グループ",
+    "の",
+    "中",
+    "で)",
+    "ジョン",
+    "が",
+    "学生",
+    "です。"
+   ],
+   "ro": [
+    "(Kono",
+    "gurūpu",
+    "no",
+    "naka",
+    "de)",
+    "Jon",
+    "ga",
+    "gakusei",
+    "desu"
+   ],
+   "gl": null,
+   "en": "(Of all the people we are talking about) it is John who is the student.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |(この グループ の 中 で) ジョン が 学生 です。 |(Kono gurūpu no naka de) Jon ga gakusei desu |(Of all the people we are talking about) it is John who is the student.}}"
+  },
+  {
+   "id": "g050",
+   "pagina": "Japanese grammar",
+   "secao": "Exhaustive ga",
+   "jp": [
+    "ジョンさん",
+    "の",
+    "仕事",
+    "は",
+    "何",
+    "です",
+    "か。"
+   ],
+   "ro": [
+    "Jon-san",
+    "no",
+    "shigoto",
+    "wa",
+    "nan",
+    "desu",
+    "ka"
+   ],
+   "gl": null,
+   "en": "What is John's occupation?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョンさん の 仕事 は 何 です か。 |Jon-san no shigoto wa nan desu ka |What is John's occupation?}}"
+  },
+  {
+   "id": "g051",
+   "pagina": "Japanese grammar",
+   "secao": "Exhaustive ga",
+   "jp": [
+    "どちら",
+    "の",
+    "方",
+    "が",
+    "学生",
+    "です",
+    "か。"
+   ],
+   "ro": [
+    "Dochira",
+    "no",
+    "kata",
+    "ga",
+    "gakusei",
+    "desu",
+    "ka"
+   ],
+   "gl": null,
+   "en": "Which one (of them) is the student?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |どちら の 方 が 学生 です か。 |Dochira no kata ga gakusei desu ka |Which one (of them) is the student?}}"
+  },
+  {
+   "id": "g052",
+   "pagina": "Japanese grammar",
+   "secao": "Exhaustive ga",
+   "jp": [
+    "僕",
+    "が",
+    "ウナギ",
+    "だ。"
+   ],
+   "ro": [
+    "Boku",
+    "ga",
+    "unagi",
+    "da"
+   ],
+   "gl": null,
+   "en": "The eels are for me (not these other people).",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |僕 が ウナギ だ。 |Boku ga unagi da |The eels are for me (not these other people).}}"
+  },
+  {
+   "id": "g053",
+   "pagina": "Japanese grammar",
+   "secao": "Objective ga",
+   "jp": [
+    "ジョンさん",
+    "は",
+    "フランス語",
+    "が",
+    "出来る。"
+   ],
+   "ro": [
+    "Jon-san",
+    "wa",
+    "furansu-go",
+    "ga",
+    "dekiru"
+   ],
+   "gl": null,
+   "en": "John knows French.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョンさん は フランス語 が 出来る。 |Jon-san wa furansu-go ga dekiru |John knows French.}}"
+  },
+  {
+   "id": "g054",
+   "pagina": "Japanese grammar",
+   "secao": "Objective ga",
+   "jp": [
+    "ジョンさん",
+    "は",
+    "日本語",
+    "が",
+    "分かる。"
+   ],
+   "ro": [
+    "Jon-san",
+    "wa",
+    "nihongo",
+    "ga",
+    "wakaru."
+   ],
+   "gl": null,
+   "en": "* John understands Japanese. → translating into idiomatic English, using the transitive verb \"to understand\" * As for John, Japanese is understandable. → translating more closely to the Japanese, with \"Japanese\" as the subject of an intransitive descriptive verb",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョンさん は 日本語 が 分かる。 |Jon-san wa nihongo ga wakaru. |* John understands Japanese. → translating into idiomatic English, using the transitive verb \"to understand\"<br /> <nowiki>*</nowiki> As for John, Japanese is understandable. → translating more closely to the Japanese, with \"Japanese\" as the subject of an intransitive descriptive verb}}"
+  },
+  {
+   "id": "g055",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "ジョンさん",
+    "は",
+    "青い",
+    "セーター",
+    "を",
+    "着て",
+    "いる。"
+   ],
+   "ro": [
+    "Jon-san",
+    "wa",
+    "aoi",
+    "sētā",
+    "o",
+    "kite",
+    "iru"
+   ],
+   "gl": null,
+   "en": "John is wearing a blue sweater.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョンさん は 青い セーター を 着て いる。 |Jon-san wa aoi sētā o kite iru |John is wearing a blue sweater.}}"
+  },
+  {
+   "id": "g056",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "メアリ",
+    "が",
+    "細い",
+    "道",
+    "を",
+    "歩いて",
+    "いた。"
+   ],
+   "ro": [
+    "MEARI",
+    "ga",
+    "hosoi",
+    "michi",
+    "o",
+    "aruite",
+    "ita"
+   ],
+   "gl": null,
+   "en": "Mary was walking along a narrow road.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |メアリ が 細い 道 を 歩いて いた。 |MEARI ga hosoi michi o aruite ita |Mary was walking along a narrow road.}}"
+  },
+  {
+   "id": "g057",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "国境",
+    "の",
+    "長い",
+    "トンネル",
+    "を",
+    "抜ける",
+    "と",
+    "雪国",
+    "で",
+    "あった。"
+   ],
+   "ro": [
+    "kokkyō",
+    "no",
+    "nagai",
+    "TONNERU",
+    "o",
+    "nukeru",
+    "to",
+    "yukiguni",
+    "de",
+    "atta"
+   ],
+   "gl": null,
+   "en": "(The train) came out of the long border tunnel into the snow country.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |国境 の 長い トンネル を 抜ける と 雪国 で あった。 |kokkyō no nagai TONNERU o nukeru to yukiguni de atta |(The train) came out of the long border tunnel into the snow country.}}"
+  },
+  {
+   "id": "g058",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "肉",
+    "は",
+    "ナイフ",
+    "で",
+    "切る",
+    "こと。"
+   ],
+   "ro": [
+    "niku",
+    "wa",
+    "NAIFU",
+    "de",
+    "kiru",
+    "koto"
+   ],
+   "gl": null,
+   "en": "Meat must be cut with a knife.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |肉 は ナイフ で 切る こと。 |niku wa NAIFU de kiru koto |Meat must be cut with a knife.}}"
+  },
+  {
+   "id": "g059",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "電車",
+    "で",
+    "行きましょう。"
+   ],
+   "ro": [
+    "densha",
+    "de",
+    "ikimashō"
+   ],
+   "gl": null,
+   "en": "Let's go by train.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |電車 で 行きましょう。 |densha de ikimashō |Let's go by train.}}"
+  },
+  {
+   "id": "g060",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "町角",
+    "で",
+    "先生",
+    "に",
+    "会った。"
+   ],
+   "ro": [
+    "machikado",
+    "de",
+    "sensei",
+    "ni",
+    "atta"
+   ],
+   "gl": null,
+   "en": "(I) met my teacher at the street corner.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |町角 で 先生 に 会った。 |machikado de sensei ni atta |(I) met my teacher at the street corner.}}"
+  },
+  {
+   "id": "g061",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "海",
+    "で",
+    "泳ぐ",
+    "の",
+    "は",
+    "難しい。"
+   ],
+   "ro": [
+    "umi",
+    "de",
+    "oyogu",
+    "no",
+    "wa",
+    "muzukashii"
+   ],
+   "gl": null,
+   "en": "Swimming in the sea is hard.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |海 で 泳ぐ の は 難しい。 |umi de oyogu no wa muzukashii |Swimming in the sea is hard.}}"
+  },
+  {
+   "id": "g062",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "劇",
+    "は",
+    "主人公",
+    "の",
+    "死",
+    "で",
+    "終る。"
+   ],
+   "ro": [
+    "geki",
+    "wa",
+    "shujinkō",
+    "no",
+    "shi",
+    "de",
+    "owaru"
+   ],
+   "gl": null,
+   "en": "The play ends with the protagonist's death.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |劇 は 主人公 の 死 で 終る。 |geki wa shujinkō no shi de owaru |The play ends with the protagonist's death.}}"
+  },
+  {
+   "id": "g063",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "俺",
+    "は",
+    "二秒",
+    "で",
+    "勝つ。"
+   ],
+   "ro": [
+    "ore",
+    "wa",
+    "nibyō",
+    "de",
+    "katsu"
+   ],
+   "gl": null,
+   "en": "I'll win in two seconds.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |俺 は 二秒 で 勝つ。 |ore wa nibyō de katsu |I'll win in two seconds.}}"
+  },
+  {
+   "id": "g064",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "東京",
+    "に",
+    "行きましょう。"
+   ],
+   "ro": [
+    "Tōkyō",
+    "ni",
+    "ikimashō"
+   ],
+   "gl": null,
+   "en": "Let's go to Tokyo.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |東京 に 行きましょう。 |Tōkyō ni ikimashō |Let's go to [[Tokyo]].}}"
+  },
+  {
+   "id": "g065",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "私",
+    "は",
+    "大手町",
+    "一丁目",
+    "99",
+    "番地",
+    "に",
+    "住んで",
+    "います。"
+   ],
+   "ro": [
+    "watashi",
+    "wa",
+    "Ōtemachi",
+    "itchōme",
+    "99",
+    "banchi",
+    "ni",
+    "sunde",
+    "imasu"
+   ],
+   "gl": null,
+   "en": "I live at Ōtemachi ichōme 99 banchi.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |私 は 大手町 一丁目 99 番地 に 住んで います。 |watashi wa Ōtemachi itchōme 99 banchi ni sunde imasu |I live at Ōtemachi ichōme 99 banchi.}}"
+  },
+  {
+   "id": "g066",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "氷",
+    "は",
+    "水",
+    "に",
+    "浮く。"
+   ],
+   "ro": [
+    "kōri",
+    "wa",
+    "mizu",
+    "ni",
+    "uku"
+   ],
+   "gl": null,
+   "en": "Ice floats on water.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |氷 は 水 に 浮く。 |kōri wa mizu ni uku |Ice floats on water.}}"
+  },
+  {
+   "id": "g067",
+   "pagina": "Japanese grammar",
+   "secao": "Objects, locatives, instrumentals: を o, で de, に ni, へ e",
+   "jp": [
+    "春",
+    "の",
+    "夕暮れ",
+    "に……"
+   ],
+   "ro": [
+    "haru",
+    "no",
+    "yūgure",
+    "ni…"
+   ],
+   "gl": null,
+   "en": "On a spring eve…",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |春 の 夕暮れ に…… |haru no yūgure ni… |On a spring eve…}}"
+  },
+  {
+   "id": "g068",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "かばん",
+    "に",
+    "は、",
+    "教科書",
+    "三冊",
+    "と",
+    "漫画本",
+    "五冊",
+    "を",
+    "入れて",
+    "います。"
+   ],
+   "ro": [
+    "Kaban",
+    "ni",
+    "wa",
+    "kyōkasho",
+    "san-satsu",
+    "to",
+    "manga-bon",
+    "go-satsu",
+    "o",
+    "irete",
+    "imasu"
+   ],
+   "gl": null,
+   "en": "I have three textbooks and five comic books in the bag.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | かばん に は、 教科書 三冊 と 漫画本 五冊 を 入れて います。 | Kaban ni wa kyōkasho san-satsu to manga-bon go-satsu o irete imasu | I have three textbooks and five comic books in the bag.}}"
+  },
+  {
+   "id": "g069",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "ヨハン",
+    "は",
+    "ドイツ人",
+    "だ。",
+    "ブリゲッタ",
+    "も",
+    "ドイツ人",
+    "だ。"
+   ],
+   "ro": [
+    "YOHAN",
+    "wa",
+    "DOITSU-jin",
+    "da.",
+    "BURIGETTA",
+    "mo",
+    "DOITSU-jin",
+    "da"
+   ],
+   "gl": null,
+   "en": "Johann is a German. Brigitte is a German too.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | ヨハン は ドイツ人 だ。 ブリゲッタ も ドイツ人 だ。 | YOHAN wa DOITSU-jin da. BURIGETTA mo DOITSU-jin da | Johann is a German. Brigitte is a German too.}}"
+  },
+  {
+   "id": "g070",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "彼",
+    "は",
+    "映画",
+    "スター",
+    "で",
+    "あり、",
+    "政治家",
+    "で",
+    "も",
+    "ある。"
+   ],
+   "ro": [
+    "kare",
+    "wa",
+    "eiga",
+    "SUTĀ",
+    "de",
+    "ari,",
+    "seijika",
+    "de",
+    "mo",
+    "aru"
+   ],
+   "gl": null,
+   "en": "He is a movie star and also a politician.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | 彼 は 映画 スター で あり、 政治家 で も ある。 | kare wa eiga SUTĀ de ari, seijika de mo aru | He is a movie star and also a politician.}}"
+  },
+  {
+   "id": "g071",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "ボリス",
+    "や",
+    "イワン",
+    "を",
+    "呼べ。"
+   ],
+   "ro": [
+    "BORISU",
+    "ya",
+    "IWAN",
+    "o",
+    "yobe"
+   ],
+   "gl": null,
+   "en": "Call Boris, Ivan, etc.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | ボリス や イワン を 呼べ。 | BORISU ya IWAN o yobe | Call Boris, Ivan, etc.}}"
+  },
+  {
+   "id": "g072",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "寿司",
+    "か",
+    "刺身",
+    "か、",
+    "何か",
+    "注文",
+    "して",
+    "ね。"
+   ],
+   "ro": [
+    "sushi",
+    "ka",
+    "sashimi",
+    "ka,",
+    "nanika",
+    "chūmon",
+    "shite",
+    "ne"
+   ],
+   "gl": null,
+   "en": "Please order sushi or sashimi or something.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | 寿司 か 刺身 か、 何か 注文 して ね。 | sushi ka sashimi ka, nanika chūmon shite ne | Please order ''sushi'' or ''sashimi'' or something.}}"
+  },
+  {
+   "id": "g073",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "華氏",
+    "92",
+    "度",
+    "から",
+    "96",
+    "度",
+    "まで",
+    "の",
+    "熱",
+    "は",
+    "心配",
+    "する",
+    "もの",
+    "で",
+    "は",
+    "ない。"
+   ],
+   "ro": [
+    "Kashi",
+    "92",
+    "do",
+    "kara",
+    "96",
+    "do",
+    "made",
+    "no",
+    "netsu",
+    "wa",
+    "shinpai",
+    "suru",
+    "mono",
+    "de",
+    "wa",
+    "nai"
+   ],
+   "gl": null,
+   "en": "A temperature between 92 Fahrenheit and 96 is not worrisome.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | 華氏 92 度 から 96 度 まで の 熱 は 心配 する もの で は ない。 | Kashi 92 do kara 96 do made no netsu wa shinpai suru mono de wa nai | A temperature between 92 Fahrenheit and 96 is not worrisome.}}"
+  },
+  {
+   "id": "g074",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "スミスさん",
+    "は",
+    "とても",
+    "積極的",
+    "な",
+    "人",
+    "です",
+    "から、",
+    "いつも",
+    "全部",
+    "頼まれて",
+    "いる",
+    "の",
+    "かもしれません。"
+   ],
+   "ro": [
+    "SUMISU-san",
+    "wa",
+    "totemo",
+    "sekkyokuteki",
+    "na",
+    "hito",
+    "desu",
+    "kara,",
+    "itsumo",
+    "zenbu",
+    "tanomarete",
+    "iru",
+    "no",
+    "kamoshiremasen"
+   ],
+   "gl": null,
+   "en": "Mr. Smith, because you're so assertive, you may always be asked to do everything.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | スミスさん は とても 積極的 な 人 です から、 いつも 全部 頼まれて いる の かもしれません。 | SUMISU-san wa totemo sekkyokuteki na hito desu kara, itsumo zenbu tanomarete iru no kamoshiremasen | Mr. Smith, because you're so assertive, you may always be asked to do everything.}}"
+  },
+  {
+   "id": "g075",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "私たち",
+    "の",
+    "店",
+    "は",
+    "7時",
+    "より",
+    "営業",
+    "して",
+    "おります。"
+   ],
+   "ro": [
+    "Watashitachi",
+    "no",
+    "mise",
+    "wa",
+    "shichi-ji",
+    "yori",
+    "eigyō",
+    "shite",
+    "orimasu"
+   ],
+   "gl": null,
+   "en": "Our shop is open for business from 7 onwards.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | 私たち の 店 は 7時 より 営業 して おります。 | Watashitachi no mise wa shichi-ji yori eigyō shite orimasu | Our shop is open for business from 7 onwards.}}"
+  },
+  {
+   "id": "g076",
+   "pagina": "Japanese grammar",
+   "secao": "Quantity and extents: と to, も mo, か ka, や ya, から kara, まで made",
+   "jp": [
+    "お前",
+    "は",
+    "姉ちゃん",
+    "より",
+    "うるさい",
+    "ん",
+    "だ!"
+   ],
+   "ro": [
+    "omae",
+    "wa",
+    "nē-chan",
+    "yori",
+    "urusai",
+    "n",
+    "da"
+   ],
+   "gl": null,
+   "en": "You are louder/more talkative than my elder sister!",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 | お前 は 姉ちゃん より うるさい ん だ! | omae wa nē-chan yori urusai n da | You are louder/more talkative than my elder sister!}}"
+  },
+  {
+   "id": "g077",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "「殺して…",
+    "殺して」",
+    "と",
+    "あの",
+    "子",
+    "は",
+    "言っていた。"
+   ],
+   "ro": [
+    "\"koroshite…",
+    "koroshite\"",
+    "to",
+    "ano",
+    "ko",
+    "wa",
+    "itteita"
+   ],
+   "gl": null,
+   "en": "The girl was saying, \"Kill me… kill me.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |「殺して… 殺して」 と あの 子 は 言っていた。 |\"koroshite… koroshite\" to ano ko wa itteita |The girl was saying, \"Kill me… kill me.\"}}"
+  },
+  {
+   "id": "g078",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "猫",
+    "が",
+    "ニャー",
+    "ニャー",
+    "と",
+    "鳴く。"
+   ],
+   "ro": [
+    "neko",
+    "ga",
+    "NYĀ",
+    "NYĀ",
+    "to",
+    "naku"
+   ],
+   "gl": null,
+   "en": "The cat says meow, meow.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |猫 が ニャー ニャー と 鳴く。 |neko ga NYĀ NYĀ to naku |The cat says meow, meow.}}"
+  },
+  {
+   "id": "g079",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "彼",
+    "は",
+    "「愛してる",
+    "よ」",
+    "と",
+    "言って、",
+    "ぽっくり",
+    "と",
+    "死んだ。"
+   ],
+   "ro": [
+    "kare",
+    "wa",
+    "\"aishiteru",
+    "yo\"",
+    "to",
+    "itte,",
+    "pokkuri",
+    "to",
+    "shinda"
+   ],
+   "gl": null,
+   "en": "He said \"I love you,\" and dropped dead.",
+   "negrito": [
+    7
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |彼 は 「愛してる よ」 と 言って、 ぽっくり '''と''' 死んだ。 |kare wa \"aishiteru yo\" to itte, pokkuri '''to''' shinda |He said \"I love you,\" and dropped dead.}}"
+  },
+  {
+   "id": "g080",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "雨",
+    "が",
+    "上がる",
+    "と、",
+    "子ども達",
+    "は",
+    "授業",
+    "を",
+    "忘れて、",
+    "日",
+    "の",
+    "当たっている",
+    "水たまり",
+    "の",
+    "誘惑",
+    "に",
+    "夢中",
+    "に",
+    "なる。"
+   ],
+   "ro": [
+    "ame",
+    "ga",
+    "agaru",
+    "to,",
+    "kodomo-tachi",
+    "wa",
+    "jugyō",
+    "o",
+    "wasurete,",
+    "hi",
+    "no",
+    "atatteiru",
+    "mizutamari",
+    "no",
+    "yūwaku",
+    "ni",
+    "muchū",
+    "ni",
+    "naru"
+   ],
+   "gl": null,
+   "en": "Rain stops and then: children, forgetting their lessons, give in to the temptation of sun-faced puddles.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |雨 が 上がる と、 子ども達 は 授業 を 忘れて、 日 の 当たっている 水たまり の 誘惑 に 夢中 に なる。 |ame ga agaru to, kodomo-tachi wa jugyō o wasurete, hi no atatteiru mizutamari no yūwaku ni muchū ni naru |Rain stops and then: children, forgetting their lessons, give in to the temptation of sun-faced puddles.}}"
+  },
+  {
+   "id": "g081",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "国境",
+    "の",
+    "長い",
+    "トンネル",
+    "を",
+    "抜ける",
+    "と",
+    "雪国",
+    "で",
+    "あった。"
+   ],
+   "ro": [
+    "kokkyō",
+    "no",
+    "nagai",
+    "TONNERU",
+    "o",
+    "nukeru",
+    "to,",
+    "yukiguni",
+    "de",
+    "atta"
+   ],
+   "gl": null,
+   "en": "(The train) came out of the long border tunnel (and then) into the snow country.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |国境 の 長い トンネル を 抜ける と 雪国 で あった。 |kokkyō no nagai TONNERU o nukeru to, yukiguni de atta |(The train) came out of the long border tunnel (and then) into the snow country.}}"
+  },
+  {
+   "id": "g082",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "ジョン",
+    "が",
+    "メアリー",
+    "と",
+    "初めて",
+    "会った",
+    "の",
+    "は、",
+    "1942",
+    "年",
+    "の",
+    "春",
+    "の",
+    "夕暮れ時",
+    "の",
+    "こと",
+    "だった。"
+   ],
+   "ro": [
+    "JON",
+    "ga",
+    "MEARI",
+    "to",
+    "hajimete",
+    "atta",
+    "no",
+    "wa,",
+    "1942",
+    "nen",
+    "no",
+    "haru",
+    "no",
+    "yūguredoki",
+    "no",
+    "koto",
+    "datta"
+   ],
+   "gl": null,
+   "en": "John met Mary for the first time on a dusky afternoon of spring in 1942.",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |ジョン が メアリー と 初めて 会った の は、 1942 年 の 春 の 夕暮れ時 の こと だった。 |JON ga MEARI to hajimete atta no wa, 1942 nen no haru no yūguredoki no koto datta |John met Mary for the first time on a dusky afternoon of spring in 1942.}}"
+  },
+  {
+   "id": "g083",
+   "pagina": "Japanese grammar",
+   "secao": "Coordinating: と to, に ni, よ yo",
+   "jp": [
+    "可愛い",
+    "娘",
+    "よ、",
+    "私",
+    "に",
+    "顔",
+    "を",
+    "しかめるな。"
+   ],
+   "ro": [
+    "kawaii",
+    "musume",
+    "yo,",
+    "watashi",
+    "ni",
+    "kao",
+    "o",
+    "shikameruna"
+   ],
+   "gl": null,
+   "en": "Oh my beloved daughter, don't frown at me so!",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |可愛い 娘 よ、 私 に 顔 を しかめるな。 |kawaii musume yo, watashi ni kao o shikameruna |Oh my beloved daughter, don't frown at me so!}}"
+  },
+  {
+   "id": "g084",
+   "pagina": "Japanese grammar",
+   "secao": "Final: か ka, ね ne, よ yo and related",
+   "jp": [
+    "そちら",
+    "は",
+    "アメリカ人",
+    "でしょう",
+    "か?"
+   ],
+   "ro": [
+    "sochira",
+    "wa",
+    "amerika-jin",
+    "deshō",
+    "ka?"
+   ],
+   "gl": null,
+   "en": "Are you perchance an American?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |そちら は アメリカ人 でしょう か? |sochira wa amerika-jin deshō ka? |Are you perchance an American?}}"
+  },
+  {
+   "id": "g085",
+   "pagina": "Japanese grammar",
+   "secao": "Final: か ka, ね ne, よ yo and related",
+   "jp": [
+    "彼",
+    "に",
+    "電話",
+    "しなかった",
+    "の",
+    "ね。"
+   ],
+   "ro": [
+    "kare",
+    "ni",
+    "denwa",
+    "shinakatta",
+    "no",
+    "ne"
+   ],
+   "gl": null,
+   "en": "You didn't call him up, did you?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |彼 に 電話 しなかった の ね。 |kare ni denwa shinakatta no ne |You didn't call him up, did you?}}"
+  },
+  {
+   "id": "g086",
+   "pagina": "Japanese grammar",
+   "secao": "Final: か ka, ね ne, よ yo and related",
+   "jp": [
+    "近々",
+    "ロンドン",
+    "に",
+    "引っ越される",
+    "そう",
+    "です",
+    "ね。"
+   ],
+   "ro": [
+    "chikajika",
+    "rondon",
+    "ni",
+    "hikkosareru",
+    "sō",
+    "desu",
+    "ne."
+   ],
+   "gl": null,
+   "en": "I hear you're moving to London soon. Is that true?",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |近々 ロンドン に 引っ越される そう です ね。 |chikajika rondon ni hikkosareru sō desu ne. |I hear you're moving to London soon. Is that true?}}"
+  },
+  {
+   "id": "g087",
+   "pagina": "Japanese grammar",
+   "secao": "Final: か ka, ね ne, よ yo and related",
+   "jp": [
+    "嘘",
+    "なんか",
+    "ついて",
+    "ない",
+    "よ！"
+   ],
+   "ro": [
+    "uso",
+    "nanka",
+    "tsuite",
+    "nai",
+    "yo!"
+   ],
+   "gl": null,
+   "en": "I'm not lying!",
+   "negrito": [],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |嘘 なんか ついて ない よ！ |uso nanka tsuite nai yo! |I'm not lying!}}"
+  },
+  {
+   "id": "g088",
+   "pagina": "Japanese grammar",
+   "secao": "Compound particles",
+   "jp": [
+    "その",
+    "件",
+    "に",
+    "関して",
+    "知っている",
+    "限り",
+    "の",
+    "こと",
+    "を",
+    "教えて",
+    "もらいたい。"
+   ],
+   "ro": [
+    "sono",
+    "ken",
+    "ni",
+    "kan-shite",
+    "shitte-iru",
+    "kagiri",
+    "no",
+    "koto",
+    "o",
+    "oshiete",
+    "moraitai"
+   ],
+   "gl": null,
+   "en": "Kindly tell me everything you know concerning that case. (particle + verb in cont.)",
+   "negrito": [
+    2,
+    3
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |その 件 '''に''' '''関して''' 知っている 限り の こと を 教えて もらいたい。 |sono ken '''ni''' '''kan-shite''' shitte-iru kagiri no koto o oshiete moraitai |Kindly tell me everything you know concerning that case. (particle + verb in cont.)}}"
+  },
+  {
+   "id": "g089",
+   "pagina": "Japanese grammar",
+   "secao": "Compound particles",
+   "jp": [
+    "外国語",
+    "を",
+    "学習",
+    "する",
+    "上",
+    "で",
+    "大切",
+    "な",
+    "こと",
+    "は",
+    "毎日",
+    "の",
+    "努力",
+    "が",
+    "もの",
+    "を",
+    "言う",
+    "と",
+    "いう",
+    "こと",
+    "で",
+    "ある。"
+   ],
+   "ro": [
+    "gaikokugo",
+    "o",
+    "gakushū",
+    "suru",
+    "ue",
+    "de",
+    "taisetsu",
+    "na",
+    "koto",
+    "wa",
+    "mainichi",
+    "no",
+    "doryoku",
+    "ga",
+    "mono",
+    "o",
+    "iu",
+    "to",
+    "iu",
+    "koto",
+    "de",
+    "aru"
+   ],
+   "gl": null,
+   "en": "In studying a foreign language, daily effort gives the most rewards. (noun + particle)",
+   "negrito": [
+    4,
+    5
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |外国語 を 学習 する '''上''' '''で''' 大切 な こと は 毎日 の 努力 が もの を 言う と いう こと で ある。 |gaikokugo o gakushū suru '''ue''' '''de''' taisetsu na koto wa mainichi no doryoku ga mono o iu to iu koto de aru |In studying a foreign language, daily effort gives the most rewards. (noun + particle)}}"
+  },
+  {
+   "id": "g090",
+   "pagina": "Japanese grammar",
+   "secao": "Compound particles",
+   "jp": [
+    "兄",
+    "は",
+    "両親",
+    "の",
+    "心配",
+    "を",
+    "よそ",
+    "に、",
+    "大学",
+    "を",
+    "やめて",
+    "しまった。"
+   ],
+   "ro": [
+    "ani",
+    "wa",
+    "ryōshin",
+    "no",
+    "shinpai",
+    "o",
+    "yoso",
+    "ni,",
+    "daigaku",
+    "o",
+    "yamete",
+    "shimatta"
+   ],
+   "gl": null,
+   "en": "Ignoring my parents' worries, my brother dropped out of college. (particle + noun + particle)",
+   "negrito": [
+    5,
+    6,
+    7
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3 |兄 は 両親 の 心配 '''を''' '''よそ''' '''に'''、 大学 を やめて しまった。 |ani wa ryōshin no shinpai '''o''' '''yoso''' '''ni''', daigaku o yamete shimatta |Ignoring my parents' worries, my brother dropped out of college. (particle + noun + particle)}}"
+  },
+  {
+   "id": "p091",
+   "pagina": "Japanese particles",
+   "secao": "Differences from English prepositions",
+   "jp": [
+    "テーブルの",
+    "上に",
+    "ある。"
+   ],
+   "ro": [
+    "Tēburu-no",
+    "-ue-ni",
+    "aru."
+   ],
+   "gl": [
+    "Table-OF",
+    "top/up-AT",
+    "exists."
+   ],
+   "en": "It's on the table.",
+   "negrito": [
+    1
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3|glossing=no abbr |テーブル'''の''' '''上に''' ある。 |Tēburu-'''no''' '''-ue-ni''' aru. |Table-OF top/up-AT exists. |\"It's '''on''' the table.\"}}"
+  },
+  {
+   "id": "p092",
+   "pagina": "Japanese particles",
+   "secao": "Differences from English prepositions",
+   "jp": [
+    "あの",
+    "人は、",
+    "ギターに",
+    "ついて",
+    "何でも",
+    "わかる。"
+   ],
+   "ro": [
+    "Ano",
+    "hito-wa,",
+    "gitā-ni",
+    "tsuite",
+    "nandemo",
+    "wakaru."
+   ],
+   "gl": [
+    "That",
+    "person-TOPIC",
+    "guitar-TO",
+    "concerning",
+    "anything",
+    "knows."
+   ],
+   "en": "That person knows everything about guitars.",
+   "negrito": [
+    3
+   ],
+   "trecho": "{{fs interlinear|lang=ja|indent=3|glossing=no abbr |あの 人は、 ギター'''に''' '''ついて''' 何でも わかる。 |Ano hito-wa, gitā-'''ni''' '''tsuite''' nandemo wakaru. |That person-TOPIC guitar-TO concerning anything knows. |\"That person knows everything '''about''' guitars.\"}}"
+  }
+ ],
+ "copula": {
+  "linhas": [
+   {
+    "tempo": "nonpast",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "だ",
+      "r": "da"
+     }
+    ]
+   },
+   {
+    "tempo": "nonpast",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "です",
+      "r": "desu"
+     }
+    ]
+   },
+   {
+    "tempo": "nonpast",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "でございます",
+      "r": "de gozaimasu"
+     }
+    ]
+   },
+   {
+    "tempo": "past",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "あった",
+      "r": "atta"
+     },
+     {
+      "pre": "",
+      "kana": "だった",
+      "r": "datta"
+     }
+    ]
+   },
+   {
+    "tempo": "past",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "でした",
+      "r": "deshita"
+     }
+    ]
+   },
+   {
+    "tempo": "past",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "でございました",
+      "r": "de gozaimashita"
+     }
+    ]
+   },
+   {
+    "tempo": "negative nonpast",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はない",
+      "r": "wa nai"
+     },
+     {
+      "pre": "",
+      "kana": "じゃない",
+      "r": "ja nai"
+     }
+    ]
+   },
+   {
+    "tempo": "negative nonpast",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はありません",
+      "r": "wa arimasen"
+     },
+     {
+      "pre": "",
+      "kana": "じゃありません",
+      "r": "ja arimasen"
+     }
+    ]
+   },
+   {
+    "tempo": "negative nonpast",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はございません",
+      "r": "wa gozaimasen"
+     },
+     {
+      "pre": "",
+      "kana": "じゃございません",
+      "r": "ja gozaimasen"
+     }
+    ]
+   },
+   {
+    "tempo": "negative past",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はなかった",
+      "r": "wa nakatta"
+     },
+     {
+      "pre": "",
+      "kana": "じゃなかった",
+      "r": "ja nakatta"
+     }
+    ]
+   },
+   {
+    "tempo": "negative past",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はありませんでした",
+      "r": "wa arimasen deshita"
+     },
+     {
+      "pre": "",
+      "kana": "じゃありませんでした",
+      "r": "ja arimasen deshita"
+     }
+    ]
+   },
+   {
+    "tempo": "negative past",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "はございませんでした",
+      "r": "wa gozaimasen deshita"
+     },
+     {
+      "pre": "",
+      "kana": "じゃございませんでした",
+      "r": "ja gozaimasen deshita"
+     }
+    ]
+   },
+   {
+    "tempo": "conditional",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "hyp. +",
+      "kana": "ば",
+      "r": "ba"
+     }
+    ]
+   },
+   {
+    "tempo": "conditional",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "あれば",
+      "r": "areba"
+     }
+    ]
+   },
+   {
+    "tempo": "conditional",
+    "nivel": "respectful",
+    "formas": []
+   },
+   {
+    "tempo": "provisional",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "なら",
+      "r": "nara"
+     }
+    ]
+   },
+   {
+    "tempo": "provisional",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "same as conditional",
+      "kana": null,
+      "r": null
+     }
+    ]
+   },
+   {
+    "tempo": "provisional",
+    "nivel": "respectful",
+    "formas": []
+   },
+   {
+    "tempo": "volitional",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "だろう",
+      "r": "darō"
+     }
+    ]
+   },
+   {
+    "tempo": "volitional",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "でしょう",
+      "r": "deshō"
+     }
+    ]
+   },
+   {
+    "tempo": "volitional",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "",
+      "kana": "でございましょう",
+      "r": "de gozaimashō"
+     }
+    ]
+   },
+   {
+    "tempo": "adverbial and -te forms",
+    "nivel": "informal",
+    "formas": [
+     {
+      "pre": "cont.",
+      "kana": null,
+      "r": null
+     }
+    ]
+   },
+   {
+    "tempo": "adverbial and -te forms",
+    "nivel": "polite",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "ありまして",
+      "r": "arimashite"
+     }
+    ]
+   },
+   {
+    "tempo": "adverbial and -te forms",
+    "nivel": "respectful",
+    "formas": [
+     {
+      "pre": "cont. +",
+      "kana": "ございまして",
+      "r": "gozaimashite"
+     }
+    ]
+   }
+  ],
+  "trecho": "|+ Conjugations of the copula |- !rowspan=\"3\"| nonpast ! informal | {{nihongo||だ|da}} |- ! polite | {{nihongo||です|desu}} |- ! respectful | {{nihongo||でございます|de gozaimasu}} |- !rowspan=\"3\"| past ! informal | cont. + {{nihongo||あった|atta}}{{pb}}{{nihongo||だった|datta}} |- ! polite | {{nihongo||でした|deshita}} |- ! respectful | {{nihongo||でございました|de gozaimashita}} |- !rowspan=\"3\"| negative nonpast ! informal | cont. + {{nihongo||はない|wa nai}} | {{nihongo||じゃない|ja nai}} |- ! polite | cont. + {{nihongo||はありません|wa arimasen}} | {{nihongo||じゃありません||ja arimasen}} |- ! respectful | cont. + {{nihongo||はございません|",
+  "radicais": [
+   {
+    "en": "Irrealis form",
+    "ja": "未然形",
+    "nome": "mizenkei",
+    "formas": [
+     {
+      "kana": "では",
+      "r": "de wa",
+      "nivel": ""
+     }
+    ]
+   },
+   {
+    "en": "Continuative form",
+    "ja": "連用形",
+    "nome": "ren'yōkei",
+    "formas": [
+     {
+      "kana": "で",
+      "r": "de",
+      "nivel": ""
+     }
+    ]
+   },
+   {
+    "en": "Terminal form",
+    "ja": "終止形",
+    "nome": "shūshikei",
+    "formas": [
+     {
+      "kana": "だ",
+      "r": "da",
+      "nivel": "informal"
+     },
+     {
+      "kana": "です",
+      "r": "desu",
+      "nivel": "polite"
+     },
+     {
+      "kana": "でございます",
+      "r": "de gozaimasu",
+      "nivel": "respectful"
+     }
+    ]
+   },
+   {
+    "en": "Attributive form",
+    "ja": "連体形",
+    "nome": "rentaikei",
+    "formas": [
+     {
+      "kana": "である",
+      "r": "de aru",
+      "nivel": ""
+     }
+    ]
+   },
+   {
+    "en": "Hypothetical form",
+    "ja": "仮定形",
+    "nome": "kateikei",
+    "formas": [
+     {
+      "kana": "なら",
+      "r": "nara",
+      "nivel": ""
+     }
+    ]
+   },
+   {
+    "en": "Imperative form",
+    "ja": "命令形",
+    "nome": "meireikei",
+    "formas": [
+     {
+      "kana": "であれ",
+      "r": "deare",
+      "nivel": ""
+     }
+    ]
+   }
+  ],
+  "ex": [
+   {
+    "jp": "ジョンは学生だ。",
+    "ro": "JON wa gakusei da",
+    "en": "John is a student.",
+    "negrito": [
+     "だ"
+    ],
+    "trecho": "{{blockquote|{{lang|ja|ジョンは学生'''だ'''。}} {{transliteration|ja|JON wa gakusei '''da'''}} \"John '''is''' a student.\"}}"
+   },
+   {
+    "jp": "明日も晴れなら、ピクニックしよう。",
+    "ro": "Ashita mo hare nara, PIKUNIKKU shiyō",
+    "en": "If tomorrow is clear too, let's have a picnic.",
+    "negrito": [
+     "なら"
+    ],
+    "trecho": "{{blockquote|{{lang|ja|明日も晴れ'''なら'''、ピクニックしよう。}} {{transliteration|ja|Ashita mo hare '''nara''', PIKUNIKKU shiyō}} \"'''If''' tomorrow '''is''' clear too, let's have a picnic.\"}}"
+   }
+  ]
+ }
 }

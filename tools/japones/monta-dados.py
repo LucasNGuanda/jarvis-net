@@ -222,17 +222,18 @@ if WT:
         if "<!DOCTYPE html>" in bruto[:200]: continue  # página de erro do servidor: baixar de novo
         t = sec_ja(bruto)
         if not t: erros.append("verbete de %s sem seção Japanese" % x["k"]); continue
-        m = re.search(r"\{\{ja-readings(.*?)\n\}\}", t, re.S) or re.search(r"\{\{ja-readings(.*?)\}\}", t, re.S)
-        if not m: erros.append("verbete de %s sem {{ja-readings}}" % x["k"]); continue
+        ms = list(re.finditer(r"\{\{ja-readings(.*?)\n\}\}", t, re.S)) or list(re.finditer(r"\{\{ja-readings(.*?)\}\}", t, re.S))
+        if not ms: erros.append("verbete de %s sem {{ja-readings}}" % x["k"]); continue
+        m = ms[-1]   # um verbete pode trazer mais de um bloco (糸: o primeiro é do caractere antigo de mesma forma); as leituras de todos são guardadas
         lei = {}
-        for campo, val in re.findall(r"\|\s*(goon|kanon|toon|kanyoon|soon|on|kun|nanori)\s*=\s*([^|\n}]*)", m.group(1)):
+        for campo, val in re.findall(r"\|\s*(goon|kanon|toon|kanyoon|soon|on|kun|nanori)\s*=\s*([^|\n}]*)", "\n".join(x_.group(1) for x_ in ms)):
             itens = []
             for it in val.split(","):
                 it = it.strip()
                 if not it: continue
                 moderno = it.split("<")[0].strip()
                 itens.append({"bruto": it, "kana": re.sub(r"[-.\s]", "", moderno), "corte": moderno})
-            lei[campo] = itens
+            lei[campo] = lei.get(campo, []) + itens
         g = re.search(r"\{\{ja-kanji\|[^}]*grade=(\w+)", t)
         nomes = sorted(set(re.findall(r"\{\{ja-noun\|([ぁ-ゖー]+)[|}]", t)))
         wt[x["k"]] = {"leituras": lei, "grade": g.group(1) if g else None, "substantivos": nomes, "trecho": re.sub(r"\s+", " ", m.group(0))[:900]}
@@ -394,6 +395,113 @@ m = re.search(r"\{\{lang\|ja\|(日本語)\}\} are the kanji and (にほんご) i
 if not m: erros.append("exemplo de furigana (日本語) não achado")
 else: sai["furi_ex"] = {"w": m.group(1), "kana": m.group(2), "trecho": limpa(m.group(0))}
 sai["kanji_pal"] = kpal
+
+# ---------------------------------------------------------------- 8. frases com transliteração (e glosa palavra a palavra, quando a fonte dá): modelo {{fs interlinear}}
+def inter_blocos(s, ini="{{fs interlinear"):
+    i = 0
+    while True:
+        a = s.find(ini, i)
+        if a < 0: return
+        n = 0; j = a
+        while j < len(s):
+            if s.startswith("{{", j): n += 1; j += 2; continue
+            if s.startswith("}}", j):
+                n -= 1; j += 2
+                if n == 0: break
+                continue
+            j += 1
+        yield a, s[a:j]; i = j
+def inter_partes(b):
+    b = b[2:-2]; out = []; n = 0; cur = ""; k = 0
+    while k < len(b):
+        if b.startswith("{{", k) or b.startswith("[[", k): n += 1; cur += b[k:k + 2]; k += 2; continue
+        if b.startswith("}}", k) or b.startswith("]]", k): n -= 1; cur += b[k:k + 2]; k += 2; continue
+        if b[k] == "|" and n == 0: out.append(cur); cur = ""; k += 1; continue
+        cur += b[k]; k += 1
+    out.append(cur); return [x.strip() for x in out]
+def inter_limpa(t):
+    t = re.sub(r"\{\{no gloss\|([^{}]*)\}\}", r"\1", t); t = re.sub(r"\{\{(?:transliteration|translit)\|ja\|([^{}|]*)\}\}", r"\1", t)
+    t = re.sub(r"\{\{lang\|ja\|([^{}|]*)\}\}", r"\1", t); t = re.sub(r"\{\{gcl\|([^{}|]*)(?:\|[^{}]*)?\}\}", r"\1", t); t = re.sub(r"\{\{[Ee]fn\|[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t); t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t.replace("'''", "").replace("''", "")).strip()
+inter = []
+for nome in ["Japanese grammar", "Japanese particles"]:
+    try: s8 = le(nome.replace(" ", "_"))
+    except Exception: erros.append("página sem arquivo: " + nome); continue
+    sai["fontes"].append({"nome": "Wikipedia (en), " + nome, "url": URL + nome.replace(" ", "_"), "lic": LIC})
+    s8 = re.sub(r"<ref[^>]*?/>", "", s8); s8 = re.sub(r"<ref.*?</ref>", "", s8, flags=re.S)
+    heads = [(m.start(), inter_limpa(m.group(1))) for m in re.finditer(r"^==+\s*(.*?)\s*==+\s*$", s8, flags=re.M)]
+    for a, b in inter_blocos(s8):
+        pos = [x for x in inter_partes(b)[1:] if not re.match(r"^[a-z0-9 ]+=", x)]
+        if len(pos) < 3: continue
+        corta = lambda t: [x.strip("{} ") for x in re.findall(r"\{[^{}]*\}|\S+", t)]
+        jp, ro = corta(inter_limpa(pos[0])), corta(inter_limpa(pos[1])); t3 = inter_limpa(pos[2]); t4 = inter_limpa(pos[3]) if len(pos) > 3 else ""
+        if len(jp) != len(ro) or not jp or "," in jp[0]: continue          # listas de partículas e blocos desalinhados ficam fora
+        gl = corta(t3) if len(corta(t3)) == len(jp) and (t4 or len(pos) > 3) else None
+        en = (t4 if gl else t3).strip().strip('"')
+        marca = [i for i, w in enumerate(re.sub(r"\{\{[^{}]*\}\}", "x", pos[0]).split()) if w.startswith("'''")]
+        sec = [h for p_, h in heads if p_ < a]
+        inter.append({"id": "%s%03d" % ("g" if nome.endswith("grammar") else "p", len(inter) + 1), "pagina": nome, "secao": sec[-1] if sec else "", "jp": jp, "ro": ro, "gl": gl, "en": en, "negrito": marca, "trecho": re.sub(r"\s+", " ", b)[:500]})
+if len(inter) < 60: erros.append("esperava pelo menos 60 frases com transliteração, li %d" % len(inter))
+sai["inter"] = inter
+
+# ---------------------------------------------------------------- 9. a frase japonesa (JG05): ordem, tópico, sujeito omitido, cópula
+gr = le("Japanese_grammar")
+TR = "{{transliteration|ja|"
+def pre9(s): return pre7(re.sub(r"\{\{transliteration\|ja\|([^{}|]*)\}\}", r"\1", s))
+def nota9(chave, txt, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre9(bruto))
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": "Japanese grammar", "trecho": bruto[:400]}
+for c, a, b in [
+    ("go_final", "By contrast, the Japanese language is consistently", "head-final"),
+    ("go_verbo", "The reason for this is that in Japanese, sentences", TR + "yo}}."),
+    ("go_ka", "The particle " + TR + "ka}} turns a statement into a question", "the statement."),
+    ("go_artigo", "Note that Japanese has no articles", "''who''."),
+    ("go_topico", "In [[discourse]] [[pragmatics]], the term ''topic'' refers", "is about."),
+    ("go_duas", "Starting with [[Early Middle Japanese|Middle Japanese]]", "change form)."),
+    ("go_ga_wa", "Once a [[referent]] has been established", TR + "wa}}."),
+    ("go_cao", "To better explain the difference, the first sentence can be translated", "it's eating a sandwich\""),
+    ("go_cao2", "The first sentence answers the question", "doing?\""),
+    ("go_omite", "The grammatical [[Subject (grammar)|subject]] is", "in Japanese"),
+    ("go_omite2", "Subjects are mentioned when a topic is introduced", "their omission."),
+    ("go_omite3", "The preceding example sentence would most likely", "(or written)."),
+    ("go_espaco", "Like [[Chinese language|Chinese]] and classical", "in [[English language|English]]."),
+    ("go_frase", "Phrases have a ''single'' meaning-bearing word", "grammatical role."),
+    ("go_copula", "The [[Copula (linguistics)|copula]] " + TR + "da}} behaves", "conjugation."),
+    ("go_cop_sem", "Note that there are no potential", "adjectives."),
+    ("go_ja", "In continuative conjugations, {{nihongo||では|de wa}} is often contracted", "only possibility.")]: nota9(c, gr, a, b)
+# tabela "Conjugations of the copula": tempo × nível → formas (kana, leitura). "cont. +" = forma continuativa (で) + o que segue, como a fonte escreve.
+ta = gr.find("|+ Conjugations of the copula"); tb = gr.find("|}", ta); cop = []
+if ta < 0: erros.append("tabela da cópula não achada")
+else:
+    tempo = None
+    for linha in re.sub(r"\{\{transliteration\|ja\|([^{}|]*)\}\}", r"\1", gr[ta:tb]).split("|-")[1:]:
+        cels = [c.strip() for c in re.split(r"\n[!|]", "\n" + linha.strip()) if c.strip()]
+        if not cels: continue
+        if cels[0].startswith("rowspan"): tempo = cels[0].split("|", 1)[1].strip(); cels = cels[1:]
+        if not cels: continue
+        nivel = cels[0]; formas = []
+        for c in cels[1:]:
+            c = re.sub(r"^rowspan=\"\d+\"\|\s*", "", c)
+            for parte in c.split("{{pb}}"):
+                m = re.search(r"\{\{nihongo\|\|([^|}]*)\|\|?([^|}]*)\}\}", parte); pref = parte[:m.start()].strip() if m else parte.strip()
+                formas.append({"pre": pref, "kana": m.group(1) if m else None, "r": m.group(2) if m else None})
+        cop.append({"tempo": tempo, "nivel": nivel, "formas": formas})
+    if len(cop) < 15: erros.append("tabela da cópula: esperava 15 linhas ou mais, li %d" % len(cop))
+sai["copula"] = {"linhas": cop, "trecho": re.sub(r"\s+", " ", gr[ta:ta + 600])}
+tr = gr.find("|+ Stem forms of the copula"); trf = gr.find("|}", tr)
+sai["copula"]["radicais"] = [{"en": m.group(1), "ja": m.group(2), "nome": m.group(3), "formas": [{"kana": f.group(1), "r": f.group(2), "nivel": f.group(3) or ""} for f in re.finditer(r"\{\{nihongo\|\|([^|}]*)\|([^|}]*)\|?([^|}]*)\}\}", m.group(4))]} for m in re.finditer(r"! \{\{nihongo\|([^|}]*)\|([^|}]*)\|([^|}]*)\}\}\n\| (.*)", gr[tr:trf])]
+# exemplos em {{blockquote}}: frase, transliteração, tradução
+bq = []
+for m in re.finditer(r"\{\{blockquote\|\{\{lang\|ja\|([^{}]*)\}\}\s*\n\{\{transliteration\|ja\|([^{}]*)\}\}\s*\n\"?(.*?)\"?\}\}", gr, flags=re.S):
+    bq.append({"jp": m.group(1).replace("'''", ""), "ro": m.group(2).replace("'''", ""), "en": limpa(m.group(3)).strip('"'), "negrito": re.findall(r"'''(.*?)'''", m.group(1)), "trecho": re.sub(r"\s+", " ", m.group(0))[:300]})
+if len(bq) < 2: erros.append("exemplos da cópula (blockquote) não achados")
+sai["copula"]["ex"] = bq
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)

@@ -24,6 +24,23 @@ ipa = D["kana"]["ipa"]
 
 # tradução do site das frases de regra (a frase em inglês da fonte vai ao lado, na tela)
 NOTAS_PT = {
+ "go_final": "Em contraste, a língua japonesa é consistentemente de núcleo no fim.",
+ "go_verbo": "A razão é que, em japonês, as frases (fora uma ou outra frase invertida ou com um acréscimo depois) terminam sempre num verbo (ou em outra palavra predicativa, como os verbos adjetivos, os substantivos adjetivos e os verbos auxiliares); as únicas exceções são umas poucas partículas de fim de frase, como ka, ne e yo.",
+ "go_ka": "A partícula ka transforma uma afirmação em pergunta, enquanto as outras exprimem a atitude de quem fala diante da afirmação.",
+ "go_artigo": "Note que o japonês não tem artigos, e que a ordem diferente das palavras dispensa o pronome relativo \"que\" (who).",
+ "go_topico": "Na pragmática do discurso, o termo tópico se refere àquilo de que um trecho do discurso trata.",
+ "go_duas": "A partir do japonês médio, a gramática evoluiu de modo a distinguir explicitamente os tópicos dos não tópicos. Isso é feito por duas partículas distintas (palavras curtas que não mudam de forma).",
+ "go_ga_wa": "Uma vez que um referente foi estabelecido como tópico do monólogo ou do diálogo em curso, no japonês moderno (formal) a marca dele muda de ga para wa.",
+ "go_cao": "Para explicar melhor a diferença, a primeira frase pode ser traduzida por \"Há um cachorro comendo um sanduíche\", e a segunda por \"Falando do cachorro, ele está comendo um sanduíche\".",
+ "go_cao2": "A primeira frase responde à pergunta \"O que está acontecendo?\", e a segunda responde à pergunta \"O que o cachorro está fazendo?\"",
+ "go_omite": "O sujeito gramatical é comumente omitido em japonês.",
+ "go_omite2": "O sujeito é mencionado quando um tópico é introduzido, ou em situações em que a omissão poderia causar ambiguidade.",
+ "go_omite3": "A frase do exemplo seria dita, muito provavelmente, no meio de um discurso, em que quem \"foi ao Japão\" já está claro pelo que foi dito (ou escrito) antes.",
+ "go_espaco": "Como o chinês e o coreano clássico, o japonês escrito em geral não separa as palavras com espaços; a sua natureza aglutinante, além disso, torna o conceito de palavra bem diferente do das palavras do inglês.",
+ "go_frase": "Cada sintagma tem uma única palavra portadora de sentido, seguida de uma fila de sufixos, verbos auxiliares e partículas que modificam o sentido dela e indicam o seu papel gramatical.",
+ "go_copula": "A cópula da se comporta de modo muito parecido com um verbo ou um adjetivo quanto à conjugação.",
+ "go_cop_sem": "Note que a cópula não tem formas potencial, causativa nem passiva, tal como os adjetivos.",
+ "go_ja": "Nas conjugações continuativas, de wa (では) é muitas vezes contraído na fala em ja (じゃ); em certos tipos de fala informal, ja é preferível a de wa, ou é a única possibilidade.",
  "kj_def": "[Os kanji] são caracteres chineses logográficos, adaptados historicamente das escritas chinesas, usados na escrita do japonês.",
  "kj_com_kana": "Eles foram uma parte importante do sistema de escrita japonês no tempo do japonês antigo e ainda são usados hoje, junto com as escritas silábicas (fonográficas) derivadas depois, o hiragana e o katakana.",
  "kj_duas": "A maioria dos kanji tem duas pronúncias: kun'yomi, baseada nos sons do japonês vernáculo, em que o kanji é muitas vezes transcrito foneticamente com furigana; e on'yomi, baseada na imitação do som original do chinês médio, de quando foi emprestado do chinês escrito.",
