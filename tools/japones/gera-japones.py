@@ -24,6 +24,48 @@ ipa = D["kana"]["ipa"]
 
 # tradução do site das frases de regra (a frase em inglês da fonte vai ao lado, na tela)
 NOTAS_PT = {
+ "kj_def": "[Os kanji] são caracteres chineses logográficos, adaptados historicamente das escritas chinesas, usados na escrita do japonês.",
+ "kj_com_kana": "Eles foram uma parte importante do sistema de escrita japonês no tempo do japonês antigo e ainda são usados hoje, junto com as escritas silábicas (fonográficas) derivadas depois, o hiragana e o katakana.",
+ "kj_duas": "A maioria dos kanji tem duas pronúncias: kun'yomi, baseada nos sons do japonês vernáculo, em que o kanji é muitas vezes transcrito foneticamente com furigana; e on'yomi, baseada na imitação do som original do chinês médio, de quando foi emprestado do chinês escrito.",
+ "kj_leituras": "Um mesmo kanji pode ser usado para escrever uma ou mais palavras ou morfemas diferentes, o que leva a pronúncias diferentes, as \"leituras\".",
+ "kj_categ": "As leituras são classificadas em kun'yomi (訓読み, literalmente \"leitura do sentido\"), japonesa nativa, ou on'yomi (音読み, literalmente \"leitura do som\"), emprestada do chinês.",
+ "kj_ambas": "A maioria dos kanji tem pelo menos uma leitura de cada categoria, embora alguns tenham só uma, como kiku (菊, \"crisântemo\", leitura on) ou iwashi (鰯, \"sardinha\", leitura kun); os kanji criados no Japão (kokuji) muitas vezes só têm leituras kun'yomi.",
+ "kj_sei": "Alguns kanji comuns têm dez ou mais leituras possíveis; o exemplo comum mais complexo é 生, que se lê sei, shō, nama, ki, o-u, i-kiru, i-kasu, i-keru, u-mu, u-mareru, ha-eru e ha-yasu: oito leituras básicas (as duas primeiras são on, o resto é kun), ou 12 se os verbos aparentados forem contados em separado.",
+ "kj_kyo": "Por exemplo, 今日 se lê quase sempre kyō, \"hoje\", mas na escrita formal se lê konnichi, \"hoje em dia\".",
+ "kj_oku_sempre": "Um kanji sozinho seguido de okurigana (hiragana que faz parte da palavra), como os sufixos que se flexionam e formam verbos e adjetivos nativos, por exemplo 赤い (akai; vermelho) e 見る (miru; ver), indica sempre kun'yomi.",
+ "kj_taberu": "O okurigana pode indicar qual kun'yomi usar, como em 食べる (ta-beru) contra 食う (ku-u), os dois \"comer\"; mas isso nem sempre basta, como em 開く, que pode ser lido a-ku ou hira-ku, os dois \"abrir\".",
+ "kj_comp": "Os compostos de kanji (jukuji), em especial os yojijukugo, usam em geral, mas não sempre, o on'yomi, em geral (mas não sempre) o kan-on.",
+ "kj_niku": "牛肉 (gyū-niku; carne de boi) e 羊肉 (yō-niku; carne de carneiro) têm leituras on-on, mas 豚肉 (buta-niku; carne de porco) e 鶏肉 (tori-niku; carne de ave) têm leituras kun-on.",
+ "kj_kunkomp": "Exemplos de compostos lidos só com kun'yomi: 手紙 (tegami; carta), 日傘 (higasa; sombrinha) e o famoso 神風 (kamikaze; vento divino).",
+ "kj_sozinho": "Um kanji isolado é lido tipicamente com o kun'yomi; as exceções incluem os on'yomi 愛 (ai; amor), 禅 (Zen) e 点 (ten; marca, ponto).",
+ "kj_kin": "Nos kanji com mais de uma leitura isolada comum, como 金, que pode ser lido kin (ouro) ou kane (dinheiro, metal), só o contexto decide a leitura pretendida.",
+ "kj_norte": "Sozinhos, 北 (norte) e 東 (leste) usam os kun'yomi kita e higashi, mas 北東 (nordeste) usa o on'yomi hokutō.",
+ "kj_sensei": "Também há inconsistências entre os compostos: 生 se lê sei em 先生 (sensei; professor) mas shō em 一生 (isshō; a vida inteira), os dois on'yomi.",
+ "kj_jozu": "Um exemplo é 上手, que pode ser lido de três modos: jōzu (hábil), uwate (parte de cima) ou kamite (o lado esquerdo do palco, visto da plateia). Além disso, 上手い tem a leitura umai (hábil).",
+ "kj_ashita": "De modo mais sutil, 明日 tem três leituras, todas \"amanhã\": ashita (informal), asu (polida) e myōnichi (formal).",
+ "kj_kyoiku": "Os kyōiku kanji (教育漢字, \"kanji da educação\") são os 1.026 primeiros kanji que as crianças japonesas aprendem na escola primária, do primeiro ao sexto ano.",
+ "kj_joyo": "Os jōyō kanji (常用漢字, kanji de uso regular) são 2.136 caracteres: todos os kyōiku kanji e mais 1.110 ensinados nos anos seguintes da escola.",
+ "kj_furi": "Por causa das ambiguidades, os kanji às vezes trazem a pronúncia daquele contexto escrita em caracteres pequenos chamados furigana (kana pequeno escrito em cima ou à direita do caractere, como em 振仮名 (ふりがな)) ou kumimoji (kana pequeno escrito na linha, depois do caractere). Isso vale em especial nos textos para crianças ou para estrangeiros que estão aprendendo.",
+ "on_varias": "Um mesmo kanji pode ter vários on'yomi, que refletem as pronúncias chinesas de épocas ou regiões diferentes.",
+ "on_uso": "Em geral, os on'yomi são usados em palavras técnicas e compostas, na maioria empréstimos da China antiga, enquanto o kun'yomi nativo é usado em palavras simples, sozinhas.",
+ "on_jukugo": "Os on'yomi aparecem sobretudo nas palavras compostas de vários kanji (熟語, jukugo), muitas delas resultado da adoção, junto com os próprios kanji, de palavras chinesas para conceitos que não existiam em japonês ou que não se diziam com a mesma elegância com palavras nativas.",
+ "on_forma": "Assim, a maioria dos on'yomi tem duas moras (batidas), e a segunda é o alongamento da vogal da primeira (para ei, ō ou ū), a vogal i, uma das sílabas ku, ki, tsu, chi, fu (esta, histórica; depois se fundiu em ō e ū) ou o n moraico, escolhidas por se aproximarem das consoantes finais do chinês médio.",
+ "kun_def": "[O kun'yomi] é o modo de ler os kanji com a palavra japonesa nativa que correspondia ao sentido do caractere chinês quando ele foi introduzido.",
+ "kun_uso": "Em geral, as leituras kun'yomi são usadas em palavras simples, sozinhas, inclusive na maioria dos verbos, enquanto as on'yomi são usadas em palavras compostas, técnicas.",
+ "kun_tam": "A maioria dos kun'yomi de substantivo ou de adjetivo tem duas ou três sílabas, e os de verbo costumam ter de uma a três, sem contar o hiragana que vem depois, chamado okurigana.",
+ "kun_oku": "O okurigana não é considerado parte da leitura interna do caractere, embora faça parte da leitura da palavra.",
+ "kun_sem": "Como nos on'yomi, pode haver vários kun'yomi para o mesmo kanji, e alguns kanji não têm kun'yomi nenhum.",
+ "kun_leste": "Por exemplo, o caractere de leste, 東, tem o on'yomi tō, do chinês médio tung. Mas o japonês já tinha duas palavras para \"leste\": higashi e azuma. Assim, o kanji 東 ganhou essas duas leituras como kun'yomi.",
+ "oku_def": "[Okurigana] são sufixos em kana que vêm depois dos radicais em kanji nas palavras escritas do japonês.",
+ "oku_dois": "Eles servem a dois propósitos: flexionar adjetivos e verbos, e forçar um kanji a ter um sentido específico e a ser lido de um certo modo.",
+ "oku_ex": "Por exemplo, o verbo na forma simples 見る (miru, \"ver\") passa ao passado 見た (mita, \"viu\"): 見 é o radical em kanji, e る e た são okurigana, escritos em hiragana.",
+ "oku_hira": "No uso moderno, o okurigana é escrito quase sempre em hiragana; no passado o katakana também era comum.",
+ "fu_def": "[Furigana] é um auxílio de leitura do japonês: kana pequeno (hiragana ou katakana), em geral impresso em cima ou ao lado do kanji, ou às vezes de outros caracteres, para indicar a pronúncia ou, em alguns casos, o sentido.",
+ "fu_uso": "[No japonês moderno,] é usado em geral em materiais para crianças ou para quem está aprendendo, ou para indicar leituras raras, fora do padrão ou ambíguas.",
+ "fu_hira": "O furigana é escrito quase sempre em hiragana, embora em certos casos venha em katakana.",
+ "fu_onde": "No texto vertical (tategaki, 縦書き), o furigana fica em geral à direita do texto; no horizontal (yokogaki, 横書き), em geral em cima do texto.",
+ "fu_ex": "No exemplo acima, 日本語 são os kanji e にほんご é o furigana, escrito em hiragana para indicar a pronúncia.",
+ "fu_tam": "O furigana tem em geral um tamanho tal que 2 letras de kana cabem em cima de 1 kanji.",
  "mora": "Com poucas exceções, cada mora do japonês é representada por um caractere (ou por um dígrafo) em cada sistema.",
  "dakuten": "Com a marca dakuten ( ゛), uma consoante surda vira sonora: k→g, ts/s→z, t→d, h/f→b e ch/sh→j (e também u→v(u)).",
  "handakuten": "O hiragana que começa com som de h (ou f) também pode receber a marca handakuten ( ゜), que troca o h (f) por p.",
@@ -231,10 +273,44 @@ for w, v in sorted(D.get("kata_wt", {}).items()):
     if not d or r is None: fora_wt.append(w); continue   # a palavra em inglês exigida não está em nenhuma definição do verbete: fica fora
     KATA.append({"k": w, "r": r, "en": d[:80], "pt": KW_PT[w], "g": "nome" if w in ("ブラジル", "ドイツ", "ロシア", "インド", "アメリカ") else "emprestada", "de": "wt", "lingua": LING.get(v.get("lingua") or "", v.get("lingua")), "origem": v.get("origem")})
 
+# ---------------------------------------------------------------- kanji em palavras: o que as fontes escrevem com a leitura (JG04)
+# (palavra, leitura) → [tradução do site, o que a FONTE diz da leitura (kun | on | on-on | kun-on | None = a frase não diz), nota em que está, pedaço da nota que sustenta]
+KW4_PT = {("赤い", "akai"): ["vermelho", "kun", "kj_oku_sempre", "always indicates kun'yomi"], ("見る", "miru"): ["ver", "kun", "kj_oku_sempre", "always indicates kun'yomi"],
+ ("見た", "mita"): ["viu", "kun", "oku_ex", "are okurigana"], ("食べる", "ta-beru"): ["comer", "kun", "kj_taberu", "which kun'yomi to use"], ("食う", "ku-u"): ["comer", "kun", "kj_taberu", "which kun'yomi to use"],
+ ("開く", "a-ku"): ["abrir", "kun", "kj_taberu", "which kun'yomi to use"], ("開く", "hira-ku"): ["abrir", "kun", "kj_taberu", "which kun'yomi to use"],
+ ("牛肉", "gyū-niku"): ["carne de boi", "on-on", "kj_niku", "have on-on readings"], ("羊肉", "yō-niku"): ["carne de carneiro", "on-on", "kj_niku", "have on-on readings"],
+ ("豚肉", "buta-niku"): ["carne de porco", "kun-on", "kj_niku", "have kun-on readings"], ("鶏肉", "tori-niku"): ["carne de ave", "kun-on", "kj_niku", "have kun-on readings"],
+ ("手紙", "tegami"): ["carta", "kun", "kj_kunkomp", "fully kun'yomi compounds"], ("日傘", "higasa"): ["sombrinha", "kun", "kj_kunkomp", "fully kun'yomi compounds"], ("神風", "kamikaze"): ["vento divino", "kun", "kj_kunkomp", "fully kun'yomi compounds"],
+ ("愛", "ai"): ["amor", "on", "kj_sozinho", "exceptions include the on'yomi"], ("点", "ten"): ["marca, ponto", "on", "kj_sozinho", "exceptions include the on'yomi"],
+ ("金", "kin"): ["ouro", None, "kj_kin", "kin (gold)"], ("金", "kane"): ["dinheiro, metal", None, "kj_kin", "kane (money, metal)"],
+ ("北", "kita"): ["norte", "kun", "kj_norte", "use the kun'yomi kita and higashi"], ("東", "higashi"): ["leste", "kun", "kj_norte", "use the kun'yomi kita and higashi"], ("北東", "hokutō"): ["nordeste", "on", "kj_norte", "uses the on'yomi hokutō"],
+ ("先生", "sensei"): ["professor", "on", "kj_sensei", "(both on'yomi)"], ("一生", "isshō"): ["a vida inteira", "on", "kj_sensei", "(both on'yomi)"],
+ ("上手", "jōzu"): ["hábil", None, "kj_jozu", "jōzu (skilled)"], ("上手", "uwate"): ["parte de cima", None, "kj_jozu", "uwate (upper part)"],
+ ("明日", "ashita"): ["amanhã (informal)", None, "kj_ashita", "ashita (casual)"], ("明日", "asu"): ["amanhã (polida)", None, "kj_ashita", "asu (polite)"], ("明日", "myōnichi"): ["amanhã (formal)", None, "kj_ashita", "myōnichi (formal)"],
+ ("今日", "kyō"): ["hoje", None, "kj_kyo", "kyō, meaning \"today\""], ("今日", "konnichi"): ["hoje em dia", None, "kj_kyo", "konnichi, meaning \"nowadays\""]}
+KP = D.get("kanji_pal", [])
+exige(set(KW4_PT) == set((x["w"], x["r"]) for x in KP), "KW4_PT e as palavras de kanji da fonte não batem: %s" % sorted(set(KW4_PT) ^ set((x["w"], x["r"]) for x in KP)))
+KJW = []
+for x in KP:
+    pt, tipo, nk, ped = KW4_PT[(x["w"], x["r"])]
+    exige(nk in D["notas"] and ped in D["notas"][nk]["en"], "a nota %s não sustenta %s %s: falta \"%s\"" % (nk, x["w"], x["r"], ped))
+    exige(x["w"] in D["notas"][nk]["en"], "a nota %s não traz a palavra %s" % (nk, x["w"]))
+    o = next((y for y in KJW if y["w"] == x["w"]), None)
+    if not o: o = {"w": x["w"], "l": []}; KJW.append(o)
+    o["l"].append({"r": x["r"], "en": x["en"], "pt": pt, "fonte": tipo, "nota": nk})
+FE = D.get("furi_ex"); exige(FE and romaji(FE["kana"]) == "nihongo", "o exemplo de furigana da fonte não se lê nihongo")
+FURI = {"w": FE["w"], "kana": FE["kana"], "r": romaji(FE["kana"]), "nota": "fu_ex"}
+# as três contas que a página mostra (lidas das frases, para não escrever número à mão)
+import re as _re
+def _num(nk, padrao):
+    m = _re.search(padrao, D["notas"][nk]["en"]); exige(m, "número não achado na nota " + nk); return int(m.group(1).replace(",", ""))
+KJN = {"kyoiku": _num("kj_kyoiku", r"are the ([\d,]+) first kanji"), "joyo": _num("kj_joyo", r"are ([\d,]+) characters"), "mais": _num("kj_joyo", r"plus ([\d,]+) additional"), "ano1": len(K1)}
+exige(KJN["kyoiku"] + KJN["mais"] == KJN["joyo"], "as contas das listas de kanji não fecham")
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

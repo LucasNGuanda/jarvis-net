@@ -290,6 +290,111 @@ if WT:
         kwt[w] = {"defs": defs[:4], "lingua": em.group(1) if em else None, "origem": em.group(2) if em else None, "classe": cl.group(1) if cl else None, "trecho": (em.group(0) + " … " if em else "") + "# " + defs[0]}
 sai["kata_wt"] = kwt
 
+# ---------------------------------------------------------------- 7. kanji: leituras on e kun, okurigana, furigana e as palavras que a fonte escreve com a leitura
+def pre7(s):
+    s = re.sub(r"</?nowiki>", "", s); s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"\{\{translit\|ja\|([^{}|\[\]]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{lang\|ja\|\[\[(?:[^\]|]*\|)?([^\]]*)\]\]\}\}", r"\1", s)
+    s = re.sub(r"\{\{ruby-ja\|([^|}]*)\|([^|}]*)\}\}", r"\1 (\2)", s)
+    s = re.sub(r"\{\{(?:abbr)\|([^|}]*)\|[^}]*\}\}", r"\1", s)
+    s = re.sub(r"\{\{(?:em|lit|gloss)\|([^{}|]*)\}\}", r"\1", s)
+    s = re.sub(r"\{\{[Nn]ihongo2\|(?:\[\[(?:[^\]|]*\|)?)?([^{}|\]]+)(?:\]\])?\}\}", r"\1", s)
+    s = re.sub(r"\{\{translit\|ja\|\[\[(?:[^\]|]*\|)?([^\]]*)\]\]\}\}", r"\1", s)
+    def nih(m):
+        p = [x.strip() for x in m.group(1).split("|") if not x.startswith("lead=")]
+        p += [""] * (3 - len(p)); en, ja, ro = p[0], p[1], p[2]; extra = p[3] if len(p) > 3 else ""
+        cab = en or ro; den = ", ".join(x for x in [ja, ro if en else "", extra] if x)
+        return cab + (" (" + den + ")" if den else "")
+    for _ in range(2): s = re.sub(r"\{\{[Nn]ihongo\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", nih, s)
+    return s
+def nota7(chave, pagina, txt, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre7(bruto))
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": pagina, "trecho": bruto[:400]}
+kj = le("Kanji"); onp = le("On'yomi"); kup = le("Kun'yomi"); okp = le("Okurigana"); fup = le("Furigana")
+for nome in ["Kanji", "On'yomi", "Kun'yomi", "Okurigana", "Furigana"]:
+    sai["fontes"].append({"nome": "Wikipedia (en), " + nome, "url": URL + nome.replace(" ", "_"), "lic": LIC})
+T = "{{translit|ja|"
+for c, a, b in [
+    ("kj_def", "are [[logographic]] [[Chinese characters]]", "[[Japanese language|Japanese]]."),
+    ("kj_com_kana", "They comprised a major part", "{{translit|ja|[[katakana]]}}."),
+    ("kj_duas", "Most ''Kanji'' characters have two [[pronunciation]]s", "[[written Chinese]]."),
+    ("kj_leituras", "Individual kanji may be used to write one or more different words", "\"readings.\""),
+    ("kj_categ", "Readings are categorized as either", "borrowed from Chinese."),
+    ("kj_ambas", "Most kanji have at least a single reading of each category", T + "kun'yomi}} readings."),
+    ("kj_sei", "Some common kanji have ten or more possible readings", "counted as distinct."),
+    ("kj_kyo", "For example, {{lang|ja|今日}} is mostly read", "\"nowadays\"."),
+    ("kj_oku_sempre", "A single kanji followed by " + T + "okurigana}}", "indicates " + T + "kun'yomi}}."),
+    ("kj_taberu", T + "Okurigana}} can indicate which", "both meaning \"(to) open\"."),
+    ("kj_comp", "Kanji compounds (" + T + "jukuji}})", T + "kan-on}}."),
+    ("kj_niku", "{{Nihongo2|牛肉}} (" + T + "gyū-niku}}; beef)", T + "kun-on}} readings."),
+    ("kj_kunkomp", "Examples of fully ''kun'yomi'' compounds include", "divine wind)."),
+    ("kj_sozinho", "Kanji in isolation are typically read", "mark, dot)."),
+    ("kj_kin", "For kanji with multiple common isolated readings", "intended reading."),
+    ("kj_norte", "Alone, {{Nihongo2|北}} (north)", T + "hokutō}}."),
+    ("kj_sensei", "Inconsistencies also occur between compounds", "(both ''on'yomi'')."),
+    ("kj_jozu", "One example is {{Nihongo2|上手}}", T + "umai}} (skilled)."),
+    ("kj_ashita", "More subtly, {{Nihongo2|明日}}", "(formal)."),
+    ("kj_kyoiku", "The {{Nihongo||教育漢字|kyōiku kanji", "sixth grade."),
+    ("kj_joyo", "The {{Nihongo||常用漢字|jōyō kanji|regular-use kanji}} are 2,136", "high school."),
+    ("kj_furi", "Because of the ambiguities involved", "foreign learners.")]: nota7(c, "Kanji", kj, a, b)
+for c, a, b in [
+    ("on_varias", "A single ''kanji'' might have multiple ''on'yomi'' pronunciations", "periods or regions."),
+    ("on_uso", "Generally, ''on'yomi'' pronunciations are used for technical", "simpler words."),
+    ("on_jukugo", "''On'yomi'' primarily occur in", "native words."),
+    ("on_forma", "Thus most ''on'yomi'' are composed of two", "Middle Chinese.")]: nota7(c, "On'yomi", onp, a, b)
+for c, a, b in [
+    ("kun_def", "is the way of reading [[kanji]] characters using", "when it was introduced."),
+    ("kun_uso", "Generally, ''kun'yomi'' readings are used for simple", "technical words."),
+    ("kun_tam", "Most noun or adjective ''kun'yomi'' are two to three syllables long", "called ''[[okurigana]]''."),
+    ("kun_oku", "''Okurigana'' are not considered to be part", "of the word."),
+    ("kun_sem", "As with ''[[on'yomi]]'', there can be multiple", "at all."),
+    ("kun_leste", "For instance, the character for [[east]]", "as ''kun'yomi''.")]: nota7(c, "Kun'yomi", kup, a, b)
+for c, a, b in [
+    ("oku_def", "are [[kana]] suffixes following [[kanji]] stems", "written words."),
+    ("oku_dois", "They serve two purposes", "read a certain way."),
+    ("oku_ex", "For example, the plain verb form", "[[hiragana]] script."),
+    ("oku_hira", "In modern usage, okurigana are almost invariably written", "in the past.")]: nota7(c, "Okurigana", okp, a, b)
+for c, a, b in [
+    ("fu_def", "is a [[Japanese language|Japanese]] reading aid", "some cases meaning."),
+    ("fu_uso", "it is usually used in children's", "[[kanji readings]]."),
+    ("fu_hira", "Furigana is most often written in [[hiragana]]", "[[katakana]]."),
+    ("fu_onde", "In vertical text,", "above the text"),
+    ("fu_ex", "In the example above,", "the pronunciation."),
+    ("fu_tam", "Furigana are generally sized so that", "1 kanji.")]: nota7(c, "Furigana", fup, a, b)
+# palavras que as fontes escrevem com a leitura: [palavra, leitura como a fonte escreve, sentido em inglês da fonte, pedaço literal que tem de estar na página]
+PALF = [
+ ("赤い", "akai", "red", "Kanji", "赤い (''akai''; red)"), ("見る", "miru", "to see", "Kanji", "見る (''miru''; to see)"),
+ ("見た", "mita", "saw", "Okurigana", "(''mita'', \"saw\")"),
+ ("食べる", "ta-beru", "(to) eat", "Kanji", "{{Nihongo2|食べる}} (" + T + "ta-beru}})"), ("食う", "ku-u", "(to) eat", "Kanji", "{{Nihongo2|食う}} (" + T + "ku-u}})"),
+ ("開く", "a-ku", "(to) open", "Kanji", T + "a-ku}} or " + T + "hira-ku}}"), ("開く", "hira-ku", "(to) open", "Kanji", T + "a-ku}} or " + T + "hira-ku}}"),
+ ("牛肉", "gyū-niku", "beef", "Kanji", "{{Nihongo2|牛肉}} (" + T + "gyū-niku}}; beef)"), ("羊肉", "yō-niku", "mutton", "Kanji", "{{Nihongo2|羊肉}} (" + T + "yō-niku}}; mutton)"),
+ ("豚肉", "buta-niku", "pork", "Kanji", "{{Nihongo2|豚肉}} (" + T + "buta-niku}}; pork)"), ("鶏肉", "tori-niku", "poultry", "Kanji", "{{Nihongo2|鶏肉}} (" + T + "tori-niku}}; poultry)"),
+ ("手紙", "tegami", "letter", "Kanji", "{{Nihongo2|手紙}} (" + T + "tegami}}; letter)"), ("日傘", "higasa", "parasol", "Kanji", "{{Nihongo2|日傘}} (" + T + "higasa}}; parasol)"),
+ ("神風", "kamikaze", "divine wind", "Kanji", "{{Nihongo2|神風}} (" + T + "[[kamikaze]]}}; divine wind)"),
+ ("愛", "ai", "love", "Kanji", "{{Nihongo2|愛}} (" + T + "ai}}; love)"), ("点", "ten", "mark, dot", "Kanji", "{{Nihongo2|点}} (" + T + "ten}}; mark, dot)"),
+ ("金", "kin", "gold", "Kanji", T + "kin}} (gold)"), ("金", "kane", "money, metal", "Kanji", T + "kane}} (money, metal)"),
+ ("北", "kita", "north", "Kanji", "{{Nihongo2|北}} (north)"), ("東", "higashi", "east", "Kanji", "{{Nihongo2|東}} (east)"), ("北東", "hokutō", "northeast", "Kanji", "{{Nihongo2|北東}} (northeast)"),
+ ("先生", "sensei", "teacher", "Kanji", "{{Nihongo2|先生}} (" + T + "sensei}}; teacher)"), ("一生", "isshō", "one's whole life", "Kanji", "{{Nihongo2|一生}} (" + T + "isshō}}; one's whole life)"),
+ ("上手", "jōzu", "skilled", "Kanji", T + "jōzu}} (skilled)"), ("上手", "uwate", "upper part", "Kanji", T + "uwate}} (upper part)"),
+ ("明日", "ashita", "tomorrow (casual)", "Kanji", T + "ashita}} (casual)"), ("明日", "asu", "tomorrow (polite)", "Kanji", T + "asu}} (polite)"), ("明日", "myōnichi", "tomorrow (formal)", "Kanji", T + "myōnichi}} (formal)"),
+ ("今日", "kyō", "today", "Kanji", "mostly read " + T + "kyō}}, meaning \"today\""), ("今日", "konnichi", "nowadays", "Kanji", "it is read " + T + "konnichi}}, meaning \"nowadays\"")]
+pgs = {"Kanji": kj, "Okurigana": okp}; kpal = []
+for w, r, en, pg, ped in PALF:
+    t = pgs[pg]; i = t.find(ped)
+    if i < 0 or w not in t or r not in t: erros.append("palavra de kanji sem trecho na fonte: %s %s" % (w, r)); continue
+    ini = max(t.rfind(". ", 0, i), t.rfind("\n", 0, i)) + 1; fim = t.find(". ", i + len(ped)); fim = len(t) if fim < 0 else fim + 1
+    kpal.append({"w": w, "r": r, "en": en, "pagina": pg, "trecho": limpa(pre7(t[ini:fim]))[:420]})
+m = re.search(r"\{\{lang\|ja\|(日本語)\}\} are the kanji and (にほんご) is the furigana", fup)
+if not m: erros.append("exemplo de furigana (日本語) não achado")
+else: sai["furi_ex"] = {"w": m.group(1), "kana": m.group(2), "trecho": limpa(m.group(0))}
+sai["kanji_pal"] = kpal
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

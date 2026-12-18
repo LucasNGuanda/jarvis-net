@@ -24,6 +24,31 @@
    "nome": "Wiktionary (en), verbetes dos kanji",
    "url": "https://en.wiktionary.org/wiki/",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Kanji",
+   "url": "https://en.wikipedia.org/wiki/Kanji",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), On'yomi",
+   "url": "https://en.wikipedia.org/wiki/On'yomi",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Kun'yomi",
+   "url": "https://en.wikipedia.org/wiki/Kun'yomi",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Okurigana",
+   "url": "https://en.wikipedia.org/wiki/Okurigana",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Furigana",
+   "url": "https://en.wikipedia.org/wiki/Furigana",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -1676,6 +1701,216 @@
    "en": "These combinations are used mainly to represent the sounds in words in other languages.",
    "pagina": "Hepburn romanization",
    "trecho": "These combinations are used mainly to represent the sounds in words in other languages."
+  },
+  "kj_def": {
+   "en": "are logographic Chinese characters, historically adapted from Chinese writing scripts, used in the writing of Japanese.",
+   "pagina": "Kanji",
+   "trecho": "are [[logographic]] [[Chinese characters]], historically adapted from [[Chinese family of scripts|Chinese writing scripts]], used in the [[writing]] of [[Japanese language|Japanese]]."
+  },
+  "kj_com_kana": {
+   "en": "They comprised a major part of the Japanese writing system during the time of Old Japanese and are still used today, along with the subsequently derived syllabic (phonographic) scripts of hiragana and katakana.",
+   "pagina": "Kanji",
+   "trecho": "They comprised a major part of the [[Japanese writing system]] during the time of [[Old Japanese]] and are still used today, along with the subsequently derived [[syllabary|syllabic]] ([[phonogram (linguistics)|phonograph]]ic) [[writing system|script]]s of {{translit|ja|[[hiragana]]}} and {{translit|ja|[[katakana]]}}."
+  },
+  "kj_duas": {
+   "en": "Most Kanji characters have two pronunciations: kun'yomi, based on the sounds of vernacular Japanese, where the Kanji is often phonetically transcribed with furigana; and on'yomi, based on the imitation of the original Middle Chinese sound when it was borrowed from written Chinese.",
+   "pagina": "Kanji",
+   "trecho": "Most ''Kanji'' characters have two [[pronunciation]]s: ''[[kun'yomi]]'', based on the sounds of [[vernacular]] Japanese, where the ''Kanji'' is often [[phonetic transcription|phonetically transcribed]] with ''[[furigana]]''; and ''[[on'yomi]]'', based on the imitation of the original [[Middle Chinese]] sound when it was [[loanword|borrowed]] from [[written Chinese]]."
+  },
+  "kj_leituras": {
+   "en": "Individual kanji may be used to write one or more different words or morphemes, leading to different pronunciations or \"readings.\"",
+   "pagina": "Kanji",
+   "trecho": "Individual kanji may be used to write one or more different words or [[morphemes]], leading to different pronunciations or \"readings.\""
+  },
+  "kj_categ": {
+   "en": "Readings are categorized as either kun'yomi (訓読み) (literally \"meaning reading\"), native Japanese, or on'yomi (音読み) (literally \"sound reading\"), borrowed from Chinese.",
+   "pagina": "Kanji",
+   "trecho": "Readings are categorized as either {{Nihongo|kun'yomi|訓読み}} (literally \"meaning reading\"), native Japanese, or {{Nihongo|on'yomi|音読み}} (literally \"sound reading\"), borrowed from Chinese."
+  },
+  "kj_ambas": {
+   "en": "Most kanji have at least a single reading of each category, though some have only one, such as kiku (菊, \"chrysanthemum\", an on-reading) or iwashi (鰯, \"sardine\", a kun-reading); Japanese-coined kanji (kokuji) often only have kun'yomi readings.",
+   "pagina": "Kanji",
+   "trecho": "Most kanji have at least a single reading of each category, though some have only one, such as {{Nihongo||菊|kiku|\"chrysanthemum\", an {{translit|ja|on}}-reading}} or {{Nihongo||鰯|iwashi|\"sardine\", a {{translit|ja|kun}}-reading}}; Japanese-coined kanji ({{translit|ja|kokuji}}) often only have {{translit|ja|kun'yomi}} readings."
+  },
+  "kj_sei": {
+   "en": "Some common kanji have ten or more possible readings; the most complex common example is 生, which is read as sei, shō, nama, ki, o-u, i-kiru, i-kasu, i-keru, u-mu, u-mareru, ha-eru, and ha-yasu, totaling eight basic readings (the first two are on, while the rest are kun), or 12 if related verbs are counted as distinct.",
+   "pagina": "Kanji",
+   "trecho": "Some common kanji have ten or more possible readings; the most complex common example is {{lang|ja|[[Okurigana#生|生]]}}, which is read as {{translit|ja|sei}}, {{translit|ja|shō}}, {{translit|ja|nama}}, {{translit|ja|ki}}, {{translit|ja|o-u}}, {{translit|ja|i-kiru}}, {{translit|ja|i-kasu}}, {{translit|ja|i-keru}}, {{translit|ja|u-mu}}, {{translit|ja|u-mareru}}, {{translit|ja|ha-eru}}, and {{translit"
+  },
+  "kj_kyo": {
+   "en": "For example, 今日 is mostly read kyō, meaning \"today\", but in formal writing it is read konnichi, meaning \"nowadays\".",
+   "pagina": "Kanji",
+   "trecho": "For example, {{lang|ja|今日}} is mostly read {{translit|ja|kyō}}, meaning \"today\", but in formal writing it is read {{translit|ja|konnichi}}, meaning \"nowadays\"."
+  },
+  "kj_oku_sempre": {
+   "en": "A single kanji followed by okurigana (hiragana forming part of a word)—such as the inflectable suffixes forming native verbs and adjectives like 赤い (akai; red) and 見る (miru; to see)—always indicates kun'yomi.",
+   "pagina": "Kanji",
+   "trecho": "A single kanji followed by {{translit|ja|okurigana}} ({{translit|ja|hiragana}} forming part of a word)—such as the inflectable suffixes forming native verbs and adjectives like 赤い (''akai''; red) and 見る (''miru''; to see)—''always'' indicates {{translit|ja|kun'yomi}}."
+  },
+  "kj_taberu": {
+   "en": "Okurigana can indicate which kun'yomi to use, as in 食べる (ta-beru) versus 食う (ku-u), both meaning \"(to) eat\", but this is not always sufficient, as in 開く, which may be read as a-ku or hira-ku, both meaning \"(to) open\".",
+   "pagina": "Kanji",
+   "trecho": "{{translit|ja|Okurigana}} can indicate which {{translit|ja|kun'yomi}} to use, as in {{Nihongo2|食べる}} ({{translit|ja|ta-beru}}) versus {{Nihongo2|食う}} ({{translit|ja|ku-u}}), both meaning \"(to) eat\", but this is not always sufficient, as in {{Nihongo2|開く}}, which may be read as {{translit|ja|a-ku}} or {{translit|ja|hira-ku}}, both meaning \"(to) open\"."
+  },
+  "kj_comp": {
+   "en": "Kanji compounds (jukuji), especially yojijukugo, usually, but not always, use on'yomi, usually (but not always) kan-on.",
+   "pagina": "Kanji",
+   "trecho": "Kanji compounds ({{translit|ja|jukuji}}), especially [[yojijukugo]], usually, but not always, use {{translit|ja|on'yomi}}, usually (but not always) {{translit|ja|kan-on}}."
+  },
+  "kj_niku": {
+   "en": "牛肉 (gyū-niku; beef) and 羊肉 (yō-niku; mutton) have on-on readings, but 豚肉 (buta-niku; pork) and 鶏肉 (tori-niku; poultry) have kun-on readings.",
+   "pagina": "Kanji",
+   "trecho": "{{Nihongo2|牛肉}} ({{translit|ja|gyū-niku}}; beef) and {{Nihongo2|羊肉}} ({{translit|ja|yō-niku}}; mutton) have {{translit|ja|on-on}} readings, but {{Nihongo2|豚肉}} ({{translit|ja|buta-niku}}; pork) and {{Nihongo2|鶏肉}} ({{translit|ja|tori-niku}}; poultry) have {{translit|ja|kun-on}} readings."
+  },
+  "kj_kunkomp": {
+   "en": "Examples of fully kun'yomi compounds include 手紙 (tegami; letter), 日傘 (higasa; parasol), and the infamous 神風 (kamikaze; divine wind).",
+   "pagina": "Kanji",
+   "trecho": "Examples of fully ''kun'yomi'' compounds include {{Nihongo2|手紙}} ({{translit|ja|tegami}}; letter), {{Nihongo2|日傘}} ({{translit|ja|higasa}}; parasol), and the infamous {{Nihongo2|神風}} ({{translit|ja|[[kamikaze]]}}; divine wind)."
+  },
+  "kj_sozinho": {
+   "en": "Kanji in isolation are typically read using their kun'yomi; exceptions include the on'yomi 愛 (ai; love), 禅 (Zen), and 点 (ten; mark, dot).",
+   "pagina": "Kanji",
+   "trecho": "Kanji in isolation are typically read using their {{translit|ja|kun'yomi}}; exceptions include the ''on'yomi'' {{Nihongo2|愛}} ({{translit|ja|ai}}; love), {{Nihongo2|禅}} ({{translit|ja|[[Zen]]}}), and {{Nihongo2|点}} ({{translit|ja|ten}}; mark, dot)."
+  },
+  "kj_kin": {
+   "en": "For kanji with multiple common isolated readings, such as 金, which may be read as kin (gold) or kane (money, metal), only context can determine the intended reading.",
+   "pagina": "Kanji",
+   "trecho": "For kanji with multiple common isolated readings, such as {{Nihongo2|金}}, which may be read as {{translit|ja|kin}} (gold) or {{translit|ja|kane}} (money, metal), only context can determine the intended reading."
+  },
+  "kj_norte": {
+   "en": "Alone, 北 (north) and 東 (east) use the kun'yomi kita and higashi, but 北東 (northeast), uses the on'yomi hokutō.",
+   "pagina": "Kanji",
+   "trecho": "Alone, {{Nihongo2|北}} (north) and {{Nihongo2|東}} (east) use the {{translit|ja|kun'yomi}} {{translit|ja|kita}} and {{translit|ja|higashi}}, but {{Nihongo2|北東}} (northeast), uses the {{translit|ja|on'yomi}} {{translit|ja|hokutō}}."
+  },
+  "kj_sensei": {
+   "en": "Inconsistencies also occur between compounds; 生 is read as sei in 先生 (sensei; teacher) but as shō in 一生 (isshō; one's whole life) (both on'yomi).",
+   "pagina": "Kanji",
+   "trecho": "Inconsistencies also occur between compounds; {{Nihongo2|生}} is read as {{translit|ja|sei}} in {{Nihongo2|先生}} ({{translit|ja|sensei}}; teacher) but as {{translit|ja|shō}} in {{Nihongo2|一生}} ({{translit|ja|isshō}}; one's whole life) (both ''on'yomi'')."
+  },
+  "kj_jozu": {
+   "en": "One example is 上手, which can be read in three different ways: jōzu (skilled), uwate (upper part), or kamite (stage left/house right). In addition, 上手い has the reading umai (skilled).",
+   "pagina": "Kanji",
+   "trecho": "One example is {{Nihongo2|上手}}, which can be read in three different ways: {{translit|ja|jōzu}} (skilled), {{translit|ja|uwate}} (upper part), or {{translit|ja|kamite}} ([[Blocking (stage)#Stage directions|stage left/house right]]). In addition, {{Nihongo2|上手い}} has the reading {{translit|ja|umai}} (skilled)."
+  },
+  "kj_ashita": {
+   "en": "More subtly, 明日 has three different readings, all meaning \"tomorrow\": ashita (casual), asu (polite), and myōnichi (formal).",
+   "pagina": "Kanji",
+   "trecho": "More subtly, {{Nihongo2|明日}} has three different readings, all meaning \"tomorrow\": {{translit|ja|ashita}} (casual), {{translit|ja|asu}} (polite), and {{translit|ja|myōnichi}} (formal)."
+  },
+  "kj_kyoiku": {
+   "en": "The kyōiku kanji (教育漢字, lit. \"education kanji\") are the 1,026 first kanji characters that Japanese children learn in elementary school, from first grade to sixth grade.",
+   "pagina": "Kanji",
+   "trecho": "The {{Nihongo||教育漢字|kyōiku kanji|{{abbr|lit.|literally}} \"education kanji\"}} are the 1,026 first kanji characters that Japanese children learn in elementary school, from first grade to sixth grade."
+  },
+  "kj_joyo": {
+   "en": "The jōyō kanji (常用漢字, regular-use kanji) are 2,136 characters consisting of all the kyōiku kanji, plus 1,110 additional kanji taught in junior high and high school.",
+   "pagina": "Kanji",
+   "trecho": "The {{Nihongo||常用漢字|jōyō kanji|regular-use kanji}} are 2,136 characters consisting of all the {{translit|ja|kyōiku}} kanji, plus 1,110 additional kanji taught in junior high and high school."
+  },
+  "kj_furi": {
+   "en": "Because of the ambiguities involved, kanji sometimes have their pronunciation for the given context spelled out in ruby characters known as furigana, (small kana written above or to the right of the character, e.g. 振仮名 (ふりがな)) or kumimoji (small kana written in-line after the character). This is especially true in texts for children or foreign learners.",
+   "pagina": "Kanji",
+   "trecho": "Because of the ambiguities involved, kanji sometimes have their pronunciation for the given context spelled out in [[ruby character]]s known as {{translit|ja|[[furigana]]}}, (small {{translit|ja|[[kana]]}} written above or to the right of the character, e.g. {{ruby-ja|振仮名|ふりがな}}) or {{translit|ja|kumimoji}} (small {{translit|ja|kana}} written in-line after the character). This is especially true i"
+  },
+  "on_varias": {
+   "en": "A single kanji might have multiple on'yomi pronunciations, reflecting the Chinese pronunciations from different time periods or regions.",
+   "pagina": "On'yomi",
+   "trecho": "A single ''kanji'' might have multiple ''on'yomi'' pronunciations, reflecting the Chinese pronunciations from different time periods or regions."
+  },
+  "on_uso": {
+   "en": "Generally, on'yomi pronunciations are used for technical, compound words, which were mostly foreign loanwords from Ancient China; while the native kun'yomi pronunciation is used for singular, simpler words.",
+   "pagina": "On'yomi",
+   "trecho": "Generally, ''on'yomi'' pronunciations are used for technical, compound words, which were mostly foreign [[loanword]]s from [[Ancient China]]; while the native ''kun'yomi'' pronunciation is used for singular, simpler words."
+  },
+  "on_jukugo": {
+   "en": "On'yomi primarily occur in multi-kanji compound words (熟語, jukugo), many of which are the result of the adoption, along with the kanji themselves, of Chinese words for concepts that either did not exist in Japanese or could not be articulated as elegantly using native words.",
+   "pagina": "On'yomi",
+   "trecho": "''On'yomi'' primarily occur in {{nihongo|multi-kanji compound words|熟語|jukugo}}, many of which are the result of the adoption, along with the kanji themselves, of Chinese words for concepts that either did not exist in Japanese or could not be articulated as elegantly using native words."
+  },
+  "on_forma": {
+   "en": "Thus most on'yomi are composed of two morae (beats), the second of which is either a lengthening of the vowel in the first mora (to ei, ō, or ū), the vowel i, or one of the syllables ku, ki, tsu, chi, fu (historically, later merged into ō and ū), or moraic n, chosen for their approximation to the final consonants of Middle Chinese.",
+   "pagina": "On'yomi",
+   "trecho": "Thus most ''on'yomi'' are composed of two [[Mora (linguistics)|morae]] (beats), the second of which is either a lengthening of the vowel in the first mora (to ''ei'', ''ō'', or ''ū''), the vowel ''i''<!--eg. ''ai'', ''sui''-->, or one of the syllables ''ku'', ''ki'', ''tsu'', ''chi'', ''fu'' (historically, later merged into ''ō'' and ''ū''), or moraic ''n'', chosen for their approximation to the f"
+  },
+  "kun_def": {
+   "en": "is the way of reading kanji characters using the native Japanese word that matches the meaning of the Chinese character when it was introduced.",
+   "pagina": "Kun'yomi",
+   "trecho": "is the way of reading [[kanji]] characters using the [[Wago|native Japanese word]] that matches the meaning of the [[hanzi|Chinese character]] when it was introduced."
+  },
+  "kun_uso": {
+   "en": "Generally, kun'yomi readings are used for simple, singular words, including most verbs, while on'yomi readings are used for compound, technical words.",
+   "pagina": "Kun'yomi",
+   "trecho": "Generally, ''kun'yomi'' readings are used for simple, singular words, including most [[verbs]], while ''on'yomi'' readings are used for compound, technical words."
+  },
+  "kun_tam": {
+   "en": "Most noun or adjective kun'yomi are two to three syllables long, while verb kun'yomi are usually between one and three syllables in length, not counting trailing hiragana called okurigana.",
+   "pagina": "Kun'yomi",
+   "trecho": "Most noun or adjective ''kun'yomi'' are two to three syllables long, while verb ''kun'yomi'' are usually between one and three syllables in length, not counting trailing [[hiragana]] called ''[[okurigana]]''."
+  },
+  "kun_oku": {
+   "en": "Okurigana are not considered to be part of the internal reading of the character, although they are part of the reading of the word.",
+   "pagina": "Kun'yomi",
+   "trecho": "''Okurigana'' are not considered to be part of the internal reading of the character, although they are part of the reading of the word."
+  },
+  "kun_sem": {
+   "en": "As with on'yomi, there can be multiple kun'yomi for the same kanji, and some kanji have no kun'yomi at all.",
+   "pagina": "Kun'yomi",
+   "trecho": "As with ''[[on'yomi]]'', there can be multiple ''kun'yomi'' for the same kanji, and some kanji have no ''kun'yomi'' at all."
+  },
+  "kun_leste": {
+   "en": "For instance, the character for east, 東, has tō as its on'yomi, from Middle Chinese tung. However, Japanese already had two words for \"east\": higashi and azuma. Thus the kanji 東 had the latter readings added as kun'yomi.",
+   "pagina": "Kun'yomi",
+   "trecho": "For instance, the character for [[east]], {{Nihongo2|[[wikt:東|東]]}}, has ''tō'' as its ''on'yomi'', from [[Middle Chinese]] ''{{IPA|tung}}''. However, [[Japanese language|Japanese]] already had two words for \"east\": ''higashi'' and ''azuma''. Thus the kanji {{lang|ja|東}} had the latter readings added as ''kun'yomi''."
+  },
+  "oku_def": {
+   "en": "are kana suffixes following kanji stems in Japanese written words.",
+   "pagina": "Okurigana",
+   "trecho": "are [[kana]] suffixes following [[kanji]] stems in [[Japanese language|Japanese]] written words."
+  },
+  "oku_dois": {
+   "en": "They serve two purposes: to inflect adjectives and verbs, and to force a particular kanji to have a specific meaning and be read a certain way.",
+   "pagina": "Okurigana",
+   "trecho": "They serve two purposes: to [[inflection|inflect]] [[Japanese_adjectives#Inflection|adjectives]] [[Japanese verb conjugation|and verbs]], and to force a particular kanji to have a specific meaning and be read a certain way."
+  },
+  "oku_ex": {
+   "en": "For example, the plain verb form 見る (miru, \"see\") inflects to past tense 見た (mita, \"saw\"), where 見 is the kanji stem, and る and た are okurigana, written in hiragana script.",
+   "pagina": "Okurigana",
+   "trecho": "For example, the plain verb form {{nowrap|{{lang|ja|見る}}}} (''miru'', \"see\") inflects to past tense {{nowrap|{{lang|ja|見た}}}} (''mita'', \"saw\"), where {{lang|ja|見}} is the kanji stem, and る and た are okurigana, written in [[hiragana]] script."
+  },
+  "oku_hira": {
+   "en": "In modern usage, okurigana are almost invariably written with hiragana; katakana were also commonly used in the past.",
+   "pagina": "Okurigana",
+   "trecho": "In modern usage, okurigana are almost invariably written with [[hiragana]]; [[katakana]] were also commonly used in the past."
+  },
+  "fu_def": {
+   "en": "is a Japanese reading aid which are small kana (hiragana or katakana) usually printed above or next to kanji or sometimes other characters, to indicate pronunciation or in some cases meaning.",
+   "pagina": "Furigana",
+   "trecho": "is a [[Japanese language|Japanese]] reading aid which are small [[kana]] ([[hiragana]] or [[katakana]]) usually printed above or next to [[kanji]] or sometimes other characters, to indicate [[pronunciation]] or in some cases meaning."
+  },
+  "fu_uso": {
+   "en": "it is usually used in children's or learners' materials, or to indicate rare, nonstandard, or ambiguous kanji readings.",
+   "pagina": "Furigana",
+   "trecho": "it is usually used in children's or learners' materials, or to indicate rare, nonstandard, or ambiguous </nowiki>[[kanji readings]]."
+  },
+  "fu_hira": {
+   "en": "Furigana is most often written in hiragana, though in certain cases it may be written in katakana.",
+   "pagina": "Furigana",
+   "trecho": "Furigana is most often written in [[hiragana]], though in certain cases it may be written in [[katakana]]."
+  },
+  "fu_onde": {
+   "en": "In vertical text, tategaki (縦書き), furigana is usually placed to the right of the text; in horizontal text, yokogaki (横書き), it is usually placed above the text",
+   "pagina": "Furigana",
+   "trecho": "In vertical text, {{nihongo|''[[Horizontal_and_vertical_writing_in_East_Asian_scripts#Japanese|tategaki]]''|縦書き}}, furigana is usually placed to the right of the text; in horizontal text, {{nihongo|''yokogaki''|横書き}}, it is usually placed above the text"
+  },
+  "fu_ex": {
+   "en": "In the example above, 日本語 are the kanji and にほんご is the furigana written in hiragana to indicate the pronunciation.",
+   "pagina": "Furigana",
+   "trecho": "In the example above, {{lang|ja|日本語}} are the kanji and にほんご is the furigana written in hiragana to indicate the pronunciation."
+  },
+  "fu_tam": {
+   "en": "Furigana are generally sized so that 2 kana characters fit over 1 kanji.",
+   "pagina": "Furigana",
+   "trecho": "Furigana are generally sized so that 2 kana characters fit over 1 kanji."
   }
  },
  "notas_brutas": {
@@ -6870,6 +7105,680 @@
    ],
    "trecho": "{{ja-readings |goon=けん, げん |kanon=けん |kun=み-る, み-える, まみ-える, み-せる }}"
   },
+  "音": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "おん<おん<おむ",
+      "kana": "おん",
+      "corte": "おん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "いん<いん<いむ",
+      "kana": "いん",
+      "corte": "いん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "おと-",
+      "kana": "おと",
+      "corte": "おと-"
+     },
+     {
+      "bruto": "と-",
+      "kana": "と",
+      "corte": "と-"
+     },
+     {
+      "bruto": "ね-",
+      "kana": "ね",
+      "corte": "ね-"
+     },
+     {
+      "bruto": "たよ-り",
+      "kana": "たより",
+      "corte": "たよ-り"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "お",
+      "kana": "お",
+      "corte": "お"
+     },
+     {
+      "bruto": "とん",
+      "kana": "とん",
+      "corte": "とん"
+     },
+     {
+      "bruto": "なり",
+      "kana": "なり",
+      "corte": "なり"
+     },
+     {
+      "bruto": "ねね",
+      "kana": "ねね",
+      "corte": "ねね"
+     },
+     {
+      "bruto": "のん",
+      "kana": "のん",
+      "corte": "のん"
+     },
+     {
+      "bruto": "ひびき",
+      "kana": "ひびき",
+      "corte": "ひびき"
+     },
+     {
+      "bruto": "りり",
+      "kana": "りり",
+      "corte": "りり"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "おと",
+    "おん",
+    "と",
+    "ね"
+   ],
+   "trecho": "{{ja-readings |goon=おん<おん<おむ |kanon=いん<いん<いむ |kun=おと-, と-, ね-, たよ-り |nanori=お, とん, なり, ねね, のん, ひびき, りり }}"
+  },
+  "力": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "りき",
+      "kana": "りき",
+      "corte": "りき"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "りょく<りよく",
+      "kana": "りょく",
+      "corte": "りょく"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "ちから-",
+      "kana": "ちから",
+      "corte": "ちから-"
+     },
+     {
+      "bruto": "りき-む",
+      "kana": "りきむ",
+      "corte": "りき-む"
+     },
+     {
+      "bruto": "つと-める",
+      "kana": "つとめる",
+      "corte": "つと-める"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "いさお",
+      "kana": "いさお",
+      "corte": "いさお"
+     },
+     {
+      "bruto": "いさむ",
+      "kana": "いさむ",
+      "corte": "いさむ"
+     },
+     {
+      "bruto": "お",
+      "kana": "お",
+      "corte": "お"
+     },
+     {
+      "bruto": "か",
+      "kana": "か",
+      "corte": "か"
+     },
+     {
+      "bruto": "ちか",
+      "kana": "ちか",
+      "corte": "ちか"
+     },
+     {
+      "bruto": "ちから",
+      "kana": "ちから",
+      "corte": "ちから"
+     },
+     {
+      "bruto": "じから",
+      "kana": "じから",
+      "corte": "じから"
+     },
+     {
+      "bruto": "つとむ",
+      "kana": "つとむ",
+      "corte": "つとむ"
+     },
+     {
+      "bruto": "よし",
+      "kana": "よし",
+      "corte": "よし"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "ちから",
+    "りき"
+   ],
+   "trecho": "{{ja-readings |goon=りき |kanon=りょく<りよく |kun=ちから-, りき-む, つと-める |nanori=いさお, いさむ, お, か, ちか, ちから, じから, つとむ, よし }}"
+  },
+  "気": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "け",
+      "kana": "け",
+      "corte": "け"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "き",
+      "kana": "き",
+      "corte": "き"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "いき-",
+      "kana": "いき",
+      "corte": "いき-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "き",
+    "け"
+   ],
+   "trecho": "{{ja-readings |goon=け |kanon=き |kun=いき- }}"
+  },
+  "円": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "えん<ゑん",
+      "kana": "えん",
+      "corte": "えん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "えん<ゑん",
+      "kana": "えん",
+      "corte": "えん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "つぶ-ら",
+      "kana": "つぶら",
+      "corte": "つぶ-ら"
+     },
+     {
+      "bruto": "つぶ-らか",
+      "kana": "つぶらか",
+      "corte": "つぶ-らか"
+     },
+     {
+      "bruto": "まと",
+      "kana": "まと",
+      "corte": "まと"
+     },
+     {
+      "bruto": "まど-か",
+      "kana": "まどか",
+      "corte": "まど-か"
+     },
+     {
+      "bruto": "まど-やか",
+      "kana": "まどやか",
+      "corte": "まど-やか"
+     },
+     {
+      "bruto": "まる-",
+      "kana": "まる",
+      "corte": "まる-"
+     },
+     {
+      "bruto": "まる-い",
+      "kana": "まるい",
+      "corte": "まる-い"
+     },
+     {
+      "bruto": "まる-める",
+      "kana": "まるめる",
+      "corte": "まる-める"
+     },
+     {
+      "bruto": "まろ-",
+      "kana": "まろ",
+      "corte": "まろ-"
+     },
+     {
+      "bruto": "まろ-い",
+      "kana": "まろい",
+      "corte": "まろ-い"
+     },
+     {
+      "bruto": "まろ-かす",
+      "kana": "まろかす",
+      "corte": "まろ-かす"
+     },
+     {
+      "bruto": "まろ-かる",
+      "kana": "まろかる",
+      "corte": "まろ-かる"
+     },
+     {
+      "bruto": "まろ-ぐ",
+      "kana": "まろぐ",
+      "corte": "まろ-ぐ"
+     },
+     {
+      "bruto": "まろ-む",
+      "kana": "まろむ",
+      "corte": "まろ-む"
+     },
+     {
+      "bruto": "まろ-める",
+      "kana": "まろめる",
+      "corte": "まろ-める"
+     },
+     {
+      "bruto": "まろ-やか",
+      "kana": "まろやか",
+      "corte": "まろ-やか"
+     },
+     {
+      "bruto": "まろ-らか",
+      "kana": "まろらか",
+      "corte": "まろ-らか"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "つぶら",
+      "kana": "つぶら",
+      "corte": "つぶら"
+     },
+     {
+      "bruto": "のぶ",
+      "kana": "のぶ",
+      "corte": "のぶ"
+     },
+     {
+      "bruto": "まどか",
+      "kana": "まどか",
+      "corte": "まどか"
+     },
+     {
+      "bruto": "みつ",
+      "kana": "みつ",
+      "corte": "みつ"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "えん"
+   ],
+   "trecho": "{{ja-readings |goon=えん<ゑん |kanon=えん<ゑん |kun=つぶ-ら, つぶ-らか, まと, まど-か, まど-やか, まる-, まる-い, まる-める, まろ-, まろ-い, まろ-かす, まろ-かる, まろ-ぐ, まろ-む, まろ-める, まろ-やか, まろ-らか |nanori=つぶら, のぶ, まどか, みつ}} ====Compounds==== * {{ja-r|円%居|まど%い}} ===Etymology 1=== {{ja-kanjitab|えん|yomi=o}} {{swp|ja:}} {{swp|ja:円 (数学)}} {{swp|ja:円 (通貨)}} {{IPAchar|/wen/}} → {{IPAchar|/eɴ/}} From {{der|ja|ltc|sort=えん|-}} {{ltc-l|圓|id=2}}, with the original sense of \"[[circle]], [[round]]ness\". The ''[[yen]]'' sense came much later in the {{w|Meiji period}}, from {{bor|ja|zh|sort=えん|圓|tr=yuán}}, itself from {{m|zh|銀圓|tr=yínyuán||round [[silver#Adjective|silver]] object(s), ''especially'' a [[piece of eight]]}}. Compare {{cog|zh|元|tr=yuán||[[yuan]]}} and {{cog|ko|원||Korean [[won]]}}. {{doublet|ja|元|ユアン|ウォン|tr1=gen|t1=[[yuan]] {{gloss|Chinese currency}}|tr2=yuan|t2=[[yuan]] {{gloss|Chinese currency}}|tr3=won|t3=[[won]] {{gloss|Korean currenc"
+  },
+  "入": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "にゅう<にふ",
+      "kana": "にゅう",
+      "corte": "にゅう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "じゅう<じふ",
+      "kana": "じゅう",
+      "corte": "じゅう"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "じゅ",
+      "kana": "じゅ",
+      "corte": "じゅ"
+     },
+     {
+      "bruto": "にっ<にふ",
+      "kana": "にっ",
+      "corte": "にっ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "い-る",
+      "kana": "いる",
+      "corte": "い-る"
+     },
+     {
+      "bruto": "い-り",
+      "kana": "いり",
+      "corte": "い-り"
+     },
+     {
+      "bruto": "い-れる",
+      "kana": "いれる",
+      "corte": "い-れる"
+     },
+     {
+      "bruto": "はい-る<はひ-る",
+      "kana": "はいる",
+      "corte": "はい-る"
+     },
+     {
+      "bruto": "しお-<しほ-",
+      "kana": "しお",
+      "corte": "しお-"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "いり",
+      "kana": "いり",
+      "corte": "いり"
+     },
+     {
+      "bruto": "いる",
+      "kana": "いる",
+      "corte": "いる"
+     },
+     {
+      "bruto": "しほ",
+      "kana": "しほ",
+      "corte": "しほ"
+     },
+     {
+      "bruto": "なり",
+      "kana": "なり",
+      "corte": "なり"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "いり"
+   ],
+   "trecho": "{{ja-readings |goon=にゅう<にふ |kanon=じゅう<じふ |kanyoon=じゅ, にっ<にふ |kun=い-る, い-り, い-れる, はい-る<はひ-る, しお-<しほ- |nanori=いり, いる, しほ, なり }}"
+  },
+  "出": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "しゅち<しゆち",
+      "kana": "しゅち",
+      "corte": "しゅち"
+     },
+     {
+      "bruto": "すい",
+      "kana": "すい",
+      "corte": "すい"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "しゅつ<しゆつ",
+      "kana": "しゅつ",
+      "corte": "しゅつ"
+     },
+     {
+      "bruto": "すい",
+      "kana": "すい",
+      "corte": "すい"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "で-る",
+      "kana": "でる",
+      "corte": "で-る"
+     },
+     {
+      "bruto": "だ-す",
+      "kana": "だす",
+      "corte": "だ-す"
+     },
+     {
+      "bruto": "い-ず<い-づ",
+      "kana": "いず",
+      "corte": "い-ず"
+     },
+     {
+      "bruto": "い-だす",
+      "kana": "いだす",
+      "corte": "い-だす"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "しゅつ",
+    "で"
+   ],
+   "trecho": "{{ja-readings |goon=しゅち<しゆち, すい |kanon=しゅつ<しゆつ, すい |kun=で-る, だ-す, い-ず<い-づ, い-だす }}"
+  },
+  "立": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "りゅう<りふ",
+      "kana": "りゅう",
+      "corte": "りゅう"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "りゅう<りふ",
+      "kana": "りゅう",
+      "corte": "りゅう"
+     }
+    ],
+    "kanyoon": [
+     {
+      "bruto": "りつ",
+      "kana": "りつ",
+      "corte": "りつ"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "た-つ",
+      "kana": "たつ",
+      "corte": "た-つ"
+     },
+     {
+      "bruto": "た-てる",
+      "kana": "たてる",
+      "corte": "た-てる"
+     },
+     {
+      "bruto": "リットル-",
+      "kana": "リットル",
+      "corte": "リットル-"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [],
+   "trecho": "{{ja-readings |goon=りゅう<りふ |kanon=りゅう<りふ |kanyoon=りつ |kun=た-つ, た-てる, リットル- }}"
+  },
+  "休": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "く",
+      "kana": "く",
+      "corte": "く"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "きゅう<きう",
+      "kana": "きゅう",
+      "corte": "きゅう"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "やす-まる",
+      "kana": "やすまる",
+      "corte": "やす-まる"
+     },
+     {
+      "bruto": "やす-む",
+      "kana": "やすむ",
+      "corte": "やす-む"
+     },
+     {
+      "bruto": "やす-める",
+      "kana": "やすめる",
+      "corte": "やす-める"
+     },
+     {
+      "bruto": "いこ-う<いこ-ふ",
+      "kana": "いこう",
+      "corte": "いこ-う"
+     },
+     {
+      "bruto": "やす-み",
+      "kana": "やすみ",
+      "corte": "やす-み"
+     },
+     {
+      "bruto": "やす-らい<やす-らひ",
+      "kana": "やすらい",
+      "corte": "やす-らい"
+     },
+     {
+      "bruto": "やす-らう<やす-らふ",
+      "kana": "やすらう",
+      "corte": "やす-らう"
+     },
+     {
+      "bruto": "や-む",
+      "kana": "やむ",
+      "corte": "や-む"
+     },
+     {
+      "bruto": "や-める",
+      "kana": "やめる",
+      "corte": "や-める"
+     },
+     {
+      "bruto": "ゆくゆ-く",
+      "kana": "ゆくゆく",
+      "corte": "ゆくゆ-く"
+     },
+     {
+      "bruto": "よ-い",
+      "kana": "よい",
+      "corte": "よ-い"
+     }
+    ],
+    "nanori": [
+     {
+      "bruto": "たね",
+      "kana": "たね",
+      "corte": "たね"
+     },
+     {
+      "bruto": "のぶ",
+      "kana": "のぶ",
+      "corte": "のぶ"
+     },
+     {
+      "bruto": "やす",
+      "kana": "やす",
+      "corte": "やす"
+     },
+     {
+      "bruto": "やすみ",
+      "kana": "やすみ",
+      "corte": "やすみ"
+     },
+     {
+      "bruto": "やすむ",
+      "kana": "やすむ",
+      "corte": "やすむ"
+     },
+     {
+      "bruto": "よし",
+      "kana": "よし",
+      "corte": "よし"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "きゅう"
+   ],
+   "trecho": "{{ja-readings |goon=く |kanon=きゅう<きう |kun=やす-まる, やす-む, やす-める, いこ-う<いこ-ふ, やす-み, やす-らい<やす-らひ, やす-らう<やす-らふ, や-む, や-める, ゆくゆ-く, よ-い |nanori=たね, のぶ, やす, やすみ, やすむ, よし }}"
+  },
+  "先": {
+   "leituras": {
+    "goon": [
+     {
+      "bruto": "せん",
+      "kana": "せん",
+      "corte": "せん"
+     }
+    ],
+    "kanon": [
+     {
+      "bruto": "せん",
+      "kana": "せん",
+      "corte": "せん"
+     }
+    ],
+    "kun": [
+     {
+      "bruto": "さき-",
+      "kana": "さき",
+      "corte": "さき-"
+     },
+     {
+      "bruto": "さき-んじる",
+      "kana": "さきんじる",
+      "corte": "さき-んじる"
+     },
+     {
+      "bruto": "ま-ず",
+      "kana": "まず",
+      "corte": "ま-ず"
+     }
+    ]
+   },
+   "grade": "1",
+   "substantivos": [
+    "さき",
+    "せん"
+   ],
+   "trecho": "{{ja-readings |goon=せん |kanon=せん |kun=さき-, さき-んじる, ま-ず }}"
+  },
   "水": {
    "leituras": {
     "goon": [
@@ -7508,5 +8417,222 @@
   }
  ],
  "kata_ext_legenda": "Digraphs with <span style=\"background:#fc9;\">orange</span> backgrounds are the general ones used for loanwords or foreign places or names, and those with <span style=\"background:#9cf;\">blue</span> backgrounds are used for more accurate transliterations of foreign sounds, suggested by the Cabinet of Japan's Ministry of Education, Culture, Sports, Science and Technology. Katakana combinations with <span style=\"background:#eee8aa;\">beige</span> backgrounds are suggested by the American National Standards Institute and the British Standards Institution as possible uses. Ones with <span style=\"background:#e1a1ff;\">purple</span> backgrounds appear on the 1974 version of the Hyōjun-shiki formatting.",
- "kata_wt": {}
+ "kata_wt": {},
+ "furi_ex": {
+  "w": "日本語",
+  "kana": "にほんご",
+  "trecho": "日本語 are the kanji and にほんご is the furigana"
+ },
+ "kanji_pal": [
+  {
+   "w": "赤い",
+   "r": "akai",
+   "en": "red",
+   "pagina": "Kanji",
+   "trecho": "A single kanji followed by okurigana (hiragana forming part of a word)—such as the inflectable suffixes forming native verbs and adjectives like 赤い (akai; red) and 見る (miru; to see)—always indicates kun'yomi."
+  },
+  {
+   "w": "見る",
+   "r": "miru",
+   "en": "to see",
+   "pagina": "Kanji",
+   "trecho": "A single kanji followed by okurigana (hiragana forming part of a word)—such as the inflectable suffixes forming native verbs and adjectives like 赤い (akai; red) and 見る (miru; to see)—always indicates kun'yomi."
+  },
+  {
+   "w": "見た",
+   "r": "mita",
+   "en": "saw",
+   "pagina": "Okurigana",
+   "trecho": "For example, the plain verb form 見る (miru, \"see\") inflects to past tense 見た (mita, \"saw\"), where 見 is the kanji stem, and る and た are okurigana, written in hiragana script."
+  },
+  {
+   "w": "食べる",
+   "r": "ta-beru",
+   "en": "(to) eat",
+   "pagina": "Kanji",
+   "trecho": "Okurigana can indicate which kun'yomi to use, as in 食べる (ta-beru) versus 食う (ku-u), both meaning \"(to) eat\", but this is not always sufficient, as in 開く, which may be read as a-ku or hira-ku, both meaning \"(to) open\". {{anchor|jukugo|multi-kanji compound words}} Kanji compounds (jukuji), especially yojijukugo, usually, but not always, use on'yomi, usually (but not always) kan-on."
+  },
+  {
+   "w": "食う",
+   "r": "ku-u",
+   "en": "(to) eat",
+   "pagina": "Kanji",
+   "trecho": "Okurigana can indicate which kun'yomi to use, as in 食べる (ta-beru) versus 食う (ku-u), both meaning \"(to) eat\", but this is not always sufficient, as in 開く, which may be read as a-ku or hira-ku, both meaning \"(to) open\". {{anchor|jukugo|multi-kanji compound words}} Kanji compounds (jukuji), especially yojijukugo, usually, but not always, use on'yomi, usually (but not always) kan-on."
+  },
+  {
+   "w": "開く",
+   "r": "a-ku",
+   "en": "(to) open",
+   "pagina": "Kanji",
+   "trecho": "Okurigana can indicate which kun'yomi to use, as in 食べる (ta-beru) versus 食う (ku-u), both meaning \"(to) eat\", but this is not always sufficient, as in 開く, which may be read as a-ku or hira-ku, both meaning \"(to) open\". {{anchor|jukugo|multi-kanji compound words}} Kanji compounds (jukuji), especially yojijukugo, usually, but not always, use on'yomi, usually (but not always) kan-on."
+  },
+  {
+   "w": "開く",
+   "r": "hira-ku",
+   "en": "(to) open",
+   "pagina": "Kanji",
+   "trecho": "Okurigana can indicate which kun'yomi to use, as in 食べる (ta-beru) versus 食う (ku-u), both meaning \"(to) eat\", but this is not always sufficient, as in 開く, which may be read as a-ku or hira-ku, both meaning \"(to) open\". {{anchor|jukugo|multi-kanji compound words}} Kanji compounds (jukuji), especially yojijukugo, usually, but not always, use on'yomi, usually (but not always) kan-on."
+  },
+  {
+   "w": "牛肉",
+   "r": "gyū-niku",
+   "en": "beef",
+   "pagina": "Kanji",
+   "trecho": "牛肉 (gyū-niku; beef) and 羊肉 (yō-niku; mutton) have on-on readings, but 豚肉 (buta-niku; pork) and 鶏肉 (tori-niku; poultry) have kun-on readings."
+  },
+  {
+   "w": "羊肉",
+   "r": "yō-niku",
+   "en": "mutton",
+   "pagina": "Kanji",
+   "trecho": "牛肉 (gyū-niku; beef) and 羊肉 (yō-niku; mutton) have on-on readings, but 豚肉 (buta-niku; pork) and 鶏肉 (tori-niku; poultry) have kun-on readings."
+  },
+  {
+   "w": "豚肉",
+   "r": "buta-niku",
+   "en": "pork",
+   "pagina": "Kanji",
+   "trecho": "牛肉 (gyū-niku; beef) and 羊肉 (yō-niku; mutton) have on-on readings, but 豚肉 (buta-niku; pork) and 鶏肉 (tori-niku; poultry) have kun-on readings."
+  },
+  {
+   "w": "鶏肉",
+   "r": "tori-niku",
+   "en": "poultry",
+   "pagina": "Kanji",
+   "trecho": "牛肉 (gyū-niku; beef) and 羊肉 (yō-niku; mutton) have on-on readings, but 豚肉 (buta-niku; pork) and 鶏肉 (tori-niku; poultry) have kun-on readings."
+  },
+  {
+   "w": "手紙",
+   "r": "tegami",
+   "en": "letter",
+   "pagina": "Kanji",
+   "trecho": "Examples of fully kun'yomi compounds include 手紙 (tegami; letter), 日傘 (higasa; parasol), and the infamous 神風 (kamikaze; divine wind)."
+  },
+  {
+   "w": "日傘",
+   "r": "higasa",
+   "en": "parasol",
+   "pagina": "Kanji",
+   "trecho": "Examples of fully kun'yomi compounds include 手紙 (tegami; letter), 日傘 (higasa; parasol), and the infamous 神風 (kamikaze; divine wind)."
+  },
+  {
+   "w": "神風",
+   "r": "kamikaze",
+   "en": "divine wind",
+   "pagina": "Kanji",
+   "trecho": "Examples of fully kun'yomi compounds include 手紙 (tegami; letter), 日傘 (higasa; parasol), and the infamous 神風 (kamikaze; divine wind)."
+  },
+  {
+   "w": "愛",
+   "r": "ai",
+   "en": "love",
+   "pagina": "Kanji",
+   "trecho": "Kanji in isolation are typically read using their kun'yomi; exceptions include the on'yomi 愛 (ai; love), 禅 (Zen), and 点 (ten; mark, dot)."
+  },
+  {
+   "w": "点",
+   "r": "ten",
+   "en": "mark, dot",
+   "pagina": "Kanji",
+   "trecho": "Kanji in isolation are typically read using their kun'yomi; exceptions include the on'yomi 愛 (ai; love), 禅 (Zen), and 点 (ten; mark, dot)."
+  },
+  {
+   "w": "金",
+   "r": "kin",
+   "en": "gold",
+   "pagina": "Kanji",
+   "trecho": "For kanji with multiple common isolated readings, such as 金, which may be read as kin (gold) or kane (money, metal), only context can determine the intended reading."
+  },
+  {
+   "w": "金",
+   "r": "kane",
+   "en": "money, metal",
+   "pagina": "Kanji",
+   "trecho": "For kanji with multiple common isolated readings, such as 金, which may be read as kin (gold) or kane (money, metal), only context can determine the intended reading."
+  },
+  {
+   "w": "北",
+   "r": "kita",
+   "en": "north",
+   "pagina": "Kanji",
+   "trecho": "Alone, 北 (north) and 東 (east) use the kun'yomi kita and higashi, but 北東 (northeast), uses the on'yomi hokutō."
+  },
+  {
+   "w": "東",
+   "r": "higashi",
+   "en": "east",
+   "pagina": "Kanji",
+   "trecho": "Alone, 北 (north) and 東 (east) use the kun'yomi kita and higashi, but 北東 (northeast), uses the on'yomi hokutō."
+  },
+  {
+   "w": "北東",
+   "r": "hokutō",
+   "en": "northeast",
+   "pagina": "Kanji",
+   "trecho": "Alone, 北 (north) and 東 (east) use the kun'yomi kita and higashi, but 北東 (northeast), uses the on'yomi hokutō."
+  },
+  {
+   "w": "先生",
+   "r": "sensei",
+   "en": "teacher",
+   "pagina": "Kanji",
+   "trecho": "Inconsistencies also occur between compounds; 生 is read as sei in 先生 (sensei; teacher) but as shō in 一生 (isshō; one's whole life) (both on'yomi)."
+  },
+  {
+   "w": "一生",
+   "r": "isshō",
+   "en": "one's whole life",
+   "pagina": "Kanji",
+   "trecho": "Inconsistencies also occur between compounds; 生 is read as sei in 先生 (sensei; teacher) but as shō in 一生 (isshō; one's whole life) (both on'yomi)."
+  },
+  {
+   "w": "上手",
+   "r": "jōzu",
+   "en": "skilled",
+   "pagina": "Kanji",
+   "trecho": "One example is 上手, which can be read in three different ways: jōzu (skilled), uwate (upper part), or kamite (stage left/house right)."
+  },
+  {
+   "w": "上手",
+   "r": "uwate",
+   "en": "upper part",
+   "pagina": "Kanji",
+   "trecho": "One example is 上手, which can be read in three different ways: jōzu (skilled), uwate (upper part), or kamite (stage left/house right)."
+  },
+  {
+   "w": "明日",
+   "r": "ashita",
+   "en": "tomorrow (casual)",
+   "pagina": "Kanji",
+   "trecho": "More subtly, 明日 has three different readings, all meaning \"tomorrow\": ashita (casual), asu (polite), and myōnichi (formal). Conversely, some terms are homophonous but not homographic, and thus ambiguous in speech but not in writing."
+  },
+  {
+   "w": "明日",
+   "r": "asu",
+   "en": "tomorrow (polite)",
+   "pagina": "Kanji",
+   "trecho": "More subtly, 明日 has three different readings, all meaning \"tomorrow\": ashita (casual), asu (polite), and myōnichi (formal). Conversely, some terms are homophonous but not homographic, and thus ambiguous in speech but not in writing."
+  },
+  {
+   "w": "明日",
+   "r": "myōnichi",
+   "en": "tomorrow (formal)",
+   "pagina": "Kanji",
+   "trecho": "More subtly, 明日 has three different readings, all meaning \"tomorrow\": ashita (casual), asu (polite), and myōnichi (formal). Conversely, some terms are homophonous but not homographic, and thus ambiguous in speech but not in writing."
+  },
+  {
+   "w": "今日",
+   "r": "kyō",
+   "en": "today",
+   "pagina": "Kanji",
+   "trecho": "For example, 今日 is mostly read kyō, meaning \"today\", but in formal writing it is read konnichi, meaning \"nowadays\"."
+  },
+  {
+   "w": "今日",
+   "r": "konnichi",
+   "en": "nowadays",
+   "pagina": "Kanji",
+   "trecho": "For example, 今日 is mostly read kyō, meaning \"today\", but in formal writing it is read konnichi, meaning \"nowadays\"."
+  }
+ ]
 }
