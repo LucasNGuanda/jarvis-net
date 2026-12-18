@@ -7,14 +7,14 @@
      "visitante"              → todo mundo vê, sem código
      "tester"                 → quem usou o código de beta tester
      "adm"                    → só o ADM (o ADM vê TUDO sempre, mesmo o que não estiver listado aqui)
-     "fisica", "matematica", "quimica", "idiomas", "config", "alemao", "sanscrito", "jarvis"  → quem usou aquele código avulso (lista em codigos.avulsos)
+     "fisica", "matematica", "quimica", "idiomas", "config", "alemao", "sanscrito", "japones", "jarvis"  → quem usou aquele código avulso (lista em codigos.avulsos)
      uma lista, ex.: ["tester", "fisica"]  → quem tiver QUALQUER um deles
 
    EXEMPLOS DE MUDANÇA:
      • liberar a Química para os testers:         materias: { quimica: ["quimica", "tester"], ... }
      • abrir a Física para qualquer visitante:     materias: { fisica: "visitante", ... }
      • trancar só a aba Experimental (física) e deixá-la só para o ADM:   abas: { lab: "adm" }
-       (ids das abas, em assets/catalogo*.js: fisica, exp, lab, mat, matcalc, olim, qui, quiexp, rus, rusleit, deu, deuleit, san, sanleit)
+       (ids das abas, em assets/catalogo*.js: fisica, exp, lab, mat, matcalc, olim, qui, quiexp, rus, rusleit, deu, deuleit, sanalf, san, sanleit, japkana, japkanji, jap, japleit)
      • deixar o adesivo do gato só para o ADM (adesivo "secreto"):  adesivos: { gato: "adm" }
        (os ids dos adesivos estão em assets/adesivos.js)
      • dar a engrenagem (adesivos e figura) aos testers:  engrenagem: { painel: ["config", "tester"], ... }
@@ -33,11 +33,12 @@ window.ACESSO_CFG = {
       config: ["give-meskinn"],
       alemao: ["ich-will_deutsch4471"],     /* β 4.2 */
       sanscrito: ["om_samskrta8840"],       /* β 4.2 */
+      japones: ["nihongo-wo_yomitai5527"],  /* α 8.1 */
       jarvis: ["talk-to_jarvis_freewill01"], /* β 4.2: a busca do campo "Perguntar algo ao Jarvis" */
     },
   },
   /* nome mostrado em "acesso liberado" e na lista do que já está destravado */
-  nomes: { adm: "tudo (ADM)", tester: "Física inteira (beta tester)", fisica: "Física", matematica: "Matemática", quimica: "Química", idiomas: "Russo e o seletor de idioma", config: "Configurações (adesivos e figura central)", alemao: "Alemão", sanscrito: "Sânscrito", jarvis: "Jarvis" },
+  nomes: { adm: "tudo (ADM)", tester: "Física inteira (beta tester)", fisica: "Física", matematica: "Matemática", quimica: "Química", idiomas: "Russo e o seletor de idioma", config: "Configurações (adesivos e figura central)", alemao: "Alemão", sanscrito: "Sânscrito", japones: "Japonês", jarvis: "Jarvis" },
 
   /* matérias (ids de assets/materias.js) */
   materias: {
@@ -47,6 +48,7 @@ window.ACESSO_CFG = {
     russo: "idiomas",
     alemao: "alemao",       /* só o código do alemão (ou o ADM): nem o tester nem o código do russo abrem */
     sanscrito: "sanscrito", /* idem, só o código do sânscrito */
+    japones: "japones",     /* idem, só o código do japonês */
   },
   /* abas (ids de AREAS). Sem entrada aqui = a aba segue a matéria dela. */
   abas: {},
@@ -55,7 +57,7 @@ window.ACESSO_CFG = {
   /* adesivos (ids de assets/adesivos.js). Sem entrada = segue engrenagem.adesivos. */
   adesivos: {},
   /* barrinha de idiomas ao lado do cartão do Russo */
-  seletorIdioma: ["idiomas", "alemao", "sanscrito"], /* aparece com qualquer código de idioma; o idioma trancado mostra o cadeado */
+  seletorIdioma: ["idiomas", "alemao", "sanscrito", "japones"], /* aparece com qualquer código de idioma; o idioma trancado mostra o cadeado */
   /* busca do Jarvis (β 4.2). Sem acesso: campo desativado com "em breve". A busca só acha o que o nível de quem busca pode ver. */
   jarvis: "jarvis",
 

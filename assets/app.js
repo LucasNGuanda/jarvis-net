@@ -744,6 +744,7 @@
   /* Russo · Leitura: a letra Я girando em torno do eixo vertical (de costas ela vira um R) e letras cirílicas subindo */
   /* letra girando em torno do eixo vertical, com letras do alfabeto subindo (β 4.1: generalizada para russo, alemão e sânscrito) */
   const DEVA = "'Noto Sans Devanagari','Nirmala UI','Mangal','FreeSans',sans-serif";
+  const JA = "'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif";
   function animLetra(el, letra, alfabeto, cor, fonte = "var(--f-text)", tam = 170) {
     el.innerHTML = `<svg viewBox="0 0 340 300" aria-label="letra girando"><g class="g"></g></svg>`;
     const g = el.querySelector(".g"), L = [...alfabeto], bolhas = Array.from({ length: 12 }, (_, i) => ({ x: 30 + ((i * 53) % 280), f: (i * 0.37) % 1, c: L[(i * 7) % L.length], v: 0.08 + ((i * 3) % 5) * 0.015 }));
@@ -791,7 +792,9 @@
     requestAnimationFrame(q); F.aoSair(() => (vivo = false));
   }
   /* desenho de cada página inicial: o nome vem do campo anim da área (AREAS) */
-  F.ANIM = { atomo: animAtomo, calculo: animCalculo, pendulo: animPendulo, calculadora: animCalculadora, solido: animSolido, impares: animImpares, benzeno: animBenzeno, bequer: animBequer, matrioska: animMatrioska, letraYa: animLetraYa, letraEszett: (el) => animLetra(el, "ß", "ÄÖÜẞABCDEFGHIJKLMNOPRSTUVWZ", "--mDE"), letraSam: (el) => animLetra(el, "सं", "अआइईउऊऋएऐओऔकखगघचजटडतदनपबमयरलवशसह", "--mSA", DEVA, 150), portao: animPortao, om: animOm };
+  F.ANIM = { atomo: animAtomo, calculo: animCalculo, pendulo: animPendulo, calculadora: animCalculadora, solido: animSolido, impares: animImpares, benzeno: animBenzeno, bequer: animBequer, matrioska: animMatrioska, letraYa: animLetraYa, letraEszett: (el) => animLetra(el, "ß", "ÄÖÜẞABCDEFGHIJKLMNOPRSTUVWZ", "--mDE"), letraSam: (el) => animLetra(el, "सं", "अआइईउऊऋएऐओऔकखगघचजटडतदनपबमयरलवशसह", "--mSA", DEVA, 150), portao: animPortao, om: animOm,
+    letraA: (el) => animLetra(el, "あ", "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん", "--mJA", JA, 150),
+    letraHon: (el) => animLetra(el, "本", "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン", "--mJA", JA, 150) };
   const J_SEGREDO = (F._seg = F._seg || {});
 
   function pgSumario(el) {

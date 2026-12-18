@@ -19,6 +19,9 @@
 @font-face{font-family:"Inter";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Noto Sans Devanagari";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:"Noto Sans Devanagari";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
+/* α 8.1: japonês (Noto Sans JP, OFL), RECORTADA só com os caracteres que o site usa: tools/japones/recorta-fonte.py */
+@font-face{font-family:"Noto Sans JP";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/noto-sans-jp-jarvis-400-normal.woff2) format("woff2");unicode-range:U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Noto Sans JP";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/noto-sans-jp-jarvis-700-normal.woff2) format("woff2");unicode-range:U+3000-30FF,U+31F0-31FF,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:"UnifrakturMaguntia";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/unifrakturmaguntia-latin-400-normal.woff2) format("woff2")} /* letras góticas da animação do alemão (β 4.2) */
 @font-face{font-family:"Lora";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/lora-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Lora";font-weight:600;font-style:italic;font-display:swap;src:url(fonts/lora-latin-600-italic.woff2) format("woff2")}
@@ -31,13 +34,13 @@
   --ok:#4cc38a; --warn:#e8b04b; --bad:#ef6b6b;
   /* uma cor por módulo */
   /* uma cor por módulo, ~35° de matiz entre vizinhos dentro de cada área */
-  --mR:#39a6ef; --mDE:#ddd188; --mSA:#e4a281; --mF:#9aa7bd; --mA:#6f8dff; --mT:#ef5350; --mO:#ecd04a; --mC:#b48cf5;
+  --mR:#39a6ef; --mDE:#ddd188; --mSA:#e4a281; --mJA:#61d168; --mF:#9aa7bd; --mA:#6f8dff; --mT:#ef5350; --mO:#ecd04a; --mC:#b48cf5;
   --mM:#ec6fa6; --mU:#3fbf8a; --mN:#38c4dc;
   --mX:#a5cf4e; --mS:#f39c3c; --mK1:#f5b942; --mK2:#d58cff; --mK3:#4fc3c9; --mK4:#ef6f6f; --mK5:#f07fb5;
   --mod:var(--acc);                /* cor do módulo atual (trocada pelo JS) */
   --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
   --topo:56px; --menu:280px;
-  --f-text:"Inter","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-text:"Inter","Noto Sans Devanagari","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-det:"Lora",Georgia,serif;
   color-scheme:dark;
 }
@@ -45,7 +48,7 @@
   --bg:#f5f6f9; --bg2:#eceff4; --card:#ffffff; --card2:#f7f8fb;
   --ink:#151a24; --ink2:#4c5568; --ink3:#7d8699; --line:#dde2ea; --line2:#c9d0dc;
   --acc:#2f63d6; --ok:#1f8f5c; --warn:#a86d09; --bad:#c43c3c;
-  --mR:#1080cb; --mDE:#6f721d; --mSA:#e04b00; --mF:#5d6b82; --mA:#3f5fd6; --mT:#c62828; --mO:#9c7a00; --mC:#7c4fc4;
+  --mR:#1080cb; --mDE:#6f721d; --mSA:#e04b00; --mJA:#028f00; --mF:#5d6b82; --mA:#3f5fd6; --mT:#c62828; --mO:#9c7a00; --mC:#7c4fc4;
   --mM:#c23c78; --mU:#1a8a5e; --mN:#0f8aa0;
   --mX:#5c8a1e; --mS:#b86010; --mK1:#a87400; --mK2:#9447c9; --mK3:#14848a; --mK4:#c23b3b; --mK5:#b8326f;
   --shadow:0 1px 2px rgba(20,30,50,.06), 0 6px 18px rgba(20,30,50,.06);
@@ -810,6 +813,7 @@ button.jv-mat:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
 .jv-ling-item:hover,.jv-ling-item:focus-visible{text-decoration:none;border-color:var(--cor);background:color-mix(in srgb,var(--cor) 14%,transparent);outline:none}
 .jv-ling-letra{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--cor);background:color-mix(in srgb,var(--cor) 16%,transparent);font:700 13px var(--f-text),'Noto Sans Devanagari','Nirmala UI','FreeSans',sans-serif;line-height:1}
 .jv-ling-item[data-lingua=sanscrito] .jv-ling-letra{font-size:16px}
+.jv-ling-item[data-lingua=japones] .jv-ling-letra{font-size:16px}
 .jv-ling-cad{margin-left:auto;display:flex;color:var(--ink3,var(--ink2))}.jv-ling-cad svg{width:14px;height:14px}
 .jv-ling-item.sem-acesso{opacity:.6;border-style:dashed;border-color:var(--line2)}
 .jv-ling-item.sem-acesso:hover{background:none;border-color:var(--line2)}
