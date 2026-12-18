@@ -117,6 +117,71 @@ nota("hep_antigas", "Hepburn romanization", hep, "* † — The characters in {{
 sai["notas_brutas"] = {"katakana_uso": [limpa(x) for x in secao(ka, "====Usage====", "=== Ainu ===").split("\n") if len(x) > 80][:14],
                        "hiragana_uso": [limpa(x) for x in secao(hi, "==Writing system==", "==Table of hiragana==").split("\n") if len(x) > 80][:14]}
 
+# ---------------------------------------------------------------- 4. palavras de exemplo da página de romanização (kana, leitura, sentido)
+def chaves(txt, ini):
+    """conteúdo de {{...}} que começa em `ini` (conta as chaves aninhadas)"""
+    n = 0; i = ini
+    while i < len(txt):
+        if txt.startswith("{{", i): n += 1; i += 2; continue
+        if txt.startswith("}}", i):
+            n -= 1; i += 2
+            if n == 0: return txt[ini + 2:i - 2]
+            continue
+        i += 1
+    return ""
+def kana_de(c):
+    """de '{{Ruby|数|すう}}{{Ruby|学|がく}}' ou '案内（あんない）' tira a escrita em kana e a escrita com kanji"""
+    c = c.split("|", 1)[1] if c.startswith("nihongo2|") else c
+    m = re.search(r"（(.+?)）", c)
+    if m: return m.group(1), c[:m.start()]
+    return re.sub(r"\{\{Ruby\|[^|{}]*\|([^{}]*)\}\}", r"\1", c), re.sub(r"\{\{Ruby\|([^|{}]*)\|[^{}]*\}\}", r"\1", c)
+TR = re.compile(r"\{\{transliteration\|ja\|hepburn\|([^}|]+)\}\}")
+ASPA = chr(39)
+def sem_modelos(t):
+    for _ in range(4): t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    return re.sub(r"<ref.*?(</ref>|/>)", "", t).replace(ASPA * 3, "").replace(ASPA * 2, "")
+exs = []
+def ex(grupo, pedaco, qual):
+    """qual: índice da transliteração que é a palavra inteira (-1 = a última)"""
+    i = pedaco.find("{{nihongo2|")
+    if i < 0: return
+    k, kj = kana_de(chaves(pedaco, i))
+    resto = pedaco[i:].split("<br>")[0]
+    trs = TR.findall(resto)
+    if not trs: return
+    limpo = sem_modelos(re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", resto))
+    g = re.search(ASPA + "([^" + ASPA + "]+)" + ASPA, limpo)
+    en = g.group(1).strip() if g else limpo.split("\u2013")[-1].strip(" :()")
+    exs.append({"grupo": grupo, "kana": k, "kanji": kj if kj != k else "", "rom": trs[qual], "en": en, "trecho": resto.strip()[:300]})
+lv = secao(hep, "=== Long vowels ===", "==== Variations ====")
+t1 = secao(lv, "|+ Vowels part of the same morpheme", "|}")
+for linha in t1.split("\n|-")[1:]:
+    cel = [c for c in linha.split("\n") if c.startswith("|")]
+    if cel: ex("longa_mesmo", cel[-1], -1)
+t2 = secao(lv, "|+Vowels part of separate morphemes", "|}")
+for linha in t2.split("\n|-")[1:]:
+    cel = [c for c in linha.split("\n") if c.startswith("|")]
+    if cel: ex("longa_sep", cel[-1], 2)
+for l in secao(lv, "All other vowel combinations", "==== Loanwords ====").split("\n"):
+    if l.startswith("* "): ex("outras", l, 2 if l.count("{{transliteration") >= 3 else -1)
+lw = secao(lv, "==== Loanwords ====", "Adjacent vowels in loanwords")
+for l in lw.split("\n"):
+    if l.startswith("* "): ex("emprest", l, -1)
+for l in lv[lv.index("Adjacent vowels in loanwords"):].split("\n"):
+    if l.startswith("* "): ex("emprest_sep", l, -1)
+sn = secao(hep, "=== Syllabic " + ASPA * 2 + "n" + ASPA * 2 + " ===", "=== Long consonants ===")
+for l in sn[sn.index("In " + ASPA * 3 + "modified Hepburn" + ASPA * 3):].split("\n"):
+    if l.startswith("* "): ex("n", l, 0)
+lc = secao(hep, "=== Long consonants ===", "== Romanization charts ==")
+for l in lc.split("\n"):
+    if l.startswith("* "): ex("sokuon", l, 0)
+sai["hepburn_ex"] = exs
+nota("hep_longa", "Hepburn romanization", hep, "In Hepburn, vowel combinations that form a long sound", "are written separately:")
+nota("hep_emprest", "Hepburn romanization", hep, "In foreign [[loanword]]s, long vowels followed by", "with macrons:")
+nota("hep_n", "Hepburn romanization", hep, "It is written " + ASPA * 2 + "n" + ASPA * 3 + " (with an apostrophe)", "y" + ASPA * 2 + ".")
+nota("hep_sokuon", "Hepburn romanization", hep, "Elongated (or \"[[gemination|geminate]]\") consonant sounds", "tch" + ASPA * 2 + ".")
+nota("hep_wa", "Hepburn romanization", hep, "* When {{nihongo2|は}} is used as a particle, it is written", "{{transliteration|ja|hepburn|wa}}.")
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

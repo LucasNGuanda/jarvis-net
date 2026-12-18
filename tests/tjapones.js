@@ -88,6 +88,12 @@ const { chromium } = require('playwright'); const path = require('path');
     troca([['Português', 'pt-BR'], ['Kyoko', 'ja-JP']]); const r2 = KANAJA.fala('か'); window.SpeechSynthesisUtterance = U;
     return { r1, n1, r2, dito: ditos[ditos.length - 1] }; });
   ok(voz.sem || (voz.r1 === false && voz.n1 === 0 && voz.r2 === true && voz.dito.join() === 'か,ja-JP,Kyoko'), 'som: com vozes falsas, nenhuma voz de outra língua é usada (nem uma de código parecido); com uma voz ja-JP, a letra certa é mandada para ela. O SOM EM SI NÃO É TESTADO', JSON.stringify(voz));
+  // núcleo da leitura: a regra do site é a mesma do gerador (as duas contas, feitas em linguagens diferentes, têm de dar os mesmos números)
+  const nu = await p.evaluate(() => { const Z = SIM.ja, pl = Z.placarRomaji(), med = SIM.JA.MEDIDA.romaji; return { igual: Object.keys(med).every((g) => pl[g].join() === med[g].join()), total: pl.total.join(), erra: pl.erra.join(' '),
+    tab: SIM.JA.KANA.filter((x) => x.obs !== 'antiga' && x.h !== 'ん' && (Z.romaji(x.h) !== x.r || Z.romaji(x.k) !== x.r)).length, ida: SIM.JA.KANA.every((x) => Z.paraKata(x.h) === x.k && Z.paraHira(x.k) === x.h),
+    mor: Z.moras('びょういん').join('|') + ' ' + Z.moras('きっぷ').join('|') + ' ' + Z.moras('セーラー').join('|'), fora: Z.romaji('ゐ') + ' ' + Z.romaji('ティ') }; });
+  ok(nu.igual && nu.total === '31,30,36' && nu.erra === 'じゃあく みずうみ ぬれえん こおどり こうし', 'regra de leitura (kana → letras latinas): o placar do site, calculado na hora, é igual ao do gerador; juntando as vogais longas ela refaz 31 das 36 leituras da fonte, e as 5 que erra são as palavras de dois pedaços (a regra não sabe onde a palavra se divide)', JSON.stringify(nu));
+  ok(nu.tab === 0 && nu.ida && nu.mor === 'びょ|う|い|ん き|っ|ぷ セ|ー|ラ|ー' && nu.fora === 'null null', 'núcleo: lê cada letra da tabela nas duas escritas, troca de escrita ida e volta, corta em moras e devolve "sem leitura" para letra antiga ou fora da tabela', JSON.stringify(nu));
   // acesso: só o código do japonês (ou o ADM) abre
   for (const ch2 of [['tester'], ['idiomas'], ['fisica', 'matematica', 'quimica', 'alemao', 'sanscrito'], []]) { await p.goto(base + '#/home'); await p.evaluate((c) => { localStorage.clear(); localStorage.setItem('jarvis:acesso', JSON.stringify({ chaves: c })); }, ch2); await p.goto(base + ROTA); await p.reload(); await p.waitForTimeout(500);
     ok(await p.evaluate(() => !document.querySelector('.kj-tab') && !document.body.textContent.includes('ひ')), `acesso: com ${ch2.length ? ch2.join(' + ') : 'nenhum código'} a aba Kana não abre`); }

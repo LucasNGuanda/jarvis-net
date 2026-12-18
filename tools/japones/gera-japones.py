@@ -37,6 +37,11 @@ NOTAS_PT = {
  "grade": "Elas são pensadas como uma grade de 5 × 10 (gojūon, 五十音, \"cinquenta sons\").",
  "kata_parecidas": "Os caracteres shi シ, tsu ツ, so ソ e n ン são muito parecidos na letra impressa, a não ser pela inclinação e pela forma do traço.",
  "hep_wo": "Os caracteres em azul (na tabela da fonte: を e ヲ) raramente são usados fora do papel de partícula no japonês moderno.",
+ "hep_longa": "No Hepburn, as combinações de vogais que formam um som longo costumam ser indicadas com um mácron (◌̄). Outras vogais vizinhas, como as separadas por uma fronteira de morfema, são escritas separadas.",
+ "hep_emprest": "Nas palavras emprestadas de outras línguas, as vogais longas seguidas de um chōonpu (ー) são indicadas com mácron.",
+ "hep_n": "Escreve-se n' (com apóstrofo) antes de vogais e de y.",
+ "hep_sokuon": "Os sons de consoante alongada (ou \"geminada\") são marcados dobrando a consoante que vem depois de um sokuon, っ; nas consoantes que são dígrafos no Hepburn (sh, ts), só a primeira letra do grupo é dobrada, menos em ch, que é trocado por tch.",
+ "hep_wa": "Quando は é usado como partícula, escreve-se wa.",
  "hep_antigas": "Os caracteres em vermelho (na tabela da fonte: ゐ, ゑ, ヰ, ヱ) são históricos e estão obsoletos no japonês moderno.",
 }
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
@@ -85,11 +90,69 @@ exige(len([x for x in KANA if x["tipo"] == "marca"]) == 25, "letras com marca")
 exige(len([x for x in KANA if x["tipo"] == "comb"]) == 36, "sons combinados")
 exige([x["h"] for x in base if x.get("obs") == "rara"] == ["を"], "letra rara")
 
+# ---------------------------------------------------------------- palavras de exemplo da página de romanização
+# tradução do site, feita do sentido em inglês da fonte (que vai junto, na tela). Uma entrada por palavra; sobra ou falta impede a gravação.
+EX_PT = {
+ "おばあさん": "avó", "にいがた": "Niigata (nome de cidade)", "すうがく": "matemática", "おねえさん": "irmã mais velha", "とおまわり": "desvio (caminho mais longo)", "べんきょう": "estudo",
+ "じゃあく": "mau, maligno", "はいいろ": "cinza", "みずうみ": "lago", "ぬれえん": "varanda aberta", "こおどり": "dança de alegria", "こうし": "bezerro",
+ "せいふく": "uniforme", "かるい": "leve (de peso)", "おい": "sobrinho",
+ "セーラー": "marinheiro", "タクシー": "táxi", "コンクール": "concurso", "バレーボール": "vôlei", "ソール": "sola (de sapato)",
+ "バレエ": "balé", "ミイラ": "múmia", "ソウル": "alma (soul)",
+ "あんない": "guia, orientação", "ぐんま": "Gunma (nome de lugar)", "かんい": "simples", "しんよう": "confiança",
+ "けっか": "resultado", "さっさと": "depressa", "ずっと": "o tempo todo", "きっぷ": "bilhete, passagem", "ざっし": "revista", "いっしょ": "junto", "こっち": "por aqui", "まっちゃ": "matcha", "みっつ": "três",
+}
+GRUPO_EX = ["longa_mesmo", "longa_sep", "outras", "emprest", "emprest_sep", "n", "sokuon"]
+EX = []
+for e in D["hepburn_ex"]:
+    exige(e["kana"] in EX_PT, "palavra sem tradução: " + e["kana"])
+    exige(e["grupo"] in GRUPO_EX, "grupo desconhecido: " + e["grupo"])
+    exige(all(0x3040 <= ord(c) <= 0x30FF for c in e["kana"]), "palavra com letra fora do kana: " + e["kana"])
+    EX.append({"k": e["kana"], "kj": e["kanji"], "r": e["rom"], "en": e["en"], "pt": EX_PT.get(e["kana"], ""), "g": e["grupo"]})
+for k in EX_PT: exige(any(e["kana"] == k for e in D["hepburn_ex"]), "tradução sem palavra: " + k)
+exige(len(EX) == len(set(e["k"] for e in EX)), "palavra repetida")
+exige([sum(1 for e in EX if e["g"] == g) for g in GRUPO_EX] == [6, 6, 3, 5, 3, 4, 9], "contagem dos grupos de exemplo")
+
+def romaji(kana, junta=True):
+    """A MESMA regra de leitura do site (SIM.ja.romaji, em assets/sims/japones/escrita.js), aqui para medir antes de gravar."""
+    kata = any(0x30A1 <= ord(c) <= 0x30FA for c in kana)
+    h = "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in kana)
+    mor = []
+    for c in h:
+        if c in "ゃゅょ" and mor: mor[-1] += c
+        else: mor.append(c)
+    tab = {x["h"]: x["r"] for x in KANA if x.get("obs") != "antiga"}
+    out = []; dobra = False
+    for i, m in enumerate(mor):
+        if m == "っ": dobra = True; continue
+        if m == "ー":
+            if not out: return None
+            v = out[-1][-1]; out[-1] = out[-1][:-1] + {"a": "ā", "i": "ī", "u": "ū", "e": "ē", "o": "ō"}.get(v, v); continue
+        if m == "ん":
+            prox = tab.get(mor[i + 1]) if i + 1 < len(mor) else None
+            out.append("n'" if prox and prox[0] in "aiueoy" else "n"); continue
+        r = tab.get(m)
+        if r is None: return None
+        if dobra: r = ("t" if r.startswith("ch") else r[0]) + r; dobra = False
+        if junta and not kata and m in "あいうえお" and out:
+            a = out[-1][-1]
+            if (a, r) in (("a", "a"), ("u", "u"), ("e", "e"), ("o", "o"), ("o", "u")):
+                out[-1] = out[-1][:-1] + {"a": "ā", "u": "ū", "e": "ē", "o": "ō"}[a]; continue
+        out.append(r)
+    return "".join(out)
+MED_ROM = {}
+for g in GRUPO_EX:
+    lista = [e for e in EX if e["g"] == g]
+    MED_ROM[g] = [sum(1 for e in lista if romaji(e["k"]) == e["r"].lower()), sum(1 for e in lista if romaji(e["k"], False) == e["r"].lower()), len(lista)]
+# a regra tem de acertar tudo o que não depende de saber onde uma palavra se divide
+for g in ("longa_mesmo", "outras", "emprest", "emprest_sep", "n", "sokuon"):
+    exige(MED_ROM[g][0] == MED_ROM[g][2], "regra de leitura erra no grupo %s: %s" % (g, MED_ROM[g]))
+exige(MED_ROM["longa_sep"][1] == 6, "sem juntar vogais, as palavras de pedaços separados deveriam sair todas: %s" % MED_ROM["longa_sep"])
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS,
-    "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36]},
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX,
+    "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM},
 }
 chaves = list(sai)
 exige(len(chaves) == len(set(chaves)), "chave repetida")
@@ -99,4 +162,5 @@ dest = os.path.join(RAIZ, "assets", "sims", "japones", "dados.js")
 with open(dest, "w", encoding="utf-8") as f:
     f.write("/* GERADO por tools/japones/gera-japones.py a partir de tools/japones/dadosJA.json. NÃO EDITAR À MÃO.\n   Letras, leituras e pronúncia: tabelas da Wikipedia em inglês (CC BY-SA 4.0); ver SIM.JA.FONTES. */\n")
     f.write("window.SIM = window.SIM || {};\nwindow.SIM.JA = " + json.dumps(sai, ensure_ascii=False, separators=(",", ":")) + ";\n")
+print("leitura das palavras da fonte (juntando vogais, sem juntar, total):", MED_ROM)
 print("ok: %d entradas (%d base, 25 com marca, 36 combinadas), %d notas; regra dos combinados 36 de 36" % (len(KANA), len(base), len(NOTAS)))

@@ -1596,6 +1596,31 @@
    "en": "† — The characters in red are historical characters and are obsolete in modern Japanese.",
    "pagina": "Hepburn romanization",
    "trecho": "* † — The characters in {{red|red}} are historical characters and are obsolete in modern Japanese."
+  },
+  "hep_longa": {
+   "en": "In Hepburn, vowel combinations that form a long sound are usually indicated with a macron (◌̄). Other adjacent vowels, such as those separated by a morpheme boundary, are written separately:",
+   "pagina": "Hepburn romanization",
+   "trecho": "In Hepburn, vowel combinations that form a long sound are usually indicated with a [[macron (diacritic)|macron]] (◌̄). Other adjacent vowels, such as those separated by a [[morpheme]] boundary, are written separately:"
+  },
+  "hep_emprest": {
+   "en": "In foreign loanwords, long vowels followed by a chōonpu (ー) are indicated with macrons:",
+   "pagina": "Hepburn romanization",
+   "trecho": "In foreign [[loanword]]s, long vowels followed by a ''[[chōonpu]]'' (ー) are indicated with macrons:"
+  },
+  "hep_n": {
+   "en": "It is written n (with an apostrophe) before vowels and y.",
+   "pagina": "Hepburn romanization",
+   "trecho": "It is written ''n''' (with an apostrophe) before vowels and ''y''."
+  },
+  "hep_sokuon": {
+   "en": "Elongated (or \"geminate\") consonant sounds are marked by doubling the consonant following a sokuon, っ; for consonants that are digraphs in Hepburn (sh, ts), only the first consonant of the set is doubled, except for ch, which is replaced by tch.",
+   "pagina": "Hepburn romanization",
+   "trecho": "Elongated (or \"[[gemination|geminate]]\") consonant sounds are marked by doubling the consonant following a [[sokuon]], {{nihongo2|っ}}; for consonants that are digraphs in Hepburn (''sh'', ''ts''), only the first consonant of the set is doubled, except for ''ch'', which is replaced by ''tch''."
+  },
+  "hep_wa": {
+   "en": "When は is used as a particle, it is written wa.",
+   "pagina": "Hepburn romanization",
+   "trecho": "* When {{nihongo2|は}} is used as a particle, it is written {{transliteration|ja|hepburn|wa}}."
   }
  },
  "notas_brutas": {
@@ -1630,5 +1655,295 @@
    "へ is pronounced [e] when used as a particle (otherwise, [he]).",
    "Hiragana usually spells long vowels with the addition of a second vowel kana; for example, おかあさん (o-ka-a-sa-n, \"mother\"). The chōonpu (long vowel mark) (ー) used in katakana is rarely used with hiragana, for example in the word らーめん, rāmen, but this usage is considered non-standard in Japanese. However, the Okinawan language uses chōonpu with hiragana. In informal writing, small versions (ぁぃぅぇぉ) of the five vowel kana are sometimes used to represent trailing off sounds (はぁ, haa, ねぇ, nee). Plain (clear) and voiced iteration marks are written in hiragana as ゝ and ゞ, respectively. These marks are rarely used nowadays."
   ]
- }
+ },
+ "hepburn_ex": [
+  {
+   "grupo": "longa_mesmo",
+   "kana": "おばあさん",
+   "kanji": "お婆さん",
+   "rom": "obāsan",
+   "en": "grandmother",
+   "trecho": "{{nihongo2|お{{Ruby|婆|ばあ}}さん}} – {{transliteration|ja|hepburn|obāsan}} 'grandmother'"
+  },
+  {
+   "grupo": "longa_mesmo",
+   "kana": "にいがた",
+   "kanji": "新潟",
+   "rom": "Niigata",
+   "en": "",
+   "trecho": "{{nihongo2|{{Ruby|新|にい}}{{Ruby|潟|がた}}}} – [[Niigata (city)|{{transliteration|ja|hepburn|Niigata}}]]"
+  },
+  {
+   "grupo": "longa_mesmo",
+   "kana": "すうがく",
+   "kanji": "数学",
+   "rom": "sūgaku",
+   "en": "mathematics",
+   "trecho": "{{nihongo2|{{Ruby|数|すう}}{{Ruby|学|がく}}}} – {{transliteration|ja|hepburn|sūgaku}} 'mathematics'"
+  },
+  {
+   "grupo": "longa_mesmo",
+   "kana": "おねえさん",
+   "kanji": "お姉さん",
+   "rom": "onēsan",
+   "en": "older sister",
+   "trecho": "{{nihongo2|お{{Ruby|姉|ねえ}}さん}} – {{transliteration|ja|hepburn|onēsan}} 'older sister'"
+  },
+  {
+   "grupo": "longa_mesmo",
+   "kana": "とおまわり",
+   "kanji": "遠回り",
+   "rom": "tōmawari",
+   "en": "detour",
+   "trecho": "{{nihongo2|{{Ruby|遠|とお}}{{Ruby|回|まわ}}り}} – {{transliteration|ja|hepburn|tōmawari}} 'detour'"
+  },
+  {
+   "grupo": "longa_mesmo",
+   "kana": "べんきょう",
+   "kanji": "勉強",
+   "rom": "benkyō",
+   "en": "study",
+   "trecho": "{{nihongo2|{{Ruby|勉|べん}}{{Ruby|強|きょう}}}} – {{transliteration|ja|hepburn|benkyō}} 'study'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "じゃあく",
+   "kanji": "邪悪",
+   "rom": "jaaku",
+   "en": "evil",
+   "trecho": "{{nihongo2|{{Ruby|邪|じゃ}}{{Ruby|悪|あく}}}} – {{transliteration|ja|hepburn|ja}} + {{transliteration|ja|hepburn|aku}} – {{transliteration|ja|hepburn|jaaku}} 'evil'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "はいいろ",
+   "kanji": "灰色",
+   "rom": "haiiro",
+   "en": "grey",
+   "trecho": "{{nihongo2|{{Ruby|灰|はい}}{{Ruby|色|いろ}}}} – {{transliteration|ja|hepburn|hai}} + {{transliteration|ja|hepburn|iro}} – {{transliteration|ja|hepburn|haiiro}} 'grey'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "みずうみ",
+   "kanji": "湖",
+   "rom": "mizuumi",
+   "en": "lake",
+   "trecho": "{{nihongo2|{{Ruby|湖|みずうみ}}}} – {{transliteration|ja|hepburn|mizu}} + {{transliteration|ja|hepburn|umi}} – {{transliteration|ja|hepburn|mizuumi}} 'lake'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "ぬれえん",
+   "kanji": "濡れ縁",
+   "rom": "nureen",
+   "en": "open veranda",
+   "trecho": "{{nihongo2|{{Ruby|濡|ぬ}}れ{{Ruby|縁|えん}}}} – {{transliteration|ja|hepburn|nure}} + {{transliteration|ja|hepburn|en}} – {{transliteration|ja|hepburn|nureen}} 'open veranda'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "こおどり",
+   "kanji": "小躍り",
+   "rom": "koodori",
+   "en": "dance of joy",
+   "trecho": "{{nihongo2|{{Ruby|小|こ}}{{Ruby|躍|おど}}り}} – {{transliteration|ja|hepburn|ko}} + {{transliteration|ja|hepburn|odori}} – {{transliteration|ja|hepburn|koodori}} 'dance of joy'"
+  },
+  {
+   "grupo": "longa_sep",
+   "kana": "こうし",
+   "kanji": "仔牛",
+   "rom": "koushi",
+   "en": "calf",
+   "trecho": "{{nihongo2|{{Ruby|仔|こ}}{{Ruby|牛|うし}}}} – {{transliteration|ja|hepburn|ko}} + {{transliteration|ja|hepburn|ushi}} – {{transliteration|ja|hepburn|koushi}} 'calf'"
+  },
+  {
+   "grupo": "outras",
+   "kana": "せいふく",
+   "kanji": "制服",
+   "rom": "seifuku",
+   "en": "uniform",
+   "trecho": "{{nihongo2|{{Ruby|制|せい}}{{Ruby|服|ふく}}}} – {{transliteration|ja|hepburn|sei}} + {{transliteration|ja|hepburn|fuku}} – {{transliteration|ja|hepburn|seifuku}} 'uniform' (despite E + I often being pronounced as a long E)"
+  },
+  {
+   "grupo": "outras",
+   "kana": "かるい",
+   "kanji": "軽い",
+   "rom": "karui",
+   "en": "light (in weight)",
+   "trecho": "{{nihongo2|{{Ruby|軽|かる}}い}} – {{transliteration|ja|hepburn|karu}} + {{transliteration|ja|hepburn|i}} – {{transliteration|ja|hepburn|karui}} 'light (in weight)'"
+  },
+  {
+   "grupo": "outras",
+   "kana": "おい",
+   "kanji": "甥",
+   "rom": "oi",
+   "en": "nephew",
+   "trecho": "{{nihongo2|{{Ruby|甥|おい}}}} – {{transliteration|ja|hepburn|oi}} – {{transliteration|ja|hepburn|oi}} 'nephew'"
+  },
+  {
+   "grupo": "emprest",
+   "kana": "セーラー",
+   "kanji": "",
+   "rom": "sērā",
+   "en": "sailor",
+   "trecho": "{{nihongo2|セーラー}}: ''se'' + (ー) + ''ra'' + (ー) = {{transliteration|ja|hepburn|sērā}} 'sailor'"
+  },
+  {
+   "grupo": "emprest",
+   "kana": "タクシー",
+   "kanji": "",
+   "rom": "takushī",
+   "en": "taxi",
+   "trecho": "{{nihongo2|タクシー}}: ''ta'' + ''ku'' + ''shi'' + (ー) = {{transliteration|ja|hepburn|takushī}} 'taxi'"
+  },
+  {
+   "grupo": "emprest",
+   "kana": "コンクール",
+   "kanji": "",
+   "rom": "konkūru",
+   "en": "competition",
+   "trecho": "{{nihongo2|コンクール}}: ''ko'' + ''n'' + ''ku'' + (ー) + ''ru'' = {{transliteration|ja|hepburn|konkūru}} 'competition'"
+  },
+  {
+   "grupo": "emprest",
+   "kana": "バレーボール",
+   "kanji": "",
+   "rom": "barēbōru",
+   "en": "volleyball",
+   "trecho": "{{nihongo2|バレーボール}}: ''ba'' + ''re'' + (ー) + ''bo'' + (ー) + ''ru'' = {{transliteration|ja|hepburn|barēbōru}} 'volleyball'"
+  },
+  {
+   "grupo": "emprest",
+   "kana": "ソール",
+   "kanji": "",
+   "rom": "sōru",
+   "en": "sole (of a shoe, etc.)",
+   "trecho": "{{nihongo2|ソール}}: ''so'' + (ー) + ''ru'' = {{transliteration|ja|hepburn|sōru}} 'sole (of a shoe, etc.)'"
+  },
+  {
+   "grupo": "emprest_sep",
+   "kana": "バレエ",
+   "kanji": "",
+   "rom": "baree",
+   "en": "ballet",
+   "trecho": "{{nihongo2|バレエ}}: ''ba'' + ''re'' + ''e'' – {{transliteration|ja|hepburn|baree}} 'ballet'"
+  },
+  {
+   "grupo": "emprest_sep",
+   "kana": "ミイラ",
+   "kanji": "",
+   "rom": "miira",
+   "en": "mummy",
+   "trecho": "{{nihongo2|ミイラ}}: ''mi'' + ''i'' + ''ra'' – {{transliteration|ja|hepburn|miira}} 'mummy'"
+  },
+  {
+   "grupo": "emprest_sep",
+   "kana": "ソウル",
+   "kanji": "",
+   "rom": "souru",
+   "en": "soul",
+   "trecho": "{{nihongo2|ソウル}}: ''so'' + ''u'' + ''ru'' – {{transliteration|ja|hepburn|souru}} 'soul', '[[Seoul]]'"
+  },
+  {
+   "grupo": "n",
+   "kana": "あんない",
+   "kanji": "案内",
+   "rom": "annai",
+   "en": "guide",
+   "trecho": "{{nihongo2|案内（あんない）}}: {{transliteration|ja|hepburn|annai}} – guide"
+  },
+  {
+   "grupo": "n",
+   "kana": "ぐんま",
+   "kanji": "群馬",
+   "rom": "Gunma",
+   "en": "Gunma",
+   "trecho": "{{nihongo2|群馬（ぐんま）}}: {{transliteration|ja|hepburn|Gunma}} – Gunma"
+  },
+  {
+   "grupo": "n",
+   "kana": "かんい",
+   "kanji": "簡易",
+   "rom": "kan'i",
+   "en": "simple",
+   "trecho": "{{nihongo2|簡易（かんい）}}: {{transliteration|ja|hepburn|kan'i}} – simple"
+  },
+  {
+   "grupo": "n",
+   "kana": "しんよう",
+   "kanji": "信用",
+   "rom": "shin'yō",
+   "en": "trust",
+   "trecho": "{{nihongo2|信用（しんよう）}}: {{transliteration|ja|hepburn|shin'yō}} – trust"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "けっか",
+   "kanji": "結果",
+   "rom": "kekka",
+   "en": "result",
+   "trecho": "{{nihongo2|結果（けっか）}}: {{transliteration|ja|hepburn|kekka}} – result"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "さっさと",
+   "kanji": "",
+   "rom": "sassato",
+   "en": "quickly",
+   "trecho": "{{nihongo2|さっさと}}: {{transliteration|ja|hepburn|sassato}} – quickly"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "ずっと",
+   "kanji": "",
+   "rom": "zutto",
+   "en": "all the time",
+   "trecho": "{{nihongo2|ずっと}}: {{transliteration|ja|hepburn|zutto}} – all the time"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "きっぷ",
+   "kanji": "切符",
+   "rom": "kippu",
+   "en": "ticket",
+   "trecho": "{{nihongo2|切符（きっぷ）}}: {{transliteration|ja|hepburn|kippu}} – ticket"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "ざっし",
+   "kanji": "雑誌",
+   "rom": "zasshi",
+   "en": "magazine",
+   "trecho": "{{nihongo2|雑誌（ざっし）}}: {{transliteration|ja|hepburn|zasshi}} – magazine"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "いっしょ",
+   "kanji": "一緒",
+   "rom": "issho",
+   "en": "together",
+   "trecho": "{{nihongo2|一緒（いっしょ）}}: {{transliteration|ja|hepburn|issho}} – together"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "こっち",
+   "kanji": "",
+   "rom": "kotchi",
+   "en": "this way",
+   "trecho": "{{nihongo2|こっち}}: {{transliteration|ja|hepburn|kotchi}} (not {{transliteration|ja|kocchi}}) – this way"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "まっちゃ",
+   "kanji": "抹茶",
+   "rom": "matcha",
+   "en": "matcha",
+   "trecho": "{{nihongo2|抹茶（まっちゃ）}}: {{transliteration|ja|hepburn|matcha}} (not {{transliteration|ja|maccha}}) – [[matcha]]"
+  },
+  {
+   "grupo": "sokuon",
+   "kana": "みっつ",
+   "kanji": "三つ",
+   "rom": "mittsu",
+   "en": "three",
+   "trecho": "{{nihongo2|三つ（みっつ）}}: {{transliteration|ja|hepburn|mittsu}} – three"
+  }
+ ]
 }
