@@ -112,6 +112,49 @@ NOTAS_PT = {
  "kj_lista": "Os kyōiku kanji (教育漢字, literalmente \"kanji da educação\") são os kanji que os alunos japoneses do ensino fundamental devem aprender do primeiro ao sexto ano.",
  "hep_antigas": "Os caracteres em vermelho (na tabela da fonte: ゐ, ゑ, ヰ, ヱ) são históricos e estão obsoletos no japonês moderno.",
 }
+NOTAS_PT.update({
+ "pa_pos": "As partículas em japonês são pospostas: vêm logo depois do elemento que modificam.",
+ "pa_leit": "A pronúncia e a grafia são diferentes nas partículas wa (は), e (へ) e o (を), e elas são romanizadas pela pronúncia, não pela grafia.",
+ "pa_elef": "A oração zō-wa hana-ga nagai (象は鼻が長い) é famosa por parecer ter dois sujeitos. Ela não quer dizer simplesmente \"o nariz do elefante é comprido\", que se pode traduzir por zō-no hana-wa nagai (象の鼻は長い). Uma tradução mais literal seria \"(falando do) elefante, o nariz dele é comprido\".",
+ "pa_foco": "Como aproximação abstrata e grosseira, a diferença entre wa e ga é uma questão de foco: wa põe o foco na ação da frase, isto é, no verbo ou adjetivo, enquanto ga põe o foco no sujeito da ação.",
+ "pa_novo": "O marcador de tópico, wa, é usado para declarar ou afirmar algo. O marcador de sujeito, ga, é usado para informação nova, ou para pedir informação nova.",
+ "pa_falando": "Nesse tipo de frase, a tradução fiel para o inglês usa construções como \"falando de X\" ou \"sobre o tópico X\".",
+ "pa_enguia": "Uma piada comum entre linguistas mostra a insuficiência da tradução mecânica com a frase boku wa unagi da (僕はウナギだ), que pelo padrão se traduziria \"eu sou uma enguia\". No entanto, num restaurante essa frase pode ser usada com toda a naturalidade para dizer \"meu pedido é enguia\" (ou \"eu queria pedir enguia\"), sem nenhuma intenção de humor.",
+ "pa_enguia2": "Isso acontece porque a frase deve ser lida literalmente \"quanto a mim, é enguia\", em que o que \"é enguia\" é o pedido de quem fala. O tópico da frase claramente não é o sujeito dela.",
+ "pa_contr": "Ligado ao papel de wa de introduzir temas está o uso dele para contrastar o tópico atual e seus aspectos com outros tópicos possíveis e os aspectos deles. O padrão sugestivo é \"X, mas…\" ou \"quanto a X, …\".",
+ "pa_indef": "Por causa da sua natureza contrastiva, o tópico não pode ser indefinido.",
+ "pa_exaust": "Ao contrário de wa, a partícula de sujeito ga aponta o seu referente como o único que satisfaz o predicado.",
+ "pa_pergunta": "A diferença entre as duas frases de exemplo fica mais fácil de entender pensando na pergunta a que cada uma poderia responder.",
+ "pa_objga": "Com certos verbos, usa-se tipicamente ga em vez de o para marcar o que em inglês seria o objeto direto.",
+ "pa_objga2": "Essas mesmas ideias se exprimem em japonês com adjetivos e verbos intransitivos que descrevem um sujeito, em vez de ações que acontecem a um objeto: \"ser possível\" (出来る, dekiru), \"ser desejado/desejável\" (ほしい, hoshii), \"ser gostado\" (好きだ, suki da), \"ser detestado\" (嫌いだ, kirai da).",
+ "pa_wakaru": "Por exemplo, o verbo japonês wakaru (分かる) costuma ser glosado pelo verbo transitivo inglês \"to understand\" (entender). Mas wakaru é um verbo intransitivo que descreve um sujeito, e uma glosa mais literal seria \"ser compreensível\".",
+ "pa_o": "O objeto direto dos verbos transitivos é indicado pela partícula de objeto o (を).",
+ "pa_o2": "Essa partícula também pode significar \"através de\", \"ao longo de\" ou \"para fora de\" quando usada com verbos de movimento.",
+ "pa_mo": "A partícula aditiva mo (も) pode ser usada para juntar nominais maiores e orações.",
+ "pa_de": "A partícula instrumental geral é de (で), que se pode traduzir por \"usando\" ou \"por meio de\".",
+ "pa_ni": "A partícula locativa geral é ni (に).",
+ "pa_e": "Nessa função ela é intercambiável com e (へ).",
+ "pa_to": "Para juntar substantivos, usa-se と to.",
+ "pa_ya": "Para uma lista incompleta de itens, usa-se ya (や).",
+ "pa_kara": "As quantidades são listadas entre \"de\" (から, kara) e \"até\" (まで, made).",
+ "pa_kara2": "Como kara indica ponto de partida ou origem, tem um uso aparentado como \"porque\".",
+ "pa_yori": "Yori também é usado no sentido de \"do que\".",
+ "pa_cita": "A partícula to (と) é usada para destacar citações.",
+ "pc_nide": "Ni e de podem, as duas, indicar lugar, correspondendo às preposições \"in\" ou \"at\" do inglês (em). Os usos delas são mutuamente exclusivos.",
+ "pc_ni": "Ni, quando indica lugar, só é usada com verbos de estado, como iru, \"estar, existir\"; aru, \"estar, existir, ter\"; e sumu, \"morar, habitar\".",
+ "pc_de": "De é usada com verbos de ação para dizer o lugar da ação, em oposição ao lugar onde se está.",
+ "pc_nie": "Sempre que ni é usada com sentido de direção, é possível pôr e no lugar dela. Ni usada em outros sentidos não pode ser trocada por e.",
+ "pc_dia": "Ela tem de ser usada com os dias da semana, como em 日曜日に京都にいきます (Nichiyoubi ni Kyoto ni ikimasu, \"vou a Quioto no domingo\"), em que ni marca tanto o dia da semana (日曜日) quanto o destino do movimento (京都).",
+ "pc_gao": "Em alguns casos, ga e o parecem intercambiáveis. Por exemplo, com a forma tai, que significa \"querer\", é possível dizer qualquer uma das duas frases seguintes.",
+ "pc_amigo": "(…) em que 友達 tomodachi, \"amigos\", é o objeto indireto de 会う au, \"encontrar\"; não é um destino.",
+ "pc_comprar": "(…) em que 買いに kai ni, \"para comprar\", mostra finalidade ou intenção, e é um advérbio verbal; não é destino.",
+ "pc_pref": "Para indicar direção, prefere-se e em vez de ni quando há por perto um ni usado sem sentido de direção.",
+ "pa_ni2": "No entanto, ni tem outros usos: \"em (por muito tempo)\".",
+ "pa_ni3": "\"Em (certo ano)\", \"em (certo momento)\".",
+ "pa_de2": "Esta partícula também tem outros usos: \"em\" (lugar temporário).",
+ "pa_de3": "\"Com\" ou \"em (no espaço de)\".",
+ "pc_neru": "Gakkō-ni neru, ao pé da letra \"durmo para a escola\", não é usada em geral.",
+ "pc_yato": "Ya é usada para listas incompletas, enquanto to é usada para as completas."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -277,7 +320,7 @@ KW_PT = {"テレビ": "televisão", "カメラ": "câmera", "パン": "pão", "�
  "アメリカ": "América, Estados Unidos", "ブラジル": "Brasil", "ドイツ": "Alemanha", "ロシア": "Rússia", "インド": "Índia", "レストラン": "restaurante", "コンピューター": "computador",
  "アイスクリーム": "sorvete", "ジュース": "suco", "テーブル": "mesa", "ドア": "porta", "ナイフ": "faca", "フォーク": "garfo", "スプーン": "colher", "ミルク": "leite", "ギター": "violão, guitarra",
  "ピアノ": "piano", "サッカー": "futebol", "テニス": "tênis", "ニュース": "notícia", "メール": "e-mail"}
-KW_EN = {"テレビ": "television", "カメラ": "camera", "パン": "bread", "コーヒー": "coffee", "ノート": "notebook", "ペン": "pen", "バス": "bus", "タクシー": "taxi", "ホテル": "hotel", "アメリカ": "America",
+KW_EN = {"テレビ": "TV", "カメラ": "camera", "パン": "bread", "コーヒー": "coffee", "ノート": "notebook", "ペン": "pen", "バス": "bus", "タクシー": "taxi", "ホテル": "hotel", "アメリカ": "America",
  "ブラジル": "Brazil", "ドイツ": "Germany", "ロシア": "Russia", "インド": "India", "レストラン": "restaurant", "コンピューター": "computer", "アイスクリーム": "ice cream", "ジュース": "juice", "テーブル": "table",
  "ドア": "door", "ナイフ": "knife", "フォーク": "fork", "スプーン": "spoon", "ミルク": "milk", "ギター": "guitar", "ピアノ": "piano", "サッカー": "soccer", "テニス": "tennis", "ニュース": "news", "メール": "mail"}
 LING = {"en": "inglês", "pt": "português", "de": "alemão", "fr": "francês", "nl": "holandês", "ru": "russo", "it": "italiano", "es": "espanhol", "la": "latim", "sa": "sânscrito", "zh": "chinês", "cmn": "chinês"}
@@ -327,15 +370,21 @@ exige(KJN["kyoiku"] + KJN["mais"] == KJN["joyo"], "as contas das listas de kanji
 # ---------------------------------------------------------------- frases da fonte com transliteração (JG05 em diante) e a cópula
 # id da frase → [tradução do site (feita do inglês da fonte), temas que a usam, nota de onde vem o inglês quando o bloco da frase não o traz]
 FR_PT = {
- "g001": ["a cor do gato", ["JG05"]], "g002": ["no Japão", ["JG05"]], "g003": ["maior que Y", ["JG05"]], "g004": ["gato preto", ["JG05"], "glosa"],
- "g005": ["Há um cachorro comendo um sanduíche.", ["JG05"], "go_cao:There's a dog eating a sandwich"], "g006": ["Falando do cachorro, ele está comendo um sanduíche.", ["JG05"], "go_cao:Speaking of the dog, it's eating a sandwich"],
- "g007": ["foi ao Japão (a frase não diz quem)", ["JG05"]], "g008": ["O sol nasce no céu do leste.", ["JG05"]], "g018": ["Este é o senhor Hayashi.", ["JG05"]],
- "g025": ["Um gato come peixe.", ["JG05"]], "g027": ["O professor começa a aula.", ["JG05"]], "g028": ["A aula começa.", ["JG05"]], "g031": ["Eu saio de Tóquio.", ["JG05"]],
- "g044": ["(Quanto ao) John, (ele) é estudante.", ["JG05"]], "g048": ["John é estudante. (Pode haver outros estudantes entre as pessoas de quem falamos.)", ["JG05"]],
- "g049": ["(De todas as pessoas de quem falamos) é John que é o estudante.", ["JG05"]], "g050": ["Qual é a profissão de John?", ["JG05"]], "g051": ["Qual (deles) é o estudante?", ["JG05"]],
- "g052": ["As enguias são para mim (não para essas outras pessoas).", ["JG05"]], "g055": ["John está usando um suéter azul.", ["JG05"]], "g056": ["Mary estava andando por uma estrada estreita.", ["JG05"]],
- "g059": ["Vamos de trem.", ["JG05"]], "g060": ["(Eu) encontrei meu professor na esquina.", ["JG05"]], "g062": ["A peça termina com a morte do protagonista.", ["JG05"]], "g063": ["Vou ganhar em dois segundos.", ["JG05"]],
- "g064": ["Vamos a Tóquio.", ["JG05"]], "g066": ["O gelo flutua na água.", ["JG05"]], "g069": ["Johann é alemão. Brigitte também é alemã.", ["JG05"]], "g084": ["Por acaso você é americano?", ["JG05"]]}
+ "g001": ["a cor do gato", ["JG05", "JG06"]], "g002": ["no Japão", ["JG05", "JG07"]], "g003": ["maior que Y", ["JG05"]], "g004": ["gato preto", ["JG05"], "glosa"],
+ "g005": ["Há um cachorro comendo um sanduíche.", ["JG05", "JG06"], "go_cao:There's a dog eating a sandwich"], "g006": ["Falando do cachorro, ele está comendo um sanduíche.", ["JG05", "JG06"], "go_cao:Speaking of the dog, it's eating a sandwich"],
+ "g007": ["foi ao Japão (a frase não diz quem)", ["JG05", "JG07"]], "g008": ["O sol nasce no céu do leste.", ["JG05", "JG07"]], "g018": ["Este é o senhor Hayashi.", ["JG05"]],
+ "g025": ["Um gato come peixe.", ["JG05", "JG06"]], "g027": ["O professor começa a aula.", ["JG05", "JG06"]], "g028": ["A aula começa.", ["JG05"]], "g031": ["Eu saio de Tóquio.", ["JG05"]],
+ "g044": ["(Quanto ao) John, (ele) é estudante.", ["JG05", "JG06"]], "g048": ["John é estudante. (Pode haver outros estudantes entre as pessoas de quem falamos.)", ["JG05", "JG06"]],
+ "g049": ["(De todas as pessoas de quem falamos) é John que é o estudante.", ["JG05", "JG06"]], "g050": ["Qual é a profissão de John?", ["JG05", "JG06"]], "g051": ["Qual (deles) é o estudante?", ["JG05", "JG06"]],
+ "g052": ["As enguias são para mim (não para essas outras pessoas).", ["JG05", "JG06"]], "g055": ["John está usando um suéter azul.", ["JG05", "JG06"]], "g056": ["Mary estava andando por uma estrada estreita.", ["JG05", "JG06"]],
+ "g059": ["Vamos de trem.", ["JG05", "JG07"]], "g060": ["(Eu) encontrei meu professor na esquina.", ["JG05", "JG07"]], "g062": ["A peça termina com a morte do protagonista.", ["JG05", "JG07"]], "g063": ["Vou ganhar em dois segundos.", ["JG05", "JG07"]],
+ "g064": ["Vamos a Tóquio.", ["JG05", "JG07"]], "g066": ["O gelo flutua na água.", ["JG05", "JG07"]], "g069": ["Johann é alemão. Brigitte também é alemã.", ["JG05", "JG06"]], "g084": ["Por acaso você é americano?", ["JG05"]],
+ "g045": ["A chuva está caindo, mas…", ["JG06"]], "g046": ["*Alguém está lendo o livro. (frase que a fonte marca com * como não aceitável)", []], "g053": ["John sabe francês.", ["JG06"]],
+ "g054": ["John entende japonês. (Mais ao pé da letra: quanto a John, o japonês é compreensível.)", ["JG06"]], "g057": ["(O trem) saiu do longo túnel da fronteira e entrou no país da neve.", []],
+ "g070": ["Ele é astro de cinema e também político.", []],
+ "g058": ["A carne deve ser cortada com faca.", ["JG07"]], "g061": ["Nadar no mar é difícil.", ["JG07"]], "g065": ["Eu moro em Ōtemachi itchōme, número 99.", ["JG07"]], "g067": ["Numa tarde de primavera…", ["JG07"]],
+ "g068": ["Tenho três livros didáticos e cinco mangás na bolsa.", ["JG07"]], "g071": ["Chame Boris, Ivan etc.", ["JG07"]], "g073": ["Uma temperatura entre 92 e 96 graus Fahrenheit não é preocupante.", []],
+ "g075": ["Nossa loja abre a partir das 7.", ["JG07"]], "g076": ["Você é mais barulhento que a minha irmã mais velha!", ["JG07"]], "g078": ["O gato faz miau, miau.", ["JG07"]], "p091": ["Está em cima da mesa.", ["JG07"]]}
 PONT = "。、「」()（）？?！!…\"."
 def _limpo(t): return t.strip(PONT)
 INTER = {x["id"]: x for x in D.get("inter", [])}
@@ -352,10 +401,11 @@ for fid, v in FR_PT.items():
     for i, (j, r) in enumerate(zip(x["jp"], x["ro"])):
         jl = _limpo(j)
         if not jl or not all(("ぁ" <= c <= "ゖ") or ("ァ" <= c <= "ヺ") or c == "ー" for c in jl): continue
-        rr = _limpo(r).lower().replace("-", ""); li = romaji(jl); MED_FR["kana"] += 1
+        rr = _limpo(r).lower().replace("-", ""); li = romaji(jl); lid.append([i, li, li == rr])
+        if "JG05" not in v[1]: continue
+        MED_FR["kana"] += 1
         if li == rr: MED_FR["igual"] += 1
         else: MED_FR["difere"].setdefault(jl + " " + str(li) + "≠" + rr, []).append(fid)
-        lid.append([i, li, li == rr])
     FRASES.append({"id": fid, "sec": x["secao"], "jp": x["jp"], "ro": x["ro"], "gl": x["gl"], "en": en, "pt": v[0], "temas": v[1], "negrito": x["negrito"], "lido": lid})
 # partículas: as palavras que a fonte glosa com uma etiqueta gramatical em maiúsculas, mais as três de fim de frase que a nota go_verbo nomeia
 PART_GL = {}
@@ -399,10 +449,106 @@ CEX_PT = {"ジョンは学生だ。": "John é estudante.", "明日も晴れな�
 for e in CP.get("ex", []):
     exige(e["jp"] in CEX_PT, "exemplo da cópula sem tradução: " + e["jp"]); COP["ex"].append({"jp": e["jp"], "ro": e["ro"], "en": e["en"], "pt": CEX_PT.get(e["jp"], ""), "negrito": e["negrito"]})
 
+# ---------------------------------------------------------------- partículas (JG06, JG07): tabela de usos da "Japanese particles", contrastes e o par do elefante
+for k in [k for k in D["notas"] if k[:3] in ("pa_", "pc_")]: exige(k in NOTAS_PT, "nota de partícula sem tradução: " + k)
+PU_TEMA = {"wa": "JG06", "ga": "JG06", "o": "JG06", "no": "JG06", "mo": "JG06", "ni": "JG07", "e": "JG07", "de": "JG07", "to": "JG07", "kara": "JG07", "made": "JG07", "ya": "JG07"}
+PU_K = {"wa": "は", "ga": "が", "o": "を", "no": "の", "mo": "も", "ni": "に", "e": "へ", "de": "で", "to": "と", "kara": "から", "made": "まで", "ya": "や"}
+PINFO_PT = {
+ "wa": "は wa é um marcador de tópico. Na convenção atual escreve-se com a grafia histórica は, apesar da pronúncia moderna.",
+ "ga": "Funciona como: identificador (identifica algo não especificado) e conjunção (\"mas\"). Não confundir com a partícula は.",
+ "o": "Funciona como: objeto direto. Traduz-se também por \"através de, de, por\" (só com verbos de movimento).",
+ "no": "Funciona como: indicador de posse, ligação entre substantivos, marcador de sujeito (em orações subordinadas), nominalização.",
+ "mo": "Traduz-se por \"também\". Mo sempre substitui wa e ga, mas pode vir depois de outras partículas.",
+ "ni": "Traduz-se por \"a, em, para\"; objeto indireto, direção; depois de um adjetivo em na, forma um advérbio.",
+ "e": "Traduz-se por \"a, para\"; direção. Na convenção atual escreve-se com a grafia histórica へ, apesar da pronúncia moderna.",
+ "de": "De pode ser usada como \"em\" ou \"por meio de\".",
+ "to": "Traduz-se por \"e\" (conjunção); \"com\" (preposição); \"se\"; citação.",
+ "kara": "Traduz-se por \"de, depois de, porque\".",
+ "made": "Traduz-se por \"até\". Indica um tempo ou um lugar como limite.",
+ "ya": "Ya é usada para fazer listas incompletas de coisas (em geral substantivos). Para uma lista completa, usa-se a partícula to."}
+# trecho em inglês que tem de estar na descrição da fonte, para a frase do site valer
+PINFO_EN = {"wa": "topic marker", "ga": "identifier", "o": "direct object", "no": "possession indicator", "mo": "always replaces wa and ga", "ni": "indirect object", "e": "direction", "de": "\"at\" or \"by\"", "to": "quotation", "kara": "from, after, because", "made": "as a limit", "ya": "incomplete lists"}
+# (partícula/índice na tabela da fonte) → [rótulo do uso em português, tradução do exemplo]; quem não está aqui fica fora, com o motivo em PU_FORA
+PU_PT = {
+ "ga/0": ["sujeito (responde a uma pergunta)", "O gato comeu a ração. [Responde: \"O que comeu a ração?\"]"], "ga/1": ["sujeito (responde a uma pergunta)", "Eu gosto de cachorros. [Responde: \"Do que você gosta?\"]"],
+ "ga/2": ["ligação antiga entre substantivos", "meu / nosso país"], "ga/3": ["ligação antiga entre substantivos", "Colina da Vista do Fuji"], "ga/4": ["ligação antiga entre substantivos", "Planície do Portão (lugar da batalha de Sekigahara)"],
+ "ga/5": ["conjunção (mas…)", "Gosto de cachorros, mas detesto gatos."],
+ "o/0": ["objeto direto", "O gato comeu a comida."], "o/1": ["por onde se passa (movimento)", "voar pelo céu"],
+ "no/0": ["posse", "o carro do professor"], "no/1": ["posse", "meu computador"], "no/2": ["posse", "sua lição de casa"], "no/3": ["ligação entre substantivos", "a Toyota, a [empresa] de carros"],
+ "no/4": ["sujeito em oração subordinada", "O bolo que ele fez estava gostoso."], "no/5": ["transforma adjetivo em substantivo", "O (mais) barato é este."], "no/6": ["transforma verbo em substantivo", "Adoro comer."],
+ "no/7": ["fim de frase: pergunta ou ênfase", "Você já comeu?"], "no/8": ["fim de frase: pergunta ou ênfase", "É um carro?"], "no/9": ["fim de frase: pergunta ou ênfase", "Eu já dei para ele!"],
+ "mo/0": ["também", "Deram (algo) para mim também."],
+ "ni/0": ["lugar onde se está", "Estou na escola."], "ni/1": ["direção", "Vou à escola."], "ni/2": ["objeto indireto", "Devolva para mim."], "ni/3": ["agente da passiva", "Fui picado por um mosquito."],
+ "ni/4": ["finalidade", "Vou ver um filme."], "ni/5": ["forma advérbio", "educado, educadamente"],
+ "e/0": ["direção", "Bem-vindo ao Japão!"],
+ "de/0": ["instrumento", "Vamos de bicicleta."], "de/1": ["lugar da ação", "Quero descansar aqui."], "de/2": ["língua", "Escrevi a carta em japonês."], "de/3": ["forma te da cópula: \"é, e por isso…\"", "Você é querido (e por isso) fico feliz. / Que bom que eu gosto de você."],
+ "to/0": ["e (junta substantivos)", "aquilo e isto"], "to/3": ["com", "Quer ir comigo?"], "to/4": ["se", "Se você estudar, vai entender."], "to/5": ["citação", "\"Até o mar!\", gritou."],
+ "kara/0": ["de (origem)", "Ele voltou de Tóquio."], "kara/1": ["de (origem)", "uma conversa de muito tempo atrás"], "kara/2": ["depois de", "Venha depois de terminar."], "kara/3": ["porque", "Como ele não come carne, lámen não dá."],
+ "made/0": ["até (lugar ou tempo)", "Este trem vai até Shimonoseki."], "made/1": ["até (com verbo)", "Vou esperar até você voltar para casa."],
+ "ya/0": ["lista incompleta", "Minhas comidas preferidas são doces, pão, tangerina etc."]}
+PU_FORA = {"to/1": "a tradução da fonte (\"that or this\") não combina com o rótulo \"conjunction\" da mesma linha", "to/2": "combinação へ と, fora do alcance do tema"}
+PUSOS = {}
+def _sp(s): return s.replace(" ", "").replace("　", "")
+for r, tema in PU_TEMA.items():
+    cand = [p for p in D.get("part_usos", []) if p["r"].split("\n")[0].strip() == r and p["k"].split()[0].startswith(PU_K[r])]
+    exige(len(cand) == 1, "partícula %s: esperava uma cabeça na tabela de usos, achei %d" % (r, len(cand)))
+    if len(cand) != 1: continue
+    p = cand[0]; k = PU_K[r]
+    exige(PINFO_EN[r] in p["info"], "a descrição da fonte de %s não traz \"%s\"" % (r, PINFO_EN[r]))
+    lido = romaji(k)
+    ent = {"k": k, "r": r, "tema": tema, "info": p["info"][:420], "infoPt": PINFO_PT[r], "regra": lido, "usos": []}
+    for i, u in enumerate(p["usos"]):
+        ch = "%s/%d" % (r, i)
+        if ch in PU_FORA: continue
+        exige(ch in PU_PT, "uso sem tradução: %s %s | %s" % (ch, u["jp"], u["en"]))
+        if ch not in PU_PT: continue
+        jp = _sp(u["jp"]); neg = _sp(u["negJ"][0]) if u["negJ"] else None
+        if neg:
+            a = jp.find(neg); exige(a >= 0 and neg.endswith(k), "uso %s: o negrito da fonte não termina na partícula (%s)" % (ch, neg)); pos = a + len(neg) - len(k); ini = a
+            exige(u["negR"] and _limpo(u["negR"][0]).lower().endswith(r), "uso %s: o negrito da leitura não termina em %s" % (ch, r))
+        else:
+            pos = jp.find(k); ini = pos; exige(pos >= 0, "uso %s: partícula não achada no exemplo" % ch)
+        exige(jp[pos:pos + len(k)] == k, "uso %s: posição da partícula errada" % ch)
+        exige(re.search(r"(^|[ ,!「])" + r + r"($|[ ,.?!])", u["ro"].lower()) is not None, "uso %s: a leitura da fonte não traz %s como palavra" % (ch, r))
+        ent["usos"].append({"i": i, "el": u["el"], "elPt": PU_PT[ch][0], "jp": jp, "ro": u["ro"], "en": u["en"], "pt": PU_PT[ch][1], "ini": ini, "pos": pos})
+    PUSOS[r] = ent
+exige(set(PU_PT) | set(PU_FORA) >= set("%s/%d" % (r, i) for r in PU_TEMA for p in D.get("part_usos", []) if p["r"].split("\n")[0].strip() == r and p["k"].split()[0].startswith(PU_K[r]) for i in range(len(p["usos"]))), "há uso da fonte sem decisão (nem tradução nem motivo de ficar fora)")
+for ch in PU_PT: exige(ch.split("/")[0] in PUSOS and any(u["i"] == int(ch.split("/")[1]) for u in PUSOS[ch.split("/")[0]]["usos"]), "tradução sem uso na fonte: " + ch)
+# contrastes (frase da seção "Contrast", com a leitura e a tradução da fonte)
+# cada frase vem MARCADA à mão: [partícula] entre colchetes; o gerador confere que, tirando os colchetes, sobra a frase da fonte, e que a leitura de cada partícula marcada aparece como palavra na leitura da fonte
+PCT_PT = {"日本[に]住んでいる。": ["Moro no Japão.", "JG07", "lugar"], "学校[に]いる。": ["Estou na escola.", "JG07", "lugar"], "学校[で]寝る。": ["Durmo na escola.", "JG07", "lugar"], "学校[に]行く。": ["Vou à escola.", "JG07", "direcao"],
+ "友達[に]会う。": ["Vou encontrar meus amigos.", "JG07", "direcao"], "本[を]買い[に]行った。": ["Fui comprar um livro.", "JG07", "direcao"], "友達[に]会い[に]京都[へ]行った。": ["Fui a Quioto para encontrar meus amigos.", "JG07", "direcao"],
+ "十一時[に]寝ます": ["Vou dormir às 11 horas.", "JG07", "tempo"], "私[は]昨日仕事[に]行きませんでした": ["Não fui trabalhar ontem.", "JG07", "tempo"], "ご飯[が]食べたい。": ["Quero comer arroz.", "JG06", "querer"], "ご飯[を]食べたい。": ["Quero comer arroz.", "JG06", "querer"]}
+K_R = {v: k for k, v in PU_K.items()}
+def _marcas(m, ro, onde):
+    limpo = ""; mk = []; i = 0
+    while i < len(m):
+        if m[i] == "[":
+            f = m.index("]", i); k = m[i + 1:f]; exige(k in K_R, "%s: partícula marcada desconhecida %s" % (onde, k)); mk.append([len(limpo), len(k), K_R.get(k, "")]); limpo += k; i = f + 1
+        else: limpo += m[i]; i += 1
+    pal = [w for w in re.split(r"[ \-.,?!\"]+", ro.lower()) if w]
+    for a, n, r in mk: exige(pal.count(r) >= sum(1 for x in mk if x[2] == r), "%s: a leitura da fonte não traz %s tantas vezes quantas a marca" % (onde, r))
+    return limpo, mk
+PCONTR = []; _v = {}
+for m, t in PCT_PT.items(): _v[m.replace("[", "").replace("]", "")] = (m, t)
+_u = set()
+for c in D.get("part_contr", []):
+    if c["jp"] in _u: continue
+    _u.add(c["jp"]); exige(c["jp"] in _v, "exemplo de contraste sem tradução: " + c["jp"])
+    if c["jp"] not in _v: continue
+    m, t = _v[c["jp"]]; limpo, mk = _marcas(m, c["ro"], c["jp"]); PCONTR.append({"jp": c["jp"], "ro": c["ro"], "en": c["en"], "pt": t[0], "tema": t[1], "grupo": t[2], "marcas": mk})
+for j in _v: exige(j in _u, "tradução de contraste sem frase na fonte: " + j)
+EL = D.get("elefante", []); exige(len(EL) == 2 and "its nose is long" in D["notas"]["pa_elef"]["en"] and "the elephant's nose is long" in D["notas"]["pa_elef"]["en"], "par do elefante incompleto")
+ELEF = []
+if len(EL) == 2:
+    for e, m, en, pt in [(EL[0], "象[は]鼻[が]長い", "(speaking of) the elephant, its nose is long", "(Falando do) elefante, o nariz dele é comprido."), (EL[1], "象[の]鼻[は]長い", "the elephant's nose is long", "O nariz do elefante é comprido.")]:
+        limpo, mk = _marcas(m, e["ro"], e["jp"]); exige(limpo == e["jp"], "elefante: a marca não refaz a frase"); ELEF.append({"jp": e["jp"], "ro": e["ro"], "en": en, "pt": pt, "tema": "JG06", "grupo": "elefante", "marcas": mk})
+
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

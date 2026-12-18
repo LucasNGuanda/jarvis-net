@@ -36,7 +36,7 @@
   Z.frLegenda = `<small style="color:var(--ink3)"><span style="color:var(--acc)">■</span> partícula (está nas listas da fonte) &nbsp; <span style="color:var(--ok)">■</span> forma da cópula (está na tabela da fonte) &nbsp; ■ as outras palavras, que o site não classifica</small>`;
   Z.copRot = (f) => `${f.tempoPt}, ${f.nivelPt}`;
 
-  /* nome: "Frase da fonte, palavra por palavra" · matéria: Japonês · tema: JG05 */
+  /* nome: "Frase da fonte, palavra por palavra" · matéria: Japonês · tema: JG05, JG06, JG07 */
   SIM.jaFrase = (el, F, o = {}) => { const P = Z.frases(o.tema); let k = 0, ro = true, gl = true, tr = true;
     el.insertAdjacentHTML("beforeend", `<div class="bts"><button class="bt peq" data-a="ant">← anterior</button><button class="bt peq" data-a="prox">próxima →</button><button class="bt peq" data-a="ro">leitura</button><button class="bt peq" data-a="gl">glosa da fonte</button><button class="bt peq" data-a="tr">tradução</button></div><div class="palco" data-v="pal" style="padding:12px 6px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -49,7 +49,7 @@
     q("[data-a=ro]").addEventListener("click", () => { ro = !ro; desenha(); }); q("[data-a=gl]").addEventListener("click", () => { gl = !gl; desenha(); }); q("[data-a=tr]").addEventListener("click", () => { tr = !tr; desenha(); });
     SIM.jaFrase._ult = { est, poe: (x) => { if (x.id) { const i = P.findIndex((f) => f.id === x.id); if (i >= 0) k = i; } if (x.k !== undefined) k = x.k; ["ro", "gl", "tr"].forEach((c) => { if (x[c] !== undefined) { if (c === "ro") ro = !!x[c]; if (c === "gl") gl = !!x[c]; if (c === "tr") tr = !!x[c]; } }); desenha(); } }; desenha(); };
 
-  /* nome: "Ache as partículas da frase" · matéria: Japonês · tema: JG05 */
+  /* nome: "Ache as partículas da frase" · matéria: Japonês · tema: JG05, JG06, JG07 */
   SIM.jaAchaPart = (el, F, o = {}) => { const P = Z.frases(o.tema).filter((f) => !Z.frAgrupada(f) && Z.frTok(f).some((t) => t.tipo === "part")); let rnd = Math.random, k = -1, sel = [], feito = false, certas = 0, total = 0;
     el.insertAdjacentHTML("beforeend", `<div class="bts"><button class="bt" data-a="ok">conferir</button><button class="bt peq" data-a="prox">outra frase</button></div><div class="palco" data-v="pal" style="padding:12px 6px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), alvo = () => Z.frTok(P[k]).filter((t) => t.tipo === "part").map((t) => t.i);

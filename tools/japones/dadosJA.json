@@ -2006,6 +2006,216 @@
    "en": "In continuative conjugations, de wa (では) is often contracted in speech to ja (じゃ); for some kinds of informal speech ja is preferable to de wa, or is the only possibility.",
    "pagina": "Japanese grammar",
    "trecho": "In continuative conjugations, {{nihongo||では|de wa}} is often contracted in speech to {{nihongo||じゃ|ja}}; for some kinds of informal speech {{transliteration|ja|ja}} is preferable to {{transliteration|ja|de wa}}, or is the only possibility."
+  },
+  "pa_pos": {
+   "en": "Particles in Japanese are postpositional, as they immediately follow the modified component.",
+   "pagina": "Japanese grammar",
+   "trecho": "Particles in Japanese are postpositional, as they immediately follow the modified component."
+  },
+  "pa_leit": {
+   "en": "Both the pronunciation and spelling differs for the particles wa (は), e (へ) and o (を), and are romanized according to pronunciation rather than spelling.",
+   "pagina": "Japanese grammar",
+   "trecho": "Both the pronunciation and spelling differs for the particles {{nihongo3||は|wa}}, {{nihongo3||へ|e}} and {{nihongo3||を|o}}, and are romanized according to pronunciation rather than spelling."
+  },
+  "pa_elef": {
+   "en": "The clause zō-wa hana-ga nagai (象は鼻が長い) is well known for appearing to contain two subjects. It does not simply mean \"the elephant's nose is long\", as that can be translated as zō-no hana-wa nagai (象の鼻は長い). Rather, a more literal translation would be \"(speaking of) the elephant, its nose is long\"",
+   "pagina": "Japanese grammar",
+   "trecho": "The clause {{nihongo||象は鼻が長い|zō-wa hana-ga nagai}} is well known for appearing to contain two subjects. It does not simply mean \"the elephant's nose is long\", as that can be translated as {{nihongo||象'''の'''鼻'''は'''長い|zō-'''no''' hana-'''wa''' nagai}}. Rather, a more literal translation would be \"(speaking of) the elephant, its nose is long\""
+  },
+  "pa_foco": {
+   "en": "As an abstract and rough approximation, the difference between wa and ga is a matter of focus: wa gives focus to the action of the sentence, i.e., to the verb or adjective, whereas ga gives focus to the subject of the action.",
+   "pagina": "Japanese grammar",
+   "trecho": "As an abstract and rough approximation, the difference between {{transliteration|ja|wa}} and {{transliteration|ja|ga}} is a matter of focus: {{transliteration|ja|wa}} gives focus to the action of the sentence, i.e., to the verb or adjective, whereas {{transliteration|ja|ga}} gives focus to the subject of the action."
+  },
+  "pa_novo": {
+   "en": "The topic marker, wa, is used to declare or to make a statement. The subject marker, ga, is used for new information, or asking for new information.",
+   "pagina": "Japanese grammar",
+   "trecho": "The topic marker, {{transliteration|ja|wa}}, is used to declare or to make a statement. The subject marker, {{transliteration|ja|ga}}, is used for new information, or asking for new information."
+  },
+  "pa_falando": {
+   "en": "In these sorts of sentences, the steadfast translation into English uses constructs like \"speaking of X\" or \"on the topic of X\"",
+   "pagina": "Japanese grammar",
+   "trecho": "In these sorts of sentences, the steadfast translation into English uses constructs like \"speaking of X\" or \"on the topic of X\""
+  },
+  "pa_enguia": {
+   "en": "A common linguistic joke shows the insufficiency of rote translation with the sentence boku wa unagi da (僕はウナギだ), which per the pattern would translate as \"I am an eel\" (or \"(As of) me is eel\"). Yet, in a restaurant this sentence can reasonably be used to say \"My order is eel\" (or \"I would like to order an eel\"), with no intended humour.",
+   "pagina": "Japanese grammar",
+   "trecho": "A common linguistic joke shows the insufficiency of rote translation with the sentence {{nihongo||僕はウナギだ|boku wa unagi da}}, which per the pattern would translate as \"I am an eel\" (or \"(As of) me is eel\"). Yet, in a restaurant this sentence can reasonably be used to say \"My order is eel\" (or \"I would like to order an eel\"), with no intended humour."
+  },
+  "pa_enguia2": {
+   "en": "This is because the sentence should be literally read, \"As for me, it is an eel,\" with \"it\" referring to the speaker's order. The topic of the sentence is clearly not its subject.",
+   "pagina": "Japanese grammar",
+   "trecho": "This is because the sentence should be literally read, \"As for me, it is an eel,\" with \"it\" referring to the speaker's order. The topic of the sentence is clearly not its subject."
+  },
+  "pa_contr": {
+   "en": "Related to the role of wa in introducing themes is its use in contrasting the current topic and its aspects from other possible topics and their aspects. The suggestive pattern is \"X, but…\" or \"as for X, …\".",
+   "pagina": "Japanese grammar",
+   "trecho": "Related to the role of {{transliteration|ja|wa}} in introducing themes is its use in contrasting the current topic and its aspects from other possible topics and their aspects. The suggestive pattern is \"X, but…\" or \"as for X, …\"."
+  },
+  "pa_indef": {
+   "en": "Because of its contrastive nature, the topic cannot be undefined.",
+   "pagina": "Japanese grammar",
+   "trecho": "Because of its contrastive nature, the topic cannot be undefined."
+  },
+  "pa_exaust": {
+   "en": "Unlike wa, the subject particle ga nominates its referent as the sole satisfier of the predicate.",
+   "pagina": "Japanese grammar",
+   "trecho": "Unlike {{transliteration|ja|wa}}, the subject particle {{transliteration|ja|ga}} nominates its referent as the sole satisfier of the predicate."
+  },
+  "pa_pergunta": {
+   "en": "The distinction between each example sentence may be made easier to understand if thought of in terms of the question each statement could answer.",
+   "pagina": "Japanese grammar",
+   "trecho": "The distinction between each example sentence may be made easier to understand if thought of in terms of the question each statement could answer."
+  },
+  "pa_objga": {
+   "en": "For certain verbs, ga is typically used instead of o to mark what would be the direct object in English",
+   "pagina": "Japanese grammar",
+   "trecho": "For certain verbs, {{transliteration|ja|ga}} is typically used instead of {{transliteration|ja|o}} to mark what would be the direct object in English"
+  },
+  "pa_objga2": {
+   "en": "These same ideas are expressed in Japanese using adjectives and intransitive verbs that describe a subject, instead of actions that happen to an object: \"to be possible\" (出来る, dekiru), \"to be desired/desirable\" (ほしい, hoshii), \"to be liked\" (好きだ, suki da), \"to be disliked\" (嫌いだ, kirai da).",
+   "pagina": "Japanese grammar",
+   "trecho": "These same ideas are expressed in Japanese using adjectives and intransitive verbs that describe a subject, instead of actions that happen to an object: {{nihongo|\"to be possible\"|出来る|dekiru}}, {{nihongo|\"to be desired/desirable\"|ほしい|hoshii}}, {{nihongo|\"to be liked\"|好きだ|suki da}}, {{nihongo|\"to be disliked\"|嫌いだ|kirai da}}."
+  },
+  "pa_wakaru": {
+   "en": "As an example, the Japanese verb wakaru (分かる) is often glossed as transitive English verb \"to understand\". However, wakaru is an intransitive verb that describes a subject, so a more literal gloss would be \"to be understandable\".",
+   "pagina": "Japanese grammar",
+   "trecho": "As an example, the Japanese verb {{nihongo||分かる|wakaru}} is often glossed as transitive English verb \"to understand\". However, ''wakaru'' is an intransitive verb that describes a subject, so a more literal gloss would be \"to be understandable\"."
+  },
+  "pa_o": {
+   "en": "The direct object of transitive verbs is indicated by the object particle o (を).",
+   "pagina": "Japanese grammar",
+   "trecho": "The direct object of transitive verbs is indicated by the object particle {{nihongo||を|o}}."
+  },
+  "pa_o2": {
+   "en": "This particle can also mean \"through\" or \"along\" or \"out of\" when used with motion verbs",
+   "pagina": "Japanese grammar",
+   "trecho": "This particle can also mean \"through\" or \"along\" or \"out of\" when used with motion verbs"
+  },
+  "pa_mo": {
+   "en": "The additive particle mo (も) can be used to conjoin larger nominals and clauses.",
+   "pagina": "Japanese grammar",
+   "trecho": "The additive particle {{nihongo||も|mo}} can be used to conjoin larger nominals and clauses."
+  },
+  "pa_de": {
+   "en": "The general instrumental particle is de (で), which can be translated as \"using\" or \"by\"",
+   "pagina": "Japanese grammar",
+   "trecho": "The general instrumental particle is {{nihongo||で|de}}, which can be translated as \"using\" or \"by\""
+  },
+  "pa_ni": {
+   "en": "The general locative particle is ni (に).",
+   "pagina": "Japanese grammar",
+   "trecho": "The general locative particle is {{nihongo||に|ni}}."
+  },
+  "pa_e": {
+   "en": "In this function it is interchangeable with e (へ).",
+   "pagina": "Japanese grammar",
+   "trecho": "In this function it is interchangeable with {{nihongo||へ|e}}."
+  },
+  "pa_ni2": {
+   "en": "However, ni has additional uses: \"at (prolonged)\"",
+   "pagina": "Japanese grammar",
+   "trecho": "However, {{transliteration|ja|ni}} has additional uses: \"at (prolonged)\""
+  },
+  "pa_ni3": {
+   "en": "\"In (some year)\", \"at (some point in time)\"",
+   "pagina": "Japanese grammar",
+   "trecho": "\"In (some year)\", \"at (some point in time)\""
+  },
+  "pa_de2": {
+   "en": "This particle also has other uses: \"at\" (temporary location)",
+   "pagina": "Japanese grammar",
+   "trecho": "This particle also has other uses: \"at\" (temporary location)"
+  },
+  "pa_de3": {
+   "en": "\"With\" or \"in (the span of)\"",
+   "pagina": "Japanese grammar",
+   "trecho": "\"With\" or \"in (the span of)\""
+  },
+  "pa_to": {
+   "en": "To conjoin nouns, と to is used.",
+   "pagina": "Japanese grammar",
+   "trecho": "To conjoin nouns, と ''to'' is used."
+  },
+  "pa_ya": {
+   "en": "For an incomplete list of conjuncts, ya (や) is used.",
+   "pagina": "Japanese grammar",
+   "trecho": "For an incomplete list of conjuncts, {{nihongo||や|ya}} is used."
+  },
+  "pa_kara": {
+   "en": "Quantities are listed between 'from' (から, kara) and 'to' (まで, made).",
+   "pagina": "Japanese grammar",
+   "trecho": "Quantities are listed between {{nihongo|'from'|から|kara}} and {{nihongo|'to'|まで|made}}."
+  },
+  "pa_kara2": {
+   "en": "Because kara indicates starting point or origin, it has a related use as \"because\"",
+   "pagina": "Japanese grammar",
+   "trecho": "Because {{transliteration|ja|kara}} indicates starting point or origin, it has a related use as \"because\""
+  },
+  "pa_yori": {
+   "en": "Yori is also used in the sense of \"than\".",
+   "pagina": "Japanese grammar",
+   "trecho": "{{transliteration|ja|Yori}} is also used in the sense of \"than\"."
+  },
+  "pa_cita": {
+   "en": "The particle to (と) is used to set off quotations.",
+   "pagina": "Japanese grammar",
+   "trecho": "The particle {{nihongo||と|to}} is used to set off quotations."
+  },
+  "pc_nide": {
+   "en": "Ni and de can both be used to show location, corresponding to the prepositions \"in\" or \"at\" in English. Their uses are mutually exclusive.",
+   "pagina": "Japanese particles",
+   "trecho": "''Ni'' and ''de'' can both be used to show [[Inessive case|location]], corresponding to the prepositions \"in\" or \"at\" in English.  Their uses are mutually exclusive."
+  },
+  "pc_ni": {
+   "en": "Ni, when used to show location, is used only with stative verbs such as iru, \"to be, exist;\" aru, \"to be, exist, have;\" and sumu, \"to live, inhabit.\"",
+   "pagina": "Japanese particles",
+   "trecho": "''Ni'', when used to show location, is used only with [[stative verb]]s such as ''iru'', \"to be, exist;\" ''aru'', \"to be, exist, have;\" and ''sumu'', \"to live, inhabit.\""
+  },
+  "pc_de": {
+   "en": "De is used with action verbs to convey the place of action, as opposed to location of being.",
+   "pagina": "Japanese particles",
+   "trecho": "''De'' is used with [[Dynamic verb|action verbs]] to convey the place of action, as opposed to location of being."
+  },
+  "pc_nie": {
+   "en": "As long as ni is used directionally, it is possible to substitute e in its place. Ni used in other senses cannot be replaced by e",
+   "pagina": "Japanese particles",
+   "trecho": "As long as ''ni'' is used directionally, it is possible to substitute ''e'' in its place.  ''Ni'' used in other senses cannot be replaced by ''e''"
+  },
+  "pc_dia": {
+   "en": "It must be used with days of the week as in 日曜日に京都にいきます (Nichiyoubi ni Kyoto ni ikimasu \"I will go to Kyoto on Sunday\".) where ni is used both to mark the day of the week (日曜日) and the goal of the movement (京都).",
+   "pagina": "Japanese particles",
+   "trecho": "It must be used with days of the week as in {{lang|ja|日曜日に京都にいきます}} (''Nichiyoubi ni Kyoto ni ikimasu'' \"I will go to Kyoto on Sunday\".) where ''ni'' is used both to mark the day of the week (日曜日) and the goal of the movement (京都)."
+  },
+  "pc_gao": {
+   "en": "In some cases, ga and o are seemingly interchangeable. For example, with the tai form, meaning \"want to\", it is possible to say either of the following",
+   "pagina": "Japanese particles",
+   "trecho": "In some cases, ''ga'' and ''o'' are seemingly interchangeable. For example, with the ''tai'' form, meaning \"want to\", it is possible to say either of the following"
+  },
+  "pc_amigo": {
+   "en": "where 友達 tomodachi, \"friends,\" is the indirect object of 会う au, \"meet;\" not a destination.",
+   "pagina": "Japanese particles",
+   "trecho": "where {{lang|ja|友達}} ''tomodachi'', \"friends,\"  is the [[indirect object]] of {{lang|ja|会う}} ''au'', \"meet;\" not a destination."
+  },
+  "pc_comprar": {
+   "en": "where 買いに kai ni, \"to buy,\" shows purpose or intent, and is a verbal adverb; not destination.",
+   "pagina": "Japanese particles",
+   "trecho": "where {{lang|ja|買いに}} ''kai ni'', \"to buy,\" shows purpose or intent, and is a [[Japanese grammar#Adverbs|verbal adverb]]; not destination."
+  },
+  "pc_neru": {
+   "en": "Gakkō-ni neru. *\"I sleep to school,\" is not usually used.",
+   "pagina": "Japanese particles",
+   "trecho": "''Gakkō-ni neru.'' *\"I sleep to school,\" is not usually used."
+  },
+  "pc_pref": {
+   "en": "Indicating direction, using e instead of ni is preferred when ni is used non-directionally in proximity",
+   "pagina": "Japanese particles",
+   "trecho": "Indicating direction, using ''e'' instead of ''ni'' is preferred when ''ni'' is used non-directionally in proximity"
+  },
+  "pc_yato": {
+   "en": "Ya is used for incomplete lists, whereas to is used for complete ones.",
+   "pagina": "Japanese particles",
+   "trecho": "''Ya'' is used for incomplete lists, whereas ''to'' is used for complete ones."
   }
  },
  "notas_brutas": {
@@ -9751,6 +9961,15 @@
  ],
  "kata_ext_legenda": "Digraphs with <span style=\"background:#fc9;\">orange</span> backgrounds are the general ones used for loanwords or foreign places or names, and those with <span style=\"background:#9cf;\">blue</span> backgrounds are used for more accurate transliterations of foreign sounds, suggested by the Cabinet of Japan's Ministry of Education, Culture, Sports, Science and Technology. Katakana combinations with <span style=\"background:#eee8aa;\">beige</span> backgrounds are suggested by the American National Standards Institute and the British Standards Institution as possible uses. Ones with <span style=\"background:#e1a1ff;\">purple</span> backgrounds appear on the 1974 version of the Hyōjun-shiki formatting.",
  "kata_wt": {
+  "アイスクリーム": {
+   "defs": [
+    "ice cream"
+   ],
+   "lingua": "en",
+   "origem": "ice cream",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|ice cream … # ice cream"
+  },
   "カメラ": {
    "defs": [
     "camera",
@@ -9763,6 +9982,24 @@
    "classe": "noun",
    "trecho": "{{bor+|ja|en|camera … # camera"
   },
+  "ギター": {
+   "defs": [
+    "guitar"
+   ],
+   "lingua": "en",
+   "origem": "guitar",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|guitar … # guitar"
+  },
+  "コンピューター": {
+   "defs": [
+    "computer"
+   ],
+   "lingua": null,
+   "origem": null,
+   "classe": "noun",
+   "trecho": "# computer"
+  },
   "コーヒー": {
    "defs": [
     "coffee"
@@ -9771,6 +10008,34 @@
    "origem": "koffie",
    "classe": "noun",
    "trecho": "{{bor|ja|nl|koffie … # coffee"
+  },
+  "サッカー": {
+   "defs": [
+    "soccer"
+   ],
+   "lingua": "en",
+   "origem": "soccer",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|soccer … # soccer"
+  },
+  "ジュース": {
+   "defs": [
+    "juice",
+    "any soft drink or other non-alcoholic beverage"
+   ],
+   "lingua": "en",
+   "origem": "juice",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|juice … # juice"
+  },
+  "スプーン": {
+   "defs": [
+    "spoon"
+   ],
+   "lingua": "en",
+   "origem": "sort=すぷうん",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|sort=すぷうん … # spoon"
   },
   "タクシー": {
    "defs": [
@@ -9781,6 +10046,15 @@
    "classe": "noun",
    "trecho": "{{bor+|ja|en|taxi … # a taxi, a taxicab, a cab"
   },
+  "テニス": {
+   "defs": [
+    "tennis"
+   ],
+   "lingua": "en",
+   "origem": "tennis",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|tennis … # tennis"
+  },
   "テレビ": {
    "defs": [
     "a TV"
@@ -9789,6 +10063,43 @@
    "origem": null,
    "classe": "noun",
    "trecho": "# a TV"
+  },
+  "テーブル": {
+   "defs": [
+    "table",
+    "table"
+   ],
+   "lingua": "en",
+   "origem": "table",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|table … # table"
+  },
+  "ドア": {
+   "defs": [
+    "door (especially Western-style)"
+   ],
+   "lingua": "en",
+   "origem": "door",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|door … # door (especially Western-style)"
+  },
+  "ナイフ": {
+   "defs": [
+    "a Western knife, table knife"
+   ],
+   "lingua": "en",
+   "origem": "knife",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|knife … # a Western knife, table knife"
+  },
+  "ニュース": {
+   "defs": [
+    "news"
+   ],
+   "lingua": "en",
+   "origem": "sort=にゅうす",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|sort=にゅうす … # news"
   },
   "ノート": {
    "defs": [
@@ -9825,6 +10136,28 @@
    "classe": "noun",
    "trecho": "{{bor|ja|pt|pão … # bread, pastries, any baked good with a crust"
   },
+  "ピアノ": {
+   "defs": [
+    "piano",
+    "piano"
+   ],
+   "lingua": "it",
+   "origem": "piano",
+   "classe": "noun",
+   "trecho": "{{bor|ja|it|piano … # piano"
+  },
+  "フォーク": {
+   "defs": [
+    "fork",
+    "fork",
+    "fork",
+    "folk"
+   ],
+   "lingua": "en",
+   "origem": "fork",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|fork … # fork"
+  },
   "ペン": {
    "defs": [
     "a pen"
@@ -9842,6 +10175,37 @@
    "origem": "hotel",
    "classe": "noun",
    "trecho": "{{bor+|ja|en|hotel … # a hotel"
+  },
+  "ミルク": {
+   "defs": [
+    "(commercially sold) milk, usually cow's milk",
+    "dairy products such as condensed milk or powdered milk"
+   ],
+   "lingua": "en",
+   "origem": "milk",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|en|milk … # (commercially sold) milk, usually cow's milk"
+  },
+  "メール": {
+   "defs": [
+    "email",
+    "text message",
+    "to email someone",
+    "to text someone"
+   ],
+   "lingua": "en",
+   "origem": "mail",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|mail … # email"
+  },
+  "レストラン": {
+   "defs": [
+    "a restaurant"
+   ],
+   "lingua": "fr",
+   "origem": "restaurant",
+   "classe": "noun",
+   "trecho": "{{bor|ja|fr|restaurant … # a restaurant"
   }
  },
  "furi_ex": {
@@ -13302,5 +13666,2398 @@
     "trecho": "{{blockquote|{{lang|ja|明日も晴れ'''なら'''、ピクニックしよう。}} {{transliteration|ja|Ashita mo hare '''nara''', PIKUNIKKU shiyō}} \"'''If''' tomorrow '''is''' clear too, let's have a picnic.\"}}"
    }
   ]
- }
+ },
+ "elefante": [
+  {
+   "jp": "象は鼻が長い",
+   "ro": "zō-wa hana-ga nagai"
+  },
+  {
+   "jp": "象の鼻は長い",
+   "ro": "zō-no hana-wa nagai"
+  }
+ ],
+ "part_usos": [
+  {
+   "r": "bakari ka",
+   "k": "ばかりか (許りか)",
+   "info": "Translates to: \"not only\". Accompanied by さえ sae (\"but also\") indicates something unusual or unexpected. Etymology: bakari + ka",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "祖父ばかりか、曽祖父さえ生きている。",
+     "ro": "Sofu bakari ka, sōsofu sae ikite iru.",
+     "en": "Not only is my grandfather living, but so is my great-grandfather.",
+     "negJ": [
+      "祖父ばかりか"
+     ],
+     "negR": [
+      "Sofu bakari ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Sofu bakari ka''', sōsofu sae ikite iru.'' | rei = '''祖父ばかりか'''、曽祖父さえ生きている。 | translation='''Not only''' is my '''grandfather''' living, but so is my great-grandfather. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =bakari ka | joshi =ばかりか (許りか) | joshi-link =ばかりか | info = Translates to: \"not only\". <br>Accompanied by さえ ''sae'' (\"but also\") indicates something unusual or unexpected.<br>Etymology: ''[[Japanese particles#bakari|bakari]]'' + ''[[Japanese particles#ka|ka]]'' }}"
+  },
+  {
+   "r": "bakashi",
+   "k": "ばかし (許し)",
+   "info": "bakashi is another form of bakari.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = bakashi | joshi = ばかし (許し) | joshi-link = ばかし | info = ''bakashi'' is another form of ''bakari''. }}"
+  },
+  {
+   "r": "dake",
+   "k": "だけ (丈)",
+   "info": "Translates to: \"only\"; limit. Dake functions as a noun. Kanji form 丈 is less commonly used.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "ローマ字だけの辞書",
+     "ro": "rōmaji dake no jisho",
+     "en": "a rōmaji-only dictionary",
+     "negJ": [
+      "ローマ字だけ"
+     ],
+     "negR": [
+      "rōmaji dake"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''rōmaji dake''' no jisho'' | rei = '''ローマ字だけ'''の辞書 | translation = a '''rōmaji-only''' dictionary }}"
+    },
+    {
+     "el": "Verbs (volitional)",
+     "jp": "寝たいだけ寝ればいい。",
+     "ro": "Netai dake nereba ii.",
+     "en": "You can sleep as much as you want [to sleep].",
+     "negJ": [
+      "寝たいだけ"
+     ],
+     "negR": [
+      "Netai dake"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verbs (volitional) | example = '''''Netai dake''' nereba ii.'' | rei = '''寝たいだけ'''寝ればいい。 | translation=You can sleep '''as much as you want [to sleep]'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =dake | joshi =だけ (丈) | joshi-link =だけ | info = Translates to: \"only\"; limit.<br>''Dake'' functions as a noun.<br>Kanji form 丈 is less commonly used. }}"
+  },
+  {
+   "r": "da no",
+   "k": "だの",
+   "info": "Translates to: \"and, things like\". Etymology: da (copula) + no. This particle is used far less frequently than to ka. Often has negative connotations.",
+   "usos": [
+    {
+     "el": "Nouns, adjectives, verbs",
+     "jp": "納豆だの、シーフードだの、わさびだの—日本食が苦手だ。",
+     "ro": "Nattō da no, shīfūdo da no, wasabi da no—nihonshoku ga nigate da.",
+     "en": "Natto, seafood, wasabi—Japanese food isn't my thing.",
+     "negJ": [
+      "納豆だの",
+      "シーフードだの",
+      "わさびだの"
+     ],
+     "negR": [
+      "Nattō da no",
+      "shīfūdo da no",
+      "wasabi da no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, adjectives, verbs | example = '''''Nattō da no''', '''shīfūdo da no''', '''wasabi da no'''—nihonshoku ga nigate da.'' | rei = '''納豆だの'''、'''シーフードだの'''、'''わさびだの'''—日本食が苦手だ。 | translation= '''[[Natto]]''', '''seafood''', '''[[wasabi]]'''—Japanese food isn't my thing. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =da no | joshi =だの | info = Translates to: \"and, things like\".<br>Etymology: [[Japanese language#Inflection and conjugation|''da'']] (copula) + [[Japanese particles#no|''no'']].<br>This particle is used far less frequently than [[Japanese particles#to ka|''to ka''"
+  },
+  {
+   "r": "de",
+   "k": "で",
+   "info": "Etymology: Originally an alteration of ni te, later treated as a conjugation of the copula da. de can be used as \"at\" or \"by\". When serving as the continuative TE form of a subordinate clause, de substitutes for da/desu, carries the meaning \"is, and so...\", and takes on the tense of the final verb of the sentence.",
+   "usos": [
+    {
+     "el": "Nouns: instrument",
+     "jp": "自転車で行きましょう。",
+     "ro": "Jitensha de ikimashō.",
+     "en": "Let's go by bicycle.",
+     "negJ": [
+      "自転車で"
+     ],
+     "negR": [
+      "Jitensha de"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: [[Instrumental case|instrument]] | example = '''''Jitensha de''' ikimashō.'' | rei = '''自転車で'''行きましょう。 | translation= Let's go '''by bicycle'''. }}"
+    },
+    {
+     "el": "Nouns: location",
+     "jp": "ここで休みたい。",
+     "ro": "Koko de yasumitai.",
+     "en": "I want to rest here.",
+     "negJ": [
+      "ここで"
+     ],
+     "negR": [
+      "Koko de"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: [[Inessive case|location]] | example = '''''Koko de''' yasumitai.'' | rei = '''ここで'''休みたい。 | translation= I want to rest '''here'''. }}"
+    },
+    {
+     "el": "Nouns: language",
+     "jp": "日本語で手紙を書いた。",
+     "ro": "Nihongo de tegami o kaita.",
+     "en": "I wrote the letter in Japanese.",
+     "negJ": [
+      "日本語で"
+     ],
+     "negR": [
+      "Nihongo de"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: [[language]] | example = '''''Nihongo de''' tegami o kaita.'' | rei = '''日本語で'''手紙を書いた。 | translation= I wrote the letter '''in''' Japanese. }}"
+    },
+    {
+     "el": "TE form of copula: \"is, and so...\"",
+     "jp": "君 が 好き で よかった。",
+     "ro": "kimi ga suki de yokatta",
+     "en": "You are loved (and so) I am glad. / I am glad that I love you.",
+     "negJ": [
+      "好き で"
+     ],
+     "negR": [
+      "suki de"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = TE form of copula: \"is, and so...\" | example = '' kimi ga '''suki de''' yokatta '' | rei = 君 が '''好き で''' よかった。 | translation= You '''are''' loved ('''and so''') I am glad. / I am glad '''that''' I '''love''' you. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =de | joshi =で | info = Etymology: Originally an alteration of [[Japanese particles#ni te|''ni te'']], later treated as a conjugation of the copula [[Japanese language#Inflection and conjugation|''da'']]. de can be used as \"at\" or \"by\". When serving as the continu"
+  },
+  {
+   "r": "de mo",
+   "k": "でも",
+   "info": "Translates to: \"even; or; but, however; also in\" Etymology: de + mo",
+   "usos": [
+    {
+     "el": "Nouns, particles: \"even\"",
+     "jp": "宇宙からでも万里の長城が見える。",
+     "ro": "Uchū kara de mo Banri-no-Chōjō ga mieru.",
+     "en": "Even from space you can see the Great Wall of China.",
+     "negJ": [
+      "宇宙からでも"
+     ],
+     "negR": [
+      "Uchū kara de mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, particles: \"even\" | example = '''''Uchū kara de mo''' Banri-no-Chōjō ga mieru.'' | rei = '''宇宙からでも'''万里の長城が見える。 | translation= '''Even from space''' you can see the Great Wall of China. }}"
+    },
+    {
+     "el": "Noun: \"or something\"",
+     "jp": "お茶でも、いかが？",
+     "ro": "Ocha de mo, ikaga?",
+     "en": "Would you like tea or something?",
+     "negJ": [
+      "お茶でも"
+     ],
+     "negR": [
+      "Ocha de mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: \"or something\" | example = '''''Ocha de mo''', ikaga?'' | rei = '''お茶でも'''、いかが？ | translation= Would you like '''tea or something'''? }}"
+    },
+    {
+     "el": "Noun: \"also in\"",
+     "jp": "日本でも英語を勉強する。",
+     "ro": "Nihon de mo eigo o benkyō suru",
+     "en": "In Japan also, we study English.",
+     "negJ": [
+      "日本でも"
+     ],
+     "negR": [
+      "Nihon de mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: \"also in\" | example = '''''Nihon de mo''' eigo o benkyō suru'' | rei = '''日本でも'''英語を勉強する。 | translation= '''In Japan also''', we study English. }}"
+    },
+    {
+     "el": "Beginning of phrase: \"but, however, even so\"",
+     "jp": "でも、私はそう思わない。",
+     "ro": "De mo, watashi wa sō omowanai",
+     "en": "But I don't think so.",
+     "negJ": [
+      "でも"
+     ],
+     "negR": [
+      "De mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Beginning of phrase: \"but, however, even so\" | example = '''''De mo''', watashi wa sō omowanai'' | rei = '''でも'''、私はそう思わない。 | translation= '''But''' I don't think so. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =de mo | joshi =でも | info = Translates to: \"even; or; but, however; also in\"<br>Etymology: [[Japanese particles#de|''de'']] + [[Japanese particles#mo|''mo'']] }}"
+  },
+  {
+   "r": "dokoro ka",
+   "k": "どころか (所か)",
+   "info": "Translates to: \"anything but, far from\" Etymology: dokoro (tokoro: place) + ka",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "彼は警察官どころか、犯罪者だ。",
+     "ro": "Kare wa keisatsukan dokoro ka, hanzaisha da.",
+     "en": "He's anything but a policeman; he's a criminal.",
+     "negJ": [
+      "警察官どころか"
+     ],
+     "negR": [
+      "keisatsukan dokoro ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = ''Kare wa '''keisatsukan dokoro ka''', hanzaisha da.'' | rei = 彼は'''警察官どころか'''、犯罪者だ。 | translation= He's '''anything but a policeman'''; he's a criminal. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =dokoro ka | joshi =どころか (所か) | joshi-link =所か | info = Translates to: \"anything but, far from\"<br>Etymology: ''dokoro'' (''tokoro'': place) + ''[[Japanese particles#ka|ka]]'' }}"
+  },
+  {
+   "r": "e",
+   "k": "へ",
+   "info": "Translates to: \"to, in\"; direction In the current convention, it is spelt with the historical kana spelling へ, despite its modern pronunciation, although it was occasionally spelt え before spelling standardization.",
+   "usos": [
+    {
+     "el": "Nouns: direction",
+     "jp": "日本へようこそ！",
+     "ro": "Nihon e yōkoso!",
+     "en": "Welcome to Japan!",
+     "negJ": [
+      "日本へ"
+     ],
+     "negR": [
+      "Nihon e"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: [[Illative case|direction]] | example = '''''Nihon e''' yōkoso!'' | rei = '''日本へ'''ようこそ！ | translation= Welcome '''to Japan'''! }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =e | joshi =へ | info = Translates to: \"to, in\"; direction<br> In the current convention, it is spelt with the historical kana spelling {{lang|ja|へ}}, despite its modern pronunciation, although it was occasionally spelt {{lang|ja|え}} before spelling standardization"
+  },
+  {
+   "r": "ga",
+   "k": "が",
+   "info": "Functions as: identifier (identifies something unspecified), conjunction (\"but\"). Not to be confused with the particle は. Ga (が or ヶ): Historical possessive used to connect nouns, most often seen in place names as ヶ",
+   "usos": [
+    {
+     "el": "Nouns: Subject Marker (answers a silent or asked question)",
+     "jp": "猫が餌を食べた。",
+     "ro": "Neko ga esa o tabeta.",
+     "en": "The cat ate the catfood. [Answers: \"What ate the catfood?\"]",
+     "negJ": [
+      "猫が"
+     ],
+     "negR": [
+      "Neko ga"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: Subject Marker (answers a silent or asked question) | example = '''''Neko ga''' esa o tabeta.'' | rei = '''猫が'''餌を食べた。 | translation = '''The cat''' ate the catfood. ''[Answers: \"What ate the catfood?\"]'' | example2= '''''Inu ga''' suki.'' | rei2 = '''犬が'''好き。 | translation2= I like '''dogs'''. ''[Answers: What do you like?]'' }}"
+    },
+    {
+     "el": "Nouns: Subject Marker (answers a silent or asked question)",
+     "jp": "犬が好き。",
+     "ro": "Inu ga suki.",
+     "en": "I like dogs. [Answers: What do you like?]",
+     "negJ": [
+      "犬が"
+     ],
+     "negR": [
+      "Inu ga"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Nouns: Subject Marker (answers a silent or asked question) | example = '''''Neko ga''' esa o tabeta.'' | rei = '''猫が'''餌を食べた。 | translation = '''The cat''' ate the catfood. ''[Answers: \"What ate the catfood?\"]'' | example2= '''''Inu ga''' suki.'' | rei2 = '''犬が'''好き。 | translation2= I like '''dogs'''. ''[Answers: What do you like?]'' }}"
+    },
+    {
+     "el": "Noun: noun connector",
+     "jp": "我が国",
+     "ro": "wa ga kuni",
+     "en": "my/our [collective] country",
+     "negJ": [
+      "我が"
+     ],
+     "negR": [
+      "wa ga"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: noun connector | example = '''''wa ga''' kuni'' | rei = '''我が'''国 | translation = '''my/our [collective]''' country | example2= '''''Fujimi ga''' Oka'' | rei2 = '''富士見が'''丘 | translation2= '''Fuji View''' Hill | example3= '''''Seki ga''' hara'' | rei3 = '''関が'''原 | translation3= '''Gateway''' Plains (site of the [[Battle of Sekigahara]]) }}"
+    },
+    {
+     "el": "Noun: noun connector",
+     "jp": "富士見が丘",
+     "ro": "Fujimi ga Oka",
+     "en": "Fuji View Hill",
+     "negJ": [
+      "富士見が"
+     ],
+     "negR": [
+      "Fujimi ga"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Noun: noun connector | example = '''''wa ga''' kuni'' | rei = '''我が'''国 | translation = '''my/our [collective]''' country | example2= '''''Fujimi ga''' Oka'' | rei2 = '''富士見が'''丘 | translation2= '''Fuji View''' Hill | example3= '''''Seki ga''' hara'' | rei3 = '''関が'''原 | translation3= '''Gateway''' Plains (site of the [[Battle of Sekigahara]]) }}"
+    },
+    {
+     "el": "Noun: noun connector",
+     "jp": "関が原",
+     "ro": "Seki ga hara",
+     "en": "Gateway Plains (site of the Battle of Sekigahara)",
+     "negJ": [
+      "関が"
+     ],
+     "negR": [
+      "Seki ga"
+     ],
+     "n": "3",
+     "trecho": "{{Japanese particle | element = Noun: noun connector | example = '''''wa ga''' kuni'' | rei = '''我が'''国 | translation = '''my/our [collective]''' country | example2= '''''Fujimi ga''' Oka'' | rei2 = '''富士見が'''丘 | translation2= '''Fuji View''' Hill | example3= '''''Seki ga''' hara'' | rei3 = '''関が'''原 | translation3= '''Gateway''' Plains (site of the [[Battle of Sekigahara]]) }}"
+    },
+    {
+     "el": "Phrases: conjunction (but...)",
+     "jp": "犬は好きだが、猫は嫌いだ。",
+     "ro": "Inu wa suki da ga, neko wa kirai da.",
+     "en": "I like dogs but I hate cats.",
+     "negJ": [
+      "が"
+     ],
+     "negR": [
+      "ga"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: [[Grammatical conjunction|conjunction]] (but...) | example = ''Inu wa suki da '''ga''', neko wa kirai da.'' | rei = 犬は好きだ'''が'''、猫は嫌いだ。 | translation= I like dogs '''but''' I hate cats. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ga | joshi =が | info = Functions as: identifier (identifies something unspecified), conjunction (\"but\"). Not to be confused with the particle [[は]]. ''Ga'' (が or [[ヶ]]): Historical possessive used to connect nouns, most often seen in place names as [[ヶ]] }}"
+  },
+  {
+   "r": "hodo",
+   "k": "ほど (程)",
+   "info": "Translates to: \"as much as\"; upper limit",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "彼ほど日本語がうまくない。",
+     "ro": "Kare hodo nihongo ga umakunai.",
+     "en": "My Japanese isn't as good as his.",
+     "negJ": [
+      "彼ほど"
+     ],
+     "negR": [
+      "Kare hodo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Kare hodo''' nihongo ga umakunai.'' | rei = '''彼ほど'''日本語がうまくない。 | translation= My Japanese isn't '''as good as his.''' }}"
+    },
+    {
+     "el": "Adjectives<sup>*</sup>",
+     "jp": "早いほどいい。",
+     "ro": "Hayai hodo ii.",
+     "en": "The sooner, the better.",
+     "negJ": [
+      "早いほど"
+     ],
+     "negR": [
+      "Hayai hodo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives<sup>*</sup> | example = '''''Hayai hodo''' ii.'' | rei = '''早いほど'''いい。 | translation = '''The sooner''', the better. }}"
+    },
+    {
+     "el": "Verb",
+     "jp": "あいつを殺したいほど嫌いだ。",
+     "ro": "Aitsu o koroshitai hodo kirai da.",
+     "en": "I hate him enough to want to kill him.",
+     "negJ": [
+      "殺したいほど"
+     ],
+     "negR": [
+      "koroshitai hodo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb | example = ''Aitsu o '''koroshitai hodo''' kirai da.'' | rei = あいつを'''殺したいほど'''嫌いだ。 | translation= I hate him '''enough to want to kill him.''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =hodo | joshi =ほど (程) | joshi-link =程 | info = Translates to: \"as much as\"; upper limit }}"
+  },
+  {
+   "r": "i",
+   "k": "い",
+   "info": "A reduced form of ne, yo or ya. It can follow imperative forms. In most modern dialects, it was fused permanently to the once free imperative form ko (来) to form koi (来い, come!). It is still prevalent in western dialects' imperative forms where yo would be used in standard Japanese, such as okii (起きい) and akei/akee (開けい・開けえ). See ka i and",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle =i | joshi =い | info = A reduced form of ''ne'', ''yo'' or ''ya''.{{sfnp|Martin|2004|pp=919,934}}<ref>{{cite web|lang=ja|script-title=ja:い|script-website=ja:コトバンク|url=https://kotobank.jp/word/%E3%81%84-429839}}</ref> It can follow imperative forms. In most modern "
+  },
+  {
+   "r": "ka",
+   "k": "か",
+   "info": "Functions as: question denominator, alternative item conjunction, quotation expressing doubt; \"whether\", especially when used with dō ka (\"or not\").",
+   "usos": [
+    {
+     "el": "Nouns, verbs: listing alternatives",
+     "jp": "これか、それか、どっちか選んでよ。",
+     "ro": "Kore ka, sore ka, dotchika erande yo.",
+     "en": "This or that, choose one of them.",
+     "negJ": [
+      "これか",
+      "それか"
+     ],
+     "negR": [
+      "Kore ka",
+      "sore ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, verbs: listing alternatives | example = '''''Kore ka''', '''sore ka''', dotchika erande yo.'' | rei = '''これか'''、'''それか'''、どっちか選んでよ。 | translation= '''This or that''', choose one of them. }}"
+    },
+    {
+     "el": "Noun, verbs: \"whether (or not)\"",
+     "jp": "行くか（どうか）分からない。",
+     "ro": "Iku ka [dō ka] wakaranai.",
+     "en": "I don't know [whether or not / if] he'll go.",
+     "negJ": [
+      "行くか（どうか）"
+     ],
+     "negR": [
+      "Iku ka [dō ka]"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun, verbs: \"whether (or not)\" | example = '''''Iku ka [dō ka]''' wakaranai.'' | rei = '''行くか（どうか）'''分からない。 | translation= I don't know '''[whether or not / if] he'll go'''. }}"
+    },
+    {
+     "el": "Adverbs (interrogative): uncertainty",
+     "jp": "どこかで見たことがある。",
+     "ro": "Dokoka de mita koto ga aru.",
+     "en": "I think I've seen you somewhere before. (You look familiar)",
+     "negJ": [
+      "か"
+     ],
+     "negR": [
+      "ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adverbs (interrogative): uncertainty | example = ''Doko'''ka''' de mita koto ga aru.'' | rei = どこ'''か'''で見たことがある。 | translation= I think I've seen you '''somewhere''' before. (You look familiar) }}"
+    },
+    {
+     "el": "Phrases: question (formal)",
+     "jp": "分かりますか？",
+     "ro": "Wakarimasu ka?",
+     "en": "Do you understand? (formal)",
+     "negJ": [
+      "か"
+     ],
+     "negR": [
+      "ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: question (formal) | example = ''Wakarimasu '''ka'''?'' | rei = 分かります'''か'''？ | translation = Do you understand'''? (formal)''' }}"
+    },
+    {
+     "el": "Phrases: question, rhetorical",
+     "jp": "英語なんて分かりますか!",
+     "ro": "Eigo nante wakarimasu ka!",
+     "en": "Why the heck would I understand English? (formal)",
+     "negJ": [
+      "か"
+     ],
+     "negR": [
+      "ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: question, rhetorical | example = ''Eigo nante wakarimasu '''ka'''!'' | rei = 英語なんて分かります'''か'''! | translation = '''Why the heck would''' I understand English'''? (formal)''' }}"
+    },
+    {
+     "el": "Phrases: question, invitation",
+     "jp": "さて、出かけようか？",
+     "ro": "Sate, dekake yō ka?",
+     "en": "Right then, shall we leave?",
+     "negJ": [
+      "か"
+     ],
+     "negR": [
+      "ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: question, invitation | example = ''Sate, dekake yō '''ka'''?'' | rei = さて、出かけよう'''か'''？ | translation = Right then, '''shall''' we leave'''?''' }}"
+    },
+    {
+     "el": "Phrase: quotation expressing doubt",
+     "jp": "行くかと思いますが⋯。",
+     "ro": "Iku ka to omoimasu ga...",
+     "en": "I think he'll go (but I'm not sure)...",
+     "negJ": [
+      "行くか"
+     ],
+     "negR": [
+      "Iku ka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrase: quotation expressing doubt | example = '''''Iku ka''' to omoimasu ga...'' | rei = '''行くか'''と思いますが⋯。 | translation = I think '''he'll go (but I'm not sure)...''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ka | joshi =か | info = Functions as: question denominator, alternative item conjunction, quotation expressing doubt; \"whether\", especially when used with ''dō ka'' (\"or not\"). }}"
+  },
+  {
+   "r": "kai",
+   "k": "かい",
+   "info": "Ka i is a gentler and masculine variant of the question marker ka. The i could be a reduction of ne or yo.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle =kai | joshi = かい | info = ''Ka i'' is a gentler and masculine variant of the question marker ''ka''. The ''i'' could be a reduction of ''ne'' or ''yo''.{{sfnp|Martin|2004|p=934}} }}"
+  },
+  {
+   "r": "ka na",
+   "k": "かな",
+   "info": "Translates to: \"I wonder\" (Note: \"Ka na\" implies having mostly made up one's mind. Drawing out the \"na\" [ka naa] implies less certainty.) Etymology: ka + na",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "彼は怪しい人かな。",
+     "ro": "Kare wa ayashii hito ka na.",
+     "en": "I wonder if he's a suspicious person.",
+     "negJ": [
+      "かな"
+     ],
+     "negR": [
+      "ka na"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = ''Kare wa ayashii hito '''ka na'''.'' | rei = 彼は怪しい人'''かな'''。 | translation= '''I wonder''' if he's a suspicious person. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ka na | joshi =かな | info = Translates to: \"I wonder\" (Note: \"Ka na\" implies having mostly made up one's mind. Drawing out the \"na\" [ka naa] implies less certainty.) Etymology: [[Japanese particles#ka|''ka'']] + [[Japanese particles#na|''na'']] }}"
+  },
+  {
+   "r": "kara",
+   "k": "から",
+   "info": "Translates to: \"from, after, because\" Kara may be followed by no to link two nouns.",
+   "usos": [
+    {
+     "el": "Nouns: \"from, out of\"",
+     "jp": "東京から帰った。",
+     "ro": "Tōkyō kara kaetta.",
+     "en": "He returned from Tokyo.",
+     "negJ": [
+      "東京から"
+     ],
+     "negR": [
+      "Tōkyō kara"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: \"[[Ablative case|from]], [[Elative case|out of]]\" | example = '''''Tōkyō kara''' kaetta.'' | rei = '''東京から'''帰った。 | translation = He returned '''from Tokyo'''. | example2= '''''zutto mae kara''' no hanashi'' | rei2 = '''ずっと前から'''の話 | translation2= a conversation '''from way back''' }}"
+    },
+    {
+     "el": "Nouns: \"from, out of\"",
+     "jp": "ずっと前からの話",
+     "ro": "zutto mae kara no hanashi",
+     "en": "a conversation from way back",
+     "negJ": [
+      "ずっと前から"
+     ],
+     "negR": [
+      "zutto mae kara"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Nouns: \"[[Ablative case|from]], [[Elative case|out of]]\" | example = '''''Tōkyō kara''' kaetta.'' | rei = '''東京から'''帰った。 | translation = He returned '''from Tokyo'''. | example2= '''''zutto mae kara''' no hanashi'' | rei2 = '''ずっと前から'''の話 | translation2= a conversation '''from way back''' }}"
+    },
+    {
+     "el": "Verb (te form): \"after\"",
+     "jp": "終わってから、来てください。",
+     "ro": "Owatte kara, kite kudasai.",
+     "en": "Please come by after finishing (after you've finished).",
+     "negJ": [
+      "終わってから"
+     ],
+     "negR": [
+      "Owatte kara"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb ([[Japanese verb conjugations#te form|te form]]): \"after\" | example = '''''Owatte kara''', kite kudasai.'' | rei = '''終わってから'''、来てください。 | translation= Please come by '''after finishing (after you've finished)'''. }}"
+    },
+    {
+     "el": "Adjectives, Verbs: \"because\"",
+     "jp": "肉を食べないから、ラーメンはだめだ。",
+     "ro": "Niku o tabenai kara, raamen wa dame da",
+     "en": "Because he doesn't eat meat, ramen is bad (a bad idea).",
+     "negJ": [
+      "食べないから"
+     ],
+     "negR": [
+      "tabenai kara"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives, Verbs: \"because\" | example = ''Niku o '''tabenai kara''', raamen wa dame da'' | rei = 肉を'''食べないから'''、ラーメンはだめだ。 | translation = '''Because he doesn't eat''' meat, ramen is bad (a bad idea). }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =kara | joshi =から | info = Translates to: \"from, after, because\"<br>''Kara'' may be followed by ''[[Japanese particles#no|no]]'' to link two nouns. }}"
+  },
+  {
+   "r": "ka shira",
+   "k": "かしら",
+   "info": "Ka shira is like ka na, but is used more by women. See also Gender differences in spoken Japanese. Etymology: ka + shira, the irrealis form (i.e. negative form minus the -nai) of shiru \"to know\"",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "彼は怪しい人かしら。",
+     "ro": "Kare wa ayashii hito ka shira.",
+     "en": "I wonder if he's a suspicious person.",
+     "negJ": [
+      "かしら"
+     ],
+     "negR": [
+      "ka shira"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = ''Kare wa ayashii hito '''ka shira'''.'' | rei = 彼は怪しい人'''かしら'''。 | translation= '''I wonder''' if he's a suspicious person. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ka shira | joshi =かしら | info = ''Ka shira'' is like [[Japanese particles#ka na|''ka na'']], but is used more by women. See also [[Gender differences in spoken Japanese]]. Etymology: [[Japanese particles#ka|''ka'']] + ''shira'', the [[Irrealis moods|irrealis form]"
+  },
+  {
+   "r": "kedo",
+   "k": "けど",
+   "info": "Translates to: \"although, but\" Etymology: kedo is a shortened version of formal keredomo. It also appears semi-abbreviated and semi-formally as keredo or kedomo.",
+   "usos": [
+    {
+     "el": "Adjectives, verbs",
+     "jp": "彼女は変だけどきれいだ。",
+     "ro": "Kanojo wa hen da kedo kirei da.",
+     "en": "She is strange but pretty",
+     "negJ": [
+      "変だけど"
+     ],
+     "negR": [
+      "hen da kedo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives, verbs | example = ''Kanojo wa '''hen da kedo''' kirei da.'' | rei = 彼女は'''変だけど'''きれいだ。 | translation= She is '''strange but''' pretty }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =kedo | joshi =けど | info = Translates to: \"although, but\"<br>Etymology: ''kedo'' is a shortened version of formal ''keredomo''. It also appears semi-abbreviated and semi-formally as ''keredo'' or ''kedomo''. }}"
+  },
+  {
+   "r": "kiri",
+   "k": "きり (切り)",
+   "info": "Translates to: \"just, only\" Kiri is more rarely used than dake, functions as a noun and may be followed by no.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "二人きりのお店",
+     "ro": "futari kiri no o-mise",
+     "en": "a shop with just two people [who work there]",
+     "negJ": [
+      "二人きり"
+     ],
+     "negR": [
+      "futari kiri"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''futari kiri''' no o-mise'' | rei = '''二人きり'''のお店 | translation= a shop with '''just two people''' [who work there] }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =kiri | joshi-link =切り | joshi=きり (切り) | info = Translates to: \"just, only\"<br>''Kiri'' is more rarely used than ''[[Japanese particles#dake|dake]]'', functions as a noun and may be followed by ''[[Japanese particles#no|no]]''. }}"
+  },
+  {
+   "r": "kke",
+   "k": "っけ",
+   "info": "Translates to: \"Similar to ka but in an attempt to recall forgotten information.\" Etymology: kke originates from the auxiliary verb of Old Japanese \"keri\".",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "何を言おうとしてたんだっけ",
+     "ro": "Nani wo iou to shitetan da kke",
+     "en": "What were you trying to say, again?",
+     "negJ": [
+      "だっけ"
+     ],
+     "negR": [
+      "da kke"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = ''Nani wo iou to shitetan '''da kke''''' | rei = 何を言おうとしてたん'''だっけ''' | translation= What were you trying to say, '''again?''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =kke | joshi =っけ | info = Translates to: \"Similar to [[Japanese particles#ka|''ka'']] but in an attempt to recall forgotten information.\"<br>Etymology: ''kke'' originates from the auxiliary verb of Old Japanese \"keri\". }}"
+  },
+  {
+   "r": "koro/goro",
+   "k": "ごろ (頃)",
+   "info": "Translates to: \"around, about, approximately\" Koro functions as a noun and may be followed by no.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "三時ごろに会いましょう。",
+     "ro": "San-ji goro ni aimashō.",
+     "en": "Let's meet around 3 o'clock.",
+     "negJ": [
+      "三時ごろ"
+     ],
+     "negR": [
+      "San-ji goro"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''San-ji goro''' ni aimashō.'' | rei = '''三時ごろ'''に会いましょう。 | translation= Let's meet '''around 3 o'clock'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =koro/goro | joshi-link =頃 | joshi=ごろ (頃) | info = Translates to: \"around, about, approximately\"<br>''Koro'' functions as a noun and may be followed by ''[[Japanese particles#no|no]]''. }}"
+  },
+  {
+   "r": "koso",
+   "k": "こそ",
+   "info": "Functions as: Emphasis marker. There is no direct translation, but roughly analogous to \"precisely\" or \"exactly\", as in examples below.",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "今日こそ、やるぞ！",
+     "ro": "Kyō koso, yaru zo!",
+     "en": "Today, I'm going to do it!",
+     "negJ": [
+      "今日こそ"
+     ],
+     "negR": [
+      "Kyō koso"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kyō koso''', yaru zo!'' | rei = '''今日こそ'''、やるぞ！ | translation = '''Today''', I'm going to do it! | example2= '''''Kimi ga suki da kara koso''' kore dake ganbatte iru n da yo.'' | rei2 = '''君が好きだからこそ'''これだけがんばっているんだよ。 | translation2= '''It's precisely because I like you''' that I'm working this hard. | example3= '''''Kochira koso''', yoroshik"
+    },
+    {
+     "el": "Phrases",
+     "jp": "君が好きだからこそこれだけがんばっているんだよ。",
+     "ro": "Kimi ga suki da kara koso kore dake ganbatte iru n da yo.",
+     "en": "It's precisely because I like you that I'm working this hard.",
+     "negJ": [
+      "君が好きだからこそ"
+     ],
+     "negR": [
+      "Kimi ga suki da kara koso"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kyō koso''', yaru zo!'' | rei = '''今日こそ'''、やるぞ！ | translation = '''Today''', I'm going to do it! | example2= '''''Kimi ga suki da kara koso''' kore dake ganbatte iru n da yo.'' | rei2 = '''君が好きだからこそ'''これだけがんばっているんだよ。 | translation2= '''It's precisely because I like you''' that I'm working this hard. | example3= '''''Kochira koso''', yoroshik"
+    },
+    {
+     "el": "Phrases",
+     "jp": "こちらこそ、よろしくお願いします。",
+     "ro": "Kochira koso, yoroshiku onegai shimasu.",
+     "en": "Nice to meet you, too. (Emphasizes this side or me too)",
+     "negJ": [
+      "こちらこそ"
+     ],
+     "negR": [
+      "Kochira koso"
+     ],
+     "n": "3",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kyō koso''', yaru zo!'' | rei = '''今日こそ'''、やるぞ！ | translation = '''Today''', I'm going to do it! | example2= '''''Kimi ga suki da kara koso''' kore dake ganbatte iru n da yo.'' | rei2 = '''君が好きだからこそ'''これだけがんばっているんだよ。 | translation2= '''It's precisely because I like you''' that I'm working this hard. | example3= '''''Kochira koso''', yoroshik"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =koso | joshi =こそ | info = Functions as: Emphasis marker. There is no direct translation, but roughly analogous to \"precisely\" or \"exactly\", as in examples below. }}"
+  },
+  {
+   "r": "kurai/gurai",
+   "k": "くらい・ぐらい (位)",
+   "info": "Translates to: \"about, approximately\" Kurai functions as a noun and may be followed by no.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "十分くらいかかる。",
+     "ro": "Juppun kurai kakaru",
+     "en": "It takes about 10 minutes.",
+     "negJ": [
+      "十分くらい"
+     ],
+     "negR": [
+      "Juppun kurai"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Juppun kurai''' kakaru'' | rei = '''十分くらい'''かかる。 | translation= It takes '''about 10 minutes'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =kurai/gurai | joshi-link =位 | joshi=くらい・ぐらい (位) | info = Translates to: \"about, approximately\"<br>''Kurai'' functions as a noun and may be followed by ''[[Japanese particles#no|no]]''. }}"
+  },
+  {
+   "r": "made",
+   "k": "まで (迄)",
+   "info": "Translates to: \"up to, until, as far as\" Indicates a time or place as a limit.",
+   "usos": [
+    {
+     "el": "Nouns (specifically places or times)",
+     "jp": "この電車は、下関まで行きます。",
+     "ro": "Kono densha wa, Shimonoseki made ikimasu.",
+     "en": "This train goes as far as Shimonoseki.",
+     "negJ": [
+      "下関まで"
+     ],
+     "negR": [
+      "Shimonoseki made"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns (specifically places or times) <!-- Cannot be other kinds of noun, much like English \"until\". Consider: ''Kono kuruma wa ninjin made ikimasu.'' That's just plain silly, unless the carrot is being mentioned as a location. --> | example = ''Kono densha wa, '''Shimonoseki made''' ikimasu.'' | rei = この電車は、'''下関まで'''行きます。 | translation= This train goes '''as far as"
+    },
+    {
+     "el": "Verb",
+     "jp": "帰るまで待ってる。",
+     "ro": "Kaeru made matte ru.",
+     "en": "I'll wait until you come home.",
+     "negJ": [
+      "帰るまで"
+     ],
+     "negR": [
+      "Kaeru made"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb | example = '''''Kaeru made''' matte ru.'' | rei = '''帰るまで'''待ってる。 | translation= I'll wait '''until you come home'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =made | joshi-link =まで | joshi=まで (迄) | info = Translates to: \"up to, until, as far as\"<br>Indicates a time or place as a limit. }}"
+  },
+  {
+   "r": "made ni",
+   "k": "までに (迄に)",
+   "info": "Translates to: \"by (a certain time)\" Etymology: made + ni",
+   "usos": [
+    {
+     "el": "Nouns, verbs",
+     "jp": "九時までに帰る。",
+     "ro": "Ku-ji made ni kaeru.",
+     "en": "I'll come back by nine o'clock.",
+     "negJ": [
+      "九時までに"
+     ],
+     "negR": [
+      "Ku-ji made ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, verbs | example = '''''Ku-ji made ni''' kaeru.'' | rei = '''九時までに'''帰る。 | translation= I'll come back '''by nine o'clock'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =made ni | joshi-link =までに | joshi=までに (迄に) | info = Translates to: \"by (a certain time)\" Etymology: [[Japanese particles#made|''made'']] + [[Japanese particles#ni|''ni'']] }}"
+  },
+  {
+   "r": "me",
+   "k": "め (目)",
+   "info": "me (目 only): ordinal particle me (め only): \"Damn...\"; abusive/pejorative",
+   "usos": [
+    {
+     "el": "Classifier nouns: ordinal",
+     "jp": "アメリカは二回目です。",
+     "ro": "Amerika wa nikai me desu.",
+     "en": "This is my second time to America.",
+     "negJ": [
+      "二回目"
+     ],
+     "negR": [
+      "nikai me"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = [[Classifier (linguistics)|Classifier]] nouns: ordinal | example = ''Amerika wa '''nikai me''' desu.'' | rei = アメリカは'''二回目'''です。 | translation= This is my '''second time''' to America. }}"
+    },
+    {
+     "el": "Noun: abusive \"damn...\"",
+     "jp": "愚か者め！",
+     "ro": "Orokamono me!",
+     "en": "[You] damn fool!",
+     "negJ": [
+      "愚か者め！"
+     ],
+     "negR": [
+      "Orokamono me!"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: abusive \"damn...\" | example = '''''Orokamono me!''''' | rei = '''愚か者め！''' | translation= [You] '''damn''' fool! }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =me | joshi-link =目 | joshi=め (目) | info = ''me'' (目 only): ordinal particle<br>''me'' (め only): \"Damn...\"; abusive/pejorative }}"
+  },
+  {
+   "r": "mo",
+   "k": "も",
+   "info": "Translates to: \"also\" Mo always replaces wa and ga, but may follow other particles. When Mo follows a counter word, it can be roughly translated to \"as much as\" to emphasize amounts.",
+   "usos": [
+    {
+     "el": "Nouns, phrases",
+     "jp": "私にもくれた。",
+     "ro": "Watashi ni mo kureta.",
+     "en": "I was given (something), too.",
+     "negJ": [
+      "私にも"
+     ],
+     "negR": [
+      "Watashi ni mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, phrases | example = '''''Watashi ni mo''' kureta.'' | rei = '''私にも'''くれた。 | translation= '''I''' was given (something),''' too'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =mo | joshi =も | info = Translates to: \"also\"<br>''Mo'' always replaces ''[[Japanese particles#wa|wa]]'' and ''[[Japanese particles#ga|ga]]'', but may follow other particles.<br>When ''Mo'' follows a counter word, it can be roughly translated to \"as much as\" to em"
+  },
+  {
+   "r": "mono/mon",
+   "k": "もの・もん",
+   "info": "Verb + mono (物) : creates a noun from the verb (only applies to certain verbs) もの/もん at the end of a sentence: casual feminine sentence ender like の; もん is very feminine and a bit cheeky.",
+   "usos": [
+    {
+     "el": "With verbs",
+     "jp": "飲み物",
+     "ro": "Nomimono",
+     "en": "Drink",
+     "negJ": [
+      "物"
+     ],
+     "negR": [
+      "mono"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = With verbs | example = ''Nomi'''mono''''' | rei = 飲み'''物''' | translation = '''Drink''' | example2= ''Tabe'''mono''''' | rei2 = 食べ'''物''' | translation2= '''Food''' | example3= ''Iki'''mono''''' | rei3 = 生き'''物''' | translation3= '''Living thing''' }}"
+    },
+    {
+     "el": "With verbs",
+     "jp": "食べ物",
+     "ro": "Tabemono",
+     "en": "Food",
+     "negJ": [
+      "物"
+     ],
+     "negR": [
+      "mono"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = With verbs | example = ''Nomi'''mono''''' | rei = 飲み'''物''' | translation = '''Drink''' | example2= ''Tabe'''mono''''' | rei2 = 食べ'''物''' | translation2= '''Food''' | example3= ''Iki'''mono''''' | rei3 = 生き'''物''' | translation3= '''Living thing''' }}"
+    },
+    {
+     "el": "With verbs",
+     "jp": "生き物",
+     "ro": "Ikimono",
+     "en": "Living thing",
+     "negJ": [
+      "物"
+     ],
+     "negR": [
+      "mono"
+     ],
+     "n": "3",
+     "trecho": "{{Japanese particle | element = With verbs | example = ''Nomi'''mono''''' | rei = 飲み'''物''' | translation = '''Drink''' | example2= ''Tabe'''mono''''' | rei2 = 食べ'''物''' | translation2= '''Food''' | example3= ''Iki'''mono''''' | rei3 = 生き'''物''' | translation3= '''Living thing''' }}"
+    },
+    {
+     "el": "At the end of a sentence",
+     "jp": "「どうしてこなかったの？」「授業があったんだもの。」",
+     "ro": "\"Doushite konakatta no?\" \"Jugyō ga attanda mono.\"",
+     "en": "\"Why didn't you come?\" \"I had class.\"",
+     "negJ": [
+      "もの"
+     ],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = At the end of a sentence | example = \"Doushite konakatta no?\" \"Jugyō ga attanda mono.\" | rei = 「どうしてこなかったの？」「授業があったんだ'''もの'''。」 | example2= \"Doushite konakatta no?\" \"Jugyō ga attanda mon.\" | rei2 = 「どうしてこなかったの？」「授業があったんだ'''もん'''。」 | translation = \"Why didn't you come?\" \"I had class.\" | translation2= \"Why didn't you come?\" \"I had class, '''''hah'''''.\" }}"
+    },
+    {
+     "el": "At the end of a sentence",
+     "jp": "「どうしてこなかったの？」「授業があったんだもん。」",
+     "ro": "\"Doushite konakatta no?\" \"Jugyō ga attanda mon.\"",
+     "en": "\"Why didn't you come?\" \"I had class, hah.\"",
+     "negJ": [
+      "もん"
+     ],
+     "negR": [],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = At the end of a sentence | example = \"Doushite konakatta no?\" \"Jugyō ga attanda mono.\" | rei = 「どうしてこなかったの？」「授業があったんだ'''もの'''。」 | example2= \"Doushite konakatta no?\" \"Jugyō ga attanda mon.\" | rei2 = 「どうしてこなかったの？」「授業があったんだ'''もん'''。」 | translation = \"Why didn't you come?\" \"I had class.\" | translation2= \"Why didn't you come?\" \"I had class, '''''hah'''''.\" }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =mono/mon | joshi =もの・もん | joshi-link =もの | info = Verb + mono (物) : creates a noun from the verb (only applies to certain verbs) <br>[[wikt:もの|もの]]/[[wikt:もん|もん]] at the end of a sentence: casual feminine sentence ender like [[wikt:の|の]]; [[wikt:もん|もん]] is very f"
+  },
+  {
+   "r": "mono de",
+   "k": "もので",
+   "info": "Similar meaning as ので.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = mono de | joshi = もので | info = Similar meaning as ので. }}"
+  },
+  {
+   "r": "mono ka/mon-ka",
+   "k": "ものか/もんか",
+   "info": "Put at the end of sentences to strongly decline. (More gently : もの/もんですか)",
+   "usos": [
+    {
+     "el": "At the end of sentences",
+     "jp": "負けるもんか!",
+     "ro": "Makeru-monka!",
+     "en": "I will not surrender!",
+     "negJ": [
+      "もんか"
+     ],
+     "negR": [
+      "monka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = At the end of sentences | example = Makeru-'''monka'''! | rei = 負ける'''もんか'''! | translation= I will not surrender! | example2= Dare ga anna tokoro-ni nido to iku-'''mondesuka'''! | rei2 = 誰があんなところに二度と行く'''もんですか'''! | translation2=Who would dare to go to a place like that for a second time!? }}"
+    },
+    {
+     "el": "At the end of sentences",
+     "jp": "誰があんなところに二度と行くもんですか!",
+     "ro": "Dare ga anna tokoro-ni nido to iku-mondesuka!",
+     "en": "Who would dare to go to a place like that for a second time!?",
+     "negJ": [
+      "もんですか"
+     ],
+     "negR": [
+      "mondesuka"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = At the end of sentences | example = Makeru-'''monka'''! | rei = 負ける'''もんか'''! | translation= I will not surrender! | example2= Dare ga anna tokoro-ni nido to iku-'''mondesuka'''! | rei2 = 誰があんなところに二度と行く'''もんですか'''! | translation2=Who would dare to go to a place like that for a second time!? }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = mono ka/mon-ka | joshi = ものか/もんか | info = Put at the end of sentences to strongly decline. (More gently : もの/もんですか) }}"
+  },
+  {
+   "r": "mono nara",
+   "k": "ものなら (物なら)",
+   "info": "if (I/we/etc.) could",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = mono nara | joshi = ものなら (物なら) | joshi-link = ものなら | info = if (I/we/etc.) could }}"
+  },
+  {
+   "r": "mono o",
+   "k": "ものを",
+   "info": "Used in phrases to show deplore feelings about not doing something they should do.",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "\"好きだ\"と一言言ってくれさえしたら、結婚できたものを...",
+     "ro": "\"Sukida\" to hito koto itte kure-sae shi-tara kekkon deki-ta mono o...",
+     "en": "If you had said \"I like you\", we would have gotten married...",
+     "negJ": [
+      "ものを"
+     ],
+     "negR": [
+      "mono o"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = \"Sukida\" to hito koto itte kure-sae shi-tara kekkon deki-ta '''mono o'''... | rei = \"好きだ\"と一言言ってくれさえしたら、結婚できた'''ものを'''... | translation= If you had said \"I like you\", we would have gotten married... }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = mono o | joshi = ものを | info = Used in phrases to show deplore feelings about not doing something they should do. }}"
+  },
+  {
+   "r": "na and naa",
+   "k": "な(and なる)・なあ・なぁ",
+   "info": "Na (な only): used with a class of adjectives which behave grammatically like nouns (see na-adjectives). A more archaic form of this na is naru (なる), which is used in the same way. If na follows a dictionary form verb, it is a negative command (\"Don't... \"). However, if used with a verb stem, it implies the opposite: \"Do...\" as a short form of nasai (なさい). It is also used to modify general nouns before other particles which cannot directly follow nouns (e.g. no de). Etymology: The na used with nouns (including na-adjectives) is a form of the copula. Na or naa at the end of a sentence is a variant of ne, implying more reflection.",
+   "usos": [
+    {
+     "el": "Verb (plain non-future)",
+     "jp": "するな",
+     "ro": "Suru-na",
+     "en": "Don't do (something).",
+     "negJ": [
+      "な"
+     ],
+     "negR": [
+      "na"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb (plain non-future) | example = Suru-'''na''' | rei = する'''な''' | translation= '''Don't''' do (something). }}"
+    },
+    {
+     "el": "Verb (stem)",
+     "jp": "食べな (short form of 食べなさい)",
+     "ro": "Tabe-na",
+     "en": "Do eat / Please eat.",
+     "negJ": [
+      "な"
+     ],
+     "negR": [
+      "na"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb (stem) | example = Tabe-'''na''' | rei = 食べ'''な''' (short form of 食べなさい) | translation= '''Do''' eat / '''Please''' eat. }}"
+    },
+    {
+     "el": "Na-adjectives",
+     "jp": "変な人",
+     "ro": "hen na hito",
+     "en": "a strange person",
+     "negJ": [
+      "変な"
+     ],
+     "negR": [
+      "hen na"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Na-adjectives | example = '''''hen na''' hito'' | rei = '''変な'''人 | translation= a '''strange''' person }}"
+    },
+    {
+     "el": "Phrases",
+     "jp": "変だな！",
+     "ro": "Hen da na!",
+     "en": "How strange!",
+     "negJ": [
+      "な"
+     ],
+     "negR": [
+      "na"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = ''Hen da '''na'''!'' | rei = 変だ'''な'''！ | translation = '''How''' strange! }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = na and naa | joshi =な(and なる)・なあ・なぁ | joshi-link =なぁ | info = {{Anchor|na|naa}}''Na'' (な only): used with a class of adjectives which behave grammatically like nouns (see [[Japanese grammar#Adjectives|na-adjectives]]). A more archaic form of this ''na'' is ''nar"
+  },
+  {
+   "r": "nado",
+   "k": "など (等)",
+   "info": "Translates to: \"for example, things like, such as, etc., and so on\" Functions as a noun and may be followed by no.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "納豆や歌舞伎などは日本だけにある。",
+     "ro": "Nattō ya kabuki nado wa Nihon dake ni aru.",
+     "en": "Things like natto and kabuki are only in Japan.",
+     "negJ": [
+      "歌舞伎など"
+     ],
+     "negR": [
+      "kabuki nado"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = ''Nattō ya '''kabuki nado''' wa Nihon dake ni aru.'' | rei = 納豆や'''歌舞伎など'''は日本だけにある。 | translation= '''Things like''' natto and [[kabuki]] are only in Japan. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =nado | joshi =など (等) | joshi-link =等 | info = Translates to: \"for example, things like, such as, etc., and so on\"<br>Functions as a noun and may be followed by ''[[Japanese particles#no|no]]''. }}"
+  },
+  {
+   "r": "nanka/nante",
+   "k": "なんか・なんて (何か・何て)",
+   "info": "Functions to: emphasize disgust, contempt, or otherwise negative feelings of the speaker. Nante is slightly more formal than nanka.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "助言なんかいらない。",
+     "ro": "Jogen nanka iranai.",
+     "en": "I don't need any (damn) advice.",
+     "negJ": [
+      "助言なんか"
+     ],
+     "negR": [
+      "Jogen nanka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Jogen nanka''' iranai.'' | rei = '''助言なんか'''いらない。 | translation= I don't need any '''(damn) advice'''. }}"
+    },
+    {
+     "el": "Verb",
+     "jp": "泳ぐなんてできない。",
+     "ro": "Oyogu nante dekinai.",
+     "en": "I can't swim.",
+     "negJ": [
+      "泳ぐなんて"
+     ],
+     "negR": [
+      "Oyogu nante"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb<ref>''Nanka/nante'' is usually followed by a verb which conveys some kind of undervalue, lacking, or dislike, often in the negative.</ref> | example = '''''Oyogu nante''' dekinai.'' | rei = '''泳ぐなんて'''できない。 | translation= I can't '''swim'''. }}"
+    },
+    {
+     "el": "Adjectives",
+     "jp": "大きくなんかないけど、きれいだ。",
+     "ro": "Ōkiku nanka nai kedo, kirei da.",
+     "en": "It's not big [or anything], but it's clean.",
+     "negJ": [
+      "大きくなんか"
+     ],
+     "negR": [
+      "Ōkiku nanka"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives<ref>Can immediately follow [[Japanese grammar#Adjectives|i-adjectives]], using the adjective's ''ku'' form if followed by the negative, or if the adjective is followed by ''no''. [[Japanese grammar#Adjectives|Na-adjectives]] require the copula ''da'' or ''no'' before ''nante'' or ''nanka''.</ref> | example = '''''Ōkiku nanka''' nai kedo, kirei da.'' | rei"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =nanka/nante | joshi =なんか・なんて (何か・何て) | joshi-link =何か | info = Functions to: emphasize disgust, contempt, or otherwise negative feelings of the speaker.<br>''Nante'' is slightly more formal than ''nanka''. }}"
+  },
+  {
+   "r": "nara",
+   "k": "なら",
+   "info": "Translates to: \"if\"; conditional Hypothetical (仮定形) or conditional form of the copula da. Related to the more formal naraba.",
+   "usos": [
+    {
+     "el": "Nouns, adjectives, verbs, phrases",
+     "jp": "暑いなら、エアコンを付けて。",
+     "ro": "Atsui nara, eakon o tsukete",
+     "en": "If you're hot, turn on the air conditioner.",
+     "negJ": [
+      "暑いなら"
+     ],
+     "negR": [
+      "Atsui nara"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns, adjectives, verbs, phrases | example = '''''Atsui nara''', eakon o tsukete'' | rei = '''暑いなら'''、エアコンを付けて。 | translation= '''If you're hot''', turn on the air conditioner. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =nara | joshi =なら | info = Translates to: \"if\"; conditional<br>[[Japanese grammar#Verbs|Hypothetical (仮定形)]] or [[Japanese verb conjugations#Conditional ra form|conditional]] form of the copula [[Japanese language#Inflection and conjugation|''da'']]. Related to th"
+  },
+  {
+   "r": "ne",
+   "k": "ね",
+   "info": "Translates to: \"eh\"; interjection, tag question Similar to English \"hey\", \"eh?\", French \"non?\" and Spanish \"¿no?\" Asks or shows agreement and reflection at phrase-end, also used before sentences to catch listener's attention (informal).",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "君は賢いよね。",
+     "ro": "Kimi wa kashikoi yo ne.",
+     "en": "You're pretty smart, aren't you.",
+     "negJ": [
+      "君は賢いよね。"
+     ],
+     "negR": [
+      "Kimi wa kashikoi yo ne."
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kimi wa kashikoi yo ne.''''' | rei = '''君は賢いよね。''' | translation = '''You're pretty smart, aren't you.''' | example2= '''''Kakkō ii desu ne.''''' | rei2 = '''格好いいですね。''' | translation2= '''That's pretty neat, eh?''' | example3= '''''Ne''', ima nanji?'' | rei3 = '''ね'''、いま何時？ | translation3= '''Hey''', what time is it? }}"
+    },
+    {
+     "el": "Phrases",
+     "jp": "格好いいですね。",
+     "ro": "Kakkō ii desu ne.",
+     "en": "That's pretty neat, eh?",
+     "negJ": [
+      "格好いいですね。"
+     ],
+     "negR": [
+      "Kakkō ii desu ne."
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kimi wa kashikoi yo ne.''''' | rei = '''君は賢いよね。''' | translation = '''You're pretty smart, aren't you.''' | example2= '''''Kakkō ii desu ne.''''' | rei2 = '''格好いいですね。''' | translation2= '''That's pretty neat, eh?''' | example3= '''''Ne''', ima nanji?'' | rei3 = '''ね'''、いま何時？ | translation3= '''Hey''', what time is it? }}"
+    },
+    {
+     "el": "Phrases",
+     "jp": "ね、いま何時？",
+     "ro": "Ne, ima nanji?",
+     "en": "Hey, what time is it?",
+     "negJ": [
+      "ね"
+     ],
+     "negR": [
+      "Ne"
+     ],
+     "n": "3",
+     "trecho": "{{Japanese particle | element = Phrases | example = '''''Kimi wa kashikoi yo ne.''''' | rei = '''君は賢いよね。''' | translation = '''You're pretty smart, aren't you.''' | example2= '''''Kakkō ii desu ne.''''' | rei2 = '''格好いいですね。''' | translation2= '''That's pretty neat, eh?''' | example3= '''''Ne''', ima nanji?'' | rei3 = '''ね'''、いま何時？ | translation3= '''Hey''', what time is it? }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ne | joshi =ね | info = Translates to: \"eh\"; interjection, [[tag question]]<br>Similar to English \"hey\", \"eh?\", French \"non?\" and Spanish \"¿no?\" Asks or shows agreement and reflection at phrase-end, also used before sentences to catch listener's attention (informa"
+  },
+  {
+   "r": "ni",
+   "k": "に",
+   "info": "Translates to: \"to, in, at, on\"; indirect object, direction; following a na-adjective, it creates an adverb",
+   "usos": [
+    {
+     "el": "Noun: location",
+     "jp": "学校にいる。",
+     "ro": "Gakkō ni iru.",
+     "en": "I'm at/in school.",
+     "negJ": [
+      "学校に"
+     ],
+     "negR": [
+      "Gakkō ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: location | example = '''''Gakkō ni''' iru.'' | rei = '''学校に'''いる。 | translation= I'm '''at/in school'''. }}"
+    },
+    {
+     "el": "Noun: direction",
+     "jp": "学校に行く。",
+     "ro": "Gakkō ni iku.",
+     "en": "I'm going to school.",
+     "negJ": [
+      "学校に"
+     ],
+     "negR": [
+      "Gakkō ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: direction | example = '''''Gakkō ni''' iku.'' | rei = '''学校に'''行く。 | translation= I'm going '''to school'''. }}"
+    },
+    {
+     "el": "Noun: indirect object",
+     "jp": "俺に返せ。",
+     "ro": "Ore ni kaese.",
+     "en": "Give it back to me.",
+     "negJ": [
+      "俺に"
+     ],
+     "negR": [
+      "Ore ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: indirect object | example = '''''Ore ni''' kaese.'' | rei = '''俺に'''返せ。 | translation= Give it back '''to me'''. }}"
+    },
+    {
+     "el": "Noun: passive agent",
+     "jp": "蚊にさされた。",
+     "ro": "Ka ni sasareta.",
+     "en": "I was bitten by a mosquito.",
+     "negJ": [
+      "蚊に"
+     ],
+     "negR": [
+      "Ka ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: [[Passive voice|passive]] agent | example = '''''Ka ni''' sasareta.'' | rei = '''蚊に'''さされた。 | translation= I was bitten '''by a mosquito'''. }}"
+    },
+    {
+     "el": "Noun, verbs (stem only): purpose, intent",
+     "jp": "映画を見に行く。",
+     "ro": "Eiga o mi ni iku.",
+     "en": "I'm going to see a movie.",
+     "negJ": [
+      "見に"
+     ],
+     "negR": [
+      "mi ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun, verbs (stem only): purpose, intent | example = ''Eiga o '''mi ni''' iku.'' | rei = 映画を'''見に'''行く。 | translation= I'm going '''to see''' a movie. }}"
+    },
+    {
+     "el": "Adjective: forms adverb",
+     "jp": "丁寧、 丁寧に",
+     "ro": "teinei, teinei ni",
+     "en": "polite, politely",
+     "negJ": [
+      "丁寧に"
+     ],
+     "negR": [
+      "teinei ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjective: forms adverb | example = ''teinei, '''teinei ni''' '' | rei = 丁寧、 '''丁寧に''' | translation= polite, '''politely''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ni | joshi =に | info = Translates to: \"to, in, at, on\"; [[indirect object]], direction; following a na-adjective, it creates an adverb }}"
+  },
+  {
+   "r": "ni te",
+   "k": "にて",
+   "info": "Formal version of de, functions in exactly the same way. Etymology: Case particle ni + conjunctive particle te (cf. te form of Japanese verbs)",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle =ni te | joshi =にて | info = Formal version of [[Japanese particles#de|''de'']], functions in exactly the same way. Etymology: Case particle [[Japanese particles#ni|''ni'']] + conjunctive particle [[Japanese particles#te|''te'']] (cf. [[Japanese verb conjugations#t"
+  },
+  {
+   "r": "ni wa",
+   "k": "には",
+   "info": "Translates to: \"for; in, to; in order to\"; Etymology: ni + wa (always written は) The wa part is the topic particle. Serves as emphasis for a negative ending.",
+   "usos": [
+    {
+     "el": "Nouns: \"for\"",
+     "jp": "七味は、私には辛すぎる。",
+     "ro": "Shichimi wa, watashi ni wa kara-sugiru.",
+     "en": "Shichimi is too spicy for me. (i.e., \"you might like it, but I'm not touching it.\")",
+     "negJ": [
+      "私には"
+     ],
+     "negR": [
+      "watashi ni wa"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: \"for\" | example = ''Shichimi wa, '''watashi ni wa''' kara-sugiru.'' | rei = 七味は、'''私には'''辛すぎる。 | translation= [[Shichimi]] is too spicy '''for me'''. (i.e., \"''you'' might like it, but ''I'm'' not touching it.\") }}"
+    },
+    {
+     "el": "Noun: \"in, to\"",
+     "jp": "京都には花がある。",
+     "ro": "Kyōto ni wa hana ga aru.",
+     "en": "There are flowers in Kyōto. (Lit.: As for in Kyōto, there are flowers.)",
+     "negJ": [
+      "京都には"
+     ],
+     "negR": [
+      "Kyōto ni wa"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: \"in, to\" | example = '''''Kyōto ni wa''' hana ga aru.'' | rei = '''京都には'''花がある。 | translation= There are flowers '''in Kyōto'''. (Lit.: '''As for in Kyōto''', there are flowers.) }}"
+    },
+    {
+     "el": "Verb: \"in order to\"",
+     "jp": "みずをみつけるには",
+     "ro": "Mizu o mitsukeru ni wa",
+     "en": "In order to find water",
+     "negJ": [
+      "みつけるには"
+     ],
+     "negR": [
+      "mitsukeru ni wa"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb: \"in order to\" | example = ''Mizu o '''mitsukeru ni wa''''' | rei = みずを'''みつけるには''' | translation= '''In order to find''' water }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =ni wa | joshi =には | info = Translates to: \"for; in, to; in order to\";<br>Etymology: [[Japanese particles#ni|''ni'']] + [[Japanese particles#wa|''wa'']] (always written は) The ''wa'' part is the topic particle.<br>Serves as emphasis for a negative ending. }}"
+  },
+  {
+   "r": "no",
+   "k": "の",
+   "info": "Functions as: possession indicator, noun link, topic marker (subordinate clauses), nominalization When nominalizing whole phrases, the no may function either as emphasis or as a question, depending on tone of voice. Similar to English, a falling tone denotes a statement, and a rising tone a question. Its use to mark statements tends to be more typical of feminine speech. See also Gender differences in spoken Japanese.",
+   "usos": [
+    {
+     "el": "Nouns: possession ex. a",
+     "jp": "先生の車",
+     "ro": "sensei no kuruma",
+     "en": "the teacher's car",
+     "negJ": [
+      "先生の"
+     ],
+     "negR": [
+      "sensei no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: [[Genitive case|possession]] ex. a | example = '''''sensei no''' kuruma'' | rei = '''先生の'''車 | translation= '''the teacher's''' car }}"
+    },
+    {
+     "el": "Noun: possession ex. b",
+     "jp": "私のコンピューター",
+     "ro": "watashi no konpyuuta",
+     "en": "My computer",
+     "negJ": [
+      "私の"
+     ],
+     "negR": [
+      "watashi no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: [[Genitive case|possession]] ex. b | example = '''''watashi no''' konpyuuta'' | rei = '''私の'''コンピューター | translation= '''My''' computer }}"
+    },
+    {
+     "el": "Noun: possession ex. c",
+     "jp": "あなたの宿題",
+     "ro": "anata no shukudai",
+     "en": "your homework",
+     "negJ": [
+      "あなたの"
+     ],
+     "negR": [
+      "anata no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: [[Genitive case|possession]] ex. c | example = '''''anata no''' shukudai'' | rei = '''あなたの'''宿題 | translation= '''your''' homework }}"
+    },
+    {
+     "el": "Noun: linking",
+     "jp": "車のトヨタ",
+     "ro": "kuruma no Toyota",
+     "en": "Toyota the car [company]",
+     "negJ": [
+      "車の"
+     ],
+     "negR": [
+      "kuruma no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: linking | example = '''''kuruma no''' Toyota'' | rei = '''車の'''トヨタ | translation= Toyota the car [company] }}"
+    },
+    {
+     "el": "Noun: subject marker in subordinate clauses (see also: ga)",
+     "jp": "彼の作ったケーキはおいしかった。",
+     "ro": "Kare no tsukutta kēki wa oishikatta.",
+     "en": "The cake that he made was tasty.",
+     "negJ": [
+      "彼の"
+     ],
+     "negR": [
+      "Kare no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: subject marker in subordinate clauses (see also: [[Japanese particles#ga|''ga'']]) | example = '''''Kare no''' tsukutta kēki wa oishikatta.'' | rei = '''彼の'''作ったケーキはおいしかった。 | translation= The cake that '''he''' made was tasty. }}"
+    },
+    {
+     "el": "i-adjectives: nominalization",
+     "jp": "安いのは、これ。",
+     "ro": "Yasui no wa, kore.",
+     "en": "This is the cheap[er] one.",
+     "negJ": [
+      "安いの"
+     ],
+     "negR": [
+      "Yasui no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = [[Japanese adjectives|i-adjectives]]: nominalization | example = '''''Yasui no''' wa, kore.'' | rei = '''安いの'''は、これ。 | translation = This is '''the cheap[er] one'''. }}"
+    },
+    {
+     "el": "Verb: nominalization",
+     "jp": "食べるのが大好き。",
+     "ro": "Taberu no ga daisuki.",
+     "en": "I love eating.",
+     "negJ": [
+      "食べるの"
+     ],
+     "negR": [
+      "Taberu no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb: nominalization | example = '''''Taberu no''' ga daisuki.'' | rei = '''食べるの'''が大好き。 | translation= I love '''eating'''. }}"
+    },
+    {
+     "el": "Phrases: nominalization, question",
+     "jp": "もう、食べたの？",
+     "ro": "Mō, tabeta no?",
+     "en": "Have you eaten yet?",
+     "negJ": [
+      "食べたの"
+     ],
+     "negR": [
+      "tabeta no"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: nominalization, question | example = ''Mō, '''tabeta no'''?'' | rei = もう、'''食べたの'''？ | translation = Have you eaten yet'''?''' | example2= ''Kuruma '''na no'''?'' | rei2 = 車'''なの'''？ | translation2= Is it a car'''?''' | example3= '''''Kare ni mō ageta no''' yo!'' | rei3 = '''彼にもうあげたの'''よ！ | translation3= '''I already gave it to him!''' }}"
+    },
+    {
+     "el": "Phrases: nominalization, question",
+     "jp": "車なの？",
+     "ro": "Kuruma na no?",
+     "en": "Is it a car?",
+     "negJ": [
+      "なの"
+     ],
+     "negR": [
+      "na no"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Phrases: nominalization, question | example = ''Mō, '''tabeta no'''?'' | rei = もう、'''食べたの'''？ | translation = Have you eaten yet'''?''' | example2= ''Kuruma '''na no'''?'' | rei2 = 車'''なの'''？ | translation2= Is it a car'''?''' | example3= '''''Kare ni mō ageta no''' yo!'' | rei3 = '''彼にもうあげたの'''よ！ | translation3= '''I already gave it to him!''' }}"
+    },
+    {
+     "el": "Phrases: nominalization, question",
+     "jp": "彼にもうあげたのよ！",
+     "ro": "Kare ni mō ageta no yo!",
+     "en": "I already gave it to him!",
+     "negJ": [
+      "彼にもうあげたの"
+     ],
+     "negR": [
+      "Kare ni mō ageta no"
+     ],
+     "n": "3",
+     "trecho": "{{Japanese particle | element = Phrases: nominalization, question | example = ''Mō, '''tabeta no'''?'' | rei = もう、'''食べたの'''？ | translation = Have you eaten yet'''?''' | example2= ''Kuruma '''na no'''?'' | rei2 = 車'''なの'''？ | translation2= Is it a car'''?''' | example3= '''''Kare ni mō ageta no''' yo!'' | rei3 = '''彼にもうあげたの'''よ！ | translation3= '''I already gave it to him!''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =no | joshi = の | info = Functions as: possession indicator, noun link, topic marker (subordinate clauses), [[nominalization]] When nominalizing whole phrases, the ''no'' may function either as emphasis or as a question, depending on tone of voice. Similar to Engl"
+  },
+  {
+   "r": "no de",
+   "k": "ので",
+   "info": "Translates to: \"because\" Etymology: no + de Colloquially, no de is often shortened to n de.",
+   "usos": [
+    {
+     "el": "Phrases",
+     "jp": "テストがあるので、行けない。",
+     "ro": "Tesuto ga aru no de, ikenai.",
+     "en": "Because I have a test, I can't go.",
+     "negJ": [
+      "あるので"
+     ],
+     "negR": [
+      "aru no de"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases<ref>Phrases ending in a noun or [[Japanese grammar#Adjectives|na-adjective]] require the [[Japanese particles#na|''na'']] form of the copula before the nominalizing [[Japanese particles#no|''no'']].</ref> | example = ''Tesuto ga '''aru no de''', ikenai.'' | rei = テストが'''あるので'''、行けない。 | translation = '''Because I have''' a test, I can't go. | example2= '''''G"
+    },
+    {
+     "el": "Phrases",
+     "jp": "学校なので、禁煙だ。",
+     "ro": "Gakkō na no de, kinen da.",
+     "en": "Because this is a school it's no smoking.",
+     "negJ": [
+      "学校なので"
+     ],
+     "negR": [
+      "Gakkō na no de"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Phrases<ref>Phrases ending in a noun or [[Japanese grammar#Adjectives|na-adjective]] require the [[Japanese particles#na|''na'']] form of the copula before the nominalizing [[Japanese particles#no|''no'']].</ref> | example = ''Tesuto ga '''aru no de''', ikenai.'' | rei = テストが'''あるので'''、行けない。 | translation = '''Because I have''' a test, I can't go. | example2= '''''G"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =no de | joshi = ので | info = Translates to: \"because\"<br>Etymology: [[Japanese particles#no|''no'']] + [[Japanese particles#de|''de'']]<br>Colloquially, ''no de'' is often shortened to ''n de''. }}"
+  },
+  {
+   "r": "nomi",
+   "k": "のみ",
+   "info": "Translates to: \"only, just\" Nomi is more formal and far less common than dake. Unlike dake, its only meaning is that of small quantity or singleness of frequency.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "当店では、日本円のみご利用頂けます。",
+     "ro": "Tō-ten de wa, Nihon en nomi go-riyō itadakemasu.",
+     "en": "This store accepts Japanese Yen only.",
+     "negJ": [
+      "日本円のみ"
+     ],
+     "negR": [
+      "Nihon en nomi"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = ''Tō-ten de wa, '''Nihon en nomi''' go-riyō itadakemasu.'' | rei = 当店では、'''日本円のみ'''ご利用頂けます。 | translation= This store accepts '''Japanese Yen only'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =nomi | joshi = のみ | info = Translates to: \"only, just\"<br>''Nomi'' is more formal and far less common than ''[[Japanese particles#dake|dake]]''. Unlike ''dake'', its only meaning is that of small quantity or singleness of frequency. }}"
+  },
+  {
+   "r": "no ni",
+   "k": "のに",
+   "info": "Translates to: \"despite, although, even though; would have; in order to\" Etymology: no + ni Nouns and na-adjectives must be followed by na before using this particle. No ni has a stronger meaning than kedo when used to mean \"although\", and conveys regret when used to mean \"would have\".",
+   "usos": [
+    {
+     "el": "Adjectives, verbs: \"although\"",
+     "jp": "勉強してんのに、英語が話せない。",
+     "ro": "Benkyō shiten no ni, eigo ga hanasenai.",
+     "en": "Although I'm studying, I can't speak English.",
+     "negJ": [
+      "勉強してんのに"
+     ],
+     "negR": [
+      "Benkyō shiten no ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives, verbs: \"although\" | example = '''''Benkyō shiten no ni''', eigo ga hanasenai.'' | rei = '''勉強してんのに'''、英語が話せない。 | translation= '''Although I'm studying''', I can't speak English. }}"
+    },
+    {
+     "el": "Adjectives (conditional), verbs (conditional): \"would have\"",
+     "jp": "帰ってきたら、よかったのに。",
+     "ro": "Kaette kitara, yokatta no ni.",
+     "en": "It would have been nice if you had come home.",
+     "negJ": [
+      "よかったのに"
+     ],
+     "negR": [
+      "yokatta no ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives (conditional), verbs (conditional): \"would have\" | example = ''Kaette kitara, '''yokatta no ni'''.'' | rei = 帰ってきたら、'''よかったのに'''。 | translation = It '''would have been nice''' if you had come home. }}"
+    },
+    {
+     "el": "Verb (plain form): \"in order to\"",
+     "jp": "引っ越すのにトラックが必要だ。",
+     "ro": "Hikkosu no ni torakku ga hitsuyō da.",
+     "en": "(In order) to move, you need a truck.",
+     "negJ": [
+      "引っ越すのに"
+     ],
+     "negR": [
+      "Hikkosu no ni"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb (plain form): \"in order to\" | example = '''''Hikkosu no ni''' torakku ga hitsuyō da.'' | rei = '''引っ越すのに'''トラックが必要だ。 | translation= '''(In order) to move''', you need a truck. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =no ni | joshi = のに | info = Translates to: \"despite, although, even though; would have; in order to\"<br>Etymology: [[Japanese particles#no|''no'']] + [[Japanese particles#ni|''ni'']]<br>Nouns and [[Japanese grammar#Adjectives|na-adjective]]s must be followed by '"
+  },
+  {
+   "r": "o",
+   "k": "を",
+   "info": "Functions as: direct object Translates to: \"through, from, past (motion verbs only)\" This is unrelated to the honorific prefix o, written お or 御.",
+   "usos": [
+    {
+     "el": "Nouns: direct object",
+     "jp": "猫が餌を食べた。",
+     "ro": "Neko ga esa o tabeta.",
+     "en": "The cat ate the food.",
+     "negJ": [
+      "餌を"
+     ],
+     "negR": [
+      "esa o"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: direct object | example = ''Neko ga '''esa o''' tabeta.'' | rei = 猫が'''餌を'''食べた。 | translation= The cat ate '''the food'''. }}"
+    },
+    {
+     "el": "Noun: through, etc. (motion)",
+     "jp": "空を飛ぶ",
+     "ro": "Sora o tobu",
+     "en": "fly through the sky",
+     "negJ": [
+      "空を"
+     ],
+     "negR": [
+      "Sora o"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: through, etc. (motion) | example = '''''Sora o''' tobu'' | rei = '''空を'''飛ぶ | translation= fly '''through the sky''' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =o | joshi = を | info = Functions as: [[Accusative case|direct object]]<br>Translates to: \"through, from, past (motion verbs only)\"<br>This is unrelated to the [[Honorific speech in Japanese|honorific]] prefix ''o'', written お or 御. }}"
+  },
+  {
+   "r": "sa/saa",
+   "k": "さ・さあ・さぁ",
+   "info": "Functions as: Masculine sentence/phrase final particle, indicating explanation of obvious facts. It is softer than yo. Saa: Feminine sentence/phrase final particle, used like ne, but often more frequently as extremely colloquial filler.",
+   "usos": [
+    {
+     "el": "Phrases: masculine sa",
+     "jp": "彼女がいないから、ダンスには行かないさ。",
+     "ro": "Kanojo ga inai kara, dansu niwa ikanai sa.",
+     "en": "I don't have a girlfriend, so I'm not going to the dance.",
+     "negJ": [
+      "さ"
+     ],
+     "negR": [
+      "sa"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: masculine ''sa'' | example = ''Kanojo ga inai kara, dansu niwa ikanai '''sa'''.'' | rei = 彼女がいないから、ダンスには行かない'''さ'''。 | translation= I don't have a girlfriend, so I'm not going to the dance. }}"
+    },
+    {
+     "el": "Phrases: saa",
+     "jp": "昨日さあ、学校でさあ、先生にさあ、注意されてさあ、超むかついた。",
+     "ro": "Kinō saa, gakkō de saa, sensei ni saa, chūi sarete saa, chō mukatsuita.",
+     "en": "Like, yesterday, in, like, school, I, like, got fussed at by, like, some teacher, and it totally made me sick.",
+     "negJ": [
+      "さあ",
+      "さあ",
+      "さあ",
+      "さあ"
+     ],
+     "negR": [
+      "saa",
+      "saa",
+      "saa",
+      "saa"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Phrases: ''saa'' | example = ''Kinō '''saa''', gakkō de '''saa''', sensei ni '''saa''', chūi sarete '''saa''', chō mukatsuita.'' | rei = 昨日'''さあ'''、学校で'''さあ'''、先生に'''さあ'''、注意されて'''さあ'''、超むかついた。 | translation = '''Like''', yesterday, in, '''like''', school, I, '''like''', got fussed at by, '''like''', some teacher, and it totally made me sick. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =sa/saa | joshi-link= さ | joshi=さ・さあ・さぁ | info = Functions as: Masculine sentence/phrase final particle, indicating explanation of obvious facts. It is softer than [[Japanese particles#yo|''yo'']].<br>''Saa'': Feminine sentence/phrase final particle, used like [[J"
+  },
+  {
+   "r": "sae",
+   "k": "さえ",
+   "info": "Sae: \"even\" Note the meaning overlaps with mo. Sae implies (usually) positive emphasis that the evident extent of something is greater than initially expected. Can be followed by mo for additional emphasis. Contrast this with sura.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "漢字さえ書ける。",
+     "ro": "Kanji sae kakeru.",
+     "en": "He can even write kanji.",
+     "negJ": [
+      "漢字さえ"
+     ],
+     "negR": [
+      "Kanji sae"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Kanji sae''' kakeru.'' | rei = '''漢字さえ'''書ける。 | translation= He can '''even''' write '''kanji'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =sae | joshi = さえ | info = ''Sae'': \"even\" Note the meaning overlaps with [[Japanese particles#mo|''mo'']]. ''Sae'' implies (usually) positive emphasis that the evident extent of something is greater than initially expected. Can be followed by ''mo'' for additiona"
+  },
+  {
+   "r": "de sae",
+   "k": "でさえ",
+   "info": "Translates to: \"even\" Etymology: de + sae De sae replaces wa and ga, like de mo above.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "そんなことは猿でさえできる。",
+     "ro": "Sonna koto wa saru de sae dekiru.",
+     "en": "Even a monkey can do that.",
+     "negJ": [
+      "猿でさえ"
+     ],
+     "negR": [
+      "saru de sae"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = ''Sonna koto wa '''saru de sae''' dekiru.'' | rei = そんなことは'''猿でさえ'''できる。 | translation= '''Even a monkey''' can do that. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =de sae | joshi = でさえ | info = Translates to: \"even\"<br>Etymology: [[Japanese particles#de|''de'']] + [[Japanese particles#sae|''sae'']]<br>''De sae'' replaces ''wa'' and ''ga'', like [[Japanese particles#de mo|''de mo'']] above. }}"
+  },
+  {
+   "r": "sae...ba/ra",
+   "k": "さえ…ば・ら",
+   "info": "Function: sae followed by a verb in the conditional means \"if only\".",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "これさえ飲めば、二日酔いが直るよ。",
+     "ro": "Kore sae nomeba, futsukayoi ga naoru yo.",
+     "en": "If you would just drink this, your hangover would get better.",
+     "negJ": [
+      "これさえ飲めば"
+     ],
+     "negR": [
+      "Kore sae nomeba"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Kore sae nomeba''', futsukayoi ga naoru yo.'' | rei = '''これさえ飲めば'''、二日酔いが直るよ。 | translation= If you '''would just drink this''', your hangover would get better. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =sae...ba/ra | joshi-link = さえ | joshi=さえ…ば・ら | info = Function: [[Japanese particles#sae|''sae'']] followed by a verb in the conditional means \"if only\". }}"
+  },
+  {
+   "r": "shi",
+   "k": "し",
+   "info": "Translates to: \"and what's more\" (conjunction)",
+   "usos": [
+    {
+     "el": "Adjectives, verbs",
+     "jp": "きれいだし、広いし、いいね、このアパート。",
+     "ro": "Kirei da shi, hiroi shi, ii ne, kono apaato!",
+     "en": "It's clean, it's spacious; this apartment is nice, isn't it!",
+     "negJ": [
+      "きれいだし",
+      "広いし"
+     ],
+     "negR": [
+      "Kirei da shi",
+      "hiroi shi"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adjectives, verbs | example = '''''Kirei da shi''', '''hiroi shi''', ii ne, kono apaato!'' | rei = '''きれいだし'''、'''広いし'''、いいね、このアパート。 | translation= It's clean, it's spacious; this apartment is nice, isn't it! }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =shi | joshi = し | info = Translates to: \"and what's more\" (conjunction) }}"
+  },
+  {
+   "r": "shika",
+   "k": "しか",
+   "info": "Translates to: \"only, just\" Shika must be followed by a negative verb. Shika may be compounded as dakeshika, kirishika, and nomishika (plus the negative verb) to stress an extremely limited quantity or frequency.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "一円玉しかない。",
+     "ro": "Ichi en dama shika nai.",
+     "en": "I have just a one-yen coin.",
+     "negJ": [
+      "一円玉しか"
+     ],
+     "negR": [
+      "Ichi en dama shika"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Ichi en dama shika''' nai.'' | rei = '''一円玉しか'''ない。 | translation= I have '''just a one-yen coin'''. }}"
+    },
+    {
+     "el": "Verb",
+     "jp": "郵便局に行くしかない。",
+     "ro": "Yūbin-kyoku ni iku shika nai.",
+     "en": "The only thing [to do] is to go to the post office.",
+     "negJ": [
+      "行くしか"
+     ],
+     "negR": [
+      "iku shika"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb | example = ''Yūbin-kyoku ni '''iku shika''' nai.'' | rei = 郵便局に'''行くしか'''ない。 | translation= The '''only thing''' [to do] is to go to the post office. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =shika | joshi = しか | info = Translates to: \"only, just\"<br>''Shika'' must be followed by a negative verb.<br>''Shika'' may be compounded as ''dakeshika'', ''kirishika'', and ''nomishika'' (plus the negative verb) to stress an extremely limited quantity or frequen"
+  },
+  {
+   "r": "sura",
+   "k": "すら",
+   "info": "Translates to: \"even\" Note the meaning overlaps with mo. Sura implies (usually) negative emphasis that the evident extent of something is less than initially expected. Contrast this with sae.",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "漢字すら書けない。",
+     "ro": "Kanji sura kakenai.",
+     "en": "He can't even write kanji.",
+     "negJ": [
+      "漢字すら"
+     ],
+     "negR": [
+      "Kanji sura"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Kanji sura''' kakenai.'' | rei = '''漢字すら'''書けない。 | translation= He can't '''even''' write '''kanji'''. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =sura | joshi = すら | info = Translates to: \"even\" Note the meaning overlaps with [[Japanese particles#mo|''mo'']]. ''Sura'' implies (usually) negative emphasis that the evident extent of something is less than initially expected. Contrast this with [[Japanese part"
+  },
+  {
+   "r": "to",
+   "k": "と",
+   "info": "Translates to: \"and\" (conjunction); \"with\" or \"as with\" (preposition); \"if\"; quotation.",
+   "usos": [
+    {
+     "el": "Nouns: conjunction",
+     "jp": "それとこれ",
+     "ro": "sore to kore",
+     "en": "that and this",
+     "negJ": [
+      "それと"
+     ],
+     "negR": [
+      "sore to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: conjunction | example = '''''sore to''' kore'' | rei = '''それと'''これ | translation= '''that and''' this }}"
+    },
+    {
+     "el": "Nouns: conjunction",
+     "jp": "それ と これ と",
+     "ro": "sore to kore to",
+     "en": "that or this",
+     "negJ": [
+      "それ と これ と"
+     ],
+     "negR": [
+      "sore to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns: conjunction | example = '''''sore to''' kore to'' | rei = '''それ と これ と''' | translation= '''that or''' this }}"
+    },
+    {
+     "el": "Verbs: transition/state change",
+     "jp": "太陽系 脱出 へ と 近づいて 行った｡",
+     "ro": "taiyōkei dasshutsu e to chikazuite itta",
+     "en": "They were getting close to the point of leaving the Solar System.",
+     "negJ": [
+      "へ と"
+     ],
+     "negR": [
+      "e to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verbs: transition/state change | example = ''taiyōkei dasshutsu '''e to''' chikazuite itta'' | rei = 太陽系 脱出 '''へ と''' 近づいて 行った｡ | translation= They were getting close '''to the point of''' leaving the Solar System. }}"
+    },
+    {
+     "el": "Noun: preposition",
+     "jp": "僕と行きたい？",
+     "ro": "Boku to ikitai?",
+     "en": "Do you want to go with me?",
+     "negJ": [
+      "僕と"
+     ],
+     "negR": [
+      "Boku to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: preposition | example = '''''Boku to''' ikitai?'' | rei = '''僕と'''行きたい？ | translation= Do you want to go '''with me'''? }}"
+    },
+    {
+     "el": "Verb, adjectives: \"if\"",
+     "jp": "勉強すると分かる。",
+     "ro": "Benkyō suru to wakaru.",
+     "en": "If you study, you'll understand.",
+     "negJ": [
+      "勉強すると"
+     ],
+     "negR": [
+      "Benkyō suru to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb, adjectives: \"if\" | example = '''''Benkyō suru to''' wakaru.'' | rei = '''勉強すると'''分かる。 | translation= '''If you study''', you'll understand. }}"
+    },
+    {
+     "el": "Any phrase: quotation",
+     "jp": "「海まで！」と叫んだ。",
+     "ro": "Umi made! to sakenda.",
+     "en": "\"To the sea!\" he cried.",
+     "negJ": [
+      "「海まで！」と"
+     ],
+     "negR": [
+      "Umi made! to"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Any phrase: quotation | example = '''''Umi made! to''' sakenda.'' | rei = '''「海まで！」と'''叫んだ。 | translation = '''\"'''To the sea!'''\"''' he cried. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =to | joshi = と | info = Translates to: \"and\" (conjunction); \"with\" or \"as with\" (preposition); \"if\"; quotation. }}"
+  },
+  {
+   "r": "to ka",
+   "k": "とか",
+   "info": "Functions as: A listing particle used like nado. Often used with the question word nani (what) in the form nantoka (\"something or other\"). Etymology: to + ka",
+   "usos": [
+    {
+     "el": "Nouns",
+     "jp": "蟹とか、帆立とか、全部食べたよ。",
+     "ro": "Kani to ka, hotate to ka, zenbu tabeta yo.",
+     "en": "We had crab, scallops, [other stuff,] we ate them all.",
+     "negJ": [
+      "蟹とか、帆立とか、"
+     ],
+     "negR": [
+      "Kani to ka, hotate to ka,"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Nouns | example = '''''Kani to ka, hotate to ka,''' zenbu tabeta yo.'' | rei = '''蟹とか、帆立とか、'''全部食べたよ。 | translation= We had '''crab, scallops, [other stuff,]''' we ate them all. }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =to ka | joshi = とか | info = Functions as: A listing particle used like [[Japanese particles#nado|''nado'']]. Often used with the question word ''nani'' (what) in the form ''nantoka'' (\"something or other\").<br>Etymology: [[Japanese particles#to|''to'']] + [[Japan"
+  },
+  {
+   "r": "to mo",
+   "k": "とも (共)",
+   "info": "Tomo (共): \"both, all of the\" To mo (no kanji): \"even if, even though; at the ...-est; whether; [emphasis]\" If following a noun and used with a negative verb, meaning changes to \"none\". Etymology: to + mo",
+   "usos": [
+    {
+     "el": "Counted nouns",
+     "jp": "私は、あいつらが、二人とも嫌いだ。",
+     "ro": "Watashi wa, aitsura ga futari tomo kirai da.",
+     "en": "I hate the both of those guys.",
+     "negJ": [
+      "二人とも"
+     ],
+     "negR": [
+      "futari tomo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Counted nouns | example = ''Watashi wa, aitsura ga '''futari tomo''' kirai da.'' | rei = 私は、あいつらが、'''二人とも'''嫌いだ。 | translation = I hate the '''both of''' those guys. | example2= ''Zannen nagara, sono kuruma wa '''san dai tomo''' irimasen.'' | rei2 = 残念ながら、その車は'''三台とも'''要りません。 | translation2= Unfortunately, we need '''none of''' those '''three''' cars. }}"
+    },
+    {
+     "el": "Counted nouns",
+     "jp": "残念ながら、その車は三台とも要りません。",
+     "ro": "Zannen nagara, sono kuruma wa san dai tomo irimasen.",
+     "en": "Unfortunately, we need none of those three cars.",
+     "negJ": [
+      "三台とも"
+     ],
+     "negR": [
+      "san dai tomo"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Counted nouns | example = ''Watashi wa, aitsura ga '''futari tomo''' kirai da.'' | rei = 私は、あいつらが、'''二人とも'''嫌いだ。 | translation = I hate the '''both of''' those guys. | example2= ''Zannen nagara, sono kuruma wa '''san dai tomo''' irimasen.'' | rei2 = 残念ながら、その車は'''三台とも'''要りません。 | translation2= Unfortunately, we need '''none of''' those '''three''' cars. }}"
+    },
+    {
+     "el": "Volitional verbs",
+     "jp": "どうしようともあまり進まない。",
+     "ro": "Dō shiyō to mo amari susumanai.",
+     "en": "No matter how we try [to do something], we don't make much progress.",
+     "negJ": [
+      "しようとも"
+     ],
+     "negR": [
+      "shiyō to mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Volitional verbs | example = ''Dō '''shiyō to mo''' amari susumanai.'' | rei = どう'''しようとも'''あまり進まない。 | translation = '''No matter''' how '''we try [to do something]''', we don't make much progress. }}"
+    },
+    {
+     "el": "Adverbial (continuative) form of i-adjectives",
+     "jp": "少なくとも五十マイル歩いてきた。",
+     "ro": "Sukunaku to mo go-jū mairu aruite kita.",
+     "en": "We walked at least fifty miles [to get here].",
+     "negJ": [
+      "少なくとも"
+     ],
+     "negR": [
+      "Sukunaku to mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Adverbial (continuative) form of [[Japanese grammar#Adjectives|i-adjective]]s | example = '''''Sukunaku to mo''' go-jū mairu aruite kita.'' | rei = '''少なくとも'''五十マイル歩いてきた。 | translation = We walked '''at least''' fifty miles [to get here]. | example2= '''''Osoku to mo''' itte miyō yo.'' | rei2 = '''遅くとも'''いってみようよ。 | translation2= '''Even if it's late''', let's go and"
+    },
+    {
+     "el": "Adverbial (continuative) form of i-adjectives",
+     "jp": "遅くともいってみようよ。",
+     "ro": "Osoku to mo itte miyō yo.",
+     "en": "Even if it's late, let's go and check it out.",
+     "negJ": [
+      "遅くとも"
+     ],
+     "negR": [
+      "Osoku to mo"
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Adverbial (continuative) form of [[Japanese grammar#Adjectives|i-adjective]]s | example = '''''Sukunaku to mo''' go-jū mairu aruite kita.'' | rei = '''少なくとも'''五十マイル歩いてきた。 | translation = We walked '''at least''' fifty miles [to get here]. | example2= '''''Osoku to mo''' itte miyō yo.'' | rei2 = '''遅くとも'''いってみようよ。 | translation2= '''Even if it's late''', let's go and"
+    },
+    {
+     "el": "Verb (paired with same verb in negative)",
+     "jp": "買うとも買わないともはっきりしていません。",
+     "ro": "Kau to mo kawanai to mo hakkiri shite imasen.",
+     "en": "It isn't clear whether they're going to buy or not.",
+     "negJ": [
+      "買うとも買わないとも"
+     ],
+     "negR": [
+      "Kau to mo kawanai to mo"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb (paired with same verb in negative) | example = '''''Kau to mo kawanai to mo''' hakkiri shite imasen.'' | rei = '''買うとも買わないとも'''はっきりしていません。 | translation= It isn't clear '''whether they're going to buy or not.''' }}"
+    },
+    {
+     "el": "Verb, adjectives :<small>This use is similar to the English expression, \"as if [something] wouldn't [phrase].\"</small>",
+     "jp": "笑っていいとも。<ref>Title of a Japanese TV programme hosted by [[Tamori]].</ref>",
+     "ro": "Waratte ii to mo.",
+     "en": "It's okay to laugh.",
+     "negJ": [
+      "笑っていいとも。"
+     ],
+     "negR": [
+      "Waratte ii to mo."
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Verb, adjectives :<small>This use is similar to the English expression, \"as if [something] wouldn't [phrase].\"</small> | example = '''''Waratte ii to mo.''''' | rei = '''笑っていいとも。'''<ref>Title of a Japanese TV programme hosted by [[Tamori]].</ref> | translation= '''It's okay to laugh.''' | example2 = '''''Ikimasen to mo.''''' | rei2 ='''行きませんとも。''' | translation2 = '"
+    },
+    {
+     "el": "Verb, adjectives :<small>This use is similar to the English expression, \"as if [something] wouldn't [phrase].\"</small>",
+     "jp": "行きませんとも。",
+     "ro": "Ikimasen to mo.",
+     "en": "As if I would go.",
+     "negJ": [
+      "行きませんとも。"
+     ],
+     "negR": [
+      "Ikimasen to mo."
+     ],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Verb, adjectives :<small>This use is similar to the English expression, \"as if [something] wouldn't [phrase].\"</small> | example = '''''Waratte ii to mo.''''' | rei = '''笑っていいとも。'''<ref>Title of a Japanese TV programme hosted by [[Tamori]].</ref> | translation= '''It's okay to laugh.''' | example2 = '''''Ikimasen to mo.''''' | rei2 ='''行きませんとも。''' | translation2 = '"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =to mo | joshi-link =共 | joshi=とも (共) | info = ''Tomo'' (共): \"both, all of the\" ''To mo'' (no kanji): \"even if, even though; at the ...-est; whether; [emphasis]\"<br>If following a noun and used with a negative verb, meaning changes to \"none\". Etymology: [[Japanese"
+  },
+  {
+   "r": "tte",
+   "k": "って",
+   "info": "Written as って in hiragana, this is another form of to. It is a shortened version of toiu (という), the present progressive form of the verb iu (言う), \"to say\"; it functions as a type of verbal quotation mark. It is sometimes used for a direct quote, sometimes for an indirect quote, and sometimes simply to emphasize a word or concept. tte is casual, and (because it can be a direct quote) the politeness level of the quoted material does not necessarily reflect on the speaker. If you wish to be assuredly formal, use to iimasu instead of tte.",
+   "usos": [
+    {
+     "el": "Any phrase",
+     "jp": "すぐ来ますって。",
+     "ro": "Sugu kimasu tte",
+     "en": "Could be, \"He said he'll come soon\" (more politely) or, \"He said, 'I'll come soon.'\" (less so).",
+     "negJ": [],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Any phrase | example = ''Sugu kimasu tte'' | rei = すぐ来ますって。 | translation = Could be, \"He said he'll come soon\" (more politely) or, \"He said, 'I'll come soon.'\" (less so). | example2= ''Arabiago tte, muzukashikunai?'' | rei2 = アラビア語って難しくない？ | translation2= \"Arabic─isn't it difficult?\"<br>(Emphasizing a word; used instead of というものは or [[は]]) }}"
+    },
+    {
+     "el": "Any phrase",
+     "jp": "アラビア語って難しくない？",
+     "ro": "Arabiago tte, muzukashikunai?",
+     "en": "\"Arabic─isn't it difficult?\" (Emphasizing a word; used instead of というものは or は)",
+     "negJ": [],
+     "negR": [],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = Any phrase | example = ''Sugu kimasu tte'' | rei = すぐ来ますって。 | translation = Could be, \"He said he'll come soon\" (more politely) or, \"He said, 'I'll come soon.'\" (less so). | example2= ''Arabiago tte, muzukashikunai?'' | rei2 = アラビア語って難しくない？ | translation2= \"Arabic─isn't it difficult?\"<br>(Emphasizing a word; used instead of というものは or [[は]]) }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = tte | joshi = って | info = Written as って in hiragana, this is another form of ''to''. It is a shortened version of ''toiu'' (という), the present progressive form of the verb ''iu'' (言う), \"to say\"; it functions as a type of verbal [[quotation mark]]. It is sometimes"
+  },
+  {
+   "r": "tteba",
+   "k": "ってば",
+   "info": "Functions as:'strong emphasis marker, especially when the speaker has grown impatient. Etymology: te + ba",
+   "usos": [
+    {
+     "el": "Any phrase: quotation",
+     "jp": "コーヒーだってば！",
+     "ro": "kōhī datteba !",
+     "en": "I said \"coffee\"!",
+     "negJ": [
+      "コーヒーだってば"
+     ],
+     "negR": [
+      "kōhī datteba"
+     ],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Any phrase: quotation | example = '''''kōhī datteba''' !'' | rei = '''コーヒーだってば'''！ | translation = ''I said \"coffee\"!'' }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =tteba | joshi = ってば | info = Functions as:'strong emphasis marker, especially when the speaker has grown impatient.<br>Etymology: [[Japanese particles#te|''te'']] + [[Japanese particles#ba|''ba'']] }}"
+  },
+  {
+   "r": "wa",
+   "k": "は",
+   "info": "は wa is a topic marker. In the current convention, it is spelt with the historical kana spelling は, despite its modern pronunciation, although it was occasionally spelt わ before spelling standardization. It is the source of the wa below. Not to be confused with the particle が.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = wa | joshi = は | info = {{lang|ja|[[は]]}} ''wa'' is a [[topic marker]]. In the current convention, it is spelt with the historical kana spelling {{lang|ja|は}}, despite its modern pronunciation, although it was occasionally spelt {{lang|ja|わ}} before spelling sta"
+  },
+  {
+   "r": "wa",
+   "k": "わ",
+   "info": "わ wa is used at the end of the sentence to establish an emotional connection. It is used by both genders when it is pronounced with a falling intonation especially in dialects of Kansai, Nagoya and elsewhere, but with a rising intonation, it is generally used by females. This also conveys a certain deference to the speaker's wishes and emotions. It used to be spelt は as it derives from the wa above.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = wa | joshi = わ | info = {{lang|ja|[[わ]]}} ''wa'' is used at the end of the sentence to establish an emotional connection. It is used by both genders when it is pronounced with a falling intonation especially in dialects of Kansai, Nagoya and elsewhere, but with "
+  },
+  {
+   "r": "ya",
+   "k": "や",
+   "info": "Ya is used to make incomplete lists of things (usually nouns). To make an exhaustive list, the particle to is used instead.",
+   "usos": [
+    {
+     "el": "",
+     "jp": "私の好きな食べ物はお菓子やパンやミカンなどです。",
+     "ro": "Watashi no suki na tabemono wa okashi ya pan ya mikan nado desu",
+     "en": "\"I like snacks, bread and tangerines.\"",
+     "negJ": [],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = | example = ''Watashi no suki na tabemono wa okashi ya pan ya mikan nado desu'' | rei = 私の好きな食べ物はお菓子やパンやミカンなどです。 | translation = \"I like snacks, bread and tangerines.\" }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = ya | joshi = や | info = ''Ya'' is used to make incomplete lists of things (usually nouns). To make an exhaustive list, the particle ''to'' is used instead. }}"
+  },
+  {
+   "r": "yara",
+   "k": "やら",
+   "info": "Denotes either uncertainty or listing.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle =yara | joshi = やら | info = Denotes either uncertainty or listing. }}"
+  },
+  {
+   "r": "yo",
+   "k": "よ",
+   "info": "Yo comes at the end of the sentence, and is used to make assertions. Compare zo and ze below. Yo is also sometimes used after nouns, and functions as a vocative marker. This is especially used in older speech, poetry, and songs.",
+   "usos": [
+    {
+     "el": "",
+     "jp": "帰るよ！",
+     "ro": "Kaeru yo!",
+     "en": "\"I'm going home!\"",
+     "negJ": [],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = | example = ''Kaeru yo!'' | rei = 帰るよ！ | translation = \"I'm going home!\" | example2 = ''Saraba, tomo yo'' | rei2 = さらば友よ。 | translation2 = \"Farewell, o friend!\" }}"
+    },
+    {
+     "el": "",
+     "jp": "さらば友よ。",
+     "ro": "Saraba, tomo yo",
+     "en": "\"Farewell, o friend!\"",
+     "negJ": [],
+     "negR": [],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = | example = ''Kaeru yo!'' | rei = 帰るよ！ | translation = \"I'm going home!\" | example2 = ''Saraba, tomo yo'' | rei2 = さらば友よ。 | translation2 = \"Farewell, o friend!\" }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = yo | joshi = よ | info = ''Yo'' comes at the end of the sentence, and is used to make assertions. Compare ''[[Japanese particles#zo|zo]]'' and ''[[Japanese particles#ze|ze]]'' below. ''Yo'' is also sometimes used after nouns, and functions as a [[Vocative case|vo"
+  },
+  {
+   "r": "yori",
+   "k": "より",
+   "info": "Yori can mean \"from\", and is also used to make comparisons. Yori is usually written より in hiragana.",
+   "usos": [
+    {
+     "el": "",
+     "jp": "この電車は柏より先は各駅に止まります。",
+     "ro": "Kono densha-wa, Kashiwa-yori saki wa kaku eki-ni tomarimasu",
+     "en": "\"This train will stop at every station after Kashiwa\".",
+     "negJ": [],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = | example = ''Kono densha-wa, Kashiwa-yori saki wa kaku eki-ni tomarimasu'' | rei = この電車は柏より先は各駅に止まります。 | translation = \"This train will stop at every station after Kashiwa\". | example2 = ''Dare-yori-mo kanemochi-ni naritai'' | rei2 = 誰よりも金持ちになりたい。 | translation2= \"I want to become richer than anyone (else)\". }}"
+    },
+    {
+     "el": "",
+     "jp": "誰よりも金持ちになりたい。",
+     "ro": "Dare-yori-mo kanemochi-ni naritai",
+     "en": "\"I want to become richer than anyone (else)\".",
+     "negJ": [],
+     "negR": [],
+     "n": "2",
+     "trecho": "{{Japanese particle | element = | example = ''Kono densha-wa, Kashiwa-yori saki wa kaku eki-ni tomarimasu'' | rei = この電車は柏より先は各駅に止まります。 | translation = \"This train will stop at every station after Kashiwa\". | example2 = ''Dare-yori-mo kanemochi-ni naritai'' | rei2 = 誰よりも金持ちになりたい。 | translation2= \"I want to become richer than anyone (else)\". }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle = yori | joshi = より | info = ''Yori'' can mean \"from\", and is also used to make comparisons. ''Yori'' is usually written より in hiragana. }}"
+  },
+  {
+   "r": "ze",
+   "k": "ぜ",
+   "info": "ze indicates assertion. Used mostly by men, it is never considered polite. Compare yo and zo.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = ze | joshi = ぜ | info = ''ze'' indicates assertion. Used mostly by men, it is never considered polite. Compare ''yo'' and ''zo''. }}"
+  },
+  {
+   "r": "zo",
+   "k": "ぞ",
+   "info": "zo indicates assertion. Used mainly by men, it is considered somewhat less forceful and more positive than ze. Compare yo and ze above.",
+   "usos": [],
+   "trecho": "{{Japanese particle|head | particle = zo | joshi = ぞ | info = ''zo'' indicates assertion. Used mainly by men, it is considered somewhat less forceful and more positive than ''ze''. Compare ''yo'' and ''ze'' above. }}"
+  },
+  {
+   "r": "zutsu",
+   "k": "ずつ",
+   "info": "Zutsu denotes an equal or gradual distribution of quantity like \"at a time\" in \"one at a time\", \"by\" in \"one by one\", or \"each\" in \"one each\". It usually follows counted nouns, and is written with hiragana as ずつ.",
+   "usos": [
+    {
+     "el": "Noun: counted",
+     "jp": "チョコレートを二個ずつ食べました。",
+     "ro": "Chokorēto-o ni-ko-zutsu tabemashita",
+     "en": "Either \"I ate two pieces of chocolate on each (countable) times.\" or \"Each one ate (=shared) two pieces of chocolate (from larger amount).\"",
+     "negJ": [],
+     "negR": [],
+     "n": "1",
+     "trecho": "{{Japanese particle | element = Noun: counted | example = ''Chokorēto-o ni-ko-zutsu tabemashita'' | rei = チョコレートを二個ずつ食べました。 | translation = Either \"I ate two pieces of chocolate on each (countable) times.\" or \"Each one ate (=shared) two pieces of chocolate (from larger amount).\" }}"
+    }
+   ],
+   "trecho": "{{Japanese particle|head | particle =zutsu | joshi = ずつ | info = ''Zutsu'' denotes an equal or gradual distribution of quantity like \"at a time\" in \"one at a time\", \"by\" in \"one by one\", or \"each\" in \"one each\". It usually follows counted nouns, and is written with hiragana as ずつ. }}"
+  }
+ ],
+ "part_contr": [
+  {
+   "jp": "日本に住んでいる。",
+   "ro": "Nihon-ni sunde iru.",
+   "en": "I live in Japan.",
+   "trecho": "{{lang|ja|日本に住んでいる。}} (''Nihon-ni sunde iru.'' \"I live in Japan.\")"
+  },
+  {
+   "jp": "学校にいる。",
+   "ro": "Gakkō-ni iru.",
+   "en": "I am in school.",
+   "trecho": "{{lang|ja|学校にいる。}} (''Gakkō-ni iru.'' \"I am in school.\")"
+  },
+  {
+   "jp": "学校で寝る。",
+   "ro": "Gakkō-de neru.",
+   "en": "I sleep in/at school.",
+   "trecho": "{{lang|ja|学校で寝る。}} (''Gakkō-de neru.'' \"I sleep in/at school.\")"
+  },
+  {
+   "jp": "学校に行く。",
+   "ro": "Gakkō ni iku.",
+   "en": "I'm going to school",
+   "trecho": "{{lang|ja|学校に行く。}} (''Gakkō ni iku.'' \"I'm going to school\")"
+  },
+  {
+   "jp": "学校にいる。",
+   "ro": "Gakkō ni iru.",
+   "en": "I'm at school",
+   "trecho": "{{lang|ja|学校にいる。}} (''Gakkō ni iru.'' \"I'm at school\")"
+  },
+  {
+   "jp": "友達に会う。",
+   "ro": "Tomodachi ni au",
+   "en": "I'll meet my friends",
+   "trecho": "{{lang|ja|友達に会う。}} (''Tomodachi ni au'' \"I'll meet my friends\")"
+  },
+  {
+   "jp": "本を買いに行った。",
+   "ro": "Hon o kai ni itta",
+   "en": "I went to buy a book",
+   "trecho": "{{lang|ja|本を買いに行った。}} (''Hon o kai ni itta'' \"I went to buy a book\")"
+  },
+  {
+   "jp": "友達に会いに京都へ行った。",
+   "ro": "Tomodachi ni ai ni Kyōto e itta.",
+   "en": "I went to Kyoto to meet my friends.",
+   "trecho": "{{lang|ja|友達に会いに京都へ行った。}} (''Tomodachi ni ai ni Kyōto e itta.'' \"I went to Kyoto to meet my friends.\")"
+  },
+  {
+   "jp": "十一時に寝ます",
+   "ro": "Juu ichi ji ni nemasu",
+   "en": "I will go to sleep at 11 o'clock",
+   "trecho": "{{lang|ja|十一時に寝ます}} (''Juu ichi ji ni nemasu'' \"I will go to sleep at 11 o'clock\")"
+  },
+  {
+   "jp": "私は昨日仕事に行きませんでした",
+   "ro": "watashi wa kinou shigoto ni ikimasen deshita",
+   "en": "I did not go to work yesterday",
+   "trecho": "{{lang|ja|私は昨日仕事に行きませんでした}} (''watashi wa kinou shigoto ni ikimasen deshita'' \"I did not go to work yesterday\")"
+  },
+  {
+   "jp": "ご飯が食べたい。",
+   "ro": "Gohan ga tabetai.",
+   "en": "I want to eat rice.",
+   "trecho": "{{lang|ja|ご飯が食べたい。}} (''Gohan ga tabetai.'' \"I want to eat rice.\")"
+  },
+  {
+   "jp": "ご飯を食べたい。",
+   "ro": "Gohan o tabetai.",
+   "en": "I want to eat rice.",
+   "trecho": "{{lang|ja|ご飯を食べたい。}} (''Gohan o tabetai.'' \"I want to eat rice.\")"
+  }
+ ]
 }

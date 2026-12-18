@@ -508,6 +508,113 @@ for m in re.finditer(r"\{\{blockquote\|\{\{lang\|ja\|([^{}]*)\}\}\s*\n\{\{transl
 if len(bq) < 2: erros.append("exemplos da cópula (blockquote) não achados")
 sai["copula"]["ex"] = bq
 
+# ---------------------------------------------------------------- 10. partículas (JG06, JG07): frases de regra, tabela de usos e contrastes
+def nota10(chave, txt, pagina, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = limpa(pre9(re.sub(r"<ref.*?</ref>|<ref[^>]*/>|\{\{explain[^{}]*\}\}|\{\{rp\|[^{}]*\}\}", "", bruto.replace("{{nihongo3|", "{{nihongo|"), flags=re.S))).replace("'''", "")
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": pagina, "trecho": bruto[:400]}
+NH = "{{nihongo||"
+for c, a, b in [
+    ("pa_pos", "Particles in Japanese are postpositional", "modified component."),
+    ("pa_leit", "Both the pronunciation and spelling differs", "rather than spelling."),
+    ("pa_elef", "The clause " + NH + "象は鼻が長い", "its nose is long\""),
+    ("pa_foco", "As an abstract and rough approximation", "subject of the action."),
+    ("pa_novo", "The topic marker, " + TR + "wa}}, is used to declare", "asking for new information."),
+    ("pa_falando", "In these sorts of sentences, the steadfast translation", "\"on the topic of X\""),
+    ("pa_enguia", "A common linguistic joke shows", "no intended humour."),
+    ("pa_enguia2", "This is because the sentence should be literally read", "not its subject."),
+    ("pa_contr", "Related to the role of " + TR + "wa}} in introducing themes", "\"as for X, …\"."),
+    ("pa_indef", "Because of its contrastive nature", "undefined."),
+    ("pa_exaust", "Unlike " + TR + "wa}}, the subject particle", "satisfier of the predicate."),
+    ("pa_pergunta", "The distinction between each example sentence may be made easier", "could answer."),
+    ("pa_objga", "For certain verbs, " + TR + "ga}} is typically used", "direct object in English"),
+    ("pa_objga2", "These same ideas are expressed in Japanese using adjectives", "|kirai da}}."),
+    ("pa_wakaru", "As an example, the Japanese verb", "\"to be understandable\"."),
+    ("pa_o", "The direct object of transitive verbs is indicated", "|o}}."),
+    ("pa_o2", "This particle can also mean \"through\"", "motion verbs"),
+    ("pa_mo", "The additive particle " + NH + "も|mo}}", "clauses."),
+    ("pa_de", "The general instrumental particle is", "\"by\""),
+    ("pa_ni", "The general locative particle is", "|ni}}."),
+    ("pa_e", "In this function it is interchangeable with", "|e}}."),
+    ("pa_ni2", "However, " + TR + "ni}} has additional uses", "\"at (prolonged)\""),
+    ("pa_ni3", "\"In (some year)\"", "point in time)\""),
+    ("pa_de2", "This particle also has other uses: \"at\"", "(temporary location)"),
+    ("pa_de3", "\"With\" or \"in (the span of)\"", "span of)\""),
+    ("pa_to", "To conjoin nouns, ", "is used."),
+    ("pa_ya", "For an incomplete list of conjuncts", "is used."),
+    ("pa_kara", "Quantities are listed between", "|made}}."),
+    ("pa_kara2", "Because " + TR + "kara}} indicates starting point", "as \"because\""),
+    ("pa_yori", TR + "Yori}} is also used", "\"than\"."),
+    ("pa_cita", "The particle " + NH + "と|to}} is used to set off", "quotations.")]: nota10(c, gr, "Japanese grammar", a, b)
+jp_ = le("Japanese_particles")
+for c, a, b in [
+    ("pc_nide", "''Ni'' and ''de'' can both be used to show", "mutually exclusive."),
+    ("pc_ni", "''Ni'', when used to show location, is used only", "\"to live, inhabit.\""),
+    ("pc_de", "''De'' is used with [[Dynamic verb|action verbs]]", "location of being."),
+    ("pc_nie", "As long as ''ni'' is used directionally", "replaced by ''e''"),
+    ("pc_dia", "It must be used with days of the week", "movement (京都)."),
+    ("pc_gao", "In some cases, ''ga'' and ''o'' are seemingly", "either of the following"),
+    ("pc_amigo", "where {{lang|ja|友達}} ''tomodachi''", "not a destination."),
+    ("pc_comprar", "where {{lang|ja|買いに}} ''kai ni''", "not destination."),
+    ("pc_neru", "''Gakkō-ni neru.''", "not usually used."),
+    ("pc_pref", "Indicating direction, using ''e'' instead of ''ni'' is preferred", "in proximity"),
+    ("pc_yato", "''Ya'' is used for incomplete lists, whereas", "complete ones.")]: nota10(c, jp_, "Japanese particles", a, b)
+# o par do elefante, como a nota o escreve
+m = re.search(r"\{\{nihongo\|\|象は鼻が長い\|([^{}|]*)\}\}", gr); m2 = re.search(r"\{\{nihongo\|\|象'''の'''鼻'''は'''長い\|([^{}]*)\}\}", gr)
+if not (m and m2): erros.append("par do elefante não achado")
+else: sai["elefante"] = [{"jp": "象は鼻が長い", "ro": m.group(1)}, {"jp": "象の鼻は長い", "ro": m2.group(1).replace("'''", "")}]
+# tabela "Meaning and usage": uma cabeça por partícula (leitura, escrita, descrição) e as linhas de uso (elemento, exemplo, leitura, tradução)
+ua = jp_.find("===Meaning and usage==="); ub = jp_.find("==Contrast==")
+if ua < 0 or ub < 0: erros.append("tabela de usos das partículas não achada")
+def _blocos(t):
+    i = 0; out = []
+    while True:
+        a = t.find("{{Japanese particle", i)
+        if a < 0: break
+        n = 0; j = a
+        while j < len(t):
+            if t.startswith("{{", j): n += 1; j += 2
+            elif t.startswith("}}", j):
+                n -= 1; j += 2
+                if n == 0: break
+            else: j += 1
+        out.append(t[a:j]); i = j
+    return out
+def _campos(b):
+    d = {}; cur = None
+    for l in b[2:-2].split("\n"):
+        mm = re.match(r"\|\s*([a-z0-9-]+)\s*=\s?(.*)", l)
+        if mm: cur = mm.group(1); d[cur] = mm.group(2)
+        elif cur: d[cur] += "\n" + l
+    return d
+def _neg(s): return [x.strip("' ") for x in re.findall(r"'''(.*?)'''", s) if x.strip("' ")]
+def _sem(s): return re.sub(r"\s+", " ", s.replace("'", "")).strip()
+def _txt(s):
+    s = re.sub(r"<ref.*?</ref>|<ref[^>]*/>|\{\{sfnp[^{}]*\}\}|\{\{Anchor[^{}]*\}\}", "", s, flags=re.S); s = re.sub(r"<br\s*/?>", " ", s)
+    s = limpa(pre9(s)).replace("'''", "").replace("''", ""); return re.sub(r"\s+", " ", s).strip()
+pus = []
+for b in _blocos(jp_[ua:ub]):
+    d = _campos(b)
+    if b.startswith("{{Japanese particle|head"):
+        info = _txt(d.get("info", ""))
+        if "{{" in info: info = info[:info.find("{{")].strip()
+        pus.append({"r": d.get("particle", "").strip(), "k": d.get("joshi", "").strip(), "info": info, "usos": [], "trecho": re.sub(r"\s+", " ", b)[:300]})
+    elif "element" in d and pus:
+        for suf in ("", "2", "3"):
+            if ("rei" + suf) not in d or ("example" + suf) not in d: continue
+            rei = d["rei" + suf].strip(); exr = d["example" + suf].strip(); tr = d.get("translation" + suf, "").strip()
+            pus[-1]["usos"].append({"el": _txt(d["element"]), "jp": _sem(rei), "ro": _sem(exr), "en": _txt(tr), "negJ": _neg(rei), "negR": _neg(exr.replace("'''''", "'''")), "n": suf or "1", "trecho": re.sub(r"\s+", " ", b)[:400]})
+if len(pus) < 50 or sum(len(p["usos"]) for p in pus) < 100: erros.append("tabela de usos: esperava 50 partículas e 100 exemplos, li %d e %d" % (len(pus), sum(len(p["usos"]) for p in pus)))
+sai["part_usos"] = pus
+# exemplos da seção "Contrast": frase japonesa, (leitura "tradução")
+ca = jp_.find("==Contrast=="); cb = jp_.find("=== Historical particles ===")
+sai["part_contr"] = [{"jp": m.group(1), "ro": m.group(2), "en": m.group(3), "trecho": m.group(0)[:300]} for m in re.finditer(r"\{\{lang\|ja\|([^{}]*)\}\} \(''([^']*)'' \"([^\"]*)\"\)", jp_[ca:cb])]
+if len(sai["part_contr"]) < 8: erros.append("exemplos de contraste: li %d" % len(sai["part_contr"]))
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
