@@ -247,6 +247,21 @@ NOTAS_PT.update({
  "adj_ii_gr": "Todos os adjetivos em -i, menos ii (いい, \"bom\"), têm conjugação regular, e ii só é irregular por ser uma forma mudada do adjetivo regular yoi (良い), permitida nas formas terminal e atributiva. Em todas as outras formas, volta a ser yoi.",
  "adj_ja": "O では (de wa) da conjugação da cópula costuma ser contraído na fala para じゃ (ja).",
 })
+NOTAS_PT.update({
+    "te_def": "O gerúndio, ou forma -te (て形, te-kei), é mais um jeito de formar orações adverbiais ou que ligam uma coisa à outra. Tem vários sentidos, que se sobrepõem aos do infinitivo, com algumas restrições.",
+    "te_kudasai": "Embora o gerúndio costume aparecer como oração de ligação antes de uma oração final, essa oração final às vezes fica subentendida. Isso acontece principalmente com o imperativo de favor -te kudasai, que se encurta para só -te",
+    "te_regra": "O gerúndio é feito com a base onbinkei, que não é uma \"base\" à parte, e sim o resultado da redução de consoante e vogal, chamada onbin (音便), do infinitivo quando vem depois dele o sufixo -te/-de (て・で):",
+    "te_adj": "Os gerúndios de adjetivo terminam em -kute, com o infinitivo -ku.",
+    "te_naide": "O auxiliar -nai de (\"não e\") é mais comum que -nakute depois de verbos; este último, com poucas exceções, não é usado antes de verbos e adjetivos auxiliares:",
+    "te_soadj": "Depois de adjetivos, só se usa o auxiliar -nakute:",
+    "te_hira": "A convenção ortográfica atual é escrever os auxiliares só em hiragana, para distingui-los dos verbos ou adjetivos principais de que eles vêm.",
+    "te_cadeia": "Os auxiliares podem ser encadeados, como em -te ite miru, -te oite oku, -te mite oite shimau etc.",
+    "te_vago": "Os vários sentidos não são tão separados quanto esta tabela sugere. Há espaço para interpretar de um jeito ou de outro, e o contexto ajuda a achar a interpretação mais provável.",
+    "te_wa": "Com wa (\"quanto a\", \"falando de\"), o gerúndio pode formar um tipo de oração condicional…",
+    "te_miru": "significa \"tentar ler\", com miru como verbo auxiliar que quer dizer \"tentar\", enquanto 読んで(、)見る (yonde(,) miru) significa \"ler e ver\", com miru como verbo principal que quer dizer \"ver\".",
+    "te_favor": "…todos os quais querem dizer, ao pé da letra, \"dar\", podem ser usados para expressar favores, e as formas de imperativo deles, quando usados assim, são menos secas que as dos outros verbos.",
+    "te_cha": "-Te/-de wa pode ser contraído, na fala, para -cha(a)/-ja(a)",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -854,6 +869,110 @@ exige(len(FRP) == len(FRP_PT), "frase escolhida que não está na fonte: %s" % [
 PASS = {"ta": PTA, "nai": PNAI, "nakatta": NAKATTA, "pol": POLV, "frases": FRP, "fora": PA_FORA, "cruz": _cz,
         "medida": {"ta": len(PTA), "nai": len(PNAI), "frases": len(FRP), "cruz": len(_cz)}}
 
+
+# ---------------------------------------------------------------- forma -te (JG12)
+# Seção Gerund da "Japanese conjugation (ren'yōkei base)": tabela do gerúndio, frases de exemplo com a função, verbos auxiliares.
+# À mão: a tradução das funções (FT_PT), das frases escolhidas (FRT_PT, FRS_PT), o nome de cada auxiliar escolhido (SUB_PT) e
+# o sentido de cada função dos auxiliares (FS_PT). A tradução dos verbos é a de PA_PT (JG10).
+TD = D["forma_te"]
+TEV = [y for y in (_pa_linha(x, "do gerúndio") for x in TD["tab"]) if y]
+exige(len(TEV) == 27, "tabela do gerúndio: %d verbos" % len(TEV))
+exige(sorted(x["k"] for x in TEV) == sorted(x["k"] for x in PTA), "os verbos do gerúndio e do perfectivo não são os mesmos")
+_czt = []
+for x in TEV:
+    v = next((w for w in VERBOS if w["k"] == x["k"] and w["r"] == x["r"]), None)
+    if v and "te" in v["f"]:
+        exige(v["f"]["te"]["r"] == x["f"]["r"], "gerúndio × banco: %s (%s × %s)" % (x["k"], v["f"]["te"]["r"], x["f"]["r"])); _czt.append(x["k"])
+TEADJ, TEADJ_FORA = [], {}
+for x in TD["tab"]:
+    if not x["grupo"].startswith("Adjectives") or x["dic"]["k"].startswith("〜") or x["dic"]["k"].endswith("かって"): continue
+    ok = [f for f in x["formas"] if f["en"]]
+    if len(ok) != 1: continue
+    f = ok[0]; rs = f["r"].split("/")
+    if not all(r.endswith("kute") for r in rs): TEADJ_FORA[x["dic"]["k"]] = "a fonte escreve a leitura assim: " + f["r"]; continue
+    TEADJ.append({"k": x["dic"]["k"], "r": x["dic"]["r"].split("/")[-1] if x["dic"]["k"] == "良い" else x["dic"]["r"].split("/")[0], "f": {"k": f["k"], "r": rs[0], "en": f["en"]}})
+exige(len(TEADJ) >= 9, "adjetivos no gerúndio: %d" % len(TEADJ))
+_nd = [x for x in TD["tab"] if x["dic"]["k"] == "〜ない"]; exige(len(_nd) == 1, "linha de 〜ない não achada")
+NAIDE = [f for f in _nd[0]["formas"] if f["en"]][0]; exige(NAIDE["k"] == "〜ないで", "forma de 〜ない mudou: " + NAIDE["k"])
+FT_PT = {'simple conjoining ("do A, and also do B")': "ligar duas coisas (A e também B)", 'temporal sequence ("do A, and then do B")': "sequência no tempo (A e depois B)",
+         'consequence ("do A, and so do B")': "consequência (A e por isso B)", 'contrast ("do A, and/but do B")': "contraste (A, mas B)",
+         'concession ("do A, and yet do B"), with an elliptically omitted mo (see #Gerund focus)': "concessão (A e mesmo assim B; com um も subentendido)",
+         'proof ("do A, because B is the case")': "prova (A, porque B é o caso)", 'condition ("if you do A, you do B"), with an elliptically omitted wa (see #Gerund focus)': "condição (se A, então B; com um は subentendido)",
+         'manner ("do A, and in the process, do B")': "modo (A, e assim fazendo, B)", 'instrument ("do A, and by that, do B")': "instrumento (A, e por meio disso, B)",
+         "sentence-ending ellipsis": "fim de frase com o resto subentendido"}
+FRT_PT = {
+ "アラスカの冬は長くて暗い": "Os invernos do Alasca são longos e escuros.",
+ "まずくなって高くなりました": "Ficaram sem gosto e ficaram caros.",
+ "本を借りて読んだ": "Peguei o livro emprestado e li.",
+ "人間は生まれて死ぬものである": "O ser humano nasce e depois morre.",
+ "眼鏡をかけて眺めなおした": "Ela pôs os óculos e olhou de novo.",
+ "その道を左へ行って、突き当たって、右へ折れて、まっすぐお出でなさい": "Vá por aquela rua para a esquerda, chegue ao fim dela, vire à direita e siga reto.",
+ "雨が降って行けなかった": "Choveu, e por isso não pudemos ir.",
+ "お待たせしてどうもすみませんでした": "Desculpe por fazer você esperar.",
+ "蛇なんかが怖くてたまらない": "Tenho um medo enorme de cobras.",
+ "難しくて大変だ": "É difícil demais.",
+ "彼は学校を去って私は学校にとどまった": "Ele saiu da escola e eu fiquei.",
+ "電車で来ないで車でやってきた": "Ele não veio de trem; veio de carro.",
+ "この部屋は実に暑くていつも三十度以上ある": "Este quarto é muito quente: está sempre acima de trinta graus.",
+ "歩いて三十分ぐらいかかる": "A pé, leva uns trinta minutos.",
+ "二人は手を取り合って寝た": "Os dois dormiram de mãos dadas.",
+ "気象情報を集めて天気図を作ろう": "Vamos juntar os dados do tempo e fazer um mapa meteorológico.",
+ "ちょっと待って(ください)": "Espere um pouco (por favor).",
+ "どうも遅くなって(すみません)": "Desculpe o atraso.",
+}
+FRT = []
+for x in TD["ex"]:
+    if x["jp"] not in FRT_PT: continue
+    exige(x["func"] in FT_PT, "função do gerúndio sem tradução: " + x["func"]); exige(len(x["bro"]) == len(x["bjp"]) and x["bro"], "negrito desencontrado: " + x["jp"])
+    FRT.append({"jp": x["jp"], "ro": x["ro"], "bjp": x["bjp"], "bro": x["bro"], "en": x["en"], "pt": FRT_PT[x["jp"]], "fn": x["func"], "fnpt": FT_PT[x["func"]]})
+exige(len(FRT) == len(FRT_PT), "frase do gerúndio que não está na fonte: %s" % [k for k in FRT_PT if k not in [f["jp"] for f in FRT]])
+SUB_PT = {"ている": "estar fazendo; estado que continua", "てある": "algo que foi feito e ficou assim", "ておく": "fazer antes, deixar feito",
+          "てみる": "tentar fazer, fazer para ver", "てしまう": "fazer por completo; acabar fazendo", "てくる": "vir fazendo; começar a acontecer",
+          "ていく": "ir fazendo; daqui em diante", "てもらう": "receber o favor de alguém fazer", "てくれる": "alguém fazer algo para mim",
+          "てあげる": "fazer algo para outra pessoa", "ていい": "pode fazer (permissão)", "てほしい": "querer que alguém faça"}
+FS_PT = {"being doing something right now or at some point in the future": "estar fazendo algo agora (ou num momento futuro)",
+         "doing, being doing or having been doing something regularly, during a period around the present or in the future": "fazer algo com regularidade, num período em torno do presente",
+         "having done something with a persistent result": "ter feito algo cujo resultado continua",
+         "something having been done with a persistent result": "algo foi feito e o resultado continua",
+         "getting something done and leaving it as is": "fazer algo e deixar assim", "getting something done anyway": "fazer algo de qualquer modo",
+         "doing something and seeing/finding out what happens; trying doing something": "fazer algo para ver o que acontece; tentar",
+         "doing something completely or thoroughly": "fazer algo por completo", "having ended/wound up doing something": "ter acabado fazendo algo",
+         "ending/winding up doing something": "acabar fazendo algo", "coming here while also doing something else": "vir para cá fazendo outra coisa",
+         "going somewhere else, doing something there, then coming back here": "ir, fazer algo lá e voltar", "starting from then on": "começar a partir daquele momento",
+         "going away while also doing something else": "ir embora fazendo outra coisa", "coming here, doing something here, then going away": "vir, fazer algo aqui e ir embora",
+         "starting from now on": "a partir de agora", "having someone else do something": "fazer outra pessoa fazer algo (como favor)",
+         "doing something to/for someone other than me/us": "fazer algo para outra pessoa", "doing something to/for me/us": "alguém fazer algo para mim (ou nós)",
+         "it's okay to do something": "pode fazer algo", "it's desirable to do something": "é desejável que se faça algo"}
+FRS_PT = {
+ "猫が魚をくわえている": "O gato está com um peixe na boca.", "寝ていなさい": "Fique deitado!", "彼は妻を深く愛している": "Ele ama profundamente a esposa.",
+ "窓が閉まっている": "A janela está fechada.", "道に車が停めてある": "Há um carro estacionado na rua.", "窓が閉めてある": "A janela foi fechada (e está fechada).",
+ "まだ置いておいてください": "Por enquanto, deixe-os aí.", "彼の言い分を一応聞いておこう": "Vamos ouvir o que ele tem a dizer, de qualquer modo.",
+ "新聞を見てみて": "Dê uma olhada no jornal.", "やってみなさい、きっとできるよ": "Tente; com certeza você consegue.",
+ "何が入っているか分からないので、箱を開けてみた": "Como não sabíamos o que havia dentro, abrimos a caixa para ver.",
+ "この単語は何回覚えても忘れてしまう": "Por mais vezes que eu decore esta palavra, acabo esquecendo.", "言い方が悪くて彼女を怒らせてしまった": "Escolhi mal as palavras e acabei irritando-a.",
+ "もう読んじゃった？": "Você já leu tudo?", "あれ、またやっちゃった": "Ops, fiz de novo.",
+ "会社から帰ってきた": "Ele voltou do escritório.", "行ってきます": "Estou saindo (e volto).", "急におなかが痛んできたから、医者に行った": "A barriga começou a doer de repente, e por isso fui ao médico.",
+ "うちへ帰っていった": "Ele foi para casa.", "食べていきましょう": "Vamos comer antes de ir.", "これから寒くなっていくでしょう": "De agora em diante, vai ficar mais frio.",
+ "彼にそれを英訳してもらった": "Pedi a ele que traduzisse isso para o inglês.", "靴をはかせてあげよう": "Deixe-me ajudar você a calçar os sapatos.",
+ "本を貸してくれない？": "Você me empresta o livro?", "これ借りていいですか": "Posso pegar isto emprestado?", "明日お宅へ遊びに行ってもいいですか": "Posso ir visitá-lo amanhã?",
+ "母には長生きして欲しい": "Quero que minha mãe tenha uma vida longa."}
+SUBS = []
+for x in TD["sub"]:
+    k = x["sub"]["k"].split("・")[0]
+    if k not in SUB_PT: continue
+    s_ = next((s for s in SUBS if s["k"] == k), None)
+    if not s_:
+        s_ = {"k": k, "todas": x["sub"]["k"], "r": x["sub"]["r"], "orig": x["orig"]["k"], "origR": x["orig"]["r"], "origEn": x["orig"]["en"], "pt": SUB_PT[k], "n": 0, "frases": []}; SUBS.append(s_)
+    s_["n"] += 1
+    if x["jp"] in FRS_PT:
+        exige(x["func"] in FS_PT, "função de auxiliar sem tradução: " + x["func"]); exige(len(x["bro"]) == len(x["bjp"]) and x["bro"], "negrito desencontrado: " + x["jp"])
+        s_["frases"].append({"jp": x["jp"], "ro": x["ro"], "bjp": x["bjp"], "bro": x["bro"], "en": x["en"], "pt": FRS_PT[x["jp"]], "fn": x["func"], "fnpt": FS_PT[x["func"]]})
+exige(len(SUBS) == len(SUB_PT), "auxiliar escolhido que não está na tabela: %s" % [k for k in SUB_PT if k not in [s["k"] for s in SUBS]])
+exige(sum(len(s["frases"]) for s in SUBS) == len(FRS_PT), "frase de auxiliar que não está na fonte")
+exige(all(s["frases"] for s in SUBS), "auxiliar sem frase escolhida")
+TE = {"verbos": TEV, "adj": TEADJ, "adjFora": TEADJ_FORA, "naide": NAIDE, "frases": FRT, "subs": SUBS, "nSubs": len({x["sub"]["k"] for x in TD["sub"]}), "nSubFr": len(TD["sub"]), "cruz": _czt,
+      "medida": {"verbos": len(TEV), "adj": len(TEADJ), "frases": len(FRT), "subs": len(SUBS), "cruz": len(_czt)}}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -939,7 +1058,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

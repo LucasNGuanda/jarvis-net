@@ -2666,6 +2666,71 @@
    "en": "The では (de wa) in the conjugation of the copula is often contracted in speech to じゃ (ja).",
    "pagina": "Japanese adjectives",
    "trecho": "{{efn-lr|The {{nihongo krt||では|de wa}} in the conjugation of the copula is often contracted in speech to {{nihongo krt||じゃ|ja}}.}}"
+  },
+  "te_def": {
+   "en": "The gerund, gerundive, conjunctive, or ‑te form (て形, te-kei) is yet another way to make adverbial or conjunctive clauses. It has various meanings that overlap with those of the infinitive, with some restrictions.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The '''gerund''', '''gerundive''', '''conjunctive''', or {{nihongo|'''''‑te'' form'''|[[:ja:て形|て形]]|te-kei}} is yet another way to make adverbial or conjunctive clauses. It has various meanings that overlap with those of the [[#Infinitive|infinitive]], with some restrictions."
+  },
+  "te_kudasai": {
+   "en": "While the gerund often occurs as a conjunctive clause before a conclusive one, the conclusive clause can sometimes be elliptically omitted. This is especially the case with the favor imperative ‑te kudasai, which is to be abbreviated to ‑te alone",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "While the gerund often occurs as a conjunctive clause before a conclusive one, the conclusive clause can sometimes be [[Ellipsis (linguistics)|elliptically omitted]]. This is especially the case with the favor [[Japanese conjugation#Imperative|imperative]] ''‑te kudasai'', which is to be abbreviated to ''‑te'' alone"
+  },
+  "te_regra": {
+   "en": "The gerund is created by using the onbinkei base, which is not a distinct \"base\", but rather the result of consonant and vowel reduction, termed onbin (音便), of the infinitive when followed by the ‑te/‑de (て・で) suffix:",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The gerund is created by using the [[#onbinkei|onbinkei base]], which is not a distinct \"base\", but rather the result of consonant and vowel reduction, termed {{nihongo||音便|[[onbin]]}}, of the [[#Infinitive|infinitive]] when followed by the {{nihongo||て・で|‑te/‑de}} suffix:"
+  },
+  "te_adj": {
+   "en": "Adjectival gerunds end in ‑kute, with the infinitive ‑ku.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "Adjectival gerunds end in ''‑kute'', with the infinitive ''‑ku''."
+  },
+  "te_naide": {
+   "en": "The auxiliary ‑nai de (\"not and\") is more common than ‑nakute after verbs, the latter of which is, with few exceptions, not used before subsidiary verbs and adjectives:",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The auxiliary ''‑nai de'' (\"not and\") is more common than ''‑nakute'' after verbs, the latter of which is, with few exceptions, not used before [[#Subsidiaries|subsidiary]] verbs and adjectives:"
+  },
+  "te_soadj": {
+   "en": "After adjectives, only the auxiliary ‑nakute is used:",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "After adjectives, only the auxiliary ''‑nakute'' is used:"
+  },
+  "te_hira": {
+   "en": "The current orthographic convention is to spell subsidiaries only in hiragana to distinguish them from the main verbs or adjectives they derive from.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The current orthographic convention is to spell subsidiaries only in hiragana to distinguish them from the main verbs or adjectives they derive from."
+  },
+  "te_cadeia": {
+   "en": "Subsidiaries can be chained together, such as ‑te ite miru, ‑te oite oku, ‑te mite oite shimau, etc.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "Subsidiaries can be chained together, such as ''‑te ite miru'', ''‑te oite oku'', ''‑te mite oite shimau'', etc."
+  },
+  "te_vago": {
+   "en": "The various meanings are not as discrete as this table suggests. There is room for interpreting one way or another, and context can help to find the most likely interpretation.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The various meanings are not as discrete as this table suggests. There is room for interpreting one way or another, and context can help to find the most likely interpretation."
+  },
+  "te_wa": {
+   "en": "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "With ''wa'' (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause"
+  },
+  "te_miru": {
+   "en": "means \"try reading\" with miru being a subsidiary verb meaning \"try\", while yonde(,) miru (読んで(、)見る) means \"read and see\" with miru being a main verb meaning \"see\".",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "means \"try reading\" with ''miru'' being a subsidiary verb meaning \"try\", while {{nihongo||読んで(、)見る|yonde(,) miru}} means \"read and see\" with ''miru'' being a main verb meaning \"see\"."
+  },
+  "te_favor": {
+   "en": "all of which literally mean \"give\", can be used to convey favors, and their imperative forms when used this way are less terse than those of other verbs.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "all of which literally mean \"give\", can be used to convey favors, and their [[Japanese conjugation#Imperative|imperative forms]] when used this way are less terse than those of other verbs."
+  },
+  "te_cha": {
+   "en": "‑Te/‑de wa, can colloquially contract to ‑cha(a)",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "''‑Te/‑de wa'', can colloquially contract to ''‑cha(a)"
   }
  },
  "notas_brutas": {
@@ -22967,6 +23032,4621 @@
     "k": "静かです",
     "r": "shizuka desu",
     "en": "is quiet"
+   }
+  ]
+ },
+ "forma_te": {
+  "tab": [
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "fasten",
+     "k": "結う",
+     "r": "yuu/yū"
+    },
+    "formas": [
+     {
+      "en": "fasten and",
+      "k": "結って",
+      "r": "yutte"
+     },
+     {
+      "en": "",
+      "k": "結うて",
+      "r": "yūte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|fasten|結う|yuu/yū}} | style=text-align:right | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|結う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "say",
+     "k": "言う",
+     "r": "yū"
+    },
+    "formas": [
+     {
+      "en": "say and",
+      "k": "言って",
+      "r": "itte/yutte"
+     },
+     {
+      "en": "",
+      "k": "言うて",
+      "r": "yūte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|say|<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>う|yū}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ゆう}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いっ}}</span>'''<br>{{#invoke:lang|lang|ja|ゆ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:la"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "meet",
+     "k": "会う",
+     "r": "au/ō"
+    },
+    "formas": [
+     {
+      "en": "meet and",
+      "k": "会って",
+      "r": "atte"
+     },
+     {
+      "en": "",
+      "k": "会うて",
+      "r": "ōte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|meet|会う|au/ō}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|あう}}</span>'''<br>{{#invoke:lang|lang|ja|おう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|あ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ<br>おう}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "celebrate",
+     "k": "祝う",
+     "r": "iwau/iō"
+    },
+    "formas": [
+     {
+      "en": "celebrate and",
+      "k": "祝って",
+      "r": "iwatte"
+     },
+     {
+      "en": "",
+      "k": "祝うて",
+      "r": "iōte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|celebrate|祝う|iwau/iō}} | style=text-align:right | {{#invoke:lang|lang|ja|い}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わう}}</span>'''<br>{{#invoke:lang|lang|ja|いおう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|いわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|い}}'''<span style=\"color:#04b\">"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "mistake",
+     "k": "紛う",
+     "r": "magau/magō"
+    },
+    "formas": [
+     {
+      "en": "mistake and",
+      "k": "紛って",
+      "r": "magatte"
+     },
+     {
+      "en": "",
+      "k": "紛うて",
+      "r": "magōte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|mistake|紛う|magau/magō}} | style=text-align:right | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|がう}}</span>'''<br>{{#invoke:lang|lang|ja|まごう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|まが}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\""
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "bestow",
+     "k": "給う",
+     "r": "tamau/tamō"
+    },
+    "formas": [
+     {
+      "en": "bestow and",
+      "k": "給うて",
+      "r": "tamōte"
+     },
+     {
+      "en": "",
+      "k": "給って",
+      "r": "tamatte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|bestow|給う|tamau/tamō}} | style=text-align:right | {{#invoke:lang|lang|ja|た}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|まう}}</span>'''<br>{{#invoke:lang|lang|ja|たもう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|た}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|もう}}</span>'''<br>{{#invoke:lang|lang|ja|たま}}'''<span style=\"color:#04b\""
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "say",
+     "k": "宣う",
+     "r": "notamau/notamō"
+    },
+    "formas": [
+     {
+      "en": "say and",
+      "k": "宣うて",
+      "r": "notamōte"
+     },
+     {
+      "en": "",
+      "k": "宣って",
+      "r": "notamatte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|say|宣う|notamau/notamō}} | style=text-align:right | {{#invoke:lang|lang|ja|のた}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|まう}}</span>'''<br>{{#invoke:lang|lang|ja|のたもう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|のた}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|もう}}</span>'''<br>{{#invoke:lang|lang|ja|のたま}}'''<span style=\"color:"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "carry",
+     "k": "負う",
+     "r": "ou/ō"
+    },
+    "formas": [
+     {
+      "en": "carry and",
+      "k": "負って",
+      "r": "otte"
+     },
+     {
+      "en": "",
+      "k": "負うて",
+      "r": "ōte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|carry|負う|ou/ō}} | style=text-align:right | {{#invoke:lang|lang|ja|負}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|負}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|負う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:la"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "cover",
+     "k": "覆う",
+     "r": "ōu/oō"
+    },
+    "formas": [
+     {
+      "en": "cover and",
+      "k": "覆って",
+      "r": "ōtte"
+     },
+     {
+      "en": "",
+      "k": "覆うて",
+      "r": "oōte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|cover|覆う|ōu/oō}} | style=text-align:right | {{#invoke:lang|lang|ja|覆}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|覆}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|覆う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:l"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "inquire",
+     "k": "問う",
+     "r": "tou/tō"
+    },
+    "formas": [
+     {
+      "en": "inquire and",
+      "k": "問うて",
+      "r": "tōte"
+     },
+     {
+      "en": "",
+      "k": "問って",
+      "r": "totte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|inquire|問う|tou/tō}} | style=text-align:right | {{#invoke:lang|lang|ja|問}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|問う}}<br>{{#invoke:lang|lang|ja|問}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invok"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "visit",
+     "k": "訪う",
+     "r": "tou/tō"
+    },
+    "formas": [
+     {
+      "en": "visit and",
+      "k": "訪うて",
+      "r": "tōte"
+     },
+     {
+      "en": "",
+      "k": "訪って",
+      "r": "totte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|visit|訪う|tou/tō}} | style=text-align:right | {{#invoke:lang|lang|ja|訪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|訪う}}<br>{{#invoke:lang|lang|ja|訪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "solicit",
+     "k": "請う",
+     "r": "kou/kō"
+    },
+    "formas": [
+     {
+      "en": "solicit and",
+      "k": "請うて",
+      "r": "kōte"
+     },
+     {
+      "en": "",
+      "k": "請って",
+      "r": "kotte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|solicit|請う|kou/kō}} | style=text-align:right | {{#invoke:lang|lang|ja|請}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|請う}}<br>{{#invoke:lang|lang|ja|請}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invok"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "long for",
+     "k": "恋う",
+     "r": "kou/kō"
+    },
+    "formas": [
+     {
+      "en": "long for and",
+      "k": "恋うて",
+      "r": "kōte"
+     },
+     {
+      "en": "",
+      "k": "恋って",
+      "r": "kotte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|long for|恋う|kou/kō}} | style=text-align:right | {{#invoke:lang|lang|ja|恋}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|恋う}}<br>{{#invoke:lang|lang|ja|恋}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invo"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "grudge",
+     "k": "厭う",
+     "r": "itou/itō"
+    },
+    "formas": [
+     {
+      "en": "grudge and",
+      "k": "厭うて",
+      "r": "itōte"
+     },
+     {
+      "en": "",
+      "k": "厭って",
+      "r": "itotte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|grudge|厭う|itou/itō}} | style=text-align:right | {{#invoke:lang|lang|ja|厭}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|厭う}}<br>{{#invoke:lang|lang|ja|厭}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invo"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "win",
+     "k": "勝つ",
+     "r": "katsu"
+    },
+    "formas": [
+     {
+      "en": "win and",
+      "k": "勝って",
+      "r": "katte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|win|勝つ|katsu}} | style=text-align:right | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|つ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "hunt",
+     "k": "狩る",
+     "r": "karu"
+    },
+    "formas": [
+     {
+      "en": "hunt and",
+      "k": "狩って",
+      "r": "katte"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|hunt|狩る|karu}} | style=text-align:right | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "lend",
+     "k": "貸す",
+     "r": "kasu"
+    },
+    "formas": [
+     {
+      "en": "lend and",
+      "k": "貸して",
+      "r": "kashite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|lend|貸す|kasu}} | style=text-align:right | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "write",
+     "k": "書く",
+     "r": "kaku"
+    },
+    "formas": [
+     {
+      "en": "write and",
+      "k": "書いて",
+      "r": "kaite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|write|書く|kaku}} | style=text-align:right | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#i"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "smell",
+     "k": "嗅ぐ",
+     "r": "kagu"
+    },
+    "formas": [
+     {
+      "en": "smell and",
+      "k": "嗅いで",
+      "r": "kaide"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|smell|嗅ぐ|kagu}} | style=text-align:right | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぐ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|で}}</span>''' | {{#i"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "call",
+     "k": "呼ぶ",
+     "r": "yobu"
+    },
+    "formas": [
+     {
+      "en": "call and",
+      "k": "呼んで",
+      "r": "yonde"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|call|呼ぶ|yobu}} | style=text-align:right | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぶ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|で}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "read",
+     "k": "読む",
+     "r": "yomu"
+    },
+    "formas": [
+     {
+      "en": "read and",
+      "k": "読んで",
+      "r": "yonde"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|read|読む|yomu}} | style=text-align:right | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|む}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|で}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "die",
+     "k": "死ぬ",
+     "r": "shinu"
+    },
+    "formas": [
+     {
+      "en": "die and",
+      "k": "死んで",
+      "r": "shinde"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|die|死ぬ|shinu}} | style=text-align:right | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぬ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|で}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Irregular godan verbs",
+    "dic": {
+     "en": "go",
+     "k": "行く",
+     "r": "iku/yuku"
+    },
+    "formas": [
+     {
+      "en": "go and",
+      "k": "行って",
+      "r": "itte/yutte"
+     },
+     {
+      "en": "",
+      "k": "行て",
+      "r": "ite"
+     },
+     {
+      "en": "",
+      "k": "行いて",
+      "r": "yuite/iite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|go|行く|iku/yuku}} | style=text-align:right | い'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く<br>ゆく}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いっ}}</span>'''<br>ゆ'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ<br>い}}</span>'''<br>ゆ'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "look",
+     "k": "見る",
+     "r": "miru"
+    },
+    "formas": [
+     {
+      "en": "look and",
+      "k": "見て",
+      "r": "mite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|look|見る|miru}} | style=text-align:right | {{#invoke:lang|lang|ja|見}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|見}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#invoke:nihongo|nihongo_krt|look and|見"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "exit",
+     "k": "出る",
+     "r": "deru"
+    },
+    "formas": [
+     {
+      "en": "exit and",
+      "k": "出て",
+      "r": "dete"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|exit|出る|deru}} | style=text-align:right | {{#invoke:lang|lang|ja|出}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|出}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#invoke:nihongo|nihongo_krt|exit and|出"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "do",
+     "k": "する",
+     "r": "suru"
+    },
+    "formas": [
+     {
+      "en": "do it and",
+      "k": "して",
+      "r": "shite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|do|する|suru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:l"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "come",
+     "k": "来る",
+     "r": "kuru"
+    },
+    "formas": [
+     {
+      "en": "come and",
+      "k": "来て",
+      "r": "kite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|come|来る|kuru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|き}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "",
+     "k": "〜ます(る)",
+     "r": "‑masu(ru)"
+    },
+    "formas": [
+     {
+      "en": "and",
+      "k": "〜まして",
+      "r": "‑mashite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt||〜ます(る)|‑masu(ru)}} | style=text-align:right | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|(る)}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | sty"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "be",
+     "k": "です",
+     "r": "desu"
+    },
+    "formas": [
+     {
+      "en": "be and",
+      "k": "でして",
+      "r": "deshite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|be|です|desu}} | style=text-align:right | {{#invoke:lang|lang|ja|で}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|で}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#invo"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not",
+     "k": "〜ない",
+     "r": "‑nai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜なかる",
+      "r": "‑nakaru"
+     },
+     {
+      "en": "not and",
+      "k": "〜ないで",
+      "r": "‑nai de"
+     }
+    ],
+    "trecho": "| rowspan=3 | {{#invoke:nihongo|nihongo_krt|not|〜ない|‑nai}}<br>{{#invoke:nihongo|nihongo_krt||〜なかる|‑nakaru}} | rowspan=2 style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ない}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|で}}</span>''' | {{#invoke:nihongo|niho"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not and",
+     "k": "〜なくて",
+     "r": "‑nakute"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜のうて",
+      "r": "‑nōte"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|な}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く<br>のう}}</span>''' | rowspan=2 | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#invoke:nihongo|nihongo_krt|not and|〜なくて|‑nakute}}<br>{{#invoke:nihongo|nihongo_krt||〜のうて|‑nōte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not and",
+     "k": "〜なかって",
+     "r": "‑nakatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|not and|〜なかって|‑nakatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be nonexistent",
+     "k": "無い",
+     "r": "nai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "無かる",
+      "r": "nakaru"
+     },
+     {
+      "en": "be nonexistent and",
+      "k": "無くて",
+      "r": "nakute"
+     },
+     {
+      "en": "",
+      "k": "無うて",
+      "r": "nōte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be nonexistent|無い|nai}}<br>{{#invoke:nihongo|nihongo_krt||無かる|nakaru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|な}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く<br>のう}}</span>''' | rowspan=2 | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be nonexistent and",
+     "k": "無かって",
+     "r": "nakatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be nonexistent and|無かって|nakatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be scarce",
+     "k": "少ない",
+     "r": "sukunai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "少なかる",
+      "r": "sukunakaru"
+     },
+     {
+      "en": "be scarce and",
+      "k": "少なくて",
+      "r": "sukunakute"
+     },
+     {
+      "en": "",
+      "k": "少のうて",
+      "r": "sukunōte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be scarce|少ない|sukunai}}<br>{{#invoke:nihongo|nihongo_krt||少なかる|sukunakaru}} | style=text-align:right | {{#invoke:lang|lang|ja|少}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|少な}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|少}}'''<span styl"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be scarce and",
+     "k": "少なかって",
+     "r": "sukunakatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|少なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|少なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be scarce and|少なかって|sukunakatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be weak",
+     "k": "弱い",
+     "r": "yowai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "弱かる",
+      "r": "yowakaru"
+     },
+     {
+      "en": "be weak and",
+      "k": "弱くて",
+      "r": "yowakute"
+     },
+     {
+      "en": "",
+      "k": "弱うて",
+      "r": "yoōte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be weak|弱い|yowai}}<br>{{#invoke:nihongo|nihongo_krt||弱かる|yowakaru}} | style=text-align:right | {{#invoke:lang|lang|ja|よ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わい}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|よわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|よ}}'''<span style=\"color"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be weak and",
+     "k": "弱かって",
+     "r": "yowakatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|弱か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|弱か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be weak and|弱かって|yowakatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be abundant",
+     "k": "多い",
+     "r": "ōi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "多かる",
+      "r": "ōkaru"
+     },
+     {
+      "en": "be abundant and",
+      "k": "多くて",
+      "r": "ōkute"
+     },
+     {
+      "en": "",
+      "k": "多うて",
+      "r": "oōte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be abundant|多い|ōi}}<br>{{#invoke:nihongo|nihongo_krt||多かる|ōkaru}} | style=text-align:right | {{#invoke:lang|lang|ja|多}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|多}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|多}}'''<span style=\"color:#04"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be abundant and",
+     "k": "多かって",
+     "r": "ōkatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|多か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|多か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be abundant and|多かって|ōkatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good",
+     "k": "良い",
+     "r": "ii/yoi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "良かる",
+      "r": "yokaru"
+     },
+     {
+      "en": "be good and",
+      "k": "良くて",
+      "r": "yokute"
+     },
+     {
+      "en": "",
+      "k": "良うて",
+      "r": "yōte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be good|良い|ii/yoi}}<br>{{#invoke:nihongo|nihongo_krt||良かる|yokaru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いい}}</span>'''<br>{{#invoke:lang|lang|ja|よ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|よく<br>よう}}</span>''' | r"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good and",
+     "k": "良かって",
+     "r": "yokatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be good and|良かって|yokatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be bad",
+     "k": "悪い",
+     "r": "warui"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "悪かる",
+      "r": "warukaru"
+     },
+     {
+      "en": "be bad and",
+      "k": "悪くて",
+      "r": "warukute"
+     },
+     {
+      "en": "",
+      "k": "悪うて",
+      "r": "warūte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be bad|悪い|warui}}<br>{{#invoke:nihongo|nihongo_krt||悪かる|warukaru}} | style=text-align:right | {{#invoke:lang|lang|ja|悪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|悪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|悪}}'''<span style=\"color:#0"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be bad and",
+     "k": "悪かって",
+     "r": "warukatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|悪か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|悪か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be bad and|悪かって|warukatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be adorable",
+     "k": "可愛い",
+     "r": "kawaii/kawayui"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "可愛かる",
+      "r": "kawaikaru/kawayukaru"
+     },
+     {
+      "en": "be adorable and",
+      "k": "可愛くて",
+      "r": "kawaiku/kawayukute"
+     },
+     {
+      "en": "",
+      "k": "可愛うて",
+      "r": "kawayūte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be adorable|可愛い|kawaii/kawayui}}<br>{{#invoke:nihongo|nihongo_krt||可愛かる|kawaikaru/kawayukaru}} | style=text-align:right | {{#invoke:lang|lang|ja|かわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いい}}</span>'''<br>{{#invoke:lang|lang|ja|かわゆ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lan"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be adorable and",
+     "k": "可愛かって",
+     "r": "kawaikatte/kawayukatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|可愛か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|可愛か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be adorable and|可愛かって|kawaikatte/kawayukatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be large",
+     "k": "大きい",
+     "r": "ōkii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "大きかる",
+      "r": "ōkikaru"
+     },
+     {
+      "en": "be large and",
+      "k": "大きくて",
+      "r": "ōkikute"
+     },
+     {
+      "en": "",
+      "k": "大きゅうて",
+      "r": "ōkyūte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be large|大きい|ōkii}}<br>{{#invoke:nihongo|nihongo_krt||大きかる|ōkikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|大き}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|大き}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|大き}}'''<span style=\"col"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be large and",
+     "k": "大きかって",
+     "r": "ōkikatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|大きか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|大きか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be large and|大きかって|ōkikatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good",
+     "k": "宜しい",
+     "r": "yoroshii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "宜しかる",
+      "r": "yoroshikaru"
+     },
+     {
+      "en": "be good and",
+      "k": "宜しくて",
+      "r": "yoroshikute"
+     },
+     {
+      "en": "",
+      "k": "宜しゅうて",
+      "r": "yoroshūte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be good|宜しい|yoroshii}}<br>{{#invoke:nihongo|nihongo_krt||宜しかる|yoroshikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|宜し}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|宜し}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|宜し}}'''<span sty"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good and",
+     "k": "宜しかって",
+     "r": "yoroshikatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|宜しか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|宜しか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be good and|宜しかって|yoroshikatte}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be alike",
+     "k": "同じい",
+     "r": "onajii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "同じかる",
+      "r": "onajikaru"
+     },
+     {
+      "en": "be the same and",
+      "k": "同じくて",
+      "r": "onajikute"
+     },
+     {
+      "en": "",
+      "k": "同じゅうて",
+      "r": "onajūte"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be alike|同じい|onajii}}<br>{{#invoke:nihongo|nihongo_krt||同じかる|onajikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|同じ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|同じ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|同じ}}'''<span style="
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be the same and",
+     "k": "同じかって",
+     "r": "onajikatte"
+    },
+    "formas": [],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|同じか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right | {{#invoke:lang|lang|ja|同じか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | {{#invoke:nihongo|nihongo_krt|be the same and|同じかって|onajikatte}}"
+   },
+   {
+    "grupo": "Special auxiliaries",
+    "dic": {
+     "en": "being",
+     "k": "に",
+     "r": "ni"
+    },
+    "formas": [
+     {
+      "en": "be and",
+      "k": "にて",
+      "r": "nite"
+     },
+     {
+      "en": "be and",
+      "k": "で",
+      "r": "de"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|being|に|ni}} | rowspan=2 style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|に}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|に}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|て}}</span>''' | {{#invoke:nihongo|nihongo_krt|be and|にて|nite}} | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|で}}</span>''' | style=border-left:none | | {{#invoke:nihongo|nihongo_krt|be and|で|de}}"
+   },
+   {
+    "grupo": "Special auxiliaries",
+    "dic": {
+     "en": "not",
+     "k": "〜ん",
+     "r": "‑n"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜ぬ",
+      "r": "‑nu"
+     },
+     {
+      "en": "",
+      "k": "〜ず",
+      "r": "‑zu"
+     },
+     {
+      "en": "not and",
+      "k": "〜んで",
+      "r": "‑n de"
+     },
+     {
+      "en": "",
+      "k": "〜ぬで",
+      "r": "‑nu de"
+     },
+     {
+      "en": "",
+      "k": "〜ずで",
+      "r": "‑zu de"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|not|〜ん|‑n}}<br>{{#invoke:nihongo|nihongo_krt||〜ぬ|‑nu}}<br>{{#invoke:nihongo|nihongo_krt||〜ず|‑zu}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん<br>ぬ}}</span>'''<br>{{#invoke:lang|lang|ja|ず}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ん<br>ぬ}}<br>'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ず}}</span>''"
+   },
+   {
+    "grupo": "Special auxiliaries",
+    "dic": {
+     "en": "not",
+     "k": "〜ません",
+     "r": "‑masen"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜ませぬ",
+      "r": "‑masenu"
+     },
+     {
+      "en": "",
+      "k": "〜ませず",
+      "r": "‑masezu"
+     },
+     {
+      "en": "not and",
+      "k": "〜ませんで",
+      "r": "‑masen de"
+     },
+     {
+      "en": "",
+      "k": "〜ませぬで",
+      "r": "‑masenu de"
+     },
+     {
+      "en": "",
+      "k": "〜ませずで",
+      "r": "‑masezu de"
+     },
+     {
+      "en": "",
+      "k": "〜ませんでして",
+      "r": "‑masen deshite"
+     },
+     {
+      "en": "",
+      "k": "〜ませぬでして",
+      "r": "‑masenu deshite"
+     },
+     {
+      "en": "",
+      "k": "〜ませずでして",
+      "r": "‑masezu deshite"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|not|〜ません|‑masen}}<br>{{#invoke:nihongo|nihongo_krt||〜ませぬ|‑masenu}}<br>{{#invoke:nihongo|nihongo_krt||〜ませず|‑masezu}} | style=text-align:right | {{#invoke:lang|lang|ja|ませ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>'''<br>{{#invoke:lang|lang|ja|ませ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぬ}}</span>'''<br>{{#invoke:lang|lang|ja|ませず}} | styl"
+   }
+  ],
+  "ex": [
+   {
+    "en": "They've grown poor in flavor and become expensive.",
+    "jp": "まずくなって高くなりました",
+    "ro": "Mazuku natte takaku narimashita",
+    "bjp": [
+     "なって"
+    ],
+    "bro": [
+     "natte"
+    ],
+    "func": "simple conjoining (\"do A, and also do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||まずく'''なって'''高くなりました|Mazuku '''natte''' takaku narimashita}}"
+   },
+   {
+    "en": "Alaska's winters are long and dark.",
+    "jp": "アラスカの冬は長くて暗い",
+    "ro": "Arasuka no fuyu wa nagakute kurai",
+    "bjp": [
+     "長くて"
+    ],
+    "bro": [
+     "nagakute"
+    ],
+    "func": "simple conjoining (\"do A, and also do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||アラスカの冬は'''長くて'''暗い|Arasuka no fuyu wa '''nagakute''' kurai}}"
+   },
+   {
+    "en": "Harashima, the protagonist, is a meek and ordinary salaryman employed by a certain travel agency.",
+    "jp": "主人公の原島は、ある旅行社に勤める素直で平凡なサラリーマンである",
+    "ro": "Shujinkō no Harashima wa, aru ryokōsha ni tsutomeru sunao de heibon na sararīman de aru",
+    "bjp": [
+     "で"
+    ],
+    "bro": [
+     "de"
+    ],
+    "func": "simple conjoining (\"do A, and also do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||主人公の原島は、ある旅行社に勤める素直'''で'''平凡なサラリーマンである|Shujinkō no Harashima wa, aru ryokōsha ni tsutomeru sunao '''de''' heibon na sararīman de aru}}"
+   },
+   {
+    "en": "Go to the left on that street, and when you get to the end of it, turn right and go straight ahead.",
+    "jp": "その道を左へ行って、突き当たって、右へ折れて、まっすぐお出でなさい",
+    "ro": "Sono michi o hidari e itte, tsukiatatte, migi e orete, massugu oide nasai",
+    "bjp": [
+     "行って",
+     "突き当たって",
+     "折れて"
+    ],
+    "bro": [
+     "itte",
+     "tsukiatatte",
+     "orete"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||その道を左へ'''行って'''、'''突き当たって'''、右へ'''折れて'''、まっすぐお出でなさい|Sono michi o hidari e '''itte''', '''tsukiatatte''', migi e '''orete''', massugu oide nasai}}"
+   },
+   {
+    "en": "Two years after we started the work she finally comprehended the meaning of what we were doing.",
+    "jp": "仕事を始めて二年、彼女はようやく仕事の意味を体得した",
+    "ro": "Shigoto o hajimete ninen, kanojo wa yōyaku shigoto no imi o taitoku shita",
+    "bjp": [
+     "始めて"
+    ],
+    "bro": [
+     "hajimete"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||仕事を'''始めて'''二年、彼女はようやく仕事の意味を体得した|Shigoto o '''hajimete''' ninen, kanojo wa yōyaku shigoto no imi o taitoku shita}}"
+   },
+   {
+    "en": "I borrowed the book and read it.",
+    "jp": "本を借りて読んだ",
+    "ro": "Hon o karite yonda",
+    "bjp": [
+     "借りて"
+    ],
+    "bro": [
+     "karite"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||本を'''借りて'''読んだ|Hon o '''karite''' yonda}}"
+   },
+   {
+    "en": "Man lives and then dies.",
+    "jp": "人間は生まれて死ぬものである",
+    "ro": "Ningen wa umarete shinu mono de aru",
+    "bjp": [
+     "生まれて"
+    ],
+    "bro": [
+     "umarete"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||人間は'''生まれて'''死ぬものである|Ningen wa '''umarete''' shinu mono de aru}}"
+   },
+   {
+    "en": "The principle of stocks is that you make money if you buy cheap and sell dear.",
+    "jp": "株の原則は、安く買って高く売ればもうかる",
+    "ro": "Kabu no gensoku wa, yasuku katte takaku ureba mōkaru",
+    "bjp": [
+     "買って"
+    ],
+    "bro": [
+     "katte"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||株の原則は、安く'''買って'''高く売ればもうかる|Kabu no gensoku wa, yasuku '''katte''' takaku ureba mōkaru}}"
+   },
+   {
+    "en": "She put on her glasses and had a better look.",
+    "jp": "眼鏡をかけて眺めなおした",
+    "ro": "Megane o kakete nagamenaoshita",
+    "bjp": [
+     "かけて"
+    ],
+    "bro": [
+     "kakete"
+    ],
+    "func": "temporal sequence (\"do A, and then do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||眼鏡を'''かけて'''眺めなおした|Megane o '''kakete''' nagamenaoshita}}"
+   },
+   {
+    "en": "It rained, so we couldn't go.",
+    "jp": "雨が降って行けなかった",
+    "ro": "Ame ga futte ikenakatta",
+    "bjp": [
+     "降って"
+    ],
+    "bro": [
+     "futte"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||雨が'''降って'''行けなかった|Ame ga '''futte''' ikenakatta}}"
+   },
+   {
+    "en": "From New Year's Eve to New Year's Day, there are so many drunks it is a problem",
+    "jp": "暮れから正月にかけて酔っ払いが多くて困ります",
+    "ro": "Kure kara shōgatsu ni kakete yopparai ga ōkute komarimasu",
+    "bjp": [
+     "多くて"
+    ],
+    "bro": [
+     "ōkute"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||暮れから正月にかけて酔っ払いが'''多くて'''困ります|Kure kara shōgatsu ni kakete yopparai ga '''ōkute''' komarimasu}}"
+   },
+   {
+    "en": "You'll be surprised at how much time it takes.",
+    "jp": "あんまり時間がかかってびっくりするでしょう",
+    "ro": "Anmari jikan ga kakatte bikkuri suru deshō",
+    "bjp": [
+     "かかって"
+    ],
+    "bro": [
+     "kakatte"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||あんまり時間が'''かかって'''びっくりするでしょう|Anmari jikan ga '''kakatte''' bikkuri suru deshō}}"
+   },
+   {
+    "en": "Excuse me for keeping you waiting.",
+    "jp": "お待たせしてどうもすみませんでした",
+    "ro": "Omatase shite dō mo sumimasen deshita",
+    "bjp": [
+     "して"
+    ],
+    "bro": [
+     "shite"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||お待たせ'''して'''どうもすみませんでした|Omatase '''shite''' dō mo sumimasen deshita}}"
+   },
+   {
+    "en": "From the appearance of the tracks, it must be a dog.",
+    "jp": "足跡から見て、これは、犬だろう",
+    "ro": "Ashiato kara mite, kore wa, inu darō",
+    "bjp": [
+     "見て"
+    ],
+    "bro": [
+     "mite"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||足跡から'''見て'''、これは、犬だろう|Ashiato kara '''mite''', kore wa, inu darō}}"
+   },
+   {
+    "en": "Mr Ogura was such a caring teacher that gave me a lot of generous help in finding a job.",
+    "jp": "小倉先生は大変面倒見のいい先生で、就職の世話など親身になってしてくれた",
+    "ro": "Ogura Sensei wa taihen mendōmi no ii sensei de, shūshoku no sewa nado shinmi ni natte shite kureta",
+    "bjp": [
+     "で"
+    ],
+    "bro": [
+     "de"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||小倉先生は大変面倒見のいい先生'''で'''、就職の世話など親身になってしてくれた|Ogura Sensei wa taihen mendōmi no ii sensei '''de''', shūshoku no sewa nado shinmi ni natte shite kureta}}"
+   },
+   {
+    "en": "He was quite a nice dashing young man.",
+    "jp": "なかなかいなせでいい若者でしたよ",
+    "ro": "Nakanaka inase de ii wakamono deshita yo",
+    "bjp": [
+     "でいい"
+    ],
+    "bro": [
+     "de ii"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||なかなかいなせ'''でいい'''若者でしたよ|Nakanaka inase '''de ii''' wakamono deshita yo}}"
+   },
+   {
+    "en": "I'm so scared of snakes.",
+    "jp": "蛇なんかが怖くてたまらない",
+    "ro": "Hebi nan ka ga kowakute tamaranai",
+    "bjp": [
+     "怖くてたまらない"
+    ],
+    "bro": [
+     "kowakute tamaranai"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||蛇なんかが'''怖くてたまらない'''|Hebi nan ka ga '''kowakute tamaranai'''}}"
+   },
+   {
+    "en": "It's awfully difficult.",
+    "jp": "難しくて大変だ",
+    "ro": "Muzukashikute taihen da",
+    "bjp": [
+     "難しくて大変だ"
+    ],
+    "bro": [
+     "Muzukashikute taihen da"
+    ],
+    "func": "consequence (\"do A, and so do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''難しくて大変だ'''|'''Muzukashikute taihen da'''}}"
+   },
+   {
+    "en": "He left school and I stayed there.",
+    "jp": "彼は学校を去って私は学校にとどまった",
+    "ro": "Kare wa gakkō o satte watashi wa gakkō ni todomatta",
+    "bjp": [
+     "去って"
+    ],
+    "bro": [
+     "satte"
+    ],
+    "func": "contrast (\"do A, and/but do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||彼は学校を'''去って'''私は学校にとどまった|Kare wa gakkō o '''satte''' watashi wa gakkō ni todomatta}}"
+   },
+   {
+    "en": "He came by car, not by train.",
+    "jp": "電車で来ないで車でやってきた",
+    "ro": "Densha de konai de kuruma de yatte kita",
+    "bjp": [
+     "来ないで"
+    ],
+    "bro": [
+     "konai de"
+    ],
+    "func": "contrast (\"do A, and/but do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||電車で'''来ないで'''車でやってきた|Densha de '''konai de''' kuruma de yatte kita}}"
+   },
+   {
+    "en": "I was insubordinate to the boss but was not scolded.",
+    "jp": "上役に楯突いて叱られなかった",
+    "ro": "Uwayaku ni tatetsuite shikarenakatta",
+    "bjp": [
+     "楯突いて"
+    ],
+    "bro": [
+     "tatetsuite"
+    ],
+    "func": "concession (\"do A, and yet do B\"), with an elliptically omitted mo (see #Gerund focus)",
+    "trecho": "{{#invoke:Nihongo|nihongo||上役に'''楯突いて'''叱られなかった|Uwayaku ni '''tatetsuite''' shikarenakatta}}"
+   },
+   {
+    "en": "It's even odds at best.",
+    "jp": "旨く行って、五分五分でしょう",
+    "ro": "Umaku itte, gobu-gobu deshō",
+    "bjp": [
+     "行って"
+    ],
+    "bro": [
+     "itte"
+    ],
+    "func": "concession (\"do A, and yet do B\"), with an elliptically omitted mo (see #Gerund focus)",
+    "trecho": "{{#invoke:Nihongo|nihongo||旨く'''行って'''、五分五分でしょう|Umaku '''itte''', gobu-gobu deshō}}"
+   },
+   {
+    "en": "This room is really hot—always over 30 degrees.",
+    "jp": "この部屋は実に暑くていつも三十度以上ある",
+    "ro": "Kono heya wa jitsu ni atsukute itsu mo sanjūdo ijō aru",
+    "bjp": [
+     "暑くて"
+    ],
+    "bro": [
+     "atsukute"
+    ],
+    "func": "proof (\"do A, because B is the case\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||この部屋は実に'''暑くて'''いつも三十度以上ある|Kono heya wa jitsu ni '''atsukute''' itsu mo sanjūdo ijō aru}}"
+   },
+   {
+    "en": "Lacking love man cannot live.",
+    "jp": "愛を欠いて人間は生きることができない",
+    "ro": "Ai o kaite ningen wa ikiru koto ga dekinai",
+    "bjp": [
+     "欠いて"
+    ],
+    "bro": [
+     "kaite"
+    ],
+    "func": "condition (\"if you do A, you do B\"), with an elliptically omitted wa (see #Gerund focus)",
+    "trecho": "{{#invoke:Nihongo|nihongo||愛を'''欠いて'''人間は生きることができない|Ai o '''kaite''' ningen wa ikiru koto ga dekinai}}"
+   },
+   {
+    "en": "If you walk, it takes about 30 minutes.",
+    "jp": "歩いて三十分ぐらいかかる",
+    "ro": "Aruite sanjippun gurai kakaru",
+    "bjp": [
+     "歩いて"
+    ],
+    "bro": [
+     "Aruite"
+    ],
+    "func": "condition (\"if you do A, you do B\"), with an elliptically omitted wa (see #Gerund focus)",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''歩いて'''三十分ぐらいかかる|'''Aruite''' sanjippun gurai kakaru}}"
+   },
+   {
+    "en": "What's wrong with enjoying sex?",
+    "jp": "セックスを楽しんで何が悪い",
+    "ro": "Sekkusu o tanoshinde nani ga warui",
+    "bjp": [
+     "楽しんで"
+    ],
+    "bro": [
+     "tanoshinde"
+    ],
+    "func": "condition (\"if you do A, you do B\"), with an elliptically omitted wa (see #Gerund focus)",
+    "trecho": "{{#invoke:Nihongo|nihongo||セックスを'''楽しんで'''何が悪い|Sekkusu o '''tanoshinde''' nani ga warui}}"
+   },
+   {
+    "en": "The two slept hand in hand.",
+    "jp": "二人は手を取り合って寝た",
+    "ro": "Futari wa te o toriatte neta",
+    "bjp": [
+     "取り合って"
+    ],
+    "bro": [
+     "toriatte"
+    ],
+    "func": "manner (\"do A, and in the process, do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||二人は手を'''取り合って'''寝た|Futari wa te o '''toriatte''' neta}}"
+   },
+   {
+    "en": "Fukuko approaches, stepping on the lawn.",
+    "jp": "その芝生を踏んで福子がやってくる",
+    "ro": "Sono shibafu o funde Fukuko ga yatte kuru",
+    "bjp": [
+     "踏んで"
+    ],
+    "bro": [
+     "funde"
+    ],
+    "func": "manner (\"do A, and in the process, do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||その芝生を'''踏んで'''福子がやってくる|Sono shibafu o '''funde''' Fukuko ga yatte kuru}}"
+   },
+   {
+    "en": "Let's collect weather data and make a weather map.",
+    "jp": "気象情報を集めて天気図を作ろう",
+    "ro": "Kishō jōhō o atsumete tenkizu o tsukurō",
+    "bjp": [
+     "集めて"
+    ],
+    "bro": [
+     "atsumete"
+    ],
+    "func": "instrument (\"do A, and by that, do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||気象情報を'''集めて'''天気図を作ろう|Kishō jōhō o '''atsumete''' tenkizu o tsukurō}}"
+   },
+   {
+    "en": "The hag cast a spell and turned the flower into stone.",
+    "jp": "妖婆は不思議な呪文を唱えて花を石にした",
+    "ro": "Yōba wa fushigi na jumon o tonaete hana o ishi ni shita",
+    "bjp": [
+     "唱えて"
+    ],
+    "bro": [
+     "tonaete"
+    ],
+    "func": "instrument (\"do A, and by that, do B\")",
+    "trecho": "{{#invoke:Nihongo|nihongo||妖婆は不思議な呪文を'''唱えて'''花を石にした|Yōba wa fushigi na jumon o '''tonaete''' hana o ishi ni shita}}"
+   },
+   {
+    "en": "When repeatedly asked 'Is it that you were carrying guns as a soldier?' they would answer 'Yes, it was as a soldier that I was.'",
+    "jp": "兵隊として、銃を持ってですかと重ねて訊ねると、そうです、兵隊としてです、と答えた",
+    "ro": "Heitai to shite, jū o motte desu ka to kasanete tazuneru to, sō desu, heitai to shite desu, to kotaeta",
+    "bjp": [
+     "持ってです",
+     "してです"
+    ],
+    "bro": [
+     "motte desu",
+     "shite desu"
+    ],
+    "func": "elliptical nominalization",
+    "trecho": "{{#invoke:Nihongo|nihongo||兵隊として、銃を'''持ってです'''かと重ねて訊ねると、そうです、兵隊と'''してです'''、と答えた|Heitai to shite, jū o '''motte desu''' ka to kasanete tazuneru to, sō desu, heitai to '''shite desu''', to kotaeta}}"
+   },
+   {
+    "en": "Was your becoming a sumo wrestler the result of people urging you?",
+    "jp": "相撲になったのは、人に勧められてですか",
+    "ro": "Sumō ni natta no wa, hito ni susumerarete desu ka",
+    "bjp": [
+     "勧められてです"
+    ],
+    "bro": [
+     "susumerarete desu"
+    ],
+    "func": "elliptical nominalization",
+    "trecho": "{{#invoke:Nihongo|nihongo||相撲になったのは、人に'''勧められてです'''か|Sumō ni natta no wa, hito ni '''susumerarete desu''' ka}}"
+   },
+   {
+    "en": "Wait a minute!",
+    "jp": "ちょっと待って(ください)",
+    "ro": "Chotto matte (kudasai)",
+    "bjp": [
+     "待って(ください)"
+    ],
+    "bro": [
+     "matte (kudasai)"
+    ],
+    "func": "sentence-ending ellipsis",
+    "trecho": "{{#invoke:Nihongo|nihongo||ちょっと'''待って(ください)'''|Chotto '''matte (kudasai)'''}}"
+   },
+   {
+    "en": "Sorry, I'm late.",
+    "jp": "どうも遅くなって(すみません)",
+    "ro": "Dō mo osoku natte (sumimasen)",
+    "bjp": [
+     "なって(すみません)"
+    ],
+    "bro": [
+     "natte (sumimasen)"
+    ],
+    "func": "sentence-ending ellipsis",
+    "trecho": "{{#invoke:Nihongo|nihongo||どうも遅く'''なって(すみません)'''|Dō mo osoku '''natte (sumimasen)'''}}"
+   },
+   {
+    "en": "Pleased to meat you.",
+    "jp": "初じめ(まし)て(お目に掛かります)",
+    "ro": "Hajime(mashi)te (ome ni kakarimasu)",
+    "bjp": [
+     "初じめ(まし)て(お目に掛かります)"
+    ],
+    "bro": [
+     "Hajime(mashi)te (ome ni kakarimasu)"
+    ],
+    "func": "sentence-ending ellipsis",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''初じめ(まし)て(お目に掛かります)'''|'''Hajime(mashi)te (ome ni kakarimasu)'''}}"
+   },
+   {
+    "en": "Have you ever been to Karuizawa?",
+    "jp": "軽井沢にいらしたことがあって？",
+    "ro": "Karuizawa ni irashita koto ga atte?",
+    "bjp": [
+     "あって？"
+    ],
+    "bro": [
+     "atte?"
+    ],
+    "func": "(possibly feminine) sentence-ending interrogative substitute for conclusive",
+    "trecho": "{{#invoke:Nihongo|nihongo||軽井沢にいらしたことが'''あって？'''|Karuizawa ni irashita koto ga '''atte?'''}}"
+   },
+   {
+    "en": "Got money? / Sure.",
+    "jp": "金があって？ / あってよ",
+    "ro": "Kane ga atte? / Atte yo",
+    "bjp": [
+     "あって？<br>あってよ"
+    ],
+    "bro": [
+     "atte?<br>Atte yo"
+    ],
+    "func": "(possibly feminine) sentence-ending interrogative substitute for conclusive",
+    "trecho": "{{#invoke:Nihongo|nihongo||金が'''あって？<br>あってよ'''|Kane ga '''atte?<br>Atte yo'''}}"
+   },
+   {
+    "en": "Is it interesting?",
+    "jp": "面白かって？",
+    "ro": "Omoshirokatte?",
+    "bjp": [
+     "面白かって？"
+    ],
+    "bro": [
+     "Omoshirokatte?"
+    ],
+    "func": "(possibly feminine) sentence-ending interrogative substitute for conclusive",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''面白かって？'''|'''Omoshirokatte?'''}}"
+   },
+   {
+    "en": "That's the way it is.",
+    "jp": "そうなんで",
+    "ro": "Sō na n de",
+    "bjp": [
+     "で"
+    ],
+    "bro": [
+     "de"
+    ],
+    "func": "sentence-ending copular de",
+    "trecho": "{{#invoke:Nihongo|nihongo||そうなん'''で'''|Sō na n '''de'''}}"
+   },
+   {
+    "en": "Oh, it's a joke, see.",
+    "jp": "いや、それは冗談でね",
+    "ro": "Iya, sore wa jōdan de ne",
+    "bjp": [
+     "でね"
+    ],
+    "bro": [
+     "de ne"
+    ],
+    "func": "sentence-ending copular de",
+    "trecho": "{{#invoke:Nihongo|nihongo||いや、それは冗談'''でね'''|Iya, sore wa jōdan '''de ne'''}}"
+   }
+  ],
+  "sub": [
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "The cat's holding a fish in her mouth.",
+    "jp": "猫が魚をくわえている",
+    "ro": "Neko ga sakana o kuwaete iru",
+    "bjp": [
+     "ている"
+    ],
+    "bro": [
+     "te iru"
+    ],
+    "func": "being doing something right now or at some point in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||猫が魚をくわえ'''ている'''|Neko ga sakana o kuwae'''te iru'''}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "What's that guy doin' over there?",
+    "jp": "あいつ、あんなところで何やってんだ？",
+    "ro": "Aitsu, anna tokoro de nani yatte 'n da?",
+    "bjp": [
+     "てんだ"
+    ],
+    "bro": [
+     "te 'n da"
+    ],
+    "func": "being doing something right now or at some point in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||あいつ、あんなところで何やっ'''てんだ'''？|Aitsu, anna tokoro de nani yat'''te 'n da'''?}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "Whatcha doin'?",
+    "jp": "何やってんの？",
+    "ro": "Nani yatte 'n no?",
+    "bjp": [
+     "てんの"
+    ],
+    "bro": [
+     "te 'n no"
+    ],
+    "func": "being doing something right now or at some point in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||何やっ'''てんの'''？|Nani yat'''te 'n no'''?}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "Stay in bed!",
+    "jp": "寝ていなさい",
+    "ro": "Nete inasai",
+    "bjp": [
+     "てい"
+    ],
+    "bro": [
+     "te i"
+    ],
+    "func": "being doing something right now or at some point in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||寝'''てい'''なさい|Ne'''te i'''nasai}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "He loves his wife deeply.",
+    "jp": "彼は妻を深く愛している",
+    "ro": "Kare wa tsuma o fukaku aishite iru",
+    "bjp": [
+     "ている"
+    ],
+    "bro": [
+     "te iru"
+    ],
+    "func": "doing, being doing or having been doing something regularly, during a period around the present or in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||彼は妻を深く愛し'''ている'''|Kare wa tsuma o fukaku aishi'''te iru'''}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "I've been kicking back lately.",
+    "jp": "最近は毎日暇にしている",
+    "ro": "Saikin wa mainichi hima ni shite iru",
+    "bjp": [
+     "ている"
+    ],
+    "bro": [
+     "te iru"
+    ],
+    "func": "doing, being doing or having been doing something regularly, during a period around the present or in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||最近は毎日暇にし'''ている'''|Saikin wa mainichi hima ni shi'''te iru'''}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "Are you still a reporter?",
+    "jp": "まだ記者をやってるの？",
+    "ro": "Mada kisha o yatte 'ru no?",
+    "bjp": [
+     "てるの"
+    ],
+    "bro": [
+     "te 'ru no"
+    ],
+    "func": "doing, being doing or having been doing something regularly, during a period around the present or in the future",
+    "trecho": "{{#invoke:nihongo|nihongo||まだ記者をやっ'''てるの'''？|Mada kisha o yat'''te 'ru no'''?}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "You're already dead!",
+    "jp": "おまえは もう死んでいる！",
+    "ro": "Omae wa mō shinde iru!",
+    "bjp": [
+     "んでいる"
+    ],
+    "bro": [
+     "de iru"
+    ],
+    "func": "having done something with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||おまえは もう死'''んでいる'''！|Omae wa mō shin'''de iru'''!}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "\"First, they may or may not know about it. At present, that point is immaterial. Second, whether or not they know about it, it is almost a certainty that they cannot crack it. [...]\"",
+    "jp": "「まず彼らが力場帯のことを知っているかどうかの点だが。現在では、そのことは重要じゃない。第二は、彼らは、力場帯を知っている知っていないにかかわらず、これを破ることはできないことは確かだ。[...]」",
+    "ro": "\"Mazu karera ga zōn ovu fōsu no koto o shitte iru ka dō ka no ten da ga. Genzai de wa, sono koto wa jūyō ja nai. Daini wa, karera wa, zōn ovu fōsu o shitte iru shitte inai ni kakawarazu, kore o yaburu koto wa dekinai koto wa tashika da. [...]\"",
+    "bjp": [
+     "知っている",
+     "知っている知っていない"
+    ],
+    "bro": [
+     "shitte iru",
+     "shitte iru shitte inai"
+    ],
+    "func": "having done something with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||「まず彼らが力場帯のことを'''知っている'''かどうかの点だが。現在では、そのことは重要じゃない。第二は、彼らは、力場帯を'''知っている知っていない'''にかかわらず、これを破ることはできないことは確かだ。[...]」|\"Mazu karera ga zōn ovu fōsu no koto o '''shitte iru''' ka dō ka no ten da ga. Genzai de wa, sono koto wa jūyō ja nai. Daini wa, karera wa, zōn ovu fōsu o '''shi"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "Your fly is open.",
+    "jp": "ファスナーが開いてますよ",
+    "ro": "Fasunā ga aite 'masu yo",
+    "bjp": [
+     "てます"
+    ],
+    "bro": [
+     "te 'masu"
+    ],
+    "func": "having done something with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||ファスナーが開い'''てます'''よ|Fasunā ga ai'''te 'masu''' yo}}"
+   },
+   {
+    "orig": {
+     "k": "いる・居る",
+     "r": "iru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ている・でいる",
+     "r": "-te iru / -de iru"
+    },
+    "en": "The window is shut.",
+    "jp": "窓が閉まっている",
+    "ro": "Mado ga shimatte iru",
+    "bjp": [
+     "ている"
+    ],
+    "bro": [
+     "te iru"
+    ],
+    "func": "having done something with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||窓が閉まっ'''ている'''|Mado ga shimat'''te iru'''}}"
+   },
+   {
+    "orig": {
+     "k": "いない・居ない",
+     "r": "inai",
+     "en": null
+    },
+    "sub": {
+     "k": "ていない・でいない",
+     "r": "-te inai / -de inai"
+    },
+    "en": "I'm not married yet.",
+    "jp": "結婚していない",
+    "ro": "Kekkon shite inai",
+    "bjp": [
+     "ていない"
+    ],
+    "bro": [
+     "te inai"
+    ],
+    "func": "negative of te iru; also negative of te aru and same as te nai below",
+    "trecho": "{{#invoke:nihongo|nihongo||結婚し'''ていない'''|Kekkon shi'''te inai'''}}"
+   },
+   {
+    "orig": {
+     "k": "いない・居ない",
+     "r": "inai",
+     "en": null
+    },
+    "sub": {
+     "k": "ていない・でいない",
+     "r": "-te inai / -de inai"
+    },
+    "en": "I never asked for a vacation, did I?",
+    "jp": "リフレッシュしたいなんて頼んでないよね？",
+    "ro": "Rifuresshu shitai nante tanonde 'nai yo ne?",
+    "bjp": [
+     "でない"
+    ],
+    "bro": [
+     "de 'nai"
+    ],
+    "func": "negative of te iru; also negative of te aru and same as te nai below",
+    "trecho": "{{#invoke:nihongo|nihongo||リフレッシュしたいなんて頼ん'''でない'''よね？|Rifuresshu shitai nante tanon'''de 'nai''' yo ne?}}"
+   },
+   {
+    "orig": {
+     "k": "おる・居る",
+     "r": "oru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ておる・でおる",
+     "r": "-te oru / -de oru"
+    },
+    "en": "Today there is a special offer.",
+    "jp": "今日は特別お安くなっております",
+    "ro": "Kyō wa tokubetsu oyasuku natte orimasu",
+    "bjp": [
+     "ております"
+    ],
+    "bro": [
+     "te orimasu"
+    ],
+    "func": "same as iru; more deferential in Tokyo Japanese; neutrally alternative to iru in some other dialects",
+    "trecho": "{{#invoke:nihongo|nihongo||今日は特別お安くなっ'''ております'''|Kyō wa tokubetsu oyasuku nat'''te orimasu'''}}"
+   },
+   {
+    "orig": {
+     "k": "おる・居る",
+     "r": "oru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ておる・でおる",
+     "r": "-te oru / -de oru"
+    },
+    "en": "Pliny of ancient times once said.<br>\"Even a bad book is not without merit\"",
+    "jp": "いにしえのプリニウス先生も宣うております。<br>「悪書といえど，とりえが皆無ということはない」",
+    "ro": "Inishie no Puriniusu Sensei mo notamōte orimasu.<br>\"Akusho to iedo, torie ga kaimu to yū koto wa nai\"",
+    "bjp": [
+     "ております"
+    ],
+    "bro": [
+     "te orimasu"
+    ],
+    "func": "same as iru; more deferential in Tokyo Japanese; neutrally alternative to iru in some other dialects",
+    "trecho": "{{#invoke:nihongo|nihongo||いにしえのプリニウス先生も宣う'''ております'''。<br>「悪書といえど，とりえが皆無ということはない」|Inishie no Puriniusu Sensei mo notamō'''te orimasu'''.<br>\"Akusho to iedo, torie ga kaimu to yū koto wa nai\"}}"
+   },
+   {
+    "orig": {
+     "k": "おる・居る",
+     "r": "oru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ておる・でおる",
+     "r": "-te oru / -de oru"
+    },
+    "en": "\"You are rather afraid of me. Do you know what I be?\"<br>[...] \"Yes.\"",
+    "jp": "「おれがちっと恐いんだな。おれの商売が何か知っとるかい？」<br>[...]「知っとるよ」",
+    "ro": "\"Ore ga chitto kowai n da na. Ore no shōbai ga shittoru ka i?\"<br>[...] \"Shittoru yo\"",
+    "bjp": [
+     "とる",
+     "とる"
+    ],
+    "bro": [
+     "toru",
+     "toru"
+    ],
+    "func": "same as iru; more deferential in Tokyo Japanese; neutrally alternative to iru in some other dialects",
+    "trecho": "{{#invoke:nihongo|nihongo||「おれがちっと恐いんだな。おれの商売が何か知っ'''とる'''かい？」<br>[...]「知っ'''とる'''よ」|\"Ore ga chitto kowai n da na. Ore no shōbai ga shit'''toru''' ka i?\"<br>[...] \"Shit'''toru''' yo\"}}"
+   },
+   {
+    "orig": {
+     "k": "おる・居る",
+     "r": "oru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "ておる・でおる",
+     "r": "-te oru / -de oru"
+    },
+    "en": "\"My family keeps nagging me to take it, so I make sure to take it.\"",
+    "jp": "「家族が飲めってうるさいからちゃんと飲んどる」",
+    "ro": "\"Kazoku ga nome tte urusai kara chanto nondoru\"",
+    "bjp": [
+     "どる"
+    ],
+    "bro": [
+     "doru"
+    ],
+    "func": "same as iru; more deferential in Tokyo Japanese; neutrally alternative to iru in some other dialects",
+    "trecho": "{{#invoke:nihongo|nihongo||「家族が飲めってうるさいからちゃんと飲ん'''どる'''」|\"Kazoku ga nome tte urusai kara chanto non'''doru'''\"}}"
+   },
+   {
+    "orig": {
+     "k": "ある・有る・在る",
+     "r": "aru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "てある・である",
+     "r": "-te aru / -de aru"
+    },
+    "en": "The car is parked on the street.",
+    "jp": "道に車が停めてある",
+    "ro": "Michi ni kuruma ga tomete aru",
+    "bjp": [
+     "てある"
+    ],
+    "bro": [
+     "te aru"
+    ],
+    "func": "something having been done with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||道に車が停め'''てある'''|Michi ni kuruma ga tome'''te aru'''}}"
+   },
+   {
+    "orig": {
+     "k": "ある・有る・在る",
+     "r": "aru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "てある・である",
+     "r": "-te aru / -de aru"
+    },
+    "en": "The window is shut.",
+    "jp": "窓が閉めてある",
+    "ro": "Mado ga shimete aru",
+    "bjp": [
+     "てある"
+    ],
+    "bro": [
+     "te aru"
+    ],
+    "func": "something having been done with a persistent result",
+    "trecho": "{{#invoke:nihongo|nihongo||窓が閉め'''てある'''|Mado ga shime'''te aru'''}}"
+   },
+   {
+    "orig": {
+     "k": "ない・無い",
+     "r": "nai",
+     "en": "not exist; not be"
+    },
+    "sub": {
+     "k": "てない・でない",
+     "r": "-te nai / -de nai"
+    },
+    "en": "The coat hasn't been paid for.",
+    "jp": "このコート代はまだ払ってない",
+    "ro": "Kono kōto-dai wa mada haratte nai",
+    "bjp": [
+     "てない"
+    ],
+    "bro": [
+     "te nai"
+    ],
+    "func": "negative of te aru; also replaceable by te inai above",
+    "trecho": "{{#invoke:nihongo|nihongo||このコート代はまだ払っ'''てない'''|Kono kōto-dai wa mada harat'''te nai'''}}"
+   },
+   {
+    "orig": {
+     "k": "ござる・御座る",
+     "r": "gozaru",
+     "en": "exist; be"
+    },
+    "sub": {
+     "k": "てござる・でござる",
+     "r": "-te gozaru / -de gozaru"
+    },
+    "en": "We have an assortment of wine and beer.",
+    "jp": "ワインもビールも各種取りそろえてございます",
+    "ro": "Wain mo bīru mo kakushu torisoroete gozaimasu",
+    "bjp": [
+     "てございます"
+    ],
+    "bro": [
+     "te gozaimasu"
+    ],
+    "func": "same as aru; much more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||ワインもビールも各種取りそろえ'''てございます'''|Wain mo bīru mo kakushu torisoroe'''te gozaimasu'''}}"
+   },
+   {
+    "orig": {
+     "k": "置く",
+     "r": "oku",
+     "en": "put"
+    },
+    "sub": {
+     "k": "ておく・でおく",
+     "r": "-te oku / -de oku"
+    },
+    "en": "Just leave them there for now.",
+    "jp": "まだ置いておいてください",
+    "ro": "Mada oite oite kudasai",
+    "bjp": [
+     "ておい"
+    ],
+    "bro": [
+     "te oi"
+    ],
+    "func": "getting something done and leaving it as is",
+    "trecho": "{{#invoke:nihongo|nihongo||まだ置い'''ておい'''てください|Mada oi'''te oi'''te kudasai}}"
+   },
+   {
+    "orig": {
+     "k": "置く",
+     "r": "oku",
+     "en": "put"
+    },
+    "sub": {
+     "k": "ておく・でおく",
+     "r": "-te oku / -de oku"
+    },
+    "en": "Let's just hear him out anyway.",
+    "jp": "彼の言い分を一応聞いておこう",
+    "ro": "Kare no iibun o ichiō kiite okō",
+    "bjp": [
+     "ておこう"
+    ],
+    "bro": [
+     "te okō"
+    ],
+    "func": "getting something done anyway",
+    "trecho": "{{#invoke:nihongo|nihongo||彼の言い分を一応聞い'''ておこう'''|Kare no iibun o ichiō kii'''te okō'''}}"
+   },
+   {
+    "orig": {
+     "k": "置く",
+     "r": "oku",
+     "en": "put"
+    },
+    "sub": {
+     "k": "ておく・でおく",
+     "r": "-te oku / -de oku"
+    },
+    "en": "There's an exam tomorrow, we better get some reading done and get some tapes listened to.",
+    "jp": "明日試験だから、よく本を読んどいたり、テープを聞いといたりしといた方がいい",
+    "ro": "Ashita shiken da kara, yoku hon o yondoitari, tēpu o kiitoitari shitoita hō ga ii",
+    "bjp": [
+     "どいたり",
+     "といたり",
+     "といた"
+    ],
+    "bro": [
+     "doitari",
+     "toitari",
+     "toita"
+    ],
+    "func": "getting something done so there is some result at least",
+    "trecho": "{{#invoke:nihongo|nihongo||明日試験だから、よく本を読ん'''どいたり'''、テープを聞い'''といたり'''し'''といた'''方がいい|Ashita shiken da kara, yoku hon o yon'''doitari''', tēpu o kii'''toitari''' shi'''toita''' hō ga ii}}"
+   },
+   {
+    "orig": {
+     "k": "置く",
+     "r": "oku",
+     "en": "put"
+    },
+    "sub": {
+     "k": "ておく・でおく",
+     "r": "-te oku / -de oku"
+    },
+    "en": "\"I think it's best to store it in the church. Nobody will think of snatching it if we leave it there. We'll put it under the altar and not touch it until we need it.\"",
+    "jp": "「教会にしまっておくのが、いちばんいいと思うんだ。あそこに置いとけば、誰も掻っぱらおうなんて思いやしないからね。祭壇の下に置いといて、ほしくなるまで、手をつけないことにしよう」",
+    "ro": "\"Kyōkai ni shimatte oku no ga, ichiban ii to omou n da. Asoko ni oitokeba, dare mo kapparaō nan te omoi ya shinai kara ne. Saidan no shita ni oitoite, hoshiku naru made, te o tsukenai koto ni shiyō\"",
+    "bjp": [
+     "ておく",
+     "とけ",
+     "とい"
+    ],
+    "bro": [
+     "te oku",
+     "toke",
+     "toi"
+    ],
+    "func": "getting something done in advance so something else can happen",
+    "trecho": "{{#invoke:nihongo|nihongo||「教会にしまっ'''ておく'''のが、いちばんいいと思うんだ。あそこに置い'''とけ'''ば、誰も掻っぱらおうなんて思いやしないからね。祭壇の下に置い'''とい'''て、ほしくなるまで、手をつけないことにしよう」|\"Kyōkai ni shimat'''te oku''' no ga, ichiban ii to omou n da. Asoko ni oi'''toke'''ba, dare mo kapparaō nan te omoi ya shinai kara ne. Saidan no shita ni oi'''toi'''t"
+   },
+   {
+    "orig": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look; see"
+    },
+    "sub": {
+     "k": "てみる・でみる",
+     "r": "-te miru / -de miru"
+    },
+    "en": "Have a look at the newspaper.",
+    "jp": "新聞を見てみて",
+    "ro": "Shinbun o mite mite",
+    "bjp": [
+     "てみ"
+    ],
+    "bro": [
+     "te mi"
+    ],
+    "func": "doing something and seeing/finding out what happens; trying doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||新聞を見'''てみ'''て|Shinbun o mi'''te mi'''te}}"
+   },
+   {
+    "orig": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look; see"
+    },
+    "sub": {
+     "k": "てみる・でみる",
+     "r": "-te miru / -de miru"
+    },
+    "en": "Give it a shot, I bet you can do it.",
+    "jp": "やってみなさい、きっとできるよ",
+    "ro": "Yatte minasai, kitto dekiru yo",
+    "bjp": [
+     "てみ"
+    ],
+    "bro": [
+     "te mi"
+    ],
+    "func": "doing something and seeing/finding out what happens; trying doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||やっ'''てみ'''なさい、きっとできるよ|Yat'''te mi'''nasai, kitto dekiru yo}}"
+   },
+   {
+    "orig": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look; see"
+    },
+    "sub": {
+     "k": "てみる・でみる",
+     "r": "-te miru / -de miru"
+    },
+    "en": "Not knowning what's inside the box, we opened it to find out.",
+    "jp": "何が入っているか分からないので、箱を開けてみた",
+    "ro": "Nani ga haitte iru ka wakaranai no de, hako o akete mita",
+    "bjp": [
+     "てみた"
+    ],
+    "bro": [
+     "te mita"
+    ],
+    "func": "doing something and seeing/finding out what happens; trying doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||何が入っているか分からないので、箱を開け'''てみた'''|Nani ga haitte iru ka wakaranai no de, hako o ake'''te mita'''}}"
+   },
+   {
+    "orig": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look; see"
+    },
+    "sub": {
+     "k": "てみる・でみる",
+     "r": "-te miru / -de miru"
+    },
+    "en": "As someone with parents, I don't get to have that much freedom.",
+    "jp": "親があってみえれば、あんまり自由にはできない",
+    "ro": "Oya ga atte mireba, anmari jiyū ni wa dekinai",
+    "bjp": [
+     "てみえれ"
+    ],
+    "bro": [
+     "te mire"
+    ],
+    "func": "once something is seen, experienced or considered",
+    "trecho": "{{#invoke:nihongo|nihongo||親があっ'''てみえれ'''ば、あんまり自由にはできない|Oya ga at'''te mire'''ba, anmari jiyū ni wa dekinai}}"
+   },
+   {
+    "orig": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look; see"
+    },
+    "sub": {
+     "k": "てみる・でみる",
+     "r": "-te miru / -de miru"
+    },
+    "en": "Once I got to Tōkyō, I found it unbearably noisy.",
+    "jp": "東京へ着いてみたら、やかましくてたまらなかった",
+    "ro": "Tōkyō e tsuite mitara, yakamshikute tamaranakatta",
+    "bjp": [
+     "てみたら"
+    ],
+    "bro": [
+     "te mitara"
+    ],
+    "func": "once something is seen, experienced or considered",
+    "trecho": "{{#invoke:nihongo|nihongo||東京へ着い'''てみたら'''、やかましくてたまらなかった|Tōkyō e tsui'''te mitara''', yakamshikute tamaranakatta}}"
+   },
+   {
+    "orig": {
+     "k": "ご覧・御覧",
+     "r": "goran",
+     "en": "seeing"
+    },
+    "sub": {
+     "k": "てごらんなさる・でごらんなさる",
+     "r": "-te goran nasaru / -de goran nasaru"
+    },
+    "en": "Try thinking it through.",
+    "jp": "よく考えてごらん(なさい)",
+    "ro": "Yoku kangaete goran (nasai)",
+    "bjp": [
+     "てごらん(なさい)"
+    ],
+    "bro": [
+     "te goran (nasai)"
+    ],
+    "func": "same as miru; exalts the subject",
+    "trecho": "{{#invoke:nihongo|nihongo||よく考え'''てごらん(なさい)'''|Yoku kangae'''te goran (nasai)'''}}"
+   },
+   {
+    "orig": {
+     "k": "見せる",
+     "r": "miseru",
+     "en": "show"
+    },
+    "sub": {
+     "k": "てみせる・でみせる",
+     "r": "-te miseru / -de miseru"
+    },
+    "en": "In the latest match against Celta B, he showed off this brilliant free kick.",
+    "jp": "直近のセルタB戦では、こんな鮮やかなフリーキックを見せてみせた。",
+    "ro": "Chokkin no Seruta Bī-sen de wa, konna azayaka na furī kikku o misete miseta.",
+    "bjp": [
+     "てみせた"
+    ],
+    "bro": [
+     "te miseta"
+    ],
+    "func": "doing something while showing that to someone",
+    "trecho": "{{#invoke:nihongo|nihongo||直近のセルタB戦では、こんな鮮やかなフリーキックを見せ'''てみせた'''。|Chokkin no Seruta Bī-sen de wa, konna azayaka na furī kikku o mise'''te miseta'''.}}"
+   },
+   {
+    "orig": {
+     "k": "見せる",
+     "r": "miseru",
+     "en": "show"
+    },
+    "sub": {
+     "k": "てみせる・でみせる",
+     "r": "-te miseru / -de miseru"
+    },
+    "en": "Let me sing you a song.",
+    "jp": "ひとつ歌ってみせよう",
+    "ro": "Hitotsu utatte miseyō",
+    "bjp": [
+     "てみせよう"
+    ],
+    "bro": [
+     "te miseyō"
+    ],
+    "func": "doing something while showing that to someone",
+    "trecho": "{{#invoke:nihongo|nihongo||ひとつ歌っ'''てみせよう'''|Hitotsu utat'''te miseyō'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Here's a rocky tract that gets submerged at high tide.",
+    "jp": "ここは上げ潮になると隠れてしまう岩場です",
+    "ro": "Koko wa ageshio ni naru to kakurete shimau iwaba desu",
+    "bjp": [
+     "てしまう"
+    ],
+    "bro": [
+     "te shimau"
+    ],
+    "func": "doing something completely or thoroughly",
+    "trecho": "{{#invoke:nihongo|nihongo||ここは上げ潮になると隠れ'''てしまう'''岩場です|Koko wa ageshio ni naru to kakure'''te shimau''' iwaba desu}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "\"I've already put away my other clothes, so I'm just layering up now\"",
+    "jp": "「服をしまってしまったので、なんとか重ね着をして着てます」",
+    "ro": "\"Fuku o shimatte shimatta no de, nan to ka kasanegi o shite kitemasu\"",
+    "bjp": [
+     "てしまった"
+    ],
+    "bro": [
+     "te shimatta"
+    ],
+    "func": "doing something completely or thoroughly",
+    "trecho": "{{#invoke:nihongo|nihongo||「服をしまっ'''てしまった'''ので、なんとか重ね着をして着てます」|\"Fuku o shimat'''te shimatta''' no de, nan to ka kasanegi o shite kitemasu\"}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Did you drain all the hot water?",
+    "jp": "お湯抜いちゃったの",
+    "ro": "Oyu nuichatta no",
+    "bjp": [
+     "ちゃった"
+    ],
+    "bro": [
+     "chatta"
+    ],
+    "func": "doing something completely or thoroughly",
+    "trecho": "{{#invoke:nihongo|nihongo||お湯抜い'''ちゃった'''の|Oyu nui'''chatta''' no}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Have you read it all?",
+    "jp": "もう読んじゃった？",
+    "ro": "Mō yonjatta?",
+    "bjp": [
+     "じゃった"
+    ],
+    "bro": [
+     "jatta"
+    ],
+    "func": "doing something completely or thoroughly",
+    "trecho": "{{#invoke:nihongo|nihongo||もう読ん'''じゃった'''？|Mō yon'''jatta'''?}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "I finally got around to seeing that bastard.",
+    "jp": "とうとうあいつに会ってしまった",
+    "ro": "Tōtō aitsu ni atte shimatta",
+    "bjp": [
+     "てしまった"
+    ],
+    "bro": [
+     "te shimatta"
+    ],
+    "func": "getting around to doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||とうとうあいつに会っ'''てしまった'''|Tōtō aitsu ni at'''te shimatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Just die already!",
+    "jp": "死んじゃえ！",
+    "ro": "Shinjae!",
+    "bjp": [
+     "じゃえ"
+    ],
+    "bro": [
+     "jae"
+    ],
+    "func": "getting around to doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||死ん'''じゃえ'''！|Shin'''jae'''!}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "I ended up offending her with my poor choice of words.",
+    "jp": "言い方が悪くて彼女を怒らせてしまった",
+    "ro": "Iikata ga warukute kanojo o okorasete shimatta",
+    "bjp": [
+     "てしまった"
+    ],
+    "bro": [
+     "te shimatta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||言い方が悪くて彼女を怒らせ'''てしまった'''|Iikata ga warukute kanojo o okorase'''te shimatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Damn it, I left my wallet home!",
+    "jp": "しまった、紙入れを置いて来ちまった",
+    "ro": "Shimatta, kamiire oite kichimatta",
+    "bjp": [
+     "ちまった"
+    ],
+    "bro": [
+     "chimatta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||しまった、紙入れを置いて来'''ちまった'''|Shimatta, kamiire oite ki'''chimatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "\"She's dead.\"",
+    "jp": "「家内が死んじまったんだな」",
+    "ro": "\"Kanai ga shinjimatta n da na\"",
+    "bjp": [
+     "じまった"
+    ],
+    "bro": [
+     "jimatta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||「家内が死ん'''じまった'''んだな」|\"Kanai ga shin'''jimatta''' n da na\"}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Oops, I did it again.",
+    "jp": "あれ、またやっちゃった",
+    "ro": "Are, mata yatchatta",
+    "bjp": [
+     "ちゃった"
+    ],
+    "bro": [
+     "chatta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||あれ、またやっ'''ちゃった'''|Are, mata yat'''chatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Whoops, I just spit on you.",
+    "jp": "あ、唾が飛んじゃった",
+    "ro": "A, tsuba ga tonjatta",
+    "bjp": [
+     "じゃった"
+    ],
+    "bro": [
+     "jatta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||あ、唾が飛ん'''じゃった'''|A, tsuba ga ton'''jatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "——I have whined enough already!",
+    "jp": "——わたくしはもう歎き盡してしもうたのだ！",
+    "ro": "——Watakushi wa mō nakitsukushite shimōta no da!",
+    "bjp": [
+     "てしもうた"
+    ],
+    "bro": [
+     "te shimōta"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||——わたくしはもう歎き盡し'''てしもうた'''のだ！|——Watakushi wa mō nakitsukushi'''te shimōta''' no da!}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "Oh, I've done a sinful thing now. And yet, he's gone with the money, what do I do?",
+    "jp": "ああこれでわしァ罪深けえことをやつちもうただ。それだのに、あの人ァ金もつて行つちまつて、どうするだ。",
+    "ro": "Ā kore de washi 'a tsumibukē koto o yatchimōta da. Sore da no ni, ano hito 'a kane motte itchimatte, dō suru da.",
+    "bjp": [
+     "ちもうた",
+     "ちまつ"
+    ],
+    "bro": [
+     "chimōta",
+     "chimat"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||ああこれでわしァ罪深けえことをやつ'''ちもうた'''だ。それだのに、あの人ァ金もつて行つ'''ちまつ'''て、どうするだ。|Ā kore de washi 'a tsumibukē koto o yat'''chimōta''' da. Sore da no ni, ano hito 'a kane motte it'''chimat'''te, dō suru da.}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "<span style=font-variant:small-caps>Anyutka</span>. If only I could die too. <small>(cries)</small><br><span style=font-variant:small-caps>Mitritch</span>. If you died——you'd only become an outcast from this world!",
+    "jp": "アニュートカ わしも死んでしまへたらなあ。（泣く）<br>ミートリッチ 死んぢまうたら——此の世から除けもんになるだけだ！",
+    "ro": "Anyūtoka Washi mo shinde shimaetara nā. (naku)<br>Mītoritchi Shinjimōtara——Kono yo kara nokemon ni naru dake da!",
+    "bjp": [
+     "でしまへたら",
+     "ぢまうたら"
+    ],
+    "bro": [
+     "de shimaetara",
+     "jimōtara"
+    ],
+    "func": "having ended/wound up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||アニュートカ わしも死ん'''でしまへたら'''なあ。（泣く）<br>ミートリッチ 死ん'''ぢまうたら'''——此の世から除けもんになるだけだ！|Anyūtoka Washi mo shin'''de shimaetara''' nā. (naku)<br>Mītoritchi Shin'''jimōtara'''——Kono yo kara nokemon ni naru dake da!}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "No matter how many times I try to memorize this word, I just keep forgetting it.",
+    "jp": "この単語は何回覚えても忘れてしまう",
+    "ro": "Kono tango wa nankai oboete mo wasurete shimau",
+    "bjp": [
+     "てしまう"
+    ],
+    "bro": [
+     "te shimau"
+    ],
+    "func": "ending/winding up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||この単語は何回覚えても忘れ'''てしまう'''|Kono tango wa nankai oboete mo wasure'''te shimau'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "When I'm your age, I'll probably forget what I eat yesterday, too.",
+    "jp": "俺もあんたぐらいの年になったら，きのう何を食べたか忘れちまうようになるんだろうな",
+    "ro": "Ore mo anta gurai no toshi ni nattara, kinō nani o tabeta ka wasurechimau yō ni naru n darō na",
+    "bjp": [
+     "ちまう"
+    ],
+    "bro": [
+     "chimau"
+    ],
+    "func": "ending/winding up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||俺もあんたぐらいの年になったら，きのう何を食べたか忘れ'''ちまう'''ようになるんだろうな|Ore mo anta gurai no toshi ni nattara, kinō nani o tabeta ka wasure'''chimau''' yō ni naru n darō na}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "He'll drink any goddamn thing.",
+    "jp": "なんでも飲んじゃう",
+    "ro": "Nan de mo nonjau",
+    "bjp": [
+     "じゃう"
+    ],
+    "bro": [
+     "jau"
+    ],
+    "func": "ending/winding up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||なんでも飲ん'''じゃう'''|Nan de mo non'''jau'''}}"
+   },
+   {
+    "orig": {
+     "k": "しまう・仕舞う・終う・了う",
+     "r": "shimau",
+     "en": "end; put an end to; put/store away"
+    },
+    "sub": {
+     "k": "てしまう・でしまう",
+     "r": "-te shimau / -de shimau"
+    },
+    "en": "What the hell's happening?",
+    "jp": "どうなっちゃってんだろ",
+    "ro": "Dō natchatte 'n daro",
+    "bjp": [
+     "ちゃって"
+    ],
+    "bro": [
+     "chatte"
+    ],
+    "func": "ending/winding up doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||どうなっ'''ちゃって'''んだろ|Dō nat'''chatte''' 'n daro}}"
+   },
+   {
+    "orig": {
+     "k": "済む",
+     "r": "sumu",
+     "en": "end; come to an end; be over"
+    },
+    "sub": {
+     "k": "てすむ・ですむ",
+     "r": "-te sumu / -de sumu"
+    },
+    "en": "I'm managing without a car of my own.",
+    "jp": "自家用車がなくても済んでいる",
+    "ro": "Jikayōsha ga nakute mo sunde iru",
+    "bjp": [
+     "ても済ん"
+    ],
+    "bro": [
+     "te mo sun"
+    ],
+    "func": "getting by on doing something; managing to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||自家用車がなく'''ても済ん'''でいる|Jikayōsha ga naku'''te mo sun'''de iru}}"
+   },
+   {
+    "orig": {
+     "k": "済む",
+     "r": "sumu",
+     "en": "end; come to an end; be over"
+    },
+    "sub": {
+     "k": "てすむ・ですむ",
+     "r": "-te sumu / -de sumu"
+    },
+    "en": "It uses little power thanks to its power-saving design.",
+    "jp": "節電型なので電力は少なくてすむ",
+    "ro": "Setsudengata na no de denryoku wa sukunakute sumu",
+    "bjp": [
+     "てすむ"
+    ],
+    "bro": [
+     "te sumu"
+    ],
+    "func": "getting by on doing something; managing to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||節電型なので電力は少なく'''てすむ'''|Setsudengata na no de denryoku wa sukunaku'''te sumu'''}}"
+   },
+   {
+    "orig": {
+     "k": "済む",
+     "r": "sumu",
+     "en": "end; come to an end; be over"
+    },
+    "sub": {
+     "k": "てすむ・ですむ",
+     "r": "-te sumu / -de sumu"
+    },
+    "en": "You can't just laugh this off.",
+    "jp": "それは笑ってすむことではない",
+    "ro": "Sore wa waratte sumu koto de wa nai",
+    "bjp": [
+     "てすむ"
+    ],
+    "bro": [
+     "te sumu"
+    ],
+    "func": "getting off/away with doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||それは笑っ'''てすむ'''ことではない|Sore wa warat'''te sumu''' koto de wa nai}}"
+   },
+   {
+    "orig": {
+     "k": "済む",
+     "r": "sumu",
+     "en": "end; come to an end; be over"
+    },
+    "sub": {
+     "k": "てすむ・ですむ",
+     "r": "-te sumu / -de sumu"
+    },
+    "en": "If I turn down the transfer assignment, I won't have to live apart from my family.",
+    "jp": "転勤を断れば別居生活をしないですむ",
+    "ro": "Tenkin o kotowareba bekkyo seikatsu o shinai de sumu",
+    "bjp": [
+     "ですむ"
+    ],
+    "bro": [
+     "de sumu"
+    ],
+    "func": "getting off/away with doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||転勤を断れば別居生活をしない'''ですむ'''|Tenkin o kotowareba bekkyo seikatsu o shinai '''de sumu'''}}"
+   },
+   {
+    "orig": {
+     "k": "済む",
+     "r": "sumu",
+     "en": "end; come to an end; be over"
+    },
+    "sub": {
+     "k": "てすむ・ですむ",
+     "r": "-te sumu / -de sumu"
+    },
+    "en": "He got off with a warning.",
+    "jp": "彼は警告ですんだ",
+    "ro": "Kare wa keikoku de sunda",
+    "bjp": [
+     "ですんだ"
+    ],
+    "bro": [
+     "de sunda"
+    ],
+    "func": "getting off/away with doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||彼は警告'''ですんだ'''|Kare wa keikoku '''de sunda'''}}"
+   },
+   {
+    "orig": {
+     "k": "済まない",
+     "r": "sumanai",
+     "en": "isn't over"
+    },
+    "sub": {
+     "k": "てすまない・ですまない",
+     "r": "-te sumanai / -de sumanai"
+    },
+    "en": "I'm sorry I can't accept your kindness.",
+    "jp": "ご親切を反古にしてすまない",
+    "ro": "Goshinsetsu o hogo ni shite sumanai",
+    "bjp": [
+     "てすまない"
+    ],
+    "bro": [
+     "te sumanai"
+    ],
+    "func": "feeling sorry for doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||ご親切を反古にし'''てすまない'''|Goshinsetsu o hogo ni shi'''te sumanai'''}}"
+   },
+   {
+    "orig": {
+     "k": "済まない",
+     "r": "sumanai",
+     "en": "isn't over"
+    },
+    "sub": {
+     "k": "てすまない・ですまない",
+     "r": "-te sumanai / -de sumanai"
+    },
+    "en": "I'm sorry for causing you trouble.",
+    "jp": "ご面倒をかけてすみません",
+    "ro": "Gomendō o kakete sumimasen",
+    "bjp": [
+     "てすみません"
+    ],
+    "bro": [
+     "te sumimasen"
+    ],
+    "func": "feeling sorry for doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||ご面倒をかけ'''てすみません'''|Gomendō o kake'''te sumimasen'''}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "He came home from the office.",
+    "jp": "会社から帰ってきた",
+    "ro": "Kaisha kara kaette kita",
+    "bjp": [
+     "てきた"
+    ],
+    "bro": [
+     "te kita"
+    ],
+    "func": "coming here while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||会社から帰っ'''てきた'''|Kaisha kara kaet'''te kita'''}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "His old mother bade him to come back to her without delay, if it ever mattered to him that she would get an hour of sleep again.",
+    "jp": "年とつた母は、若し母が一時間の睡眠を得ることが大切なことなら、ぐず〲せずに母の許に歸つて來よと命じてゐる。",
+    "ro": "Toshi totta haha wa, moshi haha ga ichijikan no suimin o eru koto ga taisetsu na koto nara, guzuguzu sezu ni haha no moto ni kaette koyo to meijite iru.",
+    "bjp": [
+     "て來よ"
+    ],
+    "bro": [
+     "te koyo"
+    ],
+    "func": "coming here while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||年とつた母は、若し母が一時間の睡眠を得ることが大切なことなら、ぐず〲せずに母の許に歸つ'''て來よ'''と命じてゐる。|Toshi totta haha wa, moshi haha ga ichijikan no suimin o eru koto ga taisetsu na koto nara, guzuguzu sezu ni haha no moto ni kaet'''te koyo''' to meijite iru.}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "Worms also often come on Trojan Horses.",
+    "jp": "ワームもトロイの木馬に乗ってくるのが普通だ。",
+    "ro": "Wāmu mo Toroi no Mokuba ni notte kuru no ga futsū da.",
+    "bjp": [
+     "てくる"
+    ],
+    "bro": [
+     "te kuru"
+    ],
+    "func": "coming here while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||ワームもトロイの木馬に乗っ'''てくる'''のが普通だ。|Wāmu mo Toroi no Mokuba ni not'''te kuru''' no ga futsū da.}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "\"[...]<br>Bring me here, with elfin speed,<br>The fragrant philter which I need;<br>Make it sweet and swift and strong;<br>Spirit, answer now my song!\"",
+    "jp": "[...]<br>此處へ、私のとこへ持つて來てくれ、魔の速さで、<br>私が入用な、香り高い惚れ藥をば。<br>甘く、强く、利き目の速いやうに調合してくれ。<br>精よ、いざ私の歌に答へてよ！",
+    "ro": "[...]<br>Koko e, watashi no toko e motte kite kure, ma no hayasa de,<br>Watashi ga nyūyō na, kaoritakai horegusuri o ba.<br>Amaku, tsuyoku, kikime no hayai yō ni chōgō shite kure.<br>Sei yo, iza watashi no uta ni kotaete yo!",
+    "bjp": [
+     "て來"
+    ],
+    "bro": [
+     "te ki"
+    ],
+    "func": "coming here while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||[...]<br>此處へ、私のとこへ持つ'''て來'''てくれ、魔の速さで、<br>私が入用な、香り高い惚れ藥をば。<br>甘く、强く、利き目の速いやうに調合してくれ。<br>精よ、いざ私の歌に答へてよ！|[...]<br>Koko e, watashi no toko e mot'''te ki'''te kure, ma no hayasa de,<br>Watashi ga nyūyō na, kaoritakai horegusuri o ba.<br>Amaku, tsuyoku, kikime no hayai yō ni ch"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "A shell got him. Came right down on him and his horse. Tore the horse's— I shot the horse myself, poor creature.",
+    "jp": "砲弾にあたったのじゃ。真上から落ちてきた砲弾のために馬も大けがをした——傷ついた馬は、わしが、この手で射ち殺したが、かわいそうなやつじゃった。",
+    "ro": "Hōdan ni atatta no ja. Maue kara ochite kita hōdan no tame ni uma mo ōkega o shita——kizu tsuita uma wa, washi ga, kono te de uchikoroshita ga, kawaisō na yatsu jatta.",
+    "bjp": [
+     "てきた"
+    ],
+    "bro": [
+     "te kita"
+    ],
+    "func": "coming here while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||砲弾にあたったのじゃ。真上から落ち'''てきた'''砲弾のために馬も大けがをした——傷ついた馬は、わしが、この手で射ち殺したが、かわいそうなやつじゃった。|Hōdan ni atatta no ja. Maue kara ochi'''te kita''' hōdan no tame ni uma mo ōkega o shita——kizu tsuita uma wa, washi ga, kono te de uchikoroshita ga, kawaisō na yatsu jatta.}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "Go get his ass.",
+    "jp": "やっつけてこい",
+    "ro": "Yattsukete koi",
+    "bjp": [
+     "てこい"
+    ],
+    "bro": [
+     "te koi"
+    ],
+    "func": "going somewhere else, doing something there, then coming back here",
+    "trecho": "{{#invoke:nihongo|nihongo||やっつけ'''てこい'''|Yattsuke'''te koi'''}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "I'm leaving.",
+    "jp": "行ってきます",
+    "ro": "Itte kimasu",
+    "bjp": [
+     "てきます"
+    ],
+    "bro": [
+     "te kimasu"
+    ],
+    "func": "going somewhere else, doing something there, then coming back here",
+    "trecho": "{{#invoke:nihongo|nihongo||行っ'''てきます'''|It'''te kimasu'''}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "\"My boy, what is this wailing we hear? Go outside and find out, then return and tell me why this unheard-of commotion is taking place.\"",
+    "jp": "「これ、我等の聽く泣き聲は何である、外に出て見て來よ、そしてこの聽いたことのない騷ぎは、何の爲めか知らせよ」。",
+    "ro": "\"Kore, warera no kiku nakigoe wa nan de aru, soto ni dete mite koyo, so shite kono kiita koto no nai sawagi wa, nan no tame ka shiraseyo.\"",
+    "bjp": [
+     "て來よ"
+    ],
+    "bro": [
+     "te koyo"
+    ],
+    "func": "going somewhere else, doing something there, then coming back here",
+    "trecho": "{{#invoke:nihongo|nihongo||「これ、我等の聽く泣き聲は何である、外に出て見'''て來よ'''、そしてこの聽いたことのない騷ぎは、何の爲めか知らせよ」。|\"Kore, warera no kiku nakigoe wa nan de aru, soto ni dete mi'''te koyo''', so shite kono kiita koto no nai sawagi wa, nan no tame ka shiraseyo.\"}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "As the water clears, the bottom becomes visible. —Nothing is becoming visible at all.",
+    "jp": "水が澄んでくると底が見えてきます。—なんにも見えてこないな。",
+    "ro": "Mizu ga sunde kuru to soko ga miete kimasu. —Nan ni mo miete konai na.",
+    "bjp": [
+     "でくる",
+     "てきます",
+     "てこない"
+    ],
+    "bro": [
+     "de kuru",
+     "te kimasu",
+     "te konai"
+    ],
+    "func": "sustaining or progressing along up until a point in time",
+    "trecho": "{{#invoke:nihongo|nihongo||水が澄ん'''でくる'''と底が見え'''てきます'''。—なんにも見え'''てこない'''な。|Mizu ga sun'''de kuru''' to soko ga mie'''te kimasu'''. —Nan ni mo mie'''te konai''' na.}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "I told of how I've lived my life",
+    "jp": "自分がいかに生きてきたかを話した",
+    "ro": "Jibun ga ika ni ikite kita ka o hanashita",
+    "bjp": [
+     "てきた"
+    ],
+    "bro": [
+     "te kita"
+    ],
+    "func": "sustaining or progressing along up until a point in time",
+    "trecho": "{{#invoke:nihongo|nihongo||自分がいかに生き'''てきた'''かを話した|Jibun ga ika ni iki'''te kita''' ka o hanashita}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "In summer, the sky starts to be lighter when it gets to be four in the morning.",
+    "jp": "夏には朝四時になると、空が白んでくる",
+    "ro": "Natsu ni wa asa yoji ni naru to, sora ga shirande kuru",
+    "bjp": [
+     "でくる"
+    ],
+    "bro": [
+     "de kuru"
+    ],
+    "func": "starting from then on",
+    "trecho": "{{#invoke:nihongo|nihongo||夏には朝四時になると、空が白ん'''でくる'''|Natsu ni wa asa yoji ni naru to, sora ga shiran'''de kuru'''}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "My stomach started hurting, so I went to the doctor.",
+    "jp": "急におなかが痛んできたから、医者に行った",
+    "ro": "Kyū ni onaka ga itande kita kara, isha ni itta",
+    "bjp": [
+     "できた"
+    ],
+    "bro": [
+     "de kita"
+    ],
+    "func": "starting from then on",
+    "trecho": "{{#invoke:nihongo|nihongo||急におなかが痛ん'''できた'''から、医者に行った|Kyū ni onaka ga itan'''de kita''' kara, isha ni itta}}"
+   },
+   {
+    "orig": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "sub": {
+     "k": "てくる・でくる",
+     "r": "-te kuru / -de kuru"
+    },
+    "en": "When I left my Tokyo office, I was told that if I called from Ōiso Station, the secretary (at his house) would drive there and pick me up, so I called after half past one.",
+    "jp": "東京のオフィスを去るとき、大磯駅から電話をすれば（自宅の）秘書が車で迎えに来てくるということだったので、1時半になってから電話をした。",
+    "ro": "Tōkyō no ofisu o saru toki, Ōiso-eki kara denwa o sureba (jitaku no) hisho ga kuruma de mukae ni kite kuru to yū koto datta no de, ichiji han ni natte kara denwa o shita.",
+    "bjp": [
+     "てくる"
+    ],
+    "bro": [
+     "te kuru"
+    ],
+    "func": "starting from then on",
+    "trecho": "{{#invoke:nihongo|nihongo||東京のオフィスを去るとき、大磯駅から電話をすれば（自宅の）秘書が車で迎えに来'''てくる'''ということだったので、1時半になってから電話をした。|Tōkyō no ofisu o saru toki, Ōiso-eki kara denwa o sureba (jitaku no) hisho ga kuruma de mukae ni ki'''te kuru''' to yū koto datta no de, ichiji han ni natte kara denwa o shita.}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "He went home.",
+    "jp": "うちへ帰っていった",
+    "ro": "Uchi e kaette itta",
+    "bjp": [
+     "ていった"
+    ],
+    "bro": [
+     "te itta"
+    ],
+    "func": "going away while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||うちへ帰っ'''ていった'''|Uchi e kaet'''te itta'''}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "She walked off alone down the single path through the fields.",
+    "jp": "彼女は畑の中の一本道を一人で歩いていった",
+    "ro": "Kanojo wa hatake no naka no ippon michi o hitori de aruite itta",
+    "bjp": [
+     "ていった"
+    ],
+    "bro": [
+     "te itta"
+    ],
+    "func": "going away while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||彼女は畑の中の一本道を一人で歩い'''ていった'''|Kanojo wa hatake no naka no ippon michi o hitori de arui'''te itta'''}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "And when you put your two-year-old on a slide in the United States, they put something on the slide to slow the kid down as he comes down the slide. Not in the Middle East. I put my two-year-old on the slide, ffffff, he took off!",
+    "jp": "「アメリカの滑り台は最後減速するようにできている。でも中東のは違う。息子が滑り台を滑って飛んでった」",
+    "ro": "\"Amerika no suberidai wa saigo gensoku suru yō ni dekite iru. De mo Chūtō no wa chigau. Musuko ga suberidai o subette tonde 'tta\"",
+    "bjp": [
+     "でった"
+    ],
+    "bro": [
+     "de 'tta"
+    ],
+    "func": "going away while also doing something else",
+    "trecho": "{{#invoke:nihongo|nihongo||「アメリカの滑り台は最後減速するようにできている。でも中東のは違う。息子が滑り台を滑って飛ん'''でった'''」|\"Amerika no suberidai wa saigo gensoku suru yō ni dekite iru. De mo Chūtō no wa chigau. Musuko ga suberidai o subette ton'''de 'tta'''\"}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "Did they come and get the laundry?",
+    "jp": "洗濯物を取っていった？",
+    "ro": "Sentakumono o totte itta?",
+    "bjp": [
+     "ていった"
+    ],
+    "bro": [
+     "te itta"
+    ],
+    "func": "coming here, doing something here, then going away",
+    "trecho": "{{#invoke:nihongo|nihongo||洗濯物を取っ'''ていった'''？|Sentakumono o tot'''te itta'''?}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "'They've got ... they've got Ron?'",
+    "jp": "「水中人が取ってったのは......取ってったのは、ロン？」",
+    "ro": "\"Suichūjin ga totte 'tta no wa...... totte 'tta no wa, Ron?\"",
+    "bjp": [
+     "てった",
+     "てった"
+    ],
+    "bro": [
+     "te 'tta",
+     "te 'tta"
+    ],
+    "func": "coming here, doing something here, then going away",
+    "trecho": "{{#invoke:nihongo|nihongo||「水中人が取っ'''てった'''のは......取っ'''てった'''のは、ロン？」|\"Suichūjin ga tot'''te 'tta''' no wa...... tot'''te 'tta''' no wa, Ron?\"}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "Let's eat before leaving.",
+    "jp": "食べていきましょう",
+    "ro": "Tabete ikimashō",
+    "bjp": [
+     "ていきましょう"
+    ],
+    "bro": [
+     "te ikimashō"
+    ],
+    "func": "coming here, doing something here, then going away",
+    "trecho": "{{#invoke:nihongo|nihongo||食べ'''ていきましょう'''|Tabe'''te ikimashō'''}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "Old soldiers don't die, they just fade away.",
+    "jp": "老兵は死なず、消えていくのみ",
+    "ro": "Rōhei wa shinazu, kiete iku nomi",
+    "bjp": [
+     "ていく"
+    ],
+    "bro": [
+     "te iku"
+    ],
+    "func": "sustaining or progressing along from a point in time onward",
+    "trecho": "{{#invoke:nihongo|nihongo||老兵は死なず、消え'''ていく'''のみ|Rōhei wa shinazu, kie'''te iku''' nomi}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "The affair dragged on unsettled.",
+    "jp": "仕事は片付いていかなかった",
+    "ro": "Shigoto wa katazuite ikanakatta",
+    "bjp": [
+     "ていかなかった"
+    ],
+    "bro": [
+     "te ikanakatta"
+    ],
+    "func": "sustaining or progressing along from a point in time onward",
+    "trecho": "{{#invoke:nihongo|nihongo||仕事は片付い'''ていかなかった'''|Shigoto wa katazui'''te ikanakatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "It will get colder from now on.",
+    "jp": "これから寒くなっていくでしょう",
+    "ro": "Kore kara samuku natte iku deshō",
+    "bjp": [
+     "ていく"
+    ],
+    "bro": [
+     "te iku"
+    ],
+    "func": "starting from now on",
+    "trecho": "{{#invoke:nihongo|nihongo||これから寒くなっ'''ていく'''でしょう|Kore kara samuku nat'''te iku''' deshō}}"
+   },
+   {
+    "orig": {
+     "k": "行く",
+     "r": "iku / yuku",
+     "en": "go"
+    },
+    "sub": {
+     "k": "ていく・でいく・てゆく・でゆく",
+     "r": "-te iku / -de iku / -te yuku / -de yuku"
+    },
+    "en": "Mommy‼ I'll become stone! I'm slowly turning into stone‼",
+    "jp": "ママ‼ぼく石になっちゃうよ だんだん石にかわってくよ‼",
+    "ro": "Mama‼ Boku ishi ni natchau yo Dandan ishi ni kawatte 'ku yo‼",
+    "bjp": [
+     "かわってく"
+    ],
+    "bro": [
+     "kawatte 'ku"
+    ],
+    "func": "starting from now on",
+    "trecho": "{{#invoke:nihongo|nihongo||ママ‼ぼく石になっちゃうよ だんだん石に'''かわってく'''よ‼|Mama‼ Boku ishi ni natchau yo Dandan ishi ni '''kawatte 'ku''' yo‼}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "No way I could keep on living on my own.",
+    "jp": "一人ではとても生きていけない",
+    "ro": "Hitori de wa tote mo ikite ikenai",
+    "bjp": [
+     "ていけない"
+    ],
+    "bro": [
+     "te ikenai"
+    ],
+    "func": "it's impossible to keep on doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||一人ではとても生き'''ていけない'''|Hitori de wa tote mo iki'''te ikenai'''}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "You can't afford not to be strict with how much money and how many connections you get.",
+    "jp": "お金とコネをどれだけ得るか、シビアじゃないとやってけないわ。",
+    "ro": "Okane to kone o dore dake eru ka, shibia ja nai to yatte 'kenai wa.",
+    "bjp": [
+     "てけない"
+    ],
+    "bro": [
+     "te 'kenai"
+    ],
+    "func": "it's impossible to keep on doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||お金とコネをどれだけ得るか、シビアじゃないとやっ'''てけない'''わ。|Okane to kone o dore dake eru ka, shibia ja nai to yat'''te 'kenai''' wa.}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "\"......Mika, you've gotten freakier over the years, haven't you?\"<br>\"If I hadn't, I wouldn't be able to run a rental store\"",
+    "jp": "「......ミカちゃん、年々、性格ゆがんできてない？」<br>「このくらいでなきゃ、レンタル屋の管理職なんかやってけません」",
+    "ro": "\"......Mika-chan, nennen, seikaku yugande kitenai?\"<br>\"Kono kurai de nakya, rentaru-ya no kanrishoku nan ka yatte 'kemasen\"",
+    "bjp": [
+     "てけません"
+    ],
+    "bro": [
+     "te 'kemasen"
+    ],
+    "func": "it's impossible to keep on doing something",
+    "trecho": "{{#invoke:nihongo|nihongo||「......ミカちゃん、年々、性格ゆがんできてない？」<br>「このくらいでなきゃ、レンタル屋の管理職なんかやっ'''てけません'''」|\"......Mika-chan, nennen, seikaku yugande kitenai?\"<br>\"Kono kurai de nakya, rentaru-ya no kanrishoku nan ka yat'''te 'kemasen'''\"}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "You mustn't steal other people's ideas.",
+    "jp": "他人のアイデアを盗んではいけない",
+    "ro": "Tanin no aidea o nusunde wa ikenai",
+    "bjp": [
+     "ではいけない"
+    ],
+    "bro": [
+     "de wa ikenai"
+    ],
+    "func": "it's prohibited to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||他人のアイデアを盗ん'''ではいけない'''|Tanin no aidea o nusun'''de wa ikenai'''}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "he who must not be named",
+    "jp": "名前を言ってはいけないあの人",
+    "ro": "namae o itte wa ikenai ano hito",
+    "bjp": [
+     "てはいけない"
+    ],
+    "bro": [
+     "te wa ikenai"
+    ],
+    "func": "it's prohibited to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||名前を言っ'''てはいけない'''あの人|namae o it'''te wa ikenai''' ano hito}}"
+   },
+   {
+    "orig": {
+     "k": "行けない",
+     "r": "ikenai / yukenai",
+     "en": "can't go"
+    },
+    "sub": {
+     "k": "ていけない・でいけない・てゆけない・でゆけない",
+     "r": "-te ikenai / -de ikenai / -te yukenai / -de yukenai"
+    },
+    "en": "It's the library's job to answer these questions, and this must be communicated with the younger generations.",
+    "jp": "これらに答えることが図書館の仕事であり、それは若い世代にも伝えなくてはいけません。",
+    "ro": "Korera ni kotaeru koto ga toshokan no shigoto deari, sore wa wakai sedai ni mo tsutaenakute wa ikemasen.",
+    "bjp": [
+     "てはいけません"
+    ],
+    "bro": [
+     "te wa ikemasen"
+    ],
+    "func": "it's prohibited to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||これらに答えることが図書館の仕事であり、それは若い世代にも伝えなく'''てはいけません'''。|Korera ni kotaeru koto ga toshokan no shigoto deari, sore wa wakai sedai ni mo tsutaenaku'''te wa ikemasen'''.}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "You probably don't remember, but it's me, Satō.",
+    "jp": "たぶん覚えていらっしゃらないでしょうけれど、私、佐藤です",
+    "ro": "Tabun oboete irassharanai deshō keredo, watashi, Satō desu",
+    "bjp": [
+     "ていらっしゃらない"
+    ],
+    "bro": [
+     "te irassharanai"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||たぶん覚え'''ていらっしゃらない'''でしょうけれど、私、佐藤です|Tabun oboe'''te irassharanai''' deshō keredo, watashi, Satō desu}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "\"No,\" she said, \"we won't have any of this. If she comes in she must see you—and think if she likes there's something wrong! But how can I open the door to her, when she dislikes me—wishes to see not me, but her son? I won't open the door!\"",
+    "jp": "「だめよ」と彼女は言った、「こんなことはやめましょう。お姑様が入ってらしたら、あなたに気がつくにちがいないわ——それに、勝手に何かおかしいと思われでもしたら！ でもどうしてわたしが戸を開けてあげられて？ わたしを嫌ってらっしゃって——わたしじゃなく、息子に会いたがってらっしゃるのに。わたし、ドアは開けないわ」",
+    "ro": "\"Dame yo\" to kanojo wa itta, \"Konna koto wa yamemashō. Okāsama ga haitte 'rashitara, anata ni ki ga tsuku ni chigai nai wa——sore ni, katte ni nani ka okashii to omoware de mo shitara! De mo dō shite watashi ga to o akete agerarete? Watashi o kiratte 'rasshatte——watashi ja naku, musuko ni aitagatte 'rassharu no ni. Watashi, doa wa akenai wa\"",
+    "bjp": [
+     "てらしたら",
+     "てらっしゃっ",
+     "てらっしゃる"
+    ],
+    "bro": [
+     "te 'rashitara",
+     "te 'rasshat",
+     "te 'rassharu"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||「だめよ」と彼女は言った、「こんなことはやめましょう。お姑様が入っ'''てらしたら'''、あなたに気がつくにちがいないわ——それに、勝手に何かおかしいと思われでもしたら！ でもどうしてわたしが戸を開けてあげられて？ わたしを嫌っ'''てらっしゃっ'''て——わたしじゃなく、息子に会いたがっ'''てらっしゃる'''のに。わたし、ドアは開けないわ」|\"Dame yo\" to kanojo wa itta, \"Konna koto wa yamemashō. Okāsama ga hait'''te 'rashitara''', anata ni"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "\"I thought you had been dreaming,\"",
+    "jp": "「夢を見てらしたんだと思いましたわ」",
+    "ro": "\"Yume o mite 'rashita n da to omoimashita wa\"",
+    "bjp": [
+     "てらした"
+    ],
+    "bro": [
+     "te 'rashita"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||「夢を見'''てらした'''んだと思いましたわ」|\"Yume o mi'''te 'rashita''' n da to omoimashita wa\"}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "\"Were you dancing with her, Diggory?\"",
+    "jp": "「その方と踊っていらしたの、ディゴリ？」",
+    "ro": "\"Sono kata to odotte irashita no, Digori?\"",
+    "bjp": [
+     "ていらした"
+    ],
+    "bro": [
+     "te irashita"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||「その方と踊っ'''ていらした'''の、ディゴリ？」|\"Sono kata to odot'''te irashita''' no, Digori?\"}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "\"About that policewoman you asked to come over...\"",
+    "jp": "「さっき車の中でここに来させるよう頼んでらした婦警さんのことは......」",
+    "ro": "\"Sakki kuruma no naka de koko ni kosaseru yō tanonde 'rashita fukeisan no koto wa......\"",
+    "bjp": [
+     "でらした"
+    ],
+    "bro": [
+     "de 'rashita"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||「さっき車の中でここに来させるよう頼ん'''でらした'''婦警さんのことは......」|\"Sakki kuruma no naka de koko ni kosaseru yō tanon'''de 'rashita''' fukeisan no koto wa......\"}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "Hurry up and come down, please!",
+    "jp": "さっさと下りていらっしゃい",
+    "ro": "Sassa to orite irasshai",
+    "bjp": [
+     "ていらっしゃい"
+    ],
+    "bro": [
+     "te irasshai"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||さっさと下り'''ていらっしゃい'''|Sassa to ori'''te irasshai'''}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "Come back soon!",
+    "jp": "いって(い)らっしゃい",
+    "ro": "Itte( i)rasshai",
+    "bjp": [
+     "て(い)らっしゃい"
+    ],
+    "bro": [
+     "te( i)rasshai"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||いっ'''て(い)らっしゃい'''|It'''te( i)rasshai'''}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "Take your umbrella with you!",
+    "jp": "傘を持っていらっしゃい",
+    "ro": "Kyō wa kasa o motte irasshai",
+    "bjp": [
+     "ていらっしゃい"
+    ],
+    "bro": [
+     "te irasshai"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||傘を持っ'''ていらっしゃい'''|Kyō wa kasa o mot'''te irasshai'''}}"
+   },
+   {
+    "orig": {
+     "k": "いらっしゃる",
+     "r": "irassharu",
+     "en": "be; come; go"
+    },
+    "sub": {
+     "k": "ていらっしゃる・でいらっしゃる",
+     "r": "-te irassharu / -de irassharu"
+    },
+    "en": "I envy how you always stay beautiful.",
+    "jp": "あなたはいつもお美しくていらっしゃるからうらやましいわ",
+    "ro": "Anata wa itsu mo outsukushikute irassharu kara urayamashii wa",
+    "bjp": [
+     "ていらっしゃる"
+    ],
+    "bro": [
+     "te irassharu"
+    ],
+    "func": "same as iru, kuru and iku; ‑te/‑de irassharu is also the same as (de) aru; exalts the subject, and unusable if the subject is not human",
+    "trecho": "{{#invoke:nihongo|nihongo||あなたはいつもお美しく'''ていらっしゃる'''からうらやましいわ|Anata wa itsu mo outsukushiku'''te irassharu''' kara urayamashii wa}}"
+   },
+   {
+    "orig": {
+     "k": "もらう・貰う",
+     "r": "morau",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "てもらう・でもらう",
+     "r": "-te morau / -de morau"
+    },
+    "en": "My raison d'être is only for you to kill me!",
+    "jp": "あなたに殺してもらうことだけが、私の存在意義なの！",
+    "ro": "Anata ni koroshite morau koto dake ga, watashi no sonzai igi na no!",
+    "bjp": [
+     "てもらう"
+    ],
+    "bro": [
+     "te morau"
+    ],
+    "func": "having someone else do something",
+    "trecho": "{{#invoke:nihongo|nihongo||あなたに殺し'''てもらう'''ことだけが、私の存在意義なの！|Anata ni koroshi'''te morau''' koto dake ga, watashi no sonzai igi na no!}}"
+   },
+   {
+    "orig": {
+     "k": "もらう・貰う",
+     "r": "morau",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "てもらう・でもらう",
+     "r": "-te morau / -de morau"
+    },
+    "en": "I had him translate it into English.",
+    "jp": "彼にそれを英訳してもらった",
+    "ro": "Kare ni sore o eiyaku shite moratta",
+    "bjp": [
+     "てもらった"
+    ],
+    "bro": [
+     "te moratta"
+    ],
+    "func": "having someone else do something",
+    "trecho": "{{#invoke:nihongo|nihongo||彼にそれを英訳し'''てもらった'''|Kare ni sore o eiyaku shi'''te moratta'''}}"
+   },
+   {
+    "orig": {
+     "k": "もらう・貰う",
+     "r": "morau",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "てもらう・でもらう",
+     "r": "-te morau / -de morau"
+    },
+    "en": "You'd better write Mrs. Tarleton about that, too.",
+    "jp": "おまえから、タールトン夫人に、そのことを書いてやってもらいたい。",
+    "ro": "Omae kara, Tāruton Fujin ni, sono koto o kaite yatte moraitai.",
+    "bjp": [
+     "てもらい"
+    ],
+    "bro": [
+     "te morai"
+    ],
+    "func": "having someone else do something",
+    "trecho": "{{#invoke:nihongo|nihongo||おまえから、タールトン夫人に、そのことを書いてやっ'''てもらい'''たい。|Omae kara, Tāruton Fujin ni, sono koto o kaite yat'''te morai'''tai.}}"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "I was honored to feast my eyes upon his prized antique china.",
+    "jp": "彼の秘蔵の古陶器を見せていただくという眼福を得ました",
+    "ro": "Kare no hizō no kotōki o misete itadaku to yū ganpuku o emashita",
+    "bjp": [
+     "ていただく"
+    ],
+    "bro": [
+     "te itadaku"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||彼の秘蔵の古陶器を見せ'''ていただく'''という眼福を得ました|Kare no hizō no kotōki o mise'''te itadaku''' to yū ganpuku o emashita}}"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "\"Well then, sire, pray take my life. I'd gladly rather be killed than suffer sorrow like this.\"",
+    "jp": "「では、どうか、わたしの命をお召しになすってくださいまし。わたしは、こんな悲しい思いをいたしますよりは、いっそ殺していただいた方が、よっぽど仕合わせでございます。」",
+    "ro": "\"De wa, dō ka, watashi no inochi o omeshi ni nasutte kudasaimashi. Watashi wa, konna kanashii omoi o itashimasu yori wa, isso koroshite itadaita hō ga, yoppodo shiawase de gozaimasu.\"",
+    "bjp": [
+     "ていただいた"
+    ],
+    "bro": [
+     "te itadaita"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||「では、どうか、わたしの命をお召しになすってくださいまし。わたしは、こんな悲しい思いをいたしますよりは、いっそ殺し'''ていただいた'''方が、よっぽど仕合わせでございます。」|\"De wa, dō ka, watashi no inochi o omeshi ni nasutte kudasaimashi. Watashi wa, konna kanashii omoi o itashimasu yori wa, isso koroshi'''te itadaita''' hō ga, yoppodo shiawase de gozaim"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "I asked the parents whether they might not let their son take our daughter's hand in marriage.",
+    "jp": "親にその息子にうちの娘を貰ってやっていただけないとか頼んだ",
+    "ro": "Oya ni sono musuko ni uchi no musume o moratte yatte itadakenai to ka tanonda",
+    "bjp": [
+     "ていただけない"
+    ],
+    "bro": [
+     "te itadakenai"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||親にその息子にうちの娘を貰ってやっ'''ていただけない'''とか頼んだ|Oya ni sono musuko ni uchi no musume o moratte yat'''te itadakenai''' to ka tanonda}}"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "To get even more people to take advantage of it, the Sea Girl Bus will undergo changes from the 1st of October.",
+    "jp": "まだまだ多くのみなさんに利用してただくため、10月1日から海っ子バスが変わります。",
+    "ro": "Mada mada ōku no minnasan ni riyō shite 'tadaku tame, jūgatsu tsuitachi kara Umikko Basu ga kawarimasu.",
+    "bjp": [
+     "てただく"
+    ],
+    "bro": [
+     "te 'tadaku"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||まだまだ多くのみなさんに利用し'''てただく'''ため、10月1日から海っ子バスが変わります。|Mada mada ōku no minnasan ni riyō shi'''te 'tadaku''' tame, jūgatsu tsuitachi kara Umikko Basu ga kawarimasu.}}"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "May I bring my little brother along?",
+    "jp": "弟を連れてこさせていただけませんか",
+    "ro": "Otōto o tsurete kosasete itadakemasen ka",
+    "bjp": [
+     "こさせていただけません"
+    ],
+    "bro": [
+     "kosasete itadakemasen"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||弟を連れて'''こさせていただけません'''か|Otōto o tsurete '''kosasete itadakemasen''' ka}}"
+   },
+   {
+    "orig": {
+     "k": "頂く",
+     "r": "itadaku",
+     "en": "receive"
+    },
+    "sub": {
+     "k": "ていただく・でいただく",
+     "r": "-te itadaku / -de itadaku"
+    },
+    "en": "I will take the liberty to be in attendance.",
+    "jp": "出席させていただきます",
+    "ro": "Shusseki sasete itadakimasu",
+    "bjp": [
+     "させていただきます"
+    ],
+    "bro": [
+     "sasete itadakimasu"
+    ],
+    "func": "same as morau; more polite",
+    "trecho": "{{#invoke:nihongo|nihongo||出席'''させていただきます'''|Shusseki '''sasete itadakimasu'''}}"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "“I’ll kill you all. I’ll kill you all. I’ll kill you. I’ll kill your family. I’ll kill all your sons, daughters and grandchildren, so help me. I’ll rid this earth of every one of your descendants.”",
+    "jp": "「殺してやる。殺してやる。お前を殺してやる。お前の家族を殺してやる。お前の息子を、お前の娘を、お前の孫を、必ずきっと、絶対に殺してやる。お前の血を引く全ての者を、この地上から消し去ってやる」",
+    "ro": "“Koroshite yaru. Koroshite yaru. Omae o koroshite yaru. Omae no kazoku o koroshite yaru. Omae no musuko o, omae no musume o, omae no mago o, kanarazu kitto, zettai ni koroshite yaru. Omae no chi o hiku subete no mono o, kono chijō kara keshisatte yaru”",
+    "bjp": [
+     "てやる",
+     "てやる",
+     "てやる",
+     "てやる",
+     "てやる",
+     "てやる"
+    ],
+    "bro": [
+     "te yaru",
+     "te yaru",
+     "te yaru",
+     "te yaru",
+     "te yaru",
+     "te yaru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「殺し'''てやる'''。殺し'''てやる'''。お前を殺し'''てやる'''。お前の家族を殺し'''てやる'''。お前の息子を、お前の娘を、お前の孫を、必ずきっと、絶対に殺し'''てやる'''。お前の血を引く全ての者を、この地上から消し去っ'''てやる'''」|“Koroshi'''te yaru'''. Koroshi'''te yaru'''. Omae o koroshi'''te yaru'''. Omae no kazoku o koroshi'''te yaru'''. Omae no musuko o, omae no mu"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "I’ll wipe them off‼ Off this world… Those pests… Every single one‼",
+    "jp": "駆逐してやる‼　この世から…　一匹…　残らず‼",
+    "ro": "Kuchiku shite yaru‼ Kono yo kara… ippiki… nokorazu‼",
+    "bjp": [
+     "てやる"
+    ],
+    "bro": [
+     "te yaru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||駆逐し'''てやる'''‼　この世から…　一匹…　残らず‼|Kuchiku shi'''te yaru'''‼ Kono yo kara… ippiki… nokorazu‼}}"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "I'll handle it for you.",
+    "jp": "僕がうまくやってやるよ",
+    "ro": "Boku ga umaku yatte yaru yo",
+    "bjp": [
+     "てやる"
+    ],
+    "bro": [
+     "te yaru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||僕がうまくやっ'''てやる'''よ|Boku ga umaku yat'''te yaru''' yo}}"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "If they have something to say, let them say it.",
+    "jp": "言いたいことがあるなら言わせてやれ",
+    "ro": "Iitai koto ga aru nara iwasete yare",
+    "bjp": [
+     "てやれ"
+    ],
+    "bro": [
+     "te yare"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||言いたいことがあるなら言わせ'''てやれ'''|Iitai koto ga aru nara iwase'''te yare'''}}"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "Come hang out at my place. I'll show ya some good fun.",
+    "jp": "俺んとこに遊びに来いや。面白い遊びも教えたる。",
+    "ro": "Ore n toko ni asobi ni koi ya. Omoshiroi asobi mo oshietaru.",
+    "bjp": [
+     "たる"
+    ],
+    "bro": [
+     "taru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||俺んとこに遊びに来いや。面白い遊びも教え'''たる'''。|Ore n toko ni asobi ni koi ya. Omoshiroi asobi mo oshie'''taru'''.}}"
+   },
+   {
+    "orig": {
+     "k": "やる・遣る",
+     "r": "yaru",
+     "en": "give (to someone other than me/us); do"
+    },
+    "sub": {
+     "k": "てやる・でやる",
+     "r": "-te yaru / -de yaru"
+    },
+    "en": "I love her! I love Shizuka more than anything in the world! I'd rather die for her than let you take me away‼",
+    "jp": "愛してるんや ボクは静香を世界一愛しているんやッ お前に取られるくらいなら死んだるわい‼",
+    "ro": "Aishite 'ru n ya Boku wa Shizuka o sekaiichi aishite iru n yah Omae ni torareru kurai nara shindaru wa i‼",
+    "bjp": [
+     "死んだる"
+    ],
+    "bro": [
+     "shindaru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||愛してるんや ボクは静香を世界一愛しているんやッ お前に取られるくらいなら'''死んだる'''わい‼|Aishite 'ru n ya Boku wa Shizuka o sekaiichi aishite iru n yah Omae ni torareru kurai nara '''shindaru''' wa i‼}}"
+   },
+   {
+    "orig": {
+     "k": "上げる",
+     "r": "ageru",
+     "en": "raise; give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てあげる・であげる",
+     "r": "-te ageru / -de ageru"
+    },
+    "en": "\"Your magic has the power to warp the world. Unfortunately, even with my current power, I cannot kill you.\"",
+    "jp": "「あなたの魔法は、世界を歪める力。残念ながら、今のわたしの力でも、あなたを殺してあげることはできないわ」",
+    "ro": "\"Anata no mahō wa, sekai o yugameru chikara. Zannen nagara, ima no watashi no chikara de mo, anata o koroshite ageru koto wa dekinai wa\"",
+    "bjp": [
+     "てあげる"
+    ],
+    "bro": [
+     "te ageru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「あなたの魔法は、世界を歪める力。残念ながら、今のわたしの力でも、あなたを殺し'''てあげる'''ことはできないわ」|\"Anata no mahō wa, sekai o yugameru chikara. Zannen nagara, ima no watashi no chikara de mo, anata o koroshi'''te ageru''' koto wa dekinai wa\"}}"
+   },
+   {
+    "orig": {
+     "k": "上げる",
+     "r": "ageru",
+     "en": "raise; give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てあげる・であげる",
+     "r": "-te ageru / -de ageru"
+    },
+    "en": "Let me help you put your shoes on.",
+    "jp": "靴をはかせてあげよう",
+    "ro": "Kutsu o hakasete ageyō",
+    "bjp": [
+     "てあげよう"
+    ],
+    "bro": [
+     "te ageyō"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||靴をはかせ'''てあげよう'''|Kutsu o hakase'''te ageyō'''}}"
+   },
+   {
+    "orig": {
+     "k": "上げる",
+     "r": "ageru",
+     "en": "raise; give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てあげる・であげる",
+     "r": "-te ageru / -de ageru"
+    },
+    "en": "I'll even pay your tuition fees.",
+    "jp": "学費も出したげる",
+    "ro": "Gakuhi mo dashitageru",
+    "bjp": [
+     "たげる"
+    ],
+    "bro": [
+     "tageru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||学費も出し'''たげる'''|Gakuhi mo dashi'''tageru'''}}"
+   },
+   {
+    "orig": {
+     "k": "上げる",
+     "r": "ageru",
+     "en": "raise; give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てあげる・であげる",
+     "r": "-te ageru / -de ageru"
+    },
+    "en": "I'll read it for ya. It says \"Ieyasu's gonna attack Osaka again.\" Oh, no!",
+    "jp": "あたしが読んだげるわ 「またもや家康が大坂を攻撃」ですってよ あらまア！",
+    "ro": "Atashi ga yondageru wa \"Mata mo ya Ieyasu ga Ōsaka\" desu tte yo Ara mā!",
+    "bjp": [
+     "だげる"
+    ],
+    "bro": [
+     "dageru"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||あたしが読ん'''だげる'''わ 「またもや家康が大坂を攻撃」ですってよ あらまア！|Atashi ga yon'''dageru''' wa \"Mata mo ya Ieyasu ga Ōsaka\" desu tte yo Ara mā!}}"
+   },
+   {
+    "orig": {
+     "k": "遣わす",
+     "r": "tsukawasu",
+     "en": "give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てつかわす・でつかわす",
+     "r": "-te tsukawasu / -de tsukawasu"
+    },
+    "en": "I forgive you.",
+    "jp": "許してつかわす",
+    "ro": "Yurushite tsukawasu",
+    "bjp": [
+     "てつかわす"
+    ],
+    "bro": [
+     "te tsukawasu"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||許し'''てつかわす'''|Yurushi'''te tsukawasu'''}}"
+   },
+   {
+    "orig": {
+     "k": "遣わす",
+     "r": "tsukawasu",
+     "en": "give (to someone other than me/us)"
+    },
+    "sub": {
+     "k": "てつかわす・でつかわす",
+     "r": "-te tsukawasu / -de tsukawasu"
+    },
+    "en": "These five men, who figured prominently in the Buddha's life, are said to be Brahmins that his father, King Suddhodana, chose for him from the Sakya clan.",
+    "jp": "仏伝の中でも重要な位置を占めるこの五人は、父のスッドーダナ王がシャカ族の中からバラモンを選んでつかわしたということにもなっている。",
+    "ro": "Butsuden no naka de mo jūyō na ichi o shimeru kono gonin wa, chichi no Suddōdana-ō ga Shaka-zoku no naka kara Baramon o erande tsukawashita to yū koto ni mo natte iru.",
+    "bjp": [
+     "でつかわした"
+    ],
+    "bro": [
+     "de tsukawashita"
+    ],
+    "func": "doing something to/for someone other than me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||仏伝の中でも重要な位置を占めるこの五人は、父のスッドーダナ王がシャカ族の中からバラモンを選ん'''でつかわした'''ということにもなっている。|Butsuden no naka de mo jūyō na ichi o shimeru kono gonin wa, chichi no Suddōdana-ō ga Shaka-zoku no naka kara Baramon o eran'''de tsukawashita''' to yū koto ni mo natte iru.}}"
+   },
+   {
+    "orig": {
+     "k": "くれる・呉れる",
+     "r": "kureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくれる・でくれる",
+     "r": "-te kureru / -de kureru"
+    },
+    "en": "Will you lend me the book?",
+    "jp": "本を貸してくれない？",
+    "ro": "Hon o kashite kurenai?",
+    "bjp": [
+     "てくれない"
+    ],
+    "bro": [
+     "te kurenai"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||本を貸し'''てくれない'''？|Hon o kashi'''te kurenai'''?}}"
+   },
+   {
+    "orig": {
+     "k": "くれる・呉れる",
+     "r": "kureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくれる・でくれる",
+     "r": "-te kureru / -de kureru"
+    },
+    "en": "You just embarrassed me, you know that?",
+    "jp": "よくも恥をかかせてくれたな",
+    "ro": "Yoku mo haji o kakasete kureta na",
+    "bjp": [
+     "てくれた"
+    ],
+    "bro": [
+     "te kureta"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||よくも恥をかかせ'''てくれた'''な|Yoku mo haji o kakase'''te kureta''' na}}"
+   },
+   {
+    "orig": {
+     "k": "くれる・呉れる",
+     "r": "kureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくれる・でくれる",
+     "r": "-te kureru / -de kureru"
+    },
+    "en": "Tell Melly that.",
+    "jp": "メラニーにもそういうてくれ。",
+    "ro": "Meranī ni mo sō yūte kure.",
+    "bjp": [
+     "てくれ"
+    ],
+    "bro": [
+     "te kure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||メラニーにもそういう'''てくれ'''。|Meranī ni mo sō yū'''te kure'''.}}"
+   },
+   {
+    "orig": {
+     "k": "くれる・呉れる",
+     "r": "kureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくれる・でくれる",
+     "r": "-te kureru / -de kureru"
+    },
+    "en": "\"Kill me! Kill me! Kill me!\"",
+    "jp": "「殺してくれ！ 殺してくれ！ 殺してくれ！」",
+    "ro": "\"Koroshite kure! Koroshite kure! Koroshite kure!\"",
+    "bjp": [
+     "てくれ",
+     "てくれ",
+     "てくれ"
+    ],
+    "bro": [
+     "te kure",
+     "te kure",
+     "te kure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「殺し'''てくれ'''！ 殺し'''てくれ'''！ 殺し'''てくれ'''！」|\"Koroshi'''te kure'''! Koroshi'''te kure'''! Koroshi'''te kure'''!\"}}"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "\"[...] Oh! Geneviève, thee, thou art an angel of goodness, dost thou want this? Dost thou want to make one man so happy that he no more regrets his life and no more desires eternal bliss? If so, instead of pushing me away, smile at me, my Geneviève, rest thy hand on mine arm, lean on the man who yearns for thee, putting his yearning into all his body and soul. Geneviève, my love, my life, Geneviève, take not back thy vow!\"",
+    "jp": "「[...] アア！ ジュヌヴィエーヴ、きみこそ善意の天使だ、そうだろ？ きみは男をこの上なくしあわせにしてくれる、だから相手は、もう人生が嫌になった、などと嘆くこともないし、もう永久の幸福なんて欲しがらなくなるじゃあないかな？ だから、ぼくを押しのける代りに、ぼくにほほ笑んでおくれ、ぼくのジュヌヴィエーヴ、きみの手をぼくの腕に当てておくれ、全身全霊、望みをこめてきみを望んでいる男に寄りかかっておくれ。ジュヌヴィエーヴ、ぼくの恋人、ぼくの命、ジュヌヴィエーヴ、もうきみの誓いなんか繰りかえさないでおくれ！」",
+    "ro": "\"[...] Ā! Junuviēvu, kimi koso zen'i no tenshi da, sō daro? Kimi wa otoko o kono ue naku shiawase ni shite kureru, da kara aite wa, mō jinsei ga iya ni natta, nado to nageku koto mo nai shi, mō eikyū no kōfuku nan te hoshigaranaku naru jā nai ka na? Da kara, boku o oshinokeru kawari ni, boku ni hohoende okure, boku no Junuviēvu, kimi no te o boku no ude ni atete okure, zenshin zenrei, nozomi o komete kimi o nozonde iru otoko ni yorikakatte okure. Junuviēvu, boku no koibito, boku no inochi, Junuviēvu, mō kimi no chikai nan ka kurikaesanai de okure!\"",
+    "bjp": [
+     "てくれる",
+     "でおくれ",
+     "ておくれ",
+     "ておくれ",
+     "でおくれ"
+    ],
+    "bro": [
+     "te kureru",
+     "de okure",
+     "te okure",
+     "te okure",
+     "de okure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「[...] アア！ ジュヌヴィエーヴ、きみこそ善意の天使だ、そうだろ？ きみは男をこの上なくしあわせにし'''てくれる'''、だから相手は、もう人生が嫌になった、などと嘆くこともないし、もう永久の幸福なんて欲しがらなくなるじゃあないかな？ だから、ぼくを押しのける代りに、ぼくにほほ笑ん'''でおくれ'''、ぼくのジュヌヴィエーヴ、きみの手をぼくの腕に当て'''ておくれ'''、全身全霊、望みをこめてきみを望んでいる男に寄りかかっ'''ておくれ'''。ジュヌヴィエーヴ、ぼくの恋人、ぼくの命、ジュヌヴィエーヴ、もうきみの誓いなんか繰りかえさない"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "Patience, be near me still; and set me lower:<br>I have not long to trouble thee.—Good Griffith,<br>Cause the musicians play me that sad note<br>I named my knell, whilst I sit meditating<br>On that celestial harmony I go to.",
+    "jp": "ペーシェンスよ、始終傍にゐておくれ。‥‥もっと低くしとくれ。もう長いこと世話も掛けまい。‥‥グリフィスや、樂人どもにいひつけて、わたしがわたしの弔鐘と名を附けたあの哀れな譜を奏させとくれ。‥‥",
+    "ro": "Pēshensu yo, shijū soba ni ite okure.‥‥ Motto hikuku shitokure. Mō nagai koto sewa mo kakemai.‥‥ Gurifisu ya, gakujindomo ni iitsukete, watashi ga watashi no tomuraigane to na o tsuketa ano aware na fu o sōsasetokure.",
+    "bjp": [
+     "ておくれ",
+     "とくれ",
+     "とくれ"
+    ],
+    "bro": [
+     "te okure",
+     "tokure",
+     "tokure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||ペーシェンスよ、始終傍にゐ'''ておくれ'''。‥‥もっと低くし'''とくれ'''。もう長いこと世話も掛けまい。‥‥グリフィスや、樂人どもにいひつけて、わたしがわたしの弔鐘と名を附けたあの哀れな譜を奏させ'''とくれ'''。‥‥|Pēshensu yo, shijū soba ni i'''te okure'''.‥‥ Motto hikuku shi'''tokure'''. Mō nagai koto sewa mo kakemai.‥‥ Gurifisu ya, gakujindomo ni iitsukete, watashi ga"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "I pray you.—Come, sirrah.",
+    "jp": "ねえ、來とくれよ。",
+    "ro": "Nē, kitokure yo.",
+    "bjp": [
+     "とくれ"
+    ],
+    "bro": [
+     "tokure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||ねえ、來'''とくれ'''よ。|Nē, ki'''tokure''' yo.}}"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "If I do die before thee, prithee, shroud me<br>In one of those same sheets.",
+    "jp": "若しわたしがお前よりも先き死んだら、ねえ、どうぞ其敷布で以て包んどくれね。",
+    "ro": "Moshi watashi ga omae yori mo saki shindara, nē, dō zo sono shikifu de motte tsutsundokure ne.",
+    "bjp": [
+     "どくれ"
+    ],
+    "bro": [
+     "dokure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||若しわたしがお前よりも先き死んだら、ねえ、どうぞ其敷布で以て包ん'''どくれ'''ね。|Moshi watashi ga omae yori mo saki shindara, nē, dō zo sono shikifu de motte tsutsun'''dokure''' ne.}}"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "Buy it, read it, y'all! Another tragedy in the royal family! Duke Flint's eldest son's body has been found‼",
+    "jp": "さぁ買っとくれ 読んどくれ！王室でまた悲劇だ！フリント公の嫡男が死体で発見された‼",
+    "ro": "Sā kattokure yondokure! Ōshitsu de mata higeki da! Furinto-kō no chakunan ga shitai de hakken sareta‼",
+    "bjp": [
+     "買っとくれ 読んどくれ"
+    ],
+    "bro": [
+     "kattokure yondokure"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||さぁ'''買っとくれ 読んどくれ'''！王室でまた悲劇だ！フリント公の嫡男が死体で発見された‼|Sā '''kattokure yondokure'''! Ōshitsu de mata higeki da! Furinto-kō no chakunan ga shitai de hakken sareta‼}}"
+   },
+   {
+    "orig": {
+     "k": "おくれる・御呉れる",
+     "r": "okureru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "ておくれる・でおくれる",
+     "r": "-te okureru / -de okureru"
+    },
+    "en": "\"I don't want to die in vain just like that. If you want to die, die on your own\"",
+    "jp": "「あたしはそんな犬死には、ご免だよッ。死にたけりゃ、自分一人で死んどくれッ」",
+    "ro": "\"Atashi wa sonna inujini wa, gomen da yoh. Shinitakerya, jibun hitori de shindokureh\"",
+    "bjp": [
+     "死んどくれッ"
+    ],
+    "bro": [
+     "shindokureh"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「あたしはそんな犬死には、ご免だよッ。死にたけりゃ、自分一人で'''死んどくれッ'''」|\"Atashi wa sonna inujini wa, gomen da yoh. Shinitakerya, jibun hitori de '''shindokureh'''\"}}"
+   },
+   {
+    "orig": {
+     "k": "くださる・下さる",
+     "r": "kudasaru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくださる・でくださる",
+     "r": "-te kudasaru / -de kudasaru"
+    },
+    "en": "\"Once you do...... you will kill me?\"",
+    "jp": "「そうすれば......あなたは、わたくしを殺してくださるのですか？」",
+    "ro": "\"Sō sureba...... anata wa, watakushi o koroshite kudasaru no desu ka?\"",
+    "bjp": [
+     "てくださる"
+    ],
+    "bro": [
+     "te kudasaru"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||「そうすれば......あなたは、わたくしを殺し'''てくださる'''のですか？」|\"Sō sureba...... anata wa, watakushi o koroshi'''te kudasaru''' no desu ka?\"}}"
+   },
+   {
+    "orig": {
+     "k": "くださる・下さる",
+     "r": "kudasaru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくださる・でくださる",
+     "r": "-te kudasaru / -de kudasaru"
+    },
+    "en": "He took the trouble to come to the airport and see me.",
+    "jp": "わざわざ空港まで迎えに来てくださった",
+    "ro": "Wazawaza kūkō made mukae ni kite kudasatta",
+    "bjp": [
+     "てくださった"
+    ],
+    "bro": [
+     "te kudasatta"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||わざわざ空港まで迎えに来'''てくださった'''|Wazawaza kūkō made mukae ni ki'''te kudasatta'''}}"
+   },
+   {
+    "orig": {
+     "k": "くださる・下さる",
+     "r": "kudasaru",
+     "en": "give (to me/us)"
+    },
+    "sub": {
+     "k": "てくださる・でくださる",
+     "r": "-te kudasaru / -de kudasaru"
+    },
+    "en": "Anyway, please get her to leave my hospital room.",
+    "jp": "とにかく、病室から出ていってもらってください",
+    "ro": "Tonikaku, byōshitsu kara dete itte moratte kudasai",
+    "bjp": [
+     "てください"
+    ],
+    "bro": [
+     "te kudasai"
+    ],
+    "func": "doing something to/for me/us",
+    "trecho": "{{#invoke:nihongo|nihongo||とにかく、病室から出ていってもらっ'''てください'''|Tonikaku, byōshitsu kara dete itte morat'''te kudasai'''}}"
+   },
+   {
+    "orig": {
+     "k": "いい・よい・良い・善い",
+     "r": "ii / yoi",
+     "en": "be good"
+    },
+    "sub": {
+     "k": "ていい・てよい・でいい・でよい",
+     "r": "-te ii / -de ii / -te yoi / -de yoi"
+    },
+    "en": "Can I borrow this?",
+    "jp": "これ借りていいですか",
+    "ro": "Kore karite ii desu ka",
+    "bjp": [
+     "ていい"
+    ],
+    "bro": [
+     "te ii"
+    ],
+    "func": "it's okay to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||これ借り'''ていい'''ですか|Kore kari'''te ii''' desu ka}}"
+   },
+   {
+    "orig": {
+     "k": "いい・よい・良い・善い",
+     "r": "ii / yoi",
+     "en": "be good"
+    },
+    "sub": {
+     "k": "ていい・てよい・でいい・でよい",
+     "r": "-te ii / -de ii / -te yoi / -de yoi"
+    },
+    "en": "Can I see you tomorrow?",
+    "jp": "明日お宅へ遊びに行ってもいいですか",
+    "ro": "Ashita otaku e asobi ni itte mo ii desu ka",
+    "bjp": [
+     "てもいい"
+    ],
+    "bro": [
+     "te mo ii"
+    ],
+    "func": "it's okay to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||明日お宅へ遊びに行っ'''てもいい'''ですか|Ashita otaku e asobi ni it'''te mo ii''' desu ka}}"
+   },
+   {
+    "orig": {
+     "k": "よろしい・宜しい",
+     "r": "yoroshii",
+     "en": "be good"
+    },
+    "sub": {
+     "k": "てよろしい・でよろしい",
+     "r": "-te yoroshii / -de yoroshii"
+    },
+    "en": "Starting tomorrow, you won't need to come to work.",
+    "jp": "あしたから会社に来なくてよろしい",
+    "ro": "Ashita kara kaisha ni konakute yoroshii",
+    "bjp": [
+     "てよろしい"
+    ],
+    "bro": [
+     "te yoroshii"
+    ],
+    "func": "it's okay to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||あしたから会社に来なく'''てよろしい'''|Ashita kara kaisha ni konaku'''te yoroshii'''}}"
+   },
+   {
+    "orig": {
+     "k": "ほしい・欲しい",
+     "r": "hoshii",
+     "en": "be wanted"
+    },
+    "sub": {
+     "k": "てほしい・でほしい",
+     "r": "-te hoshii / -de hoshii"
+    },
+    "en": "I hope my mother has a long life.",
+    "jp": "母には長生きして欲しい",
+    "ro": "Haha ni wa nagaiki shite hoshii",
+    "bjp": [
+     "て欲しい"
+    ],
+    "bro": [
+     "te hoshii"
+    ],
+    "func": "it's desirable to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||母には長生きし'''て欲しい'''|Haha ni wa nagaiki shi'''te hoshii'''}}"
+   },
+   {
+    "orig": {
+     "k": "ほしい・欲しい",
+     "r": "hoshii",
+     "en": "be wanted"
+    },
+    "sub": {
+     "k": "てほしい・でほしい",
+     "r": "-te hoshii / -de hoshii"
+    },
+    "en": "Tell her to write it to his girls.",
+    "jp": "ウィルクス家の娘たちにも、そう書いて送るようにいうてほしい。",
+    "ro": "Wirukusu-ke no musumetachi ni mo, sō kaite okuru yō ni yūte hoshii.",
+    "bjp": [
+     "てほしい"
+    ],
+    "bro": [
+     "te hoshii"
+    ],
+    "func": "it's desirable to do something",
+    "trecho": "{{#invoke:nihongo|nihongo||ウィルクス家の娘たちにも、そう書いて送るようにいう'''てほしい'''。|Wirukusu-ke no musumetachi ni mo, sō kaite okuru yō ni yū'''te hoshii'''.}}"
    }
   ]
  }

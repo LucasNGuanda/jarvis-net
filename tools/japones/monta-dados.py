@@ -986,6 +986,62 @@ for t_ in (adp, _sec):
     for m in re.finditer(r"''\{\{lang\|ja-Latn\|([^{}]*)\}\}'' \(([^()]*)\) \"([^\"]*)\"", t_): glos14.append({"k": m.group(2).strip(), "r": m.group(1).strip(), "en": m.group(3).strip()})
 sai["adjetivos"]["glosas"] = glos14
 
+
+# ---------------------------------------------------------------- 15. forma -te (JG12): tabela do gerúndio, frases de exemplo com a função, verbos auxiliares (subsidiaries)
+# Fonte: "Japanese conjugation (ren'yōkei base)", seção Gerund (já baixada no bloco 13).
+ger_a = ry.find('== <span class="anchor" id="て形"></span>'); ger_b = ry.find("\n== Infinitive vs Gerund ==", ger_a)
+if ger_a < 0 or ger_b < 0: erros.append("seção Gerund não achada"); ger = ""
+else: ger = ry[ger_a:ger_b]
+te_tab = _tab_conj(ger, "=== Gerund: Conjugation table ===", "do gerúndio")
+te_ex = _tab_ex(ger, "|+ style=text-align:left | Infinitive form example sentences", "do gerúndio")
+NIH2 = r"\{\{#invoke:nihongo\|nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}"
+NIH3 = r"\{\{#invoke:nihongo\|nihongo\|\|([^|{}]*)\|([^|{}]*)\|\{\{gloss\|([^{}]*)\}\}\}\}"
+def _tab_sub(txt):
+    a = txt.find("|+ style=text-align:left | Gerund: Subsidiary example sentences"); b = txt.find("\n|}", a)
+    if a < 0 or b < 0: erros.append("tabela dos auxiliares não achada"); return []
+    t = _limpa13(txt[a:b]).replace("'" * 4, "'" * 3); L = []; orig = sub = None; func = None; contr = None
+    for bl in re.split(r"\n\|-", t)[1:]:
+        heads = [x[2:].strip() for x in bl.strip().split("\n") if x.startswith("! ")]
+        cels = [x[2:].strip() for x in bl.strip().split("\n") if x.startswith("| ")]
+        if len(heads) >= 2 and "nihongo" in heads[0]:
+            h0 = re.sub(r"^rowspan=\d+ \| ", "", heads[0]); h1 = re.sub(r"^rowspan=\d+ \| ", "", heads[1])
+            m0 = re.search(NIH3, h0); g0 = m0.group(3) if m0 else None
+            if not m0: m0 = re.search(NIH2, h0)
+            m1 = re.search(NIH2, h1)
+            if not (m0 and m1): erros.append("cabeçalho de auxiliar ilegível: " + h0[:80]); continue
+            orig = {"k": m0.group(1), "r": m0.group(2), "en": g0}
+            sub = {"k": m1.group(1), "r": m1.group(2).replace("\u2011", "-")}; contr = None
+        j = next((i for i, c in enumerate(cels) if re.fullmatch(r"\{\{#invoke:nihongo\|nihongo\|\|[^|{}]*\|[^|{}]*\}\}", c)), None)
+        if j is None or j < 1 or not orig: continue
+        m = re.fullmatch(NIH2, cels[j]); jp, ro = m.group(1), m.group(2)
+        if j >= 2: contr = re.sub(r"^rowspan=\d+ \| ", "", cels[j - 2])
+        if len(cels) > j + 1: func = re.sub(r"^rowspan=\d+ \| ", "", cels[j + 1])
+        en = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", cels[j - 1]).replace("'''", "").replace("''", "")
+        L.append({"orig": orig, "sub": sub, "en": en, "jp": jp.replace("'''", ""), "ro": ro.replace("'''", ""), "bjp": re.findall(r"'''(.+?)'''", jp), "bro": re.findall(r"'''(.+?)'''", ro),
+                  "func": re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", func or "").replace("''", "").strip(), "trecho": cels[j][:300]})
+    return L
+te_sub = _tab_sub(ger)
+if len(te_tab) < 20: erros.append("tabela do gerúndio: li %d linhas" % len(te_tab))
+if len(te_ex) < 25: erros.append("frases do gerúndio: li %d" % len(te_ex))
+if len(te_sub) < 80: erros.append("frases dos auxiliares: li %d" % len(te_sub))
+gl = _limpa13(_pre13(ger))
+for c, a, b in [
+    ("te_def", "The '''gerund'''", "with some restrictions."),
+    ("te_kudasai", "While the gerund often occurs as a conjunctive clause before a conclusive one", "alone"),
+    ("te_regra", "The gerund is created by using the", "suffix:"),
+    ("te_adj", "Adjectival gerunds end in", "infinitive ''‑ku''."),
+    ("te_naide", "The auxiliary ''‑nai de''", "adjectives:"),
+    ("te_soadj", "After adjectives, only the auxiliary", "is used:"),
+    ("te_hira", "The current orthographic convention is to spell subsidiaries only in hiragana", "derive from."),
+    ("te_cadeia", "Subsidiaries can be chained together", "etc."),
+    ("te_vago", "The various meanings are not as discrete as this table suggests.", "interpretation."),
+    ("te_wa", "With ''wa'' (\"as for\"", "clause"),
+    ("te_miru", "means \"try reading\" with", "meaning \"see\"."),
+    ("te_favor", "all of which literally mean \"give\", can be used to convey favors", "other verbs."),
+    ("te_cha", "''‑Te/‑de wa'', can colloquially contract to", "(a)")]:
+    nota10(c, gl, "Japanese conjugation (ren'yōkei base)", a, b)
+sai["forma_te"] = {"tab": te_tab, "ex": te_ex, "sub": te_sub}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
