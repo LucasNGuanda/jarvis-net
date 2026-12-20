@@ -270,6 +270,29 @@ NOTAS_PT.update({
     "ho_uso": "O estilo informal é usado entre amigos; o distante ou polido, por quem está abaixo ao falar com quem está acima, e entre desconhecidos ou conhecidos casuais; e o formal, em geral, na escrita ou em discursos preparados.",
     "gr_contr": "Na fala, combinações comuns de conjugação e verbo auxiliar se contraem de um jeito bastante regular.",
 })
+NOTAS_PT.update({
+    "nm_escrita": "Há dois jeitos de escrever os números em japonês: com algarismos arábicos (1, 2, 3) ou com numerais chineses (一, 二, 三). Os arábicos são mais usados na escrita horizontal, e os chineses são mais comuns na escrita vertical.",
+    "nm_cardinal": "No japonês moderno, os números cardinais, menos o 4 e o 7, em geral levam a leitura on.",
+    "nm_yon": "Como já se disse, yon (4) e nana (7) são preferidos a shi e shichi. Diz-se que é porque shi também é a leitura da palavra 死 (morte), o que faz dela uma leitura de azar; e shichi pode soar parecido demais com ichi (1), shi ou hachi (8).",
+    "nm_ichi": "A partir de dez mil (万), os números começam com 一 (ichi) quando nenhum algarismo viria antes. Ou seja, 100 é só 百 (hyaku), e 1000 é só 千 (sen), mas 10000 é 一万 (ichiman), e não só *man.",
+    "nm_rendaku": "Há algumas mudanças de som nos números maiores, com consoantes que ficam sonoras ou dobradas, como acontece normalmente em japonês (rendaku): por exemplo, roku \"seis\" e hyaku \"cem\" dão roppyaku \"seiscentos\".",
+    "nm_issen": "E, se 千 (sen) vem logo antes do nome de uma potência de dez mil, normalmente se junta 一 (ichi) antes de 千, o que dá 一千 (issen). Ou seja, 10.000.000 (lido 1000,0000) se lê normalmente 一千万 (issenman). Mas, se 千 não vem logo antes do nome da potência, o 一 é opcional: 15.000.000 (1500,0000) se lê 千五百万 (sengohyakuman) ou 一千五百万 (issengohyakuman), assim como 1500 se lê 千五百 (sengohyaku) ou 一千五百 (issengohyaku).",
+    "nm_maior": "Nos números acima de 10, os elementos se juntam do maior para o menor, e os zeros ficam subentendidos.",
+    "nm_zutsu": "Os números distributivos se formam de modo regular com um número cardinal, um contador e o sufixo ずつ (-zutsu), como em 一人ずつ (hitori-zutsu, uma pessoa de cada vez, uma pessoa cada).",
+    "nm_tel": "Além disso, o dois e o cinco se pronunciam com vogal longa nos números de telefone (にい nī e ごお gō).",
+    "ct_def": "Em japonês, os contadores são palavras de medida usadas com números para contar coisas, ações e acontecimentos. Os contadores vêm logo depois do número.",
+    "ct_sozinho": "Os contadores não são palavras independentes; precisam vir com um número na frente. O número pode ser impreciso: 何 nan ou, menos comum, 幾 iku podem querer dizer \"alguns, vários, muitos\" e, em perguntas, \"que, quantos, quanto\".",
+    "ct_pos": "Na gramática, o grupo número + contador pode vir antes do substantivo, como modificador, ou depois dele e antes do verbo, como advérbio, e nesse caso alguns grupos mudam o acento. No primeiro caso, o grupo se refere a um conjunto específico daquela quantidade de coisas ou pessoas; no segundo, a qualquer combinação, não específica, daquela quantidade.",
+    "ct_hiki": "Por exemplo, 匹 hiki costuma ser usado para todos os animais, de qualquer tamanho. Mas muitos falantes preferem o contador tradicionalmente correto, 頭 tō, para animais grandes, como cavalos.",
+    "ct_euf": "Há mudanças sistemáticas quando certos números vêm antes de contadores que começam com certos sons. Por exemplo, 一 ichi + 回 kai → 一回 ikkai.",
+    "ct_var": "Essas mudanças são seguidas com bastante regularidade, mas existem exceções e variações entre falantes. Onde a variação é comum, a tabela lista mais de uma forma.",
+    "ct_crianca": "Os números tradicionais são usados por crianças pequenas, e para elas, ao dizer a idade, no lugar do contador de idade 歳 (ou 才) sai.",
+    "ct_trad": "Alguns contadores, principalmente 日 nichi e 人 nin, usam os números tradicionais para alguns números, como mostra a tabela.",
+    "ct_alt": "Nana e shichi são alternativas para 7, yon e shi para 4, e kyū e ku para 9. Nesses três pares, nana, yon e kyū são, respectivamente, os mais usados.",
+    "ct_kai": "Enquanto 回 kai (vezes) e 銭 sen (0,01 iene, hoje pouco usado) seguem as mudanças de som da tabela, os homófonos 階 kai (andares de um prédio) e 千 sen (1000) são um pouco diferentes, embora nem todos os falantes sigam essas diferenças. Assim, 三階 (\"terceiro andar\") pode ser lido sankai ou sangai, enquanto 三回 (\"três vezes\") só pode ser lido sankai.",
+    "ct_ord": "Para transformar um contador num número ordinal, que indica a posição numa sequência, junta-se 目 me ao fim do contador. Assim, \"uma vez\" é 一回 ikkai, e \"a primeira vez\" é 一回目 ikkaime.",
+    "ct_ord2": "Essa regra não é seguida com rigor, porém: contadores sem o sufixo me costumam ser usados tanto com sentido cardinal como ordinal. Por exemplo, 三階 sangai pode querer dizer \"três andares\" e \"terceiro andar\".",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1030,6 +1053,77 @@ for c in INF["contr"]:
     CONTR.append(dict(c, pt=CT_PT[c["ex"]["en"]]))
 INFO = {"frases": FRI, "niveis": NIVS, "pares": PARES13, "contr": CONTR, "medida": {"frases": len(FRI), "pares": len(PARES13), "contr": len(CONTR)}}
 
+
+# ---------------------------------------------------------------- numerais e contadores (JG14)
+# À mão: os nomes curtos e a tradução do uso de cada contador (CT14_PT, com a palavra em inglês que tem de estar no uso da fonte),
+# a tradução das frases de exemplo (CEX_PT). Conferido aqui: kana × leitura das tabelas (pela regra do kana do site), o kana das
+# centenas e milhares (montado da leitura e relido), os números tradicionais, e que a tabela de mudanças só tem as colunas da fonte.
+NU = D["numeros"]
+def _r(s): return s.replace("-", "").replace(" ", "")
+TAB14 = []
+for x in NU["tab"]:
+    pref = x["pref"]; exige(pref, "número sem leitura preferida: %s" % x["n"])
+    pk = pref["k"].replace("・", "")
+    exige(romaji(pk) == _r(pref["r"]).replace("ū", "uu").replace("ō", "ou") or romaji(pk) == _r(pref["r"]), "kana × leitura do número %s: %s %s" % (x["n"], pk, romaji(pk)))
+    TAB14.append({"n": x["n"], "k": x["k"], "on": x["on"], "onTx": x["onTx"], "kun": x["kun"], "kunTx": x["kunTx"], "arc": x["arc"], "pref": {"k": pk, "r": pref["r"]}})
+exige(len(TAB14) >= 30, "tabela dos números curta")
+MULT14 = {}
+for lin, cel in NU["mult"].items():
+    out = []
+    for i, rs in enumerate(cel):
+        L = []
+        for r in rs:
+            k = de_romaji(r.replace("ū", "uu"))
+            exige(k and romaji(k) == r, "centena/milhar sem kana: %s %s" % (r, k)); L.append({"r": r, "k": k})
+        out.append(L)
+    MULT14[lin] = out
+TRAD14 = []
+for t in NU["trad"]:
+    exige(romaji(t["kana"]) == t["r"], "número tradicional: %s %s" % (t["kana"], t["r"])); TRAD14.append(t)
+CT14_PT = {"部/bu": ["exemplares", "exemplares de revista ou jornal, ou outros maços de papel", "magazine"],
+    "台/dai": ["máquinas", "carros, bicicletas, máquinas, aparelhos mecânicos, eletrodomésticos", "machines"],
+    "杯/hai": ["copos", "copos e taças de bebida, colheradas; sépias, polvos, caranguejos, lulas, abalones; barcos (gíria)", "drink"],
+    "匹/hiki": ["animais pequenos", "animais pequenos, insetos, peixes, répteis, anfíbios, oni (demônios)", "Small animals"],
+    "本/hon": ["coisas compridas", "objetos compridos e finos: rios, estradas, trilhos, gravatas, lápis, garrafas, violões; também ligações telefônicas, linhas de trem ou de ônibus, filmes, pontos em esportes", "Long, thin objects"],
+    "階/kai": ["andares", "número de andares de um prédio", "floors"],
+    "個/ko": ["coisas pequenas", "indica que a coisa é pequena e/ou redonda; também unidades militares", "small and/or round"],
+    "枚/mai": ["coisas finas e planas", "objetos finos e planos: folhas de papel, fotos, pratos, peças de roupa", "Thin, flat objects"],
+    "名/mei": ["pessoas (polido)", "pessoas, de modo polido (名 quer dizer \"nome\")", "People (polite)"],
+    "面/men": ["superfícies largas", "objetos largos e planos: espelhos, tabuleiros de jogo, fases de videogame, paredes de um cômodo, quadras de tênis", "Broad, flat objects"],
+    "人/nin": ["pessoas", "pessoas (com as exceções da tabela)", "People (but see"],
+    "人/ri": ["pessoas (1 e 2)", "pessoas, só nas palavras 一人 (hitori) e 二人 (futari)", "used in the words"],
+    "冊/satsu": ["livros", "livros", "Books"],
+    "つ/tsu": ["coisas em geral", "contador geral, que forma os números nativos 一つ, 二つ, 三つ…", "General-purpose counter"],
+    "話/wa": ["episódios", "histórias, episódios de série de TV etc.", "episodes"],
+    "倍/bai": ["vezes (multiplicação)", "múltiplos: o dobro, o triplo…", "Multiples"],
+    "番/ban": ["posição", "posição, vez, partidas esportivas", "Position"],
+    "度/do": ["vezes, graus", "ocorrências, número de vezes, graus de temperatura ou de ângulo", "Occurrences"],
+    "畳/jō": ["tatames", "tatames; o tamanho de um cômodo japonês se dá em tatames", "Tatami"],
+    "回/kai": ["vezes", "ocorrências, número de vezes", "Occurrences"]}
+CONT14 = []
+for c in NU["cont"]:
+    if c["cat"].startswith("Time"): continue
+    ch = c["k"][0] + "/" + c["r"][0]
+    exige(ch in CT14_PT, "contador sem tradução: " + ch); t = CT14_PT[ch]
+    exige(t[2] in c["uso"], "uso do contador %s não traz '%s'" % (ch, t[2]))
+    for k_, r_ in zip(c["kana"], c["r"]): exige(romaji(k_) == r_, "kana × leitura do contador %s: %s %s" % (ch, k_, r_))
+    CONT14.append({"k": c["k"], "kana": c["kana"], "r": c["r"], "cat": c["cat"], "uso": c["uso"], "freq": c["freq"], "nome": t[0], "pt": t[1]})
+exige(len(CONT14) == len(CT14_PT), "contador traduzido que não está na fonte")
+CTEMPO14 = [{"k": c["k"], "kana": c["kana"], "r": c["r"], "uso": c["uso"]} for c in NU["cont"] if c["cat"].startswith("Time")]
+for e in NU["euf"]:
+    exige(set(e["cols"]) == set("kstfhpw"), "colunas da tabela de mudanças: " + e["num"])
+    for col, L in e["cols"].items():
+        for x in L: exige(romaji(x["kana"]).startswith(x["r"]), "mudança de som: %s %s %s" % (e["num"], x["kana"], x["r"]))
+CEX_PT = {"二匹の犬": "dois cachorros", "犬二匹": "dois cachorros", "何名様": "alguns convidados", "何名様？": "quantos convidados?",
+    "紙二枚": "duas folhas de papel", "パン一斤": "um pão de forma inteiro", "パン一枚": "uma fatia de pão",
+    "三本の鉛筆を下さい": "Por favor, me dê os três lápis.", "鉛筆を三本下さい": "Por favor, me dê três lápis (quaisquer).",
+    "六+匹→六匹": "seis + (animal pequeno) → seis animais pequenos", "一人": "uma pessoa", "二人": "duas pessoas", "三人": "três pessoas"}
+CEX14 = []
+for x in NU["cex"]:
+    exige(x["jp"] in CEX_PT, "frase de contador sem tradução: " + x["jp"]); CEX14.append(dict(x, pt=CEX_PT[x["jp"]]))
+exige(len(CEX14) == len(CEX_PT), "frase de contador traduzida que não está na fonte")
+NUMS = {"tab": TAB14, "mult": MULT14, "ex": NU["ex"], "trad": TRAD14, "cont": CONT14, "contTempo": CTEMPO14, "euf": NU["euf"], "exc": NU["exc"], "cex": CEX14}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1115,7 +1209,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

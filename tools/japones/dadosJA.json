@@ -94,6 +94,16 @@
    "nome": "Wikipedia (en), Honorific speech in Japanese",
    "url": "https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese numerals",
+   "url": "https://en.wikipedia.org/wiki/Japanese_numerals",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese counter word",
+   "url": "https://en.wikipedia.org/wiki/Japanese_counter_word",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2771,6 +2781,111 @@
    "en": "In speech, common combinations of conjugation and auxiliary verbs are contracted in a fairly regular manner.",
    "pagina": "Japanese grammar",
    "trecho": "In speech, common combinations of conjugation and auxiliary verbs are contracted in a fairly regular manner."
+  },
+  "nm_escrita": {
+   "en": "There are two ways of writing the numbers in Japanese: in Arabic numerals (1, 2, 3) or in Chinese numerals (一, 二, 三). The Arabic numerals are more often used in horizontal writing, and the Chinese numerals are more common in vertical writing.",
+   "pagina": "Japanese numerals",
+   "trecho": "There are two ways of writing the numbers in Japanese: in [[Arabic numerals]] (1, 2, 3) or in [[Chinese numerals]] (一, 二, 三). The Arabic numerals are more often used in [[Horizontal and vertical writing in East Asian scripts|horizontal writing]], and the Chinese numerals are more common in [[Horizontal and vertical writing in East Asian scripts|vertical writing]]."
+  },
+  "nm_cardinal": {
+   "en": "In modern Japanese, cardinal numbers except 4 and 7 are generally given the on readings.",
+   "pagina": "Japanese numerals",
+   "trecho": "In modern Japanese, cardinal numbers except 4 and 7 are generally given the on readings."
+  },
+  "nm_yon": {
+   "en": "As noted above, yon (4) and nana (7) are preferred to shi and shichi. It is purported that this is because shi is also the reading of the word 死 (death), which makes it an unlucky reading (see tetraphobia); while shichi may sound too similar to ichi (1), shi or hachi (8).",
+   "pagina": "Japanese numerals",
+   "trecho": "As noted above, yon (4) and nana (7) are preferred to shi and shichi. It is purported that this is because shi is also the reading of the word 死 (death), which makes it an unlucky reading (see [[tetraphobia]]); while shichi may sound too similar to ichi (1), shi or hachi (8)."
+  },
+  "nm_ichi": {
+   "en": "Starting at a myriad (万), numbers begin with 一 (ichi) if no digit would otherwise precede. That is, 100 is just 百 (hyaku), and 1000 is just 千 (sen), but 10000 is 一万 (ichiman), not just *man.",
+   "pagina": "Japanese numerals",
+   "trecho": "Starting at a myriad (万), numbers begin with 一 (ichi) if no digit would otherwise precede. That is, 100 is just 百 (hyaku), and 1000 is just 千 (sen), but 10000 is 一万 (ichiman), not just *man."
+  },
+  "nm_rendaku": {
+   "en": "There are some phonetic modifications to larger numbers involving voicing or gemination of certain consonants, as typically occurs in Japanese (i.e. rendaku): e.g. roku \"six\" and hyaku \"hundred\" yield roppyaku \"six hundred\".",
+   "pagina": "Japanese numerals",
+   "trecho": "There are some phonetic modifications to larger numbers involving [[Consonant voicing and devoicing|voicing]] or [[gemination]] of certain consonants, as typically occurs in Japanese (i.e. [[rendaku]]): e.g. roku \"six\" and hyaku \"hundred\" yield roppyaku \"six hundred\"."
+  },
+  "nm_issen": {
+   "en": "And, if 千 (sen) directly precedes the name of powers of myriad, 一 (ichi) is normally attached before 千 (sen), which yields 一千 (issen). That is, 10,000,000 (parsed as 1000,0000) is normally read as 一千万 (issenman). But if 千 (sen) does not directly precede the name of powers of myriad, attaching 一 (ichi) is optional. That is, 15,000,000 (1500,0000) is read as 千五百万 (sengohyakuman) or 一千五百万 (issengohyakuman), just as 1500 is read as 千五百 (sengohyaku) or 一千五百 (issengohyaku).",
+   "pagina": "Japanese numerals",
+   "trecho": "And, if 千 (sen) directly precedes the name of powers of [[myriad]], 一 (ichi) is normally attached before 千 (sen), which yields 一千 (issen). That is, 10,000,000 (parsed as 1000,0000) is normally read as 一千万 (issenman). But if 千 (sen) does ''not'' directly precede the name of powers of myriad, attaching 一 (ichi) is optional. That is, 15,000,000 (1500,0000) is read as 千五百万 (sengohyakuman) or 一千五百万 (is"
+  },
+  "nm_maior": {
+   "en": "In numbers above 10, elements are combined from largest to smallest, and zeros are implied.",
+   "pagina": "Japanese numerals",
+   "trecho": "In numbers above 10, elements are combined from largest to smallest, and zeros are implied."
+  },
+  "nm_zutsu": {
+   "en": "Distributive numbers are formed regularly from a cardinal number, a counter word, and the suffix ずつ (-zutsu), as in 一人ずつ (hitori-zutsu, one person at a time, one person each).",
+   "pagina": "Japanese numerals",
+   "trecho": "[[Distributive numeral|Distributive numbers]] are formed regularly from a cardinal number, a counter word, and the suffix ずつ (-zutsu), as in 一人ずつ (hitori-zutsu, one person at a time, one person each)."
+  },
+  "nm_tel": {
+   "en": "Additionally, two and five are pronounced with a long vowel in phone numbers (i.e. にい nī and ごお gō).",
+   "pagina": "Japanese numerals",
+   "trecho": "Additionally, two and five are pronounced with a long vowel in phone numbers (i.e. にい nī and ごお gō)."
+  },
+  "ct_def": {
+   "en": "In Japanese, counter words or counters are measure words used with numbers to count things, actions, and events. Counters are added directly after numbers.",
+   "pagina": "Japanese counter word",
+   "trecho": "In [[Japanese language|Japanese]], '''counter words''' or '''counters''' are [[measure word]]s used with [[Japanese numerals|numbers]] to count things, actions, and events. Counters are added directly after numbers."
+  },
+  "ct_sozinho": {
+   "en": "Counters are not independent words; they must appear with a numeric prefix. The number can be imprecise: 何 nan or, less commonly, 幾 iku, can both be used to mean \"some/several/many\", and, in questions, \"what/how many/how much\".",
+   "pagina": "Japanese counter word",
+   "trecho": "Counters are not independent words; they must appear with a numeric prefix.  The number can be imprecise: 何 nan or, less commonly, 幾 iku, can both be used to mean \"some/several/many\", and, in questions, \"what/how many/how much\"."
+  },
+  "ct_pos": {
+   "en": "Grammatically, a number–counter sequence can appear either before a noun as an attributive modifier, or after it and before the verb of the sentence as an adverb, in which case some sequences may change their accent. In the former case, the number–counter sequence refers to a specific group of that many things or people; in the latter, it refers to any non-specific combination of that many things or people.",
+   "pagina": "Japanese counter word",
+   "trecho": "Grammatically, a number–counter sequence can appear either ''before'' a noun as an ''attributive modifier'', or ''after'' it and before the verb of the sentence as an ''adverb'', in which case some sequences may change their accent. In the former case, the number–counter sequence refers to a specific group of that many things or people; in the latter, it refers to any non-specific combination of t"
+  },
+  "ct_hiki": {
+   "en": "For example, 匹 hiki (see below) is often used for all animals, regardless of size. However, many speakers will prefer to use the traditionally correct counter, 頭 tō, when speaking of larger animals such as horses.",
+   "pagina": "Japanese counter word",
+   "trecho": "For example, 匹 hiki (see below) is often used for all animals, regardless of size. However, many speakers will prefer to use the traditionally correct counter, 頭 tō, when speaking of larger animals such as horses."
+  },
+  "ct_euf": {
+   "en": "Systematic changes occur when particular numbers precede counters that begin with certain phonemes. For example, 一 ichi + 回 kai → 一回 ikkai.",
+   "pagina": "Japanese counter word",
+   "trecho": "Systematic changes occur when particular numbers precede counters that begin with certain phonemes. For example, 一 ichi + 回 kai → 一回 ikkai."
+  },
+  "ct_var": {
+   "en": "These changes are followed fairly consistently but exceptions and variations between speakers do exist. Where variations are common, more than one alternative is listed.",
+   "pagina": "Japanese counter word",
+   "trecho": "These changes are followed fairly consistently but exceptions and variations between speakers do exist. Where variations are common, more than one alternative is listed."
+  },
+  "ct_crianca": {
+   "en": "The traditional numbers are used by and for young children to give their ages, instead of using the age counter 歳 (or 才) sai.",
+   "pagina": "Japanese counter word",
+   "trecho": "The traditional numbers are used by and for young children to give their ages, instead of using the age counter 歳 (or 才) sai."
+  },
+  "ct_trad": {
+   "en": "Some counters, notably 日 nichi and 人 nin, use the traditional numerals for some numbers as shown in the table below.",
+   "pagina": "Japanese counter word",
+   "trecho": "Some counters, notably 日 nichi and 人 nin, use the traditional numerals for some numbers as shown in the table below."
+  },
+  "ct_alt": {
+   "en": "Nana and shichi are alternatives for 7, yon and shi are alternatives for 4, and kyū and ku are alternatives for 9. In those three pairs of options, nana, yon and kyū respectively are more commonly used.",
+   "pagina": "Japanese counter word",
+   "trecho": "Nana and shichi are alternatives for 7, yon and shi are alternatives for 4, and kyū and ku are alternatives for 9. In those three pairs of options, nana, yon and  kyū respectively are more commonly used."
+  },
+  "ct_kai": {
+   "en": "While 回 kai (occurrences) and 銭 sen (0.01 yen, now rarely used) follow the euphonic changes listed above, homophones 階 kai (stories/floors of a building) and 千 sen (1000) are slightly different as shown below, although these differences are not followed by all speakers. Thus 三階 (\"third floor\") can be read either sankai or sangai, while 三回 (\"three times\") can only be read sankai.",
+   "pagina": "Japanese counter word",
+   "trecho": "While 回 kai (occurrences) and 銭 sen (0.01 yen, now rarely used) follow the euphonic changes listed above, homophones 階 kai (stories/floors of a building) and 千 sen (1000) are slightly different as shown below, although these differences are not followed by all speakers. Thus 三階 (\"third floor\") can be read either san'''k'''ai or san'''g'''ai, while 三回 (\"three times\") can only be read san'''k'''ai."
+  },
+  "ct_ord": {
+   "en": "To transform a counter word into an ordinal number that denotes position in a sequence, 目 me is added to the end of the counter. Thus \"one time\" would be translated as 一回 ikkai, whereas \"the first time\" would be translated as 一回目 ikkaime.",
+   "pagina": "Japanese counter word",
+   "trecho": "To transform a counter word into an [[ordinal number (linguistics)|ordinal number]] that denotes position in a sequence, 目 me is added to the end of the counter.  Thus \"one time\" would be translated as 一回 ikkai, whereas \"the first time\" would be translated as 一回目 ikkaime."
+  },
+  "ct_ord2": {
+   "en": "This rule is inconsistent, however, as counters without the me suffix are often used interchangeably with cardinal and ordinal meanings. For example, 三階 sangai can mean both \"three floors\" and \"third floor.\"",
+   "pagina": "Japanese counter word",
+   "trecho": "This rule is inconsistent, however, as counters without the me suffix are often used interchangeably with cardinal and ordinal meanings.  For example, 三階 sangai can mean both \"three floors\" and \"third floor.\""
   }
  },
  "notas_brutas": {
@@ -28806,6 +28921,2342 @@
     "bpara": [
      "りゃ"
     ]
+   }
+  ]
+ },
+ "numeros": {
+  "tab": [
+   {
+    "n": 0,
+    "k": [
+     "零",
+     "〇"
+    ],
+    "on": [
+     {
+      "k": "れい",
+      "r": "rei"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "まる",
+      "r": "maru"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "ゼロ",
+     "r": "zero"
+    },
+    "trecho": " | align=\"right\" | [[0]] | {{wikt-lang|ja|零}} / {{wikt-lang|ja|〇}}{{sup|*}} | {{Nihongo||れい|rei}} | {{Nihongo||まる|maru}} | {{Nihongo||ゼロ|zero}} ([[loanword|loanword from English]], {{tlit|ja|[[Loanwords in Japanese|gairaigo]]}})"
+   },
+   {
+    "n": 1,
+    "k": [
+     "一"
+    ],
+    "on": [
+     {
+      "k": "いち",
+      "r": "ichi"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "ひと・つ",
+      "r": "hito(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "いち",
+     "r": "ichi"
+    },
+    "trecho": " | align=\"right\" | [[1]] | {{wikt-lang|ja|一}} | {{Nihongo||いち|ichi}} | {{Nihongo||ひと・つ|hito(tsu)}} | {{Nihongo||いち|ichi}}"
+   },
+   {
+    "n": 2,
+    "k": [
+     "二"
+    ],
+    "on": [
+     {
+      "k": "に",
+      "r": "ni"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "ふた・つ",
+      "r": "futa(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "に",
+     "r": "ni"
+    },
+    "trecho": " | align=\"right\" | [[2]] | {{wikt-lang|ja|二}} | {{Nihongo||に|ni}} | {{Nihongo||ふた・つ|futa(tsu)}} | {{Nihongo||に|ni}}"
+   },
+   {
+    "n": 3,
+    "k": [
+     "三"
+    ],
+    "on": [
+     {
+      "k": "さん",
+      "r": "san"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "みっ・つ",
+      "r": "mit(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "さん",
+     "r": "san"
+    },
+    "trecho": " | align=\"right\" | [[3]] | {{wikt-lang|ja|三}} | {{Nihongo||さん|san}} | {{Nihongo||みっ・つ|mit(tsu)}} | {{Nihongo||さん|san}}"
+   },
+   {
+    "n": 4,
+    "k": [
+     "四"
+    ],
+    "on": [
+     {
+      "k": "し",
+      "r": "shi"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "よん、よっ・つ",
+      "r": "yot(tsu)"
+     }
+    ],
+    "kunTx": [
+     "yon"
+    ],
+    "arc": false,
+    "pref": {
+     "k": "よん",
+     "r": "yon"
+    },
+    "trecho": " | align=\"right\" | [[4]] | {{wikt-lang|ja|四}} | {{Nihongo||し|shi}} | {{tlit|ja|yon}}, {{Nihongo||よん、よっ・つ|yot(tsu)}} | {{Nihongo||よん|yon}}"
+   },
+   {
+    "n": 5,
+    "k": [
+     "五"
+    ],
+    "on": [
+     {
+      "k": "ご",
+      "r": "go"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "いつ・つ",
+      "r": "itsu(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "ご",
+     "r": "go"
+    },
+    "trecho": " | align=\"right\" | [[5]] | {{wikt-lang|ja|五}} | {{Nihongo||ご|go}} | {{Nihongo||いつ・つ|itsu(tsu)}} | {{Nihongo||ご|go}}"
+   },
+   {
+    "n": 6,
+    "k": [
+     "六"
+    ],
+    "on": [
+     {
+      "k": "ろく",
+      "r": "roku"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "むっ・つ",
+      "r": "mut(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "ろく",
+     "r": "roku"
+    },
+    "trecho": " | align=\"right\" | [[6]] | {{wikt-lang|ja|六}} | {{Nihongo||ろく|roku}} | {{Nihongo||むっ・つ|mut(tsu)}} | {{Nihongo||ろく|roku}}"
+   },
+   {
+    "n": 7,
+    "k": [
+     "七"
+    ],
+    "on": [
+     {
+      "k": "しち",
+      "r": "shichi"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "なな・つ",
+      "r": "nana(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "なな",
+     "r": "nana"
+    },
+    "trecho": " | align=\"right\" | [[7]] | {{wikt-lang|ja|七}} | {{Nihongo||しち|shichi}} | {{Nihongo||なな・つ|nana(tsu)}} | {{Nihongo||なな|nana}}"
+   },
+   {
+    "n": 8,
+    "k": [
+     "八"
+    ],
+    "on": [
+     {
+      "k": "はち",
+      "r": "hachi"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "やっ・つ",
+      "r": "yat(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "はち",
+     "r": "hachi"
+    },
+    "trecho": " | align=\"right\" | [[8]] | {{wikt-lang|ja|八}} | {{Nihongo||はち|hachi}} | {{Nihongo||やっ・つ|yat(tsu)}} | {{Nihongo||はち|hachi}}"
+   },
+   {
+    "n": 9,
+    "k": [
+     "九"
+    ],
+    "on": [
+     {
+      "k": "く, きゅう",
+      "r": "kyū"
+     }
+    ],
+    "onTx": [
+     "ku"
+    ],
+    "kun": [
+     {
+      "k": "ここの・つ",
+      "r": "kokono(tsu)"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "きゅう",
+     "r": "kyū"
+    },
+    "trecho": " | align=\"right\" | [[9]] | {{wikt-lang|ja|九}} | {{tlit|ja|ku}}, {{Nihongo||く, きゅう|kyū}} | {{Nihongo||ここの・つ|kokono(tsu)}} | {{Nihongo||きゅう|kyū}}"
+   },
+   {
+    "n": 10,
+    "k": [
+     "十"
+    ],
+    "on": [
+     {
+      "k": "じゅう",
+      "r": "jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "とお",
+      "r": "tō"
+     }
+    ],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "じゅう",
+     "r": "jū"
+    },
+    "trecho": " | align=\"right\" | [[10]] | {{wikt-lang|ja|十}} | {{Nihongo||じゅう|jū}} | {{Nihongo||とお|tō}} | {{Nihongo||じゅう|jū}}"
+   },
+   {
+    "n": 20,
+    "k": [
+     "二十"
+    ],
+    "on": [
+     {
+      "k": "にじゅう",
+      "r": "ni-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "はた",
+      "r": "hata"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "にじゅう",
+     "r": "ni-jū"
+    },
+    "trecho": " | align=\"right\" | [[20 (number)|20]] | {{wikt-lang|ja|二十}} | {{Nihongo||にじゅう|ni-jū}} | {{Nihongo||はた|hata}}† | {{Nihongo||にじゅう|ni-jū}}"
+   },
+   {
+    "n": 30,
+    "k": [
+     "三十"
+    ],
+    "on": [
+     {
+      "k": "さんじゅう",
+      "r": "san-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "みそ",
+      "r": "miso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "さんじゅう",
+     "r": "san-jū"
+    },
+    "trecho": " | align=\"right\" | [[30 (number)|30]] | {{wikt-lang|ja|三十}} | {{Nihongo||さんじゅう|san-jū}} | {{Nihongo||みそ|miso}}† | {{Nihongo||さんじゅう|san-jū}}"
+   },
+   {
+    "n": 40,
+    "k": [
+     "四十"
+    ],
+    "on": [
+     {
+      "k": "しじゅう",
+      "r": "shi-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "よそ",
+      "r": "yoso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "よんじゅう",
+     "r": "yon-jū"
+    },
+    "trecho": " | align=\"right\" | [[40 (number)|40]] | {{wikt-lang|ja|四十}} | {{Nihongo||しじゅう|shi-jū}} | {{Nihongo||よそ|yoso}}† | {{Nihongo||よんじゅう|yon-jū}}"
+   },
+   {
+    "n": 50,
+    "k": [
+     "五十"
+    ],
+    "on": [
+     {
+      "k": "ごじゅう",
+      "r": "go-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "いそ",
+      "r": "iso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "ごじゅう",
+     "r": "go-jū"
+    },
+    "trecho": " | align=\"right\" | [[50 (number)|50]] | {{wikt-lang|ja|五十}} | {{Nihongo||ごじゅう|go-jū}} | {{Nihongo||いそ|iso}}† | {{Nihongo||ごじゅう|go-jū}}"
+   },
+   {
+    "n": 60,
+    "k": [
+     "六十"
+    ],
+    "on": [
+     {
+      "k": "ろくじゅう",
+      "r": "roku-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "むそ",
+      "r": "muso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "ろくじゅう",
+     "r": "roku-jū"
+    },
+    "trecho": " | align=\"right\" | [[60 (number)|60]] | {{wikt-lang|ja|六十}} | {{Nihongo||ろくじゅう|roku-jū}} | {{Nihongo||むそ|muso}}† | {{Nihongo||ろくじゅう|roku-jū}}"
+   },
+   {
+    "n": 70,
+    "k": [
+     "七十"
+    ],
+    "on": [
+     {
+      "k": "しちじゅう",
+      "r": "shichi-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "ななそ",
+      "r": "nanaso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "ななじゅう",
+     "r": "nana-jū"
+    },
+    "trecho": " | align=\"right\" | [[70 (number)|70]] | {{wikt-lang|ja|七十}} | {{Nihongo||しちじゅう|shichi-jū}} | {{Nihongo||ななそ|nanaso}}† | {{Nihongo||ななじゅう|nana-jū}}"
+   },
+   {
+    "n": 80,
+    "k": [
+     "八十"
+    ],
+    "on": [
+     {
+      "k": "はちじゅう",
+      "r": "hachi-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "やそ",
+      "r": "yaso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "はちじゅう",
+     "r": "hachi-jū"
+    },
+    "trecho": " | align=\"right\" | [[80 (number)|80]] | {{wikt-lang|ja|八十}} | {{Nihongo||はちじゅう|hachi-jū}} | {{Nihongo||やそ|yaso}}† | {{Nihongo||はちじゅう|hachi-jū}}"
+   },
+   {
+    "n": 90,
+    "k": [
+     "九十"
+    ],
+    "on": [
+     {
+      "k": "くじゅう",
+      "r": "ku-jū"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "ここのそ",
+      "r": "kokonoso"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "きゅうじゅう",
+     "r": "kyū-jū"
+    },
+    "trecho": " | align=\"right\" | [[90 (number)|90]] | {{wikt-lang|ja|九十}} | {{Nihongo||くじゅう|ku-jū}} | {{Nihongo||ここのそ|kokonoso}}† | {{Nihongo||きゅうじゅう|kyū-jū}}"
+   },
+   {
+    "n": 100,
+    "k": [
+     "百"
+    ],
+    "on": [
+     {
+      "k": "ひゃく, いっぴゃく",
+      "r": "ippyaku"
+     }
+    ],
+    "onTx": [
+     "hyaku"
+    ],
+    "kun": [
+     {
+      "k": "もも",
+      "r": "momo"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "ひゃく",
+     "r": "hyaku"
+    },
+    "trecho": " | align=\"right\" | [[100]] | {{wikt-lang|ja|百}} | {{tlit|ja|hyaku}}, {{Nihongo||ひゃく, いっぴゃく|ippyaku}} | {{Nihongo||もも|momo}}† | {{Nihongo||ひゃく|hyaku}}"
+   },
+   {
+    "n": 500,
+    "k": [
+     "五百"
+    ],
+    "on": [
+     {
+      "k": "ごひゃく",
+      "r": "go-hyaku"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "いお",
+      "r": "io"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "ごひゃく",
+     "r": "go-hyaku"
+    },
+    "trecho": " | align=\"right\" | [[500 (number)|500]] | {{wikt-lang|ja|五百}} | {{Nihongo||ごひゃく|go-hyaku}} | {{Nihongo||いお|io}}† | {{Nihongo||ごひゃく|go-hyaku}}"
+   },
+   {
+    "n": 800,
+    "k": [
+     "八百"
+    ],
+    "on": [
+     {
+      "k": "はっぴゃく",
+      "r": "hap-pyaku"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "やお",
+      "r": "yao"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "はっぴゃく",
+     "r": "hap-pyaku"
+    },
+    "trecho": " | align=\"right\" | [[800 (number)|800]] | {{wikt-lang|ja|八百}} | {{Nihongo||はっぴゃく|hap-pyaku}} | {{Nihongo||やお|yao}}† | {{Nihongo||はっぴゃく|hap-pyaku}}"
+   },
+   {
+    "n": 1000,
+    "k": [
+     "千"
+    ],
+    "on": [
+     {
+      "k": "せん",
+      "r": "sen"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "ち",
+      "r": "chi"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "せん",
+     "r": "sen"
+    },
+    "trecho": " | align=\"right\" | [[1000 (number)|1,000]] | {{wikt-lang|ja|千}} | {{Nihongo||せん|sen}} | {{Nihongo||ち|chi}}† | {{Nihongo||せん|sen}}"
+   },
+   {
+    "n": 10000,
+    "k": [
+     "万"
+    ],
+    "on": [
+     {
+      "k": "まん",
+      "r": "man"
+     }
+    ],
+    "onTx": [],
+    "kun": [
+     {
+      "k": "よろず",
+      "r": "yorozu"
+     }
+    ],
+    "kunTx": [],
+    "arc": true,
+    "pref": {
+     "k": "まん",
+     "r": "man"
+    },
+    "trecho": " | align=\"right\" | [[10,000]] | {{wikt-lang|ja|万}} | {{Nihongo||まん|man}} | {{Nihongo||よろず|yorozu}}† | {{Nihongo||まん|man}}"
+   },
+   {
+    "n": 100000000,
+    "k": [
+     "億"
+    ],
+    "on": [
+     {
+      "k": "おく",
+      "r": "oku"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "おく",
+     "r": "oku"
+    },
+    "trecho": " | align=\"right\" | [[100,000,000]] | {{wikt-lang|ja|億}} | {{Nihongo||おく|oku}} |— | {{Nihongo||おく|oku}}"
+   },
+   {
+    "n": 1000000000000,
+    "k": [
+     "兆"
+    ],
+    "on": [
+     {
+      "k": "ちょう",
+      "r": "chō"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "ちょう",
+     "r": "chō"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)#1012|10<sup>12</sup>]] | {{wikt-lang|ja|兆}} | {{Nihongo||ちょう|chō}} |— | {{Nihongo||ちょう|chō}}"
+   },
+   {
+    "n": 10000000000000000,
+    "k": [
+     "京"
+    ],
+    "on": [
+     {
+      "k": "けい",
+      "r": "kei"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "けい",
+     "r": "kei"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>16</sup>]] | {{wikt-lang|ja|京}} | {{Nihongo||けい|kei}} |— | {{Nihongo||けい|kei}}"
+   },
+   {
+    "n": 100000000000000000000,
+    "k": [
+     "垓"
+    ],
+    "on": [
+     {
+      "k": "がい",
+      "r": "gai"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "がい",
+     "r": "gai"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>20</sup>]] | {{wikt-lang|ja|垓}} | {{Nihongo||がい|gai}} |— | {{Nihongo||がい|gai}}"
+   },
+   {
+    "n": 1000000000000000000000000,
+    "k": [
+     "𥝱"
+    ],
+    "on": [
+     {
+      "k": "じょ",
+      "r": "jo"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "じょ",
+     "r": "jo"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>24</sup>]] | {{wikt-lang|ja|𥝱}} | {{Nihongo||じょ|jo}} |— | {{Nihongo||じょ|jo}}"
+   },
+   {
+    "n": 10000000000000000000000000000,
+    "k": [
+     "穣"
+    ],
+    "on": [
+     {
+      "k": "じょう",
+      "r": "jō"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "じょう",
+     "r": "jō"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>28</sup>]] | {{wikt-lang|ja|穣}} | {{Nihongo||じょう|jō}} |— | {{Nihongo||じょう|jō}}"
+   },
+   {
+    "n": 100000000000000000000000000000000,
+    "k": [
+     "溝"
+    ],
+    "on": [
+     {
+      "k": "こう",
+      "r": "kō"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "こう",
+     "r": "kō"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>32</sup>]] | {{wikt-lang|ja|溝}} | {{Nihongo||こう|kō}} |— | {{Nihongo||こう|kō}}"
+   },
+   {
+    "n": 1000000000000000000000000000000000000,
+    "k": [
+     "澗"
+    ],
+    "on": [
+     {
+      "k": "かん",
+      "r": "kan"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "かん",
+     "r": "kan"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>36</sup>]] | {{wikt-lang|ja|澗}} | {{Nihongo||かん|kan}} |— | {{Nihongo||かん|kan}}"
+   },
+   {
+    "n": 10000000000000000000000000000000000000000,
+    "k": [
+     "正"
+    ],
+    "on": [
+     {
+      "k": "せい",
+      "r": "sei"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "せい",
+     "r": "sei"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>40</sup>]] | {{wikt-lang|ja|正}} | {{Nihongo||せい|sei}} |— | {{Nihongo||せい|sei}}"
+   },
+   {
+    "n": 100000000000000000000000000000000000000000000,
+    "k": [
+     "載"
+    ],
+    "on": [
+     {
+      "k": "さい",
+      "r": "sai"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "さい",
+     "r": "sai"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>44</sup>]] | {{wikt-lang|ja|載}} | {{Nihongo||さい|sai}} |— | {{Nihongo||さい|sai}}"
+   },
+   {
+    "n": 1000000000000000000000000000000000000000000000000,
+    "k": [
+     "極"
+    ],
+    "on": [
+     {
+      "k": "ごく",
+      "r": "goku"
+     }
+    ],
+    "onTx": [],
+    "kun": [],
+    "kunTx": [],
+    "arc": false,
+    "pref": {
+     "k": "ごく",
+     "r": "goku"
+    },
+    "trecho": " | align=\"right\" | [[Orders of magnitude (numbers)|10<sup>48</sup>]] | {{wikt-lang|ja|極}} | {{Nihongo||ごく|goku}} |— | {{Nihongo||ごく|goku}}"
+   }
+  ],
+  "mult": {
+   "100": [
+    [
+     "hyaku",
+     "ippyaku"
+    ],
+    [
+     "nihyaku"
+    ],
+    [
+     "sanbyaku"
+    ],
+    [
+     "yonhyaku"
+    ],
+    [
+     "gohyaku"
+    ],
+    [
+     "roppyaku"
+    ],
+    [
+     "nanahyaku"
+    ],
+    [
+     "happyaku"
+    ],
+    [
+     "kyūhyaku"
+    ]
+   ],
+   "1000": [
+    [
+     "sen",
+     "issen"
+    ],
+    [
+     "nisen"
+    ],
+    [
+     "sanzen"
+    ],
+    [
+     "yonsen"
+    ],
+    [
+     "gosen"
+    ],
+    [
+     "rokusen"
+    ],
+    [
+     "nanasen"
+    ],
+    [
+     "hassen"
+    ],
+    [
+     "kyūsen"
+    ]
+   ]
+  },
+  "ex": [
+   {
+    "n": 11,
+    "k": "十一",
+    "r": [
+     "jū ichi"
+    ],
+    "en": "Ten and one"
+   },
+   {
+    "n": 17,
+    "k": "十七",
+    "r": [
+     "jū nana",
+     "jū shichi"
+    ],
+    "en": "Ten and seven"
+   },
+   {
+    "n": 151,
+    "k": "百五十一",
+    "r": [
+     "hyaku go-jū ichi"
+    ],
+    "en": "Hundred, five tens and one"
+   },
+   {
+    "n": 302,
+    "k": "三百二",
+    "r": [
+     "san-byaku ni"
+    ],
+    "en": "Three hundreds and two"
+   },
+   {
+    "n": 469,
+    "k": "四百六十九",
+    "r": [
+     "yon-hyaku roku-jū kyū"
+    ],
+    "en": "Four hundreds, six tens and nine"
+   },
+   {
+    "n": 2025,
+    "k": "二千二十五",
+    "r": [
+     "ni-sen ni-jū go"
+    ],
+    "en": "Two thousands, two tens and five"
+   }
+  ],
+  "trad": [
+   {
+    "n": 1,
+    "k": "一つ",
+    "r": "hitotsu",
+    "kana": "ひとつ"
+   },
+   {
+    "n": 2,
+    "k": "二つ",
+    "r": "futatsu",
+    "kana": "ふたつ"
+   },
+   {
+    "n": 3,
+    "k": "三つ",
+    "r": "mittsu",
+    "kana": "みっつ"
+   },
+   {
+    "n": 4,
+    "k": "四つ",
+    "r": "yottsu",
+    "kana": "よっつ"
+   },
+   {
+    "n": 5,
+    "k": "五つ",
+    "r": "itsutsu",
+    "kana": "いつつ"
+   },
+   {
+    "n": 6,
+    "k": "六つ",
+    "r": "muttsu",
+    "kana": "むっつ"
+   },
+   {
+    "n": 7,
+    "k": "七つ",
+    "r": "nanatsu",
+    "kana": "ななつ"
+   },
+   {
+    "n": 8,
+    "k": "八つ",
+    "r": "yattsu",
+    "kana": "やっつ"
+   },
+   {
+    "n": 9,
+    "k": "九つ",
+    "r": "kokonotsu",
+    "kana": "ここのつ"
+   },
+   {
+    "n": 10,
+    "k": "十",
+    "r": "tō",
+    "kana": "とお"
+   }
+  ],
+  "cont": [
+   {
+    "cat": "People and Things",
+    "kana": [
+     "ぶ"
+    ],
+    "r": [
+     "bu"
+    ],
+    "k": [
+     "部"
+    ],
+    "uso": "Copies of a magazine or newspaper, or other packets of papers",
+    "freq": false,
+    "trecho": "| {{lang|ja|ぶ}} {{translit|ja|bu}} | {{wikt-lang|ja|部}} | Copies of a magazine or newspaper, or other packets of papers"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "だい"
+    ],
+    "r": [
+     "dai"
+    ],
+    "k": [
+     "台"
+    ],
+    "uso": "Cars, bicycles, machines, mechanical devices, household appliances",
+    "freq": false,
+    "trecho": "| {{lang|ja|だい}} {{translit|ja|dai}} | {{wikt-lang|ja|台}} | Cars, bicycles, machines, mechanical devices, [[home appliance|household appliance]]s"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "はい",
+     "ぱい",
+     "ばい"
+    ],
+    "r": [
+     "hai",
+     "pai",
+     "bai"
+    ],
+    "k": [
+     "杯"
+    ],
+    "uso": "Cups and glasses of drink, spoonsful; cuttlefish, octopuses, crabs, squid, abalone, boats (slang)",
+    "freq": false,
+    "trecho": "| {{lang|ja|はい}} {{translit|ja|hai}}, {{lang|ja|ぱい}} {{translit|ja|pai}}, {{lang|ja|ばい}} {{translit|ja|bai}} | {{wikt-lang|ja|杯}} | Cups and glasses of drink, spoonsful; [[cuttlefish]], [[octopus]]es, [[crab]]s, [[squid]], [[abalone]], boats (slang)"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "ひき",
+     "ぴき",
+     "びき"
+    ],
+    "r": [
+     "hiki",
+     "piki",
+     "biki"
+    ],
+    "k": [
+     "匹"
+    ],
+    "uso": "Small animals, insects, fish, reptiles, amphibians, oni (demons/ogres)",
+    "freq": false,
+    "trecho": "| {{lang|ja|ひき}} {{translit|ja|hiki}}, {{lang|ja|ぴき}} {{translit|ja|piki}}, {{lang|ja|びき}} {{translit|ja|biki}} | {{wikt-lang|ja|匹}} | Small animals, insects, fish, reptiles, amphibians, [[oni (folklore)|oni]] (demons/ogres)"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "ほん",
+     "ぽん",
+     "ぼん"
+    ],
+    "r": [
+     "hon",
+     "pon",
+     "bon"
+    ],
+    "k": [
+     "本"
+    ],
+    "uso": "Long, thin objects: rivers, roads, train tracks, ties, pencils, bottles, guitars; also, metaphorically, telephone calls, train or bus routes, movies (see also: tsūwa), points or bounds in sports events. Although 本 also means \"book\", the counter for (modern codex format) books is satsu.",
+    "freq": true,
+    "trecho": "| {{lang|ja|ほん}} {{translit|ja|hon}}, {{lang|ja|ぽん}} {{translit|ja|pon}}, {{lang|ja|ぼん}} {{translit|ja|bon}} | {{wikt-lang|ja|本}} | '''frequently used word''' Long, thin objects: rivers, roads, train tracks, ties, pencils, bottles, guitars; also, metaphorically, telephone calls, train or bus routes,"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "かい",
+     "がい"
+    ],
+    "r": [
+     "kai",
+     "gai"
+    ],
+    "k": [
+     "階"
+    ],
+    "uso": "Number of floors, stories",
+    "freq": false,
+    "trecho": "| {{lang|ja|かい}} {{translit|ja|kai}}, {{lang|ja|がい}} {{translit|ja|gai}} | {{wikt-lang|ja|階}} | Number of floors, stories"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "こ"
+    ],
+    "r": [
+     "ko"
+    ],
+    "k": [
+     "個",
+     "箇",
+     "个",
+     "ヶ"
+    ],
+    "uso": "Implies that the item is small and/or round. 個 is also used for military units.",
+    "freq": true,
+    "trecho": "| {{lang|ja|こ}} {{translit|ja|ko}} | {{wikt-lang|ja|個}}, {{wikt-lang|ja|箇}}, {{wikt-lang|ja|个}}, or {{wikt-lang|ja|ヶ}} | '''frequently used word''' Implies that the item is small and/or round.<ref>{{Cite web|url=http://www.punipunijapan.com/japanese-counter-ko/|title = Counting Small Objects in Japa"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "まい"
+    ],
+    "r": [
+     "mai"
+    ],
+    "k": [
+     "枚"
+    ],
+    "uso": "Thin, flat objects: sheets of paper, photographs, plates, articles of clothing (see also: chaku)",
+    "freq": true,
+    "trecho": "| {{lang|ja|まい}} {{translit|ja|mai}} | {{wikt-lang|ja|枚}} | '''frequently used word''' Thin, flat objects: sheets of paper, photographs, plates, articles of clothing (see also: {{translit|ja|chaku}})"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "めい"
+    ],
+    "r": [
+     "mei"
+    ],
+    "k": [
+     "名"
+    ],
+    "uso": "People (polite) (名 means \"name\")",
+    "freq": false,
+    "trecho": "| {{lang|ja|めい}} {{translit|ja|mei}} | {{wikt-lang|ja|名}} | [[People]] (polite) ({{lang|ja|名}} means \"name\")"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "めん"
+    ],
+    "r": [
+     "men"
+    ],
+    "k": [
+     "面"
+    ],
+    "uso": "Broad, flat objects: mirrors, boards for board games (chess, igo, shogi), stages of computer games, walls of a room, tennis courts",
+    "freq": false,
+    "trecho": "| {{lang|ja|めん}} {{translit|ja|men}} | {{wikt-lang|ja|面}} | Broad, flat objects: mirrors, boards for board games (chess, igo, shogi), stages of [[computer game]]s, walls of a room, tennis courts"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "にん"
+    ],
+    "r": [
+     "nin"
+    ],
+    "k": [
+     "人"
+    ],
+    "uso": "People (but see table of exceptions below)",
+    "freq": false,
+    "trecho": "| {{lang|ja|にん}} {{translit|ja|nin}} | {{wikt-lang|ja|人}} | People (but see table of exceptions below)"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "り"
+    ],
+    "r": [
+     "ri"
+    ],
+    "k": [
+     "人"
+    ],
+    "uso": "People, used in the words 一人 (ひとり) and 二人 (ふたり)",
+    "freq": false,
+    "trecho": "| {{lang|ja|り}} {{translit|ja|ri}} | {{lang|ja|り}} or {{wikt-lang|ja|人}} | People, used in the words {{lang|ja|一人 (ひとり)}} and {{lang|ja|二人 (ふたり)}}"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "さつ"
+    ],
+    "r": [
+     "satsu"
+    ],
+    "k": [
+     "冊"
+    ],
+    "uso": "Books",
+    "freq": false,
+    "trecho": "| {{lang|ja|さつ}} {{translit|ja|satsu}} | {{wikt-lang|ja|冊}} | Books"
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "つ"
+    ],
+    "r": [
+     "tsu"
+    ],
+    "k": [
+     "つ"
+    ],
+    "uso": "General-purpose counter, used as part of the indigenous Japanese numbers 一つ (\"one thing\"), 二つ (\"two things\"), 三つ (\"three things\"), etc.",
+    "freq": true,
+    "trecho": "| {{lang|ja|つ}} {{translit|ja|tsu}} | {{lang|ja|[[wikt:つ#Etymology_4|つ]]}} | '''frequently used word''' General-purpose counter, used as part of the indigenous Japanese numbers {{lang|ja|一つ}} (\"one thing\"), {{lang|ja|二つ}} (\"two things\"), {{lang|ja|三つ}} (\"three things\"), etc."
+   },
+   {
+    "cat": "People and Things",
+    "kana": [
+     "わ"
+    ],
+    "r": [
+     "wa"
+    ],
+    "k": [
+     "話"
+    ],
+    "uso": "Stories, episodes of TV series, etc.",
+    "freq": false,
+    "trecho": "| {{lang|ja|わ}} {{translit|ja|wa}} | {{wikt-lang|ja|話}} | Stories, episodes of TV series, etc."
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "びょう"
+    ],
+    "r": [
+     "byō"
+    ],
+    "k": [
+     "秒"
+    ],
+    "uso": "Seconds",
+    "freq": false,
+    "trecho": "| {{lang|ja|びょう}} {{translit|ja|byō}} | {{wikt-lang|ja|秒}} | Seconds"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "ふん",
+     "ぷん"
+    ],
+    "r": [
+     "fun",
+     "pun"
+    ],
+    "k": [
+     "分"
+    ],
+    "uso": "Minutes",
+    "freq": false,
+    "trecho": "| {{lang|ja|ふん}} {{translit|ja|fun}}, {{lang|ja|ぷん}} {{translit|ja|pun}} | {{wikt-lang|ja|分}} | Minutes"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "がつ",
+     "つき"
+    ],
+    "r": [
+     "gatsu",
+     "tsuki"
+    ],
+    "k": [
+     "月"
+    ],
+    "uso": "Months of the year. Month-long periods when read tsuki (see also: kagetsu)",
+    "freq": false,
+    "trecho": "| {{lang|ja|がつ}} {{translit|ja|gatsu}}, also {{lang|ja|つき}} {{translit|ja|tsuki}} | {{wikt-lang|ja|月}} | Months of the year. Month-long periods when read {{translit|ja|tsuki}} (see also: {{translit|ja|kagetsu}})"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "はく",
+     "ぱく"
+    ],
+    "r": [
+     "haku",
+     "paku"
+    ],
+    "k": [
+     "泊"
+    ],
+    "uso": "Nights of a stay",
+    "freq": false,
+    "trecho": "| {{lang|ja|はく}} {{translit|ja|haku}}, {{lang|ja|ぱく}} {{translit|ja|paku}} | {{wikt-lang|ja|泊}} | Nights of a stay"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "じ"
+    ],
+    "r": [
+     "ji"
+    ],
+    "k": [
+     "時"
+    ],
+    "uso": "Hours of the day",
+    "freq": false,
+    "trecho": "| {{lang|ja|じ}} {{translit|ja|ji}} | {{wikt-lang|ja|時}} | Hours of the day"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "じかん"
+    ],
+    "r": [
+     "jikan"
+    ],
+    "k": [
+     "時間"
+    ],
+    "uso": "Hour-long periods",
+    "freq": false,
+    "trecho": "| {{lang|ja|じかん}} {{translit|ja|jikan}} | {{wikt-lang|ja|時間}} | Hour-long periods"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "か"
+    ],
+    "r": [
+     "ka"
+    ],
+    "k": [
+     "日"
+    ],
+    "uso": "Day of the month",
+    "freq": false,
+    "trecho": "| {{lang|ja|か}} {{translit|ja|ka}} | {{wikt-lang|ja|日}} | Day of the month"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "かげつ"
+    ],
+    "r": [
+     "kagetsu"
+    ],
+    "k": [
+     "ヶ月"
+    ],
+    "uso": "Month-long periods (see also: gatsu). 箇 is normally abbreviated using a small katakana ヶ in modern Japanese. Alternatively 個, hiragana か, small katakana ヵ and full-size katakana カ & ケ can also be seen, although only か is similarly frequent.",
+    "freq": false,
+    "trecho": "| {{lang|ja|かげつ}} {{translit|ja|kagetsu}} | {{wikt-lang|ja|ヶ月}}, {{lang|ja|箇月}} | Month-long periods (see also: {{translit|ja|gatsu}}). {{lang|ja|箇}} is normally abbreviated using a small [[katakana]] {{lang|ja|[[ヶ]]}} in modern Japanese. Alternatively {{lang|ja|個}}, hiragana {{lang|ja|か}}, small ka"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "ねん"
+    ],
+    "r": [
+     "nen"
+    ],
+    "k": [
+     "年"
+    ],
+    "uso": "Years, school years (grades); not years of age",
+    "freq": false,
+    "trecho": "| {{lang|ja|ねん}} {{translit|ja|nen}} | {{wikt-lang|ja|年}} | Years, school years (grades); not years of age"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "にち"
+    ],
+    "r": [
+     "nichi"
+    ],
+    "k": [
+     "日"
+    ],
+    "uso": "Days of the month (but see table of exceptions below)",
+    "freq": false,
+    "trecho": "| {{lang|ja|にち}} {{translit|ja|nichi}} | {{wikt-lang|ja|日}} | Days of the month (but see table of exceptions below)"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "さい"
+    ],
+    "r": [
+     "sai"
+    ],
+    "k": [
+     "歳",
+     "才"
+    ],
+    "uso": "Years of age (才 is used informally as a ryakuji)",
+    "freq": false,
+    "trecho": "| {{lang|ja|さい}} {{translit|ja|sai}} | {{wikt-lang|ja|歳}} (or {{wikt-lang|ja|才}}) | Years of age ({{lang|ja|才}} is used informally as a [[ryakuji]])"
+   },
+   {
+    "cat": "Time, Calendar, etc.",
+    "kana": [
+     "しゅう"
+    ],
+    "r": [
+     "shū"
+    ],
+    "k": [
+     "週"
+    ],
+    "uso": "Weeks",
+    "freq": false,
+    "trecho": "| {{lang|ja|しゅう}} {{translit|ja|shū}} | {{wikt-lang|ja|週}} | Weeks"
+   },
+   {
+    "cat": "Extent, Frequency, etc.",
+    "kana": [
+     "ばい"
+    ],
+    "r": [
+     "bai"
+    ],
+    "k": [
+     "倍"
+    ],
+    "uso": "Multiples, -fold as in \"twofold\"",
+    "freq": false,
+    "trecho": "| {{lang|ja|ばい}} {{translit|ja|bai}} | {{wikt-lang|ja|倍}} | Multiples, -fold as in \"twofold\""
+   },
+   {
+    "cat": "Extent, Frequency, etc.",
+    "kana": [
+     "ばん"
+    ],
+    "r": [
+     "ban"
+    ],
+    "k": [
+     "番"
+    ],
+    "uso": "Position, turn, sports matches",
+    "freq": false,
+    "trecho": "| {{lang|ja|ばん}} {{translit|ja|ban}} | {{wikt-lang|ja|番}} | Position, turn, sports matches"
+   },
+   {
+    "cat": "Extent, Frequency, etc.",
+    "kana": [
+     "ど",
+     "たび"
+    ],
+    "r": [
+     "do",
+     "tabi"
+    ],
+    "k": [
+     "度"
+    ],
+    "uso": "Occurrences, number of times, degrees of temperature or angle (see also: kai).",
+    "freq": true,
+    "trecho": "| {{lang|ja|ど}} {{translit|ja|do}}, also {{lang|ja|たび}} {{translit|ja|tabi}} | {{wikt-lang|ja|度}} | '''frequently used word''' Occurrences, number of times, degrees of temperature or angle (see also: {{translit|ja|kai}})."
+   },
+   {
+    "cat": "Extent, Frequency, etc.",
+    "kana": [
+     "じょう"
+    ],
+    "r": [
+     "jō"
+    ],
+    "k": [
+     "畳"
+    ],
+    "uso": "Tatami mats. The kanji 畳 is also read tatami and is the same one used for the mats. The room size of a washitsu in Japan is given as a number of mats, for example 4½ jō",
+    "freq": false,
+    "trecho": "| {{lang|ja|じょう}} {{translit|ja|jō}} | {{wikt-lang|ja|畳}} | [[Tatami]] mats. The kanji {{lang|ja|畳}} is also read {{translit|ja|tatami}} and is the same one used for the mats. The room size of a [[washitsu]] in Japan is given as a number of mats, for example 4½ {{translit|ja|jō}}"
+   },
+   {
+    "cat": "Extent, Frequency, etc.",
+    "kana": [
+     "かい"
+    ],
+    "r": [
+     "kai"
+    ],
+    "k": [
+     "回"
+    ],
+    "uso": "Occurrences, number of times (see also: do)",
+    "freq": true,
+    "trecho": "| {{lang|ja|かい}} {{translit|ja|kai}} | {{wikt-lang|ja|回}} |'''frequently used word''' Occurrences, number of times (see also: {{translit|ja|do}})"
+   }
+  ],
+  "euf": [
+   {
+    "num": "1",
+    "r": "ichi",
+    "cols": {
+     "k": [
+      {
+       "r": "ikk",
+       "kana": "いっか"
+      }
+     ],
+     "s": [
+      {
+       "r": "iss",
+       "kana": "いっさ"
+      }
+     ],
+     "t": [
+      {
+       "r": "itt",
+       "kana": "いった"
+      }
+     ],
+     "h": [
+      {
+       "r": "ipp",
+       "kana": "いっぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "ipp",
+       "kana": "いっぷ"
+      }
+     ],
+     "p": [
+      {
+       "r": "ipp",
+       "kana": "いっぱ"
+      }
+     ],
+     "w": []
+    }
+   },
+   {
+    "num": "3",
+    "r": "san",
+    "cols": {
+     "k": [],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "sanb",
+       "kana": "さんば"
+      }
+     ],
+     "f": [
+      {
+       "r": "sanp",
+       "kana": "さんぷ"
+      }
+     ],
+     "p": [],
+     "w": [
+      {
+       "r": "sanb",
+       "kana": "さんば"
+      }
+     ]
+    }
+   },
+   {
+    "num": "4",
+    "r": "yon",
+    "cols": {
+     "k": [],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "yonh",
+       "kana": "よんは"
+      },
+      {
+       "r": "yonp",
+       "kana": "よんぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "yonf",
+       "kana": "よんふ"
+      },
+      {
+       "r": "yonp",
+       "kana": "よんぷ"
+      }
+     ],
+     "p": [],
+     "w": [
+      {
+       "r": "yow",
+       "kana": "よわ"
+      },
+      {
+       "r": "yonw",
+       "kana": "よんわ"
+      },
+      {
+       "r": "yonb",
+       "kana": "よんば"
+      }
+     ]
+    }
+   },
+   {
+    "num": "6",
+    "r": "roku",
+    "cols": {
+     "k": [
+      {
+       "r": "rokk",
+       "kana": "ろっか"
+      }
+     ],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "ropp",
+       "kana": "ろっぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "ropp",
+       "kana": "ろっぷ"
+      }
+     ],
+     "p": [
+      {
+       "r": "ropp",
+       "kana": "ろっぱ"
+      }
+     ],
+     "w": [
+      {
+       "r": "rokuw",
+       "kana": "ろくわ"
+      },
+      {
+       "r": "ropp",
+       "kana": "ろっぱ"
+      }
+     ]
+    }
+   },
+   {
+    "num": "8",
+    "r": "hachi",
+    "cols": {
+     "k": [
+      {
+       "r": "hakk",
+       "kana": "はっか"
+      }
+     ],
+     "s": [
+      {
+       "r": "hass",
+       "kana": "はっさ"
+      }
+     ],
+     "t": [
+      {
+       "r": "hatt",
+       "kana": "はった"
+      }
+     ],
+     "h": [
+      {
+       "r": "happ",
+       "kana": "はっぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "happ",
+       "kana": "はっぷ"
+      }
+     ],
+     "p": [
+      {
+       "r": "happ",
+       "kana": "はっぱ"
+      }
+     ],
+     "w": [
+      {
+       "r": "happ",
+       "kana": "はっぱ"
+      },
+      {
+       "r": "hachiw",
+       "kana": "はちわ"
+      }
+     ]
+    }
+   },
+   {
+    "num": "10",
+    "r": "jū",
+    "cols": {
+     "k": [
+      {
+       "r": "jikk",
+       "kana": "じっか"
+      },
+      {
+       "r": "jukk",
+       "kana": "じゅっか"
+      }
+     ],
+     "s": [
+      {
+       "r": "jiss",
+       "kana": "じっさ"
+      },
+      {
+       "r": "juss",
+       "kana": "じゅっさ"
+      }
+     ],
+     "t": [
+      {
+       "r": "jitt",
+       "kana": "じった"
+      },
+      {
+       "r": "jutt",
+       "kana": "じゅった"
+      }
+     ],
+     "h": [
+      {
+       "r": "jipp",
+       "kana": "じっぱ"
+      },
+      {
+       "r": "jupp",
+       "kana": "じゅっぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "jipp",
+       "kana": "じっぷ"
+      },
+      {
+       "r": "jupp",
+       "kana": "じゅっぷ"
+      }
+     ],
+     "p": [
+      {
+       "r": "jipp",
+       "kana": "じっぱ"
+      },
+      {
+       "r": "jupp",
+       "kana": "じゅっぱ"
+      }
+     ],
+     "w": [
+      {
+       "r": "jipp",
+       "kana": "じっぱ"
+      }
+     ]
+    }
+   },
+   {
+    "num": "100",
+    "r": "hyaku",
+    "cols": {
+     "k": [
+      {
+       "r": "hyakk",
+       "kana": "ひゃっか"
+      }
+     ],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "hyapp",
+       "kana": "ひゃっぱ"
+      }
+     ],
+     "f": [
+      {
+       "r": "hyapp",
+       "kana": "ひゃっぷ"
+      }
+     ],
+     "p": [
+      {
+       "r": "hyapp",
+       "kana": "ひゃっぱ"
+      }
+     ],
+     "w": []
+    }
+   },
+   {
+    "num": "1000",
+    "r": "sen",
+    "cols": {
+     "k": [],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "senb",
+       "kana": "せんば"
+      }
+     ],
+     "f": [
+      {
+       "r": "senp",
+       "kana": "せんぷ"
+      }
+     ],
+     "p": [],
+     "w": []
+    }
+   },
+   {
+    "num": "10000",
+    "r": "man",
+    "cols": {
+     "k": [],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "manb",
+       "kana": "まんば"
+      }
+     ],
+     "f": [
+      {
+       "r": "manp",
+       "kana": "まんぷ"
+      }
+     ],
+     "p": [],
+     "w": []
+    }
+   },
+   {
+    "num": "何",
+    "r": "nan",
+    "cols": {
+     "k": [],
+     "s": [],
+     "t": [],
+     "h": [
+      {
+       "r": "nanb",
+       "kana": "なんば"
+      }
+     ],
+     "f": [
+      {
+       "r": "nanp",
+       "kana": "なんぷ"
+      }
+     ],
+     "p": [],
+     "w": []
+    }
+   }
+  ],
+  "exc": [
+   {
+    "num": "1",
+    "c": {
+     "tsu": "hitotsu",
+     "nichi": "tsuitachi",
+     "nin": "hitori",
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "ippun",
+     "hyaku": null,
+     "sen": "issen",
+     "sai": "issai",
+     "kai": "ikkai"
+    }
+   },
+   {
+    "num": "2",
+    "c": {
+     "tsu": "futatsu",
+     "nichi": "futsuka",
+     "nin": "futari",
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "3",
+    "c": {
+     "tsu": "mittsu",
+     "nichi": "mikka",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "sanpun",
+     "hyaku": "sanbyaku",
+     "sen": "sanzen",
+     "sai": null,
+     "kai": "sangai"
+    }
+   },
+   {
+    "num": "4",
+    "c": {
+     "tsu": "yottsu",
+     "nichi": "yokka",
+     "nin": "yonin",
+     "nen": "yonen",
+     "gatsu": "shigatsu",
+     "ji": "yoji",
+     "fun": "yonpun",
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "5",
+    "c": {
+     "tsu": "itsutsu",
+     "nichi": "itsuka",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "6",
+    "c": {
+     "tsu": "muttsu",
+     "nichi": "muika",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "roppun",
+     "hyaku": "roppyaku",
+     "sen": null,
+     "sai": null,
+     "kai": "rokkai"
+    }
+   },
+   {
+    "num": "7",
+    "c": {
+     "tsu": "nanatsu",
+     "nichi": "nanoka",
+     "nin": "shichinin",
+     "nen": null,
+     "gatsu": "shichigatsu",
+     "ji": "shichiji",
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "8",
+    "c": {
+     "tsu": "yattsu",
+     "nichi": "yōka",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "happun",
+     "hyaku": "happyaku",
+     "sen": "hassen",
+     "sai": "hassai",
+     "kai": "hakkai"
+    }
+   },
+   {
+    "num": "9",
+    "c": {
+     "tsu": "kokonotsu",
+     "nichi": "kokonoka",
+     "nin": null,
+     "nen": null,
+     "gatsu": "kugatsu",
+     "ji": "kuji",
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "10",
+    "c": {
+     "tsu": "tō",
+     "nichi": "tōka",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "jippun",
+     "hyaku": null,
+     "sen": null,
+     "sai": "jissai",
+     "kai": "jikkai"
+    }
+   },
+   {
+    "num": "14",
+    "c": {
+     "tsu": null,
+     "nichi": "jūyokka",
+     "nin": "jūyonin",
+     "nen": "jūyonen",
+     "gatsu": null,
+     "ji": "jūyoji",
+     "fun": "jūyonpun",
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "17",
+    "c": {
+     "tsu": null,
+     "nichi": "jūshichinichi",
+     "nin": "jūshichinin",
+     "nen": null,
+     "gatsu": null,
+     "ji": "jūshichiji",
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "19",
+    "c": {
+     "tsu": null,
+     "nichi": "jūkunichi",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": "jūkuji",
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "20",
+    "c": {
+     "tsu": null,
+     "nichi": "hatsuka",
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": null,
+     "hyaku": null,
+     "sen": null,
+     "sai": "hatachi",
+     "kai": null
+    }
+   },
+   {
+    "num": "24",
+    "c": {
+     "tsu": null,
+     "nichi": "nijūyokka",
+     "nin": "nijūyonin",
+     "nen": "nijūyonen",
+     "gatsu": null,
+     "ji": "nijūyoji",
+     "fun": "nijūyonpun",
+     "hyaku": null,
+     "sen": null,
+     "sai": null,
+     "kai": null
+    }
+   },
+   {
+    "num": "何",
+    "c": {
+     "tsu": null,
+     "nichi": null,
+     "nin": null,
+     "nen": null,
+     "gatsu": null,
+     "ji": null,
+     "fun": "nanpun",
+     "hyaku": "nanbyaku",
+     "sen": "nanzen",
+     "sai": null,
+     "kai": "nangai"
+    }
+   }
+  ],
+  "cex": [
+   {
+    "jp": "二匹の犬",
+    "pal": [
+     "二",
+     "匹",
+     "の",
+     "犬"
+    ],
+    "ro": "ni hiki no inu",
+    "gl": "two small-animal-MW POSS dog",
+    "en": ""
+   },
+   {
+    "jp": "犬二匹",
+    "pal": [
+     "犬",
+     "二",
+     "匹"
+    ],
+    "ro": "inu ni hiki",
+    "gl": "dog two small-animal-MW",
+    "en": ""
+   },
+   {
+    "jp": "何名様",
+    "pal": [
+     "何",
+     "名",
+     "様"
+    ],
+    "ro": "nan mei sama",
+    "gl": "some people-MW honored-ones",
+    "en": "some guests"
+   },
+   {
+    "jp": "何名様？",
+    "pal": [
+     "何",
+     "名",
+     "様",
+     "？"
+    ],
+    "ro": "nan mei sama ?",
+    "gl": "what people-MW honored-ones Q",
+    "en": "how many guests?"
+   },
+   {
+    "jp": "紙二枚",
+    "pal": [
+     "紙",
+     "二",
+     "枚"
+    ],
+    "ro": "kami ni mai",
+    "gl": "paper two flat-MW",
+    "en": "two sheets of paper"
+   },
+   {
+    "jp": "パン一斤",
+    "pal": [
+     "パン",
+     "一斤"
+    ],
+    "ro": "pan ikkin",
+    "gl": "bread one-loaf",
+    "en": "one loaf of bread"
+   },
+   {
+    "jp": "パン一枚",
+    "pal": [
+     "パン",
+     "一枚"
+    ],
+    "ro": "pan ichimai",
+    "gl": "bread one-flat-MW",
+    "en": "one slice of bread"
+   },
+   {
+    "jp": "三本の鉛筆を下さい",
+    "pal": [
+     "三本",
+     "の",
+     "鉛筆",
+     "を",
+     "下さい"
+    ],
+    "ro": "sanbon no enpitsu o kudasai",
+    "gl": "three-long-thin-MW ATTR pencil OBJ give-me-IMP",
+    "en": "Please give me the three pencils"
+   },
+   {
+    "jp": "鉛筆を三本下さい",
+    "pal": [
+     "鉛筆",
+     "を",
+     "三本",
+     "下さい"
+    ],
+    "ro": "enpitsu o sanbon kudasai",
+    "gl": "pencil OBJ three-long-thin-MW give-me-IMP",
+    "en": "Please give me [any] three pencils"
+   },
+   {
+    "jp": "六+匹→六匹",
+    "pal": [
+     "六",
+     "+",
+     "匹",
+     "→",
+     "六匹"
+    ],
+    "ro": "roku + hiki → roppiki",
+    "gl": "six + {small animal}.CL {} {}",
+    "en": ""
+   },
+   {
+    "jp": "一人",
+    "pal": [
+     "一人"
+    ],
+    "ro": "hito-ri",
+    "gl": "one-person.CL",
+    "en": ""
+   },
+   {
+    "jp": "二人",
+    "pal": [
+     "二人"
+    ],
+    "ro": "futa-ri",
+    "gl": "two-person.CL",
+    "en": ""
+   },
+   {
+    "jp": "三人",
+    "pal": [
+     "三人"
+    ],
+    "ro": "san-nin",
+    "gl": "three-person.CL",
+    "en": ""
    }
   ]
  }

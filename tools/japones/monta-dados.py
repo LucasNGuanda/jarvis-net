@@ -1097,6 +1097,134 @@ gml = _limpa13(gm)
 nota10("gr_contr", gml, "Japanese grammar", "In speech, common combinations of conjugation and auxiliary verbs", "regular manner.")
 sai["informal"] = {"ex": im_ex, "niveis": niv, "pol": pol2, "contr": contr}
 
+# ---------------------------------------------------------------- 17. numerais e contadores (JG14)
+# Fontes: "Japanese numerals" (tabela dos números com leitura on, kun e a preferida; tabela das centenas e milhares; exemplos de
+# números compostos; frases de regra) e "Japanese counter word" (números tradicionais, contadores comuns por categoria, tabela das
+# mudanças de som, tabela das exceções, frases de exemplo e de regra). As células vazias da tabela de exceções ficam vazias.
+nmw = le("Japanese_numerals"); cw = le("Japanese_counter_word")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese numerals", "url": URL + "Japanese_numerals", "lic": LIC})
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese counter word", "url": URL + "Japanese_counter_word", "lic": LIC})
+def _c17(s):
+    s = re.sub(r"<ref[^>]*?/>|<ref.*?</ref>", "", s, flags=re.S)
+    s = re.sub(r"\{\{(?:sfnp|efn|refn|clarify|cite)[^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*\}\}", "", s)
+    s = re.sub(r"\{\{[Nn]ihongo krt\|\|([^|{}]*)\|([^|{}]*)(?:\|[^{}]*)?\}\}", r"\1 (\2)", s)
+    s = re.sub(r"\{\{[Nn]ihongo3\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}", r"\2 (\3, \1)", s)
+    s = re.sub(r"\{\{[Nn]ihongo\|\|([^|{}]*)\|([^|{}]*)\}\}", r"\1 (\2)", s)
+    s = re.sub(r"\{\{[Nn]ihongo\|([^|{}]*)\|([^|{}]*)\}\}", r"\1 (\2)", s)
+    s = re.sub(r"\{\{(?:tlit|translit|lang|wikt-lang)\|(?:ja|zh)\|([^{}|]*)\}\}", r"\1", s)
+    s = re.sub(r" \(see \{\{section link\|[^{}]*\}\}\)", "", s); s = re.sub(r"\{\{section link\|[^{}]*\}\}", "", s); s = re.sub(r"\{\{sup\|([^{}]*)\}\}", r"\1", s)
+    return s
+def nota17(chave, txt, pagina, comeco, fim):
+    nota10(chave, _c17(txt), pagina, comeco, fim)
+def _nh(c):
+    """células com {{Nihongo||kana|r}}; devolve lista de {k, r}"""
+    return [{"k": m.group(1).strip(), "r": m.group(2).strip()} for m in re.finditer(r"\{\{[Nn]ihongo\|\|([^|{}]*)\|([^|{}]*)\}\}", c)]
+# tabela dos números
+a_ = nmw.find('{| class="wikitable nounderlines"'); b_ = nmw.find("\n|}", a_); tnum = []
+for bl in re.split(r"\n\|-", nmw[a_:b_])[1:]:
+    cs = [x[1:].strip() for x in bl.strip().split("\n") if x.startswith("|")]
+    if len(cs) < 5: continue
+    n = int(re.sub(r"[^0-9]", "", re.sub(r"<sup>.*", "", cs[0].split("|")[-1].replace("]]", ""))) or 0) if "sup" not in cs[0] else None
+    if n is None: n = 10 ** int(re.search(r"10<sup>(\d+)</sup>", cs[0]).group(1))
+    ch = re.findall(r"\{\{wikt-lang\|ja\|([^{}]*)\}\}", cs[1])
+    tnum.append({"n": n, "k": ch, "on": _nh(cs[2]), "onTx": [x.strip() for x in re.findall(r"\{\{tlit\|ja\|([^{}]*)\}\}", cs[2])], "kun": _nh(cs[3]), "kunTx": [x.strip() for x in re.findall(r"\{\{tlit\|ja\|([^{}]*)\}\}", cs[3])],
+                 "arc": "†" in cs[3], "pref": (_nh(cs[4]) or [None])[0], "trecho": re.sub(r"\s+", " ", bl)[:300]})
+if len(tnum) < 30: erros.append("tabela dos números: %d linhas" % len(tnum))
+# centenas e milhares (linhas 100 e 1,000 da tabela das mudanças)
+a_ = nmw.find("! × !! 1 !! 2"); b_ = nmw.find("\n|}", a_); mult = {}
+for bl in re.split(r"\n\|-", nmw[a_:b_])[1:]:
+    cs = [x[1:].strip() for x in bl.strip().split("\n") if x.startswith("|")]
+    lin = cs[0].split("|")[-1].strip()
+    if lin not in ("100", "1,000"): continue
+    mult[lin.replace(",", "")] = [[y.strip() for y in re.findall(r"\{\{tlit\|ja\|([^{}]*)\}\}", c)[0].split(",")] if "tlit" in c else None for c in cs[1:10]]
+if set(mult) != {"100", "1000"} or any(len(v) != 9 for v in mult.values()): erros.append("centenas e milhares: " + str(mult)[:200])
+# exemplos de números compostos
+a_ = nmw.find("! Number !! Character !! Reading"); b_ = nmw.find("\n|}", a_); nex = []
+for bl in re.split(r"\n\|-", nmw[a_:b_])[1:]:
+    ls = [x for x in bl.strip().split("\n") if x.startswith("|")]
+    if len(ls) < 2: continue
+    p_ = [x.strip() for x in ls[0][1:].split("||")]
+    nex.append({"n": int(p_[0].split("|")[-1].strip()), "k": re.sub(r"\{\{lang\|ja\|([^{}]*)\}\}", r"\1", p_[1]), "r": [x.strip() for x in re.sub(r"\{\{tlit\|ja\|([^{}]*)\}\}", r"\1", p_[2]).split(",")], "en": ls[1][1:].strip()})
+if len(nex) != 6: erros.append("exemplos de números: %d" % len(nex))
+# números tradicionais (página dos contadores)
+a_ = cw.find("==Table of traditional numerals=="); b_ = cw.find("\n|}", a_); trad = []
+for bl in re.split(r"\n\|-", cw[a_:b_])[1:]:
+    cs = [x[1:].strip() for x in bl.strip().split("\n") if x.startswith("|")]
+    if len(cs) == 4: trad.append({"n": int(cs[0]), "k": _c17(cs[1]), "r": _c17(cs[2]), "kana": _c17(cs[3])})
+if len(trad) != 10: erros.append("números tradicionais: %d" % len(trad))
+# contadores comuns por categoria
+a_ = cw.find("==Common counters by category=="); b_ = cw.find("\n|}", a_); cont = []; cat = None
+for bl in re.split(r"\n\|-", cw[a_:b_])[1:]:
+    t = bl.strip()
+    if t.startswith("! colspan"): cat = re.sub(r"^!\s*colspan=\"3\"\s*\|\s*", "", t).strip(); continue
+    cs = [x[1:].strip() for x in t.split("\n") if x.startswith("|")]
+    if len(cs) < 3: continue
+    kana = re.findall(r"\{\{lang\|ja\|([^{}]*)\}\}\s*\{\{translit\|ja\|([^{}]*)\}\}", cs[0])
+    kj = re.findall(r"\{\{wikt-lang\|ja\|([^{}]*)\}\}", cs[1]) or re.findall(r"\{\{lang\|ja\|([^{}]*)\}\}", cs[1])
+    uso = re.sub(r"\s+", " ", limpa(_c17(cs[2])).replace("frequently used word", "")).strip()
+    kj = [re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", x) for x in kj]
+    cont.append({"cat": cat, "kana": [x[0] for x in kana], "r": [x[1] for x in kana], "k": kj, "uso": uso, "freq": "frequently used word" in cs[2], "trecho": re.sub(r"\s+", " ", t)[:300]})
+if len(cont) < 30: erros.append("contadores: %d" % len(cont))
+# tabela das mudanças de som
+a_ = cw.find("==Euphonic changes=="); a_ = cw.find('{| class="wikitable"', a_); b_ = cw.find("\n|}", a_); euf = []
+cab = ["k", "s", "t", "h", "f", "p", "w"]
+for bl in re.split(r"\n\|-", cw[a_:b_])[1:]:
+    cel = re.split(r"\n\| ?", "\n" + bl.strip())[1:]
+    if len(cel) < 8: continue
+    nome = _c17(cel[0]).strip(); m = re.match(r"(\d+|何)\s+(\S+)", nome)
+    if not m: erros.append("linha da tabela de mudanças: " + nome); continue
+    cols = {}
+    for c, x in zip(cab, cel[1:8]):
+        cols[c] = [{"r": r.strip().rstrip("-"), "kana": k.strip()} for r, k in re.findall(r"\{\{translit\|ja\|([^{}]*)\}\}\s*\{\{lang\|ja\|([^{}]*)\}\}", x)]
+    euf.append({"num": m.group(1), "r": m.group(2), "cols": cols})
+if len(euf) != 10: erros.append("tabela de mudanças: %d linhas" % len(euf))
+# tabela das exceções
+a_ = cw.find("==Exceptions=="); a_ = cw.find('{| class="wikitable"', a_); b_ = cw.find("\n|}", a_); exc = []
+hs = re.findall(r"!\s*\{\{lang\|ja\|([^{}]*)\}\}\s*\{\{translit\|ja\|([^{}]*)\}\}", cw[a_:b_].split("\n|-")[0])
+if len(hs) != 11: erros.append("cabeçalho das exceções: %d" % len(hs))
+for bl in cw[a_:b_].split("\n|-")[1:]:
+    cel = re.split(r"\n\| ?", "\n" + bl.strip())[1:]
+    if len(cel) < 12: continue
+    n = _c17(cel[0]).strip().split(" ")[0]
+    linha = {}
+    for (hk, hr), x in zip(hs, cel[1:12]):
+        rr = re.findall(r"\{\{translit\|ja\|([^{}]*)\}\}", re.sub(r"\{\{efn.*", "", x, flags=re.S))
+        linha[hr] = rr[0] if rr else None
+    exc.append({"num": n, "c": linha})
+if len(exc) < 14: erros.append("tabela de exceções: %d" % len(exc))
+# frases de exemplo (modelos de glosa) da página dos contadores
+cex = []
+for _, bl in inter_blocos(cw):
+    pt = [x for x in inter_partes(bl)[1:] if not re.match(r"^[a-z0-9 ]+=", x)]
+    if len(pt) >= 3: cex.append({"jp": inter_limpa(pt[0]).replace("'''", "").replace(" ", ""), "pal": inter_limpa(pt[0]).replace("'''", "").split(), "ro": inter_limpa(pt[1]).replace("'''", ""), "gl": inter_limpa(pt[2]), "en": re.sub(r"\{\{gloss\|(.*)\}\}", r"\1", inter_limpa(pt[3])).replace("''", "").strip('"') if len(pt) > 3 else ""})
+if len(cex) < 8: erros.append("exemplos de contadores: %d" % len(cex))
+for c, a, b in [
+    ("nm_escrita", "There are two ways of writing the numbers in Japanese", "[[Horizontal and vertical writing in East Asian scripts|vertical writing]]."),
+    ("nm_cardinal", "In modern Japanese, cardinal numbers except 4 and 7 are generally given the", "readings."),
+    ("nm_yon", "As noted above, ", "(8)."),
+    ("nm_ichi", "Starting at a ", "not just *man."),
+    ("nm_rendaku", "There are some phonetic modifications to larger numbers", "\"six hundred\"."),
+    ("nm_issen", "And, if 千 (sen) directly precedes", "1500 is read as 千五百 (sengohyaku) or 一千五百 (issengohyaku)."),
+    ("nm_maior", "In numbers above 10, elements are combined from largest to smallest", "zeros are implied."),
+    ("nm_zutsu", "[[Distributive numeral|Distributive numbers]] are formed regularly", "hitori-zutsu, one person at a time, one person each)."),
+    ("nm_tel", "Additionally, two and five are pronounced with a long vowel in phone numbers", "gō).")]:
+    nota17(c, nmw, "Japanese numerals", a, b)
+for c, a, b in [
+    ("ct_def", "In [[Japanese language|Japanese]], '''counter words''' or '''counters''' are", "Counters are added directly after numbers."),
+    ("ct_sozinho", "Counters are not independent words; they must appear with a numeric prefix.", "\"what/how many/how much\"."),
+    ("ct_pos", "Grammatically, a number–counter sequence can appear either", "that many things or people."),
+    ("ct_hiki", "For example, 匹 hiki (see below) is often used for all animals, regardless of size.", "such as horses."),
+    ("ct_euf", "Systematic changes occur when particular numbers precede counters", "ikkai."),
+    ("ct_var", "These changes are followed fairly consistently", "more than one alternative is listed."),
+    ("ct_crianca", "The traditional numbers are used by and for young children", "sai."),
+    ("ct_trad", "Some counters, notably 日 nichi and 人 nin, use the traditional numerals", "shown in the table below."),
+    ("ct_alt", "Nana and shichi are alternatives for 7", "are more commonly used."),
+    ("ct_kai", "While 回 kai (occurrences)", "can only be read san'''k'''ai."),
+    ("ct_ord", "To transform a counter word into an", "ikkaime."),
+    ("ct_ord2", "This rule is inconsistent, however,", "\"third floor.\"")]:
+    nota17(c, cw, "Japanese counter word", a, b)
+sai["numeros"] = {"tab": tnum, "mult": mult, "ex": nex, "trad": trad, "cont": cont, "euf": euf, "exc": exc, "cex": cex}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

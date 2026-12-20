@@ -92,7 +92,7 @@ window.CATALOGO.push(
     ["JG11","Adjetivos em i e em na",[],true],
     ["JG12","A forma te",[],true],
     ["JG13","Forma de dicionário e fala informal",[],true],
-    ["JG14","Numerais e contadores",[]],
+    ["JG14","Numerais e contadores",[],true],
     ["JG15","Horas, datas e tempo",[]],
     ["JG16","Existir e estar: aru e iru",[]],
     ["JG17","Querer, poder e dever",[]],
