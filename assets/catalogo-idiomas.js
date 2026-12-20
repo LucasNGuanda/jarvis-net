@@ -93,7 +93,7 @@ window.CATALOGO.push(
     ["JG12","A forma te",[],true],
     ["JG13","Forma de dicionário e fala informal",[],true],
     ["JG14","Numerais e contadores",[],true],
-    ["JG15","Horas, datas e tempo",[]],
+    ["JG15","Horas, datas e tempo",[],true],
     ["JG16","Existir e estar: aru e iru",[]],
     ["JG17","Querer, poder e dever",[]],
     ["JG18","Perguntas e palavras interrogativas",[]],

@@ -1225,6 +1225,43 @@ for c, a, b in [
     nota17(c, cw, "Japanese counter word", a, b)
 sai["numeros"] = {"tab": tnum, "mult": mult, "ex": nex, "trad": trad, "cont": cont, "euf": euf, "exc": exc, "cex": cex}
 
+# ---------------------------------------------------------------- 18. horas, datas e tempo (JG15)
+# Fontes: "Japanese calendar" (tabela dos meses, tabela dos dias da semana, lista dos dias do mês, os três jun, frases de regra) e
+# "Japanese counter word" (contadores de tempo, já em numeros.cont, colunas de tempo da tabela das exceções, frase "Periods of time").
+# A seção da semana tem o aviso "unreferenced section" dos editores: guardado em cal_aviso.
+cal = le("Japanese_calendar")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese calendar", "url": URL + "Japanese_calendar", "lic": LIC})
+def _c18(s): return _c17(re.sub(r"\{\{nihongo krt\|([^|{}]+)\|([^|{}]*)\|([^|{}]*)\}\}", r"\2 (\3, \1)", re.sub(r"\{\{nihongo2\|([^{}]*)\}\}", r"\1", re.sub(r"\{\{lang\|ja-Latn\|(?:cat=no\|)?([^{}]*)\}\}", r"\1", s))))
+a_ = cal.find("! English name !! Common Japanese name"); b_ = cal.find("\n|}", a_); meses = []
+for bl in re.split(r"\n\|- valign = top>?", cal[a_:b_])[1:]:
+    m = re.search(r"\|\s*([A-Z][a-z]+)\s*\|\|\s*(?:\{\{nowrap\|)?\{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)\}\}", bl)
+    if m: meses.append({"en": m.group(1), "k": m.group(2), "r": m.group(3)})
+if len(meses) != 12: erros.append("meses: %d" % len(meses))
+a_ = cal.find("! Japanese !! Romanization !! Element (planet) !! English name"); b_ = cal.find("\n|}", a_); semana = []
+for ln in cal[a_:b_].split("\n"):
+    m = re.match(r"\|\{\{nihongo2\|([^{}]*)\}\}\|\|\{\{tlit\|ja\|([^{}]*)\}\}\|\|(.*?)\|\|(.*)$", ln)
+    if m: semana.append({"k": m.group(1), "r": m.group(2), "elem": limpa(m.group(3)), "en": m.group(4).strip()})
+if len(semana) != 7: erros.append("dias da semana: %d" % len(semana))
+a_ = cal.find("===Days==="); a_ = cal.find("{{div col}}", a_); b_ = cal.find("{{div col end}}", a_); dias = []
+for ln in cal[a_:b_].split("\n"):
+    m = re.match(r"# \{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)\}\}(.*)$", ln)
+    if m: dias.append({"d": len(dias) + 1, "k": m.group(1), "r": [m.group(2)] + re.findall(r"\{\{tlit\|ja\|([^{}]*)\}\}", m.group(3))})
+if len(dias) != 31: erros.append("dias do mês: %d" % len(dias))
+jun = [{"k": m.group(2), "r": m.group(3), "en": m.group(1)} for m in re.finditer(r"\{\{nihongo3\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}", cal[cal.find("====10-days"):cal.find("===Days===")])]
+if len(jun) != 3: erros.append("jun: %d" % len(jun))
+cal_aviso = "unreferenced section" in cal[cal.find("====Week===="):cal.find("====10-days")]
+c18 = _c18(cal)
+for c, a, b in [
+    ("cal_meses", "The Japanese names for the modern", "etc.) is common."),
+    ("cal_dias", "Each day of the month has a semi-systematic name.", "there are some irregularities."),
+    ("cal_tsuitachi", "Tsuitachi is a worn-down form of", "\"calendar month start\"."),
+    ("cal_jun", "Japanese people also use 10-day periods called", "remaining 8 to 11 days:"),
+    ("cal_arab", "The list below shows dates written with traditional numerals", "almost the norm.")]:
+    nota10(c, re.sub(r"''+", "", c18), "Japanese calendar", a, b)
+for c, a, b in [("ct_kan", "To express a period of time one may add", "the ka already functioning to express the length.")]:
+    nota17(c, re.sub(r"''+", "", cw), "Japanese counter word", a, b)
+sai["calendario"] = {"meses": meses, "semana": semana, "dias": dias, "jun": jun, "avisoSemana": cal_aviso}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

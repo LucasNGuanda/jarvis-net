@@ -104,6 +104,11 @@
    "nome": "Wikipedia (en), Japanese counter word",
    "url": "https://en.wikipedia.org/wiki/Japanese_counter_word",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese calendar",
+   "url": "https://en.wikipedia.org/wiki/Japanese_calendar",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2886,6 +2891,36 @@
    "en": "This rule is inconsistent, however, as counters without the me suffix are often used interchangeably with cardinal and ordinal meanings. For example, 三階 sangai can mean both \"three floors\" and \"third floor.\"",
    "pagina": "Japanese counter word",
    "trecho": "This rule is inconsistent, however, as counters without the me suffix are often used interchangeably with cardinal and ordinal meanings.  For example, 三階 sangai can mean both \"three floors\" and \"third floor.\""
+  },
+  "cal_meses": {
+   "en": "The Japanese names for the modern Gregorian months literally translate to \"first month\", \"second month\", and so on. The corresponding number is combined with the suffix 月 (-gatsu, \"month\"). The table below uses traditional numerals, but the use of Western numerals (1月, 2月, 3月, etc.) is common.",
+   "pagina": "Japanese calendar",
+   "trecho": "The Japanese names for the modern [[Gregorian calendar|Gregorian]] months literally translate to \"first month\", \"second month\", and so on. The corresponding number is combined with the suffix 月 (-gatsu, \"month\"). The table below uses traditional numerals, but the use of [[Western numerals]] (1月, 2月, 3月, etc.) is common."
+  },
+  "cal_dias": {
+   "en": "Each day of the month has a semi-systematic name. The days generally use kun (native Japanese) numeral readings up to ten, and thereafter on (Chinese-derived) readings, but there are some irregularities.",
+   "pagina": "Japanese calendar",
+   "trecho": "Each day of the month has a semi-systematic name. The days generally use kun (native Japanese) [[Japanese numerals#Basic numbering in Japanese|numeral readings]] up to ten, and thereafter on (Chinese-derived) readings, but there are some irregularities."
+  },
+  "cal_tsuitachi": {
+   "en": "Tsuitachi is a worn-down form of 月立ち (tsuki-tachi), literally \"calendar month start\".",
+   "pagina": "Japanese calendar",
+   "trecho": "Tsuitachi is a worn-down form of 月立ち (tsuki-tachi), literally \"calendar month start\"."
+  },
+  "cal_jun": {
+   "en": "Japanese people also use 10-day periods called 旬 (jun). Each month is divided into two 10-day periods and a third with the remaining 8 to 11 days:",
+   "pagina": "Japanese calendar",
+   "trecho": "Japanese people also use 10-day periods called 旬 (jun). Each month is divided into two 10-day periods and a third with the remaining 8 to 11 days:"
+  },
+  "cal_arab": {
+   "en": "The list below shows dates written with traditional numerals, but use of Arabic numerals (1日, 2日, 3日, etc.) is extremely common in everyday communication, almost the norm.",
+   "pagina": "Japanese calendar",
+   "trecho": "The list below shows dates written with traditional numerals, but use of Arabic numerals (1日, 2日, 3日, etc.) is extremely common in everyday communication, almost the norm."
+  },
+  "ct_kan": {
+   "en": "To express a period of time one may add 間 kan to the following words: 秒 byō, 分 fun, 時 ji, 日 nichi (and its irregular readings aside from tsuitachi), 週 shū, ヶ月 kagetsu and 年 nen. Usage varies depending on the word, though. For example, omitting kan in the case of 時間 jikan would be a mistake, whereas shūkan and shū are both in frequent use. In addition, kagetsukan is rarely heard due to essentially being superfluous, the ka already functioning to express the length.",
+   "pagina": "Japanese counter word",
+   "trecho": "To express a period of time one may add 間 kan to the following words: 秒 byō, 分 fun, 時 ji, 日 nichi (and its irregular readings aside from tsuitachi), 週 shū, ヶ月 kagetsu and 年 nen. Usage varies depending on the word, though. For example, omitting kan in the case of 時間 jikan would be a mistake, whereas shūkan and shū are both in frequent use. In addition, kagetsukan is rarely heard due to essentially "
   }
  },
  "notas_brutas": {
@@ -31259,5 +31294,354 @@
     "en": ""
    }
   ]
+ },
+ "calendario": {
+  "meses": [
+   {
+    "en": "January",
+    "k": "一月",
+    "r": "ichigatsu"
+   },
+   {
+    "en": "February",
+    "k": "二月",
+    "r": "nigatsu"
+   },
+   {
+    "en": "March",
+    "k": "三月",
+    "r": "sangatsu"
+   },
+   {
+    "en": "April",
+    "k": "四月",
+    "r": "shigatsu"
+   },
+   {
+    "en": "May",
+    "k": "五月",
+    "r": "gogatsu"
+   },
+   {
+    "en": "June",
+    "k": "六月",
+    "r": "rokugatsu"
+   },
+   {
+    "en": "July",
+    "k": "七月",
+    "r": "shichigatsu"
+   },
+   {
+    "en": "August",
+    "k": "八月",
+    "r": "hachigatsu"
+   },
+   {
+    "en": "September",
+    "k": "九月",
+    "r": "kugatsu"
+   },
+   {
+    "en": "October",
+    "k": "十月",
+    "r": "jūgatsu"
+   },
+   {
+    "en": "November",
+    "k": "十一月",
+    "r": "jūichigatsu"
+   },
+   {
+    "en": "December",
+    "k": "十二月",
+    "r": "jūnigatsu"
+   }
+  ],
+  "semana": [
+   {
+    "k": "日曜日",
+    "r": "nichiyōbi",
+    "elem": "Sun",
+    "en": "Sunday"
+   },
+   {
+    "k": "月曜日",
+    "r": "getsuyōbi",
+    "elem": "Moon",
+    "en": "Monday"
+   },
+   {
+    "k": "火曜日",
+    "r": "kayōbi",
+    "elem": "Fire (Mars)",
+    "en": "Tuesday"
+   },
+   {
+    "k": "水曜日",
+    "r": "suiyōbi",
+    "elem": "Water (Mercury)",
+    "en": "Wednesday"
+   },
+   {
+    "k": "木曜日",
+    "r": "mokuyōbi",
+    "elem": "Wood (Jupiter)",
+    "en": "Thursday"
+   },
+   {
+    "k": "金曜日",
+    "r": "kin'yōbi",
+    "elem": "Metal (Venus)",
+    "en": "Friday"
+   },
+   {
+    "k": "土曜日",
+    "r": "doyōbi",
+    "elem": "Earth (Saturn)",
+    "en": "Saturday"
+   }
+  ],
+  "dias": [
+   {
+    "d": 1,
+    "k": "一日",
+    "r": [
+     "tsuitachi"
+    ]
+   },
+   {
+    "d": 2,
+    "k": "二日",
+    "r": [
+     "futsuka"
+    ]
+   },
+   {
+    "d": 3,
+    "k": "三日",
+    "r": [
+     "mikka"
+    ]
+   },
+   {
+    "d": 4,
+    "k": "四日",
+    "r": [
+     "yokka"
+    ]
+   },
+   {
+    "d": 5,
+    "k": "五日",
+    "r": [
+     "itsuka"
+    ]
+   },
+   {
+    "d": 6,
+    "k": "六日",
+    "r": [
+     "muika"
+    ]
+   },
+   {
+    "d": 7,
+    "k": "七日",
+    "r": [
+     "nanoka"
+    ]
+   },
+   {
+    "d": 8,
+    "k": "八日",
+    "r": [
+     "yōka"
+    ]
+   },
+   {
+    "d": 9,
+    "k": "九日",
+    "r": [
+     "kokonoka"
+    ]
+   },
+   {
+    "d": 10,
+    "k": "十日",
+    "r": [
+     "tōka"
+    ]
+   },
+   {
+    "d": 11,
+    "k": "十一日",
+    "r": [
+     "jūichi-nichi"
+    ]
+   },
+   {
+    "d": 12,
+    "k": "十二日",
+    "r": [
+     "jūni-nichi"
+    ]
+   },
+   {
+    "d": 13,
+    "k": "十三日",
+    "r": [
+     "jūsan-nichi"
+    ]
+   },
+   {
+    "d": 14,
+    "k": "十四日",
+    "r": [
+     "jūyokka",
+     "jūyon-nichi"
+    ]
+   },
+   {
+    "d": 15,
+    "k": "十五日",
+    "r": [
+     "jūgo-nichi"
+    ]
+   },
+   {
+    "d": 16,
+    "k": "十六日",
+    "r": [
+     "jūroku-nichi"
+    ]
+   },
+   {
+    "d": 17,
+    "k": "十七日",
+    "r": [
+     "jūshichi-nichi"
+    ]
+   },
+   {
+    "d": 18,
+    "k": "十八日",
+    "r": [
+     "jūhachi-nichi"
+    ]
+   },
+   {
+    "d": 19,
+    "k": "十九日",
+    "r": [
+     "jūkyū-nichi",
+     "jūku-nichi"
+    ]
+   },
+   {
+    "d": 20,
+    "k": "二十日",
+    "r": [
+     "hatsuka"
+    ]
+   },
+   {
+    "d": 21,
+    "k": "二十一日",
+    "r": [
+     "nijūichi-nichi"
+    ]
+   },
+   {
+    "d": 22,
+    "k": "二十二日",
+    "r": [
+     "nijūni-nichi"
+    ]
+   },
+   {
+    "d": 23,
+    "k": "二十三日",
+    "r": [
+     "nijūsan-nichi"
+    ]
+   },
+   {
+    "d": 24,
+    "k": "二十四日",
+    "r": [
+     "nijūyokka",
+     "nijūyon-nichi"
+    ]
+   },
+   {
+    "d": 25,
+    "k": "二十五日",
+    "r": [
+     "nijūgo-nichi"
+    ]
+   },
+   {
+    "d": 26,
+    "k": "二十六日",
+    "r": [
+     "nijūroku-nichi"
+    ]
+   },
+   {
+    "d": 27,
+    "k": "二十七日",
+    "r": [
+     "nijūshichi-nichi"
+    ]
+   },
+   {
+    "d": 28,
+    "k": "二十八日",
+    "r": [
+     "nijūhachi-nichi"
+    ]
+   },
+   {
+    "d": 29,
+    "k": "二十九日",
+    "r": [
+     "nijūkyū-nichi",
+     "nijūku-nichi"
+    ]
+   },
+   {
+    "d": 30,
+    "k": "三十日",
+    "r": [
+     "sanjū-nichi"
+    ]
+   },
+   {
+    "d": 31,
+    "k": "三十一日",
+    "r": [
+     "sanjūichi-nichi"
+    ]
+   }
+  ],
+  "jun": [
+   {
+    "k": "上旬",
+    "r": "jōjun",
+    "en": "upper jun"
+   },
+   {
+    "k": "中旬",
+    "r": "chūjun",
+    "en": "middle jun"
+   },
+   {
+    "k": "下旬",
+    "r": "gejun",
+    "en": "lower jun"
+   }
+  ],
+  "avisoSemana": true
  }
 }

@@ -293,6 +293,14 @@ NOTAS_PT.update({
     "ct_ord": "Para transformar um contador num número ordinal, que indica a posição numa sequência, junta-se 目 me ao fim do contador. Assim, \"uma vez\" é 一回 ikkai, e \"a primeira vez\" é 一回目 ikkaime.",
     "ct_ord2": "Essa regra não é seguida com rigor, porém: contadores sem o sufixo me costumam ser usados tanto com sentido cardinal como ordinal. Por exemplo, 三階 sangai pode querer dizer \"três andares\" e \"terceiro andar\".",
 })
+NOTAS_PT.update({
+    "cal_meses": "Os nomes japoneses dos meses do calendário gregoriano querem dizer, ao pé da letra, \"primeiro mês\", \"segundo mês\" e assim por diante. O número se junta ao sufixo 月 (-gatsu, \"mês\"). A tabela usa numerais tradicionais, mas o uso de algarismos arábicos (1月, 2月, 3月 etc.) é comum.",
+    "cal_dias": "Cada dia do mês tem um nome semissistemático. Os dias em geral usam as leituras kun (nativas) dos números até dez e, daí em diante, as leituras on (de origem chinesa), mas há algumas irregularidades.",
+    "cal_tsuitachi": "Tsuitachi é uma forma gasta de 月立ち (tsuki-tachi), ao pé da letra \"começo do mês\".",
+    "cal_jun": "Os japoneses também usam períodos de 10 dias chamados 旬 (jun). Cada mês se divide em dois períodos de 10 dias e um terceiro com os 8 a 11 dias que sobram:",
+    "cal_arab": "A lista mostra as datas escritas com numerais tradicionais, mas o uso de algarismos arábicos (1日, 2日, 3日 etc.) é muitíssimo comum na comunicação do dia a dia, quase a norma.",
+    "ct_kan": "Para dizer um período de tempo, pode-se juntar 間 kan a estas palavras: 秒 byō, 分 fun, 時 ji, 日 nichi (e suas leituras irregulares, menos tsuitachi), 週 shū, ヶ月 kagetsu e 年 nen. O uso varia conforme a palavra, porém. Por exemplo, tirar o kan de 時間 jikan seria um erro, enquanto shūkan e shū são os dois muito usados. Além disso, kagetsukan quase não se ouve, porque é redundante: o ka já expressa a duração.",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1124,6 +1132,45 @@ for x in NU["cex"]:
 exige(len(CEX14) == len(CEX_PT), "frase de contador traduzida que não está na fonte")
 NUMS = {"tab": TAB14, "mult": MULT14, "ex": NU["ex"], "trad": TRAD14, "cont": CONT14, "contTempo": CTEMPO14, "euf": NU["euf"], "exc": NU["exc"], "cex": CEX14}
 
+
+# ---------------------------------------------------------------- horas, datas e tempo (JG15)
+# À mão: os nomes em português (meses, dias da semana, elementos, jun) e a tradução do uso dos contadores de tempo (CTT_PT, com a
+# palavra em inglês que tem de estar no uso da fonte). Conferido: as colunas de tempo da tabela das exceções contra a lista dos dias
+# e a dos meses do calendário (duas páginas diferentes da fonte).
+CA = D["calendario"]
+MES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+MESES15 = [dict(m, pt=MES_PT[i], n=i + 1) for i, m in enumerate(CA["meses"])]
+SEM_PT = {"Sunday": "domingo", "Monday": "segunda-feira", "Tuesday": "terça-feira", "Wednesday": "quarta-feira", "Thursday": "quinta-feira", "Friday": "sexta-feira", "Saturday": "sábado"}
+ELEM_PT = {"Sun": "Sol", "Moon": "Lua", "Fire (Mars)": "fogo (Marte)", "Water (Mercury)": "água (Mercúrio)", "Wood (Jupiter)": "madeira (Júpiter)", "Metal (Venus)": "metal (Vênus)", "Earth (Saturn)": "terra (Saturno)"}
+SEMANA15 = []
+for w in CA["semana"]:
+    exige(w["en"] in SEM_PT and w["elem"] in ELEM_PT, "dia da semana sem tradução: " + w["en"]); exige(w["k"].endswith("曜日"), "dia da semana sem 曜日: " + w["k"])
+    SEMANA15.append(dict(w, pt=SEM_PT[w["en"]], elemPt=ELEM_PT[w["elem"]], el=w["k"][0]))
+JUN_PT = {"upper jun": "primeira dezena (dias 1 a 10)", "middle jun": "segunda dezena (dias 11 a 20)", "lower jun": "última parte (dia 21 ao fim do mês)"}
+JUN15 = [dict(j, pt=JUN_PT[j["en"]]) for j in CA["jun"]]
+CTT_PT = {"秒/byō": ["segundos", "Seconds"], "分/fun": ["minutos", "Minutes"], "月/gatsu": ["meses do ano; lido tsuki, períodos de um mês", "Months of the year"],
+    "泊/haku": ["noites de estadia", "Nights of a stay"], "時/ji": ["horas do dia", "Hours of the day"], "時間/jikan": ["períodos de uma hora", "Hour-long periods"],
+    "日/ka": ["dia do mês", "Day of the month"], "ヶ月/kagetsu": ["períodos de um mês", "Month-long periods"], "年/nen": ["anos, anos escolares (séries); não a idade", "Years, school years"],
+    "日/nichi": ["dias do mês (com as exceções da tabela)", "Days of the month"], "歳/sai": ["anos de idade", "Years of age"], "週/shū": ["semanas", "Weeks"]}
+CTEMPO15 = []
+for c in D["numeros"]["cont"]:
+    if not c["cat"].startswith("Time"): continue
+    ch = c["k"][0] + "/" + c["r"][0]; exige(ch in CTT_PT, "contador de tempo sem tradução: " + ch); t = CTT_PT[ch]
+    exige(t[1] in c["uso"], "uso do contador de tempo %s não traz '%s'" % (ch, t[1]))
+    CTEMPO15.append({"k": c["k"], "kana": c["kana"], "r": c["r"], "uso": c["uso"], "pt": t[0]})
+exige(len(CTEMPO15) == len(CTT_PT), "contador de tempo traduzido que não está na fonte")
+_s = lambda r: r.replace("-", "").replace(" ", "")
+CRUZ15 = {"dias": 0, "meses": 0}
+for l in D["numeros"]["exc"]:
+    if not l["num"].isdigit(): continue
+    n = int(l["num"])
+    if l["c"]["nichi"] and n <= 31:
+        exige(_s(l["c"]["nichi"]) in [_s(r) for r in CA["dias"][n - 1]["r"]], "dia %d: tabela das exceções × calendário: %s %s" % (n, l["c"]["nichi"], CA["dias"][n - 1]["r"])); CRUZ15["dias"] += 1
+    if l["c"]["gatsu"]:
+        exige(_s(l["c"]["gatsu"]) == CA["meses"][n - 1]["r"], "mês %d: tabela das exceções × calendário" % n); CRUZ15["meses"] += 1
+exige(CRUZ15["dias"] >= 12 and CRUZ15["meses"] == 3, "cruzamento das duas páginas: " + str(CRUZ15))
+CAL = {"meses": MESES15, "semana": SEMANA15, "dias": CA["dias"], "jun": JUN15, "avisoSemana": CA["avisoSemana"], "cont": CTEMPO15, "cruz": CRUZ15}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1209,7 +1256,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)
