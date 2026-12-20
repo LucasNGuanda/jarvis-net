@@ -227,6 +227,26 @@ NOTAS_PT.update({
  "po_masendeshita": "-Masen deshita deixa mais polidos os verbos negativos de passado. -Masen acrescenta polidez e expressa negação, enquanto deshita mantém a polidez e expressa o tempo:",
  "po_mashita": "-Mashita deixa mais polidos os verbos afirmativos de passado. -Mashita acrescenta polidez e expressa tempo e afirmação:",
 })
+NOTAS_PT.update({
+ "adj_aviso": "Este artigo tem vários problemas: faltam citações; fontes não confiáveis (citações de usuários anônimos em fóruns de quem aprende a língua).",
+ "adj_i_fim": "Os adjetivos em -i terminam em い (i) (mas nunca em えい, ei) na forma de base.",
+ "adj_i_pred": "Eles podem ser o predicado de uma frase e flexionam para passado, negativo etc.",
+ "adj_i_flex": "Os adjetivos em -i têm uma flexão básica feita tirando o 〜い (-i) do fim e pondo a terminação adequada no lugar.",
+ "adj_desu": "です é posto logo depois da forma simples flexionada e não tem função sintática; a única função dele é deixar a fala mais polida.",
+ "adj_ii": "ii (いい, \"bom\") é um caso especial, porque vem do adjetivo yoi (良い). No presente, lê-se ii (いい), mas, como vem de yoi (よい), todas as flexões usam as formas de yoi.",
+ "adj_kakko": "kakkoii (かっこいい, \"estiloso\") também entra nessa categoria, porque é uma mistura de kakkō (格好) com ii (いい).",
+ "adj_shii": "São, em sua imensa maioria, palavras de sentimento, como kanashii (悲しい, triste) ou ureshii (嬉しい, feliz).",
+ "adj_na_cop": "Os adjetivos em -na sempre aparecem com uma forma da cópula, que a gramática tradicional considera parte do próprio adjetivo.",
+ "adj_na_no": "A única diferença sintática entre substantivos e adjetivos em -na está na forma atributiva: os substantivos levam の (no) e os adjetivos levam な (na).",
+ "adj_na_sujeito": "Os adjetivos em -na se distinguem dos substantivos comuns por não poderem ser usados como tópico, sujeito ou objeto.",
+ "adj_na_flex": "Os adjetivos em -na têm uma flexão básica feita tirando o 〜な (-na) e pondo no lugar a forma adequada do verbo だ (da), a cópula.",
+ "adj_na_desu": "です é usado no papel de forma polida da cópula; por isso, substitui だ (a forma simples da cópula) na forma simples desses adjetivos.",
+ "adj_adv": "Tanto os adjetivos em -i quanto os em -na podem formar advérbios.",
+ "adj_attr": "Os atributivos são poucos e, ao contrário das outras palavras, só podem modificar substantivos. Os atributivos nunca são predicado de uma frase.",
+ "adj_comp": "Os adjetivos japoneses não têm flexão de comparativo nem de superlativo; comparativos e superlativos têm de ser marcados por perífrase, com advérbios como motto (\"mais\") e ichiban (\"o mais\").",
+ "adj_ii_gr": "Todos os adjetivos em -i, menos ii (いい, \"bom\"), têm conjugação regular, e ii só é irregular por ser uma forma mudada do adjetivo regular yoi (良い), permitida nas formas terminal e atributiva. Em todas as outras formas, volta a ser yoi.",
+ "adj_ja": "O では (de wa) da conjugação da cópula costuma ser contraído na fala para じゃ (ja).",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -834,10 +854,92 @@ exige(len(FRP) == len(FRP_PT), "frase escolhida que não está na fonte: %s" % [
 PASS = {"ta": PTA, "nai": PNAI, "nakatta": NAKATTA, "pol": POLV, "frases": FRP, "fora": PA_FORA, "cruz": _cz,
         "medida": {"ta": len(PTA), "nai": len(PNAI), "frases": len(FRP), "cruz": len(_cz)}}
 
+# ---------------------------------------------------------------- adjetivos (JG11)
+# Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
+# das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
+# com だ ou な nas fontes) e a tradução das frases (FR14_PT).
+AD = D["adjetivos"]
+_lr = lambda r: re.sub(r"\s+", " ", re.sub(r"[-'.]", "", r.replace("'''", ""))).strip()
+_lk = lambda k: k.replace("'''", "").strip()
+def _exp(k, r):
+    """partes opcionais entre parênteses na fonte, (は)/(wa) e (ば)/(ba): primeiro a forma sem elas, depois com elas"""
+    sem = (re.sub(r"\((?:は|ば)\)", "", k), re.sub(r"\s+", " ", re.sub(r"\((?:wa|ba)\)", "", r)).strip())
+    com = (re.sub(r"\((は|ば)\)", r"\1", k), re.sub(r"\s+", " ", re.sub(r"\((wa|ba)\)", r"\1", r)).strip())
+    return [sem] if sem == com else [sem, com]
+_GL = [(_lk(g["k"]), _lr(g["r"]), g["en"]) for g in AD["glosas"]]
+for x in D["passado"]["neg"]:
+    if x["grupo"].startswith("Adjective"): _GL += [(x["dic"]["k"], r_, x["dic"]["en"]) for r_ in x["dic"]["r"].split("/")]
+AJ_PT = [["暑い", "atsui", "hot", "quente (o tempo)", "i"], ["安い", "yasui", "cheap", "barato", "i"], ["面白い", "omoshiroi", "interesting", "interessante", "i"],
+         ["狡賢い", "zurugashikoi", "sly", "astuto", "i"], ["悲しい", "kanashii", "sad", "triste", "i"], ["嬉しい", "ureshii", "happy", "feliz", "i"],
+         ["新しい", "atarashii", "new", "novo", "i"], ["凄まじい", "susamajii", "terrific", "tremendo", "i"], ["古い", "furui", "old", "velho", "i"],
+         ["良い", "yoi", "good", "bom", "i"], ["かっこいい", "kakkoii", "cool", "estiloso", "i"], ["少ない", "sukunai", "scarce", "pouco, escasso", "i"],
+         ["弱い", "yowai", "weak", "fraco", "i"], ["多い", "ōi", "abundant", "muito, abundante", "i"], ["悪い", "warui", "bad", "ruim", "i"],
+         ["可愛い", "kawaii", "adorable", "fofo", "i"], ["大きい", "ōkii", "large", "grande", "i"], ["宜しい", "yoroshii", "good", "bom (formal)", "i"],
+         ["変", "hen", "strange", "estranho", "na"], ["静か", "shizuka", "quiet", "quieto, silencioso", "na"]]
+_FCOM = {"informal nonpast": "pres", "informal past": "past", "informal negative nonpast": "neg", "informal negative past": "negpast", "polite nonpast": "pol",
+         "polite negative nonpast": "polneg", "polite negative past": "polnegpast", "-te form": "te", "provisional conditional": "ba", "past conditional": "tara", "volitional²": "vol", "adverbial": "adv", "degree (-ness)": "sa"}
+_FTAB = ["pres", "past", "neg", "negpast"]
+AJF_PT = {"pres": "não passado", "past": "passado", "neg": "negativo", "negpast": "passado negativo", "pol": "polido", "polpast": "polido, passado", "polneg": "polido, negativo",
+          "polnegpast": "polido, passado negativo", "te": "forma -te", "ba": "condicional (-ba)", "tara": "condicional (-tara)", "vol": "suposição (volitiva)", "adv": "advérbio", "sa": "substantivo (-sa)", "atr": "antes de substantivo"}
+AJ = []
+for k_, r_, en_, pt_, t_ in AJ_PT:
+    gl = [g for g in _GL if g[0] == k_ and g[1] == r_]
+    exige(any(en_ in g[2] for g in gl), "adjetivo sem a glosa exigida: %s %s (%s) %s" % (k_, r_, en_, gl))
+    exige((t_ == "i") == k_.endswith("い"), "tipo do adjetivo não bate com a escrita: " + k_)
+    AJ.append({"k": k_, "r": r_, "en": next((g[2] for g in gl if en_ in g[2]), ""), "pt": pt_, "tipo": t_, "f": {}})
+_aj = {a["r"]: a for a in AJ}
+def _poeF(a, forma, k, r, onde):
+    a["f"].setdefault(forma, [])
+    r = re.sub(r"^(\S+)/\S+( .*)?$", lambda m: m.group(1) + (m.group(2) or ""), r)   # "kawaiku/kawayuku nai": a primeira leitura
+    for k2, r2 in _exp(k, r):
+        if not any(x["r"] == r2 for x in a["f"][forma]): a["f"][forma].append({"k": k2, "r": r2, "onde": onde})
+# tabelas da página de adjetivos (あつい, へん: escritas em hiragana na fonte)
+for tab, rr in ((AD["i"], "atsui"), (AD["na"], "hen")):
+    for li in tab:
+        pol = li["lin"].startswith("polite")
+        for j, cel in enumerate(li["cels"]):
+            f_ = ["pol", "polpast", "polneg", "polnegpast"][j] if pol else _FTAB[j]
+            for c in cel: _poeF(_aj[rr], f_, _lk(c["k"]), _lr(c["r"]), "tabela de flexão da página de adjetivos")
+# tabela das conjugações comuns (安い e 静か)
+for li in AD["comum"]:
+    exige(li["lin"] in _FCOM, "linha sem forma: " + li["lin"]); f_ = _FCOM[li["lin"]]
+    for rr, lado in (("yasui", "i"), ("shizuka", "na")):
+        c = li[lado]["f"]
+        if c: _poeF(_aj[rr], f_, _lk(c["k"]), _lr(c["r"]), "tabela das conjugações comuns (Japanese grammar)")
+# linhas de adjetivo das tabelas do JG10 (negativo e perfectivo)
+for x in D["passado"]["neg"]:
+    if not x["grupo"].startswith("Adjective"): continue
+    for r0 in x["dic"]["r"].split("/"):
+        if r0 in _aj and _aj[r0]["k"] == x["dic"]["k"]:
+            m = [f for f in x["formas"] if f["en"]][0]; _poeF(_aj[r0], "neg", m["k"], m["r"], "tabela do negativo (JG10)")
+for x in D["passado"]["perf"]:
+    if not x["grupo"].startswith("Adjective"): continue
+    for r0 in x["dic"]["r"].split("/"):
+        if r0 in _aj and _aj[r0]["k"] == x["dic"]["k"]:
+            m = [f for f in x["formas"] if f["en"]][0]; _poeF(_aj[r0], "past", m["k"], m["r"], "tabela do perfectivo (JG10)")
+# advérbios e frases
+for li in AD["adv"]:
+    c = li["cels"][0][0]
+    if _lr(c["r"]) == "shizukani": _poeF(_aj["shizuka"], "adv", _lk(c["k"]), _lr(c["r"]), "tabela dos advérbios")
+FR14_PT = {"暑い日": "um dia quente", "今日は暑い。": "Hoje está quente.", "変な人": "uma pessoa estranha", "彼は変だ。": "Ele é estranho.", "大きな事": "uma coisa grande",
+           "熱くなる": "ficar quente", "変になる": "ficar estranho", "全然分かりません": "Não entendo nada."}
+FR14 = []
+for x in AD["frases"]:
+    exige(x["jp"] in FR14_PT, "frase de adjetivo sem tradução: " + x["jp"]); FR14.append(dict(x, pt=FR14_PT[x["jp"]]))
+_poeF(_aj["atsui"], "atr", "暑い", "atsui", "frase de exemplo (暑い日)"); _poeF(_aj["hen"], "atr", "変な", "hen na", "frase de exemplo (変な人)"); _poeF(_aj["hen"], "adv", "変に", "hen ni", "frase de exemplo (変になる)")
+exige(all(a["f"] for a in AJ if a["r"] in ("atsui", "yasui", "hen", "shizuka", "yoi")), "adjetivo-modelo sem formas")
+ATTR_PT = {"大きな": "grande", "小さな": "pequeno", "おかしな": "estranho", "こんな": "um... assim"}
+ATTR = [{"k": g[0], "r": g[1], "en": g[2], "pt": ATTR_PT[g[0]]} for g in _GL if g[0] in ATTR_PT]
+ATTR = [x for i, x in enumerate(ATTR) if x["k"] not in [y["k"] for y in ATTR[:i]]]
+exige(len(ATTR) == 4, "atributivos: %d" % len(ATTR))
+ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[li["lin"]], "i": li["i"]["regra"], "na": li["na"]["regra"]} for li in AD["comum"]],
+        "adv": [{"lin": li["lin"], "k": _lk(li["cels"][0][0]["k"]), "r": _lr(li["cels"][0][0]["r"]), "en": li["cels"][0][0]["en"]} for li in AD["adv"]], "frases": FR14, "attr": ATTR,
+        "medida": {"i": sum(a["tipo"] == "i" for a in AJ), "na": sum(a["tipo"] == "na" for a in AJ), "formas": sum(len(v) for a in AJ for v in a["f"].values())}}
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

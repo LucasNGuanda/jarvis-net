@@ -89,7 +89,7 @@ window.CATALOGO.push(
     ["JG08","Substantivos, pronomes e a série ko, so, a, do",[],true],
     ["JG09","Verbos: os grupos e a forma polida",[],true],
     ["JG10","Passado e negativo",[],true],
-    ["JG11","Adjetivos em i e em na",[]],
+    ["JG11","Adjetivos em i e em na",[],true],
     ["JG12","A forma te",[]],
     ["JG13","Forma de dicionário e fala informal",[]],
     ["JG14","Numerais e contadores",[]],

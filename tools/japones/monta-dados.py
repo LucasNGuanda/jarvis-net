@@ -907,6 +907,85 @@ for c, txt, pag, a, b in [
     nota10(c, _limpa13(_pre13(txt)), pag, _pre13(a), b)
 sai["passado"] = {"perf": perf, "neg": neg, "fex_p": fex_p, "fex_n": fex_n, "pol": pol}
 
+# ---------------------------------------------------------------- 14. adjetivos (JG11): tabelas de flexão, advérbios, frases de regra
+# Fontes: "Japanese adjectives" (a página traz no topo avisos de fontes fracas: guardados em adj_aviso e mostrados no tema) e
+# "Japanese grammar" (seção Adjectival verbs and nouns: tabela das formas-radical e tabela das conjugações comuns de 安い e 静か).
+adp = le("Japanese_adjectives"); gr14 = le("Japanese_grammar")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese adjectives", "url": URL + "Japanese_adjectives", "lic": LIC})
+def _pre14(s): return re.sub(r"\{\{nihongo krt\|", "{{nihongo|", _pre13(s))
+KRT14 = r"\{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)(?:\|([^|{}]*))?\}\}"
+def _f14(m): return {"k": m.group(1).replace("'''", "").strip(), "r": re.sub(r"\s+", " ", m.group(2).replace("'''", "")).strip(), "en": (m.group(3) or "").strip().strip('"')}
+def _tab14(txt, ini, nome, ncol):
+    a = txt.find(ini); b = txt.find("\n|}", a)
+    if a < 0 or b < 0: erros.append("tabela %s não achada" % nome); return []
+    t = _tira_chaves(_tira_chaves(txt[a:b], "{{efn-lr"), "{{efn"); L = []
+    for bl in re.split(r"\n\|-", t)[1:]:
+        h = re.search(r"^! (.+)$", bl, flags=re.M); cs = [x[2:] for x in bl.strip().split("\n") if x.startswith("| ")]
+        if len(cs) != ncol: continue
+        L.append({"lin": re.sub(r"''", "", h.group(1)).strip() if h else "", "cels": [[_f14(m) for m in re.finditer(KRT14, c)] for c in cs], "trecho": re.sub(r"\s+", " ", bl.strip())[:300]})
+    return L
+adj_i = _tab14(adp, "===''i''-adjective===", "do adjetivo em -i", 4)
+adj_na = _tab14(adp, "===''na''-adjective===", "do adjetivo em -na", 4)
+adj_adv = _tab14(adp, "===Adverb forms===", "dos advérbios", 1)
+if len(adj_i) != 2 or len(adj_na) != 2 or len(adj_adv) != 3: erros.append("tabelas de adjetivos: %d %d %d" % (len(adj_i), len(adj_na), len(adj_adv)))
+# conjugações comuns (Japanese grammar): por linha, a regra e a forma de 安い e de 静か
+a_ = gr14.find("Common conjugations of adjectives are enumerated below."); a_ = gr14.find("{|", a_); b_ = gr14.find("\n|}", a_); com = []; lab = None
+N3 = r"\{\{nihongo3\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}|\{\{nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}"
+def _fn3(c):
+    m = re.search(N3, c)
+    if not m: return None
+    if m.group(2) is not None: return {"k": m.group(2).strip(), "r": m.group(3).strip(), "en": m.group(1).strip().strip('"')}
+    return {"k": m.group(4).strip(), "r": m.group(5).strip(), "en": ""}
+for bl in re.split(r"\n\|-", gr14[a_:b_])[1:]:
+    ls = bl.strip().split("\n"); h = [x for x in ls if x.startswith("!")]; cs = []
+    if h: lab = re.sub(r"^!(?:rowspan=\"2\"\|)?\s*", "", h[0]).strip()
+    for x in ls:
+        if x.startswith("| "): cs.append(x[2:])
+        elif x.startswith("/") and cs: cs[-1] += " " + x
+    if len(cs) != 4: continue
+    rg = lambda c: re.sub(r"\s+", " ", limpa(pre9(_pre14(c.replace("{{pb}}", " "))))).replace("¹", "").replace("²", "").strip()
+    com.append({"lin": limpa(pre9(lab)).replace("&nbsp;", "").strip(), "i": {"regra": rg(cs[0]), "f": _fn3(cs[1])}, "na": {"regra": rg(cs[2]), "f": _fn3(cs[3])}, "trecho": re.sub(r"\s+", " ", bl.strip())[:300]})
+if len(com) != 15: erros.append("conjugações comuns: li %d linhas" % len(com))
+# frases curtas da página de adjetivos (exemplos com tradução)
+fr14 = []
+for m in re.finditer(r"^::(\S+?) ?\(\{\{lang\|ja-Latn\|([^{}]*)\}\}\.?\) \(\"([^\"]*)\"\)", adp, flags=re.M): fr14.append({"jp": m.group(1), "ro": m.group(2), "en": m.group(3)})
+for m in re.finditer(r"^:\{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)\|\"([^\"]*)\"\}\}", adp, flags=re.M): fr14.append({"jp": m.group(1), "ro": m.group(2), "en": m.group(3)})
+if len(fr14) != 8: erros.append("frases de adjetivos: %d" % len(fr14))
+# aviso da própria página
+av = re.search(r"\{\{Unreliable sources\|reason=([^|{}]*)\|", adp)
+if not av or "{{More citations needed" not in adp: erros.append("aviso de fontes da página de adjetivos mudou")
+else: sai["notas"]["adj_aviso"] = {"en": "This article has multiple issues: more citations needed; unreliable sources (" + av.group(1) + ").", "pagina": "Japanese adjectives", "trecho": adp[:400]}
+_adp = _limpa13(_pre14(adp)); _gr = _limpa13(_pre14(gr14))
+for c, txt, pag, a, b in [
+    ("adj_i_fim", _adp, "Japanese adjectives", "''i''-adjectives end with い", "in base form."),
+    ("adj_i_pred", _adp, "Japanese adjectives", "They may [[predicate (grammar)|predicate]] sentences", "past, negative, etc."),
+    ("adj_i_flex", _adp, "Japanese adjectives", "''i''-adjectives have a basic inflection created by dropping", "appropriate ending."),
+    ("adj_desu", _adp, "Japanese adjectives", "です is added directly after the inflected plain form", "more polite"),
+    ("adj_ii", _adp, "Japanese adjectives", "{{nihongo||いい|ii|\"good\"}} is a special case", "supplete its forms instead."),
+    ("adj_kakko", _adp, "Japanese adjectives", "{{nihongo||かっこいい|kakkoii|\"cool\"}} also fits the same category", "{{nihongo||いい|ii}}."),
+    ("adj_shii", _adp, "Japanese adjectives", "These are overwhelmingly words for feelings", "happy}}."),
+    ("adj_na_cop", _adp, "Japanese adjectives", "''na''-adjectives always occur with a form of the", "''na''-adjective itself."),
+    ("adj_na_no", _adp, "Japanese adjectives", "The only syntactical difference between nouns and ''na''-adjective", "adjectives take な ''(na)''."),
+    ("adj_na_sujeito", _adp, "Japanese adjectives", "Notably, ''na''-adjectives are distinct from regular nouns", "topic, subject, or object."),
+    ("adj_na_flex", _adp, "Japanese adjectives", "''na''-adjectives have a basic inflection created by dropping", "the copula."),
+    ("adj_na_desu", _adp, "Japanese adjectives", "です is used in its role as the polite form of the copula", "plain form of these adjectives."),
+    ("adj_adv", _adp, "Japanese adjectives", "Both ''i''-adjectives and ''na''-adjectives can form", "''na''-adjectives can form [[adverb]]s."),
+    ("adj_attr", _adp, "Japanese adjectives", "Attributives are few in number", "never predicate sentences."),
+    ("adj_comp", _gr, "Japanese grammar", "Japanese adjectives do not have comparative or superlative inflections", "ichiban}}."),
+    ("adj_ii_gr", _gr, "Japanese grammar", "All {{transliteration|ja|i}}-adjectives except for", "For all other forms it reverts to {{transliteration|ja|yoi}}."),
+]: nota10(c, txt, pag, a, b)
+dw = re.search(r"\{\{efn-lr\|The \{\{nihongo krt\|\|では\|de wa\}\} in the conjugation of the copula is often contracted in speech to \{\{nihongo krt\|\|じゃ\|ja\}\}\.\}\}", adp)
+if not dw: erros.append("nota do じゃ não achada")
+else: sai["notas"]["adj_ja"] = {"en": "The では (de wa) in the conjugation of the copula is often contracted in speech to じゃ (ja).", "pagina": "Japanese adjectives", "trecho": dw.group(0)[:400]}
+sai["adjetivos"] = {"i": adj_i, "na": adj_na, "adv": adj_adv, "comum": com, "frases": fr14}
+# glosas: palavra, leitura e sentido em inglês como as duas páginas os escrevem (modelos nihongo e o padrão ''leitura'' (escrita) "sentido")
+_sec = gr14[gr14.find("===Adjectival verbs and nouns==="):gr14.find("===Copula (")]; glos14 = []
+for t_ in (adp, _sec):
+    for m in re.finditer(r"\{\{[Nn]ihongo(?: krt)?\|\|([^|{}]*)\|([^|{}]*)\|([^|{}=]*)[|}]", t_): glos14.append({"k": m.group(1).strip(), "r": m.group(2).strip(), "en": m.group(3).strip().strip('"')})
+    for m in re.finditer(r"\{\{nihongo3\|([^|{}]*)\|(?:\[\[wikt:[^|\]]*\|)?([^|{}\]]*)(?:\]\])?\|([^|{}]*)\}\}", t_): glos14.append({"k": m.group(2).strip(), "r": m.group(3).strip(), "en": m.group(1).strip().strip("\"'")})
+    for m in re.finditer(r"''\{\{lang\|ja-Latn\|([^{}]*)\}\}'' \(([^()]*)\) \"([^\"]*)\"", t_): glos14.append({"k": m.group(2).strip(), "r": m.group(1).strip(), "en": m.group(3).strip()})
+sai["adjetivos"]["glosas"] = glos14
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

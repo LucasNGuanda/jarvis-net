@@ -79,6 +79,11 @@
    "nome": "Wikipedia (en), Japanese negative form conjugation (mizenkei base)",
    "url": "https://en.wikipedia.org/wiki/Japanese_negative_form_conjugation_(mizenkei_base)",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese adjectives",
+   "url": "https://en.wikipedia.org/wiki/Japanese_adjectives",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2571,6 +2576,96 @@
    "en": "‑Mashita makes past affirmative verbs more polite. ‑Mashita adds politeness and expresses tense and affirmativity:",
    "pagina": "Japanese conjugation",
    "trecho": "''‑Mashita'' makes past affirmative verbs more polite. ''‑Mashita'' adds politeness and expresses tense and affirmativity:"
+  },
+  "adj_aviso": {
+   "en": "This article has multiple issues: more citations needed; unreliable sources (Citations from anonymous users on language learners' forums).",
+   "pagina": "Japanese adjectives",
+   "trecho": "{{Short description|Adjectives in Japanese}}\n{{Multiple issues|\n{{More citations needed|date=April 2021}}\n{{Unreliable sources|reason=Citations from anonymous users on language learners' forums|date=May 2021}}\n{{Expert needed|Japan|reason=Page is confusing|date=May 2021}}\n}}\n\nThis article deals with [[Japanese language|Japanese]] equivalents of English [[adjective]]s.\n\n==Types of adjective==\nIn Ja"
+  },
+  "adj_i_fim": {
+   "en": "i-adjectives end with い (i) (but never えい, ei) in base form.",
+   "pagina": "Japanese adjectives",
+   "trecho": "''i''-adjectives end with い ''(i)'' (but never えい, ''ei'') in base form."
+  },
+  "adj_i_pred": {
+   "en": "They may predicate sentences and inflect for past, negative, etc.",
+   "pagina": "Japanese adjectives",
+   "trecho": "They may [[predicate (grammar)|predicate]] sentences and inflect for past, negative, etc."
+  },
+  "adj_i_flex": {
+   "en": "i-adjectives have a basic inflection created by dropping the 〜い (-i) from the end and replacing it with the appropriate ending.",
+   "pagina": "Japanese adjectives",
+   "trecho": "''i''-adjectives have a basic inflection created by dropping the 〜い ''(-i)'' from the end and replacing it with the appropriate ending."
+  },
+  "adj_desu": {
+   "en": "です is added directly after the inflected plain form and has no syntactic function; its only purpose is to make the utterance more polite",
+   "pagina": "Japanese adjectives",
+   "trecho": "です is added directly after the inflected plain form and has no [[syntax|syntactic]] function; its only purpose is to make the utterance more polite"
+  },
+  "adj_ii": {
+   "en": "ii (いい, \"good\") is a special case because it comes from the adjective yoi (良い). In present tense, it is read as ii (いい), but since it derives from yoi (よい), all of its inflections supplete its forms instead.",
+   "pagina": "Japanese adjectives",
+   "trecho": "{{nihongo||いい|ii|\"good\"}} is a special case because it comes from the adjective {{nihongo||良い|yoi}}. In present tense, it is read as {{nihongo||いい|ii}}, but since it derives from {{nihongo||よい|yoi}}, all of its inflections supplete its forms instead."
+  },
+  "adj_kakko": {
+   "en": "kakkoii (かっこいい, \"cool\") also fits the same category because it is a mash-up of kakkō (格好) and ii (いい).",
+   "pagina": "Japanese adjectives",
+   "trecho": "{{nihongo||かっこいい|kakkoii|\"cool\"}} also fits the same category because it is a mash-up of {{nihongo||格好|kakkō}} and {{nihongo||いい|ii}}."
+  },
+  "adj_shii": {
+   "en": "These are overwhelmingly words for feelings, like kanashii (悲しい, sad) or ureshii (嬉しい, happy).",
+   "pagina": "Japanese adjectives",
+   "trecho": "These are overwhelmingly words for feelings, like {{Nihongo||悲しい|kanashii|sad}} or {{Nihongo||嬉しい|ureshii|happy}}."
+  },
+  "adj_na_cop": {
+   "en": "na-adjectives always occur with a form of the copula, traditionally considered part of the na-adjective itself.",
+   "pagina": "Japanese adjectives",
+   "trecho": "''na''-adjectives always occur with a form of the [[Japanese conjugation#Copula: da, de aru and desu|copula]], traditionally considered part of the ''na''-adjective itself."
+  },
+  "adj_na_no": {
+   "en": "The only syntactical difference between nouns and na-adjective is in the attributive form, where nouns take の (no) and adjectives take な (na).",
+   "pagina": "Japanese adjectives",
+   "trecho": "The only syntactical difference between nouns and ''na''-adjective is in the attributive form, where nouns take の ''(no)'' and adjectives take な ''(na)''."
+  },
+  "adj_na_sujeito": {
+   "en": "Notably, na-adjectives are distinct from regular nouns, in that they cannot be used as the topic, subject, or object.",
+   "pagina": "Japanese adjectives",
+   "trecho": "Notably, ''na''-adjectives are distinct from regular nouns, in that they cannot be used as the topic, subject, or object."
+  },
+  "adj_na_flex": {
+   "en": "na-adjectives have a basic inflection created by dropping the 〜な (-na) and replacing it with the appropriate form of the verb だ (da), the copula.",
+   "pagina": "Japanese adjectives",
+   "trecho": "''na''-adjectives have a basic inflection created by dropping the 〜な ''(-na)'' and replacing it with the appropriate form of the verb だ ''(da)'', the copula."
+  },
+  "adj_na_desu": {
+   "en": "です is used in its role as the polite form of the copula, therefore replacing だ (the plain form of the copula) in the plain form of these adjectives.",
+   "pagina": "Japanese adjectives",
+   "trecho": "です is used in its role as the polite form of the copula, therefore replacing だ (the plain form of the copula) in the plain form of these adjectives."
+  },
+  "adj_adv": {
+   "en": "Both i-adjectives and na-adjectives can form adverbs.",
+   "pagina": "Japanese adjectives",
+   "trecho": "Both ''i''-adjectives and ''na''-adjectives can form [[adverb]]s."
+  },
+  "adj_attr": {
+   "en": "Attributives are few in number, and unlike the other words, are strictly limited to modifying nouns. Attributives never predicate sentences.",
+   "pagina": "Japanese adjectives",
+   "trecho": "Attributives are few in number, and unlike the other words, are strictly limited to modifying nouns. Attributives never predicate sentences."
+  },
+  "adj_comp": {
+   "en": "Japanese adjectives do not have comparative or superlative inflections; comparatives and superlatives have to be marked periphrastically using adverbs like 'more' (motto) and 'most' (ichiban).",
+   "pagina": "Japanese grammar",
+   "trecho": "Japanese adjectives do not have comparative or superlative inflections; comparatives and superlatives have to be marked periphrastically using adverbs like {{nihongo3|'more'||motto}} and {{nihongo3|'most'||ichiban}}."
+  },
+  "adj_ii_gr": {
+   "en": "All i-adjectives except for good (いい, ii) have regular conjugations, and ii is irregular only in the fact that it is a changed form of the regular adjective yoi (良い) permissible in the terminal and attributive forms. For all other forms it reverts to yoi.",
+   "pagina": "Japanese grammar",
+   "trecho": "All {{transliteration|ja|i}}-adjectives except for {{nihongo3|good|いい|ii}} have regular conjugations, and {{transliteration|ja|ii}} is irregular only in the fact that it is a changed form of the regular adjective {{nihongo3||良い|yoi}} permissible in the terminal and attributive forms. For all other forms it reverts to {{transliteration|ja|yoi}}."
+  },
+  "adj_ja": {
+   "en": "The では (de wa) in the conjugation of the copula is often contracted in speech to じゃ (ja).",
+   "pagina": "Japanese adjectives",
+   "trecho": "{{efn-lr|The {{nihongo krt||では|de wa}} in the conjugation of the copula is often contracted in speech to {{nihongo krt||じゃ|ja}}.}}"
   }
  },
  "notas_brutas": {
@@ -22038,6 +22133,840 @@
     "de": "de arō / darō",
     "para": "de arimashō",
     "en": "probably are"
+   }
+  ]
+ },
+ "adjetivos": {
+  "i": [
+   {
+    "lin": "i-adjective",
+    "cels": [
+     [
+      {
+       "k": "あつい",
+       "r": "atsui",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつかった",
+       "r": "atsukatta",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつくない",
+       "r": "atsuku nai",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつくなかった",
+       "r": "atsuku nakatta",
+       "en": ""
+      }
+     ]
+    ],
+    "trecho": "! ''i''-adjective | {{nihongo krt||あつ'''い'''|atsu'''i'''}} | {{nihongo krt||あつ'''かった'''|atsu'''katta'''}} | {{nihongo krt||あつ'''くない'''|atsu'''ku nai'''}} | {{nihongo krt||あつ'''くなかった'''|atsu'''ku nakatta'''}}"
+   },
+   {
+    "lin": "polite i-adj.",
+    "cels": [
+     [
+      {
+       "k": "あついです",
+       "r": "atsui desu",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつかったです",
+       "r": "atsukatta desu",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつくないです",
+       "r": "atsuku nai desu",
+       "en": ""
+      },
+      {
+       "k": "あつくありません",
+       "r": "atsuku arimasen",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "あつくなかったです",
+       "r": "atsuku nakatta desu",
+       "en": ""
+      },
+      {
+       "k": "あつくありませんでした",
+       "r": "atsuku arimasen deshita",
+       "en": ""
+      }
+     ]
+    ],
+    "trecho": "! polite ''i''-adj. | {{nihongo krt||あつ'''いです'''|atsu'''i desu'''}} | {{nihongo krt||あつ'''かったです'''|atsu'''katta desu'''}} | {{nihongo krt||あつ'''くないです'''|atsu'''ku nai desu'''}}<br />{{nihongo krt||あつ'''くありません'''|atsu'''ku arimasen'''}} | {{nihongo krt||あつ'''くなかったです'''|atsu'''ku nakatta desu'''}}<br "
+   }
+  ],
+  "na": [
+   {
+    "lin": "na-adjective",
+    "cels": [
+     [
+      {
+       "k": "へんだ",
+       "r": "hen da",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんだった",
+       "r": "hen datta",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんではない",
+       "r": "hen dewa nai",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんではなかった",
+       "r": "hen dewa nakatta",
+       "en": ""
+      }
+     ]
+    ],
+    "trecho": "! ''na''-adjective | {{nihongo krt||へん'''だ'''|hen '''da'''}} | {{nihongo krt||へん'''だった'''|hen '''datta'''}} | {{nihongo krt||へん'''ではない'''|hen '''dewa nai'''}} | {{nihongo krt||へん'''ではなかった'''|hen '''dewa nakatta'''}}"
+   },
+   {
+    "lin": "polite na-adj.",
+    "cels": [
+     [
+      {
+       "k": "へんです",
+       "r": "hen desu",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんでした",
+       "r": "hen deshita",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんではありません",
+       "r": "hen dewa arimasen",
+       "en": ""
+      }
+     ],
+     [
+      {
+       "k": "へんではありませんでした",
+       "r": "hen dewa arimasen deshita",
+       "en": ""
+      }
+     ]
+    ],
+    "trecho": "! polite ''na''-adj. | {{nihongo krt||へん'''です'''|hen '''desu'''}} | {{nihongo krt||へん'''でした'''|hen '''deshita'''}} | {{nihongo krt||へん'''ではありません'''|hen '''dewa arimasen'''}} | {{nihongo krt||へん'''ではありませんでした'''|hen '''dewa arimasen deshita'''}}"
+   }
+  ],
+  "adv": [
+   {
+    "lin": "i-adjective",
+    "cels": [
+     [
+      {
+       "k": "はやく",
+       "r": "hayaku",
+       "en": "quickly"
+      }
+     ]
+    ],
+    "trecho": "! ''i''-adjective | {{nihongo krt||はや'''く'''|haya'''ku'''|\"quickly\"}}"
+   },
+   {
+    "lin": "na-adjective",
+    "cels": [
+     [
+      {
+       "k": "しずかに",
+       "r": "shizuka ni",
+       "en": "quietly"
+      }
+     ]
+    ],
+    "trecho": "! ''na''-adjective | {{nihongo krt||しずか'''に'''|shizuka '''ni'''|\"quietly\"}}"
+   },
+   {
+    "lin": "taru-adjective",
+    "cels": [
+     [
+      {
+       "k": "ゆうぜんと",
+       "r": "yuuzen to",
+       "en": "calmly"
+      }
+     ]
+    ],
+    "trecho": "! ''taru''-adjective | {{nihongo krt||ゆうぜん'''と'''|yuuzen '''to'''|\"calmly\"}}"
+   }
+  ],
+  "comum": [
+   {
+    "lin": "informal nonpast",
+    "i": {
+     "regra": "root + -i (Used alone, without the copula)",
+     "f": {
+      "k": "安い",
+      "r": "yasui",
+      "en": "is cheap"
+     }
+    },
+    "na": {
+     "regra": "root + copula da",
+     "f": {
+      "k": "静かだ",
+      "r": "shizuka da",
+      "en": "is quiet"
+     }
+    },
+    "trecho": "! informal nonpast | root + {{transliteration|ja|-i}}{{pb}}(Used alone, without the copula) | {{nihongo3|\"is cheap\"|安い|yasui}} | root + copula {{transliteration|ja|da}} | {{nihongo3|\"is quiet\"|静かだ|shizuka da}}"
+   },
+   {
+    "lin": "informal past",
+    "i": {
+     "regra": "cont. + atta (あった) (u + a collapse)",
+     "f": {
+      "k": "安かった",
+      "r": "yasuk.atta",
+      "en": "was cheap"
+     }
+    },
+    "na": {
+     "regra": "cont. + atta (あった) (e + a collapse)",
+     "f": {
+      "k": "静かだった",
+      "r": "shizuka d.atta",
+      "en": "was quiet"
+     }
+    },
+    "trecho": "! informal past | cont. + {{nihongo||あった|atta}}{{pb}}({{transliteration|ja|u}} + {{transliteration|ja|a}} collapse) | {{nihongo3|\"was cheap\"|安かった |yasuk.atta}} | cont. + {{nihongo||あった|atta}}{{pb}}({{transliteration|ja|e}} + {{transliteration|ja|a}} collapse) | {{nihongo3|\"was quiet\"|静かだった |shizuka "
+   },
+   {
+    "lin": "informal negative nonpast",
+    "i": {
+     "regra": "cont. + (wa) nai ((は)ない)",
+     "f": {
+      "k": "安く(は)ない",
+      "r": "yasuku(wa)nai",
+      "en": "isn't cheap"
+     }
+    },
+    "na": {
+     "regra": "cont. + (wa) nai ((は)ない)",
+     "f": {
+      "k": "静かで(は)ない",
+      "r": "shizuka de (wa) nai",
+      "en": "isn't quiet"
+     }
+    },
+    "trecho": "! informal negative nonpast | cont. + {{nihongo||(は)ない|(wa) nai}}¹ | {{nihongo3|\"isn't cheap\"|安く(は)ない|yasuku(wa)nai}} | cont. + {{nihongo||(は)ない|(wa) nai}} | {{nihongo3|\"isn't quiet\"|静かで(は)ない|shizuka de (wa) nai}}"
+   },
+   {
+    "lin": "informal negative past",
+    "i": {
+     "regra": "cont. + (wa) nakatta ((は)なかった)",
+     "f": {
+      "k": "安く(は)なかった",
+      "r": "yasuku(wa)nakatta",
+      "en": "wasn't cheap"
+     }
+    },
+    "na": {
+     "regra": "cont. + (wa) nakatta ((は)なかった)",
+     "f": {
+      "k": "静かで(は)なかった",
+      "r": "shizuka de (wa) nakatta",
+      "en": "wasn't quiet"
+     }
+    },
+    "trecho": "! informal negative past | cont. + {{nihongo||(は)なかった|(wa) nakatta}}¹ | {{nihongo3|\"wasn't cheap\"|安く(は)なかった|yasuku(wa)nakatta}} | cont. + {{nihongo||(は)なかった|(wa) nakatta}} | {{nihongo3|\"wasn't quiet\"|静かで(は)なかった|shizuka de (wa) nakatta}}"
+   },
+   {
+    "lin": "polite nonpast",
+    "i": {
+     "regra": "root + -i + copula desu (です)",
+     "f": {
+      "k": "安いです",
+      "r": "yasui desu",
+      "en": "is cheap"
+     }
+    },
+    "na": {
+     "regra": "root + copula desu (です)",
+     "f": {
+      "k": "静かです",
+      "r": "shizuka desu",
+      "en": "is quiet"
+     }
+    },
+    "trecho": "! polite nonpast | root + {{transliteration|ja|-i}} + copula {{nihongo||です|desu}} | {{nihongo3|\"is cheap\"|安いです|yasui desu}} | root + copula {{nihongo||です|desu}} | {{nihongo3|\"is quiet\"|静かです|shizuka desu}}"
+   },
+   {
+    "lin": "polite negative nonpast",
+    "i": {
+     "regra": "inf. cont + | arimasen (ありません)",
+     "f": {
+      "k": "安くありません",
+      "r": "yasuku arimasen",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "inf. cont + (wa) arimasen ((は)ありません)",
+     "f": {
+      "k": "静かではありません",
+      "r": "shizuka de wa arimasen",
+      "en": ""
+     }
+    },
+    "trecho": "!rowspan=\"2\"| polite negative nonpast | inf. cont + | {{nihongo||ありません|arimasen}}¹ | {{nihongo||安くありません|yasuku arimasen}} | inf. cont + {{nihongo||(は)ありません|(wa) arimasen}} | {{nihongo||静かではありません|shizuka de wa arimasen}}"
+   },
+   {
+    "lin": "polite negative nonpast",
+    "i": {
+     "regra": "inf. neg. non-past + copula desu (です)",
+     "f": {
+      "k": "安くないです",
+      "r": "yasukunai desu",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "inf. cont + (wa) nai desu ((は)ないです)",
+     "f": {
+      "k": "静かではないです",
+      "r": "shizuka de wa nai desu",
+      "en": ""
+     }
+    },
+    "trecho": "| inf. neg. non-past + copula {{nihongo||です|desu}}¹ | {{nihongo||安くないです|yasukunai desu}} | inf. cont + {{nihongo||(は)ないです|(wa) nai desu}} | {{nihongo||静かではないです|shizuka de wa nai desu}}"
+   },
+   {
+    "lin": "polite negative past",
+    "i": {
+     "regra": "inf. cont + arimasen deshita (ありませんでした)",
+     "f": {
+      "k": "安くありませんでした",
+      "r": "yasuku arimasen deshita",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "inf. cont + (wa) arimasen deshita ((は)ありませんでした)",
+     "f": {
+      "k": "静かではありませんでした",
+      "r": "shizuka de wa arimasen deshita",
+      "en": ""
+     }
+    },
+    "trecho": "!rowspan=\"2\"| polite negative past | inf. cont + {{nihongo||ありませんでした|arimasen deshita}} | {{nihongo||安くありませんでした|yasuku arimasen deshita}} | inf. cont + {{nihongo||(は)ありませんでした|(wa) arimasen deshita}} | {{nihongo||静かではありませんでした|shizuka de wa arimasen deshita}}"
+   },
+   {
+    "lin": "polite negative past",
+    "i": {
+     "regra": "inf. neg. past + copula desu (です)",
+     "f": {
+      "k": "安くなかったです",
+      "r": "yasukunakatta desu",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "inf. neg. past + nakatta desu (なかったです)",
+     "f": {
+      "k": "静かではなかったです",
+      "r": "shizuka de wa nakatta desu",
+      "en": ""
+     }
+    },
+    "trecho": "| inf. neg. past + copula {{nihongo||です|desu}}¹ | {{nihongo||安くなかったです|yasukunakatta desu}} | inf. neg. past + {{nihongo||なかったです|nakatta desu}}¹ | {{nihongo||静かではなかったです|shizuka de wa nakatta desu}}"
+   },
+   {
+    "lin": "-te form",
+    "i": {
+     "regra": "cont. + te (て)",
+     "f": {
+      "k": "安くて",
+      "r": "yasuku.te",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "cont.",
+     "f": {
+      "k": "静かで",
+      "r": "shizuka de",
+      "en": ""
+     }
+    },
+    "trecho": "! {{transliteration|ja|-te}} form | cont. + {{nihongo||て|te}} | {{nihongo||安くて|yasuku.te}} | cont. | {{nihongo||静かで|shizuka de}}"
+   },
+   {
+    "lin": "provisional conditional",
+    "i": {
+     "regra": "hyp. + ba (ば)",
+     "f": {
+      "k": "安ければ",
+      "r": "yasukere.ba",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "hyp. (+ ba (ば))",
+     "f": {
+      "k": "静かなら(ば)",
+      "r": "shizuka nara(ba)",
+      "en": ""
+     }
+    },
+    "trecho": "! provisional conditional | hyp. + {{nihongo||ば|ba}} | {{nihongo||安ければ|yasukere.ba}} | hyp. (+ {{nihongo||ば|ba}}) | {{nihongo||静かなら(ば)|shizuka nara(ba)}}"
+   },
+   {
+    "lin": "past conditional",
+    "i": {
+     "regra": "inf. past + ra (ら)",
+     "f": {
+      "k": "安かったら",
+      "r": "yasukatta.ra",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "inf. past + ra (ら)",
+     "f": {
+      "k": "静かだったら",
+      "r": "shizuka datta.ra",
+      "en": ""
+     }
+    },
+    "trecho": "! past conditional | inf. past + {{nihongo||ら|ra}} | {{nihongo||安かったら |yasukatta.ra}} | inf. past + {{nihongo||ら|ra}} | {{nihongo||静かだったら |shizuka datta.ra}}"
+   },
+   {
+    "lin": "volitional²",
+    "i": {
+     "regra": "irrealis + u (う) /root + darō (だろう)",
+     "f": {
+      "k": "安かろう",
+      "r": "yasukarō",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "irrealis + u (う) = root + darō (だろう)",
+     "f": {
+      "k": "静かだろう",
+      "r": "shizuka darō",
+      "en": ""
+     }
+    },
+    "trecho": "! volitional² | irrealis + {{nihongo||う|u}} /root + {{nihongo||だろう|darō}} | {{nihongo||安かろう|yasukarō}} / {{nihongo||安いだろう|yasuidarō}} | irrealis + {{nihongo||う|u}}{{pb}}= root + {{nihongo||だろう|darō}} | {{nihongo||静かだろう|shizuka darō}}"
+   },
+   {
+    "lin": "adverbial",
+    "i": {
+     "regra": "cont.",
+     "f": {
+      "k": "安く",
+      "r": "yasuku.",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "root + ni (に)",
+     "f": {
+      "k": "静かに",
+      "r": "shizuka ni",
+      "en": ""
+     }
+    },
+    "trecho": "! adverbial | cont. | {{nihongo||安く|yasuku.}} | root + {{nihongo||に|ni}} | {{nihongo||静かに|shizuka ni}}"
+   },
+   {
+    "lin": "degree (-ness)",
+    "i": {
+     "regra": "root + sa (さ)",
+     "f": {
+      "k": "安さ",
+      "r": "yasu-sa",
+      "en": ""
+     }
+    },
+    "na": {
+     "regra": "root + sa (さ)",
+     "f": {
+      "k": "静かさ",
+      "r": "shizuka-sa",
+      "en": ""
+     }
+    },
+    "trecho": "! degree {{nowrap|(-ness)}} | root + {{nihongo||さ|sa}} | {{nihongo||安さ|yasu-sa}} | root + {{nihongo||さ|sa}} | {{nihongo||静かさ|shizuka-sa}}"
+   }
+  ],
+  "frases": [
+   {
+    "jp": "暑い日",
+    "ro": "Atsui hi",
+    "en": "a hot day"
+   },
+   {
+    "jp": "今日は暑い。",
+    "ro": "Kyō wa atsui",
+    "en": "Today is hot."
+   },
+   {
+    "jp": "変な人",
+    "ro": "Hen-na hito",
+    "en": "a strange person"
+   },
+   {
+    "jp": "彼は変だ。",
+    "ro": "Kare wa hen da",
+    "en": "He is strange."
+   },
+   {
+    "jp": "大きな事",
+    "ro": "Ōkina koto",
+    "en": "a big thing"
+   },
+   {
+    "jp": "熱くなる",
+    "ro": "atsuku naru",
+    "en": "become hot"
+   },
+   {
+    "jp": "変になる",
+    "ro": "hen ni naru",
+    "en": "become strange"
+   },
+   {
+    "jp": "全然分かりません",
+    "ro": "zenzen wakarimasen",
+    "en": "[I] absolutely not understand."
+   }
+  ],
+  "glosas": [
+   {
+    "k": "面白い",
+    "r": "omo-shiro-i",
+    "en": "interesting"
+   },
+   {
+    "k": "狡賢い",
+    "r": "zuru-gashiko-i",
+    "en": "sly"
+   },
+   {
+    "k": "早とちり",
+    "r": "haya-tochiri",
+    "en": "going off half-cocked"
+   },
+   {
+    "k": "悲しい",
+    "r": "kanashii",
+    "en": "sad"
+   },
+   {
+    "k": "嬉しい",
+    "r": "ureshii",
+    "en": "happy"
+   },
+   {
+    "k": "新しい",
+    "r": "atarashii",
+    "en": "new"
+   },
+   {
+    "k": "凄まじい",
+    "r": "susamajii",
+    "en": "terrific"
+   },
+   {
+    "k": "同じ",
+    "r": "onaji",
+    "en": "same"
+   },
+   {
+    "k": "良し",
+    "r": "yoshi",
+    "en": "good, ok"
+   },
+   {
+    "k": "無し",
+    "r": "nashi",
+    "en": "nothing"
+   },
+   {
+    "k": "古き良き",
+    "r": "furuki yoki",
+    "en": "good old (days etc.)"
+   },
+   {
+    "k": "古い",
+    "r": "furui",
+    "en": "old"
+   },
+   {
+    "k": "良い",
+    "r": "yoi",
+    "en": "good"
+   },
+   {
+    "k": "いい",
+    "r": "ii",
+    "en": "good"
+   },
+   {
+    "k": "良いですね",
+    "r": "ii desu ne",
+    "en": "[It] is good"
+   },
+   {
+    "k": "良かったですね",
+    "r": "yokatta desu ne",
+    "en": "[It] was good"
+   },
+   {
+    "k": "かっこいい",
+    "r": "kakkoii",
+    "en": "cool"
+   },
+   {
+    "k": "安'''い'''",
+    "r": "yasu'''i'''",
+    "en": "cheap"
+   },
+   {
+    "k": "良かれと思う",
+    "r": "yokare to omou",
+    "en": "to wish for the best, to have good intentions"
+   },
+   {
+    "k": "良かれ悪しかれ",
+    "r": "yokare-ashikare",
+    "en": "good or bad, for better or for worse, be it good or bad"
+   },
+   {
+    "k": "人類の偉大なる遺産",
+    "r": "jinrui no idai-naru isan",
+    "en": "the great legacy of humanity"
+   },
+   {
+    "k": "熱くなる",
+    "r": "atsuku naru",
+    "en": "become hot"
+   },
+   {
+    "k": "変になる",
+    "r": "hen ni naru",
+    "en": "become strange"
+   },
+   {
+    "k": "全然分かりません",
+    "r": "zenzen wakarimasen",
+    "en": "[I] absolutely not understand."
+   },
+   {
+    "k": "はや'''く'''",
+    "r": "haya'''ku'''",
+    "en": "quickly"
+   },
+   {
+    "k": "しずか'''に'''",
+    "r": "shizuka '''ni'''",
+    "en": "quietly"
+   },
+   {
+    "k": "ゆうぜん'''と'''",
+    "r": "yuuzen '''to'''",
+    "en": "calmly"
+   },
+   {
+    "k": "誠に",
+    "r": "makoto-ni",
+    "en": "sincerely"
+   },
+   {
+    "k": "誠",
+    "r": "makoto",
+    "en": "sincerity"
+   },
+   {
+    "k": "×誠な",
+    "r": "*makoto-na",
+    "en": "sincere"
+   },
+   {
+    "k": "暑い",
+    "r": "atsui",
+    "en": "hot"
+   },
+   {
+    "k": "変",
+    "r": "hen",
+    "en": "strange"
+   },
+   {
+    "k": "大きな",
+    "r": "ōkina",
+    "en": "big"
+   },
+   {
+    "k": "",
+    "r": "motto",
+    "en": "more"
+   },
+   {
+    "k": "",
+    "r": "ichiban",
+    "en": "most"
+   },
+   {
+    "k": "連体詞",
+    "r": "rentaishi",
+    "en": "attributives"
+   },
+   {
+    "k": "大きな",
+    "r": "ōkina",
+    "en": "big"
+   },
+   {
+    "k": "小さな",
+    "r": "chiisana",
+    "en": "small"
+   },
+   {
+    "k": "おかしな",
+    "r": "okashina",
+    "en": "strange"
+   },
+   {
+    "k": "生ける",
+    "r": "ikeru",
+    "en": "living"
+   },
+   {
+    "k": "在りし",
+    "r": "arishi",
+    "en": "past"
+   },
+   {
+    "k": "こんな",
+    "r": "konna",
+    "en": "such a"
+   },
+   {
+    "k": "所謂",
+    "r": "iwayuru",
+    "en": "so-called"
+   },
+   {
+    "k": "いい",
+    "r": "ii",
+    "en": "good"
+   },
+   {
+    "k": "良い",
+    "r": "yoi",
+    "en": ""
+   },
+   {
+    "k": "名無し",
+    "r": "nanashi",
+    "en": "anonymous"
+   },
+   {
+    "k": "遅かれ早かれ",
+    "r": "osokare hayakare",
+    "en": "sooner or later"
+   },
+   {
+    "k": "安い",
+    "r": "yasui",
+    "en": "cheap"
+   },
+   {
+    "k": "静か",
+    "r": "shizuka",
+    "en": "quiet"
+   },
+   {
+    "k": "安い",
+    "r": "yasui",
+    "en": "is cheap"
+   },
+   {
+    "k": "静かだ",
+    "r": "shizuka da",
+    "en": "is quiet"
+   },
+   {
+    "k": "安かった",
+    "r": "yasuk.atta",
+    "en": "was cheap"
+   },
+   {
+    "k": "静かだった",
+    "r": "shizuka d.atta",
+    "en": "was quiet"
+   },
+   {
+    "k": "安く(は)ない",
+    "r": "yasuku(wa)nai",
+    "en": "isn't cheap"
+   },
+   {
+    "k": "静かで(は)ない",
+    "r": "shizuka de (wa) nai",
+    "en": "isn't quiet"
+   },
+   {
+    "k": "安く(は)なかった",
+    "r": "yasuku(wa)nakatta",
+    "en": "wasn't cheap"
+   },
+   {
+    "k": "静かで(は)なかった",
+    "r": "shizuka de (wa) nakatta",
+    "en": "wasn't quiet"
+   },
+   {
+    "k": "安いです",
+    "r": "yasui desu",
+    "en": "is cheap"
+   },
+   {
+    "k": "静かです",
+    "r": "shizuka desu",
+    "en": "is quiet"
    }
   ]
  }
