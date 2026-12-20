@@ -211,6 +211,22 @@ NOTAS_PT.update({
  "cj_ichi": "Os verbos ichidan são mais simples de conjugar: o último kana, que é sempre ru (る), é simplesmente retirado ou trocado pelo sufixo adequado.",
  "cj_yomu": "Como se vê acima, o verbo godan \"ler\" (読む, yomu) tem um radical fixo, yo- (読〜), e um radical de conjugação que muda conforme a finalidade: yoma- (読ま〜, linha 1), yomi- (読み〜, linha 2), yomu (読む, linha 3), yome- (読め〜, linha 4) e yomo- (読も〜, linha 5). Ao contrário dos radicais godan, os radicais ichidan já são radicais de conjugação, e o último kana do radical fica fixo em todas as conjugações.",
 })
+NOTAS_PT.update({
+ "pf_tempo": "A forma -ta em geral expressa tempo passado. Porém, em certos verbos, sobretudo na posição atributiva (antes de um substantivo), ela pode não ter nada a ver com tempo passado; ou, em certos usos, tem mais a ver com o aspecto perfeito, com algum tipo de conclusão, passada ou não.",
+ "pf_regra": "A forma perfectiva é feita com a base onbinkei, seguida do sufixo ta/da (た・だ).",
+ "pf_nakatta": "O passado do auxiliar negativo oriental -nai, que gramaticalmente é um adjetivo, é -nakatta (← -naku + atta).",
+ "pf_tokyo": "Das formas acima, só -masen deshita e -nakatta desu são aceitas no japonês de Tóquio.",
+ "ng_regra": "A forma negativa é feita com a base mizenkei, seguida do sufixo -nai (ない).",
+ "ng_aru": "O negativo regular de aru seria aranai, mas ele é usado muito raramente.",
+ "ng_masu": "O negativo atual de -masu é -masen.",
+ "ng_kuru": "Os negativos de kuru (来る) são, pela regra, konai/konē/kon(u), e kinai/kinē são alternativas dialetais da região de Kantō.",
+ "po_geral": "Em geral, as formas mais longas, com -masu e até com gozaimasu, são mais polidas.",
+ "po_desu": "É comum juntar desu a adjetivos, como em akai desu, mas não a verbos, como em kaku desu, que é menos preferível do que kakimasu.",
+ "po_masu": "-Masu deixa mais polidos os verbos afirmativos de não passado. -Masu acrescenta polidez e expressa tempo e afirmação:",
+ "po_masen": "-Masen deixa mais polidos os verbos negativos de não passado. -Masen acrescenta polidez e expressa tempo e negação:",
+ "po_masendeshita": "-Masen deshita deixa mais polidos os verbos negativos de passado. -Masen acrescenta polidez e expressa negação, enquanto deshita mantém a polidez e expressa o tempo:",
+ "po_mashita": "-Mashita deixa mais polidos os verbos afirmativos de passado. -Mashita acrescenta polidez e expressa tempo e afirmação:",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -738,10 +754,90 @@ exige("-masen" in _N["vb_masu"]["en"] and "-masen deshita" in _N["vb_masu"]["en"
 VERBS = {"lista": VERBOS, "formaPt": FORMA_PT, "regraF": REGRA_F, "radicais": RADS, "onbin": ONB, "iku": VB["iku"], "classe": CLASSE, "excecoes": EXC, "pares": PARES_V, "rodape": VB["conj_rodape"],
          "medida": {"verbos": len(VERBOS), "godan": sum(v["grupo"] == "godan" for v in VERBOS), "ichidan": sum(v["grupo"] == "ichidan" for v in VERBOS), "comMasu": sum("masu" in v["f"] for v in VERBOS), "comNai": sum("nai" in v["f"] for v in VERBOS)}}
 
+# ---------------------------------------------------------------- passado e negativo (JG10)
+# Tabelas do perfectivo e do negativo das páginas de conjugação (ren'yōkei e mizenkei), frases de exemplo e pares de polidez.
+# À mão: a tradução de cada verbo (PA_PT), os verbos que ficam fora (PA_FORA, com o motivo), a tradução das frases escolhidas (FRP_PT) e das funções (FN_PT).
+PA = D["passado"]
+_PGRP = {"Godan and pseudo-yodan verbs": "godan", "Irregular godan verbs": "godan", "Ichidan verbs": "ichidan"}
+PA_IRR = {"する": "suru", "来る": "kuru"}
+PA_PT = {"結う": "amarrar", "言う": "dizer", "会う": "encontrar", "祝う": "comemorar", "紛う": "confundir", "給う": "conceder", "宣う": "dizer (respeitoso)", "負う": "carregar (nas costas)",
+         "覆う": "cobrir", "問う": "perguntar", "訪う": "visitar", "請う": "pedir", "恋う": "ansiar por", "厭う": "ter má vontade com", "勝つ": "vencer", "狩る": "caçar", "貸す": "emprestar",
+         "書く": "escrever", "嗅ぐ": "cheirar", "呼ぶ": "chamar", "読む": "ler", "死ぬ": "morrer", "行く": "ir", "見る": "olhar", "出る": "sair", "する": "fazer", "来る": "vir",
+         "知る": "ficar sabendo", "愛す": "amar", "達す": "alcançar", "有る": "existir, haver", "達しる": "alcançar", "察しる": "adivinhar", "信じる": "acreditar", "進じる": "dar (de presente)", "進ぜる": "dar (de presente)"}
+PA_FORA = {"勉強する": "composto de する: a tabela dá várias formas e este tema fica nos verbos simples", "愛する": "composto de する (a tabela mostra que ele se conjuga como 愛す)",
+           "達する": "composto de する com duas formas na tabela", "察する": "composto de する", "信ずる": "forma em -zuru, composta", "進ずる": "forma em -zuru, composta, com duas formas na tabela"}
+def _pa_linha(x, tab):
+    k = x["dic"]["k"]
+    if x["grupo"] not in _PGRP and k not in PA_IRR and k not in PA_FORA: return None   # auxiliares e adjetivos ficam fora deste tema
+    if k in PA_FORA: return None
+    exige(k in PA_PT, "verbo da tabela %s sem decisão: %s" % (tab, k))
+    g = PA_IRR.get(k) or _PGRP[x["grupo"]]
+    if k in PA_IRR: exige(x["grupo"] == "Irregular verbs", "irregular fora do lugar: " + k)
+    ok = [f for f in x["formas"] if f["en"]]; exige(len(ok) >= 1, "linha sem forma com glosa: " + k)
+    m = ok[0]; vs = [f for f in x["formas"] if f is not m]
+    return {"k": k, "r": x["dic"]["r"].split("/")[0], "rs": x["dic"]["r"].split("/"), "en": x["dic"]["en"], "pt": PA_PT.get(k, ""), "grupo": g,
+            "f": {"k": m["k"], "r": m["r"].split("/")[0], "rs": m["r"].split("/"), "en": m["en"]}, "var": [{"k": f["k"], "r": f["r"]} for f in vs], "irr": x["grupo"] == "Irregular godan verbs"}
+PTA = [y for y in (_pa_linha(x, "do perfectivo") for x in PA["perf"]) if y]
+PNAI = [y for y in (_pa_linha(x, "do negativo") for x in PA["neg"]) if y]
+exige(len(PTA) == 27 and len(PNAI) == 23, "tamanho das tabelas mudou: %d %d" % (len(PTA), len(PNAI)))
+# 無い → 無かった, da mesma tabela do perfectivo (passado do negativo); conferido contra a frase de -nakatta
+_nk = [x for x in PA["perf"] if x["dic"]["k"] == "無い"]; exige(len(_nk) == 1, "linha de 無い não achada")
+NAKATTA = {"k": "無い", "r": "nai", "f": [f for f in _nk[0]["formas"] if f["en"]][0]}
+exige("‑nakatta" in _N["pf_nakatta"]["en"], "frase do -nakatta mudou")
+# cruzamento: onde o banco de verbos (JG09) e as tabelas novas dão a mesma forma, a leitura tem de ser a mesma
+_cz = []
+for x in PTA + PNAI:
+    v = next((w for w in VERBOS if w["k"] == x["k"] and w["r"] == x["r"]), None)
+    f_ = "ta" if x in PTA else "nai"
+    if v and f_ in v["f"]:
+        exige(v["f"][f_]["r"] == x["f"]["r"], "tabela nova × banco: %s %s (%s × %s)" % (x["k"], f_, v["f"][f_]["r"], x["f"]["r"])); _cz.append(x["k"] + " " + f_)
+# pares de polidez: só os de verbo (kaku e aru)
+POL_T = {"-Masu makes nonpast affirmative verbs more polite": "masu", "-Masen makes nonpast negative verbs more polite": "masen",
+         "-Masen deshita makes past negative verbs more polite": "masendeshita", "-Mashita makes past affirmative verbs more polite": "mashita"}
+POL_PT = {"write": "escreve", "exist": "existe", "don't write": "não escreve", "don't exist": "não existe", "didn't write": "não escreveu", "didn't exist": "não existiu", "wrote": "escreveu", "existed": "existiu"}
+POLV = [dict(t=POL_T[p["cat"]], de=p["de"], para=p["para"], en=p["en"], pt=POL_PT[p["en"]]) for p in PA["pol"] if p["cat"] in POL_T and p["en"] in POL_PT]
+exige(len(POLV) == 8, "pares de polidez de verbo: %d" % len(POLV))
+FN_PT = {"past time or past perfect": "tempo passado", "non-past perfect": "ação concluída, sem ser passado",
+         "non-past state recently recognized by the speaker": "estado presente que quem fala acabou de perceber",
+         "attributively, \"having done something with a persistent result\", instead of the gerundive -te iru": "antes de substantivo: resultado que continua",
+         "politeness": "polidez", "general negation": "negação comum", "past negation in non-past form": "fato passado negado na forma de não passado",
+         "rhetorically implied affirmation of the contrary": "pergunta negativa que sugere o contrário"}
+FRP_PT = {
+ "ドラゴン紫龍は死んだ‼": "O Dragão Shiryū morreu!",
+ "日本は豊かになった。": "O Japão ficou rico.",
+ "失敗した日には責任を取らなければならない": "Se eu falhar, vou ter de assumir a responsabilidade.",
+ "負けた後のビールの味は、ますますほろ苦く感じられる": "A cerveja depois de uma derrota parece ainda mais amarga.",
+ "除雪車が通った後には巨大な雪壁ができていく": "Depois que os limpa-neve passam, formam-se paredes enormes de neve.",
+ "一度好きになった人のことは別れた後も気になる": "Uma pessoa de quem a gente gostou continua na cabeça mesmo depois da separação.",
+ "そういえばFさんは別姓夫婦だったね。": "Pensando bem, o senhor e a senhora F são um casal com sobrenomes diferentes, né?",
+ "これでしたか": "É este!",
+ "そうそう、次の日曜は約束がありました": "Ah, é: no próximo domingo eu tenho um compromisso.",
+ "安定した生活": "vida estável",
+ "優れた画家": "pintor excelente",
+ "判子をお持ちでしたね": "O senhor está com o seu carimbo (hanko), não está?",
+ "フィオナは毎日ゴルダに会っていたが、この六年間、彼は一度も会いに来なかった。": "Fiona via Golda todos os dias, mas nestes seis anos ele não veio visitá-la nenhuma vez.",
+ "それでも決して望みを失いませんでした。": "Mesmo assim, ele nunca perdeu a esperança.",
+ "アメリカで街の中をお歩きになりましたか / 歩きません": "O senhor andou pelas ruas da cidade nos Estados Unidos? / Não andei.",
+ "夜、遅くまで待ってたけど、来ないんだ": "Fiquei esperando até tarde da noite, mas ele não veio.",
+ "読みませんか": "Não quer ler?",
+ "来ると言ったのに来ないじゃありませんか": "Ele disse que vinha, mas pelo jeito não vem, não é?",
+ "成績は優秀なほうではなかった": "As minhas notas não eram das melhores.",
+ "ネズミが猫に勝てるはずがない": "Não há como um rato vencer um gato.",
+}
+FRP = []
+for tipo, L in (("ta", PA["fex_p"]), ("nai", PA["fex_n"])):
+    for x in L:
+        if x["jp"] not in FRP_PT: continue
+        exige(x["func"] in FN_PT, "função sem tradução: " + x["func"]); exige(len(x["bro"]) == len(x["bjp"]) and x["bro"], "negrito desencontrado: " + x["jp"])
+        FRP.append({"tipo": tipo, "jp": x["jp"], "ro": x["ro"], "bjp": x["bjp"], "bro": x["bro"], "en": x["en"], "pt": FRP_PT[x["jp"]], "fn": x["func"], "fnpt": FN_PT[x["func"]]})
+exige(len(FRP) == len(FRP_PT), "frase escolhida que não está na fonte: %s" % [k for k in FRP_PT if k not in [f["jp"] for f in FRP]])
+PASS = {"ta": PTA, "nai": PNAI, "nakatta": NAKATTA, "pol": POLV, "frases": FRP, "fora": PA_FORA, "cruz": _cz,
+        "medida": {"ta": len(PTA), "nai": len(PNAI), "frases": len(FRP), "cruz": len(_cz)}}
+
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

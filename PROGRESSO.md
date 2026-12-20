@@ -1,5 +1,10 @@
 # PROGRESSO — Jarvis (sistema de estudo do autor)
 
+## Sessão do japonês, continuação (20/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`, versão continua α 8.1)
+- **JG10 escrito (passado e negativo):** 16 exercícios, 3 exemplos, chefão "Passados iguais", 6 laboratórios (5 novos: as oito formas de um verbo, a regra contra a tabela da fonte, qual é a forma, do simples ao polido, ache a forma na frase da fonte; reaproveitado: escrever a forma), mapa mental. Medidas: -ta 18 + 7 de 25 (sem a exceção de 行く, 17), -nai 20 + 1 de 21, -nakatta 6 de 6, polido 6 de 6.
+- Bateria do JG10, sem falha: gerador, fonte recortada, etiquetas, índice, tsim, tlabsJA (todos os temas), tmec, tchaves, texemp (2 vezes), tfigtexto (2 vezes), tvaria (10 versões), diag, tbusca, tkanji, tjapones, tmaterias, tcreditos; capturas dos 5 laboratórios novos olhadas. **Não rodados:** tgeral e a regressão completa antiga.
+- Próximo: JG11 (adjetivos).
+
 ## α 8.1 (18/12/2026): japonês no `main` e no site público
 - Pedido do autor. Entraram as abas Kana e Kanji e JG01 a JG09 (9 de 28 temas); próximo: JG10.
 - Testes rodados na α 8.1, sem falha: tsim, tbusca, thome, tacesso, tmaterias, tjapones, tkanji, tcreditos, tlabsJA. **Não rodados:** tgeral e a regressão completa antiga.

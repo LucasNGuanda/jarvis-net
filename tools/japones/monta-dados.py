@@ -817,6 +817,96 @@ for m in re.finditer(r"\{\{nihongo\|'''([^'|{}]*)'''\|'''([^'|{}]*)'''\|?\}\}", 
         if v_[0] == m.group(2): glosas.setdefault(v_[0] + "|" + v_[1], []); glosas[v_[0] + "|" + v_[1]] += [m.group(1)] if m.group(1) not in glosas[v_[0] + "|" + v_[1]] else []
 sai["verbos"] = {"glosas": glosas, "radicais": radic, "conj": conj, "conj_cab": cab_c, "conj_rodape": rod_c, "onbin": onb, "iku": iku, "classe": cls, "excecoes": exc, "pares": pares, "comp": comp, "grupos": grp}
 
+# ---------------------------------------------------------------- 13. passado e negativo (JG10): tabelas do perfectivo e do negativo, frases, formas polidas
+# Fontes: "Japanese conjugation (ren'yōkei base)" (seção Perfective), "Japanese negative form conjugation (mizenkei base)" e "Japanese conjugation" (seção Politeness stylization).
+def _tira_chaves(s, ini):
+    """tira modelos {{ini…}} inteiros, contando as chaves de dentro"""
+    while True:
+        a = s.find(ini)
+        if a < 0: return s
+        n = 0; i = a
+        while i < len(s):
+            if s.startswith("{{", i): n += 1; i += 2; continue
+            if s.startswith("}}", i):
+                n -= 1; i += 2
+                if n == 0: break
+                continue
+            i += 1
+        s = s[:a] + s[i:]
+def _limpa13(s):
+    s = re.sub(r"<ref[^>]*/>", "", s); s = re.sub(r"<ref[^>]*>.*?</ref>", "", s, flags=re.S)
+    s = _tira_chaves(s, "{{efn"); s = _tira_chaves(s, "{{sfnp"); s = _tira_chaves(s, "{{sfn")
+    s = re.sub(r"\{\{ruby-ja\|([^|{}]*)\|[^{}]*\}\}", r"\1", s)
+    return s
+def _ruby(s): return re.sub(r"<rp>.*?</rp>|<rt>.*?</rt>|</?ruby>", "", s)
+KRT = r"\{\{#invoke:nihongo\|nihongo_krt\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}\}"
+def _tab_conj(txt, ini, nome):
+    a = txt.find(ini); b = txt.find("\n|}", a)
+    if a < 0 or b < 0: erros.append("tabela %s não achada" % nome); return []
+    t = _limpa13(txt[a:b]); L = []; grupo = None
+    for bl in re.split(r"\n\|-", t):
+        h = re.search(r"^! (?:colspan=5 style=text-align:left|style=text-align:left colspan=5) \| (.+)$", bl, flags=re.M)
+        if h: grupo = re.sub(r"''", "", h.group(1)).replace("\u2011", "-").strip()
+        corpo = bl[h.end():] if h else bl
+        ms = list(re.finditer(KRT, corpo))
+        if not ms: continue
+        cont = re.match(r"\s*\n?\| style=text-align:right;border-right:none", corpo) is not None
+        fs = [{"en": m.group(1).strip(), "k": _ruby(m.group(2)).replace("'''", "").strip(), "r": m.group(3).replace("'''", "").strip()} for m in ms]
+        if cont and L: L[-1]["formas"] += fs; L[-1]["trecho"] += " " + re.sub(r"\s+", " ", corpo.strip())[:300]; continue
+        L.append({"grupo": grupo, "dic": fs[0], "formas": fs[1:], "trecho": re.sub(r"\s+", " ", corpo.strip())[:400]})
+    return L
+ry = le("Japanese_conjugation_(ren'yōkei_base)"); ng = le("Japanese_negative_form_conjugation_(mizenkei_base)")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese conjugation (ren'yōkei base)", "url": URL + "Japanese_conjugation_(ren%27y%C5%8Dkei_base)", "lic": LIC})
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese negative form conjugation (mizenkei base)", "url": URL + "Japanese_negative_form_conjugation_(mizenkei_base)", "lic": LIC})
+perf = _tab_conj(ry, "=== Perfective: Conjugation table ===", "do perfectivo")
+neg = _tab_conj(ng, "== Negative: Conjugation table ==", "do negativo")
+cjp = le("Japanese_conjugation")
+# frases de exemplo das duas páginas (só as linhas que trazem a leitura em letras latinas)
+def _tab_ex(txt, ini, nome):
+    a = txt.find(ini); b = txt.find("\n|}", a)
+    if a < 0 or b < 0: erros.append("tabela de exemplos %s não achada" % nome); return []
+    t = _limpa13(txt[a:b]).replace("''''", "'''"); L = []; func = None
+    for bl in re.split(r"\n\|-", t)[1:]:
+        ls = [x[2:].strip() for x in bl.strip().split("\n") if x.startswith("| ")]
+        if len(ls) < 2: continue
+        if len(ls) >= 3: func = re.sub(r"^rowspan=\d+ \| ", "", ls[2])
+        m = re.fullmatch(r"\{\{#invoke:Nihongo\|nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}", ls[1])
+        if not m: continue
+        jp, ro = m.group(1), m.group(2)
+        en = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", ls[0]).replace("'''", "").replace("''", "")
+        fn = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", func or "").replace("''", "")
+        fn = re.sub(r";.*$", "", fn).replace("\u2011", "-").strip()
+        L.append({"en": en.replace("<br>", " / "), "jp": jp.replace("'''", "").replace("<br>", " / "), "ro": ro.replace("'''", "").replace("<br>", " / "),
+                  "bjp": re.findall(r"'''(.+?)'''", jp), "bro": re.findall(r"'''(.+?)'''", ro), "func": fn, "trecho": ls[1][:300]})
+    return L
+fex_p = _tab_ex(ry, "|+ style=text-align:left | Perfective form example sentences", "do perfectivo")
+fex_n = _tab_ex(ng, "|+ style=text-align:left | Negative form example sentences", "do negativo")
+# pares da seção "Politeness stylization" da página de conjugação: forma simples → forma polida, com a glosa
+pol = []; a_ = cjp.find("==Politeness stylization=="); b_ = cjp.find("\n==", a_ + 5); cat = None
+for ln in cjp[a_:b_].split("\n"):
+    if ln.startswith("*") and not ln.startswith("**"): cat = re.sub(r"''", "", re.split(r"\. ", _limpa13(ln[1:]))[0]).replace("\u2011", "-").strip()
+    m = re.fullmatch(r"\*\*''([^']+)'' → ''([^']+)'' \(\"([^\"]+)\"\)", ln.strip())
+    if m and cat: pol.append({"cat": cat, "de": m.group(1), "para": m.group(2), "en": m.group(3)})
+if len(pol) < 20: erros.append("pares de polidez: li %d" % len(pol))
+def _pre13(s): return re.sub(r"\{\{#invoke:[Nn]ihongo\|nihongo\|", "{{nihongo|", s)
+for c, txt, pag, a, b in [
+    ("pf_tempo", ry, "Japanese conjugation (ren'yōkei base)", "''‑ta'' form''' generally conveys a past time", "past or not."),
+    ("pf_regra", ry, "Japanese conjugation (ren'yōkei base)", "The perfective form is created by using the", "suffix"),
+    ("pf_nakatta", ry, "Japanese conjugation (ren'yōkei base)", "The past form of the eastern negative auxiliary", "atta'')."),
+    ("pf_tokyo", ry, "Japanese conjugation (ren'yōkei base)", "Of the above, only ''‑masen deshita''", "Tokyo Japanese."),
+    ("ng_regra", ng, "Japanese negative form conjugation (mizenkei base)", "The negative form is created by using the", "suffix."),
+    ("ng_aru", ng, "Japanese negative form conjugation (mizenkei base)", "The regular negative of ''aru''", "very rarely used"),
+    ("ng_masu", ng, "Japanese negative form conjugation (mizenkei base)", "The current negative of ''‑masu''", "''‑masen''."),
+    ("ng_kuru", ng, "Japanese negative form conjugation (mizenkei base)", "The negatives of {{#invoke:nihongo|nihongo||来る|kuru}}", "alternatives."),
+    ("po_geral", cjp, "Japanese conjugation", "In general, the more verbose forms", "more polite."),
+    ("po_desu", cjp, "Japanese conjugation", "It is common to attach ''desu'' to adjectives", "''kakimasu''"),
+    ("po_masu", cjp, "Japanese conjugation", "''‑Masu'' makes nonpast affirmative verbs more polite.", "affirmativity:"),
+    ("po_masen", cjp, "Japanese conjugation", "''‑Masen'' makes nonpast negative verbs more polite.", "negativity:"),
+    ("po_masendeshita", cjp, "Japanese conjugation", "''‑Masen deshita'' makes past negative verbs more polite.", "expresses tense:"),
+    ("po_mashita", cjp, "Japanese conjugation", "''‑Mashita'' makes past affirmative verbs more polite.", "affirmativity:")]:
+    nota10(c, _limpa13(_pre13(txt)), pag, _pre13(a), b)
+sai["passado"] = {"perf": perf, "neg": neg, "fex_p": fex_p, "fex_n": fex_n, "pol": pol}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

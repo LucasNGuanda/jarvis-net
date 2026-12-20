@@ -69,6 +69,16 @@
    "nome": "Wikipedia (en), Japanese conjugation",
    "url": "https://en.wikipedia.org/wiki/Japanese_conjugation",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese conjugation (ren'yōkei base)",
+   "url": "https://en.wikipedia.org/wiki/Japanese_conjugation_(ren%27y%C5%8Dkei_base)",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese negative form conjugation (mizenkei base)",
+   "url": "https://en.wikipedia.org/wiki/Japanese_negative_form_conjugation_(mizenkei_base)",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2491,6 +2501,76 @@
    "en": "As can be seen above, the godan verb to read (読む, yomu) has a static verb stem, yo- (読〜), and a dynamic conjugational stem which changes depending on the purpose: yoma‑ (読ま〜, row 1), yomi‑ (読み〜, row 2), yomu (読む, row 3), yome‑ (読め〜, row 4) and yomo‑ (読も〜, row 5). Unlike godan verb stems, ichidan verb stems are also functional conjugational stems, with the final kana of the stem remaining static in all conjugations.",
    "pagina": "Japanese conjugation",
    "trecho": "As can be seen above, the godan verb {{nihongo|to read|読む|yomu}} has a static verb stem, {{nihongo||読〜|yo-}}, and a dynamic conjugational stem which changes depending on the purpose: {{nihongo||読'''ま'''〜|yo'''ma'''‑|row 1}}, {{nihongo||読'''み'''〜|yo'''mi'''‑|row 2}}, {{nihongo||読'''む'''|yo'''mu'''|row 3}}, {{nihongo||読'''め'''〜|yo'''me'''‑|row 4}} and {{nihongo||読'''も'''〜|yo'''mo'''‑|row 5}}. Unlike"
+  },
+  "pf_tempo": {
+   "en": "‑ta form generally conveys a past time. However, for certain verbs, especially in the attributive (before a noun), it may not have anything to do with a past time; or in certain uses, it is more about the perfect aspect, or some sort of completion, past or not.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "''‑ta'' form''' generally conveys a past time. However, for certain verbs, especially in the attributive (before a noun), it may not have anything to do with a past time; or in certain uses, it is more about the [[perfect aspect]], or some sort of completion, past or not."
+  },
+  "pf_regra": {
+   "en": "The perfective form is created by using the onbinkei base, followed by the ta/da (た・だ) suffix",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The perfective form is created by using the [[Japanese conjugation#onbinkei|onbinkei base]], followed by the {{nihongo||た・だ|ta/da}} suffix"
+  },
+  "pf_nakatta": {
+   "en": "The past form of the eastern negative auxiliary ‑nai, which is grammatically adjectival, is ‑nakatta (← ‑naku + atta).",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "The past form of the eastern negative auxiliary ''‑nai'', which is grammatically adjectival, is ''‑nakatta'' (← ''‑naku'' + ''atta'')."
+  },
+  "pf_tokyo": {
+   "en": "Of the above, only ‑masen deshita and ‑nakatta desu are accepted in Tokyo Japanese.",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "Of the above, only ''‑masen deshita'' and ''‑nakatta desu'' are accepted in Tokyo Japanese."
+  },
+  "ng_regra": {
+   "en": "The negative form is created by using the mizenkei base, followed by the ‑nai (ない) suffix.",
+   "pagina": "Japanese negative form conjugation (mizenkei base)",
+   "trecho": "The negative form is created by using the [[Japanese conjugation#mizenkei|mizenkei base]], followed by the {{nihongo||ない|‑nai}} suffix."
+  },
+  "ng_aru": {
+   "en": "The regular negative of aru would be aranai, but it is very rarely used",
+   "pagina": "Japanese negative form conjugation (mizenkei base)",
+   "trecho": "The regular negative of ''aru'' would be ''aranai'', but it is very rarely used"
+  },
+  "ng_masu": {
+   "en": "The current negative of ‑masu is ‑masen.",
+   "pagina": "Japanese negative form conjugation (mizenkei base)",
+   "trecho": "The current negative of ''‑masu'' is ''‑masen''."
+  },
+  "ng_kuru": {
+   "en": "The negatives of kuru (来る) are regularly konai/konē/kon(u), with kinai/kinē being dialectal Kantō alternatives.",
+   "pagina": "Japanese negative form conjugation (mizenkei base)",
+   "trecho": "The negatives of {{nihongo||来る|kuru}} are regularly ''konai/konē/kon(u)'', with ''kinai/kinē'' being dialectal [[Kantō]] alternatives."
+  },
+  "po_geral": {
+   "en": "In general, the more verbose forms with ‑masu and even gozaimasu are more polite.",
+   "pagina": "Japanese conjugation",
+   "trecho": "In general, the more verbose forms with ''‑masu'' and even ''gozaimasu'' are more polite."
+  },
+  "po_desu": {
+   "en": "It is common to attach desu to adjectives as in akai desu, but not to verbs as in kaku desu, the latter of which is less preferable than kakimasu",
+   "pagina": "Japanese conjugation",
+   "trecho": "It is common to attach ''desu'' to adjectives as in ''akai desu'', but not to verbs as in ''kaku desu'', the latter of which is less preferable than ''kakimasu''"
+  },
+  "po_masu": {
+   "en": "‑Masu makes nonpast affirmative verbs more polite. ‑Masu adds politeness and expresses tense and affirmativity:",
+   "pagina": "Japanese conjugation",
+   "trecho": "''‑Masu'' makes nonpast affirmative verbs more polite. ''‑Masu'' adds politeness and expresses tense and affirmativity:"
+  },
+  "po_masen": {
+   "en": "‑Masen makes nonpast negative verbs more polite. ‑Masen adds politeness and expresses tense and negativity:",
+   "pagina": "Japanese conjugation",
+   "trecho": "''‑Masen'' makes nonpast negative verbs more polite. ''‑Masen'' adds politeness and expresses tense and negativity:"
+  },
+  "po_masendeshita": {
+   "en": "‑Masen deshita makes past negative verbs more polite. ‑Masen adds politeness and expresses negativity, while deshita maintains politeness and expresses tense:",
+   "pagina": "Japanese conjugation",
+   "trecho": "''‑Masen deshita'' makes past negative verbs more polite. ''‑Masen'' adds politeness and expresses negativity, while ''deshita'' maintains politeness and expresses tense:"
+  },
+  "po_mashita": {
+   "en": "‑Mashita makes past affirmative verbs more polite. ‑Mashita adds politeness and expresses tense and affirmativity:",
+   "pagina": "Japanese conjugation",
+   "trecho": "''‑Mashita'' makes past affirmative verbs more polite. ''‑Mashita'' adds politeness and expresses tense and affirmativity:"
   }
  },
  "notas_brutas": {
@@ -18775,6 +18855,3189 @@
     "grupo": "ichidan",
     "k": "止めよう",
     "r": "tomeyō"
+   }
+  ]
+ },
+ "passado": {
+  "perf": [
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "fasten",
+     "k": "結う",
+     "r": "yuu/yū"
+    },
+    "formas": [
+     {
+      "en": "fastened",
+      "k": "結った",
+      "r": "yutta"
+     },
+     {
+      "en": "",
+      "k": "結うた",
+      "r": "yūta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|fasten|結う|yuu/yū}} | style=text-align:right | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|結う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "say",
+     "k": "言う",
+     "r": "yū"
+    },
+    "formas": [
+     {
+      "en": "said",
+      "k": "言った",
+      "r": "itta/yutta"
+     },
+     {
+      "en": "",
+      "k": "言うた",
+      "r": "yūta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|say|<ruby>言<rp>(</rp><rt>い</rt><rp>)</rp></ruby>う|yū}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ゆう}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いっ}}</span>'''<br>{{#invoke:lang|lang|ja|ゆ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:la"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "meet",
+     "k": "会う",
+     "r": "au/ō"
+    },
+    "formas": [
+     {
+      "en": "met",
+      "k": "会った",
+      "r": "atta"
+     },
+     {
+      "en": "",
+      "k": "会うた",
+      "r": "ōta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|meet|会う|au/ō}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|あう}}</span>'''<br>{{#invoke:lang|lang|ja|おう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|あ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ<br>おう}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "celebrate",
+     "k": "祝う",
+     "r": "iwau/iō"
+    },
+    "formas": [
+     {
+      "en": "celebrated",
+      "k": "祝った",
+      "r": "iwatta"
+     },
+     {
+      "en": "",
+      "k": "祝うた",
+      "r": "iōta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|celebrate|祝う|iwau/iō}} | style=text-align:right | {{#invoke:lang|lang|ja|い}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わう}}</span>'''<br>{{#invoke:lang|lang|ja|いおう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|いわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|い}}'''<span style=\"color:#04b\">"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "mistake",
+     "k": "紛う",
+     "r": "magau/magō"
+    },
+    "formas": [
+     {
+      "en": "mistook",
+      "k": "紛った",
+      "r": "magatta"
+     },
+     {
+      "en": "",
+      "k": "紛うた",
+      "r": "magōta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|mistake|紛う|magau/magō}} | style=text-align:right | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|がう}}</span>'''<br>{{#invoke:lang|lang|ja|まごう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|まが}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\""
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "bestow",
+     "k": "給う",
+     "r": "tamau/tamō"
+    },
+    "formas": [
+     {
+      "en": "bestowed",
+      "k": "給うた",
+      "r": "tamōta"
+     },
+     {
+      "en": "",
+      "k": "給った",
+      "r": "tamatta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|bestow|給う|tamau/tamō}} | style=text-align:right | {{#invoke:lang|lang|ja|た}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|まう}}</span>'''<br>{{#invoke:lang|lang|ja|たもう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|た}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|もう}}</span>'''<br>{{#invoke:lang|lang|ja|たま}}'''<span style=\"color:#04b\""
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "say",
+     "k": "宣う",
+     "r": "notamau/notamō"
+    },
+    "formas": [
+     {
+      "en": "said",
+      "k": "宣うた",
+      "r": "notamōta"
+     },
+     {
+      "en": "",
+      "k": "宣った",
+      "r": "notamatta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|say|宣う|notamau/notamō}} | style=text-align:right | {{#invoke:lang|lang|ja|のた}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|まう}}</span>'''<br>{{#invoke:lang|lang|ja|のたもう}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|のた}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|もう}}</span>'''<br>{{#invoke:lang|lang|ja|のたま}}'''<span style=\"color:"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "carry",
+     "k": "負う",
+     "r": "ou/ō"
+    },
+    "formas": [
+     {
+      "en": "carried",
+      "k": "負った",
+      "r": "otta"
+     },
+     {
+      "en": "",
+      "k": "負うた",
+      "r": "ōta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|carry|負う|ou/ō}} | style=text-align:right | {{#invoke:lang|lang|ja|負}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|負}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|負う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:la"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "cover",
+     "k": "覆う",
+     "r": "ōu/oō"
+    },
+    "formas": [
+     {
+      "en": "covered",
+      "k": "覆った",
+      "r": "ōtta"
+     },
+     {
+      "en": "",
+      "k": "覆うた",
+      "r": "oōta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|cover|覆う|ōu/oō}} | style=text-align:right | {{#invoke:lang|lang|ja|覆}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|覆}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>'''<br>{{#invoke:lang|lang|ja|覆う}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:l"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "inquire",
+     "k": "問う",
+     "r": "tou/tō"
+    },
+    "formas": [
+     {
+      "en": "inquired",
+      "k": "問うた",
+      "r": "tōta"
+     },
+     {
+      "en": "",
+      "k": "問った",
+      "r": "totta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|inquire|問う|tou/tō}} | style=text-align:right | {{#invoke:lang|lang|ja|問}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|問う}}<br>{{#invoke:lang|lang|ja|問}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invok"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "visit",
+     "k": "訪う",
+     "r": "tou/tō"
+    },
+    "formas": [
+     {
+      "en": "visited",
+      "k": "訪うた",
+      "r": "tōta"
+     },
+     {
+      "en": "",
+      "k": "訪った",
+      "r": "totta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|visit|訪う|tou/tō}} | style=text-align:right | {{#invoke:lang|lang|ja|訪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|訪う}}<br>{{#invoke:lang|lang|ja|訪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "solicit",
+     "k": "請う",
+     "r": "kou/kō"
+    },
+    "formas": [
+     {
+      "en": "solicited",
+      "k": "請うた",
+      "r": "kōta"
+     },
+     {
+      "en": "",
+      "k": "請った",
+      "r": "kotta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|solicit|請う|kou/kō}} | style=text-align:right | {{#invoke:lang|lang|ja|請}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|請う}}<br>{{#invoke:lang|lang|ja|請}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invok"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "long for",
+     "k": "恋う",
+     "r": "kou/kō"
+    },
+    "formas": [
+     {
+      "en": "longed for",
+      "k": "恋うた",
+      "r": "kōta"
+     },
+     {
+      "en": "",
+      "k": "恋った",
+      "r": "kotta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|long for|恋う|kou/kō}} | style=text-align:right | {{#invoke:lang|lang|ja|恋}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|恋う}}<br>{{#invoke:lang|lang|ja|恋}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invo"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "grudge",
+     "k": "厭う",
+     "r": "itou/itō"
+    },
+    "formas": [
+     {
+      "en": "grudged",
+      "k": "厭うた",
+      "r": "itōta"
+     },
+     {
+      "en": "",
+      "k": "厭った",
+      "r": "itotta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|grudge|厭う|itou/itō}} | style=text-align:right | {{#invoke:lang|lang|ja|厭}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|厭う}}<br>{{#invoke:lang|lang|ja|厭}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invo"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "win",
+     "k": "勝つ",
+     "r": "katsu"
+    },
+    "formas": [
+     {
+      "en": "won",
+      "k": "勝った",
+      "r": "katta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|win|勝つ|katsu}} | style=text-align:right | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|つ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "hunt",
+     "k": "狩る",
+     "r": "karu"
+    },
+    "formas": [
+     {
+      "en": "hunted",
+      "k": "狩った",
+      "r": "katta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|hunt|狩る|karu}} | style=text-align:right | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "lend",
+     "k": "貸す",
+     "r": "kasu"
+    },
+    "formas": [
+     {
+      "en": "lent",
+      "k": "貸した",
+      "r": "kashita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|lend|貸す|kasu}} | style=text-align:right | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "write",
+     "k": "書く",
+     "r": "kaku"
+    },
+    "formas": [
+     {
+      "en": "wrote",
+      "k": "書いた",
+      "r": "kaita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|write|書く|kaku}} | style=text-align:right | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#i"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "smell",
+     "k": "嗅ぐ",
+     "r": "kagu"
+    },
+    "formas": [
+     {
+      "en": "smelled",
+      "k": "嗅いだ",
+      "r": "kaida"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|smell|嗅ぐ|kagu}} | style=text-align:right | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぐ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#i"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "call",
+     "k": "呼ぶ",
+     "r": "yobu"
+    },
+    "formas": [
+     {
+      "en": "called",
+      "k": "呼んだ",
+      "r": "yonda"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|call|呼ぶ|yobu}} | style=text-align:right | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぶ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "read",
+     "k": "読む",
+     "r": "yomu"
+    },
+    "formas": [
+     {
+      "en": "read",
+      "k": "読んだ",
+      "r": "yonda"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|read|読む|yomu}} | style=text-align:right | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|む}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "die",
+     "k": "死ぬ",
+     "r": "shinu"
+    },
+    "formas": [
+     {
+      "en": "died",
+      "k": "死んだ",
+      "r": "shinda"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|die|死ぬ|shinu}} | style=text-align:right | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぬ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#in"
+   },
+   {
+    "grupo": "Irregular godan verbs",
+    "dic": {
+     "en": "go",
+     "k": "行く",
+     "r": "iku/yuku"
+    },
+    "formas": [
+     {
+      "en": "went",
+      "k": "行った",
+      "r": "itta/yutta"
+     },
+     {
+      "en": "",
+      "k": "行た",
+      "r": "ita"
+     },
+     {
+      "en": "",
+      "k": "行いた",
+      "r": "yuita/iita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|go|行く|iku/yuku}} | style=text-align:right | い'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く<br>ゆく}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いっ}}</span>'''<br>ゆ'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ<br>い}}</span>'''<br>ゆ'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "look",
+     "k": "見る",
+     "r": "miru"
+    },
+    "formas": [
+     {
+      "en": "looked",
+      "k": "見た",
+      "r": "mita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|look|見る|miru}} | style=text-align:right | {{#invoke:lang|lang|ja|見}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|見}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#invoke:nihongo|nihongo_krt|looked|見た|"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "exit",
+     "k": "出る",
+     "r": "deru"
+    },
+    "formas": [
+     {
+      "en": "exited",
+      "k": "出た",
+      "r": "deta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|exit|出る|deru}} | style=text-align:right | {{#invoke:lang|lang|ja|出}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|出}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#invoke:nihongo|nihongo_krt|exited|出た|"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "do",
+     "k": "する",
+     "r": "suru"
+    },
+    "formas": [
+     {
+      "en": "did",
+      "k": "した",
+      "r": "shita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|do|する|suru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:l"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "come",
+     "k": "来る",
+     "r": "kuru"
+    },
+    "formas": [
+     {
+      "en": "came",
+      "k": "来た",
+      "r": "kita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|come|来る|kuru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|き}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "",
+     "k": "〜ます(る)",
+     "r": "‑masu(ru)"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜ました",
+      "r": "‑mashita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt||〜ます(る)|‑masu(ru)}} | style=text-align:right | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|(る)}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | sty"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "be",
+     "k": "です",
+     "r": "desu"
+    },
+    "formas": [
+     {
+      "en": "were",
+      "k": "でした",
+      "r": "deshita"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|be|です|desu}} | style=text-align:right | {{#invoke:lang|lang|ja|で}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|で}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|た}}</span>''' | {{#invo"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "be",
+     "k": "である",
+     "r": "de aru"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "だ",
+      "r": "da"
+     },
+     {
+      "en": "",
+      "k": "じゃ",
+      "r": "ja"
+     },
+     {
+      "en": "",
+      "k": "や",
+      "r": "ya"
+     },
+     {
+      "en": "were",
+      "k": "であった",
+      "r": "de atta"
+     },
+     {
+      "en": "",
+      "k": "だった",
+      "r": "datta"
+     },
+     {
+      "en": "",
+      "k": "じゃった",
+      "r": "jatta"
+     },
+     {
+      "en": "",
+      "k": "やった",
+      "r": "yatta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|be|である|de aru}}<br>{{#invoke:nihongo|nihongo_krt||だ|da}}<br>{{#invoke:nihongo|nihongo_krt||じゃ|ja}}<br>{{#invoke:nihongo|nihongo_krt||や|ya}} | style=text-align:right | {{#invoke:lang|lang|ja|であ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>'''<br>{{#invoke:lang|lang|ja|だ<br>じゃ<br>や}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|"
+   },
+   {
+    "grupo": "Adjective and adjectival auxiliaries",
+    "dic": {
+     "en": "be nonexistent",
+     "k": "無い",
+     "r": "nai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "無かる",
+      "r": "nakaru"
+     },
+     {
+      "en": "were nonexistent",
+      "k": "無かった",
+      "r": "nakatta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|be nonexistent|無い|nai}}<br>{{#invoke:nihongo|nihongo_krt||無かる|nakaru}} | style=text-align:right | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style"
+   },
+   {
+    "grupo": "Adjective and adjectival auxiliaries",
+    "dic": {
+     "en": "be good",
+     "k": "良い",
+     "r": "ii/yoi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "良かる",
+      "r": "yokaru"
+     },
+     {
+      "en": "were good",
+      "k": "良かった",
+      "r": "yokatta"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|be good|良い|ii/yoi}}<br>{{#invoke:nihongo|nihongo_krt||良かる|yokaru}} | style=text-align:right | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|っ}}</span>''' | style=border-left:none | '''<span style=\"co"
+   },
+   {
+    "grupo": "Special auxiliaries",
+    "dic": {
+     "en": "",
+     "k": "〜ん",
+     "r": "‑n"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜ぬ",
+      "r": "‑nu"
+     },
+     {
+      "en": "",
+      "k": "〜なんだ",
+      "r": "‑nanda"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt||〜ん|‑n}}<br>{{#invoke:nihongo|nihongo_krt||〜ぬ|‑nu}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん<br>ぬ}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|なん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#invoke:niho"
+   },
+   {
+    "grupo": "Special auxiliaries",
+    "dic": {
+     "en": "",
+     "k": "〜ません",
+     "r": "‑masen"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "〜ませぬ",
+      "r": "‑masenu"
+     },
+     {
+      "en": "",
+      "k": "〜ませんでした",
+      "r": "‑masen deshita"
+     },
+     {
+      "en": "",
+      "k": "〜ませぬでした",
+      "r": "‑masenu deshita"
+     },
+     {
+      "en": "",
+      "k": "〜ませなんだ",
+      "r": "‑masenanda"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt||〜ません|‑masen}}<br>{{#invoke:nihongo|nihongo_krt||〜ませぬ|‑masenu}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|ませ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ん}}</span>'''<br>{{#invoke:lang|lang|ja|ませ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぬ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja| | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ませ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|なん}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|だ}}</span>''' | {{#invoke:nihongo|nihongo_krt||〜ませなんだ|‑masenanda}}"
+   }
+  ],
+  "neg": [
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "fasten",
+     "k": "結う",
+     "r": "yuu/yū"
+    },
+    "formas": [
+     {
+      "en": "not fasten",
+      "k": "結わない",
+      "r": "yuwanai"
+     },
+     {
+      "en": "",
+      "k": "結わん",
+      "r": "yuwan"
+     },
+     {
+      "en": "",
+      "k": "結わぬ",
+      "r": "yuwanu"
+     },
+     {
+      "en": "",
+      "k": "結わず",
+      "r": "yuwazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|fasten|結う|yuu/yū}} | style=text-align:right | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|う}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|結}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "say",
+     "k": "言う",
+     "r": "yū"
+    },
+    "formas": [
+     {
+      "en": "not say",
+      "k": "言わない",
+      "r": "iwanai/yuwanai"
+     },
+     {
+      "en": "",
+      "k": "言わん",
+      "r": "iwan/yuwan"
+     },
+     {
+      "en": "",
+      "k": "言わぬ",
+      "r": "iwanu/yuwanu"
+     },
+     {
+      "en": "",
+      "k": "言わず",
+      "r": "iwazu/yuwazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|say|言う|yū}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ゆう}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いわ}}</span>'''<br>{{#invoke:lang|lang|ja|ゆ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "win",
+     "k": "勝つ",
+     "r": "katsu"
+    },
+    "formas": [
+     {
+      "en": "not win",
+      "k": "勝たない",
+      "r": "katanai"
+     },
+     {
+      "en": "",
+      "k": "勝たん",
+      "r": "katan"
+     },
+     {
+      "en": "",
+      "k": "勝たぬ",
+      "r": "katanu"
+     },
+     {
+      "en": "",
+      "k": "勝たず",
+      "r": "katazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|win|勝つ|katsu}} | style=text-align:right | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|つ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|勝}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|た}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "hunt",
+     "k": "狩る",
+     "r": "karu"
+    },
+    "formas": [
+     {
+      "en": "not hunt",
+      "k": "狩らない",
+      "r": "karanai"
+     },
+     {
+      "en": "",
+      "k": "狩らん",
+      "r": "karan"
+     },
+     {
+      "en": "",
+      "k": "狩らぬ",
+      "r": "karanu"
+     },
+     {
+      "en": "",
+      "k": "狩らず",
+      "r": "karazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|hunt|狩る|karu}} | style=text-align:right | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|狩}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "find out",
+     "k": "知る",
+     "r": "shiru"
+    },
+    "formas": [
+     {
+      "en": "not find out / have not found out",
+      "k": "知らない",
+      "r": "shiranai"
+     },
+     {
+      "en": "",
+      "k": "知らん",
+      "r": "shiran"
+     },
+     {
+      "en": "",
+      "k": "知らぬ",
+      "r": "shiranu"
+     },
+     {
+      "en": "",
+      "k": "知らず",
+      "r": "shirazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|find out|知る|shiru}} | style=text-align:right | {{#invoke:lang|lang|ja|知}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|知}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "lend",
+     "k": "貸す",
+     "r": "kasu"
+    },
+    "formas": [
+     {
+      "en": "not lend",
+      "k": "貸さない",
+      "r": "kasanai"
+     },
+     {
+      "en": "",
+      "k": "貸さん",
+      "r": "kasan"
+     },
+     {
+      "en": "",
+      "k": "貸さぬ",
+      "r": "kasanu"
+     },
+     {
+      "en": "",
+      "k": "貸さず",
+      "r": "kasazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|lend|貸す|kasu}} | style=text-align:right | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|貸}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|さ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "love",
+     "k": "愛す",
+     "r": "aisu"
+    },
+    "formas": [
+     {
+      "en": "not love",
+      "k": "愛さない",
+      "r": "aisanai"
+     },
+     {
+      "en": "",
+      "k": "愛さん",
+      "r": "aisan"
+     },
+     {
+      "en": "",
+      "k": "愛さぬ",
+      "r": "aisanu"
+     },
+     {
+      "en": "",
+      "k": "愛さず",
+      "r": "aisazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|love|愛す|aisu}} | style=text-align:right | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|さ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "reach",
+     "k": "達す",
+     "r": "tassu"
+    },
+    "formas": [
+     {
+      "en": "not reach",
+      "k": "達さない",
+      "r": "tassanai"
+     },
+     {
+      "en": "",
+      "k": "達さん",
+      "r": "tassan"
+     },
+     {
+      "en": "",
+      "k": "達さぬ",
+      "r": "tassanu"
+     },
+     {
+      "en": "",
+      "k": "達さず",
+      "r": "tassazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|reach|達す|tassu}} | style=text-align:right | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|さ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "write",
+     "k": "書く",
+     "r": "kaku"
+    },
+    "formas": [
+     {
+      "en": "not write",
+      "k": "書かない",
+      "r": "kakanai"
+     },
+     {
+      "en": "",
+      "k": "書かん",
+      "r": "kakan"
+     },
+     {
+      "en": "",
+      "k": "書かぬ",
+      "r": "kakanu"
+     },
+     {
+      "en": "",
+      "k": "書かず",
+      "r": "kakazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|write|書く|kaku}} | style=text-align:right | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|書}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|か}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}<"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "smell",
+     "k": "嗅ぐ",
+     "r": "kagu"
+    },
+    "formas": [
+     {
+      "en": "not smell",
+      "k": "嗅がない",
+      "r": "kaganai"
+     },
+     {
+      "en": "",
+      "k": "嗅がん",
+      "r": "kagan"
+     },
+     {
+      "en": "",
+      "k": "嗅がぬ",
+      "r": "kaganu"
+     },
+     {
+      "en": "",
+      "k": "嗅がず",
+      "r": "kagazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|smell|嗅ぐ|kagu}} | style=text-align:right | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぐ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|嗅}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|が}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}<"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "call",
+     "k": "呼ぶ",
+     "r": "yobu"
+    },
+    "formas": [
+     {
+      "en": "not call",
+      "k": "呼ばない",
+      "r": "yobanai"
+     },
+     {
+      "en": "",
+      "k": "呼ばん",
+      "r": "yoban"
+     },
+     {
+      "en": "",
+      "k": "呼ばぬ",
+      "r": "yobanu"
+     },
+     {
+      "en": "",
+      "k": "呼ばず",
+      "r": "yobazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|call|呼ぶ|yobu}} | style=text-align:right | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぶ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|呼}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ば}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "read",
+     "k": "読む",
+     "r": "yomu"
+    },
+    "formas": [
+     {
+      "en": "not read",
+      "k": "読まない",
+      "r": "yomanai"
+     },
+     {
+      "en": "",
+      "k": "読まん",
+      "r": "yoman"
+     },
+     {
+      "en": "",
+      "k": "読まぬ",
+      "r": "yomanu"
+     },
+     {
+      "en": "",
+      "k": "読まず",
+      "r": "yomazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|read|読む|yomu}} | style=text-align:right | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|む}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|読}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ま}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Godan and pseudo-yodan verbs",
+    "dic": {
+     "en": "die",
+     "k": "死ぬ",
+     "r": "shinu"
+    },
+    "formas": [
+     {
+      "en": "not die",
+      "k": "死なない",
+      "r": "shinanai"
+     },
+     {
+      "en": "",
+      "k": "死なん",
+      "r": "shinan"
+     },
+     {
+      "en": "",
+      "k": "死なぬ",
+      "r": "shinanu"
+     },
+     {
+      "en": "",
+      "k": "死なず",
+      "r": "shinazu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|die|死ぬ|shinu}} | style=text-align:right | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぬ}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|死}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|な}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</"
+   },
+   {
+    "grupo": "Irregular godan verbs",
+    "dic": {
+     "en": "exist",
+     "k": "有る",
+     "r": "aru"
+    },
+    "formas": [
+     {
+      "en": "be nonexistent",
+      "k": "無い",
+      "r": "nai"
+     },
+     {
+      "en": "not exist",
+      "k": "有らない",
+      "r": "aranai"
+     },
+     {
+      "en": "",
+      "k": "有らん",
+      "r": "aran"
+     },
+     {
+      "en": "",
+      "k": "有らぬ",
+      "r": "aranu"
+     },
+     {
+      "en": "",
+      "k": "有らず",
+      "r": "arazu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|exist|有る|aru}} | rowspan=2 style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ある}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | style=border-left:none | | {{#invoke:nihongo|nihongo_krt|be nonexistent|無い|nai}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|あ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</span>''' |{{#invoke:nihongo|nihongo_krt|not exist|有らない|aranai}}<b"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "look",
+     "k": "見る",
+     "r": "miru"
+    },
+    "formas": [
+     {
+      "en": "not look",
+      "k": "見ない",
+      "r": "minai"
+     },
+     {
+      "en": "",
+      "k": "見ん",
+      "r": "min"
+     },
+     {
+      "en": "",
+      "k": "見ぬ",
+      "r": "minu"
+     },
+     {
+      "en": "",
+      "k": "見ず",
+      "r": "mizu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|look|見る|miru}} | style=text-align:right | {{#invoke:lang|lang|ja|見}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|見}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihong"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "reach",
+     "k": "達しる",
+     "r": "tasshiru"
+    },
+    "formas": [
+     {
+      "en": "not reach",
+      "k": "達しない",
+      "r": "tasshinai"
+     },
+     {
+      "en": "",
+      "k": "達しん",
+      "r": "tasshin"
+     },
+     {
+      "en": "",
+      "k": "達しぬ",
+      "r": "tasshinu"
+     },
+     {
+      "en": "",
+      "k": "達しず",
+      "r": "tasshizu"
+     },
+     {
+      "en": "not reach",
+      "k": "達せん",
+      "r": "tassen"
+     },
+     {
+      "en": "",
+      "k": "達せぬ",
+      "r": "tassenu"
+     },
+     {
+      "en": "",
+      "k": "達せず",
+      "r": "tassezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|reach|達しる|tasshiru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|j | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not reach|達せん|tassen}}<br>{{#i"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "guess",
+     "k": "察しる",
+     "r": "sasshiru"
+    },
+    "formas": [
+     {
+      "en": "not guess",
+      "k": "察しない",
+      "r": "sasshinai"
+     },
+     {
+      "en": "",
+      "k": "察しん",
+      "r": "sasshin"
+     },
+     {
+      "en": "",
+      "k": "察しぬ",
+      "r": "sasshinu"
+     },
+     {
+      "en": "",
+      "k": "察しず",
+      "r": "sasshizu"
+     },
+     {
+      "en": "not guess",
+      "k": "察せん",
+      "r": "sassen"
+     },
+     {
+      "en": "",
+      "k": "察せぬ",
+      "r": "sassenu"
+     },
+     {
+      "en": "",
+      "k": "察せず",
+      "r": "sassezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|guess|察しる|sasshiru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|j | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not guess|察せん|sassen}}<br>{{#i"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "believe",
+     "k": "信じる",
+     "r": "shinjiru"
+    },
+    "formas": [
+     {
+      "en": "not believe",
+      "k": "信じない",
+      "r": "shinjinai"
+     },
+     {
+      "en": "",
+      "k": "信じん",
+      "r": "shinjin"
+     },
+     {
+      "en": "",
+      "k": "信じぬ",
+      "r": "shinjinu"
+     },
+     {
+      "en": "",
+      "k": "信じず",
+      "r": "shinjizu"
+     },
+     {
+      "en": "not believe",
+      "k": "信ぜん",
+      "r": "shinzen"
+     },
+     {
+      "en": "",
+      "k": "信ぜぬ",
+      "r": "shinzenu"
+     },
+     {
+      "en": "",
+      "k": "信ぜず",
+      "r": "shinzezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|believe|信じる|shinjiru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|じ}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぜ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' |{{#invoke:nihongo|nihongo_krt|not believe|信ぜん|shinzen}}<br>{{"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "give",
+     "k": "進じる",
+     "r": "shinjiru"
+    },
+    "formas": [
+     {
+      "en": "not give",
+      "k": "進じない",
+      "r": "shinjinai"
+     },
+     {
+      "en": "",
+      "k": "進じん",
+      "r": "shinjin"
+     },
+     {
+      "en": "",
+      "k": "進じぬ",
+      "r": "shinjinu"
+     },
+     {
+      "en": "",
+      "k": "進じず",
+      "r": "shinjizu"
+     },
+     {
+      "en": "not give",
+      "k": "進ぜん",
+      "r": "shinzen"
+     },
+     {
+      "en": "",
+      "k": "進ぜぬ",
+      "r": "shinzenu"
+     },
+     {
+      "en": "",
+      "k": "進ぜず",
+      "r": "shinzezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|give|進じる|shinjiru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|進}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|じ}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|進}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|進}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぜ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not give|進ぜん|shinzen}}<br>{{#i"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "give",
+     "k": "進ぜる",
+     "r": "shinzeru"
+    },
+    "formas": [
+     {
+      "en": "not give",
+      "k": "進ぜない",
+      "r": "shinzenai"
+     },
+     {
+      "en": "",
+      "k": "進ぜん",
+      "r": "shinzen"
+     },
+     {
+      "en": "",
+      "k": "進ぜぬ",
+      "r": "shinzenu"
+     },
+     {
+      "en": "",
+      "k": "進ぜず",
+      "r": "shinzezu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|give|進ぜる|shinzeru}} | style=text-align:right | {{#invoke:lang|lang|ja|進ぜ}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|進ぜ}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo"
+   },
+   {
+    "grupo": "Ichidan verbs",
+    "dic": {
+     "en": "exit",
+     "k": "出る",
+     "r": "deru"
+    },
+    "formas": [
+     {
+      "en": "not exit",
+      "k": "出ない",
+      "r": "denai"
+     },
+     {
+      "en": "",
+      "k": "出ん",
+      "r": "den"
+     },
+     {
+      "en": "",
+      "k": "出ぬ",
+      "r": "denu"
+     },
+     {
+      "en": "",
+      "k": "出ず",
+      "r": "dezu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|exit|出る|deru}} | style=text-align:right | {{#invoke:lang|lang|ja|出}}'''<span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|出}} | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない<br>ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihong"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "do",
+     "k": "する",
+     "r": "suru"
+    },
+    "formas": [
+     {
+      "en": "not do",
+      "k": "しない",
+      "r": "shinai"
+     },
+     {
+      "en": "not do",
+      "k": "せん",
+      "r": "sen"
+     },
+     {
+      "en": "",
+      "k": "せぬ",
+      "r": "senu"
+     },
+     {
+      "en": "",
+      "k": "せず",
+      "r": "sezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|do|する|suru}} | rowspan=2 style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"c | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not do|せん|sen}}<br>{{#invoke:nihongo|nihongo_krt||せぬ|sen"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "study",
+     "k": "勉強する",
+     "r": "benkyō suru"
+    },
+    "formas": [
+     {
+      "en": "not study",
+      "k": "勉強しない",
+      "r": "benkyō shinai"
+     },
+     {
+      "en": "not study",
+      "k": "勉強せん",
+      "r": "benkyō sen"
+     },
+     {
+      "en": "",
+      "k": "勉強せぬ",
+      "r": "benkyō senu"
+     },
+     {
+      "en": "",
+      "k": "勉強せず",
+      "r": "benkyō sezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|study|勉強する|benkyō suru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|勉強}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|勉強}}'''<span style=\"color:#04b\">{{#invoke:lang| | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|勉強}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not study|勉強せん|benkyō sen}}<b"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "love",
+     "k": "愛する",
+     "r": "aisuru"
+    },
+    "formas": [
+     {
+      "en": "not love",
+      "k": "愛さない",
+      "r": "aisanai"
+     },
+     {
+      "en": "",
+      "k": "愛さん",
+      "r": "aisan"
+     },
+     {
+      "en": "",
+      "k": "愛さぬ",
+      "r": "aisanu"
+     },
+     {
+      "en": "",
+      "k": "愛さず",
+      "r": "aisazu"
+     },
+     {
+      "en": "not love",
+      "k": "愛しない",
+      "r": "aishinai"
+     },
+     {
+      "en": "not love",
+      "k": "愛せん",
+      "r": "aisen"
+     },
+     {
+      "en": "",
+      "k": "愛せぬ",
+      "r": "aisenu"
+     },
+     {
+      "en": "",
+      "k": "愛せず",
+      "r": "aisezu"
+     }
+    ],
+    "trecho": "|rowspan=3| {{#invoke:nihongo|nihongo_krt|love|愛する|aisuru}} |rowspan=3 style=text-align:right | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|さ}}< | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない}}</span>''' | {{#invoke:nihongo|nihongo_krt|not love|愛しない|aishinai}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|愛}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not love|愛せん|aisen}}<br>{{#inv"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "reach",
+     "k": "達する",
+     "r": "tassuru"
+    },
+    "formas": [
+     {
+      "en": "not reach",
+      "k": "達さない",
+      "r": "tassanai"
+     },
+     {
+      "en": "",
+      "k": "達しない",
+      "r": "tasshinai"
+     },
+     {
+      "en": "",
+      "k": "達さん",
+      "r": "tassan"
+     },
+     {
+      "en": "",
+      "k": "達しん",
+      "r": "tasshin"
+     },
+     {
+      "en": "",
+      "k": "達さぬ",
+      "r": "tassanu"
+     },
+     {
+      "en": "",
+      "k": "達しぬ",
+      "r": "tasshinu"
+     },
+     {
+      "en": "",
+      "k": "達さず",
+      "r": "tassazu"
+     },
+     {
+      "en": "",
+      "k": "達しず",
+      "r": "tasshizu"
+     },
+     {
+      "en": "not reach",
+      "k": "達せん",
+      "r": "tassen"
+     },
+     {
+      "en": "",
+      "k": "達せぬ",
+      "r": "tassenu"
+     },
+     {
+      "en": "",
+      "k": "達せず",
+      "r": "tassezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|reach|達する|tassuru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|達}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not reach|達せん|tassen}}<br>{{#i"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "guess",
+     "k": "察する",
+     "r": "sassuru"
+    },
+    "formas": [
+     {
+      "en": "not guess",
+      "k": "察しない",
+      "r": "sasshinai"
+     },
+     {
+      "en": "",
+      "k": "察しん",
+      "r": "sasshin"
+     },
+     {
+      "en": "",
+      "k": "察しぬ",
+      "r": "sasshinu"
+     },
+     {
+      "en": "",
+      "k": "察しず",
+      "r": "sasshizu"
+     },
+     {
+      "en": "not guess",
+      "k": "察せん",
+      "r": "sassen"
+     },
+     {
+      "en": "",
+      "k": "察せぬ",
+      "r": "sassenu"
+     },
+     {
+      "en": "",
+      "k": "察せず",
+      "r": "sassezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|guess|察する|sassuru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|察}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|せ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' |{{#invoke:nihongo|nihongo_krt|not guess|察せん|sassen}}<br>{{#in"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "believe",
+     "k": "信ずる",
+     "r": "shinzuru"
+    },
+    "formas": [
+     {
+      "en": "not believe",
+      "k": "信じない",
+      "r": "shinjinai"
+     },
+     {
+      "en": "",
+      "k": "信じん",
+      "r": "shinjin"
+     },
+     {
+      "en": "",
+      "k": "信じぬ",
+      "r": "shinjinu"
+     },
+     {
+      "en": "",
+      "k": "信じず",
+      "r": "shinjizu"
+     },
+     {
+      "en": "not believe",
+      "k": "信ぜん",
+      "r": "shinzen"
+     },
+     {
+      "en": "",
+      "k": "信ぜぬ",
+      "r": "shinzenu"
+     },
+     {
+      "en": "",
+      "k": "信ぜず",
+      "r": "shinzezu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|believe|信ずる|shinzuru}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ず}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|信}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ぜ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not believe|信ぜん|shinzen}}<br>{"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "give",
+     "k": "進ずる",
+     "r": "shinzuru"
+    },
+    "formas": [
+     {
+      "en": "not give",
+      "k": "進じない",
+      "r": "shinjinai"
+     },
+     {
+      "en": "",
+      "k": "進ぜない",
+      "r": "shinzenai"
+     },
+     {
+      "en": "",
+      "k": "進ぜん",
+      "r": "shinzen"
+     },
+     {
+      "en": "",
+      "k": "進じん",
+      "r": "shinjin"
+     },
+     {
+      "en": "",
+      "k": "進ぜぬ",
+      "r": "shinzenu"
+     },
+     {
+      "en": "",
+      "k": "進じぬ",
+      "r": "shinjinu"
+     },
+     {
+      "en": "",
+      "k": "進ぜず",
+      "r": "shinzezu"
+     },
+     {
+      "en": "",
+      "k": "進じず",
+      "r": "shinjizu"
+     }
+    ],
+    "trecho": "|{{#invoke:nihongo|nihongo_krt|give|進ずる|shinzuru}} | style=text-align:right | {{#invoke:lang|lang|ja|進}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ず}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|進}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|じ}}</span>'''<br>{{#in"
+   },
+   {
+    "grupo": "Irregular verbs",
+    "dic": {
+     "en": "come",
+     "k": "来る",
+     "r": "kuru"
+    },
+    "formas": [
+     {
+      "en": "not come",
+      "k": "来ない",
+      "r": "konai"
+     },
+     {
+      "en": "",
+      "k": "来ん",
+      "r": "kon"
+     },
+     {
+      "en": "",
+      "k": "来ぬ",
+      "r": "konu"
+     },
+     {
+      "en": "",
+      "k": "来ず",
+      "r": "kozu"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|come|来る|kuru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|こ}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke"
+   },
+   {
+    "grupo": "Verbal auxiliaries",
+    "dic": {
+     "en": "",
+     "k": "〜ます(る)",
+     "r": "‑masu(ru)"
+    },
+    "formas": [
+     {
+      "en": "not",
+      "k": "〜ません",
+      "r": "‑masen"
+     },
+     {
+      "en": "",
+      "k": "〜ませぬ",
+      "r": "‑masenu"
+     },
+     {
+      "en": "",
+      "k": "〜ませず",
+      "r": "‑masezu"
+     },
+     {
+      "en": "not",
+      "k": "〜ましない",
+      "r": "‑mashinai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt||〜ます(る)|‑masu(ru)}} | rowspan=2 style=text-align:right | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|す}}</span><span style=\"color:#e66;text-decoration:line-through\">{{#invoke:lang|lang|ja|(る)}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang| | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|ま}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない}}</span>''' | {{#invoke:nihongo|nihongo_krt|not|〜ましない|‑mashinai}}"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not",
+     "k": "〜ない",
+     "r": "‑nai"
+    },
+    "formas": [
+     {
+      "en": "not not",
+      "k": "〜なくない",
+      "r": "‑naku nai"
+     },
+     {
+      "en": "",
+      "k": "〜のうない",
+      "r": "‑nō nai"
+     }
+    ],
+    "trecho": "| {{#invoke:nihongo|nihongo_krt|not|〜ない|‑nai}} | rowspan=2 style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | rowspan=2 style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|な}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く<br>のう}}</span>''' | rowspan=2 style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ない}}</span"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be nonexistent",
+     "k": "無い",
+     "r": "nai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "無かる",
+      "r": "nakaru"
+     },
+     {
+      "en": "not be nonexistent → be existent",
+      "k": "無くない",
+      "r": "naku nai"
+     },
+     {
+      "en": "",
+      "k": "無うない",
+      "r": "nō nai"
+     },
+     {
+      "en": "not be nonexistent → be existent",
+      "k": "無からん",
+      "r": "nakaran"
+     },
+     {
+      "en": "",
+      "k": "無からぬ",
+      "r": "nakaranu"
+     },
+     {
+      "en": "",
+      "k": "無からず",
+      "r": "nakarazu"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be nonexistent|無い|nai}}<br>{{#invoke:nihongo|nihongo_krt||無かる|nakaru}} | {{#invoke:nihongo|nihongo_krt|not be nonexistent → be existent|無くない|naku nai}}<br>{{#invoke:nihongo|nihongo_krt||無うない|nō nai}} | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|無か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none |"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be scarce",
+     "k": "少ない",
+     "r": "sukunai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "少なかる",
+      "r": "sukunakaru"
+     },
+     {
+      "en": "not be scarce",
+      "k": "少なくない",
+      "r": "sukunaku nai"
+     },
+     {
+      "en": "",
+      "k": "少のうない",
+      "r": "sukunō nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be scarce|少ない|sukunai}}<br>{{#invoke:nihongo|nihongo_krt||少なかる|sukunakaru}} | style=text-align:right | {{#invoke:lang|lang|ja|少}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ない}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|少な}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|j"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be scarce",
+     "k": "少なからん",
+     "r": "sukunakaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "少なからぬ",
+      "r": "sukunakaranu"
+     },
+     {
+      "en": "",
+      "k": "少なからず",
+      "r": "sukunakarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|少なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|少なか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be s"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be weak",
+     "k": "弱い",
+     "r": "yowai"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "弱かる",
+      "r": "yowakaru"
+     },
+     {
+      "en": "not be weak",
+      "k": "弱くない",
+      "r": "yowaku nai"
+     },
+     {
+      "en": "",
+      "k": "弱うない",
+      "r": "yoō nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be weak|弱い|yowai}}<br>{{#invoke:nihongo|nihongo_krt||弱かる|yowakaru}} | style=\"text-align:right\" | {{#invoke:lang|lang|ja|よ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|わい}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|よわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|よ}}'"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be weak",
+     "k": "弱からん",
+     "r": "yowakaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "弱からぬ",
+      "r": "yowakaranu"
+     },
+     {
+      "en": "",
+      "k": "弱からず",
+      "r": "yowakarazu"
+     }
+    ],
+    "trecho": "| style=\"text-align:right\" | {{#invoke:lang|lang|ja|弱か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|弱か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be w"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be abundant",
+     "k": "多い",
+     "r": "ōi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "多かる",
+      "r": "ōkaru"
+     },
+     {
+      "en": "not be abundant",
+      "k": "多くない",
+      "r": "ōku nai"
+     },
+     {
+      "en": "",
+      "k": "多うない",
+      "r": "oō nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be abundant|多い|ōi}}<br>{{#invoke:nihongo|nihongo_krt||多かる|ōkaru}} | style=text-align:right | {{#invoke:lang|lang|ja|多}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|多}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|多}}'''<spa"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be abundant",
+     "k": "多からん",
+     "r": "ōkaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "多からぬ",
+      "r": "ōkaranu"
+     },
+     {
+      "en": "",
+      "k": "多からず",
+      "r": "ōkarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|多か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|多か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be abu"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good",
+     "k": "良い",
+     "r": "ii/yoi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "良かる",
+      "r": "yokaru"
+     },
+     {
+      "en": "not be good",
+      "k": "良くない",
+      "r": "yoku nai"
+     },
+     {
+      "en": "",
+      "k": "良うない",
+      "r": "yō nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be good|良い|ii/yoi}}<br>{{#invoke:nihongo|nihongo_krt||良かる|yokaru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いい}}</span>'''<br>{{#invoke:lang|lang|ja|よ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|よく<br>"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be good",
+     "k": "良からん",
+     "r": "yokaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "良からぬ",
+      "r": "yokaranu"
+     },
+     {
+      "en": "",
+      "k": "良からず",
+      "r": "yokarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|良か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be goo"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be bad",
+     "k": "悪い",
+     "r": "warui"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "悪かる",
+      "r": "warukaru"
+     },
+     {
+      "en": "not be bad",
+      "k": "悪くない",
+      "r": "waruku nai"
+     },
+     {
+      "en": "",
+      "k": "悪うない",
+      "r": "warū nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be bad|悪い|warui}}<br>{{#invoke:nihongo|nihongo_krt||悪かる|warukaru}} | style=text-align:right | {{#invoke:lang|lang|ja|悪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|悪}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|悪}}'''<sp"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be bad",
+     "k": "悪からん",
+     "r": "warukaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "悪からぬ",
+      "r": "warukaranu"
+     },
+     {
+      "en": "",
+      "k": "悪からず",
+      "r": "warukarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|悪か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|悪か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be bad"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be adorable",
+     "k": "可愛い",
+     "r": "kawaii/kawayui"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "可愛かる",
+      "r": "kawaikaru/kawayukaru"
+     },
+     {
+      "en": "not be adorable",
+      "k": "可愛くない",
+      "r": "kawaiku/kawayuku nai"
+     },
+     {
+      "en": "",
+      "k": "可愛うない",
+      "r": "kawayū nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be adorable|可愛い|kawaii/kawayui}}<br>{{#invoke:nihongo|nihongo_krt||可愛かる|kawaikaru/kawayukaru}} | style=text-align:right | {{#invoke:lang|lang|ja|かわ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|いい}}</span>'''<br>{{#invoke:lang|lang|ja|かわゆ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | "
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be adorable",
+     "k": "可愛からん",
+     "r": "kawaikaran/kawayukaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "可愛からぬ",
+      "r": "kawaikaranu/kawayukaranu"
+     },
+     {
+      "en": "",
+      "k": "可愛からず",
+      "r": "kawaikarazu/kawayukarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|可愛か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|可愛か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be a"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be large",
+     "k": "大きい",
+     "r": "ōkii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "大きかる",
+      "r": "ōkikaru"
+     },
+     {
+      "en": "not be large",
+      "k": "大きくない",
+      "r": "ōkiku nai"
+     },
+     {
+      "en": "",
+      "k": "大きゅうない",
+      "r": "ōkyū nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be large|大きい|ōkii}}<br>{{#invoke:nihongo|nihongo_krt||大きかる|ōkikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|大き}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|大き}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|大き}}'"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be large",
+     "k": "大きからん",
+     "r": "ōkikaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "大きからぬ",
+      "r": "ōkikaranu"
+     },
+     {
+      "en": "",
+      "k": "大きからず",
+      "r": "ōkikarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|大きか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|大きか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be l"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be good",
+     "k": "宜しい",
+     "r": "yoroshii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "宜しかる",
+      "r": "yoroshikaru"
+     },
+     {
+      "en": "not be good",
+      "k": "宜しくない",
+      "r": "yoroshiku nai"
+     },
+     {
+      "en": "",
+      "k": "宜しゅうない",
+      "r": "yoroshū nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be good|宜しい|yoroshii}}<br>{{#invoke:nihongo|nihongo_krt||宜しかる|yoroshikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|宜し}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|宜し}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|j"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be good",
+     "k": "宜しからん",
+     "r": "yoroshikaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "宜しからぬ",
+      "r": "yoroshikaranu"
+     },
+     {
+      "en": "",
+      "k": "宜しからず",
+      "r": "yoroshikarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|宜しか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|宜しか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be g"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be alike",
+     "k": "同じい",
+     "r": "onajii"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "同じかる",
+      "r": "onajikaru"
+     },
+     {
+      "en": "not be alike",
+      "k": "同じくない",
+      "r": "onajiku nai"
+     },
+     {
+      "en": "",
+      "k": "同じゅうない",
+      "r": "onajū nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be alike|同じい|onajii}}<br>{{#invoke:nihongo|nihongo_krt||同じかる|onajikaru}} | style=text-align:right | {{#invoke:lang|lang|ja|同じ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|い}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|同じ}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|く}}</span>'''<br>{{#invoke:lang|lang|ja|同"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be alike",
+     "k": "同じからん",
+     "r": "onajikaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "同じからぬ",
+      "r": "onajikaranu"
+     },
+     {
+      "en": "",
+      "k": "同じからず",
+      "r": "onajikarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|同じか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|同じか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be a"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "ought/have to",
+     "k": "可し",
+     "r": "beshi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "可き",
+      "r": "beki"
+     },
+     {
+      "en": "",
+      "k": "可い",
+      "r": "bei"
+     },
+     {
+      "en": "",
+      "k": "可かる",
+      "r": "bekaru"
+     },
+     {
+      "en": "not have to",
+      "k": "可くない",
+      "r": "beku nai"
+     },
+     {
+      "en": "",
+      "k": "可うない",
+      "r": "byō nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|ought/have to|可し|beshi}}<br>{{#invoke:nihongo|nihongo_krt||可き|beki}}<br>{{#invoke:nihongo|nihongo_krt||可い|bei}}<br>{{#invoke:nihongo|nihongo_krt||可かる|bekaru}} | style=text-align:right | '''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|べし<br>べき<br>べい}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|べ}}'''<span style=\"color"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not have to",
+     "k": "可からん",
+     "r": "bekaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "可からぬ",
+      "r": "bekaranu"
+     },
+     {
+      "en": "",
+      "k": "可からず",
+      "r": "bekarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|べか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|べか}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not have t"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "be like",
+     "k": "如し",
+     "r": "gotoshi"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "如き",
+      "r": "gotoki"
+     },
+     {
+      "en": "",
+      "k": "如かる",
+      "r": "gotokaru"
+     },
+     {
+      "en": "not be like",
+      "k": "如くない",
+      "r": "gotoku nai"
+     }
+    ],
+    "trecho": "| rowspan=2 | {{#invoke:nihongo|nihongo_krt|be like|如し|gotoshi}}<br>{{#invoke:nihongo|nihongo_krt||如き|gotoki}}<br>{{#invoke:nihongo|nihongo_krt||如かる|gotokaru}} | style=text-align:right | {{#invoke:lang|lang|ja|如}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|し}}</span>'''<br>{{#invoke:lang|lang|ja|如}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|き}}</span>''' | style=text-align:right;bor"
+   },
+   {
+    "grupo": "Adjectives and adjectival auxiliaries",
+    "dic": {
+     "en": "not be like",
+     "k": "如からん",
+     "r": "gotokaran"
+    },
+    "formas": [
+     {
+      "en": "",
+      "k": "如からぬ",
+      "r": "gotokaranu"
+     },
+     {
+      "en": "",
+      "k": "如からず",
+      "r": "gotokarazu"
+     }
+    ],
+    "trecho": "| style=text-align:right | {{#invoke:lang|lang|ja|如か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|る}}</span>''' | style=text-align:right;border-right:none | {{#invoke:lang|lang|ja|如か}}'''<span style=\"color:#04b\">{{#invoke:lang|lang|ja|ら}}</span>''' | style=border-left:none | '''<span style=\"color:#0a0\">{{#invoke:lang|lang|ja|ん<br>ぬ<br>ず}}</span>''' | {{#invoke:nihongo|nihongo_krt|not be lik"
+   }
+  ],
+  "fex_p": [
+   {
+    "en": "'You are her murderer,' Sir Hugh said, an evil smile on his mouth. 'For I intend to see you dead, and she had to be silenced. She had served her purpose. Besides, she fell on my sword—which, as you know, was meant for you.'",
+    "jp": "「女を殺したのは、おまえだよ。だからおれは、おまえを殺す。つまり正当防衛さ」ヒュー卿は邪悪な笑みを口もとに浮かべて言った。「この女の役目は終わった。生かしておくと面倒なことになるかもしれん。目撃者の口は封じるのが普通だろう？」",
+    "ro": "\"Onna o koroshita no wa, omae da yo. Da kara ore wa, omae o korosu. Tsumari seitō bōei\" Hyū-kyō wa jaaku na emi o kuchimoto ni ukabete itta. \"Kono onna no yakume wa owatta. Ikashite oku to mendō na koto ni naru ka mo shiren. Mokugekisha no kuchi wa fūjiru no ga futsū darō?\"",
+    "bjp": [
+     "殺した",
+     "言った",
+     "終わった"
+    ],
+    "bro": [
+     "koroshita",
+     "itta",
+     "owatta"
+    ],
+    "func": "past time or past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||「女を'''殺した'''のは、おまえだよ。だからおれは、おまえを殺す。つまり正当防衛さ」ヒュー卿は邪悪な笑みを口もとに浮かべて'''言った'''。「この女の役目は'''終わった'''。生かしておくと面倒なことになるかもしれん。目撃者の口は封じるのが普通だろう？」|\"Onna o '''koroshita''' no wa, omae da yo. Da kara ore wa, omae o korosu. Tsumari seitō bōei\" Hyū-kyō wa jaaku na emi o kuchimoto ni ukabete "
+   },
+   {
+    "en": "I went on deeper and deeper into the forest, and it occurred to me to seek help from the good hermit [...] Perhaps, his comforting words would ease a bit the pain that was beyond what I could take.",
+    "jp": "私は、森の奥深くへどんどん入ってゆきました。そうしているうちに、あの善良な世捨て人に助けを求めようと思い立ちました。[...]多分、彼の慰めの言葉は、私の受けた身に余る苦痛を、幾ばくかは和らげてくれるでしょう。",
+    "ro": "Watashi wa, mori no okufukaku e dondon haitte yukimashita. Sō shite iru uchi ni, ano zenryō na yosutebito ni tasuke o motomeyō to omoitachimashita. [...] Tabun, kare no nagusame no kotoba wa, watashi no uketa mi ni amaru kutsū o, ikubaku ka wa yawaragete kureru deshō.",
+    "bjp": [
+     "ゆきました",
+     "思い立ちました",
+     "受けた"
+    ],
+    "bro": [
+     "yukimashita",
+     "omoitachimashita",
+     "uketa"
+    ],
+    "func": "past time or past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||私は、森の奥深くへどんどん入って'''ゆきました'''。そうしているうちに、あの善良な世捨て人に助けを求めようと'''思い立ちました'''。[...]多分、彼の慰めの言葉は、私の'''受けた'''身に余る苦痛を、幾ばくかは和らげてくれるでしょう。|Watashi wa, mori no okufukaku e dondon haitte '''yukimashita'''. Sō shite iru uchi ni, ano zenryō na yosutebito ni tasuke o motomeyō to '''omoitachim"
+   },
+   {
+    "en": "Dragon Shiryū is dead.",
+    "jp": "ドラゴン紫龍は死んだ‼",
+    "ro": "Doragon Shiryū wa shinda‼",
+    "bjp": [
+     "死んだ"
+    ],
+    "bro": [
+     "shinda"
+    ],
+    "func": "past time or past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||ドラゴン紫龍は'''死んだ'''‼|Doragon Shiryū wa '''shinda'''‼}}"
+   },
+   {
+    "en": "Japan has become affluent.",
+    "jp": "日本は豊かになった。",
+    "ro": "Nihon wa yutaka ni natta.",
+    "bjp": [
+     "なった"
+    ],
+    "bro": [
+     "natta"
+    ],
+    "func": "past time or past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||日本は豊かに'''なった'''。|Nihon wa yutaka ni '''natta'''.}}"
+   },
+   {
+    "en": "Nikolai Chikildeyev, a waiter at the Moscow restaurant Slavic Bazaar, fell ill. [...] He had no choice but to leave his job. [...] He thought that [...] not to mention that entering one's own home is in itself healing.",
+    "jp": "莫斯古の料理店スラブ亭の給仕人二兒來忠次郞が病氣に成た。[...]かうして止むを得ず暇を取らねばならなんだ。[...]それに我家に入れば其れだけでも藥に成ると想ふたのだ。",
+    "ro": "Mosukofu no resutoran Surabu-tei no kyūjinin Nikorai Chūjirō ga byōki ni natta. [...] Kō shite yamu o ezu hima o toraneba narananda. [...] sore ni wagaya ni haireba sore dake de mo kusuri ni naru to omōta.",
+    "bjp": [
+     "成た",
+     "ならなんだ",
+     "想ふた"
+    ],
+    "bro": [
+     "natta",
+     "narananda",
+     "omōta"
+    ],
+    "func": "past time or past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||莫斯古の料理店スラブ亭の給仕人二兒來忠次郞が病氣に'''成た'''。[...]かうして止むを得ず暇を取らねば'''ならなんだ'''。[...]それに我家に入れば其れだけでも藥に成ると'''想ふた'''のだ。|Mosukofu no resutoran Surabu-tei no kyūjinin Nikorai Chūjirō ga byōki ni '''natta'''. [...] Kō shite yamu o ezu hima o toraneba '''narananda'''. [...] sore ni wagaya ni "
+   },
+   {
+    "en": "If I fail, I have to bear the responsibility.",
+    "jp": "失敗した日には責任を取らなければならない",
+    "ro": "Shippai shita hi ni wa sekinin o toranakereba naranai",
+    "bjp": [
+     "失敗した"
+    ],
+    "bro": [
+     "Shippai shita"
+    ],
+    "func": "non-past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''失敗した'''日には責任を取らなければならない|'''Shippai shita''' hi ni wa sekinin o toranakereba naranai}}"
+   },
+   {
+    "en": "Beer drunk after a loss seems to have even more of a hoppy taste than usual.",
+    "jp": "負けた後のビールの味は、ますますほろ苦く感じられる",
+    "ro": "Maketa ato no bīru no aji wa, masumasu horonigaku kanjirareru",
+    "bjp": [
+     "負けた後"
+    ],
+    "bro": [
+     "Maketa ato"
+    ],
+    "func": "non-past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''負けた後'''のビールの味は、ますますほろ苦く感じられる|'''Maketa ato''' no bīru no aji wa, masumasu horonigaku kanjirareru}}"
+   },
+   {
+    "en": "Giant walls of snow are formed after the snowplows have passed through.",
+    "jp": "除雪車が通った後には巨大な雪壁ができていく",
+    "ro": "Josetsusha ga tōtta ato ni wa kyodai na yukikabe ga dekite iku",
+    "bjp": [
+     "通った後"
+    ],
+    "bro": [
+     "tōtta ato"
+    ],
+    "func": "non-past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||除雪車が'''通った後'''には巨大な雪壁ができていく|Josetsusha ga '''tōtta ato''' ni wa kyodai na yukikabe ga dekite iku}}"
+   },
+   {
+    "en": "It weighs on my mind even after I separate from someone I've liked.",
+    "jp": "一度好きになった人のことは別れた後も気になる",
+    "ro": "Ichido suki ni natta hito no koto wa wakareta ato mo ki ni naru.",
+    "bjp": [
+     "なった",
+     "別れた後"
+    ],
+    "bro": [
+     "natta",
+     "wakareta ato"
+    ],
+    "func": "non-past perfect",
+    "trecho": "{{#invoke:Nihongo|nihongo||一度好きに'''なった'''人のことは'''別れた後'''も気になる|Ichido suki ni '''natta''' hito no koto wa '''wakareta ato''' mo ki ni naru.}}"
+   },
+   {
+    "en": "Come to think of it, Mr and Mrs F are a married couple with different surnames, right?",
+    "jp": "そういえばFさんは別姓夫婦だったね。",
+    "ro": "Sō ieba Efu-san wa bessei fūfu datta ne.",
+    "bjp": [
+     "だった"
+    ],
+    "bro": [
+     "datta"
+    ],
+    "func": "non-past state recently recognized by the speaker",
+    "trecho": "{{#invoke:Nihongo|nihongo||そういえばFさんは別姓夫婦'''だった'''ね。|Sō ieba Efu-san wa bessei fūfu '''datta''' ne.}}"
+   },
+   {
+    "en": "This is the one!",
+    "jp": "これでしたか",
+    "ro": "Kore deshita ka",
+    "bjp": [
+     "でした"
+    ],
+    "bro": [
+     "deshita"
+    ],
+    "func": "non-past state recently recognized by the speaker",
+    "trecho": "{{#invoke:Nihongo|nihongo||これ'''でした'''か|Kore '''deshita''' ka}}"
+   },
+   {
+    "en": "Eh? Bullying exists in Britain too? It was silly of me to vaguely think that it's unique to Japan.",
+    "jp": "えっ、イギリスにもいじめはあったのか、日本だけのものかなと漠然と考えていたのは甘かった。",
+    "ro": "Eh, Igirisu ni mo ijime wa atta no ka, Nihon dake no mono ka na to bakuzen to kangaete ita no wa amakatta.",
+    "bjp": [
+     "あった"
+    ],
+    "bro": [
+     "atta"
+    ],
+    "func": "non-past state recently recognized by the speaker",
+    "trecho": "{{#invoke:Nihongo|nihongo||えっ、イギリスにもいじめは'''あった'''のか、日本だけのものかなと漠然と考えていたのは甘かった。|Eh, Igirisu ni mo ijime wa '''atta''' no ka, Nihon dake no mono ka na to bakuzen to kangaete ita no wa amakatta.}}"
+   },
+   {
+    "en": "Yes, yes, I have an appointment next Sunday.",
+    "jp": "そうそう、次の日曜は約束がありました",
+    "ro": "Sō sō, tsugi no nichiyō wa yakusoku ga arimashita",
+    "bjp": [
+     "ありました"
+    ],
+    "bro": [
+     "arimashita"
+    ],
+    "func": "non-past state recently recognized by the speaker",
+    "trecho": "{{#invoke:Nihongo|nihongo||そうそう、次の日曜は約束が'''ありました'''|Sō sō, tsugi no nichiyō wa yakusoku ga '''arimashita'''}}"
+   },
+   {
+    "en": "secure life",
+    "jp": "安定した生活",
+    "ro": "antei shita seikatsu",
+    "bjp": [
+     "安定した"
+    ],
+    "bro": [
+     "antei shita"
+    ],
+    "func": "attributively, \"having done something with a persistent result\", instead of the gerundive -te iru",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''安定した'''生活|'''antei shita''' seikatsu}}"
+   },
+   {
+    "en": "excellent artist",
+    "jp": "優れた画家",
+    "ro": "sugureta gaka",
+    "bjp": [
+     "優れた"
+    ],
+    "bro": [
+     "sugureta"
+    ],
+    "func": "attributively, \"having done something with a persistent result\", instead of the gerundive -te iru",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''優れた'''画家|'''sugureta''' gaka}}"
+   },
+   {
+    "en": "Stiffness that is confined to either the left or right side requires care.",
+    "jp": "左右どちらかに偏った凝りは要注意だ。",
+    "ro": "Sayū dochira ka ni katayotta kori wa yōchūi da.",
+    "bjp": [
+     "偏った"
+    ],
+    "bro": [
+     "katayotta"
+    ],
+    "func": "attributively, \"having done something with a persistent result\", instead of the gerundive -te iru",
+    "trecho": "{{#invoke:Nihongo|nihongo||左右どちらかに'''偏った'''凝りは要注意だ。|Sayū dochira ka ni '''katayotta''' kori wa yōchūi da.}}"
+   },
+   {
+    "en": "You have your hanko with you, I presume.",
+    "jp": "判子をお持ちでしたね",
+    "ro": "Hanko o omochi deshita ne",
+    "bjp": [
+     "でした"
+    ],
+    "bro": [
+     "deshita"
+    ],
+    "func": "politeness",
+    "trecho": "{{#invoke:Nihongo|nihongo||判子をお持ち'''でした'''ね|Hanko o omochi '''deshita''' ne}}"
+   },
+   {
+    "en": "If I'd hurried I would have been in time, but I gave up along the way.",
+    "jp": "急げば間に合った(だろう)が、途中で断念した",
+    "ro": "Isogeba ma ni atta (darō) ga, tochū de dannen shita",
+    "bjp": [
+     "合った(だろう)"
+    ],
+    "bro": [
+     "atta (darō)"
+    ],
+    "func": "past counterfactual tentativity",
+    "trecho": "{{#invoke:Nihongo|nihongo||急げば間に'''合った(だろう)'''が、途中で断念した|Isogeba ma ni '''atta (darō)''' ga, tochū de dannen shita}}"
+   }
+  ],
+  "fex_n": [
+   {
+    "en": "'There's no need to lose your temper with me,' […] 'If you're upset because Isobel went back to London, then that's not my fault! She could have stayed here overnight. It's not as though Joseph is around to be offended. In fact, I'm sure that Joseph wouldn't have been offended anyway.'",
+    "jp": "「わたしに当たり散らす必要はないでしょう」[…]「イザベルがロンドンに戻ったから機嫌が悪いのだとしても、わたしの罪じゃないわ！　彼女に泊まってもらえばよかったのに。泊まってもジョゼフは気にしないわ」",
+    "ro": "\"Watashi ni atari chirasu hitsuyō wa nai deshō\" […] \"Izaberu ga Rondon ni modotta kara kigen ga warui no da to shite mo, watashi no tsumi ja nai wa! Kanojo ni tomatte moraeba yokatta no ni. Tomatte mo Jozefu wa ki ni shinai wa\"",
+    "bjp": [
+     "ない",
+     "じゃない",
+     "しない"
+    ],
+    "bro": [
+     "nai",
+     "ja nai",
+     "shinai"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||「わたしに当たり散らす必要は'''ない'''でしょう」[…]「イザベルがロンドンに戻ったから機嫌が悪いのだとしても、わたしの罪'''じゃない'''わ！　彼女に泊まってもらえばよかったのに。泊まってもジョゼフは気に'''しない'''わ」|\"Watashi ni atari chirasu hitsuyō wa '''nai''' deshō\" […] \"Izaberu ga Rondon ni modotta kara kigen ga warui no da to shite mo, watashi no tsumi '''ja nai''"
+   },
+   {
+    "en": "After all, she'd seen the old lady every day. He'd stayed away for six years.",
+    "jp": "フィオナは毎日ゴルダに会っていたが、この六年間、彼は一度も会いに来なかった。",
+    "ro": "Fiona wa mainichi Goruda ni atte ita ga, kono rokunenkan, kare wa ichido mo ai ni konakatta.",
+    "bjp": [
+     "来なかった"
+    ],
+    "bro": [
+     "konakatta"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||フィオナは毎日ゴルダに会っていたが、この六年間、彼は一度も会いに'''来なかった'''。|Fiona wa mainichi Goruda ni atte ita ga, kono rokunenkan, kare wa ichido mo ai ni '''konakatta'''.}}"
+   },
+   {
+    "en": "\"He hasn't nerve enough to kill a fly.\"",
+    "jp": "「彼には蠅も殺せなかろう」",
+    "ro": "\"Kare ni hae mo korosenakarō\"",
+    "bjp": [
+     "殺せなかろう"
+    ],
+    "bro": [
+     "korosenakarō"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||「彼には蠅も'''殺せなかろう'''」|\"Kare ni hae mo '''korosenakarō'''\"}}"
+   },
+   {
+    "en": "You cannot pass! / Gandalf! / I am a servant of the Secret Fire, wielder of the flame of Anor. The dark fire will not avail you, flame of Udûn! Go back to the Shadow. You shall not pass!",
+    "jp": "この先は通さん！ / ガンダルフ！ / 我は神秘の火に仕える者、アノールの炎の使い手じゃ。貴様の放つ火は、儂には通じん！闇の底に戻るがよい。ここは断じて通さん！",
+    "ro": "Kono saki wa tōsan! / Gandarufu! / Ware wa Shinpi no Hi ni tsukaeru mono, Anōru no honō no tsukaite ja. Kisama no hanatsu hi wa, washi ni wa tsūjin! Yami no soko ni modoru ga yoi. Koko wa danjite tōsan!",
+    "bjp": [
+     "通さん",
+     "通じん",
+     "通さん"
+    ],
+    "bro": [
+     "tōsan",
+     "tsūjin",
+     "tōsan"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||この先は'''通さん'''！<br>ガンダルフ！<br>我は神秘の火に仕える者、アノールの炎の使い手じゃ。貴様の放つ火は、儂には'''通じん'''！闇の底に戻るがよい。ここは断じて'''通さん'''！|Kono saki wa '''tōsan'''!<br>Gandarufu!<br>Ware wa Shinpi no Hi ni tsukaeru mono, Anōru no honō no tsukaite ja. Kisama no hanatsu hi wa, washi ni wa '''tsūjin'''! Yami no s"
+   },
+   {
+    "en": "Die for me, thou shalt not. And I too shall not die for thee.",
+    "jp": "貴様はこのわしのために死にはせぬ。わしも貴様の代りには死なぬ。",
+    "ro": "Kisama wa kono washi no tame ni shini wa senu. Washi mo kisama no kawari ni wa shinanu.",
+    "bjp": [
+     "死にはせぬ",
+     "死なぬ"
+    ],
+    "bro": [
+     "shini wa senu",
+     "shinanu"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||貴様はこのわしのために'''死にはせぬ'''。わしも貴様の代りには'''死なぬ'''。|Kisama wa kono washi no tame ni '''shini wa senu'''. Washi mo kisama no kawari ni wa '''shinanu'''.}}"
+   },
+   {
+    "en": "Thanks to that, I did not die.",
+    "jp": "「其お蔭で私は死ななんだのですネ」",
+    "ro": "“Sono okage de watakushi wa shinananda no desu ne”",
+    "bjp": [
+     "死ななんだ"
+    ],
+    "bro": [
+     "shinananda"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||「其お蔭で私は'''死ななんだ'''のですネ」|“Sono okage de watakushi wa '''shinananda''' no desu ne”}}"
+   },
+   {
+    "en": "Even so, he never lost hope.",
+    "jp": "それでも決して望みを失いませんでした。",
+    "ro": "Sore de mo kesshite nozomi o ushinaimasen deshita.",
+    "bjp": [
+     "失いませんでした"
+    ],
+    "bro": [
+     "ushinaimasen deshita"
+    ],
+    "func": "general negation",
+    "trecho": "{{#invoke:Nihongo|nihongo||それでも決して望みを'''失いませんでした'''。|Sore de mo kesshite nozomi o '''ushinaimasen deshita'''.}}"
+   },
+   {
+    "en": "Did you walk round the city streets in America? / I didn't.",
+    "jp": "アメリカで街の中をお歩きになりましたか / 歩きません",
+    "ro": "Amerika de machi no naka o oaruki ni narimashita ka / Arukimasen",
+    "bjp": [
+     "なりました",
+     "歩きません"
+    ],
+    "bro": [
+     "narimashita",
+     "Arukimasen"
+    ],
+    "func": "past negation in non-past form",
+    "trecho": "{{#invoke:Nihongo|nihongo||アメリカで街の中をお歩きに'''なりました'''か<br>'''歩きません'''|Amerika de machi no naka o oaruki ni '''narimashita''' ka<br>'''Arukimasen'''}}"
+   },
+   {
+    "en": "I stayed up late at night waiting, but he never came.",
+    "jp": "夜、遅くまで待ってたけど、来ないんだ",
+    "ro": "Yoru, osoku made matte ta kedo, konai n da",
+    "bjp": [
+     "た",
+     "来ない"
+    ],
+    "bro": [
+     "ta",
+     "konai"
+    ],
+    "func": "past negation in non-past form",
+    "trecho": "{{#invoke:Nihongo|nihongo||夜、遅くまで待って'''た'''けど、'''来ない'''んだ|Yoru, osoku made matte '''ta''' kedo, '''konai''' n da}}"
+   },
+   {
+    "en": "Isn't the magazine interesting and doesn't it also prove of value?",
+    "jp": "この雑誌は面白くもあり、ためにもなりはしないか",
+    "ro": "Kono zasshi wa omoshiroku mo ari, tame ni mo nari wa shinai ka",
+    "bjp": [
+     "なりはしないか"
+    ],
+    "bro": [
+     "nari wa shinai ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||この雑誌は面白くもあり、ためにも'''なりはしないか'''|Kono zasshi wa omoshiroku mo ari, tame ni mo '''nari wa shinai ka'''}}"
+   },
+   {
+    "en": "Won't you read it?",
+    "jp": "読みませんか",
+    "ro": "Yomimasen ka",
+    "bjp": [
+     "読みませんか"
+    ],
+    "bro": [
+     "Yomimasen ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''読みませんか'''|'''Yomimasen ka'''}}"
+   },
+   {
+    "en": "Aren't we early?",
+    "jp": "早いじゃないか",
+    "ro": "Hayai ja nai ka",
+    "bjp": [
+     "じゃないか"
+    ],
+    "bro": [
+     "ja nai ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||早い'''じゃないか'''|Hayai '''ja nai ka'''}}"
+   },
+   {
+    "en": "Aren't we not early?",
+    "jp": "早くないじゃないか",
+    "ro": "Hayaku nai ja nai ka",
+    "bjp": [
+     "ないじゃないか"
+    ],
+    "bro": [
+     "nai ja nai ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||早く'''ないじゃないか'''|Hayaku '''nai ja nai ka'''}}"
+   },
+   {
+    "en": "Isn't it nice?",
+    "jp": "いいじゃないの",
+    "ro": "Ii ja nai no",
+    "bjp": [
+     "じゃないの"
+    ],
+    "bro": [
+     "ja nai no"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||いい'''じゃないの'''|Ii '''ja nai no'''}}"
+   },
+   {
+    "en": "He said he'd come but I guess he won't after all.",
+    "jp": "来ると言ったのに来ないじゃありませんか",
+    "ro": "Kuru to itta no ni konai ja arimasen ka",
+    "bjp": [
+     "来ないじゃありませんか"
+    ],
+    "bro": [
+     "konai ja arimasen ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||来ると言ったのに'''来ないじゃありませんか'''|Kuru to itta no ni '''konai ja arimasen ka'''}}"
+   },
+   {
+    "en": "Shall we leave?",
+    "jp": "帰ろうじゃありませんか",
+    "ro": "Kaerō ja arimasen ka",
+    "bjp": [
+     "帰ろうじゃありませんか"
+    ],
+    "bro": [
+     "Kaerō ja arimasen ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''帰ろうじゃありませんか'''|'''Kaerō ja arimasen ka'''}}"
+   },
+   {
+    "en": "How about a drink?",
+    "jp": "一杯飲もうじゃないか",
+    "ro": "Ippai nomō ja nai ka",
+    "bjp": [
+     "飲もうじゃないか"
+    ],
+    "bro": [
+     "nomō ja nai ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||一杯'''飲もうじゃないか'''|Ippai '''nomō ja nai ka'''}}"
+   },
+   {
+    "en": "Of course not only is there lack of evidence to substantiate the government's theory but on the contrary a number of pieces of counter‑evidence even can be offered.",
+    "jp": "もちろん政府説を裏付ける確証は今のところないばかりか、逆にいくつかの反証も上げることができる",
+    "ro": "Mochiron seifusetsu o urazukeru kakushō wa ima no tokoro nai bakari ka, gyaku ni ikutsu ka no hanshō mo ageru koto ga dekiru",
+    "bjp": [
+     "ないばかりか"
+    ],
+    "bro": [
+     "nai bakari ka"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||もちろん政府説を裏付ける確証は今のところ'''ないばかりか'''、逆にいくつかの反証も上げることができる|Mochiron seifusetsu o urazukeru kakushō wa ima no tokoro '''nai bakari ka''', gyaku ni ikutsu ka no hanshō mo ageru koto ga dekiru}}"
+   },
+   {
+    "en": "My grades were none too outstanding.",
+    "jp": "成績は優秀なほうではなかった",
+    "ro": "Seiseki wa yūshū na hō de wa nakatta",
+    "bjp": [
+     "ほうではなかった"
+    ],
+    "bro": [
+     "hō de wa nakatta"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||成績は優秀な'''ほうではなかった'''|Seiseki wa yūshū na '''hō de wa nakatta'''}}"
+   },
+   {
+    "en": "There is no reason to think that a mouse can get the better of a cat.",
+    "jp": "ネズミが猫に勝てるはずがない",
+    "ro": "Nezumi ga neko ni kateru hazu ga nai",
+    "bjp": [
+     "はずがない"
+    ],
+    "bro": [
+     "hazu ga nai"
+    ],
+    "func": "rhetorically implied affirmation of the contrary",
+    "trecho": "{{#invoke:Nihongo|nihongo||ネズミが猫に勝てる'''はずがない'''|Nezumi ga neko ni kateru '''hazu ga nai'''}}"
+   }
+  ],
+  "pol": [
+   {
+    "cat": "Desu substitutes de aru and da for more politeness",
+    "de": "de aru / da",
+    "para": "desu",
+    "en": "are"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "nai",
+    "para": "nai desu",
+    "en": "don't exist"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "nakatta",
+    "para": "nakatta desu",
+    "en": "didn't exist"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "de nai",
+    "para": "de nai desu",
+    "en": "aren't"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "de nakatta",
+    "para": "de nakatta desu",
+    "en": "weren't"
+   },
+   {
+    "cat": "Deshita substitutes de atta and datta for more politeness",
+    "de": "de atta / datta",
+    "para": "deshita",
+    "en": "were"
+   },
+   {
+    "cat": "Deshita makes past adjectives more polite",
+    "de": "akakatta",
+    "para": "akai deshita",
+    "en": "were red"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "kaku",
+    "para": "kakimasu",
+    "en": "write"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "aru",
+    "para": "arimasu",
+    "en": "exist"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "de aru / da",
+    "para": "de arimasu",
+    "en": "are"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "kakanai",
+    "para": "kakimasen",
+    "en": "don't write"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "nai",
+    "para": "arimasen",
+    "en": "don't exist"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "de nai",
+    "para": "de arimasen",
+    "en": "aren't"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "akaku nakatta",
+    "para": "akaku arimasen deshita",
+    "en": "weren't red"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "kakanakatta",
+    "para": "kakimasen deshita",
+    "en": "didn't write"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "nakatta",
+    "para": "arimasen deshita",
+    "en": "didn't exist"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "de nakatta",
+    "para": "de arimasen deshita",
+    "en": "weren't"
+   },
+   {
+    "cat": "Adjectives cannot directly combine with -masen, but with arimasen:",
+    "de": "akaku nai",
+    "para": "akaku arimasen",
+    "en": "aren't red"
+   },
+   {
+    "cat": "Adjectives cannot directly combine with -masen, but with arimasen:",
+    "de": "akaku nakatta",
+    "para": "akaku arimasen deshita",
+    "en": "weren't red"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "kaita",
+    "para": "kakimashita",
+    "en": "wrote"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "atta",
+    "para": "arimashita",
+    "en": "existed"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "de atta / datta",
+    "para": "de arimashita",
+    "en": "were"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akai de arō / akai darō / akakarō",
+    "para": "akai deshō",
+    "en": "are probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akakatta de arō / akakatta darō / akakattarō",
+    "para": "akakatta deshō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akaku nai de arō / akaku nai darō / akaku nakarō",
+    "para": "akaku nai/arimasen deshō",
+    "en": "aren't probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akaku nakatta de arō / akaku nakatta darō / akaku nakattarō",
+    "para": "akaku nakatta deshō",
+    "en": "weren't probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kaku de arō / kaku darō / kakō",
+    "para": "kakimasu/kaku deshō",
+    "en": "probably write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kaita de arō / kaita darō / kaitarō",
+    "para": "kakimashita/kaita deshō",
+    "en": "probably wrote"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kakanai de arō / kakanai darō / kakanakarō",
+    "para": "kakimasen/kakanai deshō",
+    "en": "probably don't write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kakanakatta de arō / kakanakatta darō / kakanakattarō",
+    "para": "kakanakatta deshō",
+    "en": "probably didn't write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "aru de arō / aru darō / arō",
+    "para": "arimasu/aru deshō",
+    "en": "probably exist"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "atta de arō / atta darō / attarō",
+    "para": "arimashita/atta deshō",
+    "en": "probably existed"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "nai de arō / nai darō / nakarō",
+    "para": "arimasen/nai deshō",
+    "en": "probably don't exist"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "nakatta de arō / nakatta darō / nakattarō",
+    "para": "nakatta deshō",
+    "en": "probably didn't existed"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de aru de arō / de aru darō / de arō / darō",
+    "para": "deshō / de arimasu deshō",
+    "en": "probably are"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de atta de arō / de atta darō / de attarō / datta darō / dattarō",
+    "para": "de arimashita/atta deshō",
+    "en": "probably were"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de nai de arō / de nai darō / de nakarō",
+    "para": "de arimasen/nai deshō",
+    "en": "probably aren't"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de nakatta de arō / de nakatta darō / de nakattarō",
+    "para": "de nakatta deshō",
+    "en": "probably weren't"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "akaku nakatta darō / akaku nakattarō",
+    "para": "akaku arimasen deshita deshō",
+    "en": "probably weren't red"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "kakanakatta darō / kakanakattarō",
+    "para": "kakimasen deshita deshō",
+    "en": "probably didn't write"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "nakatta darō / nakattarō",
+    "para": "arimasen deshita deshō",
+    "en": "probably didn't exist"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "de nakatta darō / de nakattarō",
+    "para": "de arimasen deshita deshō",
+    "en": "probably weren't"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "kakō",
+    "para": "kakimashō",
+    "en": "probably write; want to write; let's write"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "kumorō",
+    "para": "kumorimashō",
+    "en": "it's probably cloudy"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "arō",
+    "para": "arimashō",
+    "en": "probably exist"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "de arō / darō",
+    "para": "de arimashō",
+    "en": "probably are"
    }
   ]
  }

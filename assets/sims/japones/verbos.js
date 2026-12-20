@@ -103,7 +103,7 @@
     q("[data-a=passo]").addEventListener("click", () => { passo = Math.min(2, passo + 1); desenha(); }); q("[data-a=tudo]").addEventListener("click", () => { passo = 2; desenha(); });
     SIM.jaVbMonta._ult = { est, poe: (x) => { if (x.forma && formas.includes(x.forma)) forma = x.forma; if (V[x.sel]) sel = x.sel; passo = x.passo === undefined ? 0 : x.passo; desenha(); } }; desenha(); };
 
-  /* nome: "Escreva a forma do verbo" · matéria: Japonês · tema: JG09 */
+  /* nome: "Escreva a forma do verbo" · matéria: Japonês · tema: JG09, JG10 */
   SIM.jaVbEscreve = (el, F, o) => { o = o || {}; const formas = o.formas || ["masu"], FP = J().VERBS.formaPt, P = formas.flatMap((f) => Z.vbCom(f).map((v) => ({ v, f }))); let rnd = Math.random, k = -1, feito = false, certas = 0, total = 0;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="padding:12px 6px;text-align:center"></div><div class="bts" style="justify-content:center"><input data-v="in" type="text" autocomplete="off" spellcheck="false" style="width:220px" aria-label="leitura em letras latinas"><button class="bt" data-a="ok">conferir</button><button class="bt peq" data-a="prox">outro</button></div><div data-v="tec"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), inp = q("[data-v=in]"); Z.teclado(inp, q("[data-v=tec]"));
