@@ -1042,6 +1042,61 @@ for c, a, b in [
     nota10(c, gl, "Japanese conjugation (ren'yōkei base)", a, b)
 sai["forma_te"] = {"tab": te_tab, "ex": te_ex, "sub": te_sub}
 
+
+# ---------------------------------------------------------------- 16. forma de dicionário e fala informal (JG13)
+# Fontes: "Japanese conjugation (imperfective form)" (frases de exemplo com a função, frases de regra), "Honorific speech in Japanese"
+# (os níveis de polidez e o uso de cada um), "Japanese conjugation" (seção Politeness stylization: TODOS os pares da linha, também
+# quando há dois na mesma linha) e "Japanese grammar" (tabela das contrações da fala).
+imp = le("Japanese_conjugation_(imperfective_form)"); hon = le("Honorific_speech_in_Japanese")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese conjugation (imperfective form)", "url": URL + "Japanese_conjugation_(imperfective_form)", "lic": LIC})
+sai["fontes"].append({"nome": "Wikipedia (en), Honorific speech in Japanese", "url": URL + "Honorific_speech_in_Japanese", "lic": LIC})
+im_ex = _tab_ex(imp.replace("#invoke:nihongo|nihongo||", "#invoke:Nihongo|nihongo||"), "|+ style=text-align:left | Imperfective form example sentences", "da forma imperfectiva")
+if len(im_ex) < 14: erros.append("frases da forma imperfectiva: %d" % len(im_ex))
+il = re.sub(r"\{\{#invoke:lang\|lang\|ja\|([^{}|]*)\}\}", r"\1", _limpa13(_pre13(imp)))
+for c, a, b in [
+    ("im_def", "The '''[[imperfective aspect|imperfect(ive)]]'''", "'''dictionary form'''."),
+    ("im_conc", "The imperfect, when used as a predicate (the \"conclusive\"), generally conveys", "historical present]]"),
+    ("im_iu", "Among verbs ending in the vowel ''u'', the verb", "careful speech.")]:
+    nota10(c, il, "Japanese conjugation (imperfective form)", a, b)
+hl = re.sub(r"\{\{visible anchor\|([^{}|]*)\}\}", r"\1", _limpa13(hon))
+for c, a, b in [("ho_niveis", "There are three levels of politeness", "''saikeitai'')."),
+                ("ho_uso", "The informal style is used among friends", "prepared speeches.")]:
+    nota10(c, hl, "Honorific speech in Japanese", a, b)
+_ha = hon.find("! plain !! plain formal !! polite !! polite formal !! very polite formal"); _hb = hon.find("|}", _ha)
+niv = []
+if _ha < 0: erros.append("tabela dos níveis não achada")
+else:
+    for ln in hon[_ha:_hb].split("\n"):
+        m = re.fullmatch(r"\| (.+?)<br>''(.+?)''", ln.strip())
+        if m: niv.append({"jp": m.group(1), "ro": m.group(2)})
+    if len(niv) != 5: erros.append("tabela dos níveis: %d casas" % len(niv))
+# pares da seção Politeness stylization: todos os da linha
+pol2 = []; a_ = cjp.find("==Politeness stylization=="); b_ = cjp.find("\n==", a_ + 5); cat = None
+for ln in cjp[a_:b_].split("\n"):
+    if ln.startswith("*") and not ln.startswith("**"): cat = re.sub(r"''", "", re.split(r"\. ", _limpa13(ln[1:]))[0]).replace("\u2011", "-").strip()
+    if ln.startswith("**"):
+        for m in re.finditer(r"''([^']+)'' → ''([^']+)'' \(\"([^\"]+)\"\)", ln): pol2.append({"cat": cat, "de": m.group(1), "para": m.group(2), "en": m.group(3)})
+if len(pol2) < 55: erros.append("pares de polidez (todos): %d" % len(pol2))
+gm = le("Japanese_grammar"); _ca = gm.find("|+ Colloquial contractions"); _cb = gm.find("\n|}", _ca)
+contr = []
+if _ca < 0: erros.append("tabela das contrações não achada")
+else:
+    for bl in re.split(r"\n\|-", gm[_ca:_cb])[2:]:
+        m1 = re.search(r"^\| \{\{nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}", bl, flags=re.M)
+        m2 = re.search(r"^\| \{\{nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}(?:\{\{pb\}\}(.*))?$", bl.split("\n| {{fs")[0].split("\n", 2)[-1] if False else bl, flags=re.M)
+        cels = re.findall(r"^\| \{\{nihongo\|\|([^|{}]*)\|([^|{}]*)\}\}(?:\{\{pb\}\}(.*))?$", bl, flags=re.M)
+        fs = re.search(r"\{\{fs interlinear\|lang=ja\n \| (.+)\n \| (.+)\n \| '(.+)'\}\}", bl)
+        if len(cels) != 2 or not fs: erros.append("linha de contração ilegível: " + bl[:80]); continue
+        jp_ = fs.group(1).replace("'''", ""); ro_ = fs.group(2).replace("'''", "")
+        if "→" not in jp_ or "{}" not in ro_: erros.append("exemplo de contração sem seta: " + jp_); continue
+        contr.append({"de": {"k": cels[0][0], "r": cels[0][1]}, "para": {"k": cels[1][0], "r": cels[1][1]}, "grupo": (cels[1][2] or "").strip() or None,
+                      "ex": {"de": jp_.split("→")[0].strip(), "para": jp_.split("→")[1].strip(), "deR": ro_.split("{}")[0].strip(), "paraR": ro_.split("{}")[1].strip(), "en": fs.group(3)},
+                      "bde": re.findall(r"'''(.+?)'''", fs.group(1).split("→")[0]), "bpara": re.findall(r"'''(.+?)'''", fs.group(1).split("→")[1])})
+    if len(contr) != 12: erros.append("contrações: li %d" % len(contr))
+gml = _limpa13(gm)
+nota10("gr_contr", gml, "Japanese grammar", "In speech, common combinations of conjugation and auxiliary verbs", "regular manner.")
+sai["informal"] = {"ex": im_ex, "niveis": niv, "pol": pol2, "contr": contr}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

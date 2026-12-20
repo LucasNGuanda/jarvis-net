@@ -262,6 +262,14 @@ NOTAS_PT.update({
     "te_favor": "…todos os quais querem dizer, ao pé da letra, \"dar\", podem ser usados para expressar favores, e as formas de imperativo deles, quando usados assim, são menos secas que as dos outros verbos.",
     "te_cha": "-Te/-de wa pode ser contraído, na fala, para -cha(a)/-ja(a)",
 })
+NOTAS_PT.update({
+    "im_def": "A forma imperfectiva, presente ou de não passado equivale, de modo geral, aos tempos presente e futuro do inglês. Em japonês, a forma imperfectiva é usada como verbete (lema), daí o nome forma de dicionário.",
+    "im_conc": "A forma imperfectiva, quando usada como predicado (a \"conclusiva\"), costuma indicar o tempo presente, um hábito, o tempo futuro e o presente histórico",
+    "im_iu": "Entre os verbos terminados na vogal u, o verbo 言う・云う, excepcionalmente, só tem a forma fundida yū, nunca a não fundida *iu, nem na fala cuidadosa.",
+    "ho_niveis": "Há três níveis de polidez: o simples ou direto (普通体 futsūtai ou 常体 jōtai), o polido ou distante (敬体 keitai ou 丁寧 teinei) e o formal (em geral, 敬語 keigo ou 最敬体 saikeitai).",
+    "ho_uso": "O estilo informal é usado entre amigos; o distante ou polido, por quem está abaixo ao falar com quem está acima, e entre desconhecidos ou conhecidos casuais; e o formal, em geral, na escrita ou em discursos preparados.",
+    "gr_contr": "Na fala, combinações comuns de conjugação e verbo auxiliar se contraem de um jeito bastante regular.",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -973,6 +981,55 @@ exige(all(s["frases"] for s in SUBS), "auxiliar sem frase escolhida")
 TE = {"verbos": TEV, "adj": TEADJ, "adjFora": TEADJ_FORA, "naide": NAIDE, "frases": FRT, "subs": SUBS, "nSubs": len({x["sub"]["k"] for x in TD["sub"]}), "nSubFr": len(TD["sub"]), "cruz": _czt,
       "medida": {"verbos": len(TEV), "adj": len(TEADJ), "frases": len(FRT), "subs": len(SUBS), "cruz": len(_czt)}}
 
+
+# ---------------------------------------------------------------- forma de dicionário e fala informal (JG13)
+# À mão: tradução das funções (FI_PT) e das frases (FRI_PT), nome de cada nível (NIV_PT), categorias de polidez usadas (PCAT_PT) com
+# a tradução das glosas (PEN_PT), tradução dos exemplos das contrações (CT_PT).
+INF = D["informal"]
+FI_PT = {"eternal fact": "fato permanente", "present state": "estado presente", "existent habit": "hábito", "future action": "ação futura"}
+FRI_PT = {
+ "人は誰でも必ず死ぬ": "Todo mundo morre.", "自然を愛する人": "uma pessoa que ama a natureza",
+ "愛する人のためなら命を捨てても惜しくはない": "Por alguém que eu amasse, eu daria a vida sem hesitar.",
+ "東京へ行く列車はどれもひどい混みようです": "Todos os trens que vão para Tóquio estão terrivelmente lotados.",
+ "うちの猫は尾の先が黒い": "A ponta do rabo do nosso gato é preta.", "目の前を黒い猫が突然よぎった": "Um gato preto passou de repente na minha frente.",
+ "私にはあの夏の苦い思い出がある": "Tenho lembranças amargas daquele verão.", "このことは私自身の体験からも例証できる": "Isso pode ser ilustrado pela minha própria experiência.",
+ "悔しくて涙が出る。": "Fico tão irritado que dá vontade de chorar.", "前に赤い灯火が見えた": "Vi uma luz vermelha à frente.",
+ "サンマがおいしい季節になりました": "Chegou a época do ano em que o sanma (um peixe) está mais gostoso.",
+ "海外旅行は自分の金で行く": "Viajo para o exterior com o meu próprio dinheiro.", "夏は大抵海水浴に行く": "No verão, costumo ir nadar no mar.",
+ "明日朝一番で大阪に行く": "Amanhã vou a Osaka no primeiro voo da manhã.", "これ、どこへ行く": "Ei, aonde você vai?",
+ "来年二月末までに会社を清算する。": "Vão liquidar a empresa até o fim de fevereiro do ano que vem."}
+FRI = []
+for x in INF["ex"]:
+    exige(x["func"] in FI_PT, "função da forma de dicionário sem tradução: " + x["func"]); exige(x["jp"] in FRI_PT, "frase sem tradução: " + x["jp"])
+    exige(len(x["bro"]) == len(x["bjp"]) and x["bro"], "negrito desencontrado: " + x["jp"])
+    FRI.append({"jp": x["jp"], "ro": x["ro"], "bjp": x["bjp"], "bro": x["bro"], "en": x["en"], "pt": FRI_PT[x["jp"]], "fn": x["func"], "fnpt": FI_PT[x["func"]]})
+exige(len(FRI) == len(FRI_PT), "frase traduzida que não está na fonte")
+NIV_PT = ["simples", "simples formal", "polido", "polido formal", "muito polido formal"]
+exige(len(INF["niveis"]) == 5, "níveis de polidez: %d" % len(INF["niveis"]))
+NIVS = [dict(x, nome=NIV_PT[i]) for i, x in enumerate(INF["niveis"])]
+PCAT_PT = {"Desu substitutes de aru and da for more politeness": "desu no lugar de de aru e da", "Desu makes verbs and adjectives more polite": "desu depois de verbo ou adjetivo",
+           "Deshita substitutes de atta and datta for more politeness": "deshita no lugar de de atta e datta", "Deshita makes past adjectives more polite": "deshita com adjetivo no passado",
+           "-Masu makes nonpast affirmative verbs more polite": "-masu", "-Masen makes nonpast negative verbs more polite": "-masen",
+           "-Masen deshita makes past negative verbs more polite": "-masen deshita", "Adjectives cannot directly combine with -masen, but with arimasen:": "adjetivo com arimasen",
+           "-Mashita makes past affirmative verbs more polite": "-mashita"}
+PEN_PT = {"are": "é, são", "are red": "é vermelho", "aren't red": "não é vermelho", "were red": "era vermelho", "weren't red": "não era vermelho", "write": "escreve",
+          "don't write": "não escreve", "wrote": "escreveu", "didn't write": "não escreveu", "don't exist": "não existe", "didn't exist": "não existiu", "aren't": "não é, não são",
+          "weren't": "não era, não eram", "were": "era, eram", "exist": "existe", "existed": "existiu"}
+PARES13 = []
+for p_ in INF["pol"]:
+    if p_["cat"] not in PCAT_PT: continue
+    exige(p_["en"] in PEN_PT, "glosa sem tradução: " + p_["en"])
+    PARES13.append({"cat": PCAT_PT[p_["cat"]], "de": p_["de"], "para": p_["para"], "en": p_["en"], "pt": PEN_PT[p_["en"]]})
+exige(len(PARES13) == 30, "pares de polidez do JG13: %d" % len(PARES13))
+CT_PT = {"lose": "perder (por completo)", "die": "morrer (por completo)", "must not eat": "não pode comer", "must not drink": "não pode beber", "is sleeping": "está dormindo",
+         "will do it so": "vou deixar feito", "get out!": "fora daqui!", "buy something (for someone)": "comprar algo (para alguém)", "what are you doing?": "o que você está fazendo?",
+         "do it!": "faça!", "don't do it!": "não faça!", "what should I do?": "o que eu devo fazer?"}
+CONTR = []
+for c in INF["contr"]:
+    exige(c["ex"]["en"] in CT_PT, "exemplo de contração sem tradução: " + c["ex"]["en"])
+    CONTR.append(dict(c, pt=CT_PT[c["ex"]["en"]]))
+INFO = {"frases": FRI, "niveis": NIVS, "pares": PARES13, "contr": CONTR, "medida": {"frases": len(FRI), "pares": len(PARES13), "contr": len(CONTR)}}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1058,7 +1115,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

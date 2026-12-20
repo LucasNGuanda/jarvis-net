@@ -84,6 +84,16 @@
    "nome": "Wikipedia (en), Japanese adjectives",
    "url": "https://en.wikipedia.org/wiki/Japanese_adjectives",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese conjugation (imperfective form)",
+   "url": "https://en.wikipedia.org/wiki/Japanese_conjugation_(imperfective_form)",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Honorific speech in Japanese",
+   "url": "https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2731,6 +2741,36 @@
    "en": "‑Te/‑de wa, can colloquially contract to ‑cha(a)",
    "pagina": "Japanese conjugation (ren'yōkei base)",
    "trecho": "''‑Te/‑de wa'', can colloquially contract to ''‑cha(a)"
+  },
+  "im_def": {
+   "en": "The imperfect(ive), present or non‑past form is broadly equivalent to the present and future tenses of English. In Japanese, the imperfective form is used as the headword or lemma, hence the name dictionary form.",
+   "pagina": "Japanese conjugation (imperfective form)",
+   "trecho": "The '''[[imperfective aspect|imperfect(ive)]]''', '''present''' or '''non‑past form''' is broadly equivalent to the present and future tenses of English. In Japanese, the imperfective form is used as the [[headword]] or [[Lemma (morphology)|lemma]], hence the name '''dictionary form'''."
+  },
+  "im_conc": {
+   "en": "The imperfect, when used as a predicate (the \"conclusive\"), generally conveys a present time, an existent habit, a future time and the historical present",
+   "pagina": "Japanese conjugation (imperfective form)",
+   "trecho": "The imperfect, when used as a predicate (the \"conclusive\"), generally conveys a present time, an existent habit, a future time and the [[historical present]]"
+  },
+  "im_iu": {
+   "en": "Among verbs ending in the vowel u, the verb 言う・云う exceptionally only takes the fused form yū, never the unfused *iu, not even in careful speech.",
+   "pagina": "Japanese conjugation (imperfective form)",
+   "trecho": "Among verbs ending in the vowel ''u'', the verb 言う・云う exceptionally only takes the fused form ''yū'', never the unfused *''iu'', not even in careful speech."
+  },
+  "ho_niveis": {
+   "en": "There are three levels of politeness, plain or direct (普通体 futsūtai or 常体 jōtai), polite or distal (敬体 keitai or 丁寧 teinei), and formal (generally, 敬語 keigo or 最敬体 saikeitai).",
+   "pagina": "Honorific speech in Japanese",
+   "trecho": "There are three levels of politeness, ''plain'' or ''direct'' (普通体 ''futsūtai'' or 常体 ''jōtai''), ''polite'' or ''distal'' (敬体 ''keitai'' or 丁寧 ''teinei''), and ''formal'' (generally, 敬語 ''keigo'' or 最敬体 ''saikeitai'')."
+  },
+  "ho_uso": {
+   "en": "The informal style is used among friends, the distal or polite style by inferiors when addressing superiors and among strangers or casual acquaintances, and the formal style generally in writing or prepared speeches.",
+   "pagina": "Honorific speech in Japanese",
+   "trecho": "The informal style is used among friends, the distal or polite style by inferiors when addressing superiors and among strangers or casual acquaintances, and the formal style generally in writing or prepared speeches."
+  },
+  "gr_contr": {
+   "en": "In speech, common combinations of conjugation and auxiliary verbs are contracted in a fairly regular manner.",
+   "pagina": "Japanese grammar",
+   "trecho": "In speech, common combinations of conjugation and auxiliary verbs are contracted in a fairly regular manner."
   }
  },
  "notas_brutas": {
@@ -27647,6 +27687,1125 @@
     ],
     "func": "it's desirable to do something",
     "trecho": "{{#invoke:nihongo|nihongo||ウィルクス家の娘たちにも、そう書いて送るようにいう'''てほしい'''。|Wirukusu-ke no musumetachi ni mo, sō kaite okuru yō ni yū'''te hoshii'''.}}"
+   }
+  ]
+ },
+ "informal": {
+  "ex": [
+   {
+    "en": "Everybody dies.",
+    "jp": "人は誰でも必ず死ぬ",
+    "ro": "Hito wa dare de mo kanarazu shinu",
+    "bjp": [
+     "死ぬ"
+    ],
+    "bro": [
+     "shinu"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||人は誰でも必ず'''死ぬ'''|Hito wa dare de mo kanarazu '''shinu'''}}"
+   },
+   {
+    "en": "a person who loves nature",
+    "jp": "自然を愛する人",
+    "ro": "shizen o aisuru hito",
+    "bjp": [
+     "愛する"
+    ],
+    "bro": [
+     "aisuru"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||自然を'''愛する'''人|shizen o '''aisuru''' hito}}"
+   },
+   {
+    "en": "I would sacrifice my life without hesitation for someone I loved.",
+    "jp": "愛する人のためなら命を捨てても惜しくはない",
+    "ro": "Aisuru hito no tame nara inochi o sutete mo oshiku wa nai",
+    "bjp": [
+     "愛する"
+    ],
+    "bro": [
+     "Aisuru"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||'''愛する'''人のためなら命を捨てても惜しくはない|'''Aisuru''' hito no tame nara inochi o sutete mo oshiku wa nai}}"
+   },
+   {
+    "en": "All the trains bound for Tokyo are terribly overcrowded.",
+    "jp": "東京へ行く列車はどれもひどい混みようです",
+    "ro": "Tōkyō e iku ressha wa dore mo hidoi komi yō desu",
+    "bjp": [
+     "行く"
+    ],
+    "bro": [
+     "iku"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||東京へ'''行く'''列車はどれもひどい混みようです|Tōkyō e '''iku''' ressha wa dore mo hidoi komi yō desu}}"
+   },
+   {
+    "en": "Our cat's tail is black at the tip.",
+    "jp": "うちの猫は尾の先が黒い",
+    "ro": "Uchi no neko wa o no saki ga kuroi",
+    "bjp": [
+     "黒い"
+    ],
+    "bro": [
+     "kuroi"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||うちの猫は尾の先が'''黒い'''|Uchi no neko wa o no saki ga '''kuroi'''}}"
+   },
+   {
+    "en": "Before my eyes a black cat dashed across my path.",
+    "jp": "目の前を黒い猫が突然よぎった",
+    "ro": "Me no mae o kuroi neko ga totsuzen yogitta",
+    "bjp": [
+     "黒い"
+    ],
+    "bro": [
+     "kuroi"
+    ],
+    "func": "eternal fact",
+    "trecho": "{{#invoke:Nihongo|nihongo||目の前を'''黒い'''猫が突然よぎった|Me no mae o '''kuroi''' neko ga totsuzen yogitta}}"
+   },
+   {
+    "en": "I have bitter memories of that summer.",
+    "jp": "私にはあの夏の苦い思い出がある",
+    "ro": "Watashi ni wa ano natsu no nigai omoide ga aru",
+    "bjp": [
+     "ある"
+    ],
+    "bro": [
+     "aru"
+    ],
+    "func": "present state",
+    "trecho": "{{#invoke:Nihongo|nihongo||私にはあの夏の苦い思い出が'''ある'''|Watashi ni wa ano natsu no nigai omoide ga '''aru'''}}"
+   },
+   {
+    "en": "This can be illustrated from my own personal experience.",
+    "jp": "このことは私自身の体験からも例証できる",
+    "ro": "Kono koto wa watashi jishin no taiken kara mo reishō dekiru",
+    "bjp": [
+     "できる"
+    ],
+    "bro": [
+     "dekiru"
+    ],
+    "func": "present state",
+    "trecho": "{{#invoke:Nihongo|nihongo||このことは私自身の体験からも例証'''できる'''|Kono koto wa watashi jishin no taiken kara mo reishō '''dekiru'''}}"
+   },
+   {
+    "en": "I'm so annoyed that I feel like crying.",
+    "jp": "悔しくて涙が出る。",
+    "ro": "Kuyashikute namida ga deru.",
+    "bjp": [
+     "出る"
+    ],
+    "bro": [
+     "deru"
+    ],
+    "func": "present state",
+    "trecho": "{{#invoke:Nihongo|nihongo||悔しくて涙が'''出る'''。|Kuyashikute namida ga '''deru'''.}}"
+   },
+   {
+    "en": "I saw a red light ahead.",
+    "jp": "前に赤い灯火が見えた",
+    "ro": "Mae ni akai tōka ga mieta",
+    "bjp": [
+     "赤い"
+    ],
+    "bro": [
+     "akai"
+    ],
+    "func": "present state",
+    "trecho": "{{#invoke:Nihongo|nihongo||前に'''赤い'''灯火が見えた|Mae ni '''akai''' tōka ga mieta}}"
+   },
+   {
+    "en": "It's that time of year when saury is at its tastiest.",
+    "jp": "サンマがおいしい季節になりました",
+    "ro": "Sanma ga oishii kisetsu ni narimashita",
+    "bjp": [
+     "おいしい"
+    ],
+    "bro": [
+     "oishii"
+    ],
+    "func": "present state",
+    "trecho": "{{#invoke:Nihongo|nihongo||サンマが'''おいしい'''季節になりました|Sanma ga '''oishii''' kisetsu ni narimashita}}"
+   },
+   {
+    "en": "I go abroad at my own expense.",
+    "jp": "海外旅行は自分の金で行く",
+    "ro": "Kaigai ryokō wa jibun no kane de iku",
+    "bjp": [
+     "行く"
+    ],
+    "bro": [
+     "iku"
+    ],
+    "func": "existent habit",
+    "trecho": "{{#invoke:Nihongo|nihongo||海外旅行は自分の金で'''行く'''|Kaigai ryokō wa jibun no kane de '''iku'''}}"
+   },
+   {
+    "en": "I usually go swimming in the ocean every summer.",
+    "jp": "夏は大抵海水浴に行く",
+    "ro": "Natsu wa taitei kaisuiyoku ni iku",
+    "bjp": [
+     "行く"
+    ],
+    "bro": [
+     "iku"
+    ],
+    "func": "existent habit",
+    "trecho": "{{#invoke:Nihongo|nihongo||夏は大抵海水浴に'''行く'''|Natsu wa taitei kaisuiyoku ni '''iku'''}}"
+   },
+   {
+    "en": "I'll go to Osaka on the first flight tomorrow morning.",
+    "jp": "明日朝一番で大阪に行く",
+    "ro": "Ashita asa ichiban de Ōsaka ni iku",
+    "bjp": [
+     "行く"
+    ],
+    "bro": [
+     "iku"
+    ],
+    "func": "future action",
+    "trecho": "{{#invoke:Nihongo|nihongo||明日朝一番で大阪に'''行く'''|Ashita asa ichiban de Ōsaka ni '''iku'''}}"
+   },
+   {
+    "en": "Hi there, where are you going?",
+    "jp": "これ、どこへ行く",
+    "ro": "Kore, doko e iku",
+    "bjp": [
+     "行く"
+    ],
+    "bro": [
+     "iku"
+    ],
+    "func": "future action",
+    "trecho": "{{#invoke:Nihongo|nihongo||これ、どこへ'''行く'''|Kore, doko e '''iku'''}}"
+   },
+   {
+    "en": "They will liquidate the company by the end of next February.",
+    "jp": "来年二月末までに会社を清算する。",
+    "ro": "Rainen nigatsumatsu made ni kaisha o seisan suru.",
+    "bjp": [
+     "清算する"
+    ],
+    "bro": [
+     "seisan suru"
+    ],
+    "func": "future action",
+    "trecho": "{{#invoke:Nihongo|nihongo||来年二月末までに会社を'''清算する'''。|Rainen nigatsumatsu made ni kaisha o '''seisan suru'''.}}"
+   }
+  ],
+  "niveis": [
+   {
+    "jp": "これは本だ",
+    "ro": "kore wa hon da."
+   },
+   {
+    "jp": "これは本である",
+    "ro": "kore wa hon dearu."
+   },
+   {
+    "jp": "これは本です",
+    "ro": "kore wa hon desu."
+   },
+   {
+    "jp": "これは本であります",
+    "ro": "kore wa hon de arimasu."
+   },
+   {
+    "jp": "これは本でございます",
+    "ro": "kore wa hon de gozaimasu."
+   }
+  ],
+  "pol": [
+   {
+    "cat": "Desu substitutes de aru and da for more politeness",
+    "de": "de aru / da",
+    "para": "desu",
+    "en": "are"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "akai",
+    "para": "akai desu",
+    "en": "are red"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "akaku nai",
+    "para": "akaku nai desu",
+    "en": "aren't red"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "akakatta",
+    "para": "akakatta desu",
+    "en": "were red"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "akaku nakatta",
+    "para": "akaku nakatta desu",
+    "en": "weren't red"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "kaku",
+    "para": "kaku desu",
+    "en": "write"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "kakanai",
+    "para": "kakanai desu",
+    "en": "don't write"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "kaita",
+    "para": "kaita desu",
+    "en": "wrote"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "kakanakatta",
+    "para": "kakanakatta desu",
+    "en": "didn't write"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "nai",
+    "para": "nai desu",
+    "en": "don't exist"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "nakatta",
+    "para": "nakatta desu",
+    "en": "didn't exist"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "de nai",
+    "para": "de nai desu",
+    "en": "aren't"
+   },
+   {
+    "cat": "Desu makes verbs and adjectives more polite",
+    "de": "de nakatta",
+    "para": "de nakatta desu",
+    "en": "weren't"
+   },
+   {
+    "cat": "Deshita substitutes de atta and datta for more politeness",
+    "de": "de atta / datta",
+    "para": "deshita",
+    "en": "were"
+   },
+   {
+    "cat": "Deshita makes past adjectives more polite",
+    "de": "akakatta",
+    "para": "akai deshita",
+    "en": "were red"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "kaku",
+    "para": "kakimasu",
+    "en": "write"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "aru",
+    "para": "arimasu",
+    "en": "exist"
+   },
+   {
+    "cat": "-Masu makes nonpast affirmative verbs more polite",
+    "de": "de aru / da",
+    "para": "de arimasu",
+    "en": "are"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "kakanai",
+    "para": "kakimasen",
+    "en": "don't write"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "nai",
+    "para": "arimasen",
+    "en": "don't exist"
+   },
+   {
+    "cat": "-Masen makes nonpast negative verbs more polite",
+    "de": "de nai",
+    "para": "de arimasen",
+    "en": "aren't"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "akaku nakatta",
+    "para": "akaku arimasen deshita",
+    "en": "weren't red"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "kakanakatta",
+    "para": "kakimasen deshita",
+    "en": "didn't write"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "nakatta",
+    "para": "arimasen deshita",
+    "en": "didn't exist"
+   },
+   {
+    "cat": "-Masen deshita makes past negative verbs more polite",
+    "de": "de nakatta",
+    "para": "de arimasen deshita",
+    "en": "weren't"
+   },
+   {
+    "cat": "Adjectives cannot directly combine with -masen, but with arimasen:",
+    "de": "akaku nai",
+    "para": "akaku arimasen",
+    "en": "aren't red"
+   },
+   {
+    "cat": "Adjectives cannot directly combine with -masen, but with arimasen:",
+    "de": "akaku nakatta",
+    "para": "akaku arimasen deshita",
+    "en": "weren't red"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "kaita",
+    "para": "kakimashita",
+    "en": "wrote"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "atta",
+    "para": "arimashita",
+    "en": "existed"
+   },
+   {
+    "cat": "-Mashita makes past affirmative verbs more polite",
+    "de": "de atta / datta",
+    "para": "de arimashita",
+    "en": "were"
+   },
+   {
+    "cat": "Desu can further attach to -masu, -masen, -mashita for even more politeness, but such attachments have been characterized as, \"excessively polite\", \"unrefined\" or \"ingratiating\"",
+    "de": "kakimasu",
+    "para": "kakimasu desu",
+    "en": "write"
+   },
+   {
+    "cat": "Desu can further attach to -masu, -masen, -mashita for even more politeness, but such attachments have been characterized as, \"excessively polite\", \"unrefined\" or \"ingratiating\"",
+    "de": "kakimasen",
+    "para": "kakimasen desu",
+    "en": "don't write"
+   },
+   {
+    "cat": "Desu can further attach to -masu, -masen, -mashita for even more politeness, but such attachments have been characterized as, \"excessively polite\", \"unrefined\" or \"ingratiating\"",
+    "de": "kakimashita",
+    "para": "kakimashita desu",
+    "en": "wrote"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akai de arō / akai darō / akakarō",
+    "para": "akai deshō",
+    "en": "are probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akakatta de arō / akakatta darō / akakattarō",
+    "para": "akakatta deshō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akaku nai de arō / akaku nai darō / akaku nakarō",
+    "para": "akaku nai/arimasen deshō",
+    "en": "aren't probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "akaku nakatta de arō / akaku nakatta darō / akaku nakattarō",
+    "para": "akaku nakatta deshō",
+    "en": "weren't probably red"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kaku de arō / kaku darō / kakō",
+    "para": "kakimasu/kaku deshō",
+    "en": "probably write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kaita de arō / kaita darō / kaitarō",
+    "para": "kakimashita/kaita deshō",
+    "en": "probably wrote"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kakanai de arō / kakanai darō / kakanakarō",
+    "para": "kakimasen/kakanai deshō",
+    "en": "probably don't write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "kakanakatta de arō / kakanakatta darō / kakanakattarō",
+    "para": "kakanakatta deshō",
+    "en": "probably didn't write"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "aru de arō / aru darō / arō",
+    "para": "arimasu/aru deshō",
+    "en": "probably exist"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "atta de arō / atta darō / attarō",
+    "para": "arimashita/atta deshō",
+    "en": "probably existed"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "nai de arō / nai darō / nakarō",
+    "para": "arimasen/nai deshō",
+    "en": "probably don't exist"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "nakatta de arō / nakatta darō / nakattarō",
+    "para": "nakatta deshō",
+    "en": "probably didn't existed"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de aru de arō / de aru darō / de arō / darō",
+    "para": "deshō / de arimasu deshō",
+    "en": "probably are"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de atta de arō / de atta darō / de attarō / datta darō / dattarō",
+    "para": "de arimashita/atta deshō",
+    "en": "probably were"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de nai de arō / de nai darō / de nakarō",
+    "para": "de arimasen/nai deshō",
+    "en": "probably aren't"
+   },
+   {
+    "cat": "Deshō makes nonpast affirmative tentative verbs, and past and nonpast tentative adjectives, more polite",
+    "de": "de nakatta de arō / de nakatta darō / de nakattarō",
+    "para": "de nakatta deshō",
+    "en": "probably weren't"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "akaku nakatta darō / akaku nakattarō",
+    "para": "akaku arimasen deshita deshō",
+    "en": "probably weren't red"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "kakanakatta darō / kakanakattarō",
+    "para": "kakimasen deshita deshō",
+    "en": "probably didn't write"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "nakatta darō / nakattarō",
+    "para": "arimasen deshita deshō",
+    "en": "probably didn't exist"
+   },
+   {
+    "cat": "-Masen deshita deshō makes past negative tentative verbs more polite",
+    "de": "de nakatta darō / de nakattarō",
+    "para": "de arimasen deshita deshō",
+    "en": "probably weren't"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "kakō",
+    "para": "kakimashō",
+    "en": "probably write; want to write; let's write"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "kumorō",
+    "para": "kumorimashō",
+    "en": "it's probably cloudy"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "arō",
+    "para": "arimashō",
+    "en": "probably exist"
+   },
+   {
+    "cat": "-Mashō makes nonpast affirmative tentative/hortative verbs more polite",
+    "de": "de arō / darō",
+    "para": "de arimashō",
+    "en": "probably are"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akai desu",
+    "para": "akō gozaimasu",
+    "en": "are red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akai deshō",
+    "para": "akō gozaimashō",
+    "en": "are probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasu / kaku desu",
+    "para": "kaku (no) de gozaimasu / kakimasu de gozaimasu",
+    "en": "write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasu/kaku deshō / kakimashō",
+    "para": "kaku (no) de gozaimashō / kakimasu de gozaimashō",
+    "en": "probably write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasu / aru desu",
+    "para": "gozaimasu",
+    "en": "exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasu/aru deshō / arimashō",
+    "para": "gozaimashō",
+    "en": "probably exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "desu / de arimasu",
+    "para": "de gozaimasu",
+    "en": "are"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "deshō / de arimasu/aru deshō / de arimashō",
+    "para": "de gozaimashō",
+    "en": "probably are"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nai desu / akaku arimasen",
+    "para": "akaku/akō gozaimasen",
+    "en": "aren't red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nai/arimasen deshō",
+    "para": "akaku/akō gozaimasen deshō",
+    "en": "aren't probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen / kakanai desu",
+    "para": "kaku (no) de gozaimasen / kakimasu de gozaimasen",
+    "en": "don't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen/kakanai deshō",
+    "para": "kaku (no) de gozaimasen deshō / kakimasu de gozaimasen deshō",
+    "en": "probably don't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasen / nai desu",
+    "para": "gozaimasen",
+    "en": "don't exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasen/nai deshō",
+    "para": "gozaimasen deshō",
+    "en": "probably don't exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "de arimasen / de nai desu",
+    "para": "de gozaimasen",
+    "en": "aren't"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "de arimasen/nai deshō",
+    "para": "de gozaimasen deshō",
+    "en": "probably are"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen / kakanai desu",
+    "para": "kakanai (no) de gozaimasu / kakimasen de gozaimasu",
+    "en": "don't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen/kakanai deshō",
+    "para": "kakanai (no) de gozaimashō / kakimasen de gozaimashō",
+    "en": "probably don't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akakatta desu / akai deshita",
+    "para": "akō gozaimashita",
+    "en": "were red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akakatta deshō",
+    "para": "akō gozaimashita deshō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimashita / kaita desu",
+    "para": "kaku (no) de gozaimashita",
+    "en": "wrote"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimashita/kaita deshō",
+    "para": "kaku (no) de gozaimashita deshō",
+    "en": "probably wrote"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimashita / atta desu",
+    "para": "gozaimashita",
+    "en": "existed"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimashita/atta deshō",
+    "para": "gozaimashita deshō",
+    "en": "probably existed"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "deshita deshō / de arimashita/atta deshō",
+    "para": "de gozaimashita deshō",
+    "en": "probably were"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akakatta desu / akai deshita",
+    "para": "akakatta de gozaimasu",
+    "en": "were red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akakatta deshō",
+    "para": "akakatta de gozaimashō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimashita / kaita desu",
+    "para": "kaita (no) de gozaimasu",
+    "en": "wrote"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimashita/kaita deshō",
+    "para": "kaita (no) de gozaimashō",
+    "en": "probably wrote"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nakatta desu / akaku arimasen deshita",
+    "para": "akaku/akō gozaimasen deshita",
+    "en": "weren't red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nakatta/arimasen deshō",
+    "para": "akaku/akō gozaimasen deshita deshō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen deshita / kakanakatta desu",
+    "para": "kaku (no) de gozaimasen deshita",
+    "en": "didn't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen deshita deshō / kakanakatta deshō",
+    "para": "kaku (no) de gozaimasen deshita deshō",
+    "en": "probably didn't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasen deshita / nakatta desu",
+    "para": "gozaimasen deshita",
+    "en": "didn't exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "arimasen deshita deshō / nakatta deshō",
+    "para": "gozaimasen deshita deshō",
+    "en": "probably didn't exist"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "de arimasen deshita deshō / de nakatta deshō",
+    "para": "de gozaimasen deshita deshō",
+    "en": "probably weren't"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nakatta desu / akaku arimasen deshita",
+    "para": "akaku nakatta de gozaimasu",
+    "en": "weren't red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "akaku nakatta/arimasen deshō",
+    "para": "akaku nakatta de gozaimashō",
+    "en": "were probably red"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen deshita / kakanakatta desu",
+    "para": "kakanakatta (no) de gozaimasu",
+    "en": "didn't write"
+   },
+   {
+    "cat": "Gozaimasu substitutes or appends to -masu, arimasu and desu for even more politeness",
+    "de": "kakimasen deshita deshō / kakanakatta deshō",
+    "para": "kakanakatta (no) de gozaimashō",
+    "en": "probably didn't write"
+   }
+  ],
+  "contr": [
+   {
+    "de": {
+     "k": "〜てしまう",
+     "r": "-te shimau"
+    },
+    "para": {
+     "k": "〜ちゃう/-ちまう",
+     "r": "-chau/-chimau"
+    },
+    "grupo": "group 1",
+    "ex": {
+     "de": "負けて しまう",
+     "para": "負けちゃう / 負けちまう",
+     "deR": "makete shimau",
+     "paraR": "makechau / makechimau",
+     "en": "lose"
+    },
+    "bde": [
+     "て",
+     "しまう"
+    ],
+    "bpara": [
+     "ちゃう",
+     "ちまう"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜でしまう",
+     "r": "-de shimau"
+    },
+    "para": {
+     "k": "〜じゃう/〜じまう",
+     "r": "-jau/-jimau"
+    },
+    "grupo": "group 1",
+    "ex": {
+     "de": "死んで しまう",
+     "para": "死んじゃう / 死んじまう",
+     "deR": "shinde shimau",
+     "paraR": "shinjau / shinjimau",
+     "en": "die"
+    },
+    "bde": [
+     "で",
+     "しまう"
+    ],
+    "bpara": [
+     "じゃう",
+     "じまう"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜ては",
+     "r": "-te wa"
+    },
+    "para": {
+     "k": "〜ちゃ",
+     "r": "-cha"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "食べて は いけない",
+     "para": "食べちゃ いけない",
+     "deR": "tabete wa ikenai",
+     "paraR": "tabecha ikenai",
+     "en": "must not eat"
+    },
+    "bde": [
+     "て",
+     "は"
+    ],
+    "bpara": [
+     "ちゃ"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜では",
+     "r": "-de wa"
+    },
+    "para": {
+     "k": "〜じゃ",
+     "r": "-ja"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "飲んで は いけない",
+     "para": "飲んじゃ いけない",
+     "deR": "nonde wa ikenai",
+     "paraR": "nonja ikenai",
+     "en": "must not drink"
+    },
+    "bde": [
+     "で",
+     "は"
+    ],
+    "bpara": [
+     "じゃ"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜ている",
+     "r": "-te iru"
+    },
+    "para": {
+     "k": "〜てる",
+     "r": "-teru"
+    },
+    "grupo": "group 2b",
+    "ex": {
+     "de": "寝て いる",
+     "para": "寝てる",
+     "deR": "nete iru",
+     "paraR": "neteru",
+     "en": "is sleeping"
+    },
+    "bde": [
+     "て",
+     "いる"
+    ],
+    "bpara": [
+     "てる"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜ておく",
+     "r": "-te oku"
+    },
+    "para": {
+     "k": "〜とく",
+     "r": "-toku"
+    },
+    "grupo": "group 1",
+    "ex": {
+     "de": "して おく",
+     "para": "しとく",
+     "deR": "shite oku",
+     "paraR": "shitoku",
+     "en": "will do it so"
+    },
+    "bde": [
+     "て",
+     "おく"
+    ],
+    "bpara": [
+     "とく"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜て行く",
+     "r": "-te iku"
+    },
+    "para": {
+     "k": "〜てく",
+     "r": "-teku"
+    },
+    "grupo": "group 1",
+    "ex": {
+     "de": "出て 行け",
+     "para": "出てけ",
+     "deR": "dete ike",
+     "paraR": "deteke",
+     "en": "get out!"
+    },
+    "bde": [
+     "て",
+     "行け"
+    ],
+    "bpara": [
+     "てけ"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜てあげる",
+     "r": "-te ageru"
+    },
+    "para": {
+     "k": "〜たげる",
+     "r": "-tageru"
+    },
+    "grupo": "group 2a",
+    "ex": {
+     "de": "買って あげる",
+     "para": "買ったげる",
+     "deR": "katte ageru",
+     "paraR": "kattageru",
+     "en": "buy something (for someone)"
+    },
+    "bde": [
+     "て",
+     "あげる"
+    ],
+    "bpara": [
+     "たげる"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜るの",
+     "r": "-ru no"
+    },
+    "para": {
+     "k": "〜んの",
+     "r": "-nno"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "何 して いる の",
+     "para": "何 してんの",
+     "deR": "nani shite iru no",
+     "paraR": "nani shitenno",
+     "en": "what are you doing?"
+    },
+    "bde": [
+     "る",
+     "の"
+    ],
+    "bpara": [
+     "んの"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜りなさい",
+     "r": "-rinasai"
+    },
+    "para": {
+     "k": "〜んなさい",
+     "r": "-nnasai"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "やりなさい",
+     "para": "やんなさい",
+     "deR": "yarinasai",
+     "paraR": "yannasai",
+     "en": "do it!"
+    },
+    "bde": [
+     "りなさい"
+    ],
+    "bpara": [
+     "んなさい"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜るな",
+     "r": "-runa"
+    },
+    "para": {
+     "k": "〜んな",
+     "r": "-nna"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "やるな",
+     "para": "やんな",
+     "deR": "yaruna",
+     "paraR": "yanna",
+     "en": "don't do it!"
+    },
+    "bde": [
+     "るな"
+    ],
+    "bpara": [
+     "んな"
+    ]
+   },
+   {
+    "de": {
+     "k": "〜れは or 〜れば",
+     "r": "-re wa or -reba"
+    },
+    "para": {
+     "k": "〜りゃ",
+     "r": "-rya"
+    },
+    "grupo": null,
+    "ex": {
+     "de": "どう すれば いい の だろう",
+     "para": "どう すりゃ(あ） いいん だろう",
+     "deR": "dou sureba ii no darou",
+     "paraR": "dou surya iin darou",
+     "en": "what should I do?"
+    },
+    "bde": [
+     "れば"
+    ],
+    "bpara": [
+     "りゃ"
+    ]
    }
   ]
  }

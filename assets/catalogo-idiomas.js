@@ -91,7 +91,7 @@ window.CATALOGO.push(
     ["JG10","Passado e negativo",[],true],
     ["JG11","Adjetivos em i e em na",[],true],
     ["JG12","A forma te",[],true],
-    ["JG13","Forma de dicionário e fala informal",[]],
+    ["JG13","Forma de dicionário e fala informal",[],true],
     ["JG14","Numerais e contadores",[]],
     ["JG15","Horas, datas e tempo",[]],
     ["JG16","Existir e estar: aru e iru",[]],

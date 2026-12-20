@@ -71,6 +71,7 @@
     const responde = (i) => { if (feito) return; feito = true; total++; const ok = ops[i] === cur.certa; if (ok) certas++; desenha(`${ok ? "<b>Certo.</b>" : "<b>Ainda não.</b>"} ${cur.porque}`); };
     el.addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; if (t.dataset.o !== undefined) responde(+t.dataset.o); else if (t.dataset.a === "prox") nova(); });
     SIM[nome]._ult = { est: () => ({ id: cur.id, certa: cur.certa.v, ops: ops.map((o) => o.v), feito, certas, total, n: P.length }), nova, responde, semente: (n) => { rnd = gera(n); certas = 0; total = 0; k = -1; nova(); } }; nova(); };
+  Z.quiz = quiz;
 
   /* nome: "Qual é a forma -te?" · matéria: Japonês · tema: JG12 */
   SIM.jaTeQuiz = (el, F) => { const P = Z.teSorteaveis();
