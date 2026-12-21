@@ -315,6 +315,12 @@ NOTAS_PT.update({
     "pt_ichi": "Um verbo potencial é um verbo ichidan e pode ser conjugado quase do mesmo jeito que um verbo ichidan, embora possa resistir ao imperativo por uma dificuldade de sentido.",
     "ob_def": "A forma condicional em -eba pode vir seguida de certas conclusões fixas que querem dizer “é bom” ou “não é bom”, para expressar necessidade ou obrigação (“deveria”, “é preciso”, “tem de”, “deve”).",
     "gf_wa": "Com wa (“quanto a”, “falando de”), a forma -te pode formar uma espécie de oração condicional, com sentidos que se sobrepõem aos de construções como a forma de dicionário + to, a condicional em -eba e a condicional em -tara(ba):"})
+NOTAS_PT.update({
+    "pq_do": "As palavras interrogativas, usadas nas perguntas, começam com do-.",
+    "pq_outros": "Outros pronomes interrogativos são 何 なに (nani, “o quê?”) e 誰 だれ (dare, “quem?”).",
+    "pq_ka": "A partícula de fim de frase ka (か) transforma uma frase declarativa em pergunta.",
+    "pq_entoa": "Em japonês, as perguntas se formam acrescentando a partícula ka (ou, na fala do dia a dia, só mudando a entonação da frase).",
+    "pq_dem": "Com do-, os demonstrativos viram a forma interrogativa correspondente."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1389,6 +1395,137 @@ for f in DV["obFormas"]:
 DEVER = {"pot": POT17, "potEx": POTEX17, "dekiru": DEKIRU17, "tai": TAI17, "taiDemo": DV["taiDemo"], "taiSent": TAISENT17, "taiUso": TAIUSO17, "tagaru": TAGARU17,
          "obr": OBR17, "obFormas": OBF17, "proib": PROIB17, "medida": {"pot": len(POT17), "tai": len(DV["taiDemo"]), "obr": len(OBR17), "proib": len(PROIB17)}}
 
+
+# ---------------------------------------------------------------- perguntas e palavras interrogativas (JG18)
+# À mão: a palavra-chave e a categoria de cada interrogativa (PG18: categoria do site, dita na tela), a tradução de cada sentido
+# (DF18_PT, chave = palavra + começo do sentido em inglês: o gerador recusa sentido sem tradução e tradução sem sentido) e de cada
+# exemplo (EX18_PT, chave = o japonês sem o negrito). Conferido: o kana de cada linha da tabela de "Pronouns in Japanese" é o
+# mesmo da tabela de demonstrativos do JG08; o pedaço em negrito de cada exemplo é a própria palavra (ou uma forma dela com か/も).
+PQ = D["perguntas"]
+PG18 = {"何": ["なに", "coisa", "o quê"], "誰": ["だれ", "pessoa", "quem"], "どこ": ["どこ", "lugar", "onde"], "いつ": ["いつ", "tempo", "quando"],
+    "どう": ["どう", "modo", "como"], "なぜ": ["なぜ", "motivo", "por quê (formal)"], "どうして": ["どうして", "motivo", "por quê; como"],
+    "いくら": ["いくら", "quantidade", "quanto"], "どれ": ["どれ", "escolha", "qual (de três ou mais)"], "どの": ["どの", "escolha", "qual … (antes do nome)"],
+    "どんな": ["どんな", "tipo", "que tipo de"], "どちら": ["どちら", "escolha", "qual (de dois)"], "幾つ": ["いくつ", "quantidade", "quantos; quantos anos"]}
+POS18_PT = {"Pronoun": "pronome", "Adverb": "advérbio", "Adnominal": "antes do nome", "Adjective": "adjetivo", "Prefix": "prefixo", "Interjection": "interjeição", "nota": "notas de uso", "Noun": "substantivo", "Phrase": "expressão"}
+DF18_PT = {
+    "何|what?, huh?": "o quê?, hein?", "何|what": "o quê", "何|that thing (used": "aquela coisa (no lugar de uma palavra de que não se lembra)",
+    "何|(in the negative)": "(com negativa) nenhum, nada, de jeito nenhum", "何|what for?": "para quê?, por quê?",
+    "何|what number": "que número, quantos (com um contador)", "何|(used with も)": "(com も) muitos (com um contador)",
+    "誰|interrogative personal": "quem (pronome interrogativo de pessoa)", "誰|(informal, clipping": "(informal, encurtamento de 誰か) alguém",
+    "どこ|indefinite interrogative": "pronome interrogativo indefinido:", "どこ|points to unknown": "aponta lugar desconhecido: onde…, qual [lugar]…",
+    "どこ|points to objects": "aponta algo de um grupo incerto: qual [time, grupo]…", "どこ|(added before a particle)": "(antes de partícula) em algum lugar, em qualquer lugar",
+    "どこ|Describes extent": "descreve extensão, grau ou natureza",
+    "いつ|marks an indefinite": "tempo desconhecido: quando, a que horas", "いつ|always": "sempre",
+    "どう|in what manner": "de que maneira, como", "どう|what about": "que tal… (para sugerir)", "どう|Casual greeting": "cumprimento informal: e aí?, tudo bem?",
+    "どう|Casual question": "pergunta informal: funciona?, está bom?", "どう|Call out to horses": "grito para parar cavalos ou vacas: ôa!",
+    "なぜ|(formal, literary": "(formal, literário, poético) por quê…?, como…?",
+    "どうして|why, for what": "por quê, por que motivo, para quê", "どうして|how, in what way": "como, de que jeito",
+    "いくら|how much, how many": "quanto, quantos", "いくら|no matter how much": "por mais que, por muito que",
+    "どれ|indeterminate demonstrative": "pronome demonstrativo indefinido:", "どれ|which...": "qual…", "どれ|which way": "por onde…; onde…",
+    "どれ|indeterminate personal": "pronome indefinido de pessoa:", "どれ|(by) who": "(por) quem…", "どれ|a filled pause": "pausa na fala:",
+    "どれ|well, ...": "bem, …", "どれ|let me see": "deixa eu ver, …",
+    "どの|which .. ?": "qual …? (escolha entre as opções disponíveis)", "どんな|how?; like what?": "como?; de que tipo?", "どんな|which one?": "qual?",
+    "幾つ|how many": "quantos", "幾つ|how old": "quantos anos (com criança pequena)"}
+EX18_PT = {"何 不自由 なく": "sem nenhum incômodo", "何 泣いてんの？": "Está chorando por quê?", "この広告を何回も見た": "Vi este anúncio muitas vezes.",
+    "誰が誰を作ったのか": "Quem fez quem?", "新宿駅はどこですか。": "Onde fica a estação de Shinjuku?", "アメリカの首都はどこですか。": "Qual é a capital dos Estados Unidos?",
+    "どこが痛いですか。": "Onde está doendo?", "今夜はどことどこが戦いますか。": "Quais times jogam hoje à noite?", "いつ 日本 へ 来ました か。": "Quando você veio ao Japão?",
+    "どう やった の？": "Como você fez isso?", "どう やって も できない": "Não consigo de jeito nenhum.", "この後はどうする？": "O que a gente faz depois disso?",
+    "どう しよう！": "E agora, o que eu faço?", "どう しよう も ない": "Não tem jeito.", "どうだ！": "E aí, que tal? (com ar de vitória)", "どう だろう。": "Será?",
+    "計画がどうなっているのか知らない。": "Não sei como está o projeto.", "お茶、どう？": "Que tal um chá?", "あなた は どう です か？": "E você?",
+    "どう？まあまあ。": "E aí? Mais ou menos.", "どう？いいんじゃない。": "Está bom? Parece que sim.",
+    "これはいくらですか。": "Quanto custa isto?", "いくらでも取ってください。": "Pegue quantos quiser.", "いくら勉強してもまだ難しい。": "Por mais que eu estude, ainda é difícil.",
+    "いくら欠点があっても愛している。": "Mesmo com todos os defeitos dela, eu a amo.", "どの車がいいか？": "Qual carro você prefere?", "どんなときも。": "Em qualquer situação.",
+    "いくつ欲しいのか。": "Quantos você quer?", "おいくつですか。": "Quantos anos você tem?",
+    "そんなことは誰も気にしない。": "Ninguém liga para isso.", "誰もが何れ高齢者だ。": "Todo mundo fica velho um dia.", "何かちょうだい。": "Me dá alguma coisa.",
+    "彼、私のこと何か言ってました？": "Ele disse alguma coisa sobre mim?", "あそこには何もありません。": "Não tem nada lá.", "彼は、どこかへ行ってしまった。": "Ele foi embora para algum lugar.",
+    "私は、どこかで傘を置き忘れた。": "Esqueci o guarda-chuva em algum lugar.", "いつもの昼食を食べた。": "Ele comeu o almoço de sempre.", "これは例外で、いつもとは違います。": "Isto é uma exceção, diferente do normal.",
+    "何でも近く結婚するらしい。": "Parece que o casamento vai ser logo.", "これが何でもやりぬこう。": "Vamos terminar isto de qualquer jeito.", "この犬はほとんど何でも食べます。": "Este cachorro come quase qualquer coisa."}
+USO18_PT = {"何 is usually read as": "何 costuma ser lido なに, mas antes de だ, で e の é lido なん. Antes de で, as duas leituras são possíveis, com sentidos diferentes.",
+    "This word mainly belongs": "Esta palavra é sobretudo do estilo formal (textos acadêmicos) e escrito (letras de música), e pode soar dura ou poética na fala, mesmo na linguagem polida, quando o contexto não é formal. O sinônimo que serve na maioria dos contextos é どうして.",
+    "This translates to \"which,\"": "Traduz-se por \"qual\", mas quando há duas opções. Com três ou mais, prefere-se どれ.",
+    "This is a polite word.": "É uma palavra polida. O equivalente informal é どっち.", "This word is usually written": "Esta palavra costuma ser escrita em hiragana.",
+    "Also informally pronounced": "Na fala informal também se pronuncia e escreve なんか.", "Always used with negative verbs": "Sempre com verbo na negativa, como ない e a negativa polida ません.",
+    "This term usually requires particles": "Costuma pedir partícula de direção ou de lugar: へ, に (\"para\") e で, に (\"em\")."}
+_usados18 = set(); _ex18 = set(); _uso18 = set()
+def _df18(w, en):
+    k = [x for x in DF18_PT if x.split("|", 1)[0] == w and en.startswith(x.split("|", 1)[1])]
+    k = sorted(k, key=len, reverse=True)[:1]; exige(len(k) == 1, "sentido sem tradução: %s | %s" % (w, en[:60]))
+    if k: _usados18.add(k[0]); return DF18_PT[k[0]]
+def _ex18pt(jp):
+    j = jp.replace("[", "").replace("]", ""); exige(j in EX18_PT, "exemplo sem tradução: " + j); _ex18.add(j); return EX18_PT.get(j)
+PAL18 = []
+for w, (kana, cat, pt) in PG18.items():
+    v = PQ["verb"].get(w); exige(v is not None, "interrogativa sem verbete: " + w)
+    if not v: continue
+    secs = []
+    for s in v["secs"]:
+        defs = []
+        for d in s["defs"]:
+            ex = []
+            for e in d["ex"]:
+                neg = re.findall(r"\[([^\]]*)\]", e["jp"]); exige(neg and all(n.startswith(w[0]) or n in (w, kana) for n in neg), "negrito do exemplo: %s %s" % (w, e["jp"]))
+                ex.append({"jp": e["jp"].replace("[", "").replace("]", ""), "neg": neg, "kana": e["kana"].replace("[", "").replace("]", ""), "kneg": re.findall(r"\[([^\]]*)\]", e["kana"]), "en": e["en"], "pt": _ex18pt(e["jp"])})
+            defs.append({"nivel": d["nivel"], "en": d["en"].replace("[<nowiki/>", "[").replace("<nowiki/>", ""), "rot": d["rot"], "pt": _df18(w, d["en"]), "ex": ex})
+        usos = []
+        for u in s["usos"]:
+            k = [x for x in USO18_PT if u["en"].startswith(x)]
+            if k: _uso18.add(k[0]); usos.append({"en": u["en"], "pt": USO18_PT[k[0]]})
+        secs.append({"pos": s["pos"], "posPt": POS18_PT[s["pos"]], "defs": defs, "usos": usos, "deriv": s["deriv"]})
+    PAL18.append({"k": w, "kana": kana, "cat": cat, "pt": pt, "secs": secs})
+# a tabela de "Pronouns in Japanese" contra a do JG08
+_dem18 = {x["r"] for s in D["nomes"]["dem"] for x in s["itens"]}
+for x in PQ["tab"]:
+    exige(x["r"][0] in _dem18, "linha da tabela de Pronouns in Japanese fora da tabela do JG08: %s" % x["r"])
+TAB18_PT = {"kore": "esta coisa (perto de quem fala)", "sore": "essa coisa (perto de quem ouve)", "are": "aquela coisa (longe dos dois)", "dore": "qual coisa?",
+    "kochira": "este lado, aqui (perto de quem fala)", "sochira": "esse lado, aí (perto de quem ouve)", "achira": "aquele lado, lá (longe dos dois)", "dochira": "qual, onde?"}
+TAB18 = [dict(x, pt=TAB18_PT[x["r"][0]]) for x in PQ["tab"]]
+# か e o の de pergunta: usos da tabela da "Japanese particles"
+KAEL_PT = {"Nouns, verbs: listing alternatives": "alternativas (\"ou\")", "Noun, verbs: \"whether (or not)\"": "\"se\" (ou não)", "Adverbs (interrogative): uncertainty": "interrogativa + か: algo incerto",
+    "Phrases: question (formal)": "pergunta (formal)", "Phrases: question, rhetorical": "pergunta retórica", "Phrases: question, invitation": "pergunta-convite",
+    "Phrase: quotation expressing doubt": "dúvida", "Phrases: nominalization, question": "pergunta com の (informal)", "Phrases": "\"será que…\""}
+KA18_PT = {"これか、それか、どっちか選んでよ。": "Este ou aquele: escolha um dos dois.", "行くか（どうか）分からない。": "Não sei se ele vai (ou não).",
+    "どこかで見たことがある。": "Acho que já te vi em algum lugar.", "分かりますか？": "Você entende?", "英語なんて分かりますか!": "Até parece que eu entendo inglês!",
+    "さて、出かけようか？": "Bom, vamos sair?", "行くかと思いますが⋯。": "Acho que ele vai (mas não tenho certeza)…", "もう、食べたの？": "Já comeu?", "車なの？": "É um carro?",
+    "彼は怪しい人かな。": "Será que ele é uma pessoa suspeita?", "彼は怪しい人かしら。": "Será que ele é uma pessoa suspeita?"}
+KA18 = []; _ka18 = set()
+for x in D["part_usos"]:
+    if x["r"] not in ("ka", "no", "ka na", "ka shira"): continue
+    for u in x["usos"]:
+        if x["r"] == "no" and "question" not in u["el"]: continue
+        if u["jp"] == "彼にもうあげたのよ！": continue   # a fonte põe na mesma linha, mas é afirmação (com よ): fica fora
+        exige(u["el"] in KAEL_PT and u["jp"] in KA18_PT, "uso de か sem tradução: %s | %s" % (u["el"], u["jp"])); _ka18.add(u["jp"])
+        KA18.append({"part": x["k"], "r": x["r"], "el": u["el"], "elPt": KAEL_PT.get(u["el"]), "jp": u["jp"], "ro": u["ro"], "en": u["en"], "neg": u["negJ"], "pt": KA18_PT.get(u["jp"])})
+for k in KA18_PT: exige(k in _ka18, "tradução de uso de か sem uso: " + k)
+IND18_W = ["誰か", "誰も", "何か", "何も", "どこか", "いつか", "いつも", "何でも"]
+DFI_PT = {"誰か|somebody": "alguém", "誰も|(with negative verbs)": "(com verbo na negativa) ninguém", "誰も|anyone": "qualquer um, todo mundo",
+    "何か|something": "alguma coisa", "何も|nothing at all": "nada (com negativa)", "どこか|anywhere": "algum lugar, qualquer lugar", "どこか|anyhow": "de algum jeito",
+    "いつか|sometime": "algum dia, em algum momento", "いつか|suddenly": "de repente, sem perceber", "いつか|sooner or later": "mais cedo ou mais tarde",
+    "いつも|always": "sempre", "いつも|usually": "normalmente", "いつも|(with a negative verb)": "(com negativa) nunca", "いつも|the usual": "o de sempre, o normal",
+    "何でも|apparently": "parece que, pelo jeito", "何でも|no matter what": "custe o que custar, de qualquer jeito", "何でも|anything": "qualquer coisa, o que quiser"}
+IND18 = {}
+for w in IND18_W:
+    v = PQ["verb"].get(w); exige(v is not None, "forma com か/も sem verbete: " + w)
+    if not v: continue
+    defs = []; ex = []; usos = []
+    for s in v["secs"]:
+        for d in s["defs"]:
+            k = sorted([x for x in DFI_PT if x.split("|", 1)[0] == w and d["en"].startswith(x.split("|", 1)[1])], key=len, reverse=True)[:1]
+            exige(len(k) == 1, "sentido de %s sem tradução: %s" % (w, d["en"][:50]))
+            if k: _usados18.add(k[0]); defs.append({"en": d["en"], "pt": DFI_PT[k[0]], "rot": d["rot"]})
+            for e in d["ex"]:
+                ex.append({"jp": e["jp"].replace("[", "").replace("]", ""), "neg": re.findall(r"\[([^\]]*)\]", e["jp"]), "kana": e["kana"].replace("[", "").replace("]", ""),
+                           "kneg": re.findall(r"\[([^\]]*)\]", e["kana"]), "en": e["en"], "pt": _ex18pt(e["jp"]), "sent": DFI_PT[k[0]] if k else None})
+        for u in s["usos"]:
+            k = [x for x in USO18_PT if u["en"].startswith(x)]
+            if k: _uso18.add(k[0]); usos.append({"en": u["en"], "pt": USO18_PT[k[0]]})
+    IND18[w] = {"defs": defs, "ex": ex, "usos": usos}
+for k in DFI_PT: exige(k in _usados18, "tradução de sentido sem sentido: " + k)
+for k in DF18_PT: exige(k in _usados18, "tradução de sentido sem sentido: " + k)
+for k in EX18_PT: exige(k in _ex18, "tradução de exemplo sem exemplo: " + k)
+for k in USO18_PT: exige(k in _uso18, "tradução de nota de uso sem nota: " + k)
+KAINFO18 = {x["r"]: x["info"] for x in D["part_usos"] if x["r"] in ("ka", "kai", "ka na", "ka shira", "no")}
+PERG = {"palavras": PAL18, "indef": IND18, "tab": TAB18, "ka": KA18, "kaInfo": KAINFO18, "frases": ["g050", "g051", "g084", "g024"], "asterisco": "g046"}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1474,7 +1611,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

@@ -96,7 +96,7 @@ window.CATALOGO.push(
     ["JG15","Horas, datas e tempo",[],true],
     ["JG16","Existir e estar: aru e iru",[],true],
     ["JG17","Querer, poder e dever",[],true],
-    ["JG18","Perguntas e palavras interrogativas",[]],
+    ["JG18","Perguntas e palavras interrogativas",[],true],
     ["JG19","Juntar orações: conectores e orações que explicam um substantivo",[]],
     ["JG20","Keigo: os níveis de polidez",[]],
   ] },

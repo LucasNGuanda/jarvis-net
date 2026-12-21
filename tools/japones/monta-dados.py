@@ -1512,6 +1512,88 @@ if len(demo20) != 13: erros.append("tabela ren'yōkei + -tai: %d linhas" % len(d
 sai["dever"].update({"wtTai": wt_tai, "wtTagaru": wt_tagaru, "wtDekiru": wt_dekiru, "taiDemo": demo20})
 if WT: sai["fontes"].append({"nome": "Wiktionary (en), verbetes たい, たがる e できる", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
 
+# ---------------------------------------------------------------- 21. perguntas e palavras interrogativas (JG18)
+# Fontes: "Japanese grammar" (frases de regra sobre か e sobre a série do-), "Pronouns in Japanese" (tabela dos demonstrativos e
+# interrogativos com o kana e o sentido; frase sobre 何 e 誰) e os verbetes do Wiktionary das palavras interrogativas e das
+# formas com か, も e でも (sentidos de primeiro nível e de segundo nível, exemplos ja-usex/ja-x/ja-uxi, notas de uso, termos
+# derivados). Exemplo de duas partes (sem leitura à parte) só entra se o japonês não tiver kanji: então a leitura é o próprio texto.
+POS18 = ("Pronoun", "Adverb", "Adnominal", "Adjective", "Prefix", "Interjection", "Noun", "Phrase")
+def _ex18(linha):
+    out = []
+    for m in re.finditer(r"\{\{(ja-x|ja-usex|ja-x-inline|ja-usex-inline|ja-uxi)\|", linha):
+        f = _tpl(linha, m.start()); a = _args2(linha[m.start() + 2:f - 2])[1:]
+        nom = dict(x.split("=", 1) for x in a if re.match(r"^(lit|rom|ref|tr)=", x)); pos = [x for x in a if not re.match(r"^(lit|rom|ref|tr)=", x)]
+        if len(pos) == 2:
+            j = _jp(pos[0])
+            if re.search(r"[\u4e00-\u9fff]", j): continue
+            pos = [pos[0], pos[0], pos[1]]
+        if len(pos) < 3: continue
+        out.append({"jp": _jp(pos[0]), "kana": _kana(pos[1]), "en": _txt(pos[2]), "lit": _txt(nom["lit"]) if "lit" in nom else None})
+    return out
+def _int18(nome):
+    if not WT: return None
+    cam = os.path.join(WT, nome + ".txt")
+    if not os.path.exists(cam): erros.append("verbete %s não baixado" % nome); return None
+    t = sec_ja(open(cam, encoding="utf-8").read())
+    if not t: erros.append("verbete %s sem seção Japanese" % nome); return None
+    i = t.find("===Etymology 1==="); j = t.find("===Etymology 2===")
+    e1 = t[i:j] if i >= 0 and j > i else t
+    secs = []; atual = None; bloco = None
+    for ln in e1.split("\n"):
+        h = re.match(r"^(=+)\s*([^=]+?)\s*=+\s*$", ln)
+        if h:
+            nm = h.group(2)
+            if nm in POS18: atual = {"pos": nm, "defs": [], "usos": [], "deriv": []}; secs.append(atual); bloco = "defs"
+            elif nm == "Usage notes":
+                bloco = "usos"
+                if not atual: atual = {"pos": "nota", "defs": [], "usos": [], "deriv": []}; secs.append(atual)
+            elif nm in ("Derived terms", "Compounds"): bloco = "deriv"
+            else: bloco = None
+            continue
+        if not atual or not bloco: continue
+        if bloco == "defs":
+            m = re.match(r"^(#+)([:*]*)\s*(.*)$", ln)
+            if not m: continue
+            if not m.group(2):
+                d = {"nivel": len(m.group(1)), "en": _txt(m.group(3)), "rot": [_txt(x).replace("|", ", ") for x in re.findall(r"\{\{lb\|ja\|([^{}]*)\}\}", m.group(3))], "ex": []}
+                if d["en"]: atual["defs"].append(d)
+            elif m.group(2).startswith(":") and not m.group(2).startswith(":*") and atual["defs"] and "{{syn" not in ln:
+                atual["defs"][-1]["ex"] += _ex18(ln)
+        elif bloco == "usos" and ln.startswith("*"):
+            if "{{ja-uk}}" in ln: continue
+            atual["usos"].append({"en": _txt(re.sub(r"^\*+\s*", "", ln)), "bruto": ln[:400]})
+        elif bloco == "deriv":
+            for mm in re.finditer(r"\{\{ja-r(?:/args)?\|([^|{}]*)(?:\|([^|{}]*))?", ln):
+                k = mm.group(1).replace("%", ""); kana = (mm.group(2) or k).replace("%", "").replace(" ", "")
+                if "=" in kana: kana = k
+                atual["deriv"].append({"k": k, "kana": kana})
+    if not secs: erros.append("verbete %s sem classe gramatical conhecida" % nome)
+    return {"secs": secs}
+INT18 = ["何", "誰", "どこ", "いつ", "どう", "なぜ", "どうして", "いくら", "幾つ", "どれ", "どの", "どんな", "どちら", "誰か", "誰も", "何か", "何も", "どこか", "いつか", "いつも", "何でも"]
+perg = {"verb": {}}
+for w in INT18:
+    v = _int18(w)
+    if v: perg["verb"][w] = v
+if WT: sai["fontes"].append({"nome": "Wiktionary (en), verbetes das palavras interrogativas", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
+# "Pronouns in Japanese": tabela dos demonstrativos e interrogativos
+pj = le("Pronouns_in_Japanese")
+sai["fontes"].append({"nome": "Wikipedia (en), Pronouns in Japanese", "url": URL + "Pronouns_in_Japanese", "lic": LIC})
+a_ = pj.find("==Demonstrative and interrogative pronouns=="); b_ = pj.find("\n|}", a_); tab18 = []
+for bl in pj[a_:b_].split("\n|-")[1:]:
+    cel = [c.strip() for c in bl.strip().split("\n|") if c.strip()]
+    cel = [c.lstrip("|").strip() for c in cel]
+    if len(cel) != 4 or cel[0].startswith("!"): continue
+    tab18.append({"r": [x.strip() for x in re.findall(r"''([a-z]+)''", cel[0])], "kana": [x.strip() for x in cel[1].split(",")], "kanji": cel[2], "en": cel[3]})
+if len(tab18) != 8: erros.append("tabela de demonstrativos de Pronouns in Japanese: %d linhas" % len(tab18))
+perg["tab"] = tab18
+nota10("pq_do", pj, "Pronouns_in_Japanese", "[[Interrogative word]]s, used in questions", "''do-''.")
+_pj18 = re.sub(r"\{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)\|\s*'([^']*)'\}\}", r"\1 (\2, '\3')", re.sub(r"\{\{IPA\|ja\|[^{}]*\}\}\s*", "", pj))
+nota10("pq_outros", _pj18, "Pronouns_in_Japanese", "Other interrogative pronouns include", "'who(m)?').")
+nota10("pq_ka", gr, "Japanese_grammar", "The [[sentence-final particle]] {{nihongo||か|ka}} turns", "into a question.")
+nota10("pq_entoa", gr, "Japanese_grammar", "In Japanese, questions are formed by adding the particle", "of the sentence).")
+nota10("pq_dem", gr, "Japanese_grammar", "With {{transliteration|ja|do-}}, demonstratives turn", "interrogative form.")
+sai["perguntas"] = perg
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

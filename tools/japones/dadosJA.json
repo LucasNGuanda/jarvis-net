@@ -124,6 +124,16 @@
    "nome": "Wiktionary (en), verbetes たい, たがる e できる",
    "url": "https://en.wiktionary.org/wiki/",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wiktionary (en), verbetes das palavras interrogativas",
+   "url": "https://en.wiktionary.org/wiki/",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Pronouns in Japanese",
+   "url": "https://en.wikipedia.org/wiki/Pronouns_in_Japanese",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2996,6 +3006,31 @@
    "en": "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause, with meanings overlapping with such constructions as imperfective + to, provisional ‑eba and conditional ‑tara(ba):",
    "pagina": "Japanese conjugation (ren'yōkei base)",
    "trecho": "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause, with meanings overlapping with such constructions as imperfective + to, provisional ‑eba and conditional ‑tara(ba):"
+  },
+  "pq_do": {
+   "en": "Interrogative words, used in questions, begin with do-.",
+   "pagina": "Pronouns_in_Japanese",
+   "trecho": "[[Interrogative word]]s, used in questions, begin with {{nowrap|''do-''."
+  },
+  "pq_outros": {
+   "en": "Other interrogative pronouns include 何 なに (nani, 'what?') and 誰 だれ (dare, 'who(m)?').",
+   "pagina": "Pronouns_in_Japanese",
+   "trecho": "Other interrogative pronouns include 何 なに (nani, 'what?') and 誰 だれ (dare, 'who(m)?')."
+  },
+  "pq_ka": {
+   "en": "The sentence-final particle ka (か) turns a declarative sentence into a question.",
+   "pagina": "Japanese_grammar",
+   "trecho": "The [[sentence-final particle]] {{nihongo||か|ka}} turns a declarative sentence into a question."
+  },
+  "pq_entoa": {
+   "en": "In Japanese, questions are formed by adding the particle ka (or in colloquial speech, just by changing the intonation of the sentence).",
+   "pagina": "Japanese_grammar",
+   "trecho": "In Japanese, questions are formed by adding the particle {{transliteration|ja|ka}} (or in colloquial speech, just by changing the [[Intonation (linguistics)|intonation]] of the sentence)."
+  },
+  "pq_dem": {
+   "en": "With do-, demonstratives turn into the corresponding interrogative form.",
+   "pagina": "Japanese_grammar",
+   "trecho": "With {{transliteration|ja|do-}}, demonstratives turn into the corresponding interrogative form."
   }
  },
  "notas_brutas": {
@@ -34002,6 +34037,1457 @@
      "したい"
     ],
     "hist": null
+   }
+  ]
+ },
+ "perguntas": {
+  "verb": {
+   "何": {
+    "secs": [
+     {
+      "pos": "Interjection",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "what?, huh?",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     },
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "what",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "that thing (used in place of words you can't remember at the moment.)",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     },
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "(in the negative) any, whatsoever, at all",
+        "rot": [
+         "in the negative"
+        ],
+        "ex": [
+         {
+          "jp": "[何] 不自由 なく",
+          "kana": "[なに] ふじゆう なく",
+          "en": "without any inconvenience",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "what for? why?",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[何] 泣いてんの？",
+          "kana": "[なに] ないてんの？",
+          "en": "What are you crying for?",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [
+       {
+        "en": "何 is usually read as なに, but before だ, で, の, it is read as なん. When followed by で, both readings are possible, albeit with different meanings.",
+        "bruto": "* {{m|ja|何}} is usually read as {{l|ja|なに}}, but before {{l|ja|だ}}, {{l|ja|で}}, {{l|ja|の}}, it is read as {{l|ja|なん}}. When followed by {{l|ja|で}}, both readings are possible, albeit with different meanings."
+       }
+      ],
+      "deriv": [
+       {
+        "k": "何か",
+        "kana": "なにか"
+       },
+       {
+        "k": "何かしら",
+        "kana": "なにかしら"
+       },
+       {
+        "k": "何が何でも",
+        "kana": "なにがなんでも"
+       },
+       {
+        "k": "何気ない",
+        "kana": "なにげない"
+       },
+       {
+        "k": "何気に",
+        "kana": "なにげに"
+       },
+       {
+        "k": "何事",
+        "kana": "なにごと"
+       },
+       {
+        "k": "何卒",
+        "kana": "なにとぞ"
+       },
+       {
+        "k": "何様",
+        "kana": "なにさま"
+       },
+       {
+        "k": "何しろ",
+        "kana": "なにしろ"
+       },
+       {
+        "k": "何人",
+        "kana": "なにじん"
+       },
+       {
+        "k": "何々",
+        "kana": "なになに"
+       },
+       {
+        "k": "何一つ",
+        "kana": "なにひとつ"
+       },
+       {
+        "k": "何も",
+        "kana": "なにも"
+       },
+       {
+        "k": "何もかも",
+        "kana": "なにもかも"
+       },
+       {
+        "k": "何者",
+        "kana": "なにもの"
+       },
+       {
+        "k": "何せ",
+        "kana": "なんせ"
+       },
+       {
+        "k": "何だか",
+        "kana": "なんだか"
+       },
+       {
+        "k": "何たる",
+        "kana": "なんたる"
+       },
+       {
+        "k": "何で",
+        "kana": "なんで"
+       },
+       {
+        "k": "何でも",
+        "kana": "なんでも"
+       },
+       {
+        "k": "何でもかんでも",
+        "kana": "なんでもかんでも"
+       },
+       {
+        "k": "何とか",
+        "kana": "なんとか"
+       },
+       {
+        "k": "何とかかんとか",
+        "kana": "なんとかかんとか"
+       },
+       {
+        "k": "何とかして",
+        "kana": "なんとかして"
+       },
+       {
+        "k": "何なり",
+        "kana": "なんなり"
+       },
+       {
+        "k": "何人",
+        "kana": "なんぴと"
+       },
+       {
+        "k": "何等",
+        "kana": "なんら"
+       },
+       {
+        "k": "何らか",
+        "kana": "なんらか"
+       }
+      ]
+     },
+     {
+      "pos": "Prefix",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "what number, how many (used with a counter)",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "(used with も) many (used with a counter)",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "この広告を[何]回も見た",
+          "kana": "この こうこく を [なん]かい も みた",
+          "en": "I've seen this ad many times",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "何月",
+        "kana": "なんがつ"
+       },
+       {
+        "k": "何歳",
+        "kana": "なんさい"
+       },
+       {
+        "k": "何時",
+        "kana": "なんじ"
+       },
+       {
+        "k": "何度",
+        "kana": "なんど"
+       },
+       {
+        "k": "何日",
+        "kana": "なんにち"
+       },
+       {
+        "k": "何番目",
+        "kana": "なんばんめ"
+       },
+       {
+        "k": "何曜日",
+        "kana": "なんようび"
+       }
+      ]
+     }
+    ]
+   },
+   "誰": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "interrogative personal pronoun: who, whom",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[誰]が[誰]を作ったのか",
+          "kana": "[だれ] が [だれ] を つくった の か",
+          "en": "Who made who?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "(informal, clipping of 誰か) someone, anyone",
+        "rot": [
+         "informal, clipping of 誰か"
+        ],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "誰誰",
+        "kana": "だれだれ"
+       },
+       {
+        "k": "誰々",
+        "kana": "だれだれ"
+       },
+       {
+        "k": "誰か",
+        "kana": "だれか"
+       },
+       {
+        "k": "誰彼",
+        "kana": "だれかれ"
+       },
+       {
+        "k": "誰 知らぬ",
+        "kana": "だれしらぬ"
+       },
+       {
+        "k": "誰某",
+        "kana": "だれそれ"
+       },
+       {
+        "k": "誰 一人",
+        "kana": "だれひとり"
+       },
+       {
+        "k": "誰も",
+        "kana": "だれも"
+       }
+      ]
+     }
+    ]
+   },
+   "どこ": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "indefinite interrogative pronoun:",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "points to unknown or unspecified locations: where..., which [<nowiki/>noun]...",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "新宿駅は[どこ]ですか。",
+          "kana": "しんじゅくえき は [どこ] です か。",
+          "en": "Where is Shinjuku Station?",
+          "lit": null
+         },
+         {
+          "jp": "アメリカの首都は[どこ]ですか。",
+          "kana": "アメリカ の しゅと は [どこ] です か。",
+          "en": "Which city is the capital of the United States?",
+          "lit": null
+         },
+         {
+          "jp": "[どこ]が痛いですか。",
+          "kana": "[どこ] が いたい です か。",
+          "en": "Which part of your body aches?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 2,
+        "en": "points to objects belonging to an uncertain group: which [<nowiki/>collective noun]...",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "今夜は[どこ]と[どこ]が戦いますか。",
+          "kana": "こんや は [どこ] と [どこ] が たたかいます か。",
+          "en": "Which team plays which tonight?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "(added before a particle) indefinite demonstrative pronoun: anywhere, everywhere, somewhere",
+        "rot": [
+         "added before a particle"
+        ],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "どこどこ",
+        "kana": "どこどこ"
+       },
+       {
+        "k": "どこいら",
+        "kana": "どこいら"
+       },
+       {
+        "k": "どこ か",
+        "kana": "どこか"
+       },
+       {
+        "k": "どこ ぞ",
+        "kana": "どこぞ"
+       },
+       {
+        "k": "どこそこ",
+        "kana": "どこそこ"
+       },
+       {
+        "k": "どこ と なく",
+        "kana": "どことなく"
+       },
+       {
+        "k": "どこ とも なし",
+        "kana": "どこともなし"
+       },
+       {
+        "k": "どこ とも なく",
+        "kana": "どこともなく"
+       },
+       {
+        "k": "どこ まで も",
+        "kana": "どこまでも"
+       },
+       {
+        "k": "どこ も",
+        "kana": "どこも"
+       },
+       {
+        "k": "どこもと",
+        "kana": "どこもと"
+       },
+       {
+        "k": "どこ へ",
+        "kana": "どこへ"
+       },
+       {
+        "k": "どこ方量もない",
+        "kana": "どこほうりょうもない"
+       },
+       {
+        "k": "どこやら",
+        "kana": "どこやら"
+       },
+       {
+        "k": "どこら",
+        "kana": "どこら"
+       }
+      ]
+     },
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "Describes extent, degree, or nature of subject.",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "いつ": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "marks an indefinite, unknown, or unspecified time: when; at what time",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[いつ] 日本 へ 来ました か。",
+          "kana": "[いつ] にほん へ きました か。",
+          "en": "When did you come to Japan?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "always",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [
+       {
+        "en": "This word is usually written in hiragana.",
+        "bruto": "* This word is usually written in [[hiragana]]."
+       },
+       {
+        "en": "何時 is more commonly used to mean when in terms of dates or days, while 何時 is more commonly used to mean when in terms of time of day.",
+        "bruto": "* {{ja-r|何%時|い%つ}} is more commonly used to mean {{m|en|when}} in terms of dates or days, while {{ja-r|何%時|なん%じ}} is more commonly used to mean {{m|en|when}} in terms of time of day."
+       },
+       {
+        "en": "Sense 2: Historically preceded より.",
+        "bruto": "* Sense 2: Historically preceded {{m|ja|より|tr=yori}}."
+       }
+      ],
+      "deriv": [
+       {
+        "k": "いつか",
+        "kana": "いつか"
+       },
+       {
+        "k": "いつか その うち",
+        "kana": "いつかそのうち"
+       },
+       {
+        "k": "いつ ぞ や",
+        "kana": "いつぞや"
+       },
+       {
+        "k": "いつ で も",
+        "kana": "いつでも"
+       },
+       {
+        "k": "いつの日にか",
+        "kana": "いつのひにか"
+       },
+       {
+        "k": "いつの間に",
+        "kana": "いつのまに"
+       },
+       {
+        "k": "いつの間にか",
+        "kana": "いつのまにか"
+       },
+       {
+        "k": "いつ から",
+        "kana": "いつから"
+       },
+       {
+        "k": "いつ まで",
+        "kana": "いつまで"
+       },
+       {
+        "k": "いつ も",
+        "kana": "いつも"
+       },
+       {
+        "k": "いつ まで も",
+        "kana": "いつまでも"
+       }
+      ]
+     }
+    ]
+   },
+   "どう": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "in what manner, how",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[どう] やった の？",
+          "kana": "[どう] やった の？",
+          "en": "How did you do it?",
+          "lit": null
+         },
+         {
+          "jp": "[どう] やって も できない",
+          "kana": "[どう] やって も できない",
+          "en": "can't do it no matter what",
+          "lit": "can't do it no matter how one does"
+         },
+         {
+          "jp": "この後は[どう]する？",
+          "kana": "この あと は [どう] する？",
+          "en": "What will we do after this? / What do you want to do after this?",
+          "lit": "After this, how will we do?"
+         },
+         {
+          "jp": "[どう] しよう！",
+          "kana": "[どう] しよう！",
+          "en": "Oh no! What will we do now?",
+          "lit": "How should we do?"
+         },
+         {
+          "jp": "[どう] しよう も ない",
+          "kana": "どう しよう も ない",
+          "en": "can't be helped",
+          "lit": "has not even how to do"
+         },
+         {
+          "jp": "[どう]だ！",
+          "kana": "[どう] だ！",
+          "en": "How is it, huh? (smug/triumphant)",
+          "lit": null
+         },
+         {
+          "jp": "[どう] だろう。",
+          "kana": "[どう] だろう。",
+          "en": "I wonder.",
+          "lit": null
+         },
+         {
+          "jp": "計画が[どう]なっているのか知らない。",
+          "kana": "けいかく が [どう] なっている の か しらない。",
+          "en": "I don't know how the project is going.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "what about... (used to make a suggestion)",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "お茶、[どう]？",
+          "kana": "おちゃ、[どう]？",
+          "en": "How about some tea?",
+          "lit": null
+         },
+         {
+          "jp": "あなた は [どう] です か？",
+          "kana": "あなた は [どう] です か？",
+          "en": "How about you? / What about you?",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "どう か",
+        "kana": "どうか"
+       },
+       {
+        "k": "どうして",
+        "kana": "どうして"
+       },
+       {
+        "k": "どうも",
+        "kana": "どうも"
+       },
+       {
+        "k": "どう いう",
+        "kana": "どういう"
+       },
+       {
+        "k": "どうやって",
+        "kana": "どうやって"
+       }
+      ]
+     },
+     {
+      "pos": "Interjection",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "Casual greeting: Howdy? What's new? What's up?",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[どう]？まあまあ。",
+          "kana": "[どう]？ まあまあ。",
+          "en": "Howdy? So-so.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "Casual question: It works? Is it OK?",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[どう]？いいんじゃない。",
+          "kana": "[どう]？ いい ん じゃ ない。",
+          "en": "It works? Seems OK.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "Call out to horses or cows to control/stop them: Ho! Hoy! Whoa!",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "なぜ": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "(formal, literary, poetic) why ... ?, how ... ?",
+        "rot": [
+         "formal, literary, poetic"
+        ],
+        "ex": []
+       }
+      ],
+      "usos": [
+       {
+        "en": "This word mainly belongs to formal (e.g. academic essays) and written (e.g. song lyrics) language, and might sound appropriately stiff or poetic in spoken language, even 丁寧語 (polite language), if it is in a context where formal style is not normally used. The synonym befitting most contexts is どうして.",
+        "bruto": "* This word mainly belongs to formal (e.g. academic essays) and written (e.g. song lyrics) language, and might sound appropriately stiff or poetic in spoken language, even [[丁寧語]] (polite language), if it is in a context where formal style is not normally used. The synonym befitting most contexts is [[どうして]]."
+       }
+      ],
+      "deriv": []
+     }
+    ]
+   },
+   "どうして": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "why, for what reason, what for",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "how, in what way",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     },
+     {
+      "pos": "Interjection",
+      "defs": [],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "いくら": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "how much, how many",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "これは[いくら]ですか。",
+          "kana": "これ は [いくら] です か。",
+          "en": "How much does this cost?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "no matter how much (many), however much, with all (something)",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[いくら]でも取ってください。",
+          "kana": "[いくら] で も とって ください。",
+          "en": "Please take as many as you like.",
+          "lit": null
+         },
+         {
+          "jp": "[いくら]勉強してもまだ難しい。",
+          "kana": "[いくら] べんきょう して も まだ むずかしい。",
+          "en": "However hard I study it, it is still difficult.",
+          "lit": null
+         },
+         {
+          "jp": "[いくら]欠点があっても愛している。",
+          "kana": "[いくら] けってん が あって も あいしている。",
+          "en": "Even with all her faults, I still love her.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "いくら か",
+        "kana": "いくらか"
+       },
+       {
+        "k": "いくらか の",
+        "kana": "いくらかの"
+       },
+       {
+        "k": "いくら で も",
+        "kana": "いくらでも"
+       },
+       {
+        "k": "いくら何でも",
+        "kana": "いくらなんでも"
+       }
+      ]
+     }
+    ]
+   },
+   "幾つ": {
+    "secs": [
+     {
+      "pos": "Noun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "how many",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[いくつ]欲しいのか。",
+          "kana": "[いくつ] ほしい の か。",
+          "en": "How many do you want?",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "how old (used with small children)",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "お[いくつ]ですか。",
+          "kana": "お[いくつ] です か。",
+          "en": "How old are you?",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "お幾つ",
+        "kana": "おいくつ"
+       },
+       {
+        "k": "幾つか",
+        "kana": "いくつか"
+       },
+       {
+        "k": "幾つも",
+        "kana": "いくつも"
+       },
+       {
+        "k": "幾つでも",
+        "kana": "いくつでも"
+       }
+      ]
+     }
+    ]
+   },
+   "どれ": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "indeterminate demonstrative pronoun:",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "which...",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "which way...; where...",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "indeterminate personal pronoun:",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "which...",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "(by) who...",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "何れ何れ",
+        "kana": "どれどれ"
+       },
+       {
+        "k": "何れか",
+        "kana": "どれか"
+       },
+       {
+        "k": "何れ丈",
+        "kana": "どれだけ"
+       },
+       {
+        "k": "何れ程",
+        "kana": "どれほど"
+       },
+       {
+        "k": "何れも",
+        "kana": "どれも"
+       }
+      ]
+     },
+     {
+      "pos": "Interjection",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "a filled pause in speech:",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "well, ...",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 2,
+        "en": "let me see, ...; let's see, ...",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "何れ何れ",
+        "kana": "どれどれ"
+       }
+      ]
+     }
+    ]
+   },
+   "どの": {
+    "secs": [
+     {
+      "pos": "Adnominal",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "which .. ? (interrogative demonstrative); what .. ? (one out of the available choices)",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[どの]車がいいか？",
+          "kana": "[どの] くるま が いい か？",
+          "en": "Which car do you like?",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [
+       {
+        "en": "The hiragana spelling () is preferred to the kanji spelling (何の), which is rarely used.",
+        "bruto": "* The hiragana spelling ({{m-self|ja|どの}}) is preferred to the kanji spelling ({{m|ja|何の}}), which is rarely used."
+       }
+      ],
+      "deriv": []
+     }
+    ]
+   },
+   "どんな": {
+    "secs": [
+     {
+      "pos": "Adjective",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "how?; like what?; what kind of...?",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[どんな]ときも。",
+          "kana": "[どんな] とき も。",
+          "en": "In any case.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "which one?",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "どちら": {
+    "secs": [
+     {
+      "pos": "nota",
+      "defs": [],
+      "usos": [
+       {
+        "en": "The hiragana spelling () is preferred to the kanji spelling (何方), which is rarely used.",
+        "bruto": "* The hiragana spelling ({{l-self|ja|どちら}}) is preferred to the kanji spelling ({{ja-l|何方}}), which is rarely used."
+       },
+       {
+        "en": "This translates to \"which,\" but for cases when there are two alternatives. If there are three or more, どれ is preferred.",
+        "bruto": "* This translates to \"which,\" but for cases when there are two alternatives. If there are three or more, {{ja-r|どれ}} is preferred."
+       },
+       {
+        "en": "This is a polite word. The casual equivalent is どっち.",
+        "bruto": "* This is a polite word. The casual equivalent is {{ja-r|どっち}}."
+       }
+      ],
+      "deriv": []
+     }
+    ]
+   },
+   "誰か": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "somebody, someone",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "誰も": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "(with negative verbs) no one, nobody",
+        "rot": [
+         "with negative verbs"
+        ],
+        "ex": [
+         {
+          "jp": "そんなことは[誰も]気にしない。",
+          "kana": "そんな こと は [だれ も] き に しない。",
+          "en": "No one cares about that.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "anyone, anybody",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[誰も]が何れ高齢者だ。",
+          "kana": "[だれも] が いずれ こうれいしゃ だ。",
+          "en": "Everyone gets old eventually.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "何か": {
+    "secs": [
+     {
+      "pos": "Pronoun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "something",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[何か]ちょうだい。",
+          "kana": "[なにか] ちょうだい。",
+          "en": "Give me something.",
+          "lit": null
+         },
+         {
+          "jp": "彼、私のこと[何か]言ってました？",
+          "kana": "かれ、わたし の こと [なにか] いってました？",
+          "en": "Did he say anything about me?",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [
+       {
+        "en": "Also informally pronounced and spelled なんか.",
+        "bruto": "* Also informally pronounced and spelled {{ja-r|なんか}}."
+       }
+      ],
+      "deriv": []
+     }
+    ]
+   },
+   "何も": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "nothing at all, not anything",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "あそこには[何も]ありません。",
+          "kana": "あそこ に は [なに も] ありません。",
+          "en": "There is not a single thing over there.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [
+       {
+        "en": "Always used with negative verbs, such as ない and the negative formal ません.",
+        "bruto": "* Always used with negative verbs, such as {{m|ja|ない|tr=nai}} and the negative formal {{m|ja|ません|tr=masen}}."
+       }
+      ],
+      "deriv": []
+     }
+    ]
+   },
+   "どこか": {
+    "secs": [
+     {
+      "pos": "Noun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "anywhere, somewhere",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "彼は、[どこか]へ行ってしまった。",
+          "kana": "かれ は、 [どこ か] へ いって しまった。",
+          "en": "He has left for somewhere.",
+          "lit": null
+         },
+         {
+          "jp": "私は、[どこか]で傘を置き忘れた。",
+          "kana": "わたし は、 [どこ か] で かさ を おきわすれた。",
+          "en": "I lost my umbrella somewhere.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [
+       {
+        "en": "This term usually requires particles to specify the direction or the position, such as the English equivalents to “to”: へ, に; and “at”: で, に.",
+        "bruto": "* This term usually requires particles to specify the direction or the position, such as the English equivalents to “[[to]]”: {{ja-r|へ|rom=e}}, {{ja-r|に}}; and “[[at]]”: {{ja-r|で}}, {{ja-r|に|linkto=}}."
+       }
+      ],
+      "deriv": [
+       {
+        "k": "どっか",
+        "kana": "どっか"
+       }
+      ]
+     },
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "anyhow, somehow, one way or another",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "いつか": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "sometime, at some point",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "suddenly, before one knows it",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "sooner or later",
+        "rot": [],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": [
+       {
+        "k": "いつ か しら",
+        "kana": "いつかしら"
+       },
+       {
+        "k": "いつ か は",
+        "kana": "いつかは"
+       }
+      ]
+     }
+    ]
+   },
+   "いつも": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "always, invariably, all the time",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "usually",
+        "rot": [],
+        "ex": []
+       },
+       {
+        "nivel": 1,
+        "en": "(with a negative verb) never",
+        "rot": [
+         "with a negative verb"
+        ],
+        "ex": []
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     },
+     {
+      "pos": "Noun",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "the usual, ordinary",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[いつも]の昼食を食べた。",
+          "kana": "[いつも] の ちゅうしょく を たべた。",
+          "en": "He ate his usual (for) lunch.",
+          "lit": null
+         },
+         {
+          "jp": "これは例外で、[いつも]とは違います。",
+          "kana": "これ は れいがい で、 [いつも] と は ちがいます。",
+          "en": "This is an exception, and is different from the usual.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   },
+   "何でも": {
+    "secs": [
+     {
+      "pos": "Adverb",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "apparently, it seems, it looks like",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "[何でも]近く結婚するらしい。",
+          "kana": "[なん でも] ちかく けっこん するらしい。",
+          "en": "It seems like the wedding will happen soon.",
+          "lit": null
+         }
+        ]
+       },
+       {
+        "nivel": 1,
+        "en": "no matter what, by all means",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "これが[何でも]やりぬこう。",
+          "kana": "これ が [なん でも] やりぬこう。",
+          "en": "Let's get this done however we can.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     },
+     {
+      "pos": "Phrase",
+      "defs": [
+       {
+        "nivel": 1,
+        "en": "anything; whatever one likes",
+        "rot": [],
+        "ex": [
+         {
+          "jp": "この犬はほとんど[何でも]食べます。",
+          "kana": "この いぬ は ほとんど [なんでも] たべます。",
+          "en": "This dog eats almost anything.",
+          "lit": null
+         }
+        ]
+       }
+      ],
+      "usos": [],
+      "deriv": []
+     }
+    ]
+   }
+  },
+  "tab": [
+   {
+    "r": [
+     "kore"
+    ],
+    "kana": [
+     "これ"
+    ],
+    "kanji": "此れ",
+    "en": "this thing / these things (close to the 1st person)"
+   },
+   {
+    "r": [
+     "sore"
+    ],
+    "kana": [
+     "それ"
+    ],
+    "kanji": "其れ",
+    "en": "that thing / those things (close to the 2nd person)"
+   },
+   {
+    "r": [
+     "are"
+    ],
+    "kana": [
+     "あれ"
+    ],
+    "kanji": "彼れ",
+    "en": "that thing / those things (far from both the 1st and 2nd persons)"
+   },
+   {
+    "r": [
+     "dore"
+    ],
+    "kana": [
+     "どれ"
+    ],
+    "kanji": "何れ",
+    "en": "which thing(s)?"
+   },
+   {
+    "r": [
+     "kochira",
+     "kotchi"
+    ],
+    "kana": [
+     "こちら",
+     "こっち"
+    ],
+    "kanji": "此方",
+    "en": "this / here (close to the 1st person)"
+   },
+   {
+    "r": [
+     "sochira",
+     "sotchi"
+    ],
+    "kana": [
+     "そちら",
+     "そっち"
+    ],
+    "kanji": "其方",
+    "en": "that / there (close to the 2nd person)"
+   },
+   {
+    "r": [
+     "achira",
+     "atchi"
+    ],
+    "kana": [
+     "あちら",
+     "あっち"
+    ],
+    "kanji": "彼方",
+    "en": "that / there (far from both the 1st and 2nd persons)"
+   },
+   {
+    "r": [
+     "dochira",
+     "dotchi"
+    ],
+    "kana": [
+     "どちら",
+     "どっち"
+    ],
+    "kanji": "何方",
+    "en": "what / where"
    }
   ]
  }
