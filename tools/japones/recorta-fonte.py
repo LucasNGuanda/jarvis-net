@@ -8,7 +8,7 @@ Sem pasta: só confere se algum caractere japonês do site ficou fora da fonte r
 RODAR DE NOVO sempre que um texto novo em japonês entrar no site. Precisa de: pip install fonttools brotli."""
 import glob, os, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-FAIXAS = [(0x3000, 0x30FF), (0x31F0, 0x31FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xFF00, 0xFFEF)]
+FAIXAS = [(0x2E80, 0x2FDF), (0x3000, 0x30FF), (0x31F0, 0x31FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xFF00, 0xFFEF), (0x20000, 0x3FFFF)]
 jp = lambda c: any(a <= ord(c) <= b for a, b in FAIXAS)
 usados = set()
 arqs = [os.path.join(RAIZ, "index.html")] + glob.glob(os.path.join(RAIZ, "assets", "**", "*.js"), recursive=True) + glob.glob(os.path.join(RAIZ, "temas", "**", "*.js"), recursive=True)
