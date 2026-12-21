@@ -98,7 +98,7 @@ window.CATALOGO.push(
     ["JG17","Querer, poder e dever",[],true],
     ["JG18","Perguntas e palavras interrogativas",[],true],
     ["JG19","Juntar orações: conectores e orações que explicam um substantivo",[],true],
-    ["JG20","Keigo: os níveis de polidez",[]],
+    ["JG20","Keigo: os níveis de polidez",[],true],
   ] },
   { id:"JL", area:"japleit", letra:"JL", cor:"--mK3", nome:"Leitura", desc:"Frases e textos curtos, os kanji do primeiro ano e o vocabulário de exatas.", temas:[
     ["JL01","Frases só em kana",[]],

@@ -1609,6 +1609,109 @@ _cj = gr.find("Examples of conjunctions:")
 sai["juntar"] = {"conj_ex": re.findall(r"\{\{nihongo3\|'([^']*)'\|([^|{}]*)\|([^|{}]*)\}\}", gr[_cj:_cj + 300]) if _cj >= 0 else []}
 if len(sai["juntar"]["conj_ex"]) != 2: erros.append("exemplos de conjunção: " + str(sai["juntar"]["conj_ex"]))
 
+
+# ---------------------------------------------------------------- 23. keigo (JG20): "Honorific speech in Japanese" e "Japanese honorifics"
+ho23 = le("Honorific_speech_in_Japanese"); hj23 = le("Japanese_honorifics")
+def _rb23(t, kana=False): return re.sub(r"\{\{ruby-ja\|([^|{}]*)\|([^|{}]*)\}\}", r"\2" if kana else r"\1", t)
+def _c23(t):
+    t = re.sub(r"<ref[^>]*/>|<ref.*?</ref>|\{\{rp\|[^{}]*\}\}|\{\{cn\|[^{}]*\}\}|\{\{citation needed\|[^{}]*\}\}", "", t, flags=re.S)
+    t = _rb23(t)
+    def nh(m):
+        p = [x for x in m.group(2).split("|") if "=" not in x]
+        while len(p) < 3: p.append("")
+        en, ja, ro = p[0].strip(), p[1].strip(), p[2].strip()
+        s = ", ".join(x for x in (ja, ro) if x)
+        return (en + " (" + s + ")") if en else (ja + (" (" + ro + ")" if ro else ""))
+    for _ in range(3): t = re.sub(r"\{\{(Nihongo krt|nihongo krt|Nihongo|nihongo|nihongo3)\|([^{}]*)\}\}", nh, t)
+    t = re.sub(r"\{\{lang\|[^|{}]*\|([^{}|]*)(?:\|[^{}]*)?\}\}", r"\1", t)
+    t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t).replace("'''", "").replace("''", "")
+    return re.sub(r"\s+", " ", t).strip()
+def nota23(chave, txt, pagina, comeco, fim):
+    a = txt.find(comeco)
+    if a < 0: erros.append("nota sem trecho: " + chave); return
+    b = txt.find(fim, a)
+    if b < 0: erros.append("nota sem fim: " + chave); return
+    bruto = txt[a:b + len(fim)]; en = _c23(bruto)
+    if "{{" in en or "}}" in en or "<" in en: erros.append("nota com resto de modelo: %s → %s" % (chave, en[:200]))
+    sai["notas"][chave] = {"en": en, "pagina": pagina, "trecho": bruto[:400]}
+HS = "Honorific_speech_in_Japanese"; HJ = "Japanese_honorifics"
+for c, a, b in [
+    ("kg_tipos", "Honorifics in Japanese, or", "also translated as modest language."),
+    ("kg_ref", "Linguistically the first is an", "used for someone being talked ''about''."),
+    ("kg_suru", "For example, the standard form of the", "can coexist with addressee honorific ''-masu''."),
+    ("kg_teinei", "is characterized by the use of the sentence ending", "towards neutral objects."),
+    ("kg_teinei2", "Polite language can be used to refer", "those of other people."),
+    ("kg_son", "is a special form or alternative word used when talking about superiors and customers.", "It is not used to talk about oneself."),
+    ("kg_son_poder", "In general, respectful language is directed at those in positions of power", "a customer."),
+    ("kg_son_verbo", "Verbs may also be changed to respectful forms.", "''yomareru''."),
+    ("kg_kata", "The normal Japanese word for person", "rather than a ''hito''."),
+    ("kg_ken", "In general, humble language is used when describing one's actions", "assist the other person."),
+    ("kg_ken_verbo", "Similar to respectful language, verbs can also change their form", "''o mochi shimasu''."),
+    ("kg_trem", "as in the common phrase 電車が参ります", "at rail stations."),
+    ("kg_sufixo", "In humble language, name suffixes are dropped", "referring to another person."),
+    ("kg_mono", "The word {{Nihongo||人|hito}}, meaning", "becomes {{Nihongo||者|mono}}."),
+    ("kg_resp", "form shows respect to the subject of the sentence.", "form shows respect to the subject of the sentence."),
+    ("kg_hum", "form gives respect to the (", "to humble the speaker."),
+    ("kg_fim", "Since verbs come at the end of the sentence in Japanese", "at the very end of each sentence."),
+    ("kg_humobj", "Thus a ''humble'' sentence is unlikely to take a third person subject.", "is unlikely to occur."),
+    ("kg_pref_uso", "honorific prefixes are used when referring to or speaking with a social superior", "or those of one's in-group."),
+    ("kg_chumon", "For example, when referring to one's own order at a restaurant", "someone else's family)."),
+    ("kg_meio", "The honorific prefix generally does not fall in the middle.", "The honorific prefix generally does not fall in the middle."),
+    ("kg_pedido_kure", "The plainest form adds ''kure''", "less forceful than \"tabero\"."),
+    ("kg_pedido_kudasai", "Going up one scale in politeness, the more polite verb ''kudasai'' is added.", "For example, ''tabete kudasai''."),
+    ("kg_nasai", "More polite, but still strict, is the ''nasai'' suffix", "given by a parent to a child.")]: nota23(c, ho23, HS, a, b)
+nota23("kg_ogo", hj23, HJ, "''O-'' is used for words with Japanese roots", "words with Chinese roots")
+for c, a, b in [("kg_san", "is the most commonplace honorific and is a title of respect", "used between equals of any age."),
+                ("kg_sama", "is a more respectful version for individuals of a higher rank than oneself.", "is a more respectful version for individuals of a higher rank than oneself."),
+                ("kg_kun", "is generally used by people of senior status addressing or referring to those of junior status", "among male friends."),
+                ("kg_chan", "expresses that the speaker finds a person endearing.", "expresses that the speaker finds a person endearing."),
+                ("kg_senpai", "is used to address or refer to one's older or more senior colleagues", "but never addressed as such."),
+                ("kg_sensei", "is used to refer to or address teachers, doctors, politicians, lawyers, and other authority figures.", "other authority figures.")]: nota23(c, hj23, HJ, a, b)
+kg = {}
+# tabela dos verbos de forma própria
+a = ho23.find("|+ Irregular respectful verb forms"); b = ho23.find("|}", a)
+tab = ho23[a:b] if a >= 0 and b > a else ""
+if not tab: erros.append("tabela de verbos respeitosos não achada")
+def _krt23(cel):
+    out = []
+    for m in re.finditer(r"\{\{nihongo krt\|\|((?:[^{}|]|\{\{ruby-ja\|[^{}]*\}\})*)\|([^|{}]*)(?:\|((?:[^{}]|\[\[[^\]]*\]\])*))?\}\}(?:<sup>(\d)</sup>)?", cel):
+        k = _rb23(m.group(1)); kn = _rb23(m.group(1), True)
+        out.append({"k": k, "kana": kn if re.fullmatch(r"[\u3040-\u30ff]+", kn) else None, "r": m.group(2), "nota": _c23(m.group(3) or ""), "sup": m.group(4)})
+    return out
+linhas23 = []
+for bl in tab.split("\n|-")[1:]:
+    cel = [x[2:] for x in bl.strip().split("\n") if x.startswith("| ") or x == "|"]
+    if not cel: continue
+    if len(cel) != 5: erros.append("linha da tabela de verbos com %d casas: %s" % (len(cel), bl[:80])); continue
+    linhas23.append({"en": _c23(re.sub(r"<sup>\d</sup>", "", cel[0])), "sup": re.findall(r"<sup>(\d)</sup>", cel[0]), "dic": _krt23(cel[1]), "pol": _krt23(cel[2]), "resp": _krt23(cel[3]), "hum": _krt23(cel[4]), "trecho": bl[:300]})
+kg["verbos"] = linhas23
+kg["rodape"] = [_c23(x) for x in re.findall(r"\n:<sup>\d</sup> ([^\n]*)", ho23[b:b + 900])]
+# os três níveis com 待つ
+a = ho23.find("| Plain form"); b = ho23.find("|}", a)
+kg["matsu"] = [{"rot": m.group(1).strip(), "jp": m.group(2).strip(), "ro": m.group(3).strip(), "en": m.group(4).strip()} for m in re.finditer(r"\| ([^\n|]+)\n\| ([^\n]+)\n''([^']+)''\n<br>([^\n]+)", ho23[a:b])]
+if len(kg["matsu"]) != 3: erros.append("exemplos de 待つ: %d" % len(kg["matsu"]))
+# pedidos: a escala de よろしく
+a = ho23.find("==Requests=="); b = ho23.find("When making requests", a)
+kg["pedidos"] = []; _ant = a
+for m in re.finditer(r"\n:([^\n']+)\n:''([^'\n]+)''", ho23[a:b]):
+    kg["pedidos"].append({"jp": _rb23(m.group(1)).strip(), "ro": m.group(2).strip(), "antes": _c23(ho23[_ant:a + m.start()])[-400:]}); _ant = a + m.end()
+if len(kg["pedidos"]) != 5: erros.append("escala de pedidos: %d" % len(kg["pedidos"]))
+# títulos (sufixos de nome)
+a = ho23.find("The most common honorifics include:"); b = ho23.find("|}", a)
+kg["titulos"] = []
+for bl in ho23[a:b].split("\n|-")[1:]:
+    cel = [x[1:] for x in bl.strip().split("\n") if x.startswith("|")]
+    if len(cel) != 3: continue
+    m = re.match(r"''(?:\[\[(?:[^|\]]*\|)?)?([A-Za-zō]+)(?:\]\])?'' \(([^)]*)\)", cel[0].strip())
+    if not m: erros.append("título sem forma: " + cel[0]); continue
+    kg["titulos"].append({"r": m.group(1).lower(), "ja": [x.strip() for x in re.split(r"[、,]", m.group(2))], "en": _c23(cel[1]), "uso": _c23(cel[2])})
+if len(kg["titulos"]) != 7: erros.append("títulos: %d" % len(kg["titulos"]))
+# palavras embelezadas
+a = ho23.find("===Word beautification==="); b = ho23.find("==Usage==", a)
+kg["bikago"] = [{"jp": m.group(1), "ro": m.group(2), "en": m.group(3)} for m in re.finditer(r"\n: \{\{lang\|ja\|([^{}]*)\}\}\n: \{\{lang\|ja-Latn\|([^{}]*)\}\}\n: ([^\n<]*)", ho23[a:b])]
+if len(kg["bikago"]) != 2: erros.append("exemplos de bikago: %d" % len(kg["bikago"]))
+sai["keigo"] = kg
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

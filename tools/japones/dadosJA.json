@@ -3071,6 +3071,161 @@
    "en": "Although called \"conjunctions\", conjunctions in Japanese are – as their English translations show – actually a kind of adverb:",
    "pagina": "Japanese_grammar",
    "trecho": "Although called \"conjunctions\", conjunctions in Japanese are – as their English translations show – actually a kind of adverb:"
+  },
+  "kg_tipos": {
+   "en": "Honorifics in Japanese, or 敬語 (keigo), fall under three main categories: polite language (丁寧語, teineigo), respectful language (尊敬語, sonkeigo), and humble language (謙譲語, kenjōgo), also translated as modest language.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Honorifics in Japanese, or {{Nihongo||{{ruby-ja|敬|けい}}{{ruby-ja|語|ご}}|keigo|lead=yes}}, fall under three main categories: {{Nihongo|polite language|{{ruby-ja|丁|てい}}{{ruby-ja|寧|ねい}}{{ruby-ja|語|ご}}|teineigo|lead=yes}}, {{Nihongo|respectful language|{{ruby-ja|尊|そん}}{{ruby-ja|敬|けい}}{{ruby-ja|語|ご}}|sonkeigo|lead=yes}}, and {{Nihongo|humble language|{{ruby-ja|謙|けん}}{{ruby-ja|譲|じょう}}{{ruby-ja|語|ご}}|kenjō"
+  },
+  "kg_ref": {
+   "en": "Linguistically the first is an addressee honorific, used for someone being talked to, and the latter two are referent honorifics, used for someone being talked about.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Linguistically the first is an [[Interlocutor (linguistics)|addressee]] honorific, used for someone being talked ''to'', and the latter two are referent honorifics, used for someone being talked ''about''."
+  },
+  "kg_suru": {
+   "en": "For example, the standard form of the verb \"to do\" is する (suru). This form is appropriate with family members and close friends. The polite form of する (suru), the addressee honorific, is します (shimasu). This form is appropriate in most daily interactions. When showing respect, such as when talking about a customer or a superior, however, the respectful word なさる (nasaru) and its polite form nasaimasu are used, and when referring to one's own actions or the actions of a group member, the humble word itasu and its polite form いたします (itashimasu) are used. These respectful and humble words are referent honorifics, and thus can coexist with addressee honorific -masu.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "For example, the standard form of the [[Japanese verb conjugation|verb]] \"to do\" is {{Nihongo||する|suru}}.  This form is appropriate with family members and close friends.  The polite form of {{Nihongo||する|suru}}, the addressee honorific, is {{Nihongo||します|shimasu}}.  This form is appropriate in most daily interactions.  When showing respect, such as when talking about a customer or a superior, how"
+  },
+  "kg_teinei": {
+   "en": "is characterized by the use of the sentence ending desu (です) and the verb ending masu (ます) and the use of prefixes such as o (お) and go (ご) towards neutral objects.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "is characterized by the use of the sentence ending ''desu'' (です) and the verb ending ''masu'' (ます) and the use of [[prefix]]es such as ''o'' (お) and ''go'' (ご) towards neutral objects."
+  },
+  "kg_teinei2": {
+   "en": "Polite language can be used to refer to one's own actions or those of other people.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Polite language can be used to refer to one's own actions or those of other people."
+  },
+  "kg_son": {
+   "en": "is a special form or alternative word used when talking about superiors and customers. It is not used to talk about oneself.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "is a special form or alternative word used when talking about superiors and customers. It is not used to talk about oneself."
+  },
+  "kg_son_poder": {
+   "en": "In general, respectful language is directed at those in positions of power; for example, a superior at work, or a customer.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "In general, respectful language is directed at those in positions of power; for example, a superior at work, or a customer."
+  },
+  "kg_son_verbo": {
+   "en": "Verbs may also be changed to respectful forms. One respectful form is a modification of the verb with a prefix and a polite suffix. For example, 読む, yomu (read) becomes o-yomi ni naru, with the prefix o- added to the i-form of the verb, and the verb ending ni naru. The verb ending -(r)areru can also be used, such as yomareru.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Verbs may also be changed to respectful forms. One respectful form is a modification of the verb with a prefix and a polite suffix. For example, {{ruby-ja|読|よ}}む, ''yomu'' (read) becomes ''o-yomi ni naru'', with the prefix ''o-'' added to the i-form of the verb, and the verb ending ''ni naru''.  The verb ending ''-(r)areru'' can also be used, such as ''yomareru''."
+  },
+  "kg_kata": {
+   "en": "The normal Japanese word for person 人 (hito) becomes 方 (kata) in respectful language. Thus, a customer would normally be expected to be referred to as a kata rather than a hito.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "The normal Japanese word for person {{Nihongo||人|hito}} becomes {{Nihongo||方|kata}} in respectful language. Thus, a customer would normally be expected to be referred to as a ''kata'' rather than a ''hito''."
+  },
+  "kg_ken": {
+   "en": "In general, humble language is used when describing one's actions or the actions of a person in one's in-group to others such as customers in business. Humble language tends to imply that one's actions are taking place in order to assist the other person.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "In general, humble language is used when describing one's actions or the actions of a person in one's in-group to others such as customers in business. Humble language tends to imply that one's actions are taking place in order to assist the other person."
+  },
+  "kg_ken_verbo": {
+   "en": "Similar to respectful language, verbs can also change their form by adding a prefix and the verb \"suru\" or \"itasu\". For example, motsu (carry) becomes o mochi shimasu.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Similar to respectful language, verbs can also change their form by adding a prefix and the verb \"suru\" or \"itasu\". For example, ''motsu'' (carry) becomes ''o mochi shimasu''."
+  },
+  "kg_trem": {
+   "en": "as in the common phrase 電車が参ります (densha ga mairimasu \"a train is arriving\") at rail stations.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "as in the common phrase 電車が参ります (''densha ga mairimasu'' \"a train is arriving\") at rail stations."
+  },
+  "kg_sufixo": {
+   "en": "In humble language, name suffixes are dropped when referring to people from inside one's group. Thus, Japanese-speaking company executives would introduce themselves and their team by saying \"I am Gushiken, the president, and this is Niwa, the CEO\", dropping the honorific that would otherwise be expected when referring to another person.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "In humble language, name suffixes are dropped when referring to people from inside one's group. Thus, Japanese-speaking company executives would introduce themselves and their team by saying \"I am Gushiken, the president, and this is Niwa, the CEO\", dropping the honorific that would otherwise be expected when referring to another person."
+  },
+  "kg_mono": {
+   "en": "The word 人 (hito), meaning \"person\", becomes 者 (mono).",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "The word {{Nihongo||人|hito}}, meaning \"person\", becomes {{Nihongo||者|mono}}."
+  },
+  "kg_resp": {
+   "en": "form shows respect to the subject of the sentence.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "form shows respect to the subject of the sentence."
+  },
+  "kg_hum": {
+   "en": "form gives respect to the (direct or indirect) object or to the listener by a variety of means, the most common being to humble the speaker.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "form gives respect to the (''[[direct object|direct]]'' or ''[[indirect object|indirect]]'') ''object'' or to the ''listener'' by a variety of means, the most common being to humble the speaker."
+  },
+  "kg_fim": {
+   "en": "Since verbs come at the end of the sentence in Japanese, most of the factors of formality, politeness, and respect are expressed at the very end of each sentence.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Since verbs come at the end of the sentence in Japanese, most of the factors of formality, politeness, and respect are expressed at the very end of each sentence."
+  },
+  "kg_humobj": {
+   "en": "Thus a humble sentence is unlikely to take a third person subject. For example, a sentence like jon ga sensei o o machi suru (John waits for the teacher) is unlikely to occur.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Thus a ''humble'' sentence is unlikely to take a third person subject. For example, a sentence like ''jon ga sensei o o machi suru'' (John waits for the teacher) is unlikely to occur."
+  },
+  "kg_pref_uso": {
+   "en": "honorific prefixes are used when referring to or speaking with a social superior, or speaking about a superior's actions or possessions, but not usually when referring to oneself or one's own actions or possessions, or those of one's in-group.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "honorific prefixes are used when referring to or speaking with a social superior, or speaking about a superior's actions or possessions, but not usually when referring to oneself or one's own actions or possessions, or those of one's in-group."
+  },
+  "kg_chumon": {
+   "en": "For example, when referring to one's own order at a restaurant, one would use chūmon, but when referring to a customer's order, the restaurant staff would use go-chūmon. Similarly, kazoku means \"my family\", while go-kazoku means \"your family\" (or, broadly speaking, someone else's family).",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "For example, when referring to one's own order at a restaurant, one would use {{lang|ja-Latn|chūmon}}, but when referring to a customer's order, the restaurant staff would use {{lang|ja-Latn|go-chūmon}}.  Similarly, {{lang|ja-Latn|kazoku}} means \"my family\", while {{lang|ja-Latn|go-kazoku}} means \"your family\" (or, broadly speaking, someone else's family)."
+  },
+  "kg_meio": {
+   "en": "The honorific prefix generally does not fall in the middle.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "The honorific prefix generally does not fall in the middle."
+  },
+  "kg_pedido_kure": {
+   "en": "The plainest form adds kure, an irregular form of the verb kureru, to the te form. For example, tabete kure or kutte kure: \"eat it\", less forceful than \"tabero\".",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "The plainest form adds ''kure'', an irregular form of the verb ''kureru'', to the te form. For example, ''tabete kure'' or ''kutte kure'': \"eat it\", less forceful than \"tabero\"."
+  },
+  "kg_pedido_kudasai": {
+   "en": "Going up one scale in politeness, the more polite verb kudasai is added. For example, tabete kudasai.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "Going up one scale in politeness, the more polite verb ''kudasai'' is added. For example, ''tabete kudasai''."
+  },
+  "kg_nasai": {
+   "en": "More polite, but still strict, is the nasai suffix, which attaches to the i-form of the verb. This originates in the polite verb nasaru. Tabenasai thus is an order perhaps given by a parent to a child.",
+   "pagina": "Honorific_speech_in_Japanese",
+   "trecho": "More polite, but still strict, is the ''nasai'' suffix, which attaches to the i-form of the verb. This originates in the polite verb ''nasaru''. ''Tabenasai'' thus is an order perhaps given by a parent to a child."
+  },
+  "kg_ogo": {
+   "en": "O- is used for words with Japanese roots, while go- is used for words with Chinese roots",
+   "pagina": "Japanese_honorifics",
+   "trecho": "''O-'' is used for words with Japanese roots, while ''go-'' is used for words with Chinese roots"
+  },
+  "kg_san": {
+   "en": "is the most commonplace honorific and is a title of respect typically used between equals of any age.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "is the most commonplace honorific and is a title of respect typically used between equals of any age."
+  },
+  "kg_sama": {
+   "en": "is a more respectful version for individuals of a higher rank than oneself.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "is a more respectful version for individuals of a higher rank than oneself."
+  },
+  "kg_kun": {
+   "en": "is generally used by people of senior status addressing or referring to those of junior status, or it can be used when referring to men in general, male children or male teenagers, or among male friends.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "is generally used by people of senior status addressing or referring to those of junior status, or it can be used when referring to men in general, male children or male teenagers, or among male friends."
+  },
+  "kg_chan": {
+   "en": "expresses that the speaker finds a person endearing.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "expresses that the speaker finds a person endearing."
+  },
+  "kg_senpai": {
+   "en": "is used to address or refer to one's older or more senior colleagues/students in a school, workplace, dojo, or sports club. Junior members of a group are referred to as 後輩, こうはい (kōhai), but never addressed as such.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "is used to address or refer to one's older or more senior colleagues/students in a school, workplace, dojo, or sports club. Junior members of a group are referred to as {{nihongo||後輩, こうはい|kōhai|\"junior\"}}, but never addressed as such."
+  },
+  "kg_sensei": {
+   "en": "is used to refer to or address teachers, doctors, politicians, lawyers, and other authority figures.",
+   "pagina": "Japanese_honorifics",
+   "trecho": "is used to refer to or address teachers, doctors, politicians, lawyers, and other authority figures."
   }
  },
  "notas_brutas": {
@@ -35543,6 +35698,843 @@
     "また",
     "mata"
    ]
+  ]
+ },
+ "keigo": {
+  "verbos": [
+   {
+    "en": "see / look / watch",
+    "sup": [],
+    "dic": [
+     {
+      "k": "見る",
+      "kana": "みる",
+      "r": "miru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "見ます",
+      "kana": "みます",
+      "r": "mimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "ご覧になる",
+      "kana": "ごらんになる",
+      "r": "go-ran ni naru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "拝見する",
+      "kana": "はいけんする",
+      "r": "haiken suru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| see / look / watch\n| {{nihongo krt||{{ruby-ja|見|み}}る|miru}}\n| {{nihongo krt||{{ruby-ja|見|み}}ます|mimasu}}\n| {{nihongo krt||ご{{ruby-ja|覧|らん}}になる|go-ran ni naru}}\n| {{nihongo krt||{{ruby-ja|拝|はい}}{{ruby-ja|見|けん}}する|haiken suru}}"
+   },
+   {
+    "en": "meet",
+    "sup": [],
+    "dic": [
+     {
+      "k": "会う",
+      "kana": "あう",
+      "r": "au",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "会います",
+      "kana": "あいます",
+      "r": "aimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "お会いになる",
+      "kana": "おあいになる",
+      "r": "o-ai ni naru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "お目に掛かる",
+      "kana": "おめにかかる",
+      "r": "o-me ni kakaru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| meet\n| {{nihongo krt||{{ruby-ja|会|あ}}う|au}}\n| {{nihongo krt||{{ruby-ja|会|あ}}います|aimasu}}\n| {{nihongo krt||お{{ruby-ja|会|あ}}いになる|o-ai ni naru}}\n| {{nihongo krt||お{{ruby-ja|目|め}}に{{ruby-ja|掛|か}}かる|o-me ni kakaru}}"
+   },
+   {
+    "en": "be (inanimate)",
+    "sup": [
+     "1"
+    ],
+    "dic": [
+     {
+      "k": "ある",
+      "kana": "ある",
+      "r": "aru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "あります",
+      "kana": "あります",
+      "r": "arimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [],
+    "hum": [
+     {
+      "k": "ござる",
+      "kana": "ござる",
+      "r": "gozaru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| be ''(inanimate)''<sup>1</sup>\n| {{nihongo krt||ある|aru}}\n| {{nihongo krt||あります|arimasu}}\n| \n| {{nihongo krt||ござる|gozaru}}"
+   },
+   {
+    "en": "be (animate)",
+    "sup": [
+     "1"
+    ],
+    "dic": [
+     {
+      "k": "いる",
+      "kana": "いる",
+      "r": "iru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "います",
+      "kana": "います",
+      "r": "imasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "いらっしゃる",
+      "kana": "いらっしゃる",
+      "r": "irassharu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "おる",
+      "kana": "おる",
+      "r": "oru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| be ''(animate)''<sup>1</sup>\n| {{nihongo krt||いる|iru}}\n| {{nihongo krt||います|imasu}}\n| {{nihongo krt||いらっしゃる|irassharu}}\n| {{nihongo krt||おる|oru}}"
+   },
+   {
+    "en": "come / go",
+    "sup": [
+     "1"
+    ],
+    "dic": [
+     {
+      "k": "来る",
+      "kana": "くる",
+      "r": "kuru",
+      "nota": "come",
+      "sup": null
+     },
+     {
+      "k": "行く",
+      "kana": "いく",
+      "r": "iku",
+      "nota": "go",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "来ます",
+      "kana": "きます",
+      "r": "kimasu",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "行きます",
+      "kana": "いきます",
+      "r": "ikimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "おいでになる",
+      "kana": "おいでになる",
+      "r": "o-ide ni naru",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "いらっしゃる",
+      "kana": "いらっしゃる",
+      "r": "irassharu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "伺う",
+      "kana": "うかがう",
+      "r": "ukagau",
+      "nota": "to respectful location",
+      "sup": null
+     },
+     {
+      "k": "参る",
+      "kana": "まいる",
+      "r": "mairu",
+      "nota": "otherwise",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| come / go<sup>1</sup>\n| {{nihongo krt||{{ruby-ja|来|く}}る|kuru|come}}<br>{{nihongo krt||{{ruby-ja|行|い}}く|iku|go}}\n| {{nihongo krt||{{ruby-ja|来|き}}ます|kimasu}}<br>{{nihongo krt||{{ruby-ja|行|い}}きます|ikimasu}}\n| {{nihongo krt||おいでになる|o-ide ni naru}}<br>{{nihongo krt||いらっしゃる|irassharu}}\n\n| {{nihongo krt|"
+   },
+   {
+    "en": "know",
+    "sup": [],
+    "dic": [
+     {
+      "k": "知る",
+      "kana": "しる",
+      "r": "shiru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "知ります",
+      "kana": "しります",
+      "r": "shirimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "ご存じ",
+      "kana": "ごぞんじ",
+      "r": "go-zonji",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "存じ上げる",
+      "kana": null,
+      "r": "zonji ageru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| know\n| {{nihongo krt||{{ruby-ja|知|し}}る|shiru}}\n| {{nihongo krt||{{ruby-ja|知|し}}ります|shirimasu}}\n| {{nihongo krt||ご{{ruby-ja|存|ぞん}}じ|go-zonji}}\n| {{nihongo krt||存じ上げる|zonji ageru}}"
+   },
+   {
+    "en": "eat / drink",
+    "sup": [],
+    "dic": [
+     {
+      "k": "食べる",
+      "kana": null,
+      "r": "taberu",
+      "nota": "eat",
+      "sup": null
+     },
+     {
+      "k": "飲む",
+      "kana": null,
+      "r": "nomu",
+      "nota": "drink",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "食べます",
+      "kana": null,
+      "r": "tabemasu",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "飲みます",
+      "kana": null,
+      "r": "nomimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "召し上がる",
+      "kana": null,
+      "r": "meshi-agaru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "いただく",
+      "kana": "いただく",
+      "r": "itadaku",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| eat / drink\n| {{nihongo krt||食べる|taberu|eat}}<br>{{nihongo krt||飲む|nomu|drink}}\n| {{nihongo krt||食べます|tabemasu}}<br>{{nihongo krt||飲みます|nomimasu}}\n| {{nihongo krt||召し上がる|meshi-agaru}}\n| {{nihongo krt||いただく|itadaku}}"
+   },
+   {
+    "en": "receive",
+    "sup": [],
+    "dic": [
+     {
+      "k": "もらう",
+      "kana": "もらう",
+      "r": "morau",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "もらいます",
+      "kana": "もらいます",
+      "r": "moraimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [],
+    "hum": [
+     {
+      "k": "いただく",
+      "kana": "いただく",
+      "r": "itadaku",
+      "nota": "",
+      "sup": "2"
+     },
+     {
+      "k": "頂戴する",
+      "kana": null,
+      "r": "chōdai-suru",
+      "nota": "",
+      "sup": "2"
+     }
+    ],
+    "trecho": "\n| receive\n| {{nihongo krt||もらう|morau}}\n| {{nihongo krt||もらいます|moraimasu}}\n| \n| {{nihongo krt||いただく|itadaku}}<sup>2</sup><br>{{nihongo krt||頂戴する|chōdai-suru}}<sup>2</sup>"
+   },
+   {
+    "en": "give (when the receiver is respected)",
+    "sup": [],
+    "dic": [
+     {
+      "k": "あげる",
+      "kana": "あげる",
+      "r": "ageru",
+      "nota": "once the humble form",
+      "sup": null
+     },
+     {
+      "k": "やる",
+      "kana": "やる",
+      "r": "yaru",
+      "nota": "considered rude today, except in Kansai dialect",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "あげます",
+      "kana": "あげます",
+      "r": "agemasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [],
+    "hum": [
+     {
+      "k": "差しあげる",
+      "kana": null,
+      "r": "sashiageru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| give ''(when the receiver is respected)''\n| {{nihongo krt||あげる|ageru|once the humble form}}<br>{{nihongo krt||やる|yaru|considered rude today, except in [[Kansai dialect]]}}\n| {{nihongo krt||あげます|agemasu}}\n| \n| {{nihongo krt||差しあげる|sashiageru}}"
+   },
+   {
+    "en": "give (when the giver is respected)",
+    "sup": [],
+    "dic": [
+     {
+      "k": "くれる",
+      "kana": "くれる",
+      "r": "kureru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "くれます",
+      "kana": "くれます",
+      "r": "kuremasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "くださる",
+      "kana": "くださる",
+      "r": "kudasaru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [],
+    "trecho": "\n| give ''(when the giver is respected)''\n| {{nihongo krt||くれる|kureru}}\n| {{nihongo krt||くれます|kuremasu}}\n| {{nihongo krt||くださる|kudasaru}}\n| "
+   },
+   {
+    "en": "do",
+    "sup": [],
+    "dic": [
+     {
+      "k": "する",
+      "kana": "する",
+      "r": "suru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "します",
+      "kana": "します",
+      "r": "shimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "なさる",
+      "kana": "なさる",
+      "r": "nasaru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "致す",
+      "kana": null,
+      "r": "itasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| do\n| {{nihongo krt||する|suru}}\n| {{nihongo krt||します|shimasu}}\n| {{nihongo krt||なさる|nasaru}}\n| {{nihongo krt||致す|itasu}}"
+   },
+   {
+    "en": "say",
+    "sup": [],
+    "dic": [
+     {
+      "k": "言う",
+      "kana": null,
+      "r": "iu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "言います",
+      "kana": null,
+      "r": "iimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "おっしゃる",
+      "kana": "おっしゃる",
+      "r": "ossharu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [
+     {
+      "k": "申し上げる",
+      "kana": null,
+      "r": "mōshi-ageru",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "申す",
+      "kana": null,
+      "r": "mōsu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| say\n| {{nihongo krt||言う|iu}}\n| {{nihongo krt||言います|iimasu}}\n| {{nihongo krt||おっしゃる|ossharu}}\n| {{nihongo krt||申し上げる|mōshi-ageru}}<br>{{nihongo krt||申す|mōsu}}"
+   },
+   {
+    "en": "put on (clothing)",
+    "sup": [],
+    "dic": [
+     {
+      "k": "着る",
+      "kana": null,
+      "r": "kiru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "着ます",
+      "kana": null,
+      "r": "kimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "お召しになる",
+      "kana": null,
+      "r": "omeshi ni naru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [],
+    "trecho": "\n| put on ''(clothing)''\n| {{nihongo krt||着る|kiru}}\n| {{nihongo krt||着ます|kimasu}}\n| {{nihongo krt||お召しになる|omeshi ni naru}}\n| "
+   },
+   {
+    "en": "sleep",
+    "sup": [],
+    "dic": [
+     {
+      "k": "寝る",
+      "kana": null,
+      "r": "neru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "寝ます",
+      "kana": null,
+      "r": "nemasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "お休みになる",
+      "kana": null,
+      "r": "o-yasumi ni naru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [],
+    "trecho": "\n| sleep \n| {{nihongo krt||寝る|neru}}\n| {{nihongo krt||寝ます|nemasu}}\n| {{nihongo krt||お休みになる|o-yasumi ni naru}}\n| "
+   },
+   {
+    "en": "die",
+    "sup": [],
+    "dic": [
+     {
+      "k": "死ぬ",
+      "kana": null,
+      "r": "shinu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "死にます",
+      "kana": null,
+      "r": "shinimasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [
+     {
+      "k": "お亡くなりになる",
+      "kana": null,
+      "r": "o-nakunari ni naru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "hum": [],
+    "trecho": "\n| die\n| {{nihongo krt||死ぬ|shinu}}\n| {{nihongo krt||死にます|shinimasu}}\n| {{nihongo krt||お亡くなりになる|o-nakunari ni naru}}\n| "
+   },
+   {
+    "en": "ask",
+    "sup": [],
+    "dic": [
+     {
+      "k": "聞く",
+      "kana": null,
+      "r": "kiku",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "尋ねる",
+      "kana": null,
+      "r": "tazuneru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "聞きます",
+      "kana": null,
+      "r": "kikimasu",
+      "nota": "",
+      "sup": null
+     },
+     {
+      "k": "尋ねます",
+      "kana": null,
+      "r": "tazunemasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [],
+    "hum": [
+     {
+      "k": "伺う",
+      "kana": null,
+      "r": "ukagau",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| ask\n| {{nihongo krt||聞く|kiku}}<br>{{nihongo krt||尋ねる|tazuneru}}\n| {{nihongo krt||聞きます|kikimasu}}<br>{{nihongo krt||尋ねます|tazunemasu}}\n| \n| {{nihongo krt||伺う|ukagau}}"
+   },
+   {
+    "en": "visit",
+    "sup": [],
+    "dic": [
+     {
+      "k": "訪ねる",
+      "kana": null,
+      "r": "tazuneru",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "pol": [
+     {
+      "k": "訪ねます",
+      "kana": null,
+      "r": "tazunemasu",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "resp": [],
+    "hum": [
+     {
+      "k": "伺う",
+      "kana": null,
+      "r": "ukagau",
+      "nota": "",
+      "sup": null
+     }
+    ],
+    "trecho": "\n| visit\n| {{nihongo krt||訪ねる|tazuneru}}\n| {{nihongo krt||訪ねます|tazunemasu}}\n| \n| {{nihongo krt||伺う|ukagau}}\n"
+   }
+  ],
+  "rodape": [
+   "The distinction between these three verbs is lost in some respectful forms.",
+   "Both are the humble form of もらう (morau); it can also be used for related verbs like 食べる (taberu) and 飲む (nomu)."
+  ],
+  "matsu": [
+   {
+    "rot": "Plain form",
+    "jp": "ジョンさんが佐藤さんを待つ",
+    "ro": "Jon san ga Satō san o matsu.",
+    "en": "John waits for Sato."
+   },
+   {
+    "rot": "Respect for subject",
+    "jp": "先生がお待ちになる",
+    "ro": "Sensei ga o-machi-ni-naru.",
+    "en": "(The) teacher waits."
+   },
+   {
+    "rot": "Respect for object",
+    "jp": "先生をお待ちする",
+    "ro": "Sensei o o-machi-suru.",
+    "en": "We wait for you, Teacher."
+   }
+  ],
+  "pedidos": [
+   {
+    "jp": "よろしく頼む",
+    "ro": "yoroshiku tanomu",
+    "antes": "==Requests== Japanese requests and commands have many set forms depending on who is being addressed by whom. For example, the phrase \"I ask your favor\" (よろしくお願いします, yoroshiku o-negai shimasu), can take various forms. At the bottom of the scale comes"
+   },
+   {
+    "jp": "よろしく頼みます",
+    "ro": "yoroshiku tanomimasu",
+    "antes": "which might be used among close friends. Its more polite variant"
+   },
+   {
+    "jp": "よろしくお願いします",
+    "ro": "yoroshiku o-negai shimasu",
+    "antes": "might be used towards less familiar people or to superiors. Going up in politeness, the phrase"
+   },
+   {
+    "jp": "よろしくお願い致します",
+    "ro": "yoroshiku o-negai itashimasu",
+    "antes": "means the same thing, but is used in business settings. It is possible to go further, replacing the polite with the humble , to get"
+   },
+   {
+    "jp": "よろしくお願い申し上げます",
+    "ro": "yoroshiku o-negai mōshiagemasu",
+    "antes": ". In very formal Japanese, this may be replaced with an even more polite expression using the humble verb mōshiageru"
+   }
+  ],
+  "titulos": [
+   {
+    "r": "san",
+    "ja": [
+     "さん"
+    ],
+    "en": "Mr. / Ms.",
+    "uso": "Adults of equal status, informally and formally"
+   },
+   {
+    "r": "sama",
+    "ja": [
+     "様",
+     "さま"
+    ],
+    "en": "Sir / Ma'am",
+    "uso": "People of higher status (including deities, guests, customers)"
+   },
+   {
+    "r": "kun",
+    "ja": [
+     "君",
+     "くん"
+    ],
+    "en": "Boy, bro",
+    "uso": "People of junior status, boys, or among male friends"
+   },
+   {
+    "r": "chan",
+    "ja": [
+     "ちゃん"
+    ],
+    "en": "Little...",
+    "uso": "Small children, something or somebody cute, close friends"
+   },
+   {
+    "r": "tan",
+    "ja": [
+     "たん"
+    ],
+    "en": "Widdle...",
+    "uso": "Babies, moe anthropomorphisms"
+   },
+   {
+    "r": "senpai",
+    "ja": [
+     "先輩",
+     "せんぱい"
+    ],
+    "en": "–",
+    "uso": "Senior colleague or classmate"
+   },
+   {
+    "r": "sensei",
+    "ja": [
+     "先生",
+     "せんせい"
+    ],
+    "en": "Mr./Dr./Professor/etc.",
+    "uso": "Authority figures (teachers, doctors, lawyers, authors...)"
+   }
+  ],
+  "bikago": [
+   {
+    "jp": "お茶にお煎餅、よく合いますね。",
+    "ro": "O-cha ni o-senbei, yoku aimasu ne.",
+    "en": "Tea and rice crackers go well (together), don't they? "
+   },
+   {
+    "jp": "お宅様からいただいたお菓子は大変おいしゅうございました。",
+    "ro": "O-taku-sama kara itadaita o-kashi wa taihen o-ishū gozaimashita.",
+    "en": "The sweets you gave me were most delectable. "
+   }
   ]
  }
 }

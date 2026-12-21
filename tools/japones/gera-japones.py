@@ -330,6 +330,38 @@ NOTAS_PT.update({
     "jn_attr": "(a forma atributiva) vem antes do substantivo e serve para defini-lo ou classificá-lo, como uma oração adjetiva do português. No japonês moderno ela é quase idêntica à forma terminal, a não ser que, em geral, os verbos não vão para a forma polida; no japonês antigo as duas eram diferentes.",
     "jn_na": "Além disso, as palavras do tipo na se comportam de modo diferente no fim da frase e antes do substantivo.",
     "jn_conj": "Embora chamadas de \"conjunções\", as conjunções do japonês são, como mostram as traduções inglesas, um tipo de advérbio."})
+NOTAS_PT.update({
+    "kg_tipos": "O keigo, a fala honorífica do japonês, se divide em três categorias principais: a linguagem polida (丁寧語, teineigo), a respeitosa (尊敬語, sonkeigo) e a humilde (謙譲語, kenjōgo), também traduzida como modesta.",
+    "kg_ref": "Do ponto de vista da linguística, a primeira se dirige a quem ouve (com quem se fala), e as outras duas se referem a alguém (de quem se fala).",
+    "kg_suru": "Por exemplo, a forma comum do verbo \"fazer\" é する (suru), adequada com a família e com amigos próximos. A forma polida, dirigida a quem ouve, é します (shimasu), adequada à maior parte das situações do dia a dia. Para mostrar respeito, como ao falar de um cliente ou de um superior, usa-se a palavra respeitosa なさる (nasaru), com a forma polida nasaimasu; e, para as próprias ações ou as de alguém do próprio grupo, a palavra humilde itasu, com a forma polida いたします (itashimasu). Como estas se referem a alguém, podem conviver com o -masu, que se dirige a quem ouve.",
+    "kg_teinei": "(a linguagem polida) se caracteriza pelo fim de frase desu (です), pela terminação de verbo masu (ます) e pelos prefixos o (お) e go (ご) diante de coisas neutras.",
+    "kg_teinei2": "A linguagem polida pode se referir às próprias ações ou às de outras pessoas.",
+    "kg_son": "(a linguagem respeitosa) é uma forma especial, ou uma palavra diferente, usada quando se fala de superiores e de clientes. Não se usa para falar de si mesmo.",
+    "kg_son_poder": "Em geral, a linguagem respeitosa se dirige a quem está numa posição de poder; por exemplo, um superior no trabalho ou um cliente.",
+    "kg_son_verbo": "Os verbos também podem ir para a forma respeitosa. Uma das formas é mudar o verbo com um prefixo e uma terminação polida: 読む, yomu (ler), vira o-yomi ni naru, com o prefixo o- antes da forma em -i do verbo e a terminação ni naru. A terminação -(r)areru também serve: yomareru.",
+    "kg_kata": "A palavra comum para pessoa, 人 (hito), vira 方 (kata) na linguagem respeitosa. Por isso, espera-se que um cliente seja chamado de kata, e não de hito.",
+    "kg_ken": "Em geral, a linguagem humilde é usada para descrever as próprias ações, ou as de alguém do próprio grupo, para os outros, como clientes no trabalho. Ela costuma dar a entender que a ação é feita para ajudar a outra pessoa.",
+    "kg_ken_verbo": "Como na linguagem respeitosa, os verbos também podem mudar de forma, com um prefixo e o verbo suru ou itasu. Por exemplo, motsu (carregar) vira o mochi shimasu.",
+    "kg_trem": "como na frase comum 電車が参ります (densha ga mairimasu, \"o trem está chegando\") nas estações.",
+    "kg_sufixo": "Na linguagem humilde, os sufixos de nome caem quando se fala de alguém do próprio grupo. Por isso, diretores de uma empresa japonesa se apresentam dizendo \"sou Gushiken, o presidente, e este é Niwa, o diretor-geral\", sem o título que se usaria para falar de outra pessoa.",
+    "kg_mono": "A palavra 人 (hito), \"pessoa\", vira 者 (mono).",
+    "kg_resp": "(a linguagem respeitosa) mostra respeito ao sujeito da frase.",
+    "kg_hum": "(a linguagem humilde) mostra respeito ao objeto (direto ou indireto) ou a quem ouve, de vários jeitos; o mais comum é rebaixar quem fala.",
+    "kg_fim": "Como o verbo vem no fim da frase em japonês, quase tudo o que marca formalidade, polidez e respeito fica bem no fim de cada frase.",
+    "kg_humobj": "Por isso, uma frase humilde dificilmente tem um sujeito de terceira pessoa. Uma frase como jon ga sensei o o machi suru (John espera o professor) dificilmente aparece.",
+    "kg_pref_uso": "os prefixos honoríficos são usados quando se fala de um superior, com um superior, ou das ações e coisas de um superior; em geral não se usam para si mesmo, para as próprias ações e coisas, nem para as do próprio grupo.",
+    "kg_chumon": "Por exemplo, num restaurante, para o próprio pedido se usa chūmon, mas para o pedido do cliente os funcionários usam go-chūmon. Do mesmo modo, kazoku quer dizer \"minha família\", e go-kazoku, \"a sua família\" (ou a de outra pessoa).",
+    "kg_meio": "O prefixo honorífico, em geral, não fica no meio da palavra.",
+    "kg_pedido_kure": "A forma mais simples junta kure, uma forma irregular do verbo kureru, à forma -te. Por exemplo, tabete kure ou kutte kure: \"come isso\", menos forte que tabero.",
+    "kg_pedido_kudasai": "Subindo um degrau de polidez, junta-se o verbo mais polido kudasai: tabete kudasai.",
+    "kg_nasai": "Mais polido, mas ainda firme, é o sufixo nasai, que se junta à forma em -i do verbo; ele vem do verbo polido nasaru. Tabenasai é, por exemplo, uma ordem dos pais para um filho.",
+    "kg_ogo": "O- é usado em palavras de origem japonesa, e go-, em palavras de origem chinesa.",
+    "kg_san": "(san) é o título mais comum, um título de respeito usado em geral entre pessoas de mesmo status, de qualquer idade.",
+    "kg_sama": "(sama) é uma versão mais respeitosa, para pessoas de posição mais alta que a de quem fala.",
+    "kg_kun": "(kun) costuma ser usado por quem tem status mais alto ao falar com quem tem status mais baixo, ou de modo geral para homens, meninos e adolescentes, ou entre amigos homens.",
+    "kg_chan": "(chan) mostra que quem fala acha a pessoa querida, fofa.",
+    "kg_senpai": "(senpai) é usado para chamar ou se referir aos colegas mais antigos na escola, no trabalho, no dojô ou num clube esportivo. Os mais novos do grupo são chamados de 後輩 (kōhai), mas nunca tratados assim diretamente.",
+    "kg_sensei": "(sensei) é usado para chamar ou se referir a professores, médicos, políticos, advogados e outras figuras de autoridade."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1667,6 +1699,57 @@ JUNT = {"con": CON_L, "conInfo": CON_INFO, "sent": {k: {"con": v[0], "r": v[1], 
         "rel": REL_L, "na": NA_L, "conj": [{"en": a, "k": b, "r": c} for a, b, c in JN["conj_ex"]],
         "copAttr": [f["kana"] for r in D["copula"]["radicais"] if r["en"] == "Attributive form" for f in r["formas"]]}
 
+# ---------------------------------------------------------------- keigo (JG20)
+# Fontes: "Honorific speech in Japanese" (tabela dos verbos de forma própria, os três níveis com 待つ, a escala de よろしく,
+# os títulos, os exemplos de bikago) e "Japanese honorifics" (frases sobre cada título). À mão: só as traduções; a de cada
+# nível da escala exige um trecho inglês que esteja no texto em volta do exemplo.
+KG = D["keigo"]
+KV_PT = {"see / look / watch": "ver, olhar, assistir", "meet": "encontrar (alguém)", "be (inanimate)": "existir, estar (coisa)", "be (animate)": "existir, estar (ser vivo)",
+    "come / go": "vir / ir", "know": "saber, conhecer", "eat / drink": "comer / beber", "receive": "receber", "give (when the receiver is respected)": "dar (quando quem recebe é respeitado)",
+    "give (when the giver is respected)": "dar (quando quem dá é respeitado)", "do": "fazer", "say": "dizer", "put on (clothing)": "vestir (roupa)", "sleep": "dormir", "die": "morrer",
+    "ask": "perguntar", "visit": "visitar"}
+NOTA23_PT = {"": "", "come": "vir", "go": "ir", "eat": "comer", "drink": "beber", "to respectful location": "a um lugar de respeito", "otherwise": "nos outros casos",
+    "once the humble form": "antes era a forma humilde", "considered rude today, except in Kansai dialect": "hoje é considerado rude, menos no dialeto de Kansai"}
+ROD23_PT = ["Em algumas formas respeitosas, a diferença entre estes três verbos se perde.", "As duas são a forma humilde de もらう (receber); também servem para verbos parecidos, como 食べる (comer) e 飲む (beber)."]
+MATSU_PT = {"Plain form": ["forma simples", "John espera Sato."], "Respect for subject": ["respeito ao sujeito", "O professor espera."], "Respect for object": ["respeito ao objeto", "Nós esperamos pelo senhor, professor."]}
+PED_PT = [["entre amigos próximos", "among close friends"], ["com pessoas menos próximas ou com superiores", "towards less familiar people or to superiors"],
+    ["no trabalho, com clientes e colegas", "used in business settings"], ["mais além: o humilde 致します no lugar de します", "replacing the polite"],
+    ["japonês muito formal: o humilde 申し上げる", "In very formal Japanese"]]
+TIT_PT = {"san": ["senhor, senhora", "adultos de mesmo status, no informal e no formal"], "sama": ["senhor, senhora (mais respeitoso)", "pessoas de status mais alto (inclusive divindades, convidados, clientes)"],
+    "kun": ["menino, mano", "pessoas de status mais baixo, meninos, ou entre amigos homens"], "chan": ["pequeno, -inho", "crianças pequenas, algo ou alguém fofo, amigos próximos"],
+    "tan": ["ainda mais fofo que chan", "bebês e personagens fofos (moe)"], "senpai": ["—", "colega de trabalho ou de classe mais antigo"],
+    "sensei": ["professor, doutor", "figuras de autoridade (professores, médicos, advogados, autores…)"]}
+BIK_PT = {"お茶にお煎餅、よく合いますね。": "Chá e biscoito de arroz combinam bem, não é?", "お宅様からいただいたお菓子は大変おいしゅうございました。": "Os doces que o senhor me deu estavam deliciosos."}
+def _f23(L):
+    out = []
+    for x in L:
+        exige(x["nota"] in NOTA23_PT, "nota de célula sem tradução: " + x["nota"])
+        out.append(dict(x, notaPt=NOTA23_PT.get(x["nota"])))
+    return out
+KV = []
+for v in KG["verbos"]:
+    exige(v["en"] in KV_PT, "sentido de verbo sem tradução: " + v["en"])
+    KV.append({"en": v["en"], "pt": KV_PT.get(v["en"]), "sup": v["sup"], "dic": _f23(v["dic"]), "pol": _f23(v["pol"]), "resp": _f23(v["resp"]), "hum": _f23(v["hum"])})
+    exige(len(v["pol"]) <= len(v["dic"]), "mais formas polidas que de dicionário: " + v["en"])   # あげる/やる: a tabela só dá あげます
+exige(len(KG["rodape"]) == len(ROD23_PT), "rodapé da tabela")
+MATSU = []
+for m in KG["matsu"]:
+    exige(m["rot"] in MATSU_PT, "exemplo de 待つ sem tradução: " + m["rot"])
+    MATSU.append(dict(m, rotPt=MATSU_PT[m["rot"]][0], pt=MATSU_PT[m["rot"]][1]))
+PED = []
+for i, x in enumerate(KG["pedidos"]):
+    ctx = x["antes"] + " " + (KG["pedidos"][i + 1]["antes"] if i + 1 < len(KG["pedidos"]) else "")
+    exige(PED_PT[i][1] in ctx, "nível da escala sem apoio no texto: " + x["jp"])
+    PED.append({"jp": x["jp"], "ro": x["ro"], "uso": PED_PT[i][0], "usoEn": PED_PT[i][1], "nivel": i + 1})
+TIT = []
+for t in KG["titulos"]:
+    exige(t["r"] in TIT_PT, "título sem tradução: " + t["r"])
+    TIT.append(dict(t, eqPt=TIT_PT[t["r"]][0], usoPt=TIT_PT[t["r"]][1], nota=("kg_" + t["r"]) if ("kg_" + t["r"]) in D["notas"] else None))
+BIK = []
+for x in KG["bikago"]:
+    exige(x["jp"] in BIK_PT, "bikago sem tradução: " + x["jp"]); BIK.append(dict(x, pt=BIK_PT.get(x["jp"])))
+KEIGO = {"verbos": KV, "rodape": [{"en": e, "pt": p} for e, p in zip(KG["rodape"], ROD23_PT)], "matsu": MATSU, "pedidos": PED, "titulos": TIT, "bikago": BIK}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1752,7 +1835,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)
