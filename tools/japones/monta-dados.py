@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Monta tools/japones/dadosJA.json a partir do texto bruto (wikitexto) de artigos da Wikipedia em inglês.
-Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt da Wikipedia> [pasta com os verbetes brutos do Wiktionary]
+Uso: python3 -I tools/japones/monta-dados.py <pasta com os .txt da Wikipedia> <pasta com os verbetes brutos do Wiktionary> <pasta com as respostas do Tatoeba>
 Cada valor guardado vem com o TRECHO literal da fonte de onde saiu. Nada aqui é escrito de memória.
 Baixar: https://en.wikipedia.org/w/index.php?title=<Artigo>&action=raw (um pedido a cada ~10 s)."""
 import json, os, re, sys
@@ -1711,6 +1711,110 @@ a = ho23.find("===Word beautification==="); b = ho23.find("==Usage==", a)
 kg["bikago"] = [{"jp": m.group(1), "ro": m.group(2), "en": m.group(3)} for m in re.finditer(r"\n: \{\{lang\|ja\|([^{}]*)\}\}\n: \{\{lang\|ja-Latn\|([^{}]*)\}\}\n: ([^\n<]*)", ho23[a:b])]
 if len(kg["bikago"]) != 2: erros.append("exemplos de bikago: %d" % len(kg["bikago"]))
 sai["keigo"] = kg
+
+# ---------------------------------------------------------------- 24. Leitura: frases do Tatoeba (japonês → inglês) com a furigana revisada
+# Terceiro argumento: pasta com as respostas da API do Tatoeba (api_v0/search, from=jpn, to=eng), uma por consulta e página.
+# Só entra frase com: licença CC BY 2.0 FR ou CC0 1.0 (lida na própria frase), autor, tradução inglesa DIRETA e transcrição
+# em kana (script Hrkt) marcada como revisada (needsReview falso), com o nome de quem a editou. A transcrição tem de refazer a frase.
+TAT = sys.argv[3] if len(sys.argv) > 3 else None
+def _furi24(txt, hrkt):
+    seg = []; pos = 0
+    for m in re.finditer(r"\[([^\]]*)\]", hrkt):
+        if m.start() > pos: seg.append([hrkt[pos:m.start()], None])
+        p = m.group(1).split("|"); base, rs = p[0], p[1:]
+        if len(rs) == 1: seg.append([base, rs[0]])
+        elif len(rs) == len(base):
+            for ch, r in zip(base, rs):
+                if r == "" and seg and seg[-1][1] is not None: seg[-1] = [seg[-1][0] + ch, seg[-1][1]]
+                else: seg.append([ch, r])
+        else: return None
+        pos = m.end()
+    if pos < len(hrkt): seg.append([hrkt[pos:], None])
+    return seg if "".join(s[0] for s in seg) == txt else None
+tat24 = {}
+if not TAT: erros.append("sem a pasta das respostas do Tatoeba (terceiro argumento)")
+else:
+    for arq in sorted(os.listdir(TAT)):
+        if not arq.endswith(".json"): continue
+        try: d = json.load(open(os.path.join(TAT, arq), encoding="utf-8"))
+        except Exception: erros.append("resposta do Tatoeba ilegível: " + arq); continue
+        q = arq.rsplit("_", 1)[0]
+        for r in d.get("results", []):
+            if r.get("lang") != "jpn" or r.get("license") not in ("CC BY 2.0 FR", "CC0 1.0") or not (r.get("user") or {}).get("username"): continue
+            tr = [t for grupo in (r.get("translations") or [])[:1] for t in grupo if t.get("lang") == "eng" and t.get("isDirect")]
+            tc = [t for t in (r.get("transcriptions") or []) if t.get("script") == "Hrkt" and t.get("needsReview") is False]
+            if not tr or not tc: continue
+            seg = _furi24(r["text"], tc[0]["text"])
+            if seg is None: continue
+            x = tat24.setdefault(r["id"], {"id": r["id"], "jp": r["text"], "en": tr[0]["text"], "en_id": tr[0]["id"], "lic": r["license"],
+                                           "autor": r["user"]["username"], "hrkt": tc[0]["text"], "seg": seg,
+                                           "furiEd": (tc[0].get("user") or {}).get("username") or tc[0].get("editor"), "q": []})
+            if q not in x["q"]: x["q"].append(q)
+    if len(tat24) < 100: erros.append("frases do Tatoeba: só %d" % len(tat24))
+sai["tatoeba"] = {"fonte": "Tatoeba (tatoeba.org), API api_v0/search, de japonês para inglês", "url": "https://tatoeba.org/en/sentences/show/",
+                  "obs": "cópia literal da resposta: id, texto, licença e autor da frase; a primeira tradução DIRETA em inglês e o id dela; a transcrição em kana (furigana) revisada, com quem a editou; q = consultas que acharam a frase",
+                  "frases": sorted(tat24.values(), key=lambda x: x["id"])}
+
+
+# ---------------------------------------------------------------- 25. vocabulário da aba Leitura (JL04 a JL07): verbetes do Wiktionary
+# Para cada verbete baixado que não é um dos 80 kanji (o gerador escolhe quais usa), guarda: as leituras da tabela de kanji
+# ({{ja-kanjitab}}), cada classe gramatical com a leitura do cabeçalho ({{ja-noun|...}}, {{ja-verb|...|type=...}}, {{ja-adj|...}},
+# {{ja-pos|...}}), as definições (# linhas) e a etimologia ({{ja-com}} = partes; {{bor|ja|en|...}} = palavra emprestada).
+POS25 = {"Noun": "substantivo", "Verb": "verbo", "Adjective": "adjetivo", "Adverb": "advérbio", "Proper noun": "nome próprio", "Suffix": "sufixo", "Phrase": "expressão", "Interjection": "interjeição", "Counter": "contador", "Numeral": "numeral", "Pronoun": "pronome", "Prefix": "prefixo", "Conjunction": "conjunção"}
+def _vocab25(nome):
+    cam = os.path.join(WT, nome + ".txt")
+    if not os.path.exists(cam): return None
+    bruto = open(cam, encoding="utf-8").read()
+    if "<!DOCTYPE html>" in bruto[:200]: return None
+    t = sec_ja(bruto)
+    if not t: return {"erro": "sem seção Japanese"}
+    kt = []
+    for m in re.finditer(r"\{\{ja-kanjitab\|([^{}]*)\}\}", t):
+        a = [x for x in m.group(1).split("|") if "=" not in x]
+        kt.append([x.strip() for x in a])
+    etim = None
+    m = re.search(r"\{\{ja-com\|([^{}]*)\}\}", t)
+    if m:
+        a = [x for x in m.group(1).split("|") if "=" not in x]
+        etim = {"partes": [[a[i].strip(), a[i + 1].strip().replace("-", "")] for i in range(0, len(a) - 1, 2)], "bruto": m.group(0)[:300]}
+    bor = None
+    m = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|en\|([^{}|]*)", t)
+    if m: bor = m.group(1).strip()
+    secs = []; atual = None
+    for ln in t.split("\n"):
+        h = re.match(r"^(=+)\s*([^=]+?)\s*=+\s*$", ln)
+        if h:
+            nm = h.group(2); atual = None
+            if nm in POS25: atual = {"pos": nm, "cl": POS25[nm], "kana": [], "tipo": None, "infl": None, "defs": []}; secs.append(atual)
+            continue
+        if not atual: continue
+        hm = re.match(r"^\{\{ja-(noun|verb|adj|pos|verb-suru|phrase)\|([^{}]*)\}\}", ln)
+        if hm and not atual["kana"]:
+            a = hm.group(2).split("|"); nom = dict(x.split("=", 1) for x in a if "=" in x); pos_ = [x for x in a if "=" not in x]
+            if hm.group(1) == "pos": pos_ = pos_[1:]
+            atual["kana"] = [re.sub(r"[%^.\-\s]", "", x) for x in pos_ if re.match(r"^[\u3040-\u30ff%^.\-\s]+$", x)]
+            atual["tipo"] = nom.get("type"); atual["infl"] = nom.get("infl")
+            if hm.group(1) == "verb-suru": atual["tipo"] = "suru"
+            continue
+        dm = re.match(r"^#\s+(.*)$", ln)
+        if dm:
+            d = re.sub(r"^[:\s]+", "", _txt(dm.group(1)))
+            if d: atual["defs"].append({"en": d, "rot": [re.sub(r",?\s*sort=[^,]*", "", _txt(x).replace("|", ", ")) for x in re.findall(r"\{\{lb\|ja\|([^{}]*)\}\}", dm.group(1))]})
+    secs = [s for s in secs if s["defs"]]
+    if not secs: return {"erro": "sem classe gramatical com definição"}
+    for s_ in secs:
+        if not s_["kana"] and re.match(r"^[\u3040-\u30ff]+$", nome): s_["kana"] = [nome]   # palavra escrita só em kana: o cabeçalho não repete a leitura
+    return {"kanjitab": kt, "etim": etim, "bor": bor, "secs": secs}
+K80_25 = set(x["k"] for x in kanji)
+VOC25 = sorted(f[:-4] for f in os.listdir(WT) if f.endswith(".txt")) if WT else []   # todo verbete baixado (o gerador escolhe quais usa)
+voc = {}; voc_sem = {}
+for w in VOC25:
+    v = _vocab25(w)
+    if v is None: continue
+    if "erro" in v: voc_sem[w] = v["erro"]; continue   # verbete que só remete a outro ({{ja-see}}): fica de fora, com o motivo
+    voc[w] = v
+sai["vocab"] = voc; sai["vocab_sem"] = voc_sem
+if voc: sai["fontes"].append({"nome": "Wiktionary (en), verbetes do vocabulário da aba Leitura", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)

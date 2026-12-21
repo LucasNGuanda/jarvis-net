@@ -1750,6 +1750,63 @@ for x in KG["bikago"]:
     exige(x["jp"] in BIK_PT, "bikago sem tradução: " + x["jp"]); BIK.append(dict(x, pt=BIK_PT.get(x["jp"])))
 KEIGO = {"verbos": KV, "rodape": [{"en": e, "pt": p} for e, p in zip(KG["rodape"], ROD23_PT)], "matsu": MATSU, "pedidos": PED, "titulos": TIT, "bikago": BIK}
 
+# ---------------------------------------------------------------- aba Leitura (JL01 a JL08): vocabulário do Wiktionary e frases do Tatoeba
+# Vocabulário: cada palavra entra por uma lista ([palavra, trecho em inglês que tem de estar numa definição do verbete, tradução do site,
+# grupo]); a leitura em kana é a do cabeçalho do verbete da MESMA classe da definição; as partes (kanji + leitura) são as da etimologia
+# ({{ja-com}}) ou, sem ela, da tabela de kanji do verbete ({{ja-kanjitab}}). O grupo é divisão do site.
+VOCD = D.get("vocab", {})
+def _voc(w, trecho, pt, grupo, tema):
+    v = VOCD.get(w)
+    if not v: erros.append("vocabulário: verbete %s não baixado" % w); return None
+    for s in v["secs"]:
+        for d in s["defs"]:
+            if trecho.lower() in d["en"].lower():
+                kana = s["kana"][0] if s["kana"] else None
+                exige(kana, "vocabulário: %s sem leitura no cabeçalho" % w)
+                kt = v["kanjitab"][0] if v["kanjitab"] else []
+                ks = [c for c in w if re.match(r"[\u4e00-\u9fff\u3005]", c)]
+                partes = [p for p in (v["etim"] or {}).get("partes", [])] if v["etim"] else ([[c, kt[i]] for i, c in enumerate(ks)] if len(kt) == len(ks) and ks else [])
+                tipo = {"1": "godan", "2": "ichidan", "suru": "suru"}.get(s["tipo"]) if s["cl"] == "verbo" else None
+                return {"k": w, "kana": kana, "kanas": s["kana"], "cl": s["cl"], "tipo": tipo, "en": d["en"], "rot": d["rot"], "pt": pt, "grupo": grupo, "partes": partes, "bor": v.get("bor"), "tema": tema}
+    erros.append("vocabulário: %s sem definição com %r" % (w, trecho)); return None
+VM_PT = [
+    ["数学", "mathematics", "matemática", "a área"],
+    ["足し算", "addition", "adição (a conta de somar)", "contas"], ["引き算", "subtraction", "subtração", "contas"], ["掛け算", "multiplication", "multiplicação", "contas"], ["割り算", "division", "divisão", "contas"],
+    ["答え", "answer", "resposta", "problemas e provas"], ["問題", "question, problem", "problema, questão", "problemas e provas"], ["証明", "(mathematics) proof", "demonstração", "problemas e provas"], ["定理", "theorem", "teorema", "problemas e provas"],
+    ["方程式", "equation", "equação", "álgebra e funções"], ["関数", "(mathematics) function", "função", "álgebra e funções"],
+    ["三角形", "triangle", "triângulo", "geometria"], ["四角形", "quadrilateral", "quadrilátero", "geometria"], ["直線", "straight line", "reta", "geometria"], ["面積", "area", "área", "geometria"], ["体積", "volume", "volume", "geometria"],
+    ["平方根", "square root", "raiz quadrada", "números"], ["分数", "fraction", "fração", "números"], ["小数", "decimal", "número decimal", "números"], ["整数", "integer", "número inteiro", "números"], ["偶数", "even number", "número par", "números"], ["奇数", "odd number", "número ímpar", "números"], ["素数", "prime number", "número primo", "números"],
+    ["確率", "probability", "probabilidade", "contas"], ["平均", "average", "média", "contas"],
+]
+VF_PT = []
+LX_PT = []
+VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
+VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
+LEX = [x for x in (_voc(a, b, c, "", "JL") for a, b, c in LX_PT) if x]
+exige(len(set(x["k"] for x in VOCM + VOCF)) == len(VOCM + VOCF), "vocabulário: palavra repetida nas listas")
+
+# Frases: Tatoeba (licença e autor lidos em cada frase pelo coletor). A escolha e a tradução para o português são do site: lista LT_PT
+# ({número da frase no Tatoeba: [tradução, tema, trecho que tem de estar na tradução inglesa da fonte]}).
+TAT = {f["id"]: f for f in D.get("tatoeba", {}).get("frases", [])}
+LT_PT = {
+    # JL02: frases em que todo kanji é do primeiro ano
+    137609: ["Sou estudante universitário.", "JL02", "university student"], 1446302: ["Qual é a sua data de nascimento?", "JL02", "date of birth"], 2095012: ["Como vai a escola?", "JL02", "school"],
+    2560046: ["Estou sozinho.", "JL02", "alone"], 3583382: ["Sou do primeiro ano.", "JL02", "freshman"], 6828196: ["Tem gente na escola.", "JL02", "people at school"], 6828192: ["Tenho um carro.", "JL02", "have a car"],
+    6828198: ["O cachorro está aqui.", "JL02", "dog is here"], 8733219: ["Mil ienes bastam?", "JL02", "thousand yen"], 9415265: ["Você viu os fogos de artifício?", "JL02", "fireworks"], 9529649: ["Você fala rápido, hein.", "JL02", "talk fast"],
+    9776983: ["Que tal um pedaço?", "JL02", "bite"], 10148209: ["Olhe aquele pôr do sol.", "JL02", "setting sun"], 10633458: ["É um menino.", "JL02", "boy"], 10756859: ["Sou estudante.", "JL02", "student"],
+    10798004: ["Isto é uma frase?", "JL02", "sentence"], 11588172: ["Estou ouvindo passos.", "JL02", "footsteps"], 11648687: ["As aulas começam em abril.", "JL02", "April"], 168964: ["É primeiro de abril.", "JL02", "April first"],
+    3507479: ["Um é azul.", "JL02", "blue"], 175677: ["A lua apareceu.", "JL02", "moon"], 869273: ["Aquele livro é pequeno.", "JL02", "small"], 10624307: ["Você é professor?", "JL02", "teacher"], 11029578: ["Que cachorro grande!", "JL02", "big dog"],
+    11052427: ["O professor está ali.", "JL02", "over there"],
+}
+LEIT = []
+for i_, (pt_, tema_, tr_) in LT_PT.items():
+    f = TAT.get(i_)
+    if not f: erros.append("Tatoeba: frase %s não está nos dados" % i_); continue
+    exige(tr_.lower() in f["en"].lower(), "Tatoeba %s: %r não está na tradução inglesa %r" % (i_, tr_, f["en"]))
+    exige(f["lic"] in ("CC BY 2.0 FR", "CC0 1.0"), "Tatoeba %s: licença %s" % (i_, f["lic"]))
+    LEIT.append({"id": i_, "jp": f["jp"], "seg": f["seg"], "en": f["en"], "pt": pt_, "tema": tema_, "autor": f["autor"], "lic": f["lic"], "furiEd": f.get("furiEd")})
+LEITS = {"frases": LEIT, "url": D.get("tatoeba", {}).get("url", ""), "total": len(TAT)}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1835,7 +1892,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO, "VOCM": VOCM, "VOCF": VOCF, "LEX": LEX, "LEIT": LEITS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

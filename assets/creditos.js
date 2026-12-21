@@ -33,7 +33,8 @@
     ] },
     { parte: "Japonês", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas do hiragana e do katakana, leitura (romanização Hepburn), pronúncia e regras de escrita; lista dos kanji do primeiro ano com sentido e leituras; frases sobre kanji, leituras on e kun, okurigana e furigana; frases de exemplo com transliteração, regras de gramática, tabelas de partículas, pronomes, demonstrativos e verbos"],
-      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "o kana de cada leitura dos kanji e as definições das palavras em katakana (um verbete por kanji ou palavra)"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "o kana de cada leitura dos kanji, as definições das palavras em katakana e do vocabulário da aba Leitura, e os exemplos dos verbetes de gramática (um verbete por kanji ou palavra)"],
+      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura, com a furigana revisada no Tatoeba; o autor e o número de cada frase aparecem na página que a usa"],
     ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
@@ -58,6 +59,7 @@
   C.EQ_OPENSTAX = ["EQ08", "EQ09", "EQ11"];
   C.TATOEBA = ["RL01", "RL02", "RL03", "RL06"]; /* temas de leitura do russo com frases do Tatoeba */
   C.TATOEBA_DE = ["DL01", "DL02", "DL03"]; /* temas de leitura do alemão com frases do Tatoeba */
+  C.TATOEBA_JA = ["JL02"]; /* temas de leitura do japonês com frases do Tatoeba */
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;
@@ -68,7 +70,7 @@
   C.linha = (info) => {
     const t = C.tipo(info); if (!t) return "";
     const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "russo" || info.mat === "alemao" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
-    const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : (info.mat === "russo" && C.TATOEBA.includes(info.cod)) || (info.mat === "alemao" && C.TATOEBA_DE.includes(info.cod)) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
+    const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : (info.mat === "russo" && C.TATOEBA.includes(info.cod)) || (info.mat === "alemao" && C.TATOEBA_DE.includes(info.cod)) || (info.mat === "japones" && C.TATOEBA_JA.includes(info.cod)) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
     return `<p class="cred-linha" data-cred="${t}">Este tema usa dados adaptados ${de} (${a(BYSA, "CC BY-SA 4.0")})${mais}. <a href="#/creditos">Créditos e licenças</a></p>`;
   };
 
