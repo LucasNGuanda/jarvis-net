@@ -12,6 +12,8 @@ Conferências que impedem a gravação:
 import json, os, re, sys, unicodedata
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+# formas que a fonte do site não desenha (tools/japones/glifos-dic.py, conferido na fonte inteira): não vão para o site
+GL = json.load(open(os.path.join(AQUI, "glifos-dic.json"), encoding="utf-8"))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 D = json.load(open(os.path.join(AQUI, "dadosJA.json"), encoding="utf-8"))
 erros = []
@@ -362,6 +364,19 @@ NOTAS_PT.update({
     "kg_chan": "(chan) mostra que quem fala acha a pessoa querida, fofa.",
     "kg_senpai": "(senpai) é usado para chamar ou se referir aos colegas mais antigos na escola, no trabalho, no dojô ou num clube esportivo. Os mais novos do grupo são chamados de 後輩 (kōhai), mas nunca tratados assim diretamente.",
     "kg_sensei": "(sensei) é usado para chamar ou se referir a professores, médicos, políticos, advogados e outras figuras de autoridade."})
+# JL08: dicionário de kanji ("Kanji", seções Collation e Dictionaries; "Kangxi radicals")
+NOTAS_PT.update({
+    "dc_ord": "Os kanji, cujos milhares de símbolos não se deixam ordenar por convenções como as da escrita latina, costumam ser ordenados pelo método chinês tradicional de radical e traços. Nesse sistema, identificam-se componentes comuns dos caracteres, chamados radicais. Os caracteres são agrupados pelo radical principal e, dentro de cada radical, ordenados pelo número de traços.",
+    "dc_sakura": "Por exemplo, o kanji 桜, \"cerejeira\", é classificado como caractere de dez traços sob o radical principal 木, de quatro traços, que quer dizer \"árvore\".",
+    "dc_conv": "Quando não há radical evidente, ou há mais de um, é a convenção que decide qual se usa na ordenação.",
+    "dc_gojuon": "Os dicionários japoneses gerais modernos (ao contrário dos dicionários de caracteres) costumam ordenar todas as entradas, inclusive as palavras escritas com kanji, pela escrita em kana (que reflete a pronúncia). Para isso se usa normalmente a ordem gojūon do kana.",
+    "dc_kana": "Nos dicionários, tanto as palavras quanto os caracteres trazem a leitura anotada, por várias convenções. Palavras nativas e sino-japonesas são anotadas em hiragana (nas leituras kun e on), e os empréstimos (gairaigo), inclusive os empréstimos modernos do chinês, em katakana; é a mesma convenção de escrita usada na furigana.",
+    "dc_onkun": "Já a leitura de um caractere sozinho se escreve por convenção em katakana quando é on, e em hiragana quando é kun.",
+    "dc_sep": "A leitura kun pode ainda ter um separador que mostra que letras são okurigana e quais são a leitura do próprio caractere. Por exemplo, no verbete de 食, a leitura do verbo comer (食べる, taberu) pode ser escrita た.べる (ta.beru), para mostrar que ta é a leitura do caractere.",
+    "dc_irreg": "Além disso, os dicionários de kanji costumam listar palavras compostas que trazem leituras irregulares de um kanji.",
+    "dc_kx": "Os radicais de Kangxi (康熙部首, Kāngxī bùshǒu), também chamados radicais do Zihui, são um conjunto de 214 radicais reunidos no Dicionário de Kangxi, do século XVIII, para ajudar a classificar os caracteres chineses. Eles são ordenados principalmente pelo número de traços.",
+    "dc_kxpop": "São o sistema de radicais mais usado nos dicionários que ordenam os caracteres por radical e número de traços.",
+})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1129,12 +1144,13 @@ INFO = {"frases": FRI, "niveis": NIVS, "pares": PARES13, "contr": CONTR, "medida
 # centenas e milhares (montado da leitura e relido), os números tradicionais, e que a tabela de mudanças só tem as colunas da fonte.
 NU = D["numeros"]
 def _r(s): return s.replace("-", "").replace(" ", "")
-TAB14 = []
+TAB14 = []; NUM_SEMGLIFO = []
 for x in NU["tab"]:
     pref = x["pref"]; exige(pref, "número sem leitura preferida: %s" % x["n"])
     pk = pref["k"].replace("・", "")
     exige(romaji(pk) == _r(pref["r"]).replace("ū", "uu").replace("ō", "ou") or romaji(pk) == _r(pref["r"]), "kana × leitura do número %s: %s %s" % (x["n"], pk, romaji(pk)))
-    TAB14.append({"n": x["n"], "k": x["k"], "on": x["on"], "onTx": x["onTx"], "kun": x["kun"], "kunTx": x["kunTx"], "arc": x["arc"], "pref": {"k": pk, "r": pref["r"]}})
+    if all(c in GL["fora"] for c in x["k"]): NUM_SEMGLIFO.append(x["n"]); continue   # 10^24: o kanji não tem desenho na fonte do site
+    TAB14.append({"n": x["n"], "k": [c for c in x["k"] if c not in GL["fora"]], "on": x["on"], "onTx": x["onTx"], "kun": x["kun"], "kunTx": x["kunTx"], "arc": x["arc"], "pref": {"k": pk, "r": pref["r"]}})
 exige(len(TAB14) >= 30, "tabela dos números curta")
 MULT14 = {}
 for lin, cel in NU["mult"].items():
@@ -1191,7 +1207,7 @@ CEX14 = []
 for x in NU["cex"]:
     exige(x["jp"] in CEX_PT, "frase de contador sem tradução: " + x["jp"]); CEX14.append(dict(x, pt=CEX_PT[x["jp"]]))
 exige(len(CEX14) == len(CEX_PT), "frase de contador traduzida que não está na fonte")
-NUMS = {"tab": TAB14, "mult": MULT14, "ex": NU["ex"], "trad": TRAD14, "cont": CONT14, "contTempo": CTEMPO14, "euf": NU["euf"], "exc": NU["exc"], "cex": CEX14}
+NUMS = {"semGlifo": NUM_SEMGLIFO, "tab": TAB14, "mult": MULT14, "ex": NU["ex"], "trad": TRAD14, "cont": CONT14, "contTempo": CTEMPO14, "euf": NU["euf"], "exc": NU["exc"], "cex": CEX14}
 
 
 # ---------------------------------------------------------------- horas, datas e tempo (JG15)
@@ -1767,7 +1783,7 @@ def _voc(w, trecho, pt, grupo, tema):
                 ks = [c for c in w if re.match(r"[\u4e00-\u9fff\u3005]", c)]
                 partes = [p for p in (v["etim"] or {}).get("partes", [])] if v["etim"] else ([[c, kt[i]] for i, c in enumerate(ks)] if len(kt) == len(ks) and ks else [])
                 tipo = {"1": "godan", "2": "ichidan", "suru": "suru"}.get(s["tipo"]) if s["cl"] == "verbo" else None
-                return {"k": w, "kana": kana, "kanas": s["kana"], "cl": s["cl"], "tipo": tipo, "en": d["en"], "rot": d["rot"], "pt": pt, "grupo": grupo, "partes": partes, "bor": v.get("bor"), "tema": tema}
+                return {"k": w, "kana": kana, "kanas": s["kana"], "cl": s["cl"], "tipo": tipo, "en": d["en"], "rot": d["rot"], "pt": pt, "grupo": grupo, "partes": partes, "bor": v.get("bor"), "tema": tema, "defs": [e["en"] for e in s["defs"]]}
     erros.append("vocabulário: %s sem definição com %r" % (w, trecho)); return None
 VM_PT = [
     ["数学", "mathematics", "matemática", "a área"],
@@ -1780,12 +1796,56 @@ VM_PT = [
     ["図形", "(geometry, math) figure", "figura (geométrica)", "geometria"], ["半径", "radius", "raio", "geometria"], ["直径", "(geometry) diameter", "diâmetro", "geometria"], ["角度", "angle measure", "medida do ângulo", "geometria"],
     ["微分", "differentiation", "derivação (cálculo da derivada)", "álgebra e funções"], ["積分", "integration", "integração (cálculo da integral)", "álgebra e funções"],
 ]
-VF_PT = []
+VF_PT = [
+    ["物理学", "physics as an area", "física (a área)", "a ciência"], ["物理", "physics, the physical", "física", "a ciência"], ["力学", "mechanics", "mecânica", "a ciência"], ["実験", "experiment", "experimento", "a ciência"], ["法則", "law", "lei", "a ciência"],
+    ["速さ", "speed", "rapidez", "movimento"], ["速度", "(physics) velocity", "velocidade", "movimento"], ["加速度", "(physics) acceleration", "aceleração", "movimento"], ["距離", "distance", "distância", "movimento"], ["時間", "time", "tempo", "movimento"], ["運動", "(physics) motion", "movimento", "movimento"],
+    ["質量", "(physics) mass", "massa", "força e energia"], ["重さ", "weight", "peso", "força e energia"], ["重力", "(physics) gravity", "gravidade", "força e energia"], ["摩擦", "(physics) friction", "atrito", "força e energia"], ["仕事", "(physics) work", "trabalho", "força e energia"], ["エネルギー", "energy", "energia", "força e energia"], ["圧力", "pressure (a force", "pressão", "força e energia"],
+    ["熱", "(physics) heat", "calor", "calor e matéria"], ["温度", "temperature", "temperatura", "calor e matéria"], ["原子", "atom", "átomo", "calor e matéria"],
+    ["電子", "electron", "elétron", "eletricidade"], ["電気", "electricity", "eletricidade", "eletricidade"], ["電流", "electric current", "corrente elétrica", "eletricidade"], ["電圧", "voltage", "tensão elétrica", "eletricidade"], ["抵抗", "(electric) resistance", "resistência elétrica", "eletricidade"], ["磁石", "magnet", "ímã", "eletricidade"],
+    ["光", "physically perceived light", "luz", "ondas e luz"], ["波", "a wave", "onda", "ondas e luz"], ["振動", "oscillation", "oscilação, vibração", "ondas e luz"],
+]
 LX_PT = []
 VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
 VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
 LEX = [x for x in (_voc(a, b, c, "", "JL") for a, b, c in LX_PT) if x]
 exige(len(set(x["k"] for x in VOCM + VOCF)) == len(VOCM + VOCF), "vocabulário: palavra repetida nas listas")
+
+# Dicionário de kanji (JL08): os 214 radicais de Kangxi (Wikipedia "Kangxi radicals", sentido em inglês e nome japonês da tabela) e,
+# para cada um dos 80 kanji, o radical e os traços do modelo {{Han char}} do verbete. A tradução do sentido dos radicais que os 80 usam
+# é do site (RAD_PT, uma por radical usado; o gerador recusa radical usado sem tradução e tradução de radical que nenhum usa).
+RAD_PT = {1: "um", 2: "linha", 5: "segundo", 7: "dois", 9: "homem, pessoa", 10: "filho, pernas", 11: "entrar", 12: "oito", 13: "largo", 17: "receptáculo",
+          19: "força", 24: "dez", 30: "boca", 31: "cercado", 32: "terra", 36: "entardecer", 37: "grande", 38: "mulher", 39: "criança", 42: "pequeno",
+          46: "montanha", 47: "rio", 48: "trabalho", 51: "seco", 64: "mão", 67: "escrita", 72: "sol", 74: "lua", 75: "árvore", 77: "parar",
+          84: "vapor", 85: "água", 86: "fogo", 94: "cão", 96: "jade", 100: "vida", 102: "campo", 106: "branco", 109: "olho", 112: "pedra",
+          116: "caverna", 117: "ficar de pé", 118: "bambu", 120: "seda", 128: "orelha", 140: "erva", 142: "inseto", 147: "ver", 154: "concha", 155: "vermelho",
+          157: "pé", 159: "carro", 167: "ouro", 173: "chuva", 174: "azul", 180: "som"}
+DC = D.get("dic") or {}
+exige(len(DC.get("rad", [])) == 214, "dicionário: faltam os 214 radicais")
+_tr = {x["k"]: x["tracos"] for x in KANJI}
+DIC_K = {}
+for k, v in (DC.get("kanji") or {}).items():
+    exige(k in _tr, "dicionário: kanji fora da aba Kanji: " + k)
+    # os traços do verbete e os da tabela da Wikipedia (aba Kanji) podem divergir (花, 草): fica registrado, e o site mostra os dois
+    DIC_K[k] = {"rn": v["rn"], "as": v["as"], "sn": v["sn"], "snWp": _tr.get(k), "rsAs": int(re.search(r"(\d+)$", v["rs"]).group(1)) if v["rs"] else None, "diverge": bool(v.get("diverge"))}
+exige(len(DIC_K) == 80, "dicionário: faltam kanji (%d)" % len(DIC_K))
+_usados = set(v["rn"] for v in DIC_K.values())
+for n in _usados: exige(n in RAD_PT, "radical usado sem tradução: %d" % n)
+for n in RAD_PT: exige(n in _usados, "tradução de radical que nenhum kanji usa: %d" % n)
+# a fonte do site não desenha todos os radicais e variantes (lista em glifos-dic.json, feita por tools/japones/glifos-dic.py na fonte
+# inteira): forma sem desenho não vai para o site ("se não mostra, não coloca"); fica só o número, o nome e o sentido
+DIC_R = []
+for r in DC.get("rad", []):
+    exige(r["nome"] and r["nomeR"], "radical sem nome japonês legível: %d" % r["n"])
+    for c in [r["r"]] + r["var"]: exige(c in GL["conferidos"], "glifo não conferido na fonte: %s (rodar tools/japones/glifos-dic.py)" % c)
+    DIC_R.append({"n": r["n"], "r": None if r["r"] in GL["fora"] else r["r"], "semGlifo": r["r"] in GL["fora"], "var": [c for c in r["var"] if c not in GL["fora"]],
+                  "varFora": len([c for c in r["var"] if c in GL["fora"]]), "tr": r["tr"], "en": r["en"], "pt": RAD_PT.get(r["n"]), "nome": r["nome"], "nomeR": r["nomeR"]})
+for k, v in DIC_K.items():
+    rr = DIC_R[v["rn"] - 1]
+    exige(rr["n"] == v["rn"], "dicionário: número de radical fora de ordem")
+DIC_DIV = sorted(k for k, v in DIC_K.items() if v["sn"] != v["snWp"])
+exige(DIC_DIV == ["花", "草"], "dicionário: divergências de traços mudaram: %s" % DIC_DIV)
+DIC = {"div": DIC_DIV, "rad": DIC_R, "kanji": DIC_K, "aviso": (D.get("dic_aviso") or {}).get("en"), "url": "https://en.wikipedia.org/wiki/Kangxi_radicals"}
+
 
 # Frases: Tatoeba (licença e autor lidos em cada frase pelo coletor). A escolha e a tradução para o português são do site: lista LT_PT
 # ({número da frase no Tatoeba: [tradução, tema, trecho que tem de estar na tradução inglesa da fonte]}).
@@ -1894,13 +1954,16 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO, "VOCM": VOCM, "VOCF": VOCF, "LEX": LEX, "LEIT": LEITS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO, "VOCM": VOCM, "VOCF": VOCF, "LEX": LEX, "LEIT": LEITS, "DIC": DIC,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)
 exige(len(chaves) == len(set(chaves)), "chave repetida")
 if erros:
     print("\n".join("ERRO " + e for e in erros)); print("NADA GRAVADO"); sys.exit(1)
+_saida = json.dumps(sai, ensure_ascii=False)
+exige(not [c for c in GL["fora"] if c in _saida], "forma sem desenho na fonte do site na saída: %s" % "".join(c for c in GL["fora"] if c in _saida))
+if erros: print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 dest = os.path.join(RAIZ, "assets", "sims", "japones", "dados.js")
 with open(dest, "w", encoding="utf-8") as f:
     f.write("/* GERADO por tools/japones/gera-japones.py a partir de tools/japones/dadosJA.json. NÃO EDITAR À MÃO.\n   Letras, leituras e pronúncia: tabelas da Wikipedia em inglês (CC BY-SA 4.0); ver SIM.JA.FONTES. */\n")

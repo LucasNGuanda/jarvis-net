@@ -1816,6 +1816,67 @@ for w in VOC25:
 sai["vocab"] = voc; sai["vocab_sem"] = voc_sem
 if voc: sai["fontes"].append({"nome": "Wiktionary (en), verbetes do vocabulário da aba Leitura", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
 
+# ---------------------------------------------------------------- 26. dicionário de kanji (JL08): radicais de Kangxi, radical e traços de cada kanji
+# Wikipedia "Kangxi radicals" (tabela dos 214 radicais: número, forma e variantes, traços, sentido em inglês, nome japonês),
+# o aviso dos editores da página, e as frases de regra da "Kanji" (Collation, Dictionaries); do Wiktionary, o modelo {{Han char}}
+# (rn = número do radical, rad = radical, as = traços além do radical, sn = traços) e o {{ja-kanji|rs=...}} de cada um dos 80 kanji.
+kx26 = le("Kangxi_radicals"); kj26 = le("Kanji")
+TRES26 = "'" * 3
+def _l26(t): return re.sub(r"\{\{(?:lang|transliteration)\|[^|{}]*\|([^{}]*)\}\}", r"\1", re.sub(r"\{\{linktext\|(?:lang=[^|{}]*\|)?([^{}]*)\}\}", r"\1", t))
+rads = []
+if kx26:
+    a = kx26.find("==Table=="); b = kx26.find("|}", a)
+    for linha in kx26[a:b].split("|----")[1:]:
+        cel = [c.strip() for c in linha.strip().split("\n|")]
+        cel[0] = cel[0].lstrip("|").strip()
+        m = re.search(r"\[\[Radical (\d+)\|", cel[0])
+        if not m or len(cel) < 12: erros.append("Kangxi: linha que não sei ler: " + linha[:120]); continue
+        fo = _l26(cel[1].replace(TRES26, "").replace("<big>", "").replace("</big>", "")).replace("<br/>", " ").replace("<br />", " ")
+        mf = re.match(r"^\s*(\S)\s*(?:\((.*)\))?\s*$", fo)
+        if not mf: erros.append("Kangxi: forma que não sei ler: " + fo); continue
+        var = [x for x in re.split(r"[、,\s]+", mf.group(2) or "") if x]
+        jn = _l26(cel[7]); mj = re.match(r"^\s*([\u3040-\u30ff・]+)\s*/\s*([^\s(]+)", jn)
+        rads.append({"n": int(m.group(1)), "r": mf.group(1), "var": var, "tr": int(re.sub(r"\D", "", cel[2]) or 0), "en": _l26(cel[3]).strip(),
+                     "nome": mj.group(1) if mj else None, "nomeR": mj.group(2).strip().rstrip(",;") if mj else None, "nomeBruto": jn.strip()[:160], "trecho": linha.strip()[:300]})
+    if [r["n"] for r in rads] != list(range(1, 215)): erros.append("Kangxi: a tabela não tem os 214 radicais em ordem (%d)" % len(rads))
+    ma = re.search(r"\{\{Multiple issues\|(.*?)\n\}\}", kx26, re.S)
+    sai["dic_aviso"] = {"en": "This article has multiple issues: more citations needed; it relies largely or entirely on a single source.", "trecho": ma.group(0)[:300] if ma else None}
+    if not ma or "More citations needed" not in ma.group(0) or "One source" not in ma.group(0): erros.append("Kangxi: aviso dos editores não encontrado")
+dk = {}
+for k in [x["k"] for x in kanji]:
+    cam = os.path.join(WT, k + ".txt") if WT else None
+    if not cam or not os.path.exists(cam): erros.append("dicionário: verbete do kanji %s não baixado" % k); continue
+    t = open(cam, encoding="utf-8").read()
+    mh = re.search(r"\{\{Han char\|([^{}]*)\}\}", t); mr = re.search(r"\{\{ja-kanji\|[^{}]*rs=([^|{}]+)", t)
+    if not mh: erros.append("dicionário: %s sem {{Han char}}" % k); continue
+    h = dict(x.split("=", 1) for x in mh.group(1).split("|") if "=" in x)
+    dk[k] = {"rn": int(h["rn"]), "rad": h["rad"], "as": int(h["as"]), "sn": int(h["sn"]), "rs": mr.group(1) if mr else None, "trecho": mh.group(0)[:200]}
+    # as duas marcas do mesmo verbete podem divergir (二: rs=二01, Han char 二00): fica registrado, e o site mostra as duas
+    if mr and mr.group(1) != h["rad"] + h["as"]: dk[k]["diverge"] = True
+sai["dic"] = {"rad": rads, "kanji": dk}
+def nota26(chave, txt, pagina, comeco, fim):
+    t = re.sub(r"\{\{(?:translit\|ja|Nihongo2|nihongo2)\|([^{}|]*)\}\}", r"\1", txt)
+    t = re.sub(r"\{\{zh\|c=([^{}|]*)\|p=([^{}|]*)\}\}", r"\1 (\2)", t)
+    t = re.sub(r"\{\{translit\|ja\|\[\[([^\]|]*)\]\]\}\}", r"\1", t)
+    nota23(chave, t, pagina, comeco, fim)
+for c, a, b in [
+    ("dc_ord", "Kanji, whose thousands of symbols", "within radicals."),
+    ("dc_sakura", "For example, the kanji character", 'meaning "tree".'),
+    ("dc_conv", "When there is no obvious radical", "which is used for collation."),
+    ("dc_gojuon", "Modern general-purpose", "is normally used for this purpose."),
+    ("dc_kana", "In dictionaries, both words and individual characters", "the standard writing convention also used in furigana."),
+    ("dc_onkun", "By contrast, readings for individual characters", "for ''kun'' readings."),
+    ("dc_sep", "Kun readings may further have a separator", "is the reading of the character itself."),
+    ("dc_irreg", "Further, [[kanji dictionary|kanji dictionaries]]", "irregular readings of a kanji."),
+]:
+    nota26(c, kj26, "Kanji", a, b)
+for c, a, b in [
+    ("dc_kx", TRES26 + "''Kangxi'' radicals" + TRES26, "stroke count]]."),
+    ("dc_kxpop", "They are the most popular system of radicals", "by radical and stroke count."),
+]:
+    nota26(c, kx26, "Kangxi radicals", a, b)
+sai["fontes"].append({"nome": "Wikipedia (en), Kangxi radicals", "url": "https://en.wikipedia.org/wiki/Kangxi_radicals", "lic": LIC})
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

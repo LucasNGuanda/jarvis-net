@@ -20,7 +20,21 @@
   /* ---------- núcleo ---------- */
   Z.vcRom = (x) => rom(x.kana);
   // soma das leituras da tabela do verbete, kanji por kanji (o kana da palavra fica como está)
-  Z.vcSoma = (x) => { const P = x.partes || [], ks = [...x.k].filter((c) => KJ.test(c)); if (!ks.length || P.length !== ks.length) return null; let i = 0; return [...x.k].map((c) => (KJ.test(c) ? P[i++][1] : c)).join(""); };
+  Z.vcSoma = (x) => {
+    // percorre a palavra: cada parte (de uma ou mais letras) põe a sua leitura; o kana do meio fica como está
+    const P = x.partes || [], w = [...x.k];
+    if (!P.length) return null;
+    let i = 0, j = 0, out = "";
+    while (i < w.length) {
+      if (j < P.length) {
+        const pk = [...P[j][0]];
+        if (w.slice(i, i + pk.length).join("") === P[j][0]) { out += P[j][1]; i += pk.length; j++; continue; }
+      }
+      if (KJ.test(w[i])) return null;
+      out += w[i]; i++;
+    }
+    return j === P.length ? out : null;
+  };
   // comparação de letras entre a soma e a leitura do verbete
   const MARCA = (c) => c.normalize("NFD").replace(/[\u3099\u309a]/g, "");
   Z.vcMuda = (x) => { const s = Z.vcSoma(x); if (s == null) return null; if (s === x.kana) return "igual";
@@ -35,7 +49,7 @@
   Z.vcPartesHtml = (x, tam) => (x.partes || []).map((p) => `${jp(p[0], tam || 18)} <i>${p[1]}</i>`).join(" + ");
 
   /* ---------- laboratórios ---------- */
-  /* nome: "Cartões: o termo, a leitura e o sentido" · matéria: Japonês · tema: JL04 */
+  /* nome: "Cartões: o termo, a leitura e o sentido" · matéria: Japonês · tema: JL04, JL05 */
   SIM.jaVocCartoes = (el, F, op = {}) => { const L = op.lista || [], G = Z.vcGrupos(L); let rnd = Math.random, grp = "", fila = [], x = null, ver = false, sabia = 0, vistos = 0;
     el.insertAdjacentHTML("beforeend", `<div class="bts" data-v="gs" style="justify-content:center;flex-wrap:wrap;gap:4px"></div><div class="palco" data-v="pal" style="padding:14px;text-align:center;min-height:150px"></div><div class="bts" style="justify-content:center"><button class="bt" data-a="mostra">mostrar</button><button class="bt" data-a="sabia">eu sabia</button><button class="bt" data-a="nao">não sabia</button></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -48,7 +62,7 @@
       const a = b.dataset.a; if (a === "mostra") { ver = true; desenha(); } else if (a === "sabia" || a === "nao") { vistos++; if (a === "sabia") sabia++; nova(); } });
     SIM.jaVocCartoes._ult = { est: () => ({ k: x.k, ver, sabia, vistos, grp }), semente: (n) => { rnd = gera(n); fila = []; sabia = 0; vistos = 0; nova(); } }; nova(); };
 
-  /* nome: "Jogo de pares: termo e sentido" · matéria: Japonês · tema: JL04 */
+  /* nome: "Jogo de pares: termo e sentido" · matéria: Japonês · tema: JL04, JL05 */
   SIM.jaVocPares = (el, F, op = {}) => { const L = op.lista || [], N = 5; let rnd = Math.random, esq = [], dir = [], selE = null, selD = null, feitos = new Set(), tent = 0, erro = null;
     el.insertAdjacentHTML("beforeend", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="bts" data-v="e" style="flex-direction:column;align-items:stretch"></div><div class="bts" data-v="d" style="flex-direction:column;align-items:stretch"></div></div><div class="bts" style="justify-content:center"><button class="bt peq" data-a="nova">nova rodada</button></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -61,13 +75,13 @@
     el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.e !== undefined) { selE = +b.dataset.e; tenta(); } else if (b.dataset.d !== undefined) { selD = +b.dataset.d; tenta(); } else if (b.dataset.a === "nova") nova(); });
     SIM.jaVocPares._ult = { est: () => ({ esq: esq.map((x) => x.k), dir: dir.map((x) => x.k), feitos: [...feitos], tent }), semente: (n) => { rnd = gera(n); nova(); } }; nova(); };
 
-  /* nome: "Qual é a leitura deste termo?" · matéria: Japonês · tema: JL04 */
+  /* nome: "Qual é a leitura deste termo?" · matéria: Japonês · tema: JL04, JL05 */
   SIM.jaVocLeitura = (el, F, op = {}) => { const L = op.lista || [];
     Z.quiz(el, L, (x) => { const s = Z.vcSoma(x), outras = L.filter((y) => y.kana !== x.kana).map((y) => y.kana), err = [...new Set([s && s !== x.kana ? s : null].concat(outras.filter((k) => Math.abs(k.length - x.kana.length) <= 1), outras))].filter(Boolean);
       return { id: x.k, pal: `<p>${jp(esc(x.k), 40)}</p><p>${esc(x.pt)}</p><small>Qual é a leitura que o verbete dá?</small>`, certa: { v: x.kana, h: jp(x.kana, 20) }, erradas: err.map((k) => ({ v: k, h: jp(k, 20) })),
         dica: (x.partes || []).length ? "Pense na leitura de cada kanji; às vezes a palavra muda uma letra." : "É palavra em katakana: leia letra por letra.", porque: `${jp(esc(x.k), 18)} = ${jp(x.kana, 18)} <i>${esc(Z.vcRom(x))}</i>${s ? `. Soma das partes: ${jp(s, 16)} (${Z.VC_MUDA[Z.vcMuda(x)]}).` : "."}` }; }, "jaVocLeitura"); };
 
-  /* nome: "A soma das partes: kanji por kanji" · matéria: Japonês · tema: JL04 */
+  /* nome: "A soma das partes: kanji por kanji" · matéria: Japonês · tema: JL04, JL05 */
   SIM.jaVocSoma = (el, F, op = {}) => { const L = (op.lista || []).filter((x) => Z.vcSoma(x)); let sel = 0, filtro = "";
     el.insertAdjacentHTML("beforeend", `<div class="bts" data-v="fs" style="justify-content:center;flex-wrap:wrap;gap:4px"></div><div class="bts" data-v="ws" style="justify-content:center;flex-wrap:wrap;gap:4px"></div><div class="palco" data-v="pal" style="padding:12px;text-align:center"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), vis_ = () => L.filter((x) => !filtro || Z.vcMuda(x) === filtro);

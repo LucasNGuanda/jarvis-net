@@ -139,6 +139,11 @@
    "nome": "Wiktionary (en), verbetes do vocabulário da aba Leitura",
    "url": "https://en.wiktionary.org/wiki/",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Kangxi radicals",
+   "url": "https://en.wikipedia.org/wiki/Kangxi_radicals",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -3231,6 +3236,56 @@
    "en": "is used to refer to or address teachers, doctors, politicians, lawyers, and other authority figures.",
    "pagina": "Japanese_honorifics",
    "trecho": "is used to refer to or address teachers, doctors, politicians, lawyers, and other authority figures."
+  },
+  "dc_ord": {
+   "en": "Kanji, whose thousands of symbols defy ordering by conventions such as those used for the Latin script, are often collated using the traditional Chinese radical-and-stroke sorting method. In this system, common components of characters are identified; these are called radicals. Characters are grouped by their primary radical, then ordered by number of pen strokes within radicals.",
+   "pagina": "Kanji",
+   "trecho": "Kanji, whose thousands of symbols defy ordering by conventions such as those used for the [[Latin script]], are often [[collation|collated]] using the traditional Chinese [[radical-and-stroke sorting]] method. In this system, common components of characters are identified; these are called [[radical (Chinese character)|radicals]]. Characters are grouped by their primary radical, then ordered by nu"
+  },
+  "dc_sakura": {
+   "en": "For example, the kanji character 桜, meaning \"cherry\", is sorted as a ten-stroke character under the four-stroke primary radical 木 meaning \"tree\".",
+   "pagina": "Kanji",
+   "trecho": "For example, the kanji character 桜, meaning \"cherry\", is sorted as a ten-stroke character under the four-stroke primary radical {{lang|ja|木}} meaning \"tree\"."
+  },
+  "dc_conv": {
+   "en": "When there is no obvious radical or more than one radical, convention governs which is used for collation.",
+   "pagina": "Kanji",
+   "trecho": "When there is no obvious radical or more than one radical, convention governs which is used for collation."
+  },
+  "dc_gojuon": {
+   "en": "Modern general-purpose Japanese dictionaries (as opposed to specifically character dictionaries) generally collate all entries, including words written using kanji, according to their kana representations (reflecting the way they are pronounced). The gojūon ordering of kana is normally used for this purpose.",
+   "pagina": "Kanji",
+   "trecho": "Modern general-purpose [[Japanese dictionaries]] (as opposed to specifically character dictionaries) generally collate all entries, including words written using kanji, according to their [[kana]] representations (reflecting the way they are pronounced). The [[gojūon]] ordering of kana is normally used for this purpose."
+  },
+  "dc_kana": {
+   "en": "In dictionaries, both words and individual characters have readings glossed, via various conventions. Native words and Sino-Japanese vocabulary are glossed in hiragana (for both kun and on readings), while borrowings (gairaigo)—including modern borrowings from Chinese—are glossed in katakana; this is the standard writing convention also used in furigana.",
+   "pagina": "Kanji",
+   "trecho": "In dictionaries, both words and individual characters have readings glossed, via various conventions. Native words and Sino-Japanese vocabulary are glossed in hiragana (for both kun and on readings), while borrowings (gairaigo)—including modern borrowings from Chinese—are glossed in katakana; this is the standard writing convention also used in furigana."
+  },
+  "dc_onkun": {
+   "en": "By contrast, readings for individual characters are conventionally written in katakana for on readings, and hiragana for kun readings.",
+   "pagina": "Kanji",
+   "trecho": "By contrast, readings for individual characters are conventionally written in katakana for ''on'' readings, and hiragana for ''kun'' readings."
+  },
+  "dc_sep": {
+   "en": "Kun readings may further have a separator to indicate which characters are okurigana, and which are considered readings of the character itself. For example, in the entry for 食, the reading corresponding to the basic verb eat (食べる, taberu) may be written as た.べる (ta.beru), to indicate that ta is the reading of the character itself.",
+   "pagina": "Kanji",
+   "trecho": "Kun readings may further have a separator to indicate which characters are okurigana, and which are considered readings of the character itself. For example, in the entry for 食, the reading corresponding to the basic verb {{Nihongo|''eat''|食べる|taberu}} may be written as {{lang|ja-Kana|た.べる}} (''ta.beru''), to indicate that ''ta'' is the reading of the character itself."
+  },
+  "dc_irreg": {
+   "en": "Further, kanji dictionaries often list compounds including irregular readings of a kanji.",
+   "pagina": "Kanji",
+   "trecho": "Further, [[kanji dictionary|kanji dictionaries]] often list compounds including irregular readings of a kanji."
+  },
+  "dc_kx": {
+   "en": "Kangxi radicals (康熙部首 (Kāngxī bùshǒu)), also known as Zihui radicals, are a set of 214 radicals that were collated in the 18th-century Kangxi Dictionary to aid categorization of Chinese characters. They are primarily sorted by stroke count.",
+   "pagina": "Kangxi radicals",
+   "trecho": "'''''Kangxi'' radicals''' (康熙部首 (Kāngxī bùshǒu)), also known as '''''Zihui'' radicals''', are a set of 214 [[Chinese character radicals|radicals]] that were collated in the 18th-century ''[[Kangxi Dictionary]]'' to aid categorization of [[Chinese characters]]. They are primarily sorted by [[stroke (CJK character)|stroke count]]."
+  },
+  "dc_kxpop": {
+   "en": "They are the most popular system of radicals for dictionaries that order characters by radical and stroke count.",
+   "pagina": "Kangxi radicals",
+   "trecho": "They are the most popular system of radicals for dictionaries that order characters by radical and stroke count."
   }
  },
  "notas_brutas": {
@@ -11098,6 +11153,16 @@
    "classe": "noun",
    "trecho": "{{bor+|ja|en|table … # table"
   },
+  "トム": {
+   "defs": [
+    "Tom",
+    "Thom"
+   ],
+   "lingua": null,
+   "origem": null,
+   "classe": "pos|proper",
+   "trecho": "# Tom"
+  },
   "ドア": {
    "defs": [
     "door (especially Western-style)"
@@ -11147,6 +11212,17 @@
    "origem": "bus",
    "classe": "noun",
    "trecho": "{{bor|ja|en|bus … # bus"
+  },
+  "パパ": {
+   "defs": [
+    "papa, father",
+    "prostitutional customer",
+    "model rigger (gender neutral)"
+   ],
+   "lingua": "en",
+   "origem": "papa",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|papa … # papa, father"
   },
   "パン": {
    "defs": [
@@ -11199,6 +11275,17 @@
    "origem": "hotel",
    "classe": "noun",
    "trecho": "{{bor+|ja|en|hotel … # a hotel"
+  },
+  "ママ": {
+   "defs": [
+    "mama, mamma, a childish form of mother, one's female parent",
+    "proprietress of a drinking establishment etc.",
+    "model illustrator (gender neutral)"
+   ],
+   "lingua": "en",
+   "origem": "mama",
+   "classe": "noun",
+   "trecho": "{{bor|ja|en|mama … # mama, mamma, a childish form of mother, one's female parent"
   },
   "ミルク": {
    "defs": [
@@ -100252,6 +100339,30 @@
   ]
  },
  "vocab": {
+  "ありがとう": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "ありがとう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "thank you",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "ある": {
    "kanjitab": [
     [],
@@ -100303,6 +100414,47 @@
       },
       {
        "en": "(auxiliary, after the continuative form of a verb or a Sino-Japanese action noun which is usually prefixed with お or ご respectively) Expressing respect toward the person performing the action",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "いい": {
+   "kanjitab": [
+    [],
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adjective",
+     "cl": "adjetivo",
+     "kana": [
+      "いい"
+     ],
+     "tipo": null,
+     "infl": "is",
+     "defs": [
+      {
+       "en": "(colloquial, informal) good",
+       "rot": [
+        "colloquial, informal"
+       ]
+      },
+      {
+       "en": "(colloquial, predicative only) enough, not wanted any more",
+       "rot": [
+        "colloquial, predicative only"
+       ]
+      },
+      {
+       "en": "Indicates permission; can, may",
+       "rot": []
+      },
+      {
+       "en": "Indicates necessity or obligation; should do…, must do…",
        "rot": []
       }
      ]
@@ -100571,6 +100723,91 @@
     }
    ]
   },
+  "うるさい": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adjective",
+     "cl": "adjetivo",
+     "kana": [
+      "うるさい"
+     ],
+     "tipo": null,
+     "infl": "i",
+     "defs": [
+      {
+       "en": "overwhelmingly thorough (often in a positive way); excessive, repetitive (in a negative way)",
+       "rot": []
+      },
+      {
+       "en": "<!-- Uncertain of when this fell out of use; definitely during Classical period considering the ～し ending, but that could potentially be into the early 1900s... --> excellent of technique (particularly for a performance)",
+       "rot": []
+      },
+      {
+       "en": "extremely strained, faked, insincere, affected",
+       "rot": []
+      },
+      {
+       "en": "oppressive and annoying in a surrounding and overwhelming way",
+       "rot": []
+      },
+      {
+       "en": "troublesome, bothersome, irksome (usually in reference to having to do something)",
+       "rot": []
+      },
+      {
+       "en": "dirty, messy, causing a bad feeling",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "うるさい"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(figuratively) shut up; stop it",
+       "rot": [
+        "figuratively"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "おはよう": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "おはよう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "good morning",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "か": {
    "kanjitab": [
     []
@@ -100606,6 +100843,91 @@
      "defs": [
       {
        "en": "forms 形容動詞 from stems, indicating the state or feeling of an object",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "すごい": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adjective",
+     "cl": "adjetivo",
+     "kana": [
+      "すごい"
+     ],
+     "tipo": null,
+     "infl": "i",
+     "defs": [
+      {
+       "en": "horrible, dreadful, ghastly",
+       "rot": []
+      },
+      {
+       "en": "terrific, terrible, awful",
+       "rot": []
+      },
+      {
+       "en": "amazing, splendid, fantastic, great",
+       "rot": []
+      },
+      {
+       "en": "striking, remarkable",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Adverb",
+     "cl": "advérbio",
+     "kana": [
+      "すごい"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(colloquial) greatly, wonderfully",
+       "rot": [
+        "colloquial"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "すみません": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "すみません"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "sorry! in apology, more formal than ごめんなさい",
+       "rot": []
+      },
+      {
+       "en": "excuse me! attempting to get someone's attention",
+       "rot": []
+      },
+      {
+       "en": "thank you! in the case of someone having done something for you",
        "rot": []
       }
      ]
@@ -100656,6 +100978,54 @@
      "defs": [
       {
        "en": "seem to want to",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "ちょっと": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adverb",
+     "cl": "advérbio",
+     "kana": [
+      "ちょっと"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "slightly, a little, a bit, somewhat (of a span of time, or an amount or degree)",
+       "rot": []
+      },
+      {
+       "en": "used to preface and soften a negative expression",
+       "rot": []
+      },
+      {
+       "en": "(by extension) an indirect expression of refusal: well, umm",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "チョット",
+      "チョッと"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "hey, excuse me, one moment",
        "rot": []
       }
      ]
@@ -100976,6 +101346,99 @@
        "en": "(formal, literary, poetic) why ... ?, how ... ?",
        "rot": [
         "formal, literary, poetic"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "はい": {
+   "kanjitab": [],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "はい"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "yes; okay; understood, got it; here, present; right, so (agreement); uh-huh (acknowledgement that one is listening)",
+       "rot": []
+      },
+      {
+       "en": "no (in response to negative questions); agree",
+       "rot": []
+      },
+      {
+       "en": "sorry? (What did you say?)",
+       "rot": []
+      },
+      {
+       "en": "general shout or call, compare : go, start; stop, time's up (expressing a timing)",
+       "rot": []
+      },
+      {
+       "en": "(sentence-final) used to express mild uncertainty",
+       "rot": [
+        "sentence-final"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "もう": {
+   "kanjitab": [],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adverb",
+     "cl": "advérbio",
+     "kana": [
+      "もう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "already having reached a certain situation or finished a certain action",
+       "rot": []
+      },
+      {
+       "en": "already the time to do so; shortly, soon",
+       "rot": []
+      },
+      {
+       "en": "more, further used before quantifiers",
+       "rot": []
+      },
+      {
+       "en": "(negative polarity) any more, again",
+       "rot": [
+        "negative polarity"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Interjection",
+     "cl": "interjeição",
+     "kana": [
+      "もう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(colloquial) Used to express frustration against the addressee; jeez; compare use of",
+       "rot": [
+        "colloquial"
        ]
       }
      ]
@@ -101316,6 +101779,32 @@
     }
    ]
   },
+  "トム": {
+   "kanjitab": [],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Proper noun",
+     "cl": "nome próprio",
+     "kana": [
+      "トム"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "Tom",
+       "rot": []
+      },
+      {
+       "en": "Thom",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "ドア": {
    "kanjitab": [],
    "etim": null,
@@ -101500,6 +101989,42 @@
        "en": "(string instrument) : a contrabass, a double bass, a bass",
        "rot": [
         "string instrument"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "パパ": {
+   "kanjitab": [],
+   "etim": null,
+   "bor": "papa",
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "パパ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(childish) papa, father",
+       "rot": [
+        "childish"
+       ]
+      },
+      {
+       "en": "(slang) prostitutional customer",
+       "rot": [
+        "slang"
+       ]
+      },
+      {
+       "en": "(VTuber, _, fandom slang) model rigger (gender neutral)",
+       "rot": [
+        "VTuber, _, fandom slang"
        ]
       }
      ]
@@ -101748,6 +102273,42 @@
       {
        "en": "a hotel establishment providing accommodation",
        "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "ママ": {
+   "kanjitab": [
+    []
+   ],
+   "etim": null,
+   "bor": "mama",
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "マヽ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(childish) mama, mamma, a childish form of mother, one's female parent",
+       "rot": [
+        "childish"
+       ]
+      },
+      {
+       "en": "proprietress of a drinking establishment etc.",
+       "rot": []
+      },
+      {
+       "en": "(VTuber, _, fandom slang) model illustrator (gender neutral)",
+       "rot": [
+        "VTuber, _, fandom slang"
+       ]
       }
      ]
     }
@@ -105785,6 +106346,33 @@
     }
    ]
   },
+  "学校": {
+   "kanjitab": [
+    [
+     "がく",
+     "こう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "がっこう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "school institution dedicated to teaching and learning",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "定理": {
    "kanjitab": [
     [
@@ -107751,6 +108339,48 @@
       },
       {
        "en": "original, actual, base",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "本気": {
+   "kanjitab": [
+    [
+     "ほん",
+     "き"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Adjective",
+     "cl": "adjetivo",
+     "kana": [
+      "ほんき"
+     ],
+     "tipo": null,
+     "infl": "na",
+     "defs": [
+      {
+       "en": "serious",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ほんき"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "seriousness",
        "rot": []
       }
      ]
@@ -110353,6 +110983,45 @@
     }
    ]
   },
+  "花火": {
+   "kanjitab": [
+    [
+     "はな",
+     "ひ"
+    ]
+   ],
+   "etim": {
+    "partes": [
+     [
+      "花",
+      "はな"
+     ],
+     [
+      "火",
+      "ひ"
+     ]
+    ],
+    "bruto": "{{ja-com|花|はな|t1=flower|火|ひ|t2=fire}}"
+   },
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "はなび"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "fireworks",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "草": {
    "kanjitab": [
     [
@@ -112030,6 +112699,8 @@
  },
  "vocab_sem": {
   "いくつ": "sem classe gramatical com definição",
+  "きれい": "sem classe gramatical com definição",
+  "ください": "sem classe gramatical com definição",
   "どちら": "sem classe gramatical com definição",
   "どの": "sem classe gramatical com definição",
   "なん": "sem classe gramatical com definição",
@@ -112037,10 +112708,3136 @@
   "ドイツ": "sem classe gramatical com definição",
   "ブラジル": "sem classe gramatical com definição",
   "ロシア": "sem classe gramatical com definição",
+  "下さい": "sem classe gramatical com definição",
   "出来る": "sem classe gramatical com definição",
   "在る": "sem classe gramatical com definição",
   "居る": "sem classe gramatical com definição",
   "有る": "sem classe gramatical com definição",
   "立": "sem classe gramatical com definição"
+ },
+ "dic_aviso": {
+  "en": "This article has multiple issues: more citations needed; it relies largely or entirely on a single source.",
+  "trecho": "{{Multiple issues|\n{{More citations needed|date=October 2023}}\n{{One source|date=October 2023}}\n{{cleanup lang|date=October 2023}}\n}}"
+ },
+ "dic": {
+  "rad": [
+   {
+    "n": 1,
+    "r": "一",
+    "var": [],
+    "tr": 1,
+    "en": "one",
+    "nome": "いち",
+    "nomeR": "ichi",
+    "nomeBruto": "いち / ichi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 1|1]]\n|'''<big>{{lang|zh-Hant|一}}</big>'''\n|1\n|one\n|{{lang|zh|一字旁}}\n|{{transliteration|Zh|pinyin|yī}}\n|{{lang|vi|nhất}}\n|{{lang|ja|いち}} / {{transliteration|ja|ichi}}\n|{{lang|ko|한일}} / {{transliteration|ko|hanil}}\n|42\n|\n|{{lang|zh-Hant|王、丁、七、三}}"
+   },
+   {
+    "n": 2,
+    "r": "丨",
+    "var": [],
+    "tr": 1,
+    "en": "line",
+    "nome": "ぼう",
+    "nomeR": "bō",
+    "nomeBruto": "ぼう / bō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 2|2]]\n|'''<big>{{lang|zh-Hant|丨}}</big>'''\n|1\n|line\n|\n|{{transliteration|Zh|pinyin|gǔn}}\n|{{lang|vi|cổn}}\n|{{lang|ja|ぼう}} /{{transliteration|ja| bō}}\n|{{lang|ko|뚫을곤}} / ddulheulgon\n|21\n|\n|{{lang|zh-Hant|十、中、串、丰}}"
+   },
+   {
+    "n": 3,
+    "r": "丶",
+    "var": [],
+    "tr": 1,
+    "en": "dot",
+    "nome": "てん",
+    "nomeR": "ten",
+    "nomeBruto": "てん / ten",
+    "trecho": "|style=\"text-align:right\"|[[Radical 3|3]]\n|'''<big>{{lang|zh-Hant|丶}}</big>'''\n|1\n|dot\n|{{lang|zh|丶字旁}}\n|{{transliteration|Zh|pinyin|zhǔ}}\n|{{lang|vi|chủ}}\n|{{lang|ja|てん}} / {{transliteration|ja|ten}}\n|{{lang|ko|점주}} / jeomju\n|10\n|\n|{{lang|zh-Hant|丸、凡、丹、户}}"
+   },
+   {
+    "n": 4,
+    "r": "丿",
+    "var": [
+     "乀"
+    ],
+    "tr": 1,
+    "en": "slash",
+    "nome": "の",
+    "nomeR": "no",
+    "nomeBruto": "の / no",
+    "trecho": "|style=\"text-align:right\"|[[Radical 4|4]]\n|'''<big>{{lang|zh-Hant|丿}}<br/>({{lang|zh|乀}})</big>'''\n|1\n|slash\n|\n|{{transliteration|Zh|pinyin|piě}}\n|{{lang|vi|phiệt}}\n|{{lang|ja|の}} / {{transliteration|ja|no}}\n|{{lang|ko|삐침별}} / bbichimbyeol\n|33\n|\n|{{lang|zh-Hant|乂、乃、久、八}}"
+   },
+   {
+    "n": 5,
+    "r": "乙",
+    "var": [
+     "乚",
+     "乛",
+     "⺄"
+    ],
+    "tr": 1,
+    "en": "second",
+    "nome": "おつ",
+    "nomeR": "otsu",
+    "nomeBruto": "おつ / otsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 5|5]]\n|'''<big>{{lang|zh-Hant|乙}}<br/>({{lang|zh|乚、乛、⺄}})</big>'''\n|1\n|second\n|\n|{{transliteration|Zh|pinyin|yǐ}}\n|{{lang|vi|ất}}\n|{{lang|ja|おつ}} / {{transliteration|ja|otsu}}\n|{{lang|ko|새을}} / saeeul\n|42\n|\n|{{lang|zh-Hant|九、乞、也}}"
+   },
+   {
+    "n": 6,
+    "r": "亅",
+    "var": [],
+    "tr": 1,
+    "en": "hook",
+    "nome": "はねぼう",
+    "nomeR": "hanebō",
+    "nomeBruto": "はねぼう / hanebō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 6|6]]\n|'''<big>{{lang|zh-Hant|亅}}</big>'''\n|1\n|hook\n|\n|{{transliteration|Zh|pinyin|jué}}\n|{{lang|vi|quyết}}\n|{{lang|ja|はねぼう}} /{{transliteration|ja| hanebō}}\n|{{lang|ko|갈고리궐}} / galgorigweol\n|19\n|\n|{{lang|zh-Hant|了、矛、事}}"
+   },
+   {
+    "n": 7,
+    "r": "二",
+    "var": [],
+    "tr": 2,
+    "en": "two",
+    "nome": "ふた",
+    "nomeR": "futa",
+    "nomeBruto": "ふた / futa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 7|7]]\n|'''<big>{{lang|zh-Hant|二}}</big>'''\n|2\n|two\n|\n|{{transliteration|Zh|pinyin|èr}}\n|{{lang|vi|nhị}}\n|{{lang|ja|ふた}} / {{transliteration|ja|futa}}\n|{{lang|ko|두이}} / dui\n|29\n|\n|{{lang|zh-Hant|貳、于、云、些}}"
+   },
+   {
+    "n": 8,
+    "r": "亠",
+    "var": [],
+    "tr": 2,
+    "en": "lid",
+    "nome": "なべぶた",
+    "nomeR": "nabebuta",
+    "nomeBruto": "なべぶた / nabebuta",
+    "trecho": "|style=\"text-align:right\"|[[Radical 8|8]]\n|'''<big>{{lang|zh-Hant|亠}}</big>'''\n|2\n|lid\n|{{lang|zh|六字头}}\n|{{transliteration|Zh|pinyin|tóu}}\n|{{lang|vi|đầu}}\n|{{lang|ja|なべぶた}} / {{transliteration|ja|nabebuta}}\n|{{lang|ko|돼지해머리}} / dwaejihaemeori\n|38\n|\n|{{lang|zh-Hant|方、亡、亢、交}}"
+   },
+   {
+    "n": 9,
+    "r": "人",
+    "var": [
+     "亻",
+     "𠆢"
+    ],
+    "tr": 2,
+    "en": "man",
+    "nome": "ひと",
+    "nomeR": "hito",
+    "nomeBruto": "ひと / hito (にんべん nin'ben / ひとやね / hitoyane)",
+    "trecho": "|style=\"text-align:right\"|[[Radical 9|9]]\n|'''<big>{{lang|zh-Hant|人}}<br/>({{lang|zh|亻}}、{{lang|zh|𠆢}})</big>'''\n|2\n|man\n|{{lang|zh|单立人<br />单人旁}}\n|{{transliteration|Zh|pinyin|rén}}\n|{{lang|vi|nhân (nhân đứng)}}\n|{{lang|ja|ひと}} / {{transliteration|ja|hito}} ({{lang|ja|にんべん}} {{transliteration|ja|nin"
+   },
+   {
+    "n": 10,
+    "r": "儿",
+    "var": [],
+    "tr": 2,
+    "en": "son, legs",
+    "nome": "にんにょう",
+    "nomeR": "ninnyō",
+    "nomeBruto": "にんにょう / ninnyō, ひとあし / hitoashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 10|10]]\n|'''<big>{{lang|zh-Hant|儿}}</big>'''\n|2\n|son, legs\n|\n|{{transliteration|Zh|pinyin|ér}}\n|{{lang|vi|nhân (nhân đi)}}\n|{{lang|ja|にんにょう}} / {{transliteration|ja|ninnyō}}, {{lang|ja|ひとあし}} / {{transliteration|ja|hitoashi}}\n|{{lang|ko|어진사람인발}} / eojinsaraminbal\n"
+   },
+   {
+    "n": 11,
+    "r": "入",
+    "var": [],
+    "tr": 2,
+    "en": "enter",
+    "nome": "いる",
+    "nomeR": "iru",
+    "nomeBruto": "いる / iru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 11|11]]\n|'''<big>{{lang|zh-Hant|入}}</big>'''\n|2\n|enter\n|{{lang|zh|入字旁}}\n|{{transliteration|Zh|pinyin|rù}}\n|{{lang|vi|nhập}}\n|{{lang|ja|いる}} / {{transliteration|ja|iru}}\n|{{lang|ko|들입}} / deurip\n|28\n|\n|{{lang|zh-Hant|內、全、兩、汆}}"
+   },
+   {
+    "n": 12,
+    "r": "八",
+    "var": [
+     "丷"
+    ],
+    "tr": 2,
+    "en": "eight",
+    "nome": "はちがしら",
+    "nomeR": "hachigashira",
+    "nomeBruto": "はちがしら / hachigashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 12|12]]\n|'''<big>{{lang|zh-Hant|八}}<br/>({{lang|zh|丷}})</big>'''\n|2\n|eight\n|\n|{{transliteration|Zh|pinyin|bā}}\n|{{lang|vi|bát}}\n|{{lang|ja|はちがしら}} / {{transliteration|ja|hachigashira}}\n|{{lang|ko|여덟팔}} / yeodeolbpal\n|44\n|\n|{{lang|zh-Hant|公、六、兮、穴}}"
+   },
+   {
+    "n": 13,
+    "r": "冂",
+    "var": [],
+    "tr": 2,
+    "en": "wide",
+    "nome": "まきがまえ",
+    "nomeR": "makigamae",
+    "nomeBruto": "まきがまえ / makigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 13|13]]\n|'''<big>{{lang|zh-Hant|冂}}</big>'''\n|2\n|wide\n|{{lang|zh|同字匡}}\n|{{transliteration|Zh|pinyin|jiōng}}\n|{{lang|vi|quynh<br>khuynh}}\n|{{lang|ja|まきがまえ}} / {{transliteration|ja|makigamae}}\n|{{lang|ko|멀경몸}} / meolgyeongmom\n|50\n|\n|{{lang|zh-Hant|冇、冊、冉、肉}}"
+   },
+   {
+    "n": 14,
+    "r": "冖",
+    "var": [],
+    "tr": 2,
+    "en": "cloth cover",
+    "nome": "わかんむり",
+    "nomeR": "wakammuri",
+    "nomeBruto": "わかんむり / wakammuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 14|14]]\n|'''<big>{{lang|zh-Hant|冖}}</big>'''\n|2\n|cloth cover\n|{{lang|zh|秃宝盖}}\n|{{transliteration|Zh|pinyin|mì}}\n|{{lang|vi|mịch}}\n|{{lang|ja|わかんむり}} / {{transliteration|ja|wakammuri}}\n|{{lang|ko|민갓머리}} / mingatmeori\n|30\n|\n|{{lang|zh-Hant|冗、冠、冥、運}}"
+   },
+   {
+    "n": 15,
+    "r": "冫",
+    "var": [],
+    "tr": 2,
+    "en": "ice",
+    "nome": "にすい",
+    "nomeR": "nisui",
+    "nomeBruto": "にすい / nisui",
+    "trecho": "|style=\"text-align:right\"|[[Radical 15|15]]\n|'''<big>{{lang|zh-Hant|冫}}</big>'''\n|2\n|ice\n|{{lang|zh|两点水}}\n|{{transliteration|Zh|pinyin|bīng}}\n|{{lang|vi|băng}}\n|{{lang|ja|にすい}} / {{transliteration|ja|nisui}}\n|{{lang|ko|이수변}} / isubyeon\n|115\n|\n|{{lang|zh-Hant|冬、冰、冶、凉}}"
+   },
+   {
+    "n": 16,
+    "r": "几",
+    "var": [],
+    "tr": 2,
+    "en": "table",
+    "nome": "つくえ",
+    "nomeR": "tsukue",
+    "nomeBruto": "つくえ / tsukue",
+    "trecho": "|style=\"text-align:right\"|[[Radical 16|16]]\n|'''<big>{{lang|zh-Hant|几}}</big>'''\n|2\n|table\n|{{lang|zh|几字旁}}\n|{{transliteration|Zh|pinyin|jī}}\n|{{lang|vi|kỷ}}\n|{{lang|ja|つくえ}} / {{transliteration|ja|tsukue}}\n|{{lang|ko|안석궤}} / anseokgwe\n|38\n|\n|{{lang|zh-Hant|風、殳、凡、凱}}"
+   },
+   {
+    "n": 17,
+    "r": "凵",
+    "var": [],
+    "tr": 2,
+    "en": "receptacle",
+    "nome": "うけばこ",
+    "nomeR": "ukebako",
+    "nomeBruto": "うけばこ / ukebako",
+    "trecho": "|style=\"text-align:right\"|[[Radical 17|17]]\n|'''<big>{{lang|zh-Hant|凵}}</big>'''\n|2\n|receptacle\n|{{lang|zh|凶字框}}\n|{{transliteration|Zh|pinyin|kǎn}}\n|{{lang|vi|khảm}}\n|{{lang|ja|うけばこ}} / {{transliteration|ja|ukebako}}\n|{{lang|ko|위튼입구몸}} / witeunipgumom\n|23\n|\n|{{lang|zh-Hant|凶、凸、凹、齒}}"
+   },
+   {
+    "n": 18,
+    "r": "刀",
+    "var": [
+     "刂",
+     "⺈"
+    ],
+    "tr": 2,
+    "en": "knife",
+    "nome": "かたな",
+    "nomeR": "katana",
+    "nomeBruto": "かたな / katana",
+    "trecho": "|style=\"text-align:right\"|[[Radical 18|18]]\n|'''<big>{{lang|zh-Hant|刀}}<br/>({{lang|zh|刂、⺈}})</big>'''\n|2\n|knife\n|{{lang|zh|刀字旁<br />立刀旁}}\n|{{transliteration|Zh|pinyin|dāo}}\n|{{lang|vi|đao}}\n|{{lang|ja|かたな}} / {{transliteration|ja|katana}}\n|{{lang|ko|(선) 칼도 (방)}} / (seon) kaldo (bang)\n|377\n|\n|{{lang"
+   },
+   {
+    "n": 19,
+    "r": "力",
+    "var": [],
+    "tr": 2,
+    "en": "power",
+    "nome": "ちから",
+    "nomeR": "chikara",
+    "nomeBruto": "ちから / chikara",
+    "trecho": "|style=\"text-align:right\"|[[Radical 19|19]]\n|'''<big>{{lang|zh-Hant|力}}</big>'''\n|2\n|power\n|\n|{{transliteration|Zh|pinyin|lì}}\n|{{lang|vi|lực}}\n|{{lang|ja|ちから}} / {{transliteration|ja|chikara}}\n|{{lang|ko|힘력}} / himryeok\n|163\n|\n|{{lang|zh-Hant|加、功、劣、男}}"
+   },
+   {
+    "n": 20,
+    "r": "勹",
+    "var": [],
+    "tr": 2,
+    "en": "wrap",
+    "nome": "つつみがまえ",
+    "nomeR": "tsutsumigamae",
+    "nomeBruto": "つつみがまえ / tsutsumigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 20|20]]\n|'''<big>{{lang|zh-Hant|勹}}</big>'''\n|2\n|wrap\n|{{lang|zh|包字头}}\n|{{transliteration|Zh|pinyin|bāo}}\n|{{lang|vi|bao}}\n|{{lang|ja|つつみがまえ}} / {{transliteration|ja|tsutsumigamae}}\n|{{lang|ko|쌀포몸}} / ssalpomom\n|64\n|\n|{{lang|zh-Hant|包、勺、勻、勾}}"
+   },
+   {
+    "n": 21,
+    "r": "匕",
+    "var": [],
+    "tr": 2,
+    "en": "spoon",
+    "nome": "さじのひ",
+    "nomeR": "sajinohi",
+    "nomeBruto": "さじのひ / sajinohi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 21|21]]\n|'''<big>{{lang|zh-Hant|匕}}</big>'''\n|2\n|spoon\n|\n|{{transliteration|Zh|pinyin|bǐ}}\n|{{lang|vi|chủy}}\n|{{lang|ja|さじのひ}} / {{transliteration|ja|sajinohi}}\n|{{lang|ko|비수비}} / bisubi\n|19\n|\n|{{lang|zh-Hant|化、北、匙、比}}"
+   },
+   {
+    "n": 22,
+    "r": "匚",
+    "var": [],
+    "tr": 2,
+    "en": "box",
+    "nome": "はこがまえ",
+    "nomeR": "hakogamae",
+    "nomeBruto": "はこがまえ / hakogamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 22|22]]\n|'''<big>{{lang|zh-Hant|匚}}</big>'''\n|2\n|box\n|{{lang|zh|医字框}}\n|{{transliteration|Zh|pinyin|fāng}}\n|{{lang|vi|phương}}\n|{{lang|ja|はこがまえ}} / {{transliteration|ja|hakogamae}}\n|{{lang|ko|튼입구몸}} / teunipgumom\n|64\n|\n|{{lang|zh-Hant|匿、區、巨、匠}}"
+   },
+   {
+    "n": 23,
+    "r": "匸",
+    "var": [],
+    "tr": 2,
+    "en": "hiding enclosure",
+    "nome": "かくしがまえ",
+    "nomeR": "kakushigamae",
+    "nomeBruto": "かくしがまえ / kakushigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 23|23]]\n|'''<big>{{lang|zh-Hant|匸}}</big>'''\n|2\n|hiding enclosure\n|\n|{{transliteration|Zh|pinyin|xǐ/xì}}\n|{{lang|vi|hệ}}\n|{{lang|ja|かくしがまえ}} / {{transliteration|ja|kakushigamae}}\n|{{lang|ko|감출혜몸}} / gamchulhyemom\n|17\n|\n|{{lang|zh-Hant|亡、匹、匼、匽}}"
+   },
+   {
+    "n": 24,
+    "r": "十",
+    "var": [],
+    "tr": 2,
+    "en": "ten",
+    "nome": "じゅう",
+    "nomeR": "jū",
+    "nomeBruto": "じゅう / jū",
+    "trecho": "|style=\"text-align:right\"|[[Radical 24|24]]\n|'''<big>{{lang|zh-Hant|十}}</big>'''\n|2\n|ten\n|\n|{{transliteration|Zh|pinyin|shí}}\n|{{lang|vi|thập}}\n|{{lang|ja|じゅう}} / {{transliteration|ja|jū}}\n|{{lang|ko|열십}} / yeolsip\n|55\n|\n|{{lang|zh-Hant|千、半、卅、升}}"
+   },
+   {
+    "n": 25,
+    "r": "卜",
+    "var": [],
+    "tr": 2,
+    "en": "divination",
+    "nome": "ぼくのと",
+    "nomeR": "bokunoto",
+    "nomeBruto": "ぼくのと / bokunoto",
+    "trecho": "|style=\"text-align:right\"|[[Radical 25|25]]\n|'''<big>{{lang|zh-Hant|卜}}</big>'''\n|2\n|divination\n|\n|{{transliteration|Zh|pinyin|bǔ}}\n|{{lang|vi|bốc}}\n|{{lang|ja|ぼくのと}} / {{transliteration|ja|bokunoto}}\n|{{lang|ko|점복}} / jeombok\n|45\n|\n|{{lang|zh-Hant|下、上、卡、占}}"
+   },
+   {
+    "n": 26,
+    "r": "卩",
+    "var": [
+     "㔾"
+    ],
+    "tr": 2,
+    "en": "seal (device)",
+    "nome": "ふしづくり",
+    "nomeR": "fushizukuri",
+    "nomeBruto": "ふしづくり / fushizukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 26|26]]\n|'''<big>{{lang|zh-Hant|卩}}<br/>({{lang|zh|㔾}})</big>'''\n|2\n|seal (device)\n|{{lang|zh|单耳刀}}\n|{{transliteration|Zh|pinyin|jié}}\n|{{lang|vi|tiết}}\n|{{lang|ja|ふしづくり}} / {{transliteration|ja|fushizukuri}}\n|{{lang|ko|병부절}} / byeongbujeol\n|40\n|\n|{{lang|zh-Hant|即"
+   },
+   {
+    "n": 27,
+    "r": "厂",
+    "var": [],
+    "tr": 2,
+    "en": "cliff",
+    "nome": "がんだれ",
+    "nomeR": "gandare",
+    "nomeBruto": "がんだれ / gandare",
+    "trecho": "|style=\"text-align:right\"|[[Radical 27|27]]\n|'''<big>{{lang|zh-Hant|厂}}</big>'''\n|2\n|cliff\n|\n|{{transliteration|Zh|pinyin|hǎn}}<ref>{{cite web|url=http://stroke-order.learningweb.moe.edu.tw/advExplain2.do?big5=ADEC|title=Kangxi radical-stroke order|publisher=Ministry of Education, R.O.C|language=zh|"
+   },
+   {
+    "n": 28,
+    "r": "厶",
+    "var": [],
+    "tr": 2,
+    "en": "private",
+    "nome": "む",
+    "nomeR": "mu",
+    "nomeBruto": "む / mu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 28|28]]\n|'''<big>{{lang|zh-Hant|厶}}</big>'''\n|2\n|private\n|{{lang|zh|私字旁}}\n|{{transliteration|Zh|pinyin|sī}}\n|{{lang|vi|tư (khư)}}\n|{{lang|ja|む}} / {{transliteration|ja|mu}}\n|{{lang|ko|마늘모}} / maneulmo\n|40\n|\n|{{lang|zh-Hant|台、公、去、參、}}"
+   },
+   {
+    "n": 29,
+    "r": "又",
+    "var": [],
+    "tr": 2,
+    "en": "again",
+    "nome": "また",
+    "nomeR": "mata",
+    "nomeBruto": "また / mata",
+    "trecho": "|style=\"text-align:right\"|[[Radical 29|29]]\n|'''<big>{{lang|zh-Hant|又}}</big>'''\n|2\n|again\n|\n|{{transliteration|Zh|pinyin|yòu}}\n|{{lang|vi|hựu}}\n|{{lang|ja|また}} / {{transliteration|ja|mata}}\n|{{lang|ko|또우}} / ddou\n|91\n|\n|{{lang|zh-Hant|叉、及、友、取}}"
+   },
+   {
+    "n": 30,
+    "r": "口",
+    "var": [],
+    "tr": 3,
+    "en": "mouth",
+    "nome": "くち",
+    "nomeR": "kuchi",
+    "nomeBruto": "くち / kuchi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 30|30]]\n|'''<big>{{lang|zh-Hant|口}}</big>'''\n|3\n|mouth\n|\n|{{transliteration|Zh|pinyin|kǒu}}\n|{{lang|vi|khẩu}}\n|{{lang|ja|くち}} / {{transliteration|ja|kuchi}}\n|{{lang|ko|입구}} / ipgu\n|1,146\n|\n|{{lang|zh-Hant|哎、古、只、品}}"
+   },
+   {
+    "n": 31,
+    "r": "囗",
+    "var": [],
+    "tr": 3,
+    "en": "enclosure",
+    "nome": "くにがまえ",
+    "nomeR": "kunigamae",
+    "nomeBruto": "くにがまえ / kunigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 31|31]]\n|'''<big>{{lang|zh-Hant|囗}}</big>'''\n|3\n|enclosure\n|{{lang|zh|国字框}}\n|{{transliteration|Zh|pinyin|wéi}}\n|{{lang|vi|vi}}\n|{{lang|ja|くにがまえ}} / {{transliteration|ja|kunigamae}}\n|{{lang|ko|큰입구 (몸)}} / keunipgu (mom)\n|118\n|\n|{{lang|zh-Hant|囚、四、國、圍}}"
+   },
+   {
+    "n": 32,
+    "r": "土",
+    "var": [],
+    "tr": 3,
+    "en": "earth",
+    "nome": "つち",
+    "nomeR": "tsuchi",
+    "nomeBruto": "つち / tsuchi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 32|32]]\n|'''<big>{{lang|zh-Hant|土}}</big>'''\n|3\n|earth\n|{{lang|zh|提土旁}}\n|{{transliteration|Zh|pinyin|tǔ}}\n|{{lang|vi|thổ}}\n|{{lang|ja|つち}} / {{transliteration|ja|tsuchi}}\n|{{lang|ko|흙토}} / heulkto\n|580\n|\n|{{lang|zh-Hant|地、圣、圭、堯}}"
+   },
+   {
+    "n": 33,
+    "r": "士",
+    "var": [],
+    "tr": 3,
+    "en": "scholar",
+    "nome": "さむらい",
+    "nomeR": "samurai",
+    "nomeBruto": "さむらい / samurai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 33|33]]\n|'''<big>{{lang|zh-Hant|士}}</big>'''\n|3\n|scholar\n|\n|{{transliteration|Zh|pinyin|shì}}\n|{{lang|vi|sĩ}}\n|{{lang|ja|さむらい}} / {{transliteration|ja|samurai}}\n|{{lang|ko|선비사}} / seonbisa\n|24\n|\n|{{lang|zh-Hant|壬、喜、時、壽}}"
+   },
+   {
+    "n": 34,
+    "r": "夂",
+    "var": [],
+    "tr": 3,
+    "en": "go",
+    "nome": "ふゆがしら",
+    "nomeR": "fuyugashira",
+    "nomeBruto": "ふゆがしら / fuyugashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 34|34]]\n|'''<big>{{lang|zh-Hant|夂}}</big>'''\n|3\n|go\n|\n|{{transliteration|Zh|pinyin|zhǐ}}\n|{{lang|vi|trĩ (truy)}}\n|{{lang|ja|ふゆがしら}} / {{transliteration|ja|fuyugashira}}\n|{{lang|ko|뒤져올치}} / dwijyeoolchi\n|11\n|\n|{{lang|zh-Hant|各、冬、夆、愛}}"
+   },
+   {
+    "n": 35,
+    "r": "夊",
+    "var": [],
+    "tr": 3,
+    "en": "go slowly",
+    "nome": "すいにょう",
+    "nomeR": "suinyō",
+    "nomeBruto": "すいにょう / suinyō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 35|35]]\n|'''<big>{{lang|zh-Hant|夊}}</big>'''\n|3\n|go slowly\n|\n|{{transliteration|Zh|pinyin|suī}}\n|{{lang|vi|tuy}}\n|{{lang|ja|すいにょう}} / {{transliteration|ja|suinyō}}\n|{{lang|ko|천천히걸을쇠발}} / cheoncheonhigeoreulsoebal\n|23\n|\n|{{lang|zh-Hant|夌、复、夏}}"
+   },
+   {
+    "n": 36,
+    "r": "夕",
+    "var": [],
+    "tr": 3,
+    "en": "evening",
+    "nome": "ゆうべ",
+    "nomeR": "yūbe",
+    "nomeBruto": "ゆうべ / yūbe",
+    "trecho": "|style=\"text-align:right\"|[[Radical 36|36]]\n|'''<big>{{lang|zh-Hant|夕}}</big>'''\n|3\n|evening\n|\n|{{transliteration|Zh|pinyin|xī}}\n|{{lang|vi|tịch}}\n|{{lang|ja|ゆうべ}} /{{transliteration|ja| yūbe}}\n|{{lang|ko|저녁석}} / jeonyeokseok\n|34\n|\n|{{lang|zh-Hant|外、夗、多、岁}}"
+   },
+   {
+    "n": 37,
+    "r": "大",
+    "var": [],
+    "tr": 3,
+    "en": "big",
+    "nome": "だい",
+    "nomeR": "dai",
+    "nomeBruto": "だい / dai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 37|37]]\n|'''<big>{{lang|zh-Hant|大}}</big>'''\n|3\n|big\n|\n|{{transliteration|Zh|pinyin|dà}}\n|{{lang|vi|đại}}\n|{{lang|ja|だい}} / {{transliteration|ja|dai}}\n|{{lang|ko|큰대}} / keundae\n|132\n|\n|{{lang|zh-Hant|太、天、夭、夯}}"
+   },
+   {
+    "n": 38,
+    "r": "女",
+    "var": [],
+    "tr": 3,
+    "en": "woman",
+    "nome": "おんな",
+    "nomeR": "onna",
+    "nomeBruto": "おんな / onna",
+    "trecho": "|style=\"text-align:right\"|[[Radical 38|38]]\n|'''<big>{{lang|zh-Hant|女}}</big>'''\n|3\n|woman\n|\n|{{transliteration|Zh|pinyin|nǚ}}\n|{{lang|vi|nữ}}\n|{{lang|ja|おんな}} / {{transliteration|ja|onna}}\n|{{lang|ko|계집녀}} / gyejipnyeo\n|681\n|\n|{{lang|zh-Hant|妳、婆、奶、如}}"
+   },
+   {
+    "n": 39,
+    "r": "子",
+    "var": [],
+    "tr": 3,
+    "en": "child",
+    "nome": "こ",
+    "nomeR": "ko",
+    "nomeBruto": "こ / ko",
+    "trecho": "|style=\"text-align:right\"|[[Radical 39|39]]\n|'''<big>{{lang|zh-Hant|子}}</big>'''\n|3\n|child\n|{{lang|zh|子字旁}}\n|{{transliteration|Zh|pinyin|zǐ}}\n|{{lang|vi|tử}}\n|{{lang|ja|こ}} / {{transliteration|ja|ko}}\n|{{lang|ko|아들자}} / adeulja\n|83\n|\n|{{lang|zh-Hant|孩、學、孔、仔}}"
+   },
+   {
+    "n": 40,
+    "r": "宀",
+    "var": [],
+    "tr": 3,
+    "en": "roof",
+    "nome": "うかんむり",
+    "nomeR": "ukammuri",
+    "nomeBruto": "うかんむり / ukammuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 40|40]]\n|'''<big>{{lang|zh-Hant|宀}}</big>'''\n|3\n|roof\n|{{lang|zh|宝盖头}}\n|{{transliteration|Zh|pinyin|mián}}\n|{{lang|vi|miên}}\n|{{lang|ja|うかんむり}} / {{transliteration|ja|ukammuri}}\n|{{lang|ko|갓머리}} / gatmeori\n|246\n|\n|{{lang|zh-Hant|家、安、寧、它}}"
+   },
+   {
+    "n": 41,
+    "r": "寸",
+    "var": [],
+    "tr": 3,
+    "en": "inch",
+    "nome": "すん",
+    "nomeR": "sun",
+    "nomeBruto": "すん / sun",
+    "trecho": "|style=\"text-align:right\"|[[Radical 41|41]]\n|'''<big>{{lang|zh-Hant|寸}}</big>'''\n|3\n|inch\n|\n|{{transliteration|Zh|pinyin|cùn}}\n|{{lang|vi|thốn}}\n|{{lang|ja|すん}} / {{transliteration|ja|sun}}\n|{{lang|ko|마디촌}} / madichon\n|40\n|\n|{{lang|zh-Hant|村、寺、封、射}}"
+   },
+   {
+    "n": 42,
+    "r": "小",
+    "var": [
+     "⺌",
+     "⺍"
+    ],
+    "tr": 3,
+    "en": "small",
+    "nome": "しょう",
+    "nomeR": "shō",
+    "nomeBruto": "しょう / shō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 42|42]]\n|'''<big>{{lang|zh-Hant|小}}<br/>({{lang|zh|⺌、⺍}})</big>'''\n|3\n|small\n|{{lang|zh|当字头}}\n|{{transliteration|Zh|pinyin|xiǎo}}\n|{{lang|vi|tiểu}}\n|{{lang|ja|しょう}} / {{transliteration|ja|shō}}\n|{{lang|ko|작을소}} / jageulso\n|41\n|\n|{{lang|zh-Hant|少、尖、當、栄}}"
+   },
+   {
+    "n": 43,
+    "r": "尢",
+    "var": [
+     "尣"
+    ],
+    "tr": 3,
+    "en": "lame",
+    "nome": "まげあし",
+    "nomeR": "mageashi",
+    "nomeBruto": "まげあし / mageashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 43|43]]\n|'''<big>{{lang|zh-Hant|尢}}<br/>({{lang|zh|尣}})</big>'''\n|3\n|lame\n|\n|{{transliteration|Zh|pinyin|wāng}}\n|{{lang|vi|uông}}\n|{{lang|ja|まげあし}} / {{transliteration|ja|mageashi}}\n|{{lang|ko|절름발이왕}} / jeolleumbariwang\n|66\n|\n|{{lang|zh-Hant|尤、尷、尬、尩}}"
+   },
+   {
+    "n": 44,
+    "r": "尸",
+    "var": [],
+    "tr": 3,
+    "en": "corpse",
+    "nome": "しかばね",
+    "nomeR": "shikabane",
+    "nomeBruto": "しかばね / shikabane",
+    "trecho": "|style=\"text-align:right\"|[[Radical 44|44]]\n|'''<big>{{lang|zh-Hant|尸}}</big>'''\n|3\n|corpse\n|\n|{{transliteration|Zh|pinyin|shī}}\n|{{lang|vi|thi}}\n|{{lang|ja|しかばね}} / {{transliteration|ja|shikabane}}\n|{{lang|ko|주검시엄}} / jugeomsieom\n|148\n|(pr. {{lang|zh|屍}})\n|{{lang|zh-Hant|屍、尺、尼、尻}}"
+   },
+   {
+    "n": 45,
+    "r": "屮",
+    "var": [],
+    "tr": 3,
+    "en": "sprout",
+    "nome": "てつ",
+    "nomeR": "tetsu",
+    "nomeBruto": "てつ / tetsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 45|45]]\n|'''<big>{{lang|zh-Hant|屮}}</big>'''\n|3\n|sprout\n|\n|{{transliteration|Zh|pinyin|chè}}\n|{{lang|vi|triệt}}\n|{{lang|ja|てつ}} / {{transliteration|ja|tetsu}}\n|{{lang|ko|왼손좌}} / oensonjwa\n|38\n|\n|{{lang|zh-Hant|艸、屯、屰、頓}}"
+   },
+   {
+    "n": 46,
+    "r": "山",
+    "var": [],
+    "tr": 3,
+    "en": "mountain",
+    "nome": "やま",
+    "nomeR": "yama",
+    "nomeBruto": "やま / yama",
+    "trecho": "|style=\"text-align:right\"|[[Radical 46|46]]\n|'''<big>{{lang|zh-Hant|山}}</big>'''\n|3\n|mountain\n|\n|{{transliteration|Zh|pinyin|shān}}\n|{{lang|vi|sơn}}\n|{{lang|ja|やま}} / {{transliteration|ja|yama}}\n|{{lang|ko|뫼산}} / moesan\n|636\n|\n|{{lang|zh-Hant|嵗、密、峰、幽}}"
+   },
+   {
+    "n": 47,
+    "r": "巛",
+    "var": [
+     "川"
+    ],
+    "tr": 3,
+    "en": "river",
+    "nome": "まがりがわ",
+    "nomeR": "magarigawa",
+    "nomeBruto": "まがりがわ / magarigawa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 47|47]]\n|'''<big>{{lang|zh-Hant|巛}}<br/>({{lang|zh|川}})</big>'''\n|3\n|river\n|\n|{{transliteration|Zh|pinyin|chuān}}\n|{{lang|vi|xuyên}}\n|{{lang|ja|まがりがわ}} / {{transliteration|ja|magarigawa}}\n|{{lang|ko|개미허리 (내천)}} / gaemiheori (naecheon)\n|26\n|\n|{{lang|zh-Hant|川、州、順、災"
+   },
+   {
+    "n": 48,
+    "r": "工",
+    "var": [],
+    "tr": 3,
+    "en": "work",
+    "nome": "たくみ",
+    "nomeR": "takumi",
+    "nomeBruto": "たくみ / takumi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 48|48]]\n|'''<big>{{lang|zh-Hant|工}}</big>'''\n|3\n|work\n|\n|{{transliteration|Zh|pinyin|gōng}}\n|{{lang|vi|công}}\n|{{lang|ja|たくみ}} / {{transliteration|ja|takumi}}\n|{{lang|ko|장인공}} / jangingong\n|17\n|\n|{{lang|zh-Hant|左、巧、功、式}}"
+   },
+   {
+    "n": 49,
+    "r": "己",
+    "var": [],
+    "tr": 3,
+    "en": "oneself",
+    "nome": "おのれ",
+    "nomeR": "onore",
+    "nomeBruto": "おのれ / onore",
+    "trecho": "|style=\"text-align:right\"|[[Radical 49|49]]\n|'''<big>{{lang|zh-Hant|己}}</big>'''\n|3\n|oneself\n|\n|{{transliteration|Zh|pinyin|jǐ}}\n|{{lang|vi|kỷ}}\n|{{lang|ja|おのれ}} / {{transliteration|ja|onore}}\n|{{lang|ko|몸기}} / momgi\n|20\n|\n|{{lang|zh-Hant|記、改、忌、龍}}"
+   },
+   {
+    "n": 50,
+    "r": "巾",
+    "var": [],
+    "tr": 3,
+    "en": "turban",
+    "nome": "はば",
+    "nomeR": "haba",
+    "nomeBruto": "はば / haba",
+    "trecho": "|style=\"text-align:right\"|[[Radical 50|50]]\n|'''<big>{{lang|zh-Hant|巾}}</big>'''\n|3\n|turban\n|{{lang|zh|巾字儿}}\n|{{transliteration|Zh|pinyin|jīn}}\n|{{lang|vi|cân}}\n|{{lang|ja|はば}} / {{transliteration|ja|haba}}\n|{{lang|ko|수건건}} / sugeongeon\n|295\n|\n|{{lang|zh-Hant|市、帥、刷、砸}}"
+   },
+   {
+    "n": 51,
+    "r": "干",
+    "var": [],
+    "tr": 3,
+    "en": "dry",
+    "nome": "ほす",
+    "nomeR": "hosu",
+    "nomeBruto": "ほす / hosu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 51|51]]\n|'''<big>{{lang|zh-Hant|干}}</big>'''\n|3\n|dry\n|\n|{{transliteration|Zh|pinyin|gān}}\n|{{lang|vi|can}}\n|{{lang|ja|ほす}} / {{transliteration|ja|hosu}}\n|{{lang|ko|방패간}} / bangpaegan\n|9\n||(pr. {{lang|zh|乾、幹}})\n|{{lang|zh-Hant|旱、开、平、年}}"
+   },
+   {
+    "n": 52,
+    "r": "幺",
+    "var": [
+     "么"
+    ],
+    "tr": 3,
+    "en": "short thread",
+    "nome": "いとがしら",
+    "nomeR": "itogashira",
+    "nomeBruto": "いとがしら / itogashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 52|52]]\n|'''<big>{{lang|zh-Hant|幺}}<br/>({{lang|zh|么}})</big>'''\n|3\n|short thread\n|\n|{{transliteration|Zh|pinyin|yāo}}\n|{{lang|vi|yêu}}\n|{{lang|ja|いとがしら}} / {{transliteration|ja|itogashira}}\n|{{lang|ko|작을요}} / jageulyo\n|50\n|\n|{{lang|zh-Hant|幻、麼、幽、幾}}"
+   },
+   {
+    "n": 53,
+    "r": "广",
+    "var": [],
+    "tr": 3,
+    "en": "dotted cliff",
+    "nome": "まだれ",
+    "nomeR": "madare",
+    "nomeBruto": "まだれ / madare",
+    "trecho": "|style=\"text-align:right\"|[[Radical 53|53]]\n|'''<big>{{lang|zh-Hant|广}}</big>'''\n|3\n|dotted cliff\n|{{lang|zh|广字旁}}\n|{{transliteration|Zh|pinyin|yǎn}}\n|{{lang|vi|nghiễm}}\n|{{lang|ja|まだれ}} / {{transliteration|ja|madare}}\n|{{lang|ko|엄호}} / eomho\n|291\n||(pr. {{lang|zh|廣}})\n|{{lang|zh-Hant|庀、庂、庄}}"
+   },
+   {
+    "n": 54,
+    "r": "廴",
+    "var": [],
+    "tr": 3,
+    "en": "long stride",
+    "nome": "えんにょう",
+    "nomeR": "ennyō",
+    "nomeBruto": "えんにょう / ennyō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 54|54]]\n|'''<big>{{lang|zh-Hant|廴}}</big>'''\n|3\n|long stride\n|{{lang|zh|建之旁}}\n|{{transliteration|Zh|pinyin|yǐn}}\n|{{lang|vi|dẫn}}\n|{{lang|ja|えんにょう}} / {{transliteration|ja|ennyō}}\n|{{lang|ko|민책받침}} / minchaekbatchim\n|9\n|\n|{{lang|zh-Hant|廵、廷、延}}"
+   },
+   {
+    "n": 55,
+    "r": "廾",
+    "var": [],
+    "tr": 3,
+    "en": "arch",
+    "nome": "にじゅうあし",
+    "nomeR": "nijūashi",
+    "nomeBruto": "にじゅうあし / nijūashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 55|55]]\n|'''<big>{{lang|zh-Hant|廾}}</big>'''\n|3\n|arch\n|{{lang|zh|弄字底}}\n|{{transliteration|Zh|pinyin|gǒng}}\n|{{lang|vi|củng}}\n|{{lang|ja|にじゅうあし}} / {{transliteration|ja|nijūashi}}\n|{{lang|ko|스물입발}} / sumeuripbal\n|50\n|\n|{{lang|zh-Hant|廿、弁、弄}}"
+   },
+   {
+    "n": 56,
+    "r": "弋",
+    "var": [],
+    "tr": 3,
+    "en": "shoot",
+    "nome": "しきがまえ",
+    "nomeR": "shikigamae",
+    "nomeBruto": "しきがまえ / shikigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 56|56]]\n|'''<big>{{lang|zh-Hant|弋}}</big>'''\n|3\n|shoot\n|\n|{{transliteration|Zh|pinyin|yì}}\n|{{lang|vi|dặc}}\n|{{lang|ja|しきがまえ}} / {{transliteration|ja|shikigamae}}\n|{{lang|ko|주살익}} / jusarik\n|15\n|\n|{{lang|zh-Hant|弌、弍、弎}}"
+   },
+   {
+    "n": 57,
+    "r": "弓",
+    "var": [],
+    "tr": 3,
+    "en": "bow",
+    "nome": "ゆみ",
+    "nomeR": "yumi",
+    "nomeBruto": "ゆみ / yumi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 57|57]]\n|'''<big>{{lang|zh-Hant|弓}}</big>'''\n|3\n|bow\n|{{lang|zh|弓字旁}}\n|{{transliteration|Zh|pinyin|gōng}}\n|{{lang|vi|cung}}\n|{{lang|ja|ゆみ}} / {{transliteration|ja|yumi}}\n|{{lang|ko|활궁}} / hwalgung\n|165\n|\n|{{lang|zh-Hant|弔、引、弗}}"
+   },
+   {
+    "n": 58,
+    "r": "彐",
+    "var": [
+     "彑"
+    ],
+    "tr": 3,
+    "en": "snout",
+    "nome": "けいがしら",
+    "nomeR": "keigashira",
+    "nomeBruto": "けいがしら / keigashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 58|58]]\n|'''<big>{{lang|zh-Hant|彐}}<br/>({{lang|zh|彑}})</big>'''\n|3\n|snout\n|\n|{{transliteration|Zh|pinyin|jì}}\n|{{lang|vi|ký/kệ}}\n|{{lang|ja|けいがしら}} / {{transliteration|ja|keigashira}}\n|{{lang|ko|튼가로왈}} / teungarowal\n|25\n|\n|{{lang|zh-Hant|彔、彖、彗}}"
+   },
+   {
+    "n": 59,
+    "r": "彡",
+    "var": [],
+    "tr": 3,
+    "en": "bristle",
+    "nome": "さんづくり",
+    "nomeR": "sandzukuri",
+    "nomeBruto": "さんづくり / sandzukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 59|59]]\n|'''<big>{{lang|zh-Hant|彡}}</big>'''\n|3\n|bristle\n|{{lang|zh|三撇儿}}\n|{{transliteration|Zh|pinyin|shān}}\n|{{lang|vi|sam}}\n|{{lang|ja|さんづくり}} / {{transliteration|ja|sandzukuri}}\n|{{lang|ko|터럭삼}} / teoreoksam\n|62\n|\n|{{lang|zh-Hant|形、彤、彥}}"
+   },
+   {
+    "n": 60,
+    "r": "彳",
+    "var": [],
+    "tr": 3,
+    "en": "step",
+    "nome": "ぎょうにんべん",
+    "nomeR": "gyōnimben",
+    "nomeBruto": "ぎょうにんべん / gyōnimben",
+    "trecho": "|style=\"text-align:right\"|[[Radical 60|60]]\n|'''<big>{{lang|zh-Hant|彳}}</big>'''\n|3\n|step\n|{{lang|zh|双立人}}\n|{{transliteration|Zh|pinyin|chì}}\n|{{lang|vi|sách}}\n|{{lang|ja|ぎょうにんべん}} / {{transliteration|ja|gyōnimben}}\n|{{lang|ko|두인변}} / duinbyeon\n|215\n|\n|{{lang|zh-Hant|㣔、彴、彷}}"
+   },
+   {
+    "n": 61,
+    "r": "心",
+    "var": [
+     "忄",
+     "⺗"
+    ],
+    "tr": 4,
+    "en": "heart",
+    "nome": "しん",
+    "nomeR": "こころ",
+    "nomeBruto": "しん / こころ / shin / kokoro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 61|61]]\n|'''<big>{{lang|zh-Hant|心}}<br/>({{lang|zh|忄、⺗}})</big>'''\n|4\n|heart\n|{{lang|zh|竖心旁}}\n|{{transliteration|Zh|pinyin|xīn}}\n|{{lang|vi|tâm}}\n|{{lang|ja|しん / こころ}} / {{transliteration|ja|shin / kokoro}}\n|{{lang|ko|마음심 (심방변 / 마음심밑)}} / maeumsim (simbangbyeon / "
+   },
+   {
+    "n": 62,
+    "r": "戈",
+    "var": [],
+    "tr": 4,
+    "en": "halberd",
+    "nome": "かのほこ",
+    "nomeR": "kanohoko",
+    "nomeBruto": "かのほこ / kanohoko",
+    "trecho": "|style=\"text-align:right\"|[[Radical 62|62]]\n|'''<big>{{lang|zh-Hant|戈}}</big>'''\n|4\n|halberd\n|\n|{{transliteration|Zh|pinyin|gē}}\n|{{lang|vi|qua}}\n|{{lang|ja|かのほこ}} / {{transliteration|ja|kanohoko}}\n|{{lang|ko|창과}} / changgwa\n|116\n|\n|{{lang|zh-Hant|戊、戉、戌}}"
+   },
+   {
+    "n": 63,
+    "r": "戶",
+    "var": [
+     "户",
+     "戸"
+    ],
+    "tr": 4,
+    "en": "door",
+    "nome": "と",
+    "nomeR": "to",
+    "nomeBruto": "と / to",
+    "trecho": "|style=\"text-align:right\"|[[Radical 63|63]]\n|'''<big>{{lang|zh-Hant|戶}}<br/>({{lang|zh|户、戸}})</big>'''\n|4\n|door\n|\n|{{transliteration|Zh|pinyin|hù}}\n|{{lang|vi|hộ}}\n|{{lang|ja|と}} / {{transliteration|ja|to}}\n|{{lang|ko|지게호}} / jigeho\n|44\n|{{lang|zh-Hans|户}}\n|{{lang|zh-Hant|戹、戼、戽}}"
+   },
+   {
+    "n": 64,
+    "r": "手",
+    "var": [
+     "扌",
+     "龵"
+    ],
+    "tr": 4,
+    "en": "hand",
+    "nome": "て",
+    "nomeR": "te",
+    "nomeBruto": "て / te",
+    "trecho": "|style=\"text-align:right\"|[[Radical 64|64]]\n|'''<big>{{lang|zh-Hant|手}}<br/>({{lang|zh|扌、龵}})</big>'''\n|4\n|hand\n|{{lang|zh|提手旁<br />看字头}}\n|{{transliteration|Zh|pinyin|shǒu}}\n|{{lang|vi|thủ}}\n|{{lang|ja|て}} / {{transliteration|ja|te}}\n|{{lang|ko|손수 (재방변)}} / sonsu (jaebangbyeon)\n|1,203\n|\n|{{lang|zh-H"
+   },
+   {
+    "n": 65,
+    "r": "支",
+    "var": [],
+    "tr": 4,
+    "en": "branch",
+    "nome": "しにょう",
+    "nomeR": "shinyō",
+    "nomeBruto": "しにょう / shinyō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 65|65]]\n|'''<big>{{lang|zh-Hant|支}}</big>'''\n|4\n|branch\n|\n|{{transliteration|Zh|pinyin|zhī}}\n|{{lang|vi|chi}}\n|{{lang|ja|しにょう}} / {{transliteration|ja|shinyō}}\n|{{lang|ko|지탱할지}} / jitaenghalji\n|26\n|\n|{{lang|zh-Hant|攰、攱、攲}}"
+   },
+   {
+    "n": 66,
+    "r": "攴",
+    "var": [
+     "攵"
+    ],
+    "tr": 4,
+    "en": "rap, tap",
+    "nome": "ぼくづくり",
+    "nomeR": "bokuzukuri",
+    "nomeBruto": "ぼくづくり / bokuzukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 66|66]]\n|'''<big>{{lang|zh-Hant|攴}}<br/>({{linktext|lang=zh|攵}})</big>'''\n|4\n|rap, tap\n|\n|{{transliteration|Zh|pinyin|pū}}\n|{{lang|vi|phộc}}\n|{{lang|ja|ぼくづくり}} / {{transliteration|ja|bokuzukuri}}\n|{{lang|ko|칠복 (등글월문)}} / chilbok (deunggeulweolmun)\n|296\n|\n|{{lang|z"
+   },
+   {
+    "n": 67,
+    "r": "文",
+    "var": [],
+    "tr": 4,
+    "en": "script",
+    "nome": "ぶん",
+    "nomeR": "bun",
+    "nomeBruto": "ぶん / bun",
+    "trecho": "|style=\"text-align:right\"|[[Radical 67|67]]\n|'''<big>{{lang|zh-Hant|文}}</big>'''\n|4\n|script\n|\n|{{transliteration|Zh|pinyin|wén}}\n|{{lang|vi|văn}}\n|{{lang|ja|ぶん}} / {{transliteration|ja|bun}}\n|{{lang|ko|글월문}} / geulweolmun\n|26\n|\n|{{lang|zh-Hant|斉、斌、斐}}"
+   },
+   {
+    "n": 68,
+    "r": "斗",
+    "var": [],
+    "tr": 4,
+    "en": "dipper",
+    "nome": "とます",
+    "nomeR": "tomasu",
+    "nomeBruto": "とます / tomasu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 68|68]]\n|'''<big>{{lang|zh-Hant|斗}}</big>'''\n|4\n|dipper\n|\n|{{transliteration|Zh|pinyin|dǒu}}\n|{{lang|vi|đẩu}}\n|{{lang|ja|とます}} / {{transliteration|ja|tomasu}}\n|{{lang|ko|말두}} / maldu\n|32\n|\n|{{lang|zh-Hant|料、斚、斛}}"
+   },
+   {
+    "n": 69,
+    "r": "斤",
+    "var": [],
+    "tr": 4,
+    "en": "axe",
+    "nome": "おの",
+    "nomeR": "ono",
+    "nomeBruto": "おの / ono",
+    "trecho": "|style=\"text-align:right\"|[[Radical 69|69]]\n|'''<big>{{lang|zh-Hant|斤}}</big>'''\n|4\n|axe\n|\n|{{transliteration|Zh|pinyin|jīn}}\n|{{lang|vi|cân}}\n|{{lang|ja|おの}} / {{transliteration|ja|ono}}\n|{{lang|ko|날근}} / nalgeun\n|55\n|\n|{{lang|zh-Hant|斥、斧、斨}}"
+   },
+   {
+    "n": 70,
+    "r": "方",
+    "var": [],
+    "tr": 4,
+    "en": "square",
+    "nome": "ほう",
+    "nomeR": "hō",
+    "nomeBruto": "ほう / hō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 70|70]]\n|'''<big>{{lang|zh-Hant|方}}</big>'''\n|4\n|square\n|\n|{{transliteration|Zh|pinyin|fāng}}\n|{{lang|vi|phương}}\n|{{lang|ja|ほう}} / {{transliteration|ja|hō}}\n|{{lang|ko|모방}} / mobang\n|92\n|\n|{{lang|zh-Hant|㫃、於、㫄}}"
+   },
+   {
+    "n": 71,
+    "r": "无",
+    "var": [
+     "旡"
+    ],
+    "tr": 4,
+    "en": "not",
+    "nome": "なし",
+    "nomeR": "nashi",
+    "nomeBruto": "なし / nashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 71|71]]\n|'''<big>{{lang|zh-Hant|无}}<br/>({{lang|zh|旡}})</big>'''\n|4\n|not\n|\n|{{transliteration|Zh|pinyin|wú}}\n|{{lang|vi|vô}}\n|{{lang|ja|なし}} / {{transliteration|ja|nashi}}\n|{{lang|ko|이미기방}} / imigibang\n|12\n|\n|{{lang|zh-Hant|既、旣、旤}}"
+   },
+   {
+    "n": 72,
+    "r": "日",
+    "var": [],
+    "tr": 4,
+    "en": "sun",
+    "nome": "にち",
+    "nomeR": "nichi",
+    "nomeBruto": "にち / nichi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 72|72]]\n|'''<big>{{lang|zh-Hant|日}}</big>'''\n|4\n|sun\n|\n|{{transliteration|Zh|pinyin|rì}}\n|{{lang|vi|nhật}}\n|{{lang|ja|にち}} / {{transliteration|ja|nichi}}\n|{{lang|ko|날일}} / naril\n|453\n|\n|{{lang|zh-Hant|旦、旨、早}}"
+   },
+   {
+    "n": 73,
+    "r": "曰",
+    "var": [],
+    "tr": 4,
+    "en": "say",
+    "nome": "いわく",
+    "nomeR": "iwaku",
+    "nomeBruto": "いわく / iwaku",
+    "trecho": "|style=\"text-align:right\"|[[Radical 73|73]]\n|'''<big>{{lang|zh-Hant|曰}}</big>'''\n|4\n|say\n|\n|{{transliteration|Zh|pinyin|yuē}}\n|{{lang|vi|viết}}\n|{{lang|ja|いわく}} / {{transliteration|ja|iwaku}}\n|{{lang|ko|가로왈}} / garowal\n|37\n|\n|{{lang|zh-Hant|曲、曳、更}}"
+   },
+   {
+    "n": 74,
+    "r": "月",
+    "var": [],
+    "tr": 4,
+    "en": "moon",
+    "nome": "つき",
+    "nomeR": "tsuki",
+    "nomeBruto": "つき / tsuki",
+    "trecho": "|style=\"text-align:right\"|[[Radical 74|74]]\n|'''<big>{{lang|zh-Hant|月}}</big>'''\n|4\n|moon\n|\n|{{transliteration|Zh|pinyin|yuè}}\n|{{lang|vi|nguyệt}}\n|{{lang|ja|つき}} / {{transliteration|ja|tsuki}}\n|{{lang|ko|달월}} / dalweol\n|69\n|\n|{{lang|zh-Hant|有、朋、服}}"
+   },
+   {
+    "n": 75,
+    "r": "木",
+    "var": [],
+    "tr": 4,
+    "en": "tree",
+    "nome": "き",
+    "nomeR": "ki",
+    "nomeBruto": "き / ki",
+    "trecho": "|style=\"text-align:right\"|[[Radical 75|75]]\n|'''<big>{{lang|zh-Hant|木}}</big>'''\n|4\n|tree\n|{{lang|zh|木字旁}}\n|{{transliteration|Zh|pinyin|mù}}\n|{{lang|vi|mộc}}\n|{{lang|ja|き}} / {{transliteration|ja|ki}}\n|{{lang|ko|나무목}} / namumok\n|1,369\n|\n|{{lang|zh-Hant|未、末、本}}"
+   },
+   {
+    "n": 76,
+    "r": "欠",
+    "var": [],
+    "tr": 4,
+    "en": "lack",
+    "nome": "あくび",
+    "nomeR": "akubi",
+    "nomeBruto": "あくび / akubi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 76|76]]\n|'''<big>{{lang|zh-Hant|欠}}</big>'''\n|4\n|lack\n|{{lang|zh|欠字旁}}\n|{{transliteration|Zh|pinyin|qiàn}}\n|{{lang|vi|khiếm}}\n|{{lang|ja|あくび}} / {{transliteration|ja|akubi}}\n|{{lang|ko|하품흠}} / hapumheum\n|235\n|\n|{{lang|zh-Hant|次、欣、欥}}"
+   },
+   {
+    "n": 77,
+    "r": "止",
+    "var": [],
+    "tr": 4,
+    "en": "stop",
+    "nome": "とめる",
+    "nomeR": "tomeru",
+    "nomeBruto": "とめる / tomeru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 77|77]]\n|'''<big>{{lang|zh-Hant|止}}</big>'''\n|4\n|stop\n|\n|{{transliteration|Zh|pinyin|zhǐ}}\n|{{lang|vi|chỉ}}\n|{{lang|ja|とめる}} / {{transliteration|ja|tomeru}}\n|{{lang|ko|그칠지}} / geuchilji\n|99\n|\n|{{lang|zh-Hant|正、此、步}}"
+   },
+   {
+    "n": 78,
+    "r": "歹",
+    "var": [
+     "歺"
+    ],
+    "tr": 4,
+    "en": "death",
+    "nome": "がつ",
+    "nomeR": "gatsu",
+    "nomeBruto": "がつ / gatsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 78|78]]\n|'''<big>{{lang|zh-Hant|歹}}<br/>({{lang|zh|歺}})</big>'''\n|4\n|death\n|\n|{{transliteration|Zh|pinyin|dǎi}}\n|{{lang|vi|đãi (ngạt)}}\n|{{lang|ja|がつ}} / {{transliteration|ja|gatsu}}\n|{{lang|ko|죽을사변}} / jugeulsabyeon\n|231\n|\n|{{lang|zh-Hant|歺、死、歿}}"
+   },
+   {
+    "n": 79,
+    "r": "殳",
+    "var": [],
+    "tr": 4,
+    "en": "weapon",
+    "nome": "ほこつくり",
+    "nomeR": "hokotsukuri",
+    "nomeBruto": "ほこつくり / hokotsukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 79|79]]\n|'''<big>{{lang|zh-Hant|殳}}</big>'''\n|4\n|weapon\n|\n|{{transliteration|Zh|pinyin|shū}}\n|{{lang|vi|thù}}\n|{{lang|ja|ほこつくり}} / {{transliteration|ja|hokotsukuri}}\n|{{lang|ko|갖은등글월문}} / gajeundeunggeulweolmun\n|93\n|\n|{{lang|zh-Hant|段、殷、殺}}"
+   },
+   {
+    "n": 80,
+    "r": "毋",
+    "var": [
+     "母"
+    ],
+    "tr": 4,
+    "en": "do not",
+    "nome": "なかれ",
+    "nomeR": "nakare",
+    "nomeBruto": "なかれ / nakare",
+    "trecho": "|style=\"text-align:right\"|[[Radical 80|80]]\n|'''<big>{{lang|zh-Hant|毋}}<br/>({{lang|zh|母}})</big>'''\n|4\n|do not\n|\n|{{transliteration|Zh|pinyin|wú}}\n|{{lang|vi|vô}}\n|{{lang|ja|なかれ}} / {{transliteration|ja|nakare}}\n|{{lang|ko|말무}} / malmu\n|16\n|\n|{{lang|zh-Hant|母、每、毐}}"
+   },
+   {
+    "n": 81,
+    "r": "比",
+    "var": [],
+    "tr": 4,
+    "en": "compare",
+    "nome": "くらべる",
+    "nomeR": "kuraberu",
+    "nomeBruto": "くらべる / kuraberu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 81|81]]\n|'''<big>{{lang|zh-Hant|比}}</big>'''\n|4\n|compare\n|\n|{{transliteration|Zh|pinyin|bǐ}}\n|{{lang|vi|tỷ/tỵ/tị}}\n|{{lang|ja|くらべる}} / {{transliteration|ja|kuraberu}}\n|{{lang|ko|견줄비}} / gyeonjulbi\n|21\n|\n|{{lang|zh-Hant|毖、毗、毘}}"
+   },
+   {
+    "n": 82,
+    "r": "毛",
+    "var": [],
+    "tr": 4,
+    "en": "fur",
+    "nome": "け",
+    "nomeR": "ke",
+    "nomeBruto": "け / ke",
+    "trecho": "|style=\"text-align:right\"|[[Radical 82|82]]\n|'''<big>{{lang|zh-Hant|毛}}</big>'''\n|4\n|fur\n|\n|{{transliteration|Zh|pinyin|máo}}\n|{{lang|vi|mao}}\n|{{lang|ja|け}} / {{transliteration|ja|ke}}\n|{{lang|ko|터럭모}} / teoreokmo\n|211\n|\n|{{lang|zh-Hant|毡、毣、毧}}"
+   },
+   {
+    "n": 83,
+    "r": "氏",
+    "var": [],
+    "tr": 4,
+    "en": "clan",
+    "nome": "うじ",
+    "nomeR": "uji",
+    "nomeBruto": "うじ / uji",
+    "trecho": "|style=\"text-align:right\"|[[Radical 83|83]]\n|'''<big>{{lang|zh-Hant|氏}}</big>'''\n|4\n|clan\n|\n|{{transliteration|Zh|pinyin|shì}}\n|{{lang|vi|thị}}\n|{{lang|ja|うじ}} / {{transliteration|ja|uji}}\n|{{lang|ko|각시씨}} / gaksissi\n|10\n|\n|{{lang|zh-Hant|氐、民、氓}}"
+   },
+   {
+    "n": 84,
+    "r": "气",
+    "var": [],
+    "tr": 4,
+    "en": "steam",
+    "nome": "きがまえ",
+    "nomeR": "kigamae",
+    "nomeBruto": "きがまえ / kigamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 84|84]]\n|'''<big>{{lang|zh-Hant|气}}</big>'''\n|4\n|steam\n|\n|{{transliteration|Zh|pinyin|qì}}\n|{{lang|vi|khí}}\n|{{lang|ja|きがまえ}} / {{transliteration|ja|kigamae}}\n|{{lang|ko|기운기엄}} / giungieom\n|17\n|(pr. {{lang|zh|氣}})\n|{{lang|zh-Hant|氕、氘、氚}}"
+   },
+   {
+    "n": 85,
+    "r": "水",
+    "var": [
+     "氵",
+     "氺"
+    ],
+    "tr": 4,
+    "en": "water",
+    "nome": "みず",
+    "nomeR": "mizu",
+    "nomeBruto": "みず / mizu (さんずい / sanzui, したみず / shitamizu)",
+    "trecho": "|style=\"text-align:right\"|[[Radical 85|85]]\n|'''<big>{{lang|zh-Hant|水}}<br/>({{lang|zh|氵、氺}})</big>'''\n|4\n|water \n|{{lang|zh|三点水}}\n|{{transliteration|Zh|pinyin|shuǐ}}\n|{{lang|vi|thủy}}\n|{{lang|ja|みず}} / {{transliteration|ja|mizu}} ({{lang|ja|さんずい}} / {{transliteration|ja|sanzui}}, {{lang|ja|したみず}} /"
+   },
+   {
+    "n": 86,
+    "r": "火",
+    "var": [
+     "灬"
+    ],
+    "tr": 4,
+    "en": "fire",
+    "nome": "ひ",
+    "nomeR": "hi",
+    "nomeBruto": "ひ / hi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 86|86]]\n|'''<big>{{lang|zh-Hant|火}}<br/>({{lang|zh|灬}})</big>'''\n|4\n|fire\n|{{lang|zh|四点底<br />火字旁}}\n|{{transliteration|Zh|pinyin|huǒ}}\n|{{lang|vi|hỏa}}\n|{{lang|ja|ひ}} / {{transliteration|ja|hi}}\n|{{lang|ko|불화 (연화발)}} / bulhwa (yeonhwabal)\n|639\n|\n|{{lang|zh-Hant|灰、"
+   },
+   {
+    "n": 87,
+    "r": "爪",
+    "var": [
+     "爫"
+    ],
+    "tr": 4,
+    "en": "claw",
+    "nome": "つめ",
+    "nomeR": "tsume",
+    "nomeBruto": "つめ / tsume",
+    "trecho": "|style=\"text-align:right\"|[[Radical 87|87]]\n|'''<big>{{lang|zh-Hant|爪}}<br/>({{lang|zh|爫}})</big>'''\n|4\n|claw\n|{{lang|zh|受字头}}\n|{{transliteration|Zh|pinyin|zhǎo}}\n|{{lang|vi|trảo}}\n|{{lang|ja|つめ}} / {{transliteration|ja|tsume}}\n|{{lang|ko|손톱조}} / sontopjo\n|36\n|\n|{{lang|zh-Hant|爬、爭、爰}}"
+   },
+   {
+    "n": 88,
+    "r": "父",
+    "var": [],
+    "tr": 4,
+    "en": "father",
+    "nome": "ちち",
+    "nomeR": "chichi",
+    "nomeBruto": "ちち / chichi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 88|88]]\n|'''<big>{{lang|zh-Hant|父}}</big>'''\n|4\n|father\n|\n|{{transliteration|Zh|pinyin|fù}}\n|{{lang|vi|phụ}}\n|{{lang|ja|ちち}} / {{transliteration|ja|chichi}}\n|{{lang|ko|아버지}} / abeoji\n|10\n|\n|{{lang|zh-Hant|爸、爹、爺}}"
+   },
+   {
+    "n": 89,
+    "r": "爻",
+    "var": [],
+    "tr": 4,
+    "en": "trigrams",
+    "nome": "こう",
+    "nomeR": "kō",
+    "nomeBruto": "こう / kō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 89|89]]\n|'''<big>{{lang|zh-Hant|爻}}</big>'''\n|4\n|trigrams\n|\n|{{transliteration|Zh|pinyin|yáo}}\n|{{lang|vi|hào}}\n|{{lang|ja|こう}} / {{transliteration|ja|kō}}\n|{{lang|ko|점괘효}} / jeomgwaehyo\n|16\n|\n|{{lang|zh-Hant|爼、爽、爾}}"
+   },
+   {
+    "n": 90,
+    "r": "爿",
+    "var": [
+     "丬"
+    ],
+    "tr": 4,
+    "en": "split wood",
+    "nome": "しょうへん",
+    "nomeR": "shōhen",
+    "nomeBruto": "しょうへん / shōhen",
+    "trecho": "|style=\"text-align:right\"|[[Radical 90|90]]\n|'''<big>{{lang|zh-Hant|爿}}<br/>({{lang|zh|丬}})</big>'''\n|4\n|split wood\n|{{lang|zh|将字旁}}\n|{{transliteration|Zh|pinyin|qiáng}}\n|{{lang|vi|tường}}\n|{{lang|ja|しょうへん}} / {{transliteration|ja|shōhen}}\n|{{lang|ko|장수장변}} / jangsujangbyeon\n|48\n|\n|{{lang|zh-Hant|牀、"
+   },
+   {
+    "n": 91,
+    "r": "片",
+    "var": [],
+    "tr": 4,
+    "en": "slice",
+    "nome": "かた",
+    "nomeR": "kata",
+    "nomeBruto": "かた / kata",
+    "trecho": "|style=\"text-align:right\"|[[Radical 91|91]]\n|'''<big>{{lang|zh-Hant|片}}</big>'''\n|4\n|slice\n|\n|{{transliteration|Zh|pinyin|piàn}}\n|{{lang|vi|phiến}}\n|{{lang|ja|かた}} / {{transliteration|ja|kata}}\n|{{lang|ko|조각편}} / jogakpyeon\n|77\n|\n|{{lang|zh-Hant|版、牉、牌}}"
+   },
+   {
+    "n": 92,
+    "r": "牙",
+    "var": [],
+    "tr": 4,
+    "en": "fang",
+    "nome": "きば",
+    "nomeR": "kiba",
+    "nomeBruto": "きば / kiba",
+    "trecho": "|style=\"text-align:right\"|[[Radical 92|92]]\n|'''<big>{{lang|zh-Hant|牙}}</big>'''\n|4\n|fang\n|\n|{{transliteration|Zh|pinyin|yá}}\n|{{lang|vi|nha}}\n|{{lang|ja|きば}} / {{transliteration|ja|kiba}}\n|{{lang|ko|어금니아}} / eogeumnia\n|9\n|\n|{{lang|zh-Hant|㸦、㸧、牚}}"
+   },
+   {
+    "n": 93,
+    "r": "牛",
+    "var": [
+     "牜",
+     "⺧"
+    ],
+    "tr": 4,
+    "en": "cow",
+    "nome": "うし",
+    "nomeR": "ushi",
+    "nomeBruto": "うし / ushi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 93|93]]\n|'''<big>{{lang|zh-Hant|牛}}<br/>({{lang|zh|牜、⺧}})</big>'''\n|4\n|cow\n|{{lang|zh|牛字旁}}\n|{{transliteration|Zh|pinyin|niú}}\n|{{lang|vi|ngưu}}\n|{{lang|ja|うし}} / {{transliteration|ja|ushi}}\n|{{lang|ko|소우}} / sou\n|233\n|\n|{{lang|zh-Hant|牝、牟、牠}}"
+   },
+   {
+    "n": 94,
+    "r": "犬",
+    "var": [
+     "犭"
+    ],
+    "tr": 4,
+    "en": "dog",
+    "nome": "いぬ",
+    "nomeR": "inu",
+    "nomeBruto": "いぬ / inu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 94|94]]\n|'''<big>{{lang|zh-Hant|犬}}<br/>({{lang|zh|犭}})</big>'''\n|4\n|dog\n|{{lang|zh|反犬旁}}\n|{{transliteration|Zh|pinyin|quǎn}}\n|{{lang|vi|khuyển}}\n|{{lang|ja|いぬ}} / {{transliteration|ja|inu}}\n|{{lang|ko|개견 (개사슴록변)}} / gaegyeon (gaesaseumnokbyeon)\n|444\n|\n|{{lang|zh-"
+   },
+   {
+    "n": 95,
+    "r": "玄",
+    "var": [],
+    "tr": 5,
+    "en": "profound",
+    "nome": "げん",
+    "nomeR": "gen",
+    "nomeBruto": "げん / gen",
+    "trecho": "|style=\"text-align:right\"|[[Radical 95|95]]\n|'''<big>{{lang|zh-Hant|玄}}</big>'''\n|5\n|profound\n|\n|{{transliteration|Zh|pinyin|xuán}}\n|{{lang|vi|huyền}}\n|{{lang|ja|げん}} / {{transliteration|ja|gen}}\n|{{lang|ko|검을현}} / geomeulhyeon\n|6\n|\n|{{lang|zh-Hant|玅、率、玈}}"
+   },
+   {
+    "n": 96,
+    "r": "玉",
+    "var": [
+     "王",
+     "玊"
+    ],
+    "tr": 5,
+    "en": "jade",
+    "nome": "たま",
+    "nomeR": "tama",
+    "nomeBruto": "たま / tama",
+    "trecho": "|style=\"text-align:right\"|[[Radical 96|96]]\n|'''<big>{{lang|zh-Hant|玉}}<br/>({{lang|zh|王、玊}})</big>'''\n|5\n|jade\n|\n|{{transliteration|Zh|pinyin|yù}}\n|{{lang|vi|ngọc}}\n|{{lang|ja|たま}} / {{transliteration|ja|tama}}\n|{{lang|ko|구슬옥변}} / guseulokbyeon\n|473\n|\n|{{lang|zh-Hant|玻、瑪、璧}}"
+   },
+   {
+    "n": 97,
+    "r": "瓜",
+    "var": [],
+    "tr": 5,
+    "en": "melon",
+    "nome": "うり",
+    "nomeR": "uri",
+    "nomeBruto": "うり / uri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 97|97]]\n|'''<big>{{lang|zh-Hant|瓜}}</big>'''\n|5\n|melon\n|\n|{{transliteration|Zh|pinyin|guā}}\n|{{lang|vi|qua}}\n|{{lang|ja|うり}} /{{transliteration|ja| uri}}\n|{{lang|ko|오이과}} / oigwa\n|55\n|\n|{{lang|zh-Hant|瓝、瓞、瓟}}"
+   },
+   {
+    "n": 98,
+    "r": "瓦",
+    "var": [],
+    "tr": 5,
+    "en": "tile",
+    "nome": "かわら",
+    "nomeR": "kawara",
+    "nomeBruto": "かわら / kawara",
+    "trecho": "|style=\"text-align:right\"|[[Radical 98|98]]\n|'''<big>{{lang|zh-Hant|瓦}}</big>'''\n|5\n|tile\n|\n|{{transliteration|Zh|pinyin|wǎ}}\n|{{lang|vi|ngõa}}\n|{{lang|ja|かわら}} / {{transliteration|ja|kawara}}\n|{{lang|ko|기와와}} / giwawa\n|174\n|\n|{{lang|zh-Hant|㼚、瓮、瓫}}"
+   },
+   {
+    "n": 99,
+    "r": "甘",
+    "var": [],
+    "tr": 5,
+    "en": "sweet",
+    "nome": "あまい",
+    "nomeR": "amai",
+    "nomeBruto": "あまい / amai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 99|99]]\n|'''<big>{{lang|zh-Hant|甘}}</big>'''\n|5\n|sweet\n|\n|{{transliteration|Zh|pinyin|gān}}\n|{{lang|vi|cam}}\n|{{lang|ja|あまい}} / {{transliteration|ja|amai}}\n|{{lang|ko|달감}} / dalgam\n|22\n|\n|{{lang|zh-Hant|甚、甜、甛}}"
+   },
+   {
+    "n": 100,
+    "r": "生",
+    "var": [],
+    "tr": 5,
+    "en": "life",
+    "nome": "うまれる",
+    "nomeR": "umareru",
+    "nomeBruto": "うまれる / umareru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 100|100]]\n|'''<big>{{lang|zh-Hant|生}}</big>'''\n|5\n|life\n|\n|{{transliteration|Zh|pinyin|shēng}}\n|{{lang|vi|sinh}}\n|{{lang|ja|うまれる}} / {{transliteration|ja|umareru}}\n|{{lang|ko|날생}} / nalsaeng\n|22\n|\n|{{lang|zh-Hant|甡、產、甥}}"
+   },
+   {
+    "n": 101,
+    "r": "用",
+    "var": [],
+    "tr": 5,
+    "en": "use",
+    "nome": "もちいる",
+    "nomeR": "mochiiru",
+    "nomeBruto": "もちいる / mochiiru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 101|101]]\n|'''<big>{{lang|zh-Hant|用}}</big>'''\n|5\n|use\n|\n|{{transliteration|Zh|pinyin|yòng}}\n|{{lang|vi|dụng}}\n|{{lang|ja|もちいる}} / {{transliteration|ja|mochiiru}}\n|{{lang|ko|쓸용}} / sseulyong\n|10\n|\n|{{lang|zh-Hant|甩、甫、甬}}"
+   },
+   {
+    "n": 102,
+    "r": "田",
+    "var": [],
+    "tr": 5,
+    "en": "field",
+    "nome": "た",
+    "nomeR": "ta",
+    "nomeBruto": "た / ta",
+    "trecho": "|style=\"text-align:right\"|[[Radical 102|102]]\n|'''<big>{{lang|zh-Hant|田}}</big>'''\n|5\n|field\n|\n|{{transliteration|Zh|pinyin|tián}}\n|{{lang|vi|điền}}\n|{{lang|ja|た}} / {{transliteration|ja|ta}}\n|{{lang|ko|밭전}} / batjeon\n|192\n|\n|{{lang|zh-Hant|由、甲、申}}"
+   },
+   {
+    "n": 103,
+    "r": "疋",
+    "var": [
+     "⺪"
+    ],
+    "tr": 5,
+    "en": "bolt of cloth",
+    "nome": "ひき",
+    "nomeR": "hiki",
+    "nomeBruto": "ひき / hiki",
+    "trecho": "|style=\"text-align:right\"|[[Radical 103|103]]\n|'''<big>{{lang|zh-Hant|疋}}<br/>({{lang|zh|⺪}})</big>'''\n|5\n|bolt of cloth\n|{{lang|zh|疋字底}}\n|{{transliteration|Zh|pinyin|pǐ}}\n|{{lang|vi|thất/sơ}}\n|{{lang|ja|ひき}} / {{transliteration|ja|hiki}}\n|{{lang|ko|짝필}} / jjakpil\n|15\n|\n|{{lang|zh-Hant|疌、疏、疎}}"
+   },
+   {
+    "n": 104,
+    "r": "疒",
+    "var": [],
+    "tr": 5,
+    "en": "sickness",
+    "nome": "やまいだれ",
+    "nomeR": "yamaidare",
+    "nomeBruto": "やまいだれ / yamaidare",
+    "trecho": "|style=\"text-align:right\"|[[Radical 104|104]]\n|'''<big>{{lang|zh-Hant|疒}}</big>'''\n|5\n|sickness\n|{{lang|zh|病字旁}}\n|{{transliteration|Zh|pinyin|nè}}\n|{{lang|vi|nạch}}\n|{{lang|ja|やまいだれ}} / {{transliteration|ja|yamaidare}}\n|{{lang|ko|병질엄}} / byeongjileom\n|526\n|\n|{{lang|zh-Hant|疔、疚、疝}}"
+   },
+   {
+    "n": 105,
+    "r": "癶",
+    "var": [],
+    "tr": 5,
+    "en": "footsteps",
+    "nome": "はつがしら",
+    "nomeR": "hatsugashira",
+    "nomeBruto": "はつがしら / hatsugashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 105|105]]\n|'''<big>{{lang|zh-Hant|癶}}</big>'''\n|5\n|footsteps\n|{{lang|zh|登字头}}\n|{{transliteration|Zh|pinyin|bō}}\n|{{lang|vi|bát}}\n|{{lang|ja|はつがしら}} / {{transliteration|ja|hatsugashira}}\n|{{lang|ko|필발머리}} / pilbalmeori\n|15\n|\n|{{lang|zh-Hant|癸、癹、発}}"
+   },
+   {
+    "n": 106,
+    "r": "白",
+    "var": [],
+    "tr": 5,
+    "en": "white",
+    "nome": "しろ",
+    "nomeR": "shiro",
+    "nomeBruto": "しろ / shiro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 106|106]]\n|'''<big>{{lang|zh-Hant|白}}</big>'''\n|5\n|white\n|\n|{{transliteration|Zh|pinyin|bái}}\n|{{lang|vi|bạch}}\n|{{lang|ja|しろ}} / {{transliteration|ja|shiro}}\n|{{lang|ko|흰백}} / heuinbaek \n|109\n|\n|{{lang|zh-Hant|百、皀、皁}}"
+   },
+   {
+    "n": 107,
+    "r": "皮",
+    "var": [],
+    "tr": 5,
+    "en": "skin",
+    "nome": "けがわ",
+    "nomeR": "kegawa",
+    "nomeBruto": "けがわ / kegawa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 107|107]]\n|'''<big>{{lang|zh-Hant|皮}}</big>'''\n|5\n|skin\n|\n|{{transliteration|Zh|pinyin|pí}}\n|{{lang|vi|bì}}\n|{{lang|ja|けがわ}} / {{transliteration|ja|kegawa}}\n|{{lang|ko|가죽피}} / gajukpi\n|94\n|\n|{{lang|zh-Hant|皯、皰、皴}}"
+   },
+   {
+    "n": 108,
+    "r": "皿",
+    "var": [],
+    "tr": 5,
+    "en": "dish",
+    "nome": "さら",
+    "nomeR": "sara",
+    "nomeBruto": "さら / sara",
+    "trecho": "|style=\"text-align:right\"|[[Radical 108|108]]\n|'''<big>{{lang|zh-Hant|皿}}</big>'''\n|5\n|dish\n|\n|{{transliteration|Zh|pinyin|mǐn}}\n|{{lang|vi|mãnh}}\n|{{lang|ja|さら}} / {{transliteration|ja|sara}}\n|{{lang|ko|그릇명}} / geureutmyeong\n|129\n|\n|{{lang|zh-Hant|盂、盃、盅}}"
+   },
+   {
+    "n": 109,
+    "r": "目",
+    "var": [
+     "⺫"
+    ],
+    "tr": 5,
+    "en": "eye",
+    "nome": "め",
+    "nomeR": "me",
+    "nomeBruto": "め / me",
+    "trecho": "|style=\"text-align:right\"|[[Radical 109|109]]\n|'''<big>{{lang|zh-Hant|目}}<br/>({{linktext|lang=zh|⺫}})</big>'''\n|5\n|eye\n|{{lang|zh|目字旁}}\n|{{transliteration|Zh|pinyin|mù}}\n|{{lang|vi|mục}}\n|{{lang|ja|め}} / {{transliteration|ja|me}}\n|{{lang|ko|눈목}} / nunmok\n|647\n|\n|{{lang|zh-Hant|盯、盱、盲}}"
+   },
+   {
+    "n": 110,
+    "r": "矛",
+    "var": [],
+    "tr": 5,
+    "en": "spear",
+    "nome": "むのほこ",
+    "nomeR": "munohoko",
+    "nomeBruto": "むのほこ / munohoko",
+    "trecho": "|style=\"text-align:right\"|[[Radical 110|110]]\n|'''<big>{{lang|zh-Hant|矛}}</big>'''\n|5\n|spear\n|\n|{{transliteration|Zh|pinyin|máo}}\n|{{lang|vi|mâu}}\n|{{lang|ja|むのほこ}} / {{transliteration|ja|munohoko}}\n|{{lang|ko|창모}} / changmo\n|65\n|\n|{{lang|zh-Hant|矜、矞、矟}}"
+   },
+   {
+    "n": 111,
+    "r": "矢",
+    "var": [],
+    "tr": 5,
+    "en": "arrow",
+    "nome": "や",
+    "nomeR": "ya",
+    "nomeBruto": "や / ya",
+    "trecho": "|style=\"text-align:right\"|[[Radical 111|111]]\n|'''<big>{{lang|zh-Hant|矢}}</big>'''\n|5\n|arrow\n|\n|{{transliteration|Zh|pinyin|shǐ}}\n|{{lang|vi|thỉ}}\n|{{lang|ja|や}} / {{transliteration|ja|ya}}\n|{{lang|ko|화살시}} / hwasalsi\n|64\n|\n|{{lang|zh-Hant|矣、知、矧}}"
+   },
+   {
+    "n": 112,
+    "r": "石",
+    "var": [],
+    "tr": 5,
+    "en": "stone",
+    "nome": "いし",
+    "nomeR": "ishi",
+    "nomeBruto": "いし / ishi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 112|112]]\n|'''<big>{{lang|zh-Hant|石}}</big>'''\n|5\n|stone\n|\n|{{transliteration|Zh|pinyin|shí}}\n|{{lang|vi|thạch}}\n|{{lang|ja|いし}} / {{transliteration|ja|ishi}}\n|{{lang|ko|돌석}} / dolseok\n|499\n|\n|{{lang|zh-Hant|矸、矻、矼}}"
+   },
+   {
+    "n": 113,
+    "r": "示",
+    "var": [
+     "礻"
+    ],
+    "tr": 5,
+    "en": "spirit",
+    "nome": "しめす",
+    "nomeR": "shimesu",
+    "nomeBruto": "しめす / shimesu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 113|113]]\n|'''<big>{{lang|zh-Hant|示}}<br/>({{lang|zh|礻}})</big>'''\n|5\n|spirit\n|{{lang|zh|示字旁}}\n|{{transliteration|Zh|pinyin|shì}}\n|{{lang|vi|thị (kỳ)}}\n|{{lang|ja|しめす}} / {{transliteration|ja|shimesu}}\n|{{lang|ko|보일시 (변)}} / boilsi (byeon)\n|213\n|\n|{{lang|zh-Hant|礼"
+   },
+   {
+    "n": 114,
+    "r": "禸",
+    "var": [],
+    "tr": 5,
+    "en": "track",
+    "nome": "ぐうのあし",
+    "nomeR": "gūnoashi",
+    "nomeBruto": "ぐうのあし / gūnoashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 114|114]]\n|'''<big>{{lang|zh-Hant|禸}}</big>'''\n|5\n|track\n|\n|{{transliteration|Zh|pinyin|róu}}\n|{{lang|vi|nhựu}}\n|{{lang|ja|ぐうのあし}} / {{transliteration|ja|gūnoashi}}\n|{{lang|ko|짐승발자국유}} / jimseungbaljagugyu\n|12\n|\n|{{lang|zh-Hant|禹、禺、离}}"
+   },
+   {
+    "n": 115,
+    "r": "禾",
+    "var": [],
+    "tr": 5,
+    "en": "grain",
+    "nome": "のぎ",
+    "nomeR": "nogi",
+    "nomeBruto": "のぎ / nogi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 115|115]]\n|'''<big>{{lang|zh-Hant|禾}}</big>'''\n|5\n|grain\n|{{lang|zh|禾木旁}}\n|{{transliteration|Zh|pinyin|hé}}\n|{{lang|vi|hòa}}\n|{{lang|ja|のぎ}} / {{transliteration|ja|nogi}}\n|{{lang|ko|벼화}} / byeohwa\n|431\n|\n|{{lang|zh-Hant|禿、秀、私}}"
+   },
+   {
+    "n": 116,
+    "r": "穴",
+    "var": [],
+    "tr": 5,
+    "en": "cave",
+    "nome": "あな",
+    "nomeR": "ana",
+    "nomeBruto": "あな / ana",
+    "trecho": "|style=\"text-align:right\"|[[Radical 116|116]]\n|'''<big>{{lang|zh-Hant|穴}}</big>'''\n|5\n|cave\n|\n|{{transliteration|Zh|pinyin|xué}}\n|{{lang|vi|huyệt}}\n|{{lang|ja|あな}} / {{transliteration|ja|ana}}\n|{{lang|ko|구멍혈}} / gumeonghyeol\n|298\n|\n|{{lang|zh-Hant|究、穸、空}}"
+   },
+   {
+    "n": 117,
+    "r": "立",
+    "var": [],
+    "tr": 5,
+    "en": "stand",
+    "nome": "たつ",
+    "nomeR": "tatsu",
+    "nomeBruto": "たつ / tatsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 117|117]]\n|'''<big>{{lang|zh-Hant|立}}</big>'''\n|5\n|stand\n|\n|{{transliteration|Zh|pinyin|lì}}\n|{{lang|vi|lập}}\n|{{lang|ja|たつ}} / {{transliteration|ja|tatsu}}\n|{{lang|ko|설립}} / seollip\n|101\n|\n|{{lang|zh-Hant|竑、竒、竘}}"
+   },
+   {
+    "n": 118,
+    "r": "竹",
+    "var": [
+     "⺮"
+    ],
+    "tr": 6,
+    "en": "bamboo",
+    "nome": "たけ",
+    "nomeR": "take",
+    "nomeBruto": "たけ / take",
+    "trecho": "|style=\"text-align:right\"|[[Radical 118|118]]\n|'''<big>{{lang|zh-Hant|竹}}<br/>({{lang|zh|⺮}})</big>'''\n|6\n|bamboo\n|{{lang|zh|竹字头}}\n|{{transliteration|Zh|pinyin|zhú}}\n|{{lang|vi|trúc}}\n|{{lang|ja|たけ}} / {{transliteration|ja|take}}\n|{{lang|ko|대죽}} / daejuk\n|953\n|\n|{{lang|zh-Hant|竺、竽、竿}}"
+   },
+   {
+    "n": 119,
+    "r": "米",
+    "var": [],
+    "tr": 6,
+    "en": "rice",
+    "nome": "こめ",
+    "nomeR": "kome",
+    "nomeBruto": "こめ / kome",
+    "trecho": "|style=\"text-align:right\"|[[Radical 119|119]]\n|'''<big>{{lang|zh-Hant|米}}</big>'''\n|6\n|rice\n|{{lang|zh|米字旁}}\n|{{transliteration|Zh|pinyin|mǐ}}\n|{{lang|vi|mễ}}\n|{{lang|ja|こめ}} / {{transliteration|ja|kome}}\n|{{lang|ko|쌀미}} / ssalmi\n|318\n|\n|{{lang|zh-Hant|籸、籹、籽}}"
+   },
+   {
+    "n": 120,
+    "r": "糸",
+    "var": [
+     "糹"
+    ],
+    "tr": 6,
+    "en": "silk",
+    "nome": "いと",
+    "nomeR": "ito",
+    "nomeBruto": "いと / ito",
+    "trecho": "|style=\"text-align:right\"|[[Radical 120|120]]\n|'''<big>{{lang|zh-Hant|糸}}<br/>({{lang|zh|糹}})</big>'''\n|6\n|silk\n|{{lang|zh|绞丝旁}}\n|{{transliteration|Zh|pinyin|mì}}\n|{{lang|vi|mịch}}\n|{{lang|ja|いと}} / {{transliteration|ja|ito}}\n|{{lang|ko|실사}} / silsa\n|823\n|{{lang|zh-Hans|纟}}\n|{{lang|zh-Hant|系、糾、紀}}"
+   },
+   {
+    "n": 121,
+    "r": "缶",
+    "var": [],
+    "tr": 6,
+    "en": "jar",
+    "nome": "ほとぎ",
+    "nomeR": "hotogi",
+    "nomeBruto": "ほとぎ / hotogi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 121|121]]\n|'''<big>{{lang|zh-Hant|缶}}</big>'''\n|6\n|jar\n|\n|{{transliteration|Zh|pinyin|fǒu}}\n|{{lang|vi|phẫu}}\n|{{lang|ja|ほとぎ}} / {{transliteration|ja|hotogi}}\n|{{lang|ko|장군부}} / janggunbu\n|77\n|\n|{{lang|zh-Hant|缸、缺、缽}}"
+   },
+   {
+    "n": 122,
+    "r": "网",
+    "var": [
+     "⺲",
+     "罓",
+     "⺳"
+    ],
+    "tr": 6,
+    "en": "net",
+    "nome": "あみがしら",
+    "nomeR": "amigashira",
+    "nomeBruto": "あみがしら / amigashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 122|122]]\n|'''<big>{{lang|zh-Hant|网}}<br/>({{lang|zh|{{linktext|⺲}}、罓、⺳}})</big>'''\n|6\n|net\n|\n|{{transliteration|Zh|pinyin|wǎng}}\n|{{lang|vi|võng}}\n|{{lang|ja|あみがしら}} / {{transliteration|ja|amigashira}}\n|{{lang|ko|그물망}} / geumulmang\n|163\n|\n|{{lang|zh-Hant|罔、罕、罘}}"
+   },
+   {
+    "n": 123,
+    "r": "羊",
+    "var": [
+     "⺶",
+     "⺷"
+    ],
+    "tr": 6,
+    "en": "sheep",
+    "nome": "ひつじ",
+    "nomeR": "hitsuji",
+    "nomeBruto": "ひつじ / hitsuji",
+    "trecho": "|style=\"text-align:right\"|[[Radical 123|123]]\n|'''<big>{{lang|zh-Hant|羊}}<br/>({{lang|zh|⺶、⺷}})</big>'''\n|6\n|sheep\n|\n|{{transliteration|Zh|pinyin|yáng}}\n|{{lang|vi|dương}}\n|{{lang|ja|ひつじ}} /{{transliteration|ja| hitsuji}}\n|{{lang|ko|양양}} / yangyang\n|156\n|\n|{{lang|zh-Hant|羋、羌、美}}"
+   },
+   {
+    "n": 124,
+    "r": "羽",
+    "var": [],
+    "tr": 6,
+    "en": "feather",
+    "nome": "はね",
+    "nomeR": "hane",
+    "nomeBruto": "はね / hane",
+    "trecho": "|style=\"text-align:right\"|[[Radical 124|124]]\n|'''<big>{{lang|zh-Hant|羽}}</big>'''\n|6\n|feather\n|\n|{{transliteration|Zh|pinyin|yǔ}}\n|{{lang|vi|vũ}}\n|{{lang|ja|はね}} / {{transliteration|ja|hane}}\n|{{lang|ko|깃우}} / gisu\n|220\n|\n|{{lang|zh-Hant|羿、翀、翁}}"
+   },
+   {
+    "n": 125,
+    "r": "老",
+    "var": [
+     "耂"
+    ],
+    "tr": 6,
+    "en": "old",
+    "nome": "おい",
+    "nomeR": "oi",
+    "nomeBruto": "おい / oi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 125|125]]\n|'''<big>{{lang|zh-Hant|老}}<br/>({{lang|zh|耂}})</big>'''\n|6\n|old\n|{{lang|zh|老字头}}\n|{{transliteration|Zh|pinyin|lǎo}}\n|{{lang|vi|lão}}\n|{{lang|ja|おい}} / {{transliteration|ja|oi}}\n|{{lang|ko|늙을로}} / neulgeullo\n|22\n|\n|{{lang|zh-Hant|考、者、耆}}"
+   },
+   {
+    "n": 126,
+    "r": "而",
+    "var": [],
+    "tr": 6,
+    "en": "and",
+    "nome": "しかして",
+    "nomeR": "shikashite",
+    "nomeBruto": "しかして / shikashite",
+    "trecho": "|style=\"text-align:right\"|[[Radical 126|126]]\n|'''<big>{{lang|zh-Hant|而}}</big>'''\n|6\n|and\n|\n|{{transliteration|Zh|pinyin|ér}}\n|{{lang|vi|nhi}}\n|{{lang|ja|しかして}} / {{transliteration|ja|shikashite}}\n|{{lang|ko|말이을이}} / malieuri\n|22\n|\n|{{lang|zh-Hant|耍、耎、耏}}"
+   },
+   {
+    "n": 127,
+    "r": "耒",
+    "var": [],
+    "tr": 6,
+    "en": "plough",
+    "nome": "らいすき",
+    "nomeR": "raisuki",
+    "nomeBruto": "らいすき / raisuki",
+    "trecho": "|style=\"text-align:right\"|[[Radical 127|127]]\n|'''<big>{{lang|zh-Hant|耒}}</big>'''\n|6\n|plough\n|\n|{{transliteration|Zh|pinyin|lěi}}\n|{{lang|vi|lỗi}}\n|{{lang|ja|らいすき}} / {{transliteration|ja|raisuki}}\n|{{lang|ko|가래뢰}} / garaeroe\n|84\n|\n|{{lang|zh-Hant|耔、耕、耖}}"
+   },
+   {
+    "n": 128,
+    "r": "耳",
+    "var": [],
+    "tr": 6,
+    "en": "ear",
+    "nome": "みみ",
+    "nomeR": "mimi",
+    "nomeBruto": "みみ / mimi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 128|128]]\n|'''<big>{{lang|zh-Hant|耳}}</big>'''\n|6\n|ear\n|\n|{{transliteration|Zh|pinyin|ěr}}\n|{{lang|vi|nhĩ}}\n|{{lang|ja|みみ}} / {{transliteration|ja|mimi}}\n|{{lang|ko|귀이}} / gwii\n|172\n|\n|{{lang|zh-Hant|耴、耵、耷}}"
+   },
+   {
+    "n": 129,
+    "r": "聿",
+    "var": [
+     "⺺",
+     "⺻"
+    ],
+    "tr": 6,
+    "en": "brush",
+    "nome": "ふでづくり",
+    "nomeR": "fudezukuri",
+    "nomeBruto": "ふでづくり / fudezukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 129|129]]\n|'''<big>{{lang|zh-Hant|聿}}<br/>({{lang|zh|⺺、⺻}})</big>'''\n|6\n|brush\n|\n|{{transliteration|Zh|pinyin|yù}}\n|{{lang|vi|duật}}\n|{{lang|ja|ふでづくり}} / {{transliteration|ja|fudezukuri}}\n|{{lang|ko|붓율}} / busyul\n|19\n|\n|{{lang|zh-Hant|肄、肆、肅}}"
+   },
+   {
+    "n": 130,
+    "r": "肉",
+    "var": [
+     "⺼"
+    ],
+    "tr": 6,
+    "en": "meat",
+    "nome": "にく",
+    "nomeR": "niku",
+    "nomeBruto": "にく / niku",
+    "trecho": "|style=\"text-align:right\"|[[Radical 130|130]]\n|'''<big>{{lang|zh-Hant|肉}}<br/>({{lang|zh|⺼}})</big>'''\n|6\n|meat\n|\n|{{transliteration|Zh|pinyin|ròu}}\n|{{lang|vi|nhục}}\n|{{lang|ja|にく}} / {{transliteration|ja|niku}}\n|{{lang|ko|고기육 (육달월)}} / gogiyuk (yukdalwol)\n|674\n|{{lang|zh-Hans|月}}\n|{{lang|zh-Hant|肊"
+   },
+   {
+    "n": 131,
+    "r": "臣",
+    "var": [],
+    "tr": 6,
+    "en": "minister",
+    "nome": "しん",
+    "nomeR": "shin",
+    "nomeBruto": "しん / shin",
+    "trecho": "|style=\"text-align:right\"|[[Radical 131|131]]\n|'''<big>{{lang|zh-Hant|臣}}</big>'''\n|6\n|minister\n|\n|{{transliteration|Zh|pinyin|chén}}\n|{{lang|vi|thần}}\n|{{lang|ja|しん}} / {{transliteration|ja|shin}}\n|{{lang|ko|신하신}} / sinhasin\n|16\n|\n|{{lang|zh-Hant|臤、臥、臧}}"
+   },
+   {
+    "n": 132,
+    "r": "自",
+    "var": [],
+    "tr": 6,
+    "en": "self",
+    "nome": "みずから",
+    "nomeR": "mizukara",
+    "nomeBruto": "みずから / mizukara",
+    "trecho": "|style=\"text-align:right\"|[[Radical 132|132]]\n|'''<big>{{lang|zh-Hant|自}}</big>'''\n|6\n|self\n|\n|{{transliteration|Zh|pinyin|zì}}\n|{{lang|vi|tự}}\n|{{lang|ja|みずから}} / {{transliteration|ja|mizukara}}\n|{{lang|ko|스스로자}} / seuseuroja\n|34\n|\n|{{lang|zh-Hant|臬、臭、臯}}"
+   },
+   {
+    "n": 133,
+    "r": "至",
+    "var": [],
+    "tr": 6,
+    "en": "arrive",
+    "nome": "いたる",
+    "nomeR": "itaru",
+    "nomeBruto": "いたる / itaru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 133|133]]\n|'''<big>{{lang|zh-Hant|至}}</big>'''\n|6\n|arrive\n|\n|{{transliteration|Zh|pinyin|zhì}}\n|{{lang|vi|chí}}\n|{{lang|ja|いたる}} / {{transliteration|ja|itaru}}\n|{{lang|ko|이를지}} / ireulji\n|24\n|\n|{{lang|zh-Hant|致、臷、臺}}"
+   },
+   {
+    "n": 134,
+    "r": "臼",
+    "var": [],
+    "tr": 6,
+    "en": "mortar",
+    "nome": "うす",
+    "nomeR": "usu",
+    "nomeBruto": "うす / usu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 134|134]]\n|'''<big>{{lang|zh-Hant|臼}}</big>'''\n|6\n|mortar\n|\n|{{transliteration|Zh|pinyin|jiù}}\n|{{lang|vi|cữu}}\n|{{lang|ja|うす}} / {{transliteration|ja|usu}}\n|{{lang|ko|절구구 (변)}} / jeolgugu (byeon)\n|71\n|\n|{{lang|zh-Hant|臾、臿、舁}}"
+   },
+   {
+    "n": 135,
+    "r": "舌",
+    "var": [],
+    "tr": 6,
+    "en": "tongue",
+    "nome": "した",
+    "nomeR": "shita",
+    "nomeBruto": "した / shita",
+    "trecho": "|style=\"text-align:right\"|[[Radical 135|135]]\n|'''<big>{{lang|zh-Hant|舌}}</big>'''\n|6\n|tongue\n|\n|{{transliteration|Zh|pinyin|shé}}\n|{{lang|vi|thiệt}}\n|{{lang|ja|した}} / {{transliteration|ja|shita}}\n|{{lang|ko|혀설}} / hyeoseol\n|31\n|\n|{{lang|zh-Hant|舍、舐、舑}}"
+   },
+   {
+    "n": 136,
+    "r": "舛",
+    "var": [],
+    "tr": 6,
+    "en": "oppose",
+    "nome": "ます",
+    "nomeR": "masu",
+    "nomeBruto": "ます / masu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 136|136]]\n|'''<big>{{lang|zh-Hant|舛}}</big>'''\n|6\n|oppose\n|\n|{{transliteration|Zh|pinyin|chuǎn}}\n|{{lang|vi|suyễn}}\n|{{lang|ja|ます}} / {{transliteration|ja|masu}}\n|{{lang|ko|어그러질천}} / eogeureojilcheon\n|10\n|\n|{{lang|zh-Hant|舜、舝、舞}}"
+   },
+   {
+    "n": 137,
+    "r": "舟",
+    "var": [],
+    "tr": 6,
+    "en": "boat",
+    "nome": "ふね",
+    "nomeR": "fune",
+    "nomeBruto": "ふね / fune",
+    "trecho": "|style=\"text-align:right\"|[[Radical 137|137]]\n|'''<big>{{lang|zh-Hant|舟}}</big>'''\n|6\n|boat\n|\n|{{transliteration|Zh|pinyin|zhōu}}\n|{{lang|vi|chu}}\n|{{lang|ja|ふね}} / {{transliteration|ja|fune}}\n|{{lang|ko|배주}} / baeju\n|197\n|\n|{{lang|zh-Hant|舠、舡、舢}}"
+   },
+   {
+    "n": 138,
+    "r": "艮",
+    "var": [],
+    "tr": 6,
+    "en": "stopping",
+    "nome": "こん",
+    "nomeR": "kon",
+    "nomeBruto": "こん / kon",
+    "trecho": "|style=\"text-align:right\"|[[Radical 138|138]]\n|'''<big>{{lang|zh-Hant|艮}}</big>'''\n|6\n|stopping\n|\n|{{transliteration|Zh|pinyin|gèn}}\n|{{lang|vi|cấn}}\n|{{lang|ja|こん}} / {{transliteration|ja|kon}}\n|{{lang|ko|괘이름간}} / gwaeireumgan\n|5\n|\n|{{lang|zh-Hant|良、艱}}"
+   },
+   {
+    "n": 139,
+    "r": "色",
+    "var": [],
+    "tr": 6,
+    "en": "color",
+    "nome": "いろ",
+    "nomeR": "iro",
+    "nomeBruto": "いろ / iro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 139|139]]\n|'''<big>{{lang|zh-Hant|色}}</big>'''\n|6\n|color\n|\n|{{transliteration|Zh|pinyin|sè}}\n|{{lang|vi|sắc}}\n|{{lang|ja|いろ}} / {{transliteration|ja|iro}}\n|{{lang|ko|빛색}} / bitsaek\n|21\n|\n|{{lang|zh-Hant|艳、艴、艵}}"
+   },
+   {
+    "n": 140,
+    "r": "艸",
+    "var": [
+     "⺿"
+    ],
+    "tr": 6,
+    "en": "grass",
+    "nome": "くさ",
+    "nomeR": "kusa",
+    "nomeBruto": "くさ / kusa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 140|140]]\n|'''<big>{{lang|zh-Hant|艸}}<br/>({{lang|zh-Hant|⺿}})</big>'''\n|6\n|grass\n|{{lang|zh|草字头}}\n|{{transliteration|Zh|pinyin|cǎo}}\n|{{lang|vi|thảo}}\n|{{lang|ja|くさ}} / {{transliteration|ja|kusa}}\n|{{lang|ko|풀초 (초두머리)}} / pulcho (chodumeori)\n|1,902\n|{{lang|zh-Han"
+   },
+   {
+    "n": 141,
+    "r": "虍",
+    "var": [],
+    "tr": 6,
+    "en": "tiger",
+    "nome": "とらかんむり",
+    "nomeR": "torakammuri",
+    "nomeBruto": "とらかんむり / torakammuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 141|141]]\n|'''<big>{{lang|zh-Hant|虍}}</big>'''\n|6\n|tiger\n|\n|{{transliteration|Zh|pinyin|hū}}\n|{{lang|vi|hổ}}\n|{{lang|ja|とらかんむり}} / {{transliteration|ja|torakammuri}}\n|{{lang|ko|범호엄}} / beomhoeom\n|114\n|\n|{{lang|zh-Hant|虎、虐、虒}}"
+   },
+   {
+    "n": 142,
+    "r": "虫",
+    "var": [],
+    "tr": 6,
+    "en": "insect",
+    "nome": "むし",
+    "nomeR": "mushi",
+    "nomeBruto": "むし / mushi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 142|142]]\n|'''<big>{{lang|zh-Hant|虫}}</big>'''\n|6\n|insect\n|\n|{{transliteration|Zh|pinyin|chóng}}\n|{{lang|vi|trùng}}\n|{{lang|ja|むし}} / {{transliteration|ja|mushi}}\n|{{lang|ko|벌레훼}} / beollehwe\n|1,067\n|(pr. {{lang|zh|蟲}})\n|{{lang|zh-Hant|虬、虯、虱}}"
+   },
+   {
+    "n": 143,
+    "r": "血",
+    "var": [],
+    "tr": 6,
+    "en": "blood",
+    "nome": "ち",
+    "nomeR": "chi",
+    "nomeBruto": "ち / chi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 143|143]]\n|'''<big>{{lang|zh-Hant|血}}</big>'''\n|6\n|blood\n|\n|{{transliteration|Zh|pinyin|xuè}}\n|{{lang|vi|huyết}}\n|{{lang|ja|ち}} / {{transliteration|ja|chi}}\n|{{lang|ko|피혈}} / pihyeol\n|60\n|\n|{{lang|zh-Hant|衁、衂、衃}}"
+   },
+   {
+    "n": 144,
+    "r": "行",
+    "var": [],
+    "tr": 6,
+    "en": "walk enclosure",
+    "nome": "ぎょう",
+    "nomeR": "gyō",
+    "nomeBruto": "ぎょう / gyō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 144|144]]\n|'''<big>{{lang|zh-Hant|行}}</big>'''\n|6\n|walk enclosure\n|\n|{{transliteration|Zh|pinyin|xíng}}\n|{{lang|vi|hành/hàng}}\n|{{lang|ja|ぎょう}} / {{transliteration|ja|gyō}}\n|{{lang|ko|다닐행}} / danilhaeng\n|53\n|\n|{{lang|zh-Hant|衍、衎、衒}}"
+   },
+   {
+    "n": 145,
+    "r": "衣",
+    "var": [
+     "⻂"
+    ],
+    "tr": 6,
+    "en": "clothes",
+    "nome": "ころも",
+    "nomeR": "koromo",
+    "nomeBruto": "ころも / koromo",
+    "trecho": "|style=\"text-align:right\"|[[Radical 145|145]]\n|'''<big>{{lang|zh-Hant|衣}}<br/>({{lang|zh|⻂}})</big>'''\n|6\n|clothes\n|{{lang|zh|衣字旁}}\n|{{transliteration|Zh|pinyin|yī}}\n|{{lang|vi|y}}\n|{{lang|ja|ころも}} / {{transliteration|ja|koromo}}\n|{{lang|ko|옷의 (변)}} /oseui (byeon)\n|607\n|\n|{{lang|zh-Hant|初、表、衫}}"
+   },
+   {
+    "n": 146,
+    "r": "襾",
+    "var": [
+     "西",
+     "覀"
+    ],
+    "tr": 6,
+    "en": "cover",
+    "nome": "あ",
+    "nomeR": "a",
+    "nomeBruto": "あ/ a",
+    "trecho": "|style=\"text-align:right\"|[[Radical 146|146]]\n|'''<big>{{lang|zh-Hant|襾}}<br/>({{lang|zh|西、覀}})</big>'''\n|6\n|cover\n|\n|{{transliteration|Zh|pinyin|yà}}\n|{{lang|vi|á}}\n|{{lang|ja|あ}}/ {{transliteration|ja|a}}\n|{{lang|ko|덮개}} / deopgae\n|29\n|\n|{{lang|zh-Hant|西、要、覂}}"
+   },
+   {
+    "n": 147,
+    "r": "見",
+    "var": [],
+    "tr": 7,
+    "en": "see",
+    "nome": "みる",
+    "nomeR": "miru",
+    "nomeBruto": "みる / miru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 147|147]]\n|'''<big>{{lang|zh-Hant|見}}</big>'''\n|7\n|see\n|\n|{{transliteration|Zh|pinyin|jiàn}}\n|{{lang|vi|kiến}}\n|{{lang|ja|みる}} / {{transliteration|ja|miru}}\n|{{lang|ko|볼견}} / bolgyeon\n|161\n|{{lang|zh-Hans|见}}\n|{{lang|zh-Hant|規、覓、視}}"
+   },
+   {
+    "n": 148,
+    "r": "角",
+    "var": [
+     "⻇"
+    ],
+    "tr": 7,
+    "en": "horn",
+    "nome": "つの",
+    "nomeR": "tsuno",
+    "nomeBruto": "つの / tsuno",
+    "trecho": "|style=\"text-align:right\"|[[Radical 148|148]]\n|'''<big>{{lang|zh-Hant|角}}<br/>({{lang|zh|⻇}})</big>'''\n|7\n|horn\n|\n|{{transliteration|Zh|pinyin|jiǎo}}\n|{{lang|vi|giác}}\n|{{lang|ja|つの}} / {{transliteration|ja|tsuno}}\n|{{lang|ko|뿔각}} / bbulgak\n|158\n|{{lang|zh-Hans|⻆}}\n|{{lang|zh-Hant|觓、觔、觕}}"
+   },
+   {
+    "n": 149,
+    "r": "言",
+    "var": [
+     "訁"
+    ],
+    "tr": 7,
+    "en": "speech",
+    "nome": "ことば",
+    "nomeR": "kotoba",
+    "nomeBruto": "ことば / kotoba",
+    "trecho": "|style=\"text-align:right\"|[[Radical 149|149]]\n|'''<big>{{lang|zh-Hant|言}}<br/>({{lang|zh|訁}})</big>'''\n|7\n|speech\n|{{lang|zh|言字旁}}\n|{{transliteration|Zh|pinyin|yán}}\n|{{lang|vi|ngôn}}\n|{{lang|ja|ことば}} / {{transliteration|ja|kotoba}}\n|{{lang|ko|말씀언}} / malsseumeon\n|861\n|{{lang|zh-Hans|讠}}\n|{{lang|zh-"
+   },
+   {
+    "n": 150,
+    "r": "谷",
+    "var": [],
+    "tr": 7,
+    "en": "valley",
+    "nome": "たに",
+    "nomeR": "tani",
+    "nomeBruto": "たに / tani",
+    "trecho": "|style=\"text-align:right\"|[[Radical 150|150]]\n|'''<big>{{lang|zh-Hant|谷}}</big>'''\n|7\n|valley\n|\n|{{transliteration|Zh|pinyin|gǔ}}\n|{{lang|vi|cốc}}\n|{{lang|ja|たに}} / {{transliteration|ja|tani}}\n|{{lang|ko|골곡}} / golgok\n|54\n|\n|{{lang|zh-Hant|谹、谽、谿}}"
+   },
+   {
+    "n": 151,
+    "r": "豆",
+    "var": [],
+    "tr": 7,
+    "en": "bean",
+    "nome": "まめ",
+    "nomeR": "mame",
+    "nomeBruto": "まめ / mame",
+    "trecho": "|style=\"text-align:right\"|[[Radical 151|151]]\n|'''<big>{{lang|zh-Hant|豆}}</big>'''\n|7\n|bean\n|\n|{{transliteration|Zh|pinyin|dòu}}\n|{{lang|vi|đậu}}\n|{{lang|ja|まめ}} / {{transliteration|ja|mame}}\n|{{lang|ko|콩두}} / kongdu\n|68\n|\n|{{lang|zh-Hant|豇、豈、豉}}"
+   },
+   {
+    "n": 152,
+    "r": "豕",
+    "var": [],
+    "tr": 7,
+    "en": "pig",
+    "nome": "いのこ",
+    "nomeR": "inoko",
+    "nomeBruto": "いのこ / inoko",
+    "trecho": "|style=\"text-align:right\"|[[Radical 152|152]]\n|'''<big>{{lang|zh-Hant|豕}}</big>'''\n|7\n|pig\n|\n|{{transliteration|Zh|pinyin|shǐ}}\n|{{lang|vi|thỉ}}\n|{{lang|ja|いのこ}} / {{transliteration|ja|inoko}}\n|{{lang|ko|돼지시}} / dwaejisi\n|148\n|\n|{{lang|zh-Hant|豗、豚、豜}}"
+   },
+   {
+    "n": 153,
+    "r": "豸",
+    "var": [],
+    "tr": 7,
+    "en": "badger",
+    "nome": "むじな",
+    "nomeR": "mujina",
+    "nomeBruto": "むじな / mujina",
+    "trecho": "|style=\"text-align:right\"|[[Radical 153|153]]\n|'''<big>{{lang|zh-Hant|豸}}</big>'''\n|7\n|badger\n|\n|{{transliteration|Zh|pinyin|zhì}}\n|{{lang|vi|trãi}}\n|{{lang|ja|むじな}} / {{transliteration|ja|mujina}}\n|{{lang|ko|갖은돼지시변}} / gajeundwaejisibyeon\n|140\n|\n|{{lang|zh-Hant|豺、豻、豹}}"
+   },
+   {
+    "n": 154,
+    "r": "貝",
+    "var": [],
+    "tr": 7,
+    "en": "shell",
+    "nome": "かい",
+    "nomeR": "kai",
+    "nomeBruto": "かい / kai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 154|154]]\n|'''<big>{{lang|zh-Hant|貝}}</big>'''\n|7\n|shell\n|\n|{{transliteration|Zh|pinyin|bèi}}\n|{{lang|vi|bối}}\n|{{lang|ja|かい}} / {{transliteration|ja|kai}}\n|{{lang|ko|조개패}} / jogaepae\n|277\n|{{lang|zh-Hans|贝}}\n|{{lang|zh-Hant|貞、負、財}}"
+   },
+   {
+    "n": 155,
+    "r": "赤",
+    "var": [],
+    "tr": 7,
+    "en": "red",
+    "nome": "あか",
+    "nomeR": "aka",
+    "nomeBruto": "あか / aka",
+    "trecho": "|style=\"text-align:right\"|[[Radical 155|155]]\n|'''<big>{{lang|zh-Hant|赤}}</big>'''\n|7\n|red\n|\n|{{transliteration|Zh|pinyin|chì}}\n|{{lang|vi|xích}}\n|{{lang|ja|あか}} / {{transliteration|ja|aka}}\n|{{lang|ko|붉을적}} / bulgeuljeok\n|31\n|\n|{{lang|zh-Hant|赦、赧、赨}}"
+   },
+   {
+    "n": 156,
+    "r": "走",
+    "var": [],
+    "tr": 7,
+    "en": "run",
+    "nome": "はしる",
+    "nomeR": "hashiru",
+    "nomeBruto": "はしる / hashiru",
+    "trecho": "|style=\"text-align:right\"|[[Radical 156|156]]\n|'''<big>{{lang|zh-Hant|走}}</big>'''\n|7\n|run\n|\n|{{transliteration|Zh|pinyin|zǒu}}\n|{{lang|vi|tẩu}}\n|{{lang|ja|はしる}} / {{transliteration|ja|hashiru}}\n|{{lang|ko|달릴주}} / dallilju\n|285\n|\n|{{lang|zh-Hant|赳、赴、赶}}"
+   },
+   {
+    "n": 157,
+    "r": "足",
+    "var": [
+     "⻊"
+    ],
+    "tr": 7,
+    "en": "foot",
+    "nome": "あし",
+    "nomeR": "ashi",
+    "nomeBruto": "あし / ashi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 157|157]]\n|'''<big>{{lang|zh-Hant|足}}<br/>({{lang|zh|⻊}})</big>'''\n|7\n|foot\n|{{lang|zh|足字旁}}\n|{{transliteration|Zh|pinyin|zú}}\n|{{lang|vi|túc}}\n|{{lang|ja|あし}} / {{transliteration|ja|ashi}}\n|{{lang|ko|발족}} / baljok\n|580\n|\n|{{lang|zh-Hant|趴、趵、趷}}"
+   },
+   {
+    "n": 158,
+    "r": "身",
+    "var": [],
+    "tr": 7,
+    "en": "body",
+    "nome": "み",
+    "nomeR": "mi",
+    "nomeBruto": "み / mi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 158|158]]\n|'''<big>{{lang|zh-Hant|身}}</big>'''\n|7\n|body\n|\n|{{transliteration|Zh|pinyin|shēn}}\n|{{lang|vi|thân}}\n|{{lang|ja|み}} / {{transliteration|ja|mi}}\n|{{lang|ko|몸신}} / momsin\n|97\n|\n|{{lang|zh-Hant|躬、躭、躰}}"
+   },
+   {
+    "n": 159,
+    "r": "車",
+    "var": [],
+    "tr": 7,
+    "en": "cart",
+    "nome": "くるま",
+    "nomeR": "kuruma",
+    "nomeBruto": "くるま / kuruma",
+    "trecho": "|style=\"text-align:right\"|[[Radical 159|159]]\n|'''<big>{{lang|zh-Hant|車}}</big>'''\n|7\n|cart\n|{{lang|zh|车字旁}}\n|{{transliteration|Zh|pinyin|chē}}\n|{{lang|vi|xa}}\n|{{lang|ja|くるま}} / {{transliteration|ja|kuruma}}\n|{{lang|ko|수레거}} / suregeo\n|361\n|{{lang|zh-Hans|车}}\n|{{lang|zh-Hant|軋、軌、軍}}"
+   },
+   {
+    "n": 160,
+    "r": "辛",
+    "var": [],
+    "tr": 7,
+    "en": "bitter",
+    "nome": "からい",
+    "nomeR": "karai",
+    "nomeBruto": "からい / karai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 160|160]]\n|'''<big>{{lang|zh-Hant|辛}}</big>'''\n|7\n|bitter\n|\n|{{transliteration|Zh|pinyin|xīn}}\n|{{lang|vi|tân}}\n|{{lang|ja|からい}} / {{transliteration|ja|karai}}\n|{{lang|ko|매울신}} / maeulsin\n|36\n|\n|{{lang|zh-Hant|辜、辝、辟}}"
+   },
+   {
+    "n": 161,
+    "r": "辰",
+    "var": [],
+    "tr": 7,
+    "en": "morning",
+    "nome": "しんのたつ",
+    "nomeR": "shinnotatsu",
+    "nomeBruto": "しんのたつ / shinnotatsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 161|161]]\n|'''<big>{{lang|zh-Hant|辰}}</big>'''\n|7\n|morning\n|\n|{{transliteration|Zh|pinyin|chén}}\n|{{lang|vi|thần/thìn}}\n|{{lang|ja|しんのたつ}} / {{transliteration|ja|shinnotatsu}}\n|{{lang|ko|별진}} / byeoljin\n|15\n|\n|{{lang|zh-Hant|辱、農、辴}}"
+   },
+   {
+    "n": 162,
+    "r": "辵",
+    "var": [
+     "⻌",
+     "⻍",
+     "⻎"
+    ],
+    "tr": 7,
+    "en": "walk",
+    "nome": "しんにょう",
+    "nomeR": "shinnyō",
+    "nomeBruto": "しんにょう / shinnyō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 162|162]]\n|'''<big>{{lang|zh-Hant|辵}}<br/>({{lang|zh-Hans|⻌}}、{{lang|ko|⻍}}、{{lang|zh-Hant|⻎}})</big>'''\n|7\n|walk\n|{{lang|zh|走之底}}\n|{{transliteration|Zh|pinyin|chuò}}\n|{{lang|vi|sước}}\n|{{lang|ja|しんにょう}} / {{transliteration|ja|shinnyō}}\n|{{lang|ko|갖은책받침 (책받침)}} / "
+   },
+   {
+    "n": 163,
+    "r": "邑",
+    "var": [
+     "⻏"
+    ],
+    "tr": 7,
+    "en": "city",
+    "nome": "むら",
+    "nomeR": "mura",
+    "nomeBruto": "むら / mura",
+    "trecho": "|style=\"text-align:right\"|[[Radical 163|163]]\n|'''<big>{{lang|zh-Hant|邑}}<br/>({{linktext|lang=zh|⻏}})</big>'''\n|7\n|city\n|{{lang|zh|右耳朵}}\n|{{transliteration|Zh|pinyin|yì}}\n|{{lang|vi|ấp}}\n|{{lang|ja|むら}} / {{transliteration|ja|mura}}\n|{{lang|ko|고을읍 (우부방)}} / goeureup (ububang)\n|350\n|\n|{{lang|zh-Hant"
+   },
+   {
+    "n": 164,
+    "r": "酉",
+    "var": [],
+    "tr": 7,
+    "en": "wine",
+    "nome": "ひよみのとり",
+    "nomeR": "hiyominotori",
+    "nomeBruto": "ひよみのとり / hiyominotori",
+    "trecho": "|style=\"text-align:right\"|[[Radical 164|164]]\n|'''<big>{{lang|zh-Hant|酉}}</big>'''\n|7\n|wine\n|\n|{{transliteration|Zh|pinyin|yǒu}}\n|{{lang|vi|dậu}}\n|{{lang|ja|ひよみのとり}} / {{transliteration|ja|hiyominotori}}\n|{{lang|ko|닭유}} / dalgyu\n|290\n|\n|{{lang|zh-Hant|酊、酋、酌}}"
+   },
+   {
+    "n": 165,
+    "r": "釆",
+    "var": [],
+    "tr": 7,
+    "en": "distinguish",
+    "nome": "のごめ",
+    "nomeR": "nogome",
+    "nomeBruto": "のごめ / nogome",
+    "trecho": "|style=\"text-align:right\"|[[Radical 165|165]]\n|'''<big>{{lang|zh-Hant|釆}}</big>'''\n|7\n|distinguish\n|\n|{{transliteration|Zh|pinyin|biàn}}\n|{{lang|vi|biện}}\n|{{lang|ja|のごめ}} / {{transliteration|ja|nogome}}\n|{{lang|ko|분별할변}} / bunbyeolhalbyeon\n|14\n|\n|{{lang|zh-Hant|采、釉、釋}}"
+   },
+   {
+    "n": 166,
+    "r": "里",
+    "var": [],
+    "tr": 7,
+    "en": "village",
+    "nome": "さと",
+    "nomeR": "sato",
+    "nomeBruto": "さと / sato",
+    "trecho": "|style=\"text-align:right\"|[[Radical 166|166]]\n|'''<big>{{lang|zh-Hant|里}}</big>'''\n|7\n|village\n|\n|{{transliteration|Zh|pinyin|lǐ}}\n|{{lang|vi|lý}}\n|{{lang|ja|さと}} / {{transliteration|ja|sato}}\n|{{lang|ko|마을리}} / maeulli\n|14\n|\n|{{lang|zh-Hant|重、野、量}}"
+   },
+   {
+    "n": 167,
+    "r": "金",
+    "var": [
+     "釒"
+    ],
+    "tr": 8,
+    "en": "gold",
+    "nome": "かね",
+    "nomeR": "kane",
+    "nomeBruto": "かね / kane",
+    "trecho": "|style=\"text-align:right\"|[[Radical 167|167]]\n|'''<big>{{lang|zh-Hant|金}}<br/>({{lang|zh|釒}})</big>'''\n|8\n|gold\n|{{lang|zh|金字旁}}\n|{{transliteration|Zh|pinyin|jīn}}\n|{{lang|vi|kim}}\n|{{lang|ja|かね}} / {{transliteration|ja|kane}}\n|{{lang|ko|쇠금}} / soegeum\n|806\n|{{lang|zh-Hans|钅}}\n|{{lang|zh-Hant|釓、釔、釕}"
+   },
+   {
+    "n": 168,
+    "r": "長",
+    "var": [
+     "镸"
+    ],
+    "tr": 8,
+    "en": "long",
+    "nome": "ながい",
+    "nomeR": "nagai",
+    "nomeBruto": "ながい / nagai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 168|168]]\n|'''<big>{{lang|zh-Hant|長}}<br/>({{lang|zh|镸}})</big>'''\n|8\n|long\n|\n|{{transliteration|Zh|pinyin|cháng}}\n|{{lang|vi|trường/trưởng}}\n|{{lang|ja|ながい}} / {{transliteration|ja|nagai}}\n|{{lang|ko|길장 (변)}} / giljang (byeon)\n|55\n|{{lang|zh-Hans|长}}\n|{{lang|zh-H"
+   },
+   {
+    "n": 169,
+    "r": "門",
+    "var": [],
+    "tr": 8,
+    "en": "gate",
+    "nome": "もん",
+    "nomeR": "mon",
+    "nomeBruto": "もん / mon",
+    "trecho": "|style=\"text-align:right\"|[[Radical 169|169]]\n|'''<big>{{lang|zh-Hant|門}}</big>'''\n|8\n|gate\n|{{lang|zh|门字框}}\n|{{transliteration|Zh|pinyin|mén}}\n|{{lang|vi|môn}}\n|{{lang|ja|もん}} / {{transliteration|ja|mon}}\n|{{lang|ko|문문}} / munmun\n|246\n|{{lang|zh-Hans|门}}\n|{{lang|zh-Hant|閂、閃、閆}}"
+   },
+   {
+    "n": 170,
+    "r": "阜",
+    "var": [
+     "⻖"
+    ],
+    "tr": 8,
+    "en": "mound",
+    "nome": "おか",
+    "nomeR": "oka",
+    "nomeBruto": "おか / oka",
+    "trecho": "|style=\"text-align:right\"|[[Radical 170|170]]\n|'''<big>{{lang|zh-Hant|阜}}<br/>({{linktext|lang=zh|⻖}})</big>'''\n|8\n|mound\n|\n|{{transliteration|Zh|pinyin|fù}}\n|{{lang|vi|phụ}}\n|{{lang|ja|おか}} / {{transliteration|ja|oka}}\n|{{lang|ko|언덕부 (좌부변)}} / eondeokbu (jwabubyeon)\n|348\n|\n|{{lang|zh-Hant|阞、阡、阢}}"
+   },
+   {
+    "n": 171,
+    "r": "隶",
+    "var": [],
+    "tr": 8,
+    "en": "slave",
+    "nome": "れいづくり",
+    "nomeR": "reizukuri",
+    "nomeBruto": "れいづくり / reizukuri",
+    "trecho": "|style=\"text-align:right\"|[[Radical 171|171]]\n|'''<big>{{lang|zh-Hant|隶}}</big>'''\n|8\n|slave\n|\n|{{transliteration|Zh|pinyin|lì}}\n|{{lang|vi|lệ}}\n|{{lang|ja|れいづくり}} / {{transliteration|ja|reizukuri}}\n|{{lang|ko|미칠이}} / michiri\n|12\n|\n|{{lang|zh-Hant|𨽻、隷、隸}}"
+   },
+   {
+    "n": 172,
+    "r": "隹",
+    "var": [],
+    "tr": 8,
+    "en": "short-tailed bird",
+    "nome": "ふるとり",
+    "nomeR": "furutori",
+    "nomeBruto": "ふるとり / furutori",
+    "trecho": "|style=\"text-align:right\"|[[Radical 172|172]]\n|'''<big>{{lang|zh-Hant|隹}}</big>'''\n|8\n|short-tailed bird\n|\n|{{transliteration|Zh|pinyin|zhuī}}\n|{{lang|vi|chuy}}\n|{{lang|ja|ふるとり}} / {{transliteration|ja|furutori}}\n|{{lang|ko|새추}} / saechu\n|233\n|\n|{{lang|zh-Hant|隻、隼、隽}}"
+   },
+   {
+    "n": 173,
+    "r": "雨",
+    "var": [],
+    "tr": 8,
+    "en": "rain",
+    "nome": "あめ",
+    "nomeR": "ame",
+    "nomeBruto": "あめ / ame",
+    "trecho": "|style=\"text-align:right\"|[[Radical 173|173]]\n|'''<big>{{lang|zh-Hant|雨}}</big>'''\n|8\n|rain\n|\n|{{transliteration|Zh|pinyin|yǔ}}\n|{{lang|vi|vũ}}\n|{{lang|ja|あめ}} / {{transliteration|ja|ame}}\n|{{lang|ko|비우}} / biu\n|298\n|\n|{{lang|zh-Hant|雩、雪、雯}}"
+   },
+   {
+    "n": 174,
+    "r": "靑",
+    "var": [
+     "青"
+    ],
+    "tr": 8,
+    "en": "blue",
+    "nome": "あお",
+    "nomeR": "ao",
+    "nomeBruto": "あお / ao",
+    "trecho": "|style=\"text-align:right\"|[[Radical 174|174]]\n|'''<big>{{lang|zh-Hant|靑}}<br/>({{lang|zh|青}})</big>'''\n|8\n|blue\n|\n|{{transliteration|Zh|pinyin|qīng}}\n|{{lang|vi|thanh}}\n|{{lang|ja|あお}} / {{transliteration|ja|ao}}\n|{{lang|ko|푸를청}} / pureulcheong\n|17\n|\n|{{lang|zh-Hant|靖、静、靚}}"
+   },
+   {
+    "n": 175,
+    "r": "非",
+    "var": [],
+    "tr": 8,
+    "en": "wrong",
+    "nome": "あらず",
+    "nomeR": "arazu",
+    "nomeBruto": "あらず / arazu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 175|175]]\n|'''<big>{{lang|zh-Hant|非}}</big>'''\n|8\n|wrong\n|\n|{{transliteration|Zh|pinyin|fēi}}\n|{{lang|vi|phi}}\n|{{lang|ja|あらず}} / {{transliteration|ja|arazu}}\n|{{lang|ko|아닐비}} / anilbi\n|25\n|\n|{{lang|zh-Hant|靟、靠、靡}}"
+   },
+   {
+    "n": 176,
+    "r": "面",
+    "var": [
+     "靣"
+    ],
+    "tr": 9,
+    "en": "face",
+    "nome": "めん",
+    "nomeR": "men",
+    "nomeBruto": "めん / men",
+    "trecho": "|style=\"text-align:right\"|[[Radical 176|176]]\n|'''<big>{{lang|zh-Hant|面}}<br/>({{lang|zh|靣}})</big>'''\n|9\n|face\n|\n|{{transliteration|Zh|pinyin|miàn}}\n|{{lang|vi|diện}}\n|{{lang|ja|めん}} / {{transliteration|ja|men}}\n|{{lang|ko|낯면}} / natmyeon\n|66\n|\n|{{lang|zh-Hant|靤、靦、靧}}"
+   },
+   {
+    "n": 177,
+    "r": "革",
+    "var": [],
+    "tr": 9,
+    "en": "leather",
+    "nome": "かくのかわ",
+    "nomeR": "kakunokawa",
+    "nomeBruto": "かくのかわ / kakunokawa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 177|177]]\n|'''<big>{{lang|zh-Hant|革}}</big>'''\n|9\n|leather\n|\n|{{transliteration|Zh|pinyin|gé}}\n|{{lang|vi|cách}}\n|{{lang|ja|かくのかわ}} / {{transliteration|ja|kakunokawa}}\n|{{lang|ko|가죽혁}} / gajukhyeok\n|305\n|\n|{{lang|zh-Hant|靭、靮、靳}}"
+   },
+   {
+    "n": 178,
+    "r": "韋",
+    "var": [],
+    "tr": 9,
+    "en": "tanned leather",
+    "nome": "なめしがわ",
+    "nomeR": "nameshigawa",
+    "nomeBruto": "なめしがわ / nameshigawa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 178|178]]\n|'''<big>{{lang|zh-Hant|韋}}</big>'''\n|9\n|tanned leather\n|\n|{{transliteration|Zh|pinyin|wéi}}\n|{{lang|vi|vi}}\n|{{lang|ja|なめしがわ}} / {{transliteration|ja|nameshigawa}}\n|{{lang|ko|가죽위}} / gajugwi\n|100\n|{{lang|zh-Hans|韦}}\n|{{lang|zh-Hant|韌、韍、韎}}"
+   },
+   {
+    "n": 179,
+    "r": "韭",
+    "var": [],
+    "tr": 9,
+    "en": "leek",
+    "nome": "にら",
+    "nomeR": "nira",
+    "nomeBruto": "にら / nira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 179|179]]\n|'''<big>{{lang|zh-Hant|韭}}</big>'''\n|9\n|leek\n|\n|{{transliteration|Zh|pinyin|jiǔ}}\n|{{lang|vi|cửu}}\n|{{lang|ja|にら}} / {{transliteration|ja|nira}}\n|{{lang|ko|부추구}} / buchugu\n|20\n|\n|{{lang|zh-Hant|韰、韲、䪢}}"
+   },
+   {
+    "n": 180,
+    "r": "音",
+    "var": [],
+    "tr": 9,
+    "en": "sound",
+    "nome": "おと",
+    "nomeR": "oto",
+    "nomeBruto": "おと / oto",
+    "trecho": "|style=\"text-align:right\"|[[Radical 180|180]]\n|'''<big>{{lang|zh-Hant|音}}</big>'''\n|9\n|sound\n|\n|{{transliteration|Zh|pinyin|yīn}}\n|{{lang|vi|âm}}\n|{{lang|ja|おと}} / {{transliteration|ja|oto}}\n|{{lang|ko|소리음}} / sorieum\n|43\n|\n|{{lang|zh-Hant|竟、章、韵}}"
+   },
+   {
+    "n": 181,
+    "r": "頁",
+    "var": [],
+    "tr": 9,
+    "en": "leaf",
+    "nome": "おおがい",
+    "nomeR": "ōgai",
+    "nomeBruto": "おおがい / ōgai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 181|181]]\n|'''<big>{{lang|zh-Hant|頁}}</big>'''\n|9\n|leaf\n|\n|{{transliteration|Zh|pinyin|yè}}\n|{{lang|vi|hiệt}}\n|{{lang|ja|おおがい}} / {{transliteration|ja|ōgai}}\n|{{lang|ko|머리혈}} / meorihyeol\n|372\n|{{lang|zh-Hans|页}}\n|{{lang|zh-Hant|頂、頃、頄}}"
+   },
+   {
+    "n": 182,
+    "r": "風",
+    "var": [],
+    "tr": 9,
+    "en": "wind",
+    "nome": "かぜ",
+    "nomeR": "kaze",
+    "nomeBruto": "かぜ / kaze",
+    "trecho": "|style=\"text-align:right\"|[[Radical 182|182]]\n|'''<big>{{lang|zh-Hant|風}}</big>'''\n|9\n|wind\n|\n|{{transliteration|Zh|pinyin|fēng}}\n|{{lang|vi|phong}}\n|{{lang|ja|かぜ}} / {{transliteration|ja|kaze}}\n|{{lang|ko|바람풍}} / barampung\n|182\n|{{lang|zh-Hans|风}}\n|{{lang|zh-Hant|颩、颭、颮}}"
+   },
+   {
+    "n": 183,
+    "r": "飛",
+    "var": [],
+    "tr": 9,
+    "en": "fly",
+    "nome": "とぶ",
+    "nomeR": "tobu",
+    "nomeBruto": "とぶ / tobu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 183|183]]\n|'''<big>{{lang|zh-Hant|飛}}</big>'''\n|9\n|fly\n|\n|{{transliteration|Zh|pinyin|fēi}}\n|{{lang|vi|phi}}\n|{{lang|ja|とぶ}} / {{transliteration|ja|tobu}}\n|{{lang|ko|날비}} / nalbi\n|92\n|{{lang|zh-Hans|飞}}\n|{{lang|zh-Hant|䬡、飜、飝}}"
+   },
+   {
+    "n": 184,
+    "r": "食",
+    "var": [
+     "飠"
+    ],
+    "tr": 9,
+    "en": "eat",
+    "nome": "しょく",
+    "nomeR": "shoku",
+    "nomeBruto": "しょく / shoku",
+    "trecho": "|style=\"text-align:right\"|[[Radical 184|184]]\n|'''<big>{{lang|zh-Hant|食}}<br/>({{lang|zh|飠}})</big>'''\n|9\n|eat\n|{{lang|zh|食字旁}}\n|{{transliteration|Zh|pinyin|shí}}\n|{{lang|vi|thực}}\n|{{lang|ja|しょく}} / {{transliteration|ja|shoku}}\n|{{lang|ko|밥식 (변)}} / bapsik (byeon)\n|403\n|{{lang|zh-Hans|饣}}\n|{{lang|z"
+   },
+   {
+    "n": 185,
+    "r": "首",
+    "var": [],
+    "tr": 9,
+    "en": "head",
+    "nome": "くび",
+    "nomeR": "kubi",
+    "nomeBruto": "くび / kubi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 185|185]]\n|'''<big>{{lang|zh-Hant|首}}</big>'''\n|9\n|head\n|\n|{{transliteration|Zh|pinyin|shǒu}}\n|{{lang|vi|thủ}}\n|{{lang|ja|くび}} / {{transliteration|ja|kubi}}\n|{{lang|ko|머리수}} / meorisu\n|20\n|\n|{{lang|zh-Hant|馗、䭫、馘}}"
+   },
+   {
+    "n": 186,
+    "r": "香",
+    "var": [],
+    "tr": 9,
+    "en": "fragrant",
+    "nome": "においこう",
+    "nomeR": "nioikō",
+    "nomeBruto": "においこう / nioikō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 186|186]]\n|'''<big>{{lang|zh-Hant|香}}</big>'''\n|9\n|fragrant\n|\n|{{transliteration|Zh|pinyin|xiāng}}\n|{{lang|vi|hương}}\n|{{lang|ja|においこう}} / {{transliteration|ja|nioikō}}\n|{{lang|ko|향기향}} / hyanggihyang\n|37\n|\n|{{lang|zh-Hant|馝、馞、馡}}"
+   },
+   {
+    "n": 187,
+    "r": "馬",
+    "var": [],
+    "tr": 10,
+    "en": "horse",
+    "nome": "うま",
+    "nomeR": "uma",
+    "nomeBruto": "うま / uma",
+    "trecho": "|style=\"text-align:right\"|[[Radical 187|187]]\n|'''<big>{{lang|zh-Hant|馬}}</big>'''\n|10\n|horse\n|\n|{{transliteration|Zh|pinyin|mǎ}}\n|{{lang|vi|mã}}\n|{{lang|ja|うま}} / {{transliteration|ja|uma}}\n|{{lang|ko|말마}} / malma\n|472\n|{{lang|zh-Hans|马}}\n|{{lang|zh-Hant|馭、馮、馯}}"
+   },
+   {
+    "n": 188,
+    "r": "骨",
+    "var": [],
+    "tr": 10,
+    "en": "bone",
+    "nome": "ほね",
+    "nomeR": "hone",
+    "nomeBruto": "ほね / hone",
+    "trecho": "|style=\"text-align:right\"|[[Radical 188|188]]\n|'''<big>{{lang|zh-Hant|骨}}</big>'''\n|10\n|bone\n|\n|{{transliteration|Zh|pinyin|gǔ}}\n|{{lang|vi|cốt}}\n|{{lang|ja|ほね}} / {{transliteration|ja|hone}}\n|{{lang|ko|뼈골}} / ppyeogol\n|185\n|{{lang|zh-Hans|⻣}}\n|{{lang|zh-Hant|骫、骭、骯}}"
+   },
+   {
+    "n": 189,
+    "r": "高",
+    "var": [
+     "髙"
+    ],
+    "tr": 10,
+    "en": "tall",
+    "nome": "たかい",
+    "nomeR": "takai",
+    "nomeBruto": "たかい / takai",
+    "trecho": "|style=\"text-align:right\"|[[Radical 189|189]]\n|'''<big>{{lang|zh-Hant|高}}<br/>({{lang|zh|髙}})</big>'''\n|10\n|tall\n|\n|{{transliteration|Zh|pinyin|gāo}}\n|{{lang|vi|cao}}\n|{{lang|ja|たかい}} / takai\n|{{lang|ko|높을고}} / nopeulgo\n|34\n|\n|{{lang|zh-Hant|髚、髛、𩫛}}"
+   },
+   {
+    "n": 190,
+    "r": "髟",
+    "var": [],
+    "tr": 10,
+    "en": "hair",
+    "nome": "かみがしら",
+    "nomeR": "kamigashira",
+    "nomeBruto": "かみがしら / kamigashira",
+    "trecho": "|style=\"text-align:right\"|[[Radical 190|190]]\n|'''<big>{{lang|zh-Hant|髟}}</big>'''\n|10\n|hair\n|\n|{{transliteration|Zh|pinyin|biāo}}\n|{{lang|vi|bưu/tiêu}}\n|{{lang|ja|かみがしら}} / kamigashira\n|{{lang|ko|터럭발}} / teoreokbal\n|243\n|\n|{{lang|zh-Hant|髠、髡、髢}}"
+   },
+   {
+    "n": 191,
+    "r": "鬥",
+    "var": [],
+    "tr": 10,
+    "en": "fight",
+    "nome": "とうがまえ",
+    "nomeR": "tōgamae",
+    "nomeBruto": "とうがまえ / tōgamae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 191|191]]\n|'''<big>{{lang|zh-Hant|鬥}}</big>'''\n|10\n|fight\n|\n|{{transliteration|Zh|pinyin|dòu}}\n|{{lang|vi|đấu}}\n|{{lang|ja|とうがまえ}} / tōgamae\n|{{lang|ko|싸울투}} / ssaultu\n|23\n|\n|{{lang|zh-Hant|鬦、鬧、鬨}}"
+   },
+   {
+    "n": 192,
+    "r": "鬯",
+    "var": [],
+    "tr": 10,
+    "en": "sacrificial wine",
+    "nome": "ちょう",
+    "nomeR": "chō",
+    "nomeBruto": "ちょう / chō",
+    "trecho": "|style=\"text-align:right\"|[[Radical 192|192]]\n|'''<big>{{lang|zh-Hant|鬯}}</big>'''\n|10\n|sacrificial wine\n|\n|{{transliteration|Zh|pinyin|chàng}}\n|{{lang|vi|sưởng}}\n|{{lang|ja|ちょう}} / chō\n|{{lang|ko|울창주창}} / ulchangjuchang\n|8\n|\n|{{lang|zh-Hant|鬰、鬱}}"
+   },
+   {
+    "n": 193,
+    "r": "鬲",
+    "var": [],
+    "tr": 10,
+    "en": "cauldron",
+    "nome": "かなえ",
+    "nomeR": "kanae",
+    "nomeBruto": "かなえ / kanae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 193|193]]\n|'''<big>{{lang|zh-Hant|鬲}}</big>'''\n|10\n|cauldron\n|\n|{{transliteration|Zh|pinyin|lì}}\n|{{lang|vi|cách}}\n|{{lang|ja|かなえ}} / kanae\n|{{lang|ko|다리굽은솥력}} / darigubeunsotryeok\n|73\n|\n|{{lang|zh-Hant|鬳、鬴、鬵}}"
+   },
+   {
+    "n": 194,
+    "r": "鬼",
+    "var": [],
+    "tr": 10,
+    "en": "ghost",
+    "nome": "おに",
+    "nomeR": "oni",
+    "nomeBruto": "おに / oni",
+    "trecho": "|style=\"text-align:right\"|[[Radical 194|194]]\n|'''<big>{{lang|zh-Hant|鬼}}</big>'''\n|10\n|ghost\n|\n|{{transliteration|Zh|pinyin|guǐ}}\n|{{lang|vi|quỷ}}\n|{{lang|ja|おに}} / oni\n|{{lang|ko|귀신귀}} / gwisingwi\n|141\n|\n|{{lang|zh-Hant|鬾、魁、魂}}"
+   },
+   {
+    "n": 195,
+    "r": "魚",
+    "var": [],
+    "tr": 11,
+    "en": "fish",
+    "nome": "うお",
+    "nomeR": "uo",
+    "nomeBruto": "うお / uo",
+    "trecho": "|style=\"text-align:right\"|[[Radical 195|195]]\n|'''<big>{{lang|zh-Hant|魚}}</big>'''\n|11\n|fish\n|\n|{{transliteration|Zh|pinyin|yú}}\n|{{lang|vi|ngư}}\n|{{lang|ja|うお}} / uo\n|{{lang|ko|물고기어}} / mulgogieo\n|571\n|{{lang|zh-Hans|鱼}}\n|{{lang|zh-Hant|魟、魠、魦}}"
+   },
+   {
+    "n": 196,
+    "r": "鳥",
+    "var": [],
+    "tr": 11,
+    "en": "bird",
+    "nome": "とり",
+    "nomeR": "tori",
+    "nomeBruto": "とり / tori",
+    "trecho": "|style=\"text-align:right\"|[[Radical 196|196]]\n|'''<big>{{lang|zh-Hant|鳥}}</big>'''\n|11\n|bird\n|\n|{{transliteration|Zh|pinyin|niǎo}}\n|{{lang|vi|điểu}}\n|{{lang|ja|とり}} / tori\n|{{lang|ko|새조}} / saejo\n|750\n|{{lang|zh-Hans|鸟}}\n|{{lang|zh-Hant|鳦、鳧、鳩}}"
+   },
+   {
+    "n": 197,
+    "r": "鹵",
+    "var": [],
+    "tr": 11,
+    "en": "salt",
+    "nome": "ろ",
+    "nomeR": "ro",
+    "nomeBruto": "ろ / ro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 197|197]]\n|'''<big>{{lang|zh-Hant|鹵}}</big>'''\n|11\n|salt\n|\n|{{transliteration|Zh|pinyin|lǔ}}\n|{{lang|vi|lỗ}}\n|{{lang|ja|ろ}} / ro\n|{{lang|ko|짠땅로}} / jjanddangro\n|44\n|{{lang|zh-Hans|卤}}\n|{{lang|zh-Hant|鹹、鹺、鹼}}"
+   },
+   {
+    "n": 198,
+    "r": "鹿",
+    "var": [],
+    "tr": 11,
+    "en": "deer",
+    "nome": "しか",
+    "nomeR": "shika",
+    "nomeBruto": "しか / shika",
+    "trecho": "|style=\"text-align:right\"|[[Radical 198|198]]\n|'''<big>{{lang|zh-Hant|鹿}}</big>'''\n|11\n|deer\n|\n|{{transliteration|Zh|pinyin|lù}}\n|{{lang|vi|lộc}}\n|{{lang|ja|しか}} / shika\n|{{lang|ko|사슴록}} / saseumrok\n|104\n|\n|{{lang|zh-Hant|麀、麁、麂}}"
+   },
+   {
+    "n": 199,
+    "r": "麥",
+    "var": [],
+    "tr": 11,
+    "en": "wheat",
+    "nome": "むぎ",
+    "nomeR": "mugi",
+    "nomeBruto": "むぎ / mugi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 199|199]]\n|'''<big>{{lang|zh-Hant|麥}}</big>'''\n|11\n|wheat\n|\n|{{transliteration|Zh|pinyin|mài}}\n|{{lang|vi|mạch}}\n|{{lang|ja|むぎ}} / mugi\n|{{lang|ko|보리맥}} / borimaek\n|131\n|{{lang|zh-Hans|麦}}\n|{{lang|zh-Hant|麨、麩、麪}}"
+   },
+   {
+    "n": 200,
+    "r": "麻",
+    "var": [],
+    "tr": 11,
+    "en": "hemp",
+    "nome": "あさ",
+    "nomeR": "asa",
+    "nomeBruto": "あさ / asa",
+    "trecho": "|style=\"text-align:right\"|[[Radical 200|200]]\n|'''<big>{{lang|zh-Hant|麻}}</big>'''\n|11\n|hemp\n|\n|{{transliteration|Zh|pinyin|má}}\n|{{lang|vi|ma}}\n|{{lang|ja|あさ}} / asa\n|{{lang|ko|삼마}} / samma\n|34\n|\n|{{lang|zh-Hant|麼、麾、黁}}"
+   },
+   {
+    "n": 201,
+    "r": "黃",
+    "var": [],
+    "tr": 12,
+    "en": "yellow",
+    "nome": "きいろ",
+    "nomeR": "kiiro",
+    "nomeBruto": "きいろ / kiiro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 201|201]]\n|'''<big>{{lang|zh-Hant|黃}}</big>'''\n|12\n|yellow\n|\n|{{transliteration|Zh|pinyin|huáng}}\n|{{lang|vi|hoàng}}\n|{{lang|ja|きいろ}} / kiiro\n|{{lang|ko|누를황}} / nureulhwang\n|42\n|{{lang|zh-Hans|黄}}\n|{{lang|zh-Hant|黈、䵍、黌}}"
+   },
+   {
+    "n": 202,
+    "r": "黍",
+    "var": [],
+    "tr": 12,
+    "en": "millet",
+    "nome": "きび",
+    "nomeR": "kibi",
+    "nomeBruto": "きび / kibi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 202|202]]\n|'''<big>{{lang|zh-Hant|黍}}</big>'''\n|12\n|millet\n|\n|{{transliteration|Zh|pinyin|shǔ}}\n|{{lang|vi|thử}}\n|{{lang|ja|きび}} / kibi\n|{{lang|ko|기장서}} / gijangseo\n|46\n|\n|{{lang|zh-Hant|黎、黏、黐}}"
+   },
+   {
+    "n": 203,
+    "r": "黑",
+    "var": [],
+    "tr": 12,
+    "en": "black",
+    "nome": "くろ",
+    "nomeR": "kuro",
+    "nomeBruto": "くろ / kuro",
+    "trecho": "|style=\"text-align:right\"|[[Radical 203|203]]\n|'''<big>{{lang|zh-Hant|黑}}</big>'''\n|12\n|black\n|\n|{{transliteration|Zh|pinyin|hēi}}\n|{{lang|vi|hắc}}\n|{{lang|ja|くろ}} / kuro\n|{{lang|ko|검을흑}} / geomeulheuk\n|172\n|\n|{{lang|zh-Hant|墨、黓、黔}}"
+   },
+   {
+    "n": 204,
+    "r": "黹",
+    "var": [],
+    "tr": 12,
+    "en": "embroidery",
+    "nome": "ふつ",
+    "nomeR": "futsu",
+    "nomeBruto": "ふつ / futsu",
+    "trecho": "|style=\"text-align:right\"|[[Radical 204|204]]\n|'''<big>{{lang|zh-Hant|黹}}</big>'''\n|12\n|embroidery\n|\n|{{transliteration|Zh|pinyin|zhǐ}}\n|{{lang|vi|chỉ}}\n|{{lang|ja|ふつ}} / futsu\n|{{lang|ko|바느질할치}} / baneujilhalchi\n|8\n|\n|{{lang|zh-Hant|黺、黻、黼}}"
+   },
+   {
+    "n": 205,
+    "r": "黽",
+    "var": [],
+    "tr": 13,
+    "en": "frog",
+    "nome": "べん",
+    "nomeR": "ben",
+    "nomeBruto": "べん / ben",
+    "trecho": "|style=\"text-align:right\"|[[Radical 205|205]]\n|'''<big>{{lang|zh-Hant|黽}}</big>'''\n|13\n|frog\n|\n|{{transliteration|Zh|pinyin|mǐn}}\n|{{lang|vi|mãnh}}\n|{{lang|ja|べん}} / ben\n|{{lang|ko|맹꽁이}} / maengkkongi\n|40\n|{{lang|zh-Hans|黾}}\n|{{lang|zh-Hant|黿、鼀、鼁}}"
+   },
+   {
+    "n": 206,
+    "r": "鼎",
+    "var": [],
+    "tr": 13,
+    "en": "tripod",
+    "nome": "かなえ",
+    "nomeR": "kanae",
+    "nomeBruto": "かなえ / kanae",
+    "trecho": "|style=\"text-align:right\"|[[Radical 206|206]]\n|'''<big>{{lang|zh-Hant|鼎}}</big>'''\n|13\n|tripod\n|\n|{{transliteration|Zh|pinyin|dǐng}}\n|{{lang|vi|đỉnh}}\n|{{lang|ja|かなえ}} / kanae\n|{{lang|ko|솥정}} / sotjeong\n|14\n|\n|{{lang|zh-Hant|鼏、鼐、鼒}}"
+   },
+   {
+    "n": 207,
+    "r": "鼓",
+    "var": [],
+    "tr": 13,
+    "en": "drum",
+    "nome": "つづみ",
+    "nomeR": "tsudzumi",
+    "nomeBruto": "つづみ / tsudzumi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 207|207]]\n|'''<big>{{lang|zh-Hant|鼓}}</big>'''\n|13\n|drum\n|\n|{{transliteration|Zh|pinyin|gǔ}}\n|{{lang|vi|cổ}}\n|{{lang|ja|つづみ}} / tsudzumi\n|{{lang|ko|북고}} / bukgo\n|46\n|\n|{{lang|zh-Hant|鼕、鼖、鼗}}"
+   },
+   {
+    "n": 208,
+    "r": "鼠",
+    "var": [],
+    "tr": 13,
+    "en": "rat",
+    "nome": "ねずみ",
+    "nomeR": "nezumi",
+    "nomeBruto": "ねずみ / nezumi",
+    "trecho": "|style=\"text-align:right\"|[[Radical 208|208]]\n|'''<big>{{lang|zh-Hant|鼠}}</big>'''\n|13\n|rat\n|\n|{{transliteration|Zh|pinyin|shǔ}}\n|{{lang|vi|thử}}\n|{{lang|ja|ねずみ}} / nezumi\n|{{lang|ko|쥐서}} / jwiseo\n|92\n|\n|{{lang|zh-Hant|鼢、鼥、鼩}}"
+   },
+   {
+    "n": 209,
+    "r": "鼻",
+    "var": [],
+    "tr": 14,
+    "en": "nose",
+    "nome": "はな",
+    "nomeR": "hana",
+    "nomeBruto": "はな / hana",
+    "trecho": "|style=\"text-align:right\"|[[Radical 209|209]]\n|'''<big>{{lang|zh-Hant|鼻}}</big>'''\n|14\n|nose\n|\n|{{transliteration|Zh|pinyin|bí}}\n|{{lang|vi|tị}}\n|{{lang|ja|はな}} / hana\n|{{lang|ko|코비}} / kobi\n|49\n|\n|{{lang|zh-Hant|鼽、鼾、齁}}"
+   },
+   {
+    "n": 210,
+    "r": "齊",
+    "var": [
+     "斉"
+    ],
+    "tr": 14,
+    "en": "even",
+    "nome": "せい",
+    "nomeR": "sei",
+    "nomeBruto": "せい / sei",
+    "trecho": "|style=\"text-align:right\"|[[Radical 210|210]]\n|'''<big>{{lang|zh-Hant|齊}}<br/>({{lang|zh|斉}})</big>'''\n|14\n|even\n|\n|{{transliteration|Zh|pinyin|qí}}\n|{{lang|vi|tề}}\n|{{lang|ja|せい}} / sei\n|{{lang|ko|가지런할제}} / gajireonhalje\n|18\n|{{lang|zh-Hans|齐}}\n|{{lang|zh-Hant|齋、齌、齍}}"
+   },
+   {
+    "n": 211,
+    "r": "齒",
+    "var": [],
+    "tr": 15,
+    "en": "tooth",
+    "nome": "は",
+    "nomeR": "ha",
+    "nomeBruto": "は / ha",
+    "trecho": "|style=\"text-align:right\"|[[Radical 211|211]]\n|'''<big>{{lang|zh-Hant|齒}}</big>'''\n|15\n|tooth\n|\n|{{transliteration|Zh|pinyin|chǐ}}\n|{{lang|vi|xỉ}}\n|{{lang|ja|は}} / ha\n|{{lang|ko|이치}} / ichi\n|162\n|{{lang|zh-Hans|齿}}\n|{{lang|zh-Hant|齔、齕、齖}}"
+   },
+   {
+    "n": 212,
+    "r": "龍",
+    "var": [],
+    "tr": 16,
+    "en": "dragon",
+    "nome": "りゅう",
+    "nomeR": "ryū",
+    "nomeBruto": "りゅう / ryū",
+    "trecho": "|style=\"text-align:right\"|[[Radical 212|212]]\n|'''<big>{{lang|zh-Hant|龍}}</big>'''\n|16\n|dragon\n|\n|{{transliteration|Zh|pinyin|lóng}}\n|{{lang|vi|long}}\n|{{lang|ja|りゅう}} / ryū\n|{{lang|ko|용룡}} / yongryong\n|14\n|{{lang|zh-Hans|龙}}\n|{{lang|zh-Hant|龏、龑、龔}}"
+   },
+   {
+    "n": 213,
+    "r": "龜",
+    "var": [],
+    "tr": 16,
+    "en": "turtle",
+    "nome": "かめ",
+    "nomeR": "kame",
+    "nomeBruto": "かめ / kame",
+    "trecho": "|style=\"text-align:right\"|[[Radical 213|213]]\n|'''<big>{{lang|zh-Hant|龜}}</big>'''\n|16\n|turtle\n|\n|{{transliteration|Zh|pinyin|guī}}\n|{{lang|vi|quy}}\n|{{lang|ja|かめ}} / kame\n|{{lang|ko|거북귀}} / geobukgwi\n|24\n|{{lang|zh-Hans|龟}}\n|{{lang|zh-Hant|䶰、龝、龞}}"
+   },
+   {
+    "n": 214,
+    "r": "龠",
+    "var": [],
+    "tr": 17,
+    "en": "flute",
+    "nome": "やく",
+    "nomeR": "yaku",
+    "nomeBruto": "やく / yaku",
+    "trecho": "|style=\"text-align:right\"|[[Radical 214|214]]\n|'''<big>{{lang|zh-Hant|龠}}</big>'''\n|17\n|flute\n|\n|{{transliteration|Zh|pinyin|yuè}}\n|{{lang|vi|dược}}\n|{{lang|ja|やく}} / yaku\n|{{lang|ko|피리약}} / piriyak\n|19\n|\n|{{lang|zh-Hant|龡、龢、龤}}"
+   }
+  ],
+  "kanji": {
+   "一": {
+    "rn": 1,
+    "rad": "一",
+    "as": 0,
+    "sn": 1,
+    "rs": "一00",
+    "trecho": "{{Han char|rn=1|rad=一|as=00|sn=1|four=10000|canj=M}}"
+   },
+   "二": {
+    "rn": 7,
+    "rad": "二",
+    "as": 0,
+    "sn": 2,
+    "rs": "二01",
+    "trecho": "{{Han char|rn=7|rad=二|as=00|sn=2|four=10100|canj=MM|ids=⿱一一}}",
+    "diverge": true
+   },
+   "三": {
+    "rn": 1,
+    "rad": "一",
+    "as": 2,
+    "sn": 3,
+    "rs": "一02",
+    "trecho": "{{Han char|rn=1|rad=一|as=02|sn=3|four=10101|canj=MMM|ids=⿱一二,⿱𠄟一}}"
+   },
+   "四": {
+    "rn": 31,
+    "rad": "囗",
+    "as": 2,
+    "sn": 5,
+    "rs": "囗02",
+    "trecho": "{{Han char|rn=31|rad=囗|as=02|sn=5|four=60210|canj=WC|ids=⿴囗⿰丿㇄(GHTV),⿴囗儿(JK)}}"
+   },
+   "五": {
+    "rn": 7,
+    "rad": "二",
+    "as": 2,
+    "sn": 4,
+    "rs": "二02",
+    "trecho": "{{Han char|rn=7|rad=二|as=02|sn=4|four=10107|canj=MDM|ids=⿱一𫝀,⿻丅ユ,⿻工𠃍,⿱𲎰一}}"
+   },
+   "六": {
+    "rn": 12,
+    "rad": "八",
+    "as": 2,
+    "sn": 4,
+    "rs": "八02",
+    "trecho": "{{Han char|rn=12|rad=八|as=02|sn=4|four=00800|canj=YC|ids=⿱亠八,⿱丶𬺢}}"
+   },
+   "七": {
+    "rn": 1,
+    "rad": "一",
+    "as": 1,
+    "sn": 2,
+    "rs": "一01",
+    "trecho": "{{Han char|rn=1|rad=一|as=01|sn=2|four=40710|canj=JU|ids=⿻㇀乚(GHJKV),⿻㇀㇄(T)}}"
+   },
+   "八": {
+    "rn": 12,
+    "rad": "八",
+    "as": 0,
+    "sn": 2,
+    "rs": "八00",
+    "trecho": "{{Han char|rn=12|rad=八|as=00|sn=2|four=80000|canj=HO|ids=⿰丿乀(GHT),⿰丿乁(JKV)}}"
+   },
+   "九": {
+    "rn": 5,
+    "rad": "乙",
+    "as": 1,
+    "sn": 2,
+    "rs": null,
+    "trecho": "{{Han char|rn=5|rad=乙|as=01|sn=2|four=40017|canj=KN|ids=⿻丿㇈}}"
+   },
+   "十": {
+    "rn": 24,
+    "rad": "十",
+    "as": 0,
+    "sn": 2,
+    "rs": null,
+    "trecho": "{{Han char|rn=24|rad=十|as=00|sn=2|four=40000|canj=J|ids=⿻一丨}}"
+   },
+   "百": {
+    "rn": 106,
+    "rad": "白",
+    "as": 1,
+    "sn": 6,
+    "rs": "白01",
+    "trecho": "{{Han char|rn=106|rad=白|as=01|sn=6|four=10600|canj=MA|ids=⿱一白,⿱丆日}}"
+   },
+   "千": {
+    "rn": 24,
+    "rad": "十",
+    "as": 1,
+    "sn": 3,
+    "rs": "十01",
+    "trecho": "{{Han char|rn=24|rad=十|as=01|sn=3|four=20400|canj=HJ|ids=⿱丿十}}"
+   },
+   "上": {
+    "rn": 1,
+    "rad": "一",
+    "as": 2,
+    "sn": 3,
+    "rs": "一02",
+    "trecho": "{{Han char|rn=1|rad=一|as=02|sn=3|four=21100|canj=YM|ids=⿱⺊一}}"
+   },
+   "下": {
+    "rn": 1,
+    "rad": "一",
+    "as": 2,
+    "sn": 3,
+    "rs": "一02",
+    "trecho": "{{Han char|rn=1|rad=一|as=02|sn=3|four=10230|canj=MY|ids=⿱一卜}}"
+   },
+   "左": {
+    "rn": 48,
+    "rad": "工",
+    "as": 2,
+    "sn": 5,
+    "rs": "工02",
+    "trecho": "{{Han char|rn=48|rad=工|as=02|sn=5|four=40011|canj=KM|ids=⿸𠂇工}}"
+   },
+   "右": {
+    "rn": 30,
+    "rad": "口",
+    "as": 2,
+    "sn": 5,
+    "rs": "口02",
+    "trecho": "{{Han char|rn=30|rad=口|as=02|sn=5|four=40600|canj=KR|ids=⿸𠂇口}}"
+   },
+   "中": {
+    "rn": 2,
+    "rad": "丨",
+    "as": 3,
+    "sn": 4,
+    "rs": "丨03",
+    "trecho": "{{Han char|rn=2|rad=丨|as=03|sn=4|four=50006|canj=L|ids=⿻口丨}}"
+   },
+   "大": {
+    "rn": 37,
+    "rad": "大",
+    "as": 0,
+    "sn": 3,
+    "rs": "大00",
+    "trecho": "{{Han char|rn=37|rad=大|as=00|sn=3|four=40030,40800|canj=K|ids=⿻一人,⿸𠂇㇏}}"
+   },
+   "小": {
+    "rn": 42,
+    "rad": "小",
+    "as": 0,
+    "sn": 3,
+    "rs": "小00",
+    "trecho": "{{Han char|rn=42|rad=小|as=00|sn=3|four=90000|canj=NC|ids=⿻亅八,⿲丿亅丶}}"
+   },
+   "月": {
+    "rn": 74,
+    "rad": "月",
+    "as": 0,
+    "sn": 4,
+    "rs": "月00",
+    "trecho": "{{Han char|rn=74|rad=月|as=00|sn=4|four=77220|canj=B|ids=⿵⺆𠄠}}"
+   },
+   "日": {
+    "rn": 72,
+    "rad": "日",
+    "as": 0,
+    "sn": 4,
+    "rs": "日00",
+    "trecho": "{{Han char|rn=72|rad=日|as=00|sn=4|four=60100|canj=A|ids=⿴囗一}}"
+   },
+   "年": {
+    "rn": 51,
+    "rad": "干",
+    "as": 3,
+    "sn": 6,
+    "rs": "干03",
+    "trecho": "{{Han char|rn=51|rad=干|as=03|sn=6|four=80500|canj=OQ|ids=⿱𠂉㐄,⿻午⿱一丨,⿻午丄}}"
+   },
+   "早": {
+    "rn": 72,
+    "rad": "日",
+    "as": 2,
+    "sn": 6,
+    "rs": "日02",
+    "trecho": "{{Han char|rn=72|rad=日|as=02|sn=6|four=60400|canj=AJ|ids=⿱日十}}"
+   },
+   "木": {
+    "rn": 75,
+    "rad": "木",
+    "as": 0,
+    "sn": 4,
+    "rs": null,
+    "trecho": "{{Han char|rn=75|rad=木|as=00|sn=4|four=40900|canj=D|ids=⿻十𠆢}}"
+   },
+   "林": {
+    "rn": 75,
+    "rad": "木",
+    "as": 4,
+    "sn": 8,
+    "rs": "木04",
+    "trecho": "{{Han char|rn=75|rad=木|as=04|sn=8|four=44990|canj=DD|ids=⿰木木}}"
+   },
+   "山": {
+    "rn": 46,
+    "rad": "山",
+    "as": 0,
+    "sn": 3,
+    "rs": null,
+    "trecho": "{{Han char|rn=46|rad=山|as=00|sn=3|four=22770|canj=U|ids=⿶凵丨}}"
+   },
+   "川": {
+    "rn": 47,
+    "rad": "巛",
+    "as": 0,
+    "sn": 3,
+    "rs": null,
+    "trecho": "{{Han char|rn=47|rad=巛|as=00|sn=3|four=22000|canj=LLL|ids=⿲丿丨丨}}"
+   },
+   "土": {
+    "rn": 32,
+    "rad": "土",
+    "as": 0,
+    "sn": 3,
+    "rs": null,
+    "trecho": "{{Han char|rn=32|rad=土|as=00|sn=3|four=40100|canj=G|ids=⿱十一}}"
+   },
+   "空": {
+    "rn": 116,
+    "rad": "穴",
+    "as": 3,
+    "sn": 8,
+    "rs": "穴03",
+    "trecho": "{{Han char|rn=116|rad=穴|as=03|sn=8|four=30101|canj=JCM|ids=⿱穴工}}"
+   },
+   "田": {
+    "rn": 102,
+    "rad": "田",
+    "as": 0,
+    "sn": 5,
+    "rs": "田00",
+    "trecho": "{{Han char|rn=102|rad=田|as=00|sn=5|canj=W|four=60400|ids=⿴囗十}}"
+   },
+   "天": {
+    "rn": 37,
+    "rad": "大",
+    "as": 1,
+    "sn": 4,
+    "rs": "大01",
+    "trecho": "{{Han char|rn=37|rad=大|as=01|sn=4|four=10430|canj=MK|ids=⿱一大}}"
+   },
+   "生": {
+    "rn": 100,
+    "rad": "生",
+    "as": 0,
+    "sn": 5,
+    "rs": null,
+    "trecho": "{{Han char|rn=100|rad=生|as=0|sn=5|four=25100|canj=HQM|ids=⿻𠂉土}}"
+   },
+   "花": {
+    "rn": 140,
+    "rad": "艸",
+    "as": 4,
+    "sn": 8,
+    "rs": "艸04",
+    "trecho": "{{Han char|rn=140|rad=艸|as=04|sn=8|sncj+=7|four=44214|canj=TOP|ids=⿱艹化}}"
+   },
+   "草": {
+    "rn": 140,
+    "rad": "艸",
+    "as": 6,
+    "sn": 10,
+    "rs": null,
+    "trecho": "{{Han char|rn=140|rad=艸|as=06|sn=10|sncj+=9|four=44406|canj=TAJ|ids=⿱艹早}}"
+   },
+   "虫": {
+    "rn": 142,
+    "rad": "虫",
+    "as": 0,
+    "sn": 6,
+    "rs": "虫00",
+    "trecho": "{{Han char|rn=142|rad=虫|as=00|sn=6|four=50136|canj=LMI|ids=⿱中⿰㇀丶}}"
+   },
+   "犬": {
+    "rn": 94,
+    "rad": "犬",
+    "as": 0,
+    "sn": 4,
+    "rs": null,
+    "trecho": "{{Han char|rn=94|rad=犬|as=00|sn=4|four=43030|canj=IK|ids=⿺大丶}}"
+   },
+   "人": {
+    "rn": 9,
+    "rad": "人",
+    "as": 0,
+    "sn": 2,
+    "rs": null,
+    "trecho": "{{Han char|rn=9|rad=人|as=00|sn=2|four=80000|canj=O|ids=⿸丿㇏}}"
+   },
+   "名": {
+    "rn": 30,
+    "rad": "口",
+    "as": 3,
+    "sn": 6,
+    "rs": "口03",
+    "trecho": "{{Han char|rn=30|rad=口|as=03|sn=6|four=27600|canj=NIR|ids=⿱夕口}}"
+   },
+   "女": {
+    "rn": 38,
+    "rad": "女",
+    "as": 0,
+    "sn": 3,
+    "rs": null,
+    "trecho": "{{Han char|rn=38|rad=女|as=00|sn=3|four=40400|canj=V|ids=⿻𡿨丆(GJKV),⿻𡿨𠂇(HT)}}"
+   },
+   "男": {
+    "rn": 102,
+    "rad": "田",
+    "as": 2,
+    "sn": 7,
+    "rs": null,
+    "trecho": "{{Han char|rn=102|rad=田|as=02|sn=7|four=60427|canj=WKS|ids=⿱田力}}"
+   },
+   "子": {
+    "rn": 39,
+    "rad": "子",
+    "as": 0,
+    "sn": 3,
+    "rs": "子00",
+    "trecho": "{{Han char|rn=39|rad=子|as=00|sn=3|four=17407|canj=ND|ids=⿻了一}}"
+   },
+   "目": {
+    "rn": 109,
+    "rad": "目",
+    "as": 0,
+    "sn": 5,
+    "rs": null,
+    "trecho": "{{Han char|rn=109|rad=目|as=00|sn=5|canj=BU|four=60101|ids=⿴囗𠄠}}"
+   },
+   "耳": {
+    "rn": 128,
+    "rad": "耳",
+    "as": 0,
+    "sn": 6,
+    "rs": "耳00",
+    "trecho": "{{Han char|rn=128|rad=耳|as=00|sn=6|four=10400|canj=SJ}}"
+   },
+   "口": {
+    "rn": 30,
+    "rad": "口",
+    "as": 0,
+    "sn": 3,
+    "rs": "口00",
+    "trecho": "{{Han char|rn=30|rad=口|as=00|sn=3|four=60000|canj=R|ids=⿱冂一}}"
+   },
+   "手": {
+    "rn": 64,
+    "rad": "手",
+    "as": 0,
+    "sn": 4,
+    "rs": "手00",
+    "trecho": "{{Han char|rn=64|rad=手|as=00|sn=4|four=20500|canj=Q|ids=⿻𠂌一}}"
+   },
+   "足": {
+    "rn": 157,
+    "rad": "足",
+    "as": 0,
+    "sn": 7,
+    "rs": "足00",
+    "trecho": "{{Han char|rn=157|rad=足|as=00|sn=7|four=60801|canj=RYO|ids=⿱口龰}}"
+   },
+   "見": {
+    "rn": 147,
+    "rad": "見",
+    "as": 0,
+    "sn": 7,
+    "rs": null,
+    "trecho": "{{Han char|rn=147|rad=見|as=00|sn=7|four=60210|canj=BUHU|ids=⿱目儿}}"
+   },
+   "音": {
+    "rn": 180,
+    "rad": "音",
+    "as": 0,
+    "sn": 9,
+    "rs": "音00",
+    "trecho": "{{Han char|rn=180|rad=音|as=00|sn=9|four=00601|canj=YTA|ids=⿱立日,⿱亠𣅑}}"
+   },
+   "力": {
+    "rn": 19,
+    "rad": "力",
+    "as": 0,
+    "sn": 2,
+    "rs": "力00",
+    "trecho": "{{Han char|rn=19|rad=力|as=00|sn=2|four=40027|canj=KS|ids=⿻𠃌丿}}"
+   },
+   "気": {
+    "rn": 84,
+    "rad": "气",
+    "as": 2,
+    "sn": 6,
+    "rs": "气02",
+    "trecho": "{{Han char|rn=84|rad=气|as=02|sn=6|four=80417|canj=ONK|ids=⿹气㐅}}"
+   },
+   "円": {
+    "rn": 13,
+    "rad": "冂",
+    "as": 2,
+    "sn": 4,
+    "rs": "冂02",
+    "trecho": "{{Han char|rn=13|rad=冂|as=02|sn=4|four=|canj=BY,BLM|ids=⿵冂丄,⿵冂亠}}"
+   },
+   "入": {
+    "rn": 11,
+    "rad": "入",
+    "as": 0,
+    "sn": 2,
+    "rs": "入00",
+    "trecho": "{{Han char|rn=11|rad=入|as=00|sn=2|four=80000|canj=OH|ids=⿹乀丿}}"
+   },
+   "出": {
+    "rn": 17,
+    "rad": "凵",
+    "as": 3,
+    "sn": 5,
+    "rs": "凵03",
+    "trecho": "{{Han char|rn=17|rad=凵|as=03|sn=5|four=22772|canj=UU|ids=⿱屮凵,⿻凵山}}"
+   },
+   "立": {
+    "rn": 117,
+    "rad": "立",
+    "as": 0,
+    "sn": 5,
+    "rs": "立00",
+    "trecho": "{{Han char|rn=117|rad=立|as=00|sn=5|four=00108|canj=YT|ids=⿱亠䒑}}"
+   },
+   "休": {
+    "rn": 9,
+    "rad": "人",
+    "as": 4,
+    "sn": 6,
+    "rs": "人04",
+    "trecho": "{{Han char|rn=9|rad=人|as=04|sn=6|four=24290|canj=OD|ids=⿰亻木}}"
+   },
+   "先": {
+    "rn": 10,
+    "rad": "儿",
+    "as": 4,
+    "sn": 6,
+    "rs": "儿04",
+    "trecho": "{{Han char|rn=10|rad=儿|as=04|sn=6|four=24211|canj=HGHU|ids=⿱𠂒儿}}"
+   },
+   "夕": {
+    "rn": 36,
+    "rad": "夕",
+    "as": 0,
+    "sn": 3,
+    "rs": "夕00",
+    "trecho": "{{Han char|rn=36|rad=夕|as=00|sn=3|four=27200|canj=NI|ids=⿴𠂊丶}}"
+   },
+   "本": {
+    "rn": 75,
+    "rad": "木",
+    "as": 1,
+    "sn": 5,
+    "rs": "木01",
+    "trecho": "{{Han char|rn=75|rad=木|as=01|sn=5|four=50230|canj=DM|ids=⿻木一}}"
+   },
+   "文": {
+    "rn": 67,
+    "rad": "文",
+    "as": 0,
+    "sn": 4,
+    "rs": "文00",
+    "trecho": "{{Han char|rn=67|rad=文|as=00|sn=4|four=00400|canj=YK|ids=⿱亠乂}}"
+   },
+   "字": {
+    "rn": 39,
+    "rad": "子",
+    "as": 3,
+    "sn": 6,
+    "rs": null,
+    "trecho": "{{Han char|rad=子|rn=39|as=03|sn=6|four=30407|canj=JND|ids=⿱宀子}}"
+   },
+   "学": {
+    "rn": 39,
+    "rad": "子",
+    "as": 5,
+    "sn": 8,
+    "rs": "子05",
+    "trecho": "{{Han char|rn=39|rad=子|as=05|sn=8|four=|canj=FBND|ids=⿱𰃮子}}"
+   },
+   "校": {
+    "rn": 75,
+    "rad": "木",
+    "as": 6,
+    "sn": 10,
+    "rs": "木06",
+    "trecho": "{{Han char|rn=75|rad=木|as=06|sn=10|four=40948|canj=DYCK|ids=⿰木交}}"
+   },
+   "村": {
+    "rn": 75,
+    "rad": "木",
+    "as": 3,
+    "sn": 7,
+    "rs": "木03",
+    "trecho": "{{Han char|rn=75|rad=木|as=03|sn=7|four=44900|canj=DDI|ids=⿰木寸}}"
+   },
+   "町": {
+    "rn": 102,
+    "rad": "田",
+    "as": 2,
+    "sn": 7,
+    "rs": null,
+    "trecho": "{{Han char|rn=102|rad=田|as=02|sn=7|four=61020|canj=WMN|ids=⿰田丁}}"
+   },
+   "森": {
+    "rn": 75,
+    "rad": "木",
+    "as": 8,
+    "sn": 12,
+    "rs": "木08",
+    "trecho": "{{Han char|rn=75|rad=木|as=08|sn=12|four=40994|canj=DDD|ids=⿱木林}}"
+   },
+   "正": {
+    "rn": 77,
+    "rad": "止",
+    "as": 1,
+    "sn": 5,
+    "rs": "止01",
+    "trecho": "{{Han char|rn=77|rad=止|as=01|sn=5|four=10101|canj=MYLM|ids=⿱一止}}"
+   },
+   "水": {
+    "rn": 85,
+    "rad": "水",
+    "as": 0,
+    "sn": 4,
+    "rs": null,
+    "trecho": "{{Han char|rn=85|rad=水|as=00|sn=4|four=12230|canj=E|ids=⿰𰛄⿺㇏丿(GJKV),⿰㇇𰛅(GJKV),⿰𰛄⿱丿㇏(HT)}}"
+   },
+   "火": {
+    "rn": 86,
+    "rad": "火",
+    "as": 0,
+    "sn": 4,
+    "rs": "火00",
+    "trecho": "{{Han char|rn=86|rad=火|as=00|sn=4|four=90800|canj=F|ids=⿻⿰丿丿人(GJKV),⿻丷人(HT)}}"
+   },
+   "玉": {
+    "rn": 96,
+    "rad": "玉",
+    "as": 0,
+    "sn": 5,
+    "rs": "玉00",
+    "trecho": "{{Han char|rn=96|rad=玉|as=00|sn=5|four=10103|canj=MGI|ids=⿱一圡,⿷王丶}}"
+   },
+   "王": {
+    "rn": 96,
+    "rad": "玉",
+    "as": -1,
+    "sn": 4,
+    "rs": null,
+    "trecho": "{{Han char|rn=96|rad=玉|as=-1|sn=4|four=10104|canj=MG|ids=⿱一土}}"
+   },
+   "石": {
+    "rn": 112,
+    "rad": "石",
+    "as": 0,
+    "sn": 5,
+    "rs": "石00",
+    "trecho": "{{Han char|rn=112|rad=石|as=00|sn=5|four=10600|canj=MR|ids=⿸丆口}}"
+   },
+   "竹": {
+    "rn": 118,
+    "rad": "竹",
+    "as": 0,
+    "sn": 6,
+    "rs": "竹00",
+    "trecho": "{{Han char|rn=118|rad=竹|as=00|sn=6|four=88220|canj=H|ids=⿰亇亇}}"
+   },
+   "糸": {
+    "rn": 120,
+    "rad": "糸",
+    "as": 0,
+    "sn": 6,
+    "rs": "糸00",
+    "trecho": "{{Han char|rn=120|rad=糸|as=00|sn=6|four=22903|canj=VIF|ids=⿱幺小}}"
+   },
+   "貝": {
+    "rn": 154,
+    "rad": "貝",
+    "as": 0,
+    "sn": 7,
+    "rs": "貝00",
+    "trecho": "{{Han char|rn=154|rad=貝|as=00|sn=7|four=60800|canj=BUC|ids=⿱目八}}"
+   },
+   "車": {
+    "rn": 159,
+    "rad": "車",
+    "as": 0,
+    "sn": 7,
+    "rs": "車00",
+    "trecho": "{{Han char|rn=159|rad=車|as=00|sn=7|four=50006|canj=JWJ|ids=⿻亘丨,⿻二申}}"
+   },
+   "金": {
+    "rn": 167,
+    "rad": "金",
+    "as": 0,
+    "sn": 8,
+    "rs": "金00",
+    "trecho": "{{Han char|rn=167|rad=金|as=00|sn=8|four=80109|canj=C|ids=⿱𫢉䒑}}"
+   },
+   "雨": {
+    "rn": 173,
+    "rad": "雨",
+    "as": 0,
+    "sn": 8,
+    "rs": "雨00",
+    "trecho": "{{Han char|rn=173|rad=雨|as=00|sn=8|four=10227|canj=MLBY|ids=⿻帀⿰⺀⺀(GJK),⿱一𠕒(HTV)}}"
+   },
+   "赤": {
+    "rn": 155,
+    "rad": "赤",
+    "as": 0,
+    "sn": 7,
+    "rs": "赤00",
+    "trecho": "{{Han char|rn=155|rad=赤|as=00|sn=7|canj=GLNC|four=40331|ids=⿱土⿻小丿(GTJKV),⿱土⿰𬼀𰍨(GTJKV),⿱土⿻小丨(H)}}"
+   },
+   "青": {
+    "rn": 174,
+    "rad": "靑",
+    "as": 0,
+    "sn": 8,
+    "rs": "靑00",
+    "trecho": "{{Han char|rn=174|rad=靑|as=00|sn=8|four=50227|canj=QMB|ids=⿱龶月}}"
+   },
+   "白": {
+    "rn": 106,
+    "rad": "白",
+    "as": 0,
+    "sn": 5,
+    "rs": "白00",
+    "trecho": "{{Han char|rn=106|rad=白|as=00|sn=5|four=26000|canj=HA|ids=⿱丿日}}"
+   }
+  }
  }
 }
