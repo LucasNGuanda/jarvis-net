@@ -3031,6 +3031,46 @@
    "en": "With do-, demonstratives turn into the corresponding interrogative form.",
    "pagina": "Japanese_grammar",
    "trecho": "With {{transliteration|ja|do-}}, demonstratives turn into the corresponding interrogative form."
+  },
+  "jn_head": {
+   "en": "Head-finality in Japanese sentence structure carries over to the building of sentences using other sentences. In sentences that have other sentences as constituents, the subordinated sentences (relative clauses, for example), always precede what they refer to, since they are modifiers and what they modify has the syntactic status of phrasal head.",
+   "pagina": "Japanese_grammar",
+   "trecho": "Head-finality in Japanese sentence structure carries over to the building of sentences using other sentences. In sentences that have other sentences as constituents, the subordinated sentences (relative clauses, for example), always precede what they refer to, since they are modifiers and what they modify has the syntactic status of phrasal head."
+  },
+  "jn_rua": {
+   "en": "Translating the phrase \"the man who was walking down the street\" into Japanese word order would be \"street down walking was man\".",
+   "pagina": "Japanese_grammar",
+   "trecho": "Translating the phrase \"the man who was walking down the street\" into Japanese word order would be \"street down walking was man\"."
+  },
+  "jn_gap": {
+   "en": "In Japanese, such \"gapping\" must proceed in the reverse order: \"Bob mother for some flowers and father for tie bought\".",
+   "pagina": "Japanese_grammar",
+   "trecho": "In Japanese, such \"gapping\" must proceed in the reverse order: \"Bob mother for some flowers and father for tie bought\"."
+  },
+  "jn_fim": {
+   "en": "The reason for this is that in Japanese, sentences (other than occasional inverted sentences or sentences containing afterthoughts) always end in a verb (or other predicative words like adjectival verbs, adjectival nouns, auxiliary verbs)—the only exceptions being a few sentence-ending particles such as ka, ne, and yo.",
+   "pagina": "Japanese_grammar",
+   "trecho": "The reason for this is that in Japanese, sentences (other than occasional inverted sentences or sentences containing afterthoughts) always end in a verb (or other predicative words like adjectival verbs, adjectival nouns, auxiliary verbs)—the only exceptions being a few sentence-ending particles such as {{transliteration|ja|ka}}, {{transliteration|ja|ne}}, and {{transliteration|ja|yo}}."
+  },
+  "jn_cont": {
+   "en": "is used in a linking role (a kind of serial verb construction). This is the most productive stem form, taking on a variety of endings and auxiliaries, and can even occur independently in a sense similar to the -te ending.",
+   "pagina": "Japanese_grammar",
+   "trecho": "is used in a linking role (a kind of [[serial verb construction]]). This is the most productive stem form, taking on a variety of endings and auxiliaries, and can even occur independently in a sense similar to the {{transliteration|ja|-te}} ending."
+  },
+  "jn_attr": {
+   "en": "is prefixed to nominals and is used to define or classify the noun, similar to a relative clause in English. In modern Japanese it is practically identical to the terminal form, except that verbs are generally not inflected for politeness; in old Japanese these forms differed.",
+   "pagina": "Japanese_grammar",
+   "trecho": "is prefixed to nominals and is used to define or classify the noun, similar to a [[relative clause]] in English. In modern Japanese it is practically identical to the terminal form, except that verbs are generally not inflected for politeness; in old Japanese these forms differed."
+  },
+  "jn_na": {
+   "en": "Further, na-nominals behave differently in terminal and attributive positions",
+   "pagina": "Japanese_grammar",
+   "trecho": "Further, {{transliteration|ja|na}}-nominals behave differently in terminal and attributive positions"
+  },
+  "jn_conj": {
+   "en": "Although called \"conjunctions\", conjunctions in Japanese are – as their English translations show – actually a kind of adverb:",
+   "pagina": "Japanese_grammar",
+   "trecho": "Although called \"conjunctions\", conjunctions in Japanese are – as their English translations show – actually a kind of adverb:"
   }
  },
  "notas_brutas": {
@@ -35489,6 +35529,20 @@
     "kanji": "何方",
     "en": "what / where"
    }
+  ]
+ },
+ "juntar": {
+  "conj_ex": [
+   [
+    "and then",
+    "そして",
+    "soshite"
+   ],
+   [
+    "and then/again",
+    "また",
+    "mata"
+   ]
   ]
  }
 }

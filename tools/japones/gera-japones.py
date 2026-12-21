@@ -321,6 +321,15 @@ NOTAS_PT.update({
     "pq_ka": "A partícula de fim de frase ka (か) transforma uma frase declarativa em pergunta.",
     "pq_entoa": "Em japonês, as perguntas se formam acrescentando a partícula ka (ou, na fala do dia a dia, só mudando a entonação da frase).",
     "pq_dem": "Com do-, os demonstrativos viram a forma interrogativa correspondente."})
+NOTAS_PT.update({
+    "jn_head": "O núcleo no fim vale também quando se constroem frases com outras frases. Numa frase que tem outras frases como partes, as frases subordinadas (as orações que explicam um substantivo, por exemplo) vêm sempre antes daquilo a que se referem, porque são modificadores, e o que elas modificam tem o papel de núcleo.",
+    "jn_rua": "Traduzir \"o homem que estava andando pela rua\" na ordem do japonês daria \"rua por andando estava homem\".",
+    "jn_gap": "Em japonês, a omissão da parte repetida tem de ir na ordem inversa: \"Bob mãe para umas flores e pai para gravata comprou\".",
+    "jn_fim": "O motivo é que, em japonês, as frases (fora uma ou outra frase invertida ou com um acréscimo no fim) terminam sempre num verbo (ou noutra palavra que faz de predicado, como os adjetivos e os verbos auxiliares); as únicas exceções são algumas partículas de fim de frase, como ka, ne e yo.",
+    "jn_cont": "(a forma continuativa) tem papel de ligação (um tipo de encadeamento de verbos). É a forma-radical mais produtiva, recebe várias terminações e auxiliares, e pode até aparecer sozinha, com um sentido parecido com o da terminação -te.",
+    "jn_attr": "(a forma atributiva) vem antes do substantivo e serve para defini-lo ou classificá-lo, como uma oração adjetiva do português. No japonês moderno ela é quase idêntica à forma terminal, a não ser que, em geral, os verbos não vão para a forma polida; no japonês antigo as duas eram diferentes.",
+    "jn_na": "Além disso, as palavras do tipo na se comportam de modo diferente no fim da frase e antes do substantivo.",
+    "jn_conj": "Embora chamadas de \"conjunções\", as conjunções do japonês são, como mostram as traduções inglesas, um tipo de advérbio."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1526,6 +1535,138 @@ for k in USO18_PT: exige(k in _uso18, "tradução de nota de uso sem nota: " + k
 KAINFO18 = {x["r"]: x["info"] for x in D["part_usos"] if x["r"] in ("ka", "kai", "ka na", "ka shira", "no")}
 PERG = {"palavras": PAL18, "indef": IND18, "tab": TAB18, "ka": KA18, "kaInfo": KAINFO18, "frases": ["g050", "g051", "g084", "g024"], "asterisco": "g046"}
 
+# ---------------------------------------------------------------- juntar orações (JG19)
+# Frases: as da "Japanese grammar" (inter), da tabela de usos da "Japanese particles" (part_usos) e os exemplos da cópula.
+# À mão: os pedaços de cada frase (separados por espaço), a marca do conector [..], da oração {..} e do substantivo [..],
+# a tradução e o sentido. O gerador tira espaços e marcas e exige a frase da fonte, letra por letra.
+JN = D["juntar"]
+def _src19(src):
+    if src.startswith("g"):
+        f = [x for x in D["inter"] if x["id"] == src]; exige(len(f) == 1, "frase sem fonte: " + src)
+        return ("".join(f[0]["jp"]), f[0]["en"], " ".join(f[0]["ro"]), "Japanese grammar") if f else (None, None, None, None)
+    if src.startswith("pu:"):
+        r, jp = src[3:].split("|", 1)
+        for x in D["part_usos"]:
+            if x["r"] != r: continue
+            for u in x["usos"]:
+                if u["jp"].replace(" ", "") == jp: return (jp, u["en"], u["ro"], "Japanese particles")
+        exige(False, "frase sem fonte: " + src); return (None, None, None, None)
+    if src.startswith("cop:"):
+        for e in D["copula"]["ex"]:
+            if e["jp"] == src[4:]: return (e["jp"], e["en"], e["ro"], "Japanese grammar")
+        exige(False, "frase sem fonte: " + src); return (None, None, None, None)
+    exige(False, "fonte desconhecida: " + src); return (None, None, None, None)
+def _limpa19(m): return re.sub(r"[\s\[\]{}]", "", m)
+# conectores: sentido (do site, apoiado na frase inglesa da fonte: o trecho tem de estar no "info" ou no rótulo do uso)
+CON19 = {
+    "から/motivo": ["から", "kara", "porque (o motivo vem antes)", "motivo", "because"],
+    "から/depois": ["から", "kara", "depois de (com a forma -te)", "tempo", "after"],
+    "ので/motivo": ["ので", "no de", "porque (o motivo vem antes)", "motivo", "because"],
+    "のに/embora": ["のに", "no ni", "embora, mesmo que", "contraste", "although"],
+    "のに/pena": ["のに", "no ni", "(no fim da frase) teria sido…, que pena", "pena", "would have"],
+    "のに/para": ["のに", "no ni", "para (finalidade)", "finalidade", "in order to"],
+    "けど/mas": ["けど", "kedo", "mas, embora", "contraste", "although, but"],
+    "が/mas": ["が", "ga", "mas", "contraste", "conjunction (but...)"],
+    "し/alem": ["し", "shi", "e além disso (soma motivos)", "soma", "and what's more"],
+    "と/se": ["と", "to", "se, quando (sempre que acontece o primeiro, acontece o segundo)", "condicao", "\"if\""],
+    "なら/se": ["なら", "nara", "se (no caso de)", "condicao", "if"],
+    "て/e": ["て", "te", "e (liga ações em sequência; forma -te)", "sequencia", "-te"],
+    "で/e": ["で", "de", "e, e por isso (forma -te da cópula)", "sequencia", "is, and so"]}
+CONS19 = [
+    ["pu:kara|肉を食べないから、ラーメンはだめだ。", "肉を 食べない [から]、 ラーメンは だめだ。", "から/motivo", "Como ele não come carne, ramen não é boa ideia."],
+    ["g074", "スミスさんは とても 積極的な 人です [から]、 いつも 全部 頼まれて いるの かもしれません。", "から/motivo", "Senhor Smith, como o senhor é muito decidido, talvez acabem pedindo tudo ao senhor, sempre."],
+    ["pu:kara|終わってから、来てください。", "終わって [から]、 来てください。", "から/depois", "Venha depois de terminar."],
+    ["pu:no de|テストがあるので、行けない。", "テストが ある [ので]、 行けない。", "ので/motivo", "Como tenho prova, não posso ir."],
+    ["pu:no de|学校なので、禁煙だ。", "学校な [ので]、 禁煙だ。", "ので/motivo", "Como isto é uma escola, é proibido fumar."],
+    ["pu:no ni|勉強してんのに、英語が話せない。", "勉強してん [のに]、 英語が 話せない。", "のに/embora", "Mesmo estudando, não consigo falar inglês."],
+    ["pu:no ni|帰ってきたら、よかったのに。", "帰って きたら、 よかった [のに]。", "のに/pena", "Teria sido bom se você tivesse voltado para casa."],
+    ["pu:no ni|引っ越すのにトラックが必要だ。", "引っ越す [のに] トラックが 必要だ。", "のに/para", "Para fazer a mudança, é preciso um caminhão."],
+    ["pu:kedo|彼女は変だけどきれいだ。", "彼女は 変だ [けど] きれいだ。", "けど/mas", "Ela é esquisita, mas é bonita."],
+    ["pu:ga|犬は好きだが、猫は嫌いだ。", "犬は 好きだ [が]、 猫は 嫌いだ。", "が/mas", "Gosto de cachorro, mas detesto gato."],
+    ["g045", "雨は 降って います [が]…", "が/mas", "Está chovendo, mas…"],
+    ["pu:shi|きれいだし、広いし、いいね、このアパート。", "きれいだ [し]、 広い し、 いいね、 この アパート。", "し/alem", "É limpo, é espaçoso: este apartamento é bom, né?"],
+    ["pu:to|勉強すると分かる。", "勉強する [と] 分かる。", "と/se", "Se você estudar, vai entender."],
+    ["g080", "雨が 上がる [と]、 子ども達は 授業を 忘れて、 日の 当たっている 水たまりの 誘惑に 夢中に なる。", "と/se", "Quando a chuva para, as crianças esquecem a aula e se entregam à tentação das poças ao sol."],
+    ["g057", "国境の 長い トンネルを 抜ける [と] 雪国で あった。", "と/se", "Quando (o trem) saiu do longo túnel da fronteira, era a terra da neve."],
+    ["pu:nara|暑いなら、エアコンを付けて。", "暑い [なら]、 エアコンを 付けて。", "なら/se", "Se você está com calor, ligue o ar-condicionado."],
+    ["cop:明日も晴れなら、ピクニックしよう。", "明日も 晴れ [なら]、 ピクニック しよう。", "なら/se", "Se amanhã também fizer tempo bom, vamos fazer um piquenique."],
+    ["g011", "本田君に 会っ[て]、 彼の 本を 返した。", "て/e", "Encontrei o Honda e devolvi o livro dele."],
+    ["g079", "彼は 「愛してる よ」 と 言っ[て]、 ぽっくりと 死んだ。", "て/e", "Ele disse \"eu te amo\" e morreu de repente."],
+    ["pu:de|君が好きでよかった。", "君が 好き [で] よかった。", "で/e", "Que bom que eu gosto de você (é assim, e por isso estou contente)."]]
+CINFO19 = {"から": ["Translates to: \"from, after, because\"", "Quer dizer \"de (ponto de partida), depois de, porque\"."],
+    "ので": ["Colloquially, no de is often shortened to n de.", "Quer dizer \"porque\". Na fala informal, ので muitas vezes encurta para んで."],
+    "のに": ["Nouns and na-adjectives must be followed by na before using this particle.", "Quer dizer \"embora, mesmo que; teria sido; para\". Depois de substantivo e de adjetivo em -na, vem な antes de のに. のに é mais forte que けど no sentido de \"embora\", e no sentido de \"teria sido\" mostra pena."],
+    "けど": ["kedo is a shortened version of formal keredomo", "Quer dizer \"embora, mas\". けど é a forma curta de けれども, mais formal; também aparece como けれど e けども."],
+    "が": ["conjunction (\"but\")", "Além de marcar o sujeito, が serve de conjunção: \"mas\"."],
+    "し": ["Translates to: \"and what's more\"", "Quer dizer \"e além disso\": vai somando razões."],
+    "と": ["\"if\"", "Entre outros usos (\"e\", \"com\", citação), と quer dizer \"se\" depois de verbo e de adjetivo."],
+    "なら": ["Hypothetical (仮定形) or conditional form of the copula da", "Quer dizer \"se\". É a forma hipotética (condicional) da cópula だ; a forma mais formal é ならば."],
+    "て": [None, "É a forma -te do JG12: liga ações em sequência."],
+    "で": ["de substitutes for da/desu", "Como forma -te de uma oração, で faz o papel de だ/です: \"é, e por isso…\", e fica no tempo do verbo do fim."]}
+INFO19 = {x["k"].split(" ")[0]: x["info"] for x in D["part_usos"]}
+CON_INFO = {}
+for c, (en, pt) in CINFO19.items():
+    if en: exige(c in INFO19 and en in INFO19[c], "info de conector sem o trecho: " + c)
+    CON_INFO[c] = {"pt": pt, "en": INFO19.get(c) if en else None}
+CON_L = []
+for src, m, sent, pt in CONS19:
+    jp, en, ro, pag = _src19(src)
+    exige(sent in CON19, "sentido desconhecido: " + sent)
+    if jp is None: continue
+    exige(_limpa19(m) == jp.replace(" ", ""), "frase marcada não refaz a fonte: %s × %s" % (m, jp))
+    a = m.find("["); b = m.find("]"); exige(a >= 0 and b > a, "conector sem marca: " + m)
+    c = CON19[sent]; exige(m[a + 1:b] == c[0], "marca ≠ conector: %s × %s" % (m[a + 1:b], c[0]))
+    if c[4] != "-te":
+        _ap = " ".join(x["info"] + " " + " ".join(u["el"] for u in x["usos"]) for x in D["part_usos"] if x["k"].split(" ")[0] == c[0])
+        exige(c[4] in _ap, "sentido sem apoio na linha da partícula: " + sent)
+    antes = _limpa19(m[:a]); depois = _limpa19(m[b + 1:])
+    CON_L.append({"src": src, "pag": pag, "jp": jp, "ro": ro, "en": en, "pt": pt, "con": c[0], "sent": sent, "sentPt": c[2], "fam": c[3],
+                  "pedacos": [p for p in re.split(r"\s+", m.replace("[", " [").replace("]", "] ")) if p],
+                  "antes": antes, "depois": depois})
+# orações que explicam um substantivo e orações que viram substantivo com の
+REL19 = [
+    ["g047", "{僕が 知って いる}[人]は 誰も 来なかった。", "oracao", "As pessoas que eu conheço: nenhuma veio.", "as pessoas que eu conheço"],
+    ["pu:no|彼の作ったケーキはおいしかった。", "{彼の 作った}[ケーキ]は おいしかった。", "oracao", "O bolo que ele fez estava gostoso.", "o bolo que ele fez"],
+    ["g080", "雨が 上がると、 子ども達は 授業を 忘れて、 {日の 当たっている}[水たまり]の 誘惑に 夢中に なる。", "oracao", "Quando a chuva para, as crianças esquecem a aula e se entregam à tentação das poças ao sol.", "as poças em que bate sol"],
+    ["g088", "その件に 関して {知っている}[限り]の ことを 教えて もらいたい。", "oracao", "Quero que você me conte tudo o que sabe sobre esse caso.", "até onde você sabe"],
+    ["g089", "{外国語を 学習 する}[上]で 大切な ことは 毎日の 努力が ものを 言うと いう ことで ある。", "oracao", "O importante ao estudar uma língua estrangeira é que o esforço de cada dia é o que conta.", "o ponto de estudar uma língua estrangeira"],
+    ["g021", "佐藤： {田中と いう}[人]が 昨日 死んだん だって。", "oracao", "Sato: Dizem que um homem chamado Tanaka morreu ontem.", "um homem chamado Tanaka"],
+    ["g089", "外国語を 学習 する 上で {大切な}[こと]は 毎日の 努力が ものを 言うと いう ことで ある。", "adj", "O importante ao estudar uma língua estrangeira é que o esforço de cada dia é o que conta.", "a coisa importante"],
+    ["g074", "スミスさんは {とても 積極的な}[人]です から、 いつも 全部 頼まれて いるの かもしれません。", "adj", "Senhor Smith, como o senhor é muito decidido, talvez acabem pedindo tudo ao senhor, sempre.", "uma pessoa muito decidida"],
+    ["g004", "{黒い}[猫]", "adj", "gato preto", "gato preto"],
+    ["g056", "メアリが {細い}[道]を 歩いて いた。", "adj", "Mary estava andando por uma estrada estreita.", "uma estrada estreita"],
+    ["g083", "{可愛い}[娘]よ、 私に 顔を しかめるな。", "adj", "Minha filha querida, não faça careta para mim.", "filha querida"],
+    ["pu:no|食べるのが大好き。", "{食べる}[の]が 大好き。", "no", "Adoro comer.", "comer (o ato de comer)"],
+    ["pu:no|安いのは、これ。", "{安い}[の]は、 これ。", "no", "O barato é este.", "o barato (o que é barato)"],
+    ["g061", "{海で 泳ぐ}[の]は 難しい。", "no", "Nadar no mar é difícil.", "nadar no mar"],
+    ["g082", "{ジョンが メアリーと 初めて 会った}[の]は、 1942 年の 春の 夕暮れ時の こと だった。", "no", "Foi numa tarde de primavera de 1942 que John e Mary se encontraram pela primeira vez.", "o fato de John e Mary se encontrarem pela primeira vez"]]
+REL_L = []
+for src, m, tipo, pt, ptS in REL19:
+    jp, en, ro, pag = _src19(src)
+    if jp is None: continue
+    exige(_limpa19(m) == jp.replace(" ", ""), "frase marcada não refaz a fonte: %s × %s" % (m, jp))
+    mm = re.search(r"\{([^}]*)\}\[([^\]]*)\]", m); exige(mm is not None, "oração sem marca: " + m)
+    if not mm: continue
+    REL_L.append({"src": src, "pag": pag, "jp": jp, "ro": ro, "en": en, "pt": pt, "ptS": ptS, "tipo": tipo,
+                  "oracao": [p for p in mm.group(1).split() if p], "subst": mm.group(2),
+                  "antes": _limpa19(m[:mm.start()]), "depois": _limpa19(m[mm.end():])})
+# だ ou な: a palavra, a forma que a frase da fonte escreve e o que vem logo depois (categoria marcada pelo site)
+NA19 = [["pu:kedo|彼女は変だけどきれいだ。", "変", "だ", "けど", "conector"], ["pu:shi|きれいだし、広いし、いいね、このアパート。", "きれい", "だ", "し", "conector"],
+    ["pu:ga|犬は好きだが、猫は嫌いだ。", "好き", "だ", "が", "conector"], ["pu:ga|犬は好きだが、猫は嫌いだ。", "嫌い", "だ", "。", "fim"],
+    ["g089", "大切", "な", "こと", "subst"], ["g074", "積極的", "な", "人", "subst"], ["pu:no de|学校なので、禁煙だ。", "学校", "な", "ので", "no"],
+    ["pu:no de|学校なので、禁煙だ。", "禁煙", "だ", "。", "fim"], ["pu:no|車なの？", "車", "な", "の", "no"], ["g052", "ウナギ", "だ", "。", "fim"],
+    ["g069", "ドイツ人", "だ", "。", "fim"], ["cop:ジョンは学生だ。", "学生", "だ", "。", "fim"], ["pu:kedo|彼女は変だけどきれいだ。", "きれい", "だ", "。", "fim"]]
+NA_L = []
+for src, w, f, seg, cat in NA19:
+    jp, en, ro, pag = _src19(src)
+    if jp is None: continue
+    exige((w + f + seg) in jp.replace(" ", ""), "だ/な sem a frase: %s%s%s em %s" % (w, f, seg, jp))
+    exige(cat in ("conector", "fim", "subst", "no"), "categoria: " + cat)
+    NA_L.append({"src": src, "pag": pag, "jp": jp.replace(" ", ""), "en": en, "w": w, "f": f, "seg": seg, "cat": cat})
+JUNT = {"con": CON_L, "conInfo": CON_INFO, "sent": {k: {"con": v[0], "r": v[1], "pt": v[2], "fam": v[3]} for k, v in CON19.items()},
+        "rel": REL_L, "na": NA_L, "conj": [{"en": a, "k": b, "r": c} for a, b, c in JN["conj_ex"]],
+        "copAttr": [f["kana"] for r in D["copula"]["radicais"] if r["en"] == "Attributive form" for f in r["formas"]]}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1611,7 +1752,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

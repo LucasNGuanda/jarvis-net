@@ -1594,6 +1594,21 @@ nota10("pq_entoa", gr, "Japanese_grammar", "In Japanese, questions are formed by
 nota10("pq_dem", gr, "Japanese_grammar", "With {{transliteration|ja|do-}}, demonstratives turn", "interrogative form.")
 sai["perguntas"] = perg
 
+
+# ---------------------------------------------------------------- 22. juntar orações (JG19): frases de regra da "Japanese grammar"
+# As frases de exemplo vêm das tabelas já lidas (inter, part_usos); aqui só as frases de regra.
+nota10("jn_head", gr, "Japanese_grammar", "Head-finality in Japanese sentence structure carries over", "has the syntactic status of phrasal head.")
+nota10("jn_rua", gr, "Japanese_grammar", "Translating the phrase \"the man who was walking down the street\"", "\"street down walking was man\".")
+nota10("jn_gap", gr, "Japanese_grammar", "In Japanese, such \"gapping\" must proceed in the reverse order:", "\"Bob mother for some flowers and father for tie bought\".")
+nota10("jn_fim", gr, "Japanese_grammar", "The reason for this is that in Japanese, sentences", "{{transliteration|ja|yo}}.")
+nota10("jn_cont", gr, "Japanese_grammar", "is used in a linking role", "the {{transliteration|ja|-te}} ending.")
+nota10("jn_attr", gr, "Japanese_grammar", "is prefixed to nominals and is used to define or classify the noun", "in old Japanese these forms differed.")
+nota10("jn_na", gr, "Japanese_grammar", "Further, {{transliteration|ja|na}}-nominals behave differently in terminal and attributive positions", "attributive positions")
+nota10("jn_conj", gr, "Japanese_grammar", "Although called \"conjunctions\", conjunctions in Japanese are", "actually a kind of adverb:")
+_cj = gr.find("Examples of conjunctions:")
+sai["juntar"] = {"conj_ex": re.findall(r"\{\{nihongo3\|'([^']*)'\|([^|{}]*)\|([^|{}]*)\}\}", gr[_cj:_cj + 300]) if _cj >= 0 else []}
+if len(sai["juntar"]["conj_ex"]) != 2: erros.append("exemplos de conjunção: " + str(sai["juntar"]["conj_ex"]))
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:
