@@ -960,3 +960,26 @@ button.jv-mat:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
 .jv-cred a:hover{color:var(--ink2);text-decoration:underline}
 .menu .rodape .rod-cred{color:var(--ink3);font-size:12px;text-decoration:none;padding:2px 2px 0}
 .menu .rodape .rod-cred:hover{color:var(--ink2);text-decoration:underline}
+
+/* α 8.3: perfil (assets/perfil.js): botão no canto de cima à esquerda da tela inicial e painel de entrar / criar */
+.jv-perfil{position:fixed;top:16px;left:18px;z-index:26}
+.jv-pf-bt{display:flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.jv-pf-bt:hover,.jv-perfil.aberto .jv-pf-bt,.jv-pf-bt:focus-visible{border-color:var(--acc);box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 18%,transparent)}
+.jv-pf-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-size:15px;font-weight:700}
+.jv-pf-av svg{width:18px;height:18px}
+.jv-pf-painel{position:absolute;top:calc(100% + 8px);left:0;width:290px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.38);color:var(--ink)}
+.jv-pf-painel[hidden]{display:none}
+.jv-pf-abas{display:flex;gap:6px;margin-bottom:12px}
+.jv-pf-abas button,.jv-pf-acoes button{flex:1;font:inherit;font-size:13px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+.jv-pf-abas button[aria-pressed="true"]{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.jv-pf-acoes{display:flex;gap:8px}
+.jv-pf-acoes button:hover,.jv-pf-abas button:hover{color:var(--ink);border-color:var(--acc)}
+.jv-pf-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink2);margin-bottom:10px}
+.jv-pf-dica{font-size:11.5px;opacity:.8}
+.jv-pf-form input{font:inherit;font-size:14px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
+.jv-pf-form input:focus{outline:none;border-color:var(--acc)}
+.jv-pf-ok{width:100%;font:inherit;font-size:14px;font-weight:600;padding:9px;border-radius:9px;border:0;background:var(--acc);color:#0b0d12;cursor:pointer}
+.jv-pf-msg{min-height:18px;margin:8px 0 0;font-size:12.5px;color:var(--ink2)}
+.jv-pf-msg.erro{color:#ff7a7a}
+.jv-pf-nota{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.4}
+.jv-pf-ola{margin:0 0 12px;font-size:14px}

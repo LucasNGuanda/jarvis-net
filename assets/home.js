@@ -107,20 +107,19 @@
   const AC = () => window.ACESSO;
   const pode = (f, x) => !AC() || AC()[f](x); /* sem o motor de acesso carregado, tudo aberto (como antes da β 4.1) */
   /* línguas (α 8.0): um cartão só, "Línguas", com um livrinho; passar o mouse, focar ou clicar abre o menu lateral com os idiomas
-     (matérias com idioma: true). Com o seletor liberado aparecem todos, e o trancado leva cadeado; sem ele, só os que a pessoa pode abrir.
-     Sem nenhum, o cartão fica trancado como os outros. A chave antiga jarvis:lingua não é mais usada (nem apagada). */
+     (matérias com idioma: true). α 8.3 (pedido do autor): o menu mostra SÓ os idiomas que a pessoa pode abrir, com ou sem o seletor.
+     Sem nenhum, o cartão fica trancado como os outros. Os cartões mostram só o desenho e o nome (o texto de baixo saiu na α 8.3). A chave antiga jarvis:lingua não é mais usada (nem apagada). */
   const IDIOMAS = () => (window.MATERIAS || []).filter((m) => m.idioma);
   function cartaoLinguas() {
-    const L = window.LINGUAS || { nome: "Línguas", icone: "livro", cor: "--acc" }, todos = IDIOMAS(), itens = pode("idiomas") ? todos : todos.filter((m) => pode("materia", m.id));
-    const miolo = `<span class="jv-ic" style="color:var(${esc(L.cor)})">${ICONE[L.icone] || ""}</span><span class="jv-nome">${esc(L.nome)}</span><span class="jv-desc">${esc(todos.map((m) => m.nome).join(", ").replace(/, ([^,]*)$/, " e $1"))}.</span>`;
+    const L = window.LINGUAS || { nome: "Línguas", icone: "livro", cor: "--acc" }, itens = IDIOMAS().filter((m) => pode("materia", m.id));
+    const miolo = `<span class="jv-ic" style="color:var(${esc(L.cor)})">${ICONE[L.icone] || ""}</span><span class="jv-nome">${esc(L.nome)}</span>`;
     if (!itens.length) return `<a class="jv-mat sem-acesso" href="#/codigos" style="--cor:var(${esc(L.cor)})" data-materia="linguas">${miolo}<span class="jv-tranca">${AC().CADEADO}</span></a>`;
     return `<div class="jv-mat-idioma"><button type="button" class="jv-mat jv-ling-bt" style="--cor:var(${esc(L.cor)})" data-materia="linguas" aria-haspopup="true" aria-expanded="false" aria-controls="jv-ling-menu">${miolo}</button>
-      <div class="jv-ling-menu" id="jv-ling-menu" role="group" aria-label="Escolha um idioma">${itens.map((m) => { const livre = pode("materia", m.id);
-        return `<a class="jv-ling-item${livre ? "" : " sem-acesso"}" href="${esc(m.rota)}" data-lingua="${esc(m.id)}" style="--cor:var(${esc(m.cor)})" title="${esc(m.nome)}${livre ? ": " + esc(m.desc || "") : " (trancado)"}"><span class="jv-ling-letra">${esc(m.letra || m.nome[0])}</span><span class="jv-ling-nome">${esc(m.nome)}</span>${livre ? "" : `<span class="jv-ling-cad">${AC().CADEADO}</span>`}</a>`; }).join("")}</div></div>`;
+      <div class="jv-ling-menu" id="jv-ling-menu" role="group" aria-label="Escolha um idioma">${itens.map((m) => `<a class="jv-ling-item" href="${esc(m.rota)}" data-lingua="${esc(m.id)}" style="--cor:var(${esc(m.cor)})" title="${esc(m.nome)}"><span class="jv-ling-letra">${esc(m.letra || m.nome[0])}</span><span class="jv-ling-nome">${esc(m.nome)}</span></a>`).join("")}</div></div>`;
   }
   function cartao(m) {
     const livre = pode("materia", m.id);
-    const conteudo = `<span class="jv-ic" style="color:var(${esc(m.cor)})">${ICONE[m.icone] || ""}</span><span class="jv-nome">${esc(m.nome)}</span><span class="jv-desc">${esc(m.desc || "")}</span>${m.pronta ? "" : `<span class="jv-breve">em breve</span>`}${livre ? "" : `<span class="jv-tranca">${AC().CADEADO}</span>`}`;
+    const conteudo = `<span class="jv-ic" style="color:var(${esc(m.cor)})">${ICONE[m.icone] || ""}</span><span class="jv-nome">${esc(m.nome)}</span>${m.pronta ? "" : `<span class="jv-breve">em breve</span>`}${livre ? "" : `<span class="jv-tranca">${AC().CADEADO}</span>`}`;
     return m.pronta
       ? `<a class="jv-mat${livre ? "" : " sem-acesso"}" href="${esc(m.rota)}" style="--cor:var(${esc(m.cor)})" data-materia="${esc(m.id)}">${conteudo}</a>`
       : `<div class="jv-mat desativada" aria-disabled="true" title="${esc(m.nome)}: em breve" style="--cor:var(${esc(m.cor)})" data-materia="${esc(m.id)}">${conteudo}</div>`;
@@ -148,7 +147,6 @@
     if (J.adesivos) J.adesivos(el); /* adesivos (β 3.6): camada atrás da interface + painel da engrenagem */
     /* acesso (β 4.1): matérias e engrenagem trancadas mostram o aviso e o duplo clique leva aos códigos */
     if (AC()) { el.querySelectorAll(".jv-mat.sem-acesso").forEach(AC().trancar); if (!pode("engrenagem", "painel")) AC().trancar(el.querySelector(".jv-engrenagem")); }
-    if (AC()) el.querySelectorAll(".jv-ling-item.sem-acesso").forEach(AC().trancar);
     { const cx = el.querySelector(".jv-mat-idioma"), bt = cx && cx.querySelector(".jv-ling-bt"); /* menu das línguas: o mouse e o foco abrem pelo CSS; o clique prende aberto */
       if (bt) { const poe = (v) => { cx.classList.toggle("aberto", v); bt.setAttribute("aria-expanded", String(v)); };
         bt.addEventListener("click", () => poe(!cx.classList.contains("aberto")));
@@ -157,6 +155,7 @@
         cx.addEventListener("mouseleave", () => { if (!cx.classList.contains("aberto") && cx.contains(document.activeElement)) document.activeElement.blur(); }); /* sem isso, o foco de um clique segura o menu aberto */
         document.addEventListener("click", fora); document.addEventListener("keydown", tecla); } }
     if (jarvisLivre) J.busca.monta(el.querySelector(".jv-pergunta"), "home");
+    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
   };
   /* rota de uma matéria registrada que ainda não existe (ex.: #/quimica/inicio): nunca tela em branco */
   J.emBreve = (el, m) => {
