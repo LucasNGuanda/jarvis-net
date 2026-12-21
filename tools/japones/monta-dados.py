@@ -1823,7 +1823,9 @@ def _vocab25(nome):
             continue
         dm = re.match(r"^#\s+(.*)$", ln)
         if dm:
-            d = re.sub(r"^[:\s]+", "", _txt(dm.group(1)))
+            # {{tcl|ja|<termo>|<glosa>|...}} (definição por tradução de outro termo, como em 日本): fica a glosa
+            dd = re.sub(r"\{\{tcl\|ja\|[^|{}]*\|([^|{}=]+)(?:\|[^{}]*)?\}\}", r"\1", dm.group(1))
+            d = re.sub(r"^[:\s]+", "", _txt(dd))
             if d: atual["defs"].append({"en": d, "rot": [re.sub(r",?\s*sort=[^,]*", "", _txt(x).replace("|", ", ")) for x in re.findall(r"\{\{lb\|ja\|([^{}]*)\}\}", dm.group(1))]})
     secs = [s for s in secs if s["defs"]]
     if not secs: return {"erro": "sem classe gramatical com definição"}

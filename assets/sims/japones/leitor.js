@@ -73,7 +73,8 @@
     IDX = M; return M; };
   Z.lxZera = () => { IDX = null; };
   // formas de um verbo do vocabulário pelas regras do site: base e forma -masu, -nai (JG09), -ta (JG10), -te (JG12)
-  Z.lxFormasVerbo = (x) => { const v = { k: x.k, r: rom(x.kana), rs: [rom(x.kana)], grupo: x.tipo }, out = [], poe = (g, como) => { if (g && g.k) out.push({ k: g.k, r: g.r, como }); };
+  Z.lxFormasVerbo = (x) => { const r0 = (() => { try { return Z.leitura(x.kana, false).r; } catch (e) { return ""; } })(); // sem juntar vogais: おもう é omou, não omō (a regra do verbo trabalha com a última letra)
+    const v = { k: x.k, r: r0, rs: [r0], grupo: x.tipo }, out = [], poe = (g, como) => { if (g && g.k) out.push({ k: g.k, r: g.r, como }); };
     try { const m = Z.vbRegra(v, "masu"); poe(m, "polida (-masu)"); if (m && /ます$/.test(m.k)) out.push({ k: m.k.slice(0, -2), r: m.r.replace(/masu$/, ""), como: "base da forma -masu" }); } catch (e) { /* sem forma */ }
     try { poe(Z.vbRegra(v, "nai"), "negativa simples (-nai)"); } catch (e) { /* sem forma */ }
     try { poe(Z.paTaRegra(v), "passado simples (-ta)"); } catch (e) { /* sem forma */ }

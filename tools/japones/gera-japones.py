@@ -1819,6 +1819,21 @@ LX_PT = [
     ["地図", "a map", "mapa"], ["住所", "address", "endereço"], ["寮", "dormitory", "alojamento, dormitório"], ["授業", "lesson, class", "aula"],
     ["宿題", "homework", "lição de casa"], ["図書館", "library", "biblioteca"], ["郵便局", "post office", "agência dos correios"], ["朝ご飯", "breakfast", "café da manhã"],
     ["手伝う", "to help; to assist", "ajudar"], ["お願い", "to ask for a favor", "pedir (um favor)"], ["何時", "what time, when", "que horas"],
+    # JL03 (frases mais longas)
+    ["思う", "to think, to deem, to imagine, ponder, to speculate", "pensar, achar"], ["住む", "to live in", "morar"], ["時", "time", "tempo; quando, a hora em que"],
+    ["夜", "the night, evening", "noite"], ["毎日", "every day; daily", "todo dia"], ["昨日", "yesterday", "ontem"], ["天気", "weather", "tempo (clima)"],
+    ["電話", "telephone call, phone call, call", "telefonema, ligação"], ["楽しい", "pleasant, delightful", "agradável, divertido"],
+    ["寒い", "cold (ambient temperature", "frio (o tempo)"], ["今", "now", "agora"], ["朝", "the morning", "manhã"], ["今夜", "this evening; tonight", "esta noite"],
+    ["同じ", "same, identical", "o mesmo, igual"], ["教える", "to inform, to teach, to instruct", "ensinar"], ["働く", "to work at a job", "trabalhar"],
+    ["来年", "next year, coming year", "o ano que vem"], ["借りる", "to borrow", "pegar emprestado"], ["方向", "direction; heading", "direção"],
+    ["届く", "to arrive (at a destination)", "chegar (ao destino)"], ["準備", "preparation", "preparação"], ["曲", "a piece of music", "música (uma peça)"],
+    ["前", "the past", "antes, o passado"], ["自分", "oneself", "si mesmo, o próprio"],
+    ["つもり", "plan to, intend to", "intenção (pretender fazer)"], ["大好き", "loved; lovable; very liked", "de que se gosta muito"], ["小学校", "elementary school, primary school", "escola primária"],
+    ["中心", "center, middle, heart", "centro"], ["少なくとも", "at least; at a minimum", "pelo menos"], ["地下鉄", "rapid transit, metro, subway", "metrô"],
+    ["七夕", "the Tanabata Japanese star festival", "Tanabata (festival das estrelas)"], ["遊ぶ", "to play, to amuse oneself", "brincar, divertir-se"], ["待つ", "to wait for, to await", "esperar"],
+    ["話す", "to speak (a language)", "falar (uma língua)"], ["少し", "a little; slightly", "um pouco"], ["とても", "very, exceedingly, awfully", "muito"],
+    ["もう", "already having reached", "já"], ["普通", "common, ordinary", "comum, normal"], ["本当", "true, proper, real", "verdadeiro"], ["みんな", "everyone, everybody", "todos"],
+    ["本", "a book", "livro"], ["日本", "Japan", "Japão"],
 ]
 VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
 VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
@@ -1928,6 +1943,18 @@ LT_PT = {
     9932160: ["Você é o professor novo?", "JL07", "new teacher"], 10778311: ["Tem aula no sábado?", "JL07", "class on Saturday"], 12037782: ["Hoje não tem aula?", "JL07", "classes today"],
     9483395: ["Tem alguém no quarto?", "JL07", "in the room"], 760552: ["O quarto está quente.", "JL07", "room is hot"], 2225443: ["O que você quer no café da manhã?", "JL07", "breakfast"],
     3552041: ["Encontrei um amigo.", "JL07", "met a friend"], 11071196: ["Sou amigo do Tom.", "JL07", "friend of Tom"], 10917227: ["Minha família tem cinco pessoas.", "JL07", "five people"],
+    # JL03: frases mais longas, com a furigana da fonte
+    224771: ["Qual é a distância daqui até a estação?", "JL03", "How far is it from here"], 188855: ["Quanto falta até a estação?", "JL03", "How far is it to the station"],
+    8605913: ["Tom vai à biblioteca pelo menos uma vez por mês.", "JL03", "at least once a month"], 152396: ["Pretendo ir aos Estados Unidos no ano que vem.", "JL03", "next year"],
+    1488026: ["Tom pretende ir, faça chuva ou faça sol.", "JL03", "rain or shine"], 2062302: ["Peguei três livros emprestados na biblioteca.", "JL03", "borrowed three books"],
+    3071312: ["Com licença, para que lado fica a estação?", "JL03", "which way"], 8888518: ["Como se comemora o Tanabata no Japão?", "JL03", "Tanabata"],
+    9051673: ["Tom está lendo um livro no quarto dele.", "JL03", "in his room"], 9183359: ["Ele mora num quarto muito pequeno.", "JL03", "very small room"],
+    10008446: ["Recebi sua carta ontem.", "JL03", "your letter"], 10181629: ["Com licença, onde fica a estação do metrô?", "JL03", "subway station"],
+    10899511: ["Acho que aquela pessoa é professora de japonês.", "JL03", "Japanese teacher"], 11518025: ["Tomara que dê tempo de preparar.", "JL03", "time to prepare"],
+    1274029: ["Hoje é segunda e amanhã é terça.", "JL03", "Monday today"], 2670502: ["Hoje é sábado e amanhã é domingo.", "JL03", "Saturday"],
+    3362343: ["Uma mulher está lendo um livro na biblioteca.", "JL03", "reading a book in the library"], 10574504: ["Li este livro quando estava na escola primária.", "JL03", "primary school"],
+    11550206: ["Ontem recebi uma ligação de um amigo.", "JL03", "male friend"], 11643258: ["Sempre gostei de futebol.", "JL03", "always liked football"],
+    10903723: ["Eu ensino japonês a estrangeiros.", "JL03", "foreigners"],
 }
 LEIT = []
 for i_, (pt_, tema_, tr_) in LT_PT.items():
