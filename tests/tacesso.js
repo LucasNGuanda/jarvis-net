@@ -6,7 +6,7 @@ const base = 'file://' + path.resolve(__dirname, '..', 'index.html');
 const falhas = []; const conf = (ok, txt, extra) => { console.log((ok ? 'ok     ' : 'FALHA  ') + txt + (extra !== undefined ? ' → ' + extra : '')); if (!ok) falhas.push(txt); };
 const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisica: 'frewill_físic98025_p', fisicaSemAcento: 'frewill_fisic98025_p', matematica: 'free-willp-mat98017', quimica: 'free_quimic', idiomas: 'let-me_slavic98716', config: 'give-meskinn', alemao: 'ich-will_deutsch4471', sanscrito: 'om_samskrta8840', japones: 'nihongo-wo_yomitai5527', jarvis: 'talk-to_jarvis_freewill01' };
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true }); const p = await ctx.newPage();
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true }); const p = await ctx.newPage(); /* α 8.3: o convite do perfil (painel que abre sozinho na 1ª visita) fica marcado como visto; quem testa o convite é o tperfil */ const semConvite = (pg) => pg.addInitScript(() => document.addEventListener('readystatechange', () => { if (document.readyState === 'interactive') try { if (!localStorage.getItem('jarvis:perfil-convite')) localStorage.setItem('jarvis:perfil-convite', '1'); } catch (e) {} }, { once: true })); await semConvite(p);
   const erros = []; p.on('pageerror', (e) => erros.push(e.message));
   const ir = async (h, ms = 500) => { await p.goto(base + h); await p.waitForTimeout(ms); };
   const zera = async (chaves) => { await ir('#/home', 200); await p.evaluate((ch) => { Object.keys(localStorage).forEach((k) => localStorage.removeItem(k)); if (ch) localStorage.setItem('jarvis:acesso', JSON.stringify({ chaves: ch })); }, chaves || null); await p.reload(); await p.waitForTimeout(500); };
@@ -70,18 +70,17 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   { const r = await p.evaluate(() => ({ msg: document.querySelector('.cod-linha[data-linha=avulso] .cod-msg').textContent, anim: !!document.querySelector('.anim-acesso') })); conf(r.msg === 'código já usado' && !r.anim && (await chaves()) === 'quimica', 'código repetido: "código já usado", sem animação', JSON.stringify(r)); }
   await digita('adm', COD.adm); await pula(); await p.waitForTimeout(9500); await digita('adm', COD.adm);
   conf((await p.evaluate(() => document.querySelector('.cod-linha[data-linha=adm] .cod-msg').textContent)) === 'código já usado', 'ADM repetido também: "código já usado"');
-  // α 8.0: cartão único "Línguas" com menu lateral. Só o código do russo → menu com os três, alemão e sânscrito trancados (cadeado)
+  // α 8.0: cartão único "Línguas" com menu lateral. α 8.3: o menu mostra só os idiomas liberados
   const menuL = () => p.evaluate(() => { const m = document.querySelector('.jv-ling-menu'); return { cartao: (document.querySelector('[data-materia=linguas] .jv-nome') || {}).textContent, livro: !!document.querySelector('[data-materia=linguas] .jv-ic svg'), itens: [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua + ':' + a.getAttribute('href') + ':' + (a.classList.contains('sem-acesso') ? 'trancado' : 'livre')).join(' '), visivel: !!m && getComputedStyle(m).visibility === 'visible', semCartaoDeIdioma: !document.querySelector('.jv-materias [data-materia=russo], .jv-materias [data-materia=alemao], .jv-materias [data-materia=sanscrito], .jv-materias [data-materia=japones]'), cards: document.querySelectorAll('.jv-materias .jv-mat').length }; });
   await zera(['idiomas']);
-  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.livro && r.cards === 4 && r.semCartaoDeIdioma && r.itens === 'russo:#/russo:livre alemao:#/alemao:trancado sanscrito:#/sanscrito:trancado japones:#/japones:trancado' && !r.visivel, 'código do russo: um cartão só, "Línguas", com o livrinho; menu fechado, com russo livre e alemão e sânscrito trancados', JSON.stringify(r)); }
+  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.livro && r.cards === 4 && r.semCartaoDeIdioma && r.itens === 'russo:#/russo:livre' && !r.visivel, 'código do russo: um cartão só, "Línguas", com o livrinho; menu fechado, só com o russo (α 8.3: idioma trancado não aparece)', JSON.stringify(r)); }
   await p.hover('.jv-ling-bt'); await p.waitForTimeout(350);
   conf((await menuL()).visivel, 'passar o mouse no cartão Línguas abre o menu lateral');
   { const g = await p.evaluate(() => { const c = document.querySelector('.jv-ling-bt').getBoundingClientRect(), m = document.querySelector('.jv-ling-menu').getBoundingClientRect(); return { aoLado: m.left >= c.right - 1 && m.top < c.bottom && m.bottom > c.top, cabe: m.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth }; });
     conf(g.aoLado && g.cabe, 'o menu fica ao lado direito do cartão e cabe na tela (1280 px), sem barra de rolagem', JSON.stringify(g)); }
-  await p.hover('.jv-ling-item[data-lingua=alemao]'); await p.waitForTimeout(200);
+  await p.hover('.jv-ling-item[data-lingua=russo]'); await p.waitForTimeout(200);
   conf((await menuL()).visivel, 'levar o mouse do cartão até um idioma não fecha o menu');
-  await p.click('.jv-ling-item[data-lingua=alemao]', { force: true }); await p.waitForTimeout(300);
-  conf(await p.evaluate(() => location.hash === '#/home' && document.querySelector('.jv-ling-item[data-lingua=alemao]').classList.contains('trancado')), 'clicar no alemão sem o código dele: não sai do lugar (item trancado)');
+  conf(await p.evaluate(() => !document.querySelector('.jv-ling-item[data-lingua=alemao], .jv-ling-item.sem-acesso, .jv-ling-cad')), 'sem o código do alemão: o alemão não aparece no menu (nem trancado, nem com cadeado)');
   await p.mouse.move(5, 500); await p.waitForTimeout(350);
   conf(!(await menuL()).visivel, 'tirar o mouse fecha o menu');
   await p.click('.jv-ling-bt'); await p.mouse.move(5, 500); await p.waitForTimeout(350);
@@ -94,7 +93,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   conf(await p.evaluate(() => location.hash === '#/russo'), 'clicar no russo, pelo menu, abre o Russo');
   // só o código do alemão (sem o do russo): o menu aparece com o alemão livre
   await zera(['alemao']);
-  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.itens === 'russo:#/russo:trancado alemao:#/alemao:livre sanscrito:#/sanscrito:trancado japones:#/japones:trancado', 'só o código do alemão: menu com o alemão livre e os outros dois trancados', JSON.stringify(r)); }
+  { const r = await menuL(); conf(r.cartao === 'Línguas' && r.itens === 'alemao:#/alemao:livre', 'só o código do alemão: menu só com o alemão', JSON.stringify(r)); }
   // sem nenhum código de idioma: o cartão Línguas fica trancado como os outros e não há menu
   await zera(['fisica']);
   conf(await p.evaluate(() => { const c = document.querySelector('[data-materia=linguas]'); return c.classList.contains('sem-acesso') && c.classList.contains('trancado') && !document.querySelector('.jv-ling-menu'); }), 'só o código da física: cartão Línguas trancado, sem menu');
@@ -207,7 +206,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   await ir('#/home'); conf((await p.evaluate(() => document.querySelectorAll('.jv-materias a.sem-acesso').length)) === 4 && !/\.ADM/.test(await versao()), 'de volta a visitante: tudo trancado e versão sem sufixo', await versao());
 
   // 9. movimento reduzido: as animações pulam na hora
-  const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const q = await ctx2.newPage();
+  const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const q = await ctx2.newPage(); await semConvite(q);
   await q.goto(base + '#/codigos'); await q.waitForTimeout(400); await q.fill('.cod-linha[data-linha=tester] input', COD.tester); await q.press('.cod-linha[data-linha=tester] input', 'Enter'); await q.waitForTimeout(600);
   conf(await q.evaluate(() => !document.querySelector('.anim-acesso') && /\.tester/.test(document.querySelector('.jv-ver').textContent)), 'movimento reduzido: sem animação, acesso aplicado');
 
