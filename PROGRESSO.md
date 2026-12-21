@@ -1,6 +1,11 @@
 # PROGRESSO — Jarvis (sistema de estudo do autor)
 
 
+
+## Perfis fixos dos amigos (21/12/2026)
+- Só "Entrar" (criar perfil saiu); seis perfis fixos em `assets/perfil.js`: ADM e cinco amigos, que liberam só o japonês, o Jarvis e a engrenagem, sem animação. Detalhes no CLAUDE.md, "Perfis fixos dos amigos".
+- `tperfil`: 60 verificações com as senhas de verdade no ambiente (as cinco dos amigos e a do ADM entram; com outra senha, recusadas).
+
 ## Tela inicial e perfis (21/12/2026; no `main` e publicado na α 8.3)
 - Cartões da tela inicial só com desenho e nome; menu das Línguas só com os idiomas liberados; perfis com nome (até 10) e senha, guardados só no navegador, com o perfil ADM do autor pronto no código (só o resultado do PBKDF2, sem a senha). Detalhes e decisões no CLAUDE.md, "Tela inicial e perfis".
 - Testes: `tperfil` (41 verificações; com a senha do ADM no ambiente, mais 6) e a regressão da tela inicial (ver o fim desta seção).
