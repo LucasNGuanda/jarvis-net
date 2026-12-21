@@ -305,6 +305,16 @@ NOTAS_PT.update({
     "ex_estat": "Verbos estativos: indicam propriedades de existência, como “estar” (いる, iru), “conseguir fazer” (出来る, dekiru), “precisar” (要る, iru) etc. Em geral, esses verbos não têm forma contínua com -iru, porque o sentido deles já é contínuo.",
     "ex_cont": "Verbos contínuos: levam o auxiliar -iru para indicar o aspecto progressivo (a ação em andamento).",
     "ex_pont": "Verbos pontuais: levam -iru para indicar uma ação repetida, ou um estado que continua depois de uma ação."})
+NOTAS_PT.update({
+    "pt_def": "A potencialidade (可能, kanō) descreve a possibilidade de uma ação acontecer, haja ou não um agente que a faça de propósito:",
+    "pt_ga": "O paciente da ação (aquilo sobre o que ela recai) costuma ser marcado com a partícula de nominativo ga (em vez da de acusativo o),",
+    "pt_ranuki": "Essa ambiguidade pode ser resolvida, ao menos na fala do dia a dia, por um processo chamado ra-nuki kotoba (ら抜き言葉, “palavra sem ra”), que separa a forma curta tabe(ra)reru → tabereru (食べ(ら)れる→食べれる, “conseguir comer”), para o potencial, da forma longa taberareru (食べられる, “ser comido”), para a voz passiva.",
+    "pt_tokyo": "Esse processo era originalmente de dialeto, mas tem sido cada vez mais adotado por falantes de Tóquio.",
+    "pt_koto": "Além dos verbos potenciais próprios, pode-se usar a expressão koto ga dekiru (ことができる), menos ambígua porém mais longa, como em iku koto ga dekiru (行くことができる, “conseguir ir”), yameru koto ga dekiru (止めることができる, “conseguir parar”) etc. Conforme o uso, uma partícula como wa, mo ou no pode substituir ga.",
+    "pt_suru": "A maioria dos verbos atuais em -suru não tem de fato um verbo potencial próprio e precisa usar suru koto ga dekiru, que só pode ser encurtado para dekiru nos verbos do grupo A.",
+    "pt_ichi": "Um verbo potencial é um verbo ichidan e pode ser conjugado quase do mesmo jeito que um verbo ichidan, embora possa resistir ao imperativo por uma dificuldade de sentido.",
+    "ob_def": "A forma condicional em -eba pode vir seguida de certas conclusões fixas que querem dizer “é bom” ou “não é bom”, para expressar necessidade ou obrigação (“deveria”, “é preciso”, “tem de”, “deve”).",
+    "gf_wa": "Com wa (“quanto a”, “falando de”), a forma -te pode formar uma espécie de oração condicional, com sentidos que se sobrepõem aos de construções como a forma de dicionário + to, a condicional em -eba e a condicional em -tara(ba):"})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1298,6 +1308,87 @@ exige([e["k"] for e in CLS16["estativo"]] == ["いる", "出来る", "要る"], 
 EXIS = {"sent": SENT16, "koto": KOTO16, "conj": CONJ16, "conjTab": _cj["colunas"], "iru": IRU16, "aux": AUX16, "hon": EXI["hon"], "honRod": EXI["honRodape"], "classes": CLS16,
         "veja": EXI["aru"]["veja"], "medida": {"sentidos": len(SENT16), "exemplos": sum(len(s["ex"]) for s in SENT16)}}
 
+
+# ---------------------------------------------------------------- querer, poder e dever (JG17)
+# À mão: a tradução dos verbos da tabela do potencial (POT17_PT, com a glosa inglesa que tem de bater), das frases (FR17_PT, chave =
+# o japonês sem o negrito) e dos rótulos. Conferido: a tabela do potencial tem as três seções e 26 linhas; cada forma potencial
+# termina em る; a tabela "ren'yōkei + -tai" do verbete たい tem 13 verbos e cada forma termina em たい; as frases de obrigação
+# trazem no negrito uma forma em -nakereba ou -neba seguida de uma das conclusões da linha; as de proibição, -te wa / -de wa.
+DV = D["dever"]
+POT17_PT = {"結う": ["amarrar", "fasten"], "言う": ["dizer", "say"], "勝つ": ["vencer", "win"], "狩る": ["caçar", "hunt"], "貸す": ["emprestar", "lend"], "愛す": ["amar", "love"],
+    "達す": ["alcançar", "reach"], "書く": ["escrever", "write"], "嗅ぐ": ["cheirar", "smell"], "呼ぶ": ["chamar", "call"], "読む": ["ler", "read"], "死ぬ": ["morrer", "die"],
+    "見る": ["ver", "look"], "達しる": ["alcançar", "reach"], "察しる": ["adivinhar", "guess"], "信じる": ["acreditar", "believe"], "進ぜる": ["dar (de presente)", "give"], "出る": ["sair", "exit"],
+    "する": ["fazer", "do"], "勉強する": ["estudar", "study"], "愛する": ["amar", "love"], "達する": ["alcançar", "reach"], "察する": ["adivinhar", "guess"], "信ずる": ["acreditar", "believe"],
+    "進ずる": ["dar (de presente)", "give"], "来る": ["vir", "come"]}
+POT17 = []
+for x in DV["pot"]:
+    exige(x["dic"]["k"] in POT17_PT and POT17_PT[x["dic"]["k"]][1] == x["dic"]["en"], "verbo do potencial sem tradução ou com glosa diferente: %r" % x["dic"])
+    exige(x["pot"] and all(p["k"].endswith("る") for p in x["pot"]), "forma potencial que não termina em る: %r" % x)
+    POT17.append({"sec": x["sec"], "k": x["dic"]["k"], "r": x["dic"]["r"].split("/")[-1], "en": x["dic"]["en"], "pt": POT17_PT[x["dic"]["k"]][0], "pot": [{"k": p["k"], "r": p["r"]} for p in x["pot"]]})
+exige([p["sec"] for p in POT17].count("godan") == 12 and [p["sec"] for p in POT17].count("ichidan") == 6 and [p["sec"] for p in POT17].count("irreg") == 8, "seções da tabela do potencial")
+FR17_PT = {
+    "彼は野球ができる": "Ele sabe jogar beisebol.", "小雨なら運動会ができる": "Se for só uma garoa, a gincana ainda pode acontecer.", "この酒はなかなかいける": "Este saquê é muito bom.",
+    "ジョンさんはフランス語ができる。": "O John sabe francês.",
+    "自称アラブの大富豪がこのビルを買いたいと言ってきた": "Um homem que se diz magnata árabe veio dizer que quer comprar este prédio.",
+    "猫が外に出たがってうるさい": "A gata está fazendo barulho porque quer sair.",
+    "読みたいなら貸すよ": "Se você quiser ler, eu te empresto.", "彼は注目されたい": "Ele quer chamar a atenção dos outros.", "アイスが食べたい": "Quero tomar sorvete.",
+    "アイスを食べたい": "Quero tomar sorvete.", "死にたくない": "não querer morrer", "それを食べたかった。": "Eu queria comer aquilo.",
+    "彼女は帰りたい": "Ela quer ir para casa.", "彼女は帰ってほしい": "Quero que ela vá para casa.",
+    "正直者がばかを見ない世の中でありたい": "Quero que este seja um mundo em que os honestos não saiam perdendo.", "別表を参照されたい": "Consulte a tabela em anexo.",
+    "では、どうすればいいだろう。": "Então, o que devemos fazer?", "この会議に登録することに関して誰と会えばよろしいでしょうか": "Com quem devo falar para me inscrever nesta conferência?",
+    "その大学に入りたいのであれば、根気よく勉強しなければならない": "Se você quer entrar naquela universidade, vai ter de estudar com muita perseverança.",
+    "女性の一人暮らしはよほど用心しなければならない": "Uma mulher que mora sozinha precisa tomar muito cuidado.", "無用の穿鑿は慎まねばならぬ": "É preciso evitar a bisbilhotice desnecessária.",
+    "兄さんに見習って勉強しなければいけない": "Você tem de estudar muito, como o seu irmão.", "食事が偏らないようにしなければいけません": "Você precisa ter uma alimentação equilibrada.",
+    "もっと太らなければだめだ": "Ele precisa engordar.",
+    "私をあまりあてにしてはいけない": "Não conte muito comigo.", "戦争の記憶を風化させてはならない": "Não podemos deixar a memória da guerra se apagar.", "うそを言ってはだめだ": "Não se deve mentir."}
+_usadas17 = set()
+def _fr17(jp):
+    j = jp.replace("[", "").replace("]", ""); exige(j in FR17_PT, "frase sem tradução: " + j); _usadas17.add(j); return FR17_PT.get(j)
+POTEX17 = [dict(e, pt=_fr17(e["jp"])) for e in DV["potEx"]]
+def _wex(e): return {"jp": e["jp"].replace("[", "").replace("]", ""), "neg": re.findall(r"\[([^\]]*)\]", e["jp"]), "kana": e["kana"].replace("[", "").replace("]", ""), "en": e["en"], "lit": e.get("lit"), "pt": _fr17(e["jp"])}
+_dk = DV["wtDekiru"]["defs"][0]; exige(_dk["en"] == "to be able to do" and len(_dk["ex"]) == 1, "sentido de できる")
+DEKIRU17 = {"en": _dk["en"], "ex": [_wex(e) for e in _dk["ex"]]}
+TAI17 = []
+for t in DV["tai"]:
+    TAI17.append({"aux": t["aux"], "r": t["r"], "tipo": t["tipo"], "fn": t["fn"], "jp": t["ex"]["jp"], "ro": t["ex"]["ro"], "neg": t["ex"]["neg"], "en": t["en"], "pt": _fr17(t["ex"]["jp"])})
+exige([t["aux"] for t in TAI17] == ["たい", "たがる"] and TAI17[0]["tipo"] == "adjective-like", "linhas たい e たがる")
+exige(len(DV["taiDemo"]) == 13 and all(all(x.endswith("たい") for x in d["tai"]) for d in DV["taiDemo"]), "tabela ren'yōkei + -tai")
+TAISENT_PT = {0: ["querer (fazer)", "desiderative of verbs"], 1: ["desejo de quem fala (só com ある, である e formas respeitosas)", "Expressing a wish of the speaker"]}
+TAISENT17 = []
+for i, d in enumerate(DV["wtTai"]["defs"]):
+    exige(i in TAISENT_PT and TAISENT_PT[i][1] in d["en"], "sentido de たい: %d %s" % (i, d["en"]))
+    TAISENT17.append({"pt": TAISENT_PT[i][0], "en": d["en"], "ex": [_wex(e) for e in d["ex"]]})
+TAIUSO_PT = {"Outside of questions": "Fora das perguntas, o sufixo -たい é usado principalmente para falar das vontades de quem fala. Para descrever as vontades de outra pessoa, usa-se o sufixo -たがる.",
+    "Attaches to the": "Liga-se à forma contínua (ren'yōkei) do verbo. O resultado se conjuga como um adjetivo (形容詞), mas aceita partículas de substantivo como を, diferente dos adjetivos comuns.",
+    "Except for sense 2": "Fora do sentido 2, たい não quer dizer \"alguém quer que OUTRAS pessoas façam algo\". Nesse caso, usa-se em geral 欲しい. Compare:",
+    "Verb with": "O verbo com たい às vezes marca o objeto com が, além do marcador normal を."}
+TAIUSO17 = []
+for u in DV["wtTai"]["usos"]:
+    ch = [k for k in TAIUSO_PT if u["en"].startswith(k)]
+    if not ch: continue
+    TAIUSO17.append({"en": re.sub(r" Both particle uses.*", "", u["en"]), "pt": TAIUSO_PT[ch[0]], "ex": [_wex(e) for e in u["ex"]]})
+exige(len(TAIUSO17) == 4, "notas de uso de たい: %d" % len(TAIUSO17))
+_tg = [u for u in DV["wtTagaru"]["usos"] if u["en"].startswith("Outside of questions")]
+exige(len(_tg) == 1 and "exclusively" in _tg[0]["en"], "nota de uso de たがる")
+TAGARU17 = {"def": DV["wtTagaru"]["defs"][0]["en"], "uso": _tg[0]["en"], "usoPt": "Fora das perguntas, o sufixo -たい é usado exclusivamente para falar das vontades de quem fala. Para descrever as vontades de outra pessoa, usa-se o sufixo -たがる."}
+OBR17 = []
+for o in DV["obr"]:
+    exige(o["neg"] and re.search(r"(なければ|ねば|れば|えば)", o["neg"][0]), "negrito da obrigação: %r" % o)
+    OBR17.append({"jp": o["jp"], "ro": o["ro"], "neg": o["neg"][0], "en": o["en"], "lit": o["lit"], "apod": o["apod"], "pt": _fr17(o["jp"]),
+                  "tipo": "bom" if o["apod"][0]["r"] in ("ii/yoi", "yoroshii") else "obrig", "oeste": "ねば" in o["neg"][0]})
+exige(sum(o["tipo"] == "obrig" for o in OBR17) == 6, "linhas de obrigação")
+PROIB17 = []
+for o in DV["proib"]:
+    exige(re.search(r"[てで]は", o["neg"][0]) is not None, "proibição sem -te wa: %r" % o)
+    PROIB17.append({"jp": o["jp"], "ro": o["ro"], "neg": o["neg"][0], "en": o["en"], "pt": _fr17(o["jp"])})
+for k in FR17_PT: exige(k in _usadas17, "tradução sem frase na fonte: " + k)
+OBF_PT = {"Fully eastern": "só do leste", "Fully western": "só do oeste", "Eastern protasis + western apodosis": "condição do leste + conclusão do oeste", "Western protasis + eastern apodosis": "condição do oeste + conclusão do leste"}
+OBF17 = []
+for f in DV["obFormas"]:
+    k, v = f.split(": ", 1); exige(k in OBF_PT, "forma de obrigação sem nome: " + k); OBF17.append({"en": k, "pt": OBF_PT[k], "formas": v})
+DEVER = {"pot": POT17, "potEx": POTEX17, "dekiru": DEKIRU17, "tai": TAI17, "taiDemo": DV["taiDemo"], "taiSent": TAISENT17, "taiUso": TAIUSO17, "tagaru": TAGARU17,
+         "obr": OBR17, "obFormas": OBF17, "proib": PROIB17, "medida": {"pot": len(POT17), "tai": len(DV["taiDemo"]), "obr": len(OBR17), "proib": len(PROIB17)}}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1383,7 +1474,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

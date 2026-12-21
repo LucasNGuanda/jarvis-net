@@ -114,6 +114,16 @@
    "nome": "Wiktionary (en), verbetes ある e いる",
    "url": "https://en.wiktionary.org/wiki/",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wikipedia (en), Japanese potential form conjugation (mizenkei base)",
+   "url": "https://en.wikipedia.org/wiki/Japanese_potential_form_conjugation_(mizenkei_base)",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wiktionary (en), verbetes たい, たがる e できる",
+   "url": "https://en.wiktionary.org/wiki/",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2941,6 +2951,51 @@
    "en": "Punctual verbs: conjugate with -iru to indicate a repeated action, or a continuing state after some action.",
    "pagina": "Japanese grammar",
    "trecho": "Punctual verbs: conjugate with {{transliteration|ja|-iru}} to indicate a repeated action, or a continuing state after some action."
+  },
+  "pt_def": {
+   "en": "Potentiality (可能, kanō) describes the possibility for an action to happen, whether it involves an intentional acting agent or not:",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "Potentiality (可能, kanō) describes the possibility for an action to happen, whether it involves an intentional acting agent or not:"
+  },
+  "pt_ga": {
+   "en": "The patient of an action is customarily marked with the nominative particle ga (rather than the accusative o),",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "The patient of an action is customarily marked with the nominative particle ga (rather than the accusative o),"
+  },
+  "pt_ranuki": {
+   "en": "Such ambiguity can be resolved, at least colloquially, by a process dubbed ra‑nuki kotoba (ら抜き言葉, ra‑less word), thus distinguishing the short tabe(ra)reru → tabereru (食べ(ら)れる→食べれる, can eat) for the potential and the long taberareru (食べられる, be eaten) for the passive.",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "Such ambiguity can be resolved, at least colloquially, by a process dubbed ra‑nuki kotoba (ら抜き言葉, ra‑less word), thus distinguishing the short tabe(ra)reru → tabereru (食べ(ら)れる→食べれる, can eat) for the potential and the long taberareru (食べられる, be eaten) for the passive."
+  },
+  "pt_tokyo": {
+   "en": "This process was originally dialectal, but has been increasingly adopted by Tokyo speakers.",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "This process was originally dialectal, but has been increasingly adopted by Tokyo speakers."
+  },
+  "pt_koto": {
+   "en": "Apart from the dedicated potential verbs, the less ambiguous but more circumlocutory phrase koto ga dekiru (ことができる) can be used, as in iku koto ga dekiru (行くことができる, can go), yameru koto ga dekiru (止めることができる, can stop), etc. Depending on usage, a particle such as wa, mo or no can be used instead of ga.",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "Apart from the dedicated potential verbs, the less ambiguous but more circumlocutory phrase koto ga dekiru (ことができる) can be used, as in iku koto ga dekiru (行くことができる, can go), yameru koto ga dekiru (止めることができる, can stop), etc. Depending on usage, a particle such as wa, mo or no can be used instead of ga."
+  },
+  "pt_suru": {
+   "en": "Most contemporary ‑suru verbs do not really have underlying potential verbs and must use suru koto ga dekiru, which can be shortened to dekiru only for Group‑A verbs.",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "Most contemporary ‑suru verbs do not really have underlying potential verbs and must use suru koto ga dekiru, which can be shortened to dekiru only for Group‑A verbs."
+  },
+  "pt_ichi": {
+   "en": "A potential verb is an ichidan verb, and can be conjugated further mostly in the same way an ichidan verb can be, although it may resist the imperative due to semantic difficulty.",
+   "pagina": "Japanese potential form conjugation (mizenkei base)",
+   "trecho": "A potential verb is an ichidan verb, and can be conjugated further mostly in the same way an ichidan verb can be, although it may resist the imperative due to semantic difficulty."
+  },
+  "ob_def": {
+   "en": "The provisional can be followed by certain idiomatic apodoses that mean \"it is good\" or \"it's not good\" to express necessity or obligation (\"should,\" \"ought to,\" \"need,\" \"had better,\" \"have to,\" \"must\").",
+   "pagina": "Japanese conjugation",
+   "trecho": "The provisional can be followed by certain idiomatic apodoses that mean \"it is good\" or \"it's not good\" to express necessity or obligation (\"should,\" \"ought to,\" \"need,\" \"had better,\" \"have to,\" \"must\")."
+  },
+  "gf_wa": {
+   "en": "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause, with meanings overlapping with such constructions as imperfective + to, provisional ‑eba and conditional ‑tara(ba):",
+   "pagina": "Japanese conjugation (ren'yōkei base)",
+   "trecho": "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause, with meanings overlapping with such constructions as imperfective + to, provisional ‑eba and conditional ‑tara(ba):"
   }
  },
  "notas_brutas": {
@@ -32811,5 +32866,1143 @@
    }
   ],
   "honRodape": "The distinction between these three verbs is lost in some respectful forms."
+ },
+ "dever": {
+  "pot": [
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "結う",
+     "r": "yuu/yū",
+     "en": "fasten"
+    },
+    "pot": [
+     {
+      "k": "結える",
+      "r": "yueru",
+      "en": "can fasten / can be fastened / be fastenable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "言う",
+     "r": "yū",
+     "en": "say"
+    },
+    "pot": [
+     {
+      "k": "言える",
+      "r": "ieru",
+      "en": "can say / can be said / be sayable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "勝つ",
+     "r": "katsu",
+     "en": "win"
+    },
+    "pot": [
+     {
+      "k": "勝てる",
+      "r": "kateru",
+      "en": "can win"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "狩る",
+     "r": "karu",
+     "en": "hunt"
+    },
+    "pot": [
+     {
+      "k": "狩れる",
+      "r": "kareru",
+      "en": "can hunt / can be hunted / be huntable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "貸す",
+     "r": "kasu",
+     "en": "lend"
+    },
+    "pot": [
+     {
+      "k": "貸せる",
+      "r": "kaseru",
+      "en": "can lend / can be lended / be lendable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "愛す",
+     "r": "aisu",
+     "en": "love"
+    },
+    "pot": [
+     {
+      "k": "愛せる",
+      "r": "aiseru",
+      "en": "can love / can be loved / be lovable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "達す",
+     "r": "tassu",
+     "en": "reach"
+    },
+    "pot": [
+     {
+      "k": "達せる",
+      "r": "tasseru",
+      "en": "can reach / can be reached / be reachable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "書く",
+     "r": "kaku",
+     "en": "write"
+    },
+    "pot": [
+     {
+      "k": "書ける",
+      "r": "kakeru",
+      "en": "can write / can be written / be writable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "嗅ぐ",
+     "r": "kagu",
+     "en": "smell"
+    },
+    "pot": [
+     {
+      "k": "嗅げる",
+      "r": "kageru",
+      "en": "can smell / can be smelled / be smellable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "呼ぶ",
+     "r": "yobu",
+     "en": "call"
+    },
+    "pot": [
+     {
+      "k": "呼べる",
+      "r": "yoberu",
+      "en": "can call / can be called / be callable"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "読む",
+     "r": "yomu",
+     "en": "read"
+    },
+    "pot": [
+     {
+      "k": "読める",
+      "r": "yomeru",
+      "en": "can read / can be read / be readable/legible"
+     }
+    ]
+   },
+   {
+    "sec": "godan",
+    "dic": {
+     "k": "死ぬ",
+     "r": "shinu",
+     "en": "die"
+    },
+    "pot": [
+     {
+      "k": "死ねる",
+      "r": "shineru",
+      "en": "can die"
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "見る",
+     "r": "miru",
+     "en": "look"
+    },
+    "pot": [
+     {
+      "k": "見(ら)れる",
+      "r": "mi(ra)reru",
+      "en": "can look / can be seen / be seeable/viewable/watchable/visible"
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "達しる",
+     "r": "tasshiru",
+     "en": "reach"
+    },
+    "pot": [
+     {
+      "k": "達し(ら)れる",
+      "r": "tasshi(ra)reru",
+      "en": "can reach / can be reached / be reachable"
+     },
+     {
+      "k": "達せ(ら)れる",
+      "r": "tasse(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "察しる",
+     "r": "sasshiru",
+     "en": "guess"
+    },
+    "pot": [
+     {
+      "k": "察し(ら)れる",
+      "r": "sasshi(ra)reru",
+      "en": "can guess / can be guessed / be guessable"
+     },
+     {
+      "k": "察せ(ら)れる",
+      "r": "sasse(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "信じる",
+     "r": "shinjiru",
+     "en": "believe"
+    },
+    "pot": [
+     {
+      "k": "信じ(ら)れる",
+      "r": "shinji(ra)reru",
+      "en": "can believe / can be believed / be believable/trustable"
+     },
+     {
+      "k": "信ぜ(ら)れる",
+      "r": "shinze(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "進ぜる",
+     "r": "shinzeru",
+     "en": "give"
+    },
+    "pot": [
+     {
+      "k": "進ぜ(ら)れる",
+      "r": "shinze(ra)reru",
+      "en": "can give / can be given / be givable"
+     }
+    ]
+   },
+   {
+    "sec": "ichidan",
+    "dic": {
+     "k": "出る",
+     "r": "deru",
+     "en": "exit"
+    },
+    "pot": [
+     {
+      "k": "出(ら)れる",
+      "r": "de(ra)reru",
+      "en": "can exit"
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "する",
+     "r": "suru",
+     "en": "do"
+    },
+    "pot": [
+     {
+      "k": "出来る",
+      "r": "dekiru",
+      "en": "can do / can be done / be doable/feasible"
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "勉強する",
+     "r": "benkyō suru",
+     "en": "study"
+    },
+    "pot": [
+     {
+      "k": "勉強できる",
+      "r": "benkyō dekiru",
+      "en": "can study / can be studied / be studiable"
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "愛する",
+     "r": "aisuru",
+     "en": "love"
+    },
+    "pot": [
+     {
+      "k": "愛せる",
+      "r": "aiseru",
+      "en": "can love / can be loved / be lovable"
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "達する",
+     "r": "tassuru",
+     "en": "reach"
+    },
+    "pot": [
+     {
+      "k": "達せる",
+      "r": "tasseru",
+      "en": "can reach / can be reached / be reachable"
+     },
+     {
+      "k": "達せ(ら)れる",
+      "r": "tasse(ra)reru",
+      "en": "can reach / can be reached / be reachable"
+     },
+     {
+      "k": "達し(ら)れる",
+      "r": "tasshi(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "察する",
+     "r": "sassuru",
+     "en": "guess"
+    },
+    "pot": [
+     {
+      "k": "察せ(ら)れる",
+      "r": "sasse(ra)reru",
+      "en": "can guess / can be guessed / be guessable"
+     },
+     {
+      "k": "察し(ら)れる",
+      "r": "sasshi(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "信ずる",
+     "r": "shinzuru",
+     "en": "believe"
+    },
+    "pot": [
+     {
+      "k": "信ぜ(ら)れる",
+      "r": "shinze(ra)reru",
+      "en": "can believe / can be believed / be believable/trustable"
+     },
+     {
+      "k": "信じ(ら)れる",
+      "r": "shinji(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "進ずる",
+     "r": "shinzuru",
+     "en": "give"
+    },
+    "pot": [
+     {
+      "k": "進ぜ(ら)れる",
+      "r": "shinze(ra)reru",
+      "en": "can give / can be given / be givable"
+     },
+     {
+      "k": "進じ(ら)れる",
+      "r": "shinji(ra)reru",
+      "en": ""
+     }
+    ]
+   },
+   {
+    "sec": "irreg",
+    "dic": {
+     "k": "来る",
+     "r": "kuru",
+     "en": "come"
+    },
+    "pot": [
+     {
+      "k": "来(ら)れる",
+      "r": "ko(ra)reru",
+      "en": "can come"
+     }
+    ]
+   }
+  ],
+  "potEx": [
+   {
+    "jp": "彼は野球ができる",
+    "ro": "Kare wa yakyū ga dekiru",
+    "en": "Him? Baseball is possible, He can play baseball"
+   },
+   {
+    "jp": "小雨なら運動会ができる",
+    "ro": "Kosame nara undōkai ga dekiru",
+    "en": "Provided that it drizzles, the sports day is possible, The sports day can still happen if it only drizzles"
+   },
+   {
+    "jp": "この酒はなかなかいける",
+    "ro": "Kono sake wa nakanaka ikeru",
+    "en": "This liquor? It can go very much, This liquor is very good"
+   }
+  ],
+  "tai": [
+   {
+    "aux": "たい",
+    "r": "-tai",
+    "en": "A self-proclaimed Arab magnate has said he wants to buy this building.",
+    "ex": {
+     "jp": "自称アラブの大富豪がこのビルを買いたいと言ってきた",
+     "ro": "Jishō Arabu no daifugō ga kono biru o kaitai to itte kita",
+     "en": "",
+     "neg": [
+      "買いたい"
+     ]
+    },
+    "tipo": "adjective-like",
+    "fn": "wanting to do something"
+   },
+   {
+    "aux": "たがる",
+    "r": "-tagaru",
+    "en": "The cat's making lots of noise because she wants to get out.",
+    "ex": {
+     "jp": "猫が外に出たがってうるさい",
+     "ro": "Neko ga soto ni detagatte urusai",
+     "en": "",
+     "neg": [
+      "出たがっ"
+     ]
+    },
+    "tipo": "verb-like; godan",
+    "fn": "wanting to do something"
+   }
+  ],
+  "obr": [
+   {
+    "jp": "では、どうすればいいだろう。",
+    "ro": "De wa, dō sureba ii darō.",
+    "en": "What should we do then, I wonder.",
+    "neg": [
+     "すればいい"
+    ],
+    "apod": [
+     {
+      "k": "良い",
+      "r": "ii/yoi"
+     }
+    ],
+    "lit": "Then, I wonder what it is that if we do it, it will be good."
+   },
+   {
+    "jp": "この会議に登録することに関して誰と会えばよろしいでしょうか",
+    "ro": "Kono kaigi ni tōroku suru koto ni kanshite dare to aeba yoroshii deshō ka",
+    "en": "Who should I see about registering for this conference?",
+    "neg": [
+     "会えばよろしい"
+    ],
+    "apod": [
+     {
+      "k": "宜しい",
+      "r": "yoroshii"
+     }
+    ],
+    "lit": "Who is it that if I see them, it will be good, regarding the registration for this conference?"
+   },
+   {
+    "jp": "その大学に入りたいのであれば、根気よく勉強しなければならない",
+    "ro": "Sono daigaku ni hairitai no de areba, konki yoku benkyō shinakereba naranai",
+    "en": "If you want to get into that university you'll have to persevere at your studies.",
+    "neg": [
+     "勉強しなければならない"
+    ],
+    "apod": [
+     {
+      "k": "成らない",
+      "r": "naranai"
+     },
+     {
+      "k": "成らん",
+      "r": "naran"
+     },
+     {
+      "k": "成らぬ",
+      "r": "naranu"
+     },
+     {
+      "k": "成りません",
+      "r": "narimasen"
+     },
+     {
+      "k": "成りませぬ",
+      "r": "narimasenu"
+     }
+    ],
+    "lit": "If you want to get into that university, if you don't study hard with great perseverance, it's not good."
+   },
+   {
+    "jp": "女性の一人暮らしはよほど用心しなければならない",
+    "ro": "Josei no hitorigurashi wa yohodo yōjin shinakereba naranai",
+    "en": "A woman living alone must be take great care.",
+    "neg": [
+     "用心しなければならない"
+    ],
+    "apod": [
+     {
+      "k": "成らない",
+      "r": "naranai"
+     },
+     {
+      "k": "成らん",
+      "r": "naran"
+     },
+     {
+      "k": "成らぬ",
+      "r": "naranu"
+     },
+     {
+      "k": "成りません",
+      "r": "narimasen"
+     },
+     {
+      "k": "成りませぬ",
+      "r": "narimasenu"
+     }
+    ],
+    "lit": "Whenever a woman living alone doesn't take great care, it's not good."
+   },
+   {
+    "jp": "無用の穿鑿は慎まねばならぬ",
+    "ro": "Muyō no sensaku wa tsutsushimaneba naranu",
+    "en": "You must refrain from unnecessarily prying.",
+    "neg": [
+     "慎まねばならぬ"
+    ],
+    "apod": [
+     {
+      "k": "成らない",
+      "r": "naranai"
+     },
+     {
+      "k": "成らん",
+      "r": "naran"
+     },
+     {
+      "k": "成らぬ",
+      "r": "naranu"
+     },
+     {
+      "k": "成りません",
+      "r": "narimasen"
+     },
+     {
+      "k": "成りませぬ",
+      "r": "narimasenu"
+     }
+    ],
+    "lit": "If you don't refrain from unnecessarily prying, it's not good."
+   },
+   {
+    "jp": "兄さんに見習って勉強しなければいけない",
+    "ro": "Niisan ni minatte benkyō shinakereba ikenai",
+    "en": "You have to study hard like your brother.",
+    "neg": [
+     "勉強しなければいけない"
+    ],
+    "apod": [
+     {
+      "k": "行けない",
+      "r": "ikenai/yukenai"
+     },
+     {
+      "k": "行けん",
+      "r": "iken/yuken"
+     },
+     {
+      "k": "行けぬ",
+      "r": "ikenu/yukenu"
+     },
+     {
+      "k": "行けません",
+      "r": "ikemasen/yukemasen"
+     },
+     {
+      "k": "行けませぬ",
+      "r": "ikemasenu/yukemasenu"
+     },
+     {
+      "k": "行かれない",
+      "r": "ikarenai/yukarenai"
+     },
+     {
+      "k": "行かれん",
+      "r": "ikaren/yukaren"
+     },
+     {
+      "k": "行かれぬ",
+      "r": "ikarenu/yukarenu"
+     },
+     {
+      "k": "行かれません",
+      "r": "ikaremasen/yukaremasen"
+     },
+     {
+      "k": "行かれませぬ",
+      "r": "ikaremasenu/yukaremasenu"
+     }
+    ],
+    "lit": "If you don't study hard like your brother, it's not good."
+   },
+   {
+    "jp": "食事が偏らないようにしなければいけません",
+    "ro": "Shokuji ga katayoranai yō ni shinakereba ikemasen",
+    "en": "You must have a balanced diet.",
+    "neg": [
+     "しなければいけません"
+    ],
+    "apod": [
+     {
+      "k": "行けない",
+      "r": "ikenai/yukenai"
+     },
+     {
+      "k": "行けん",
+      "r": "iken/yuken"
+     },
+     {
+      "k": "行けぬ",
+      "r": "ikenu/yukenu"
+     },
+     {
+      "k": "行けません",
+      "r": "ikemasen/yukemasen"
+     },
+     {
+      "k": "行けませぬ",
+      "r": "ikemasenu/yukemasenu"
+     },
+     {
+      "k": "行かれない",
+      "r": "ikarenai/yukarenai"
+     },
+     {
+      "k": "行かれん",
+      "r": "ikaren/yukaren"
+     },
+     {
+      "k": "行かれぬ",
+      "r": "ikarenu/yukarenu"
+     },
+     {
+      "k": "行かれません",
+      "r": "ikaremasen/yukaremasen"
+     },
+     {
+      "k": "行かれませぬ",
+      "r": "ikaremasenu/yukaremasenu"
+     }
+    ],
+    "lit": "If you don't have a balanced diet, it's not good."
+   },
+   {
+    "jp": "もっと太らなければだめだ",
+    "ro": "Motto futoranakereba dame da",
+    "en": "He needs to gain some weight.",
+    "neg": [
+     "太らなければだめだ"
+    ],
+    "apod": [
+     {
+      "k": "駄目だ",
+      "r": "dame da"
+     },
+     {
+      "k": "駄目じゃ",
+      "r": "dame ja"
+     },
+     {
+      "k": "駄目や",
+      "r": "dame ya"
+     },
+     {
+      "k": "駄目です",
+      "r": "dame desu"
+     }
+    ],
+    "lit": "If he doesn't get fatter, it's bad."
+   }
+  ],
+  "obFormas": [
+   "Fully eastern: ‑nakereba/‑nakerya(a)/‑nakya(a) naranai/ikenai/yukenai/dame da",
+   "Fully western: ‑neba/‑nya(a) naran(u)/narimasen(u)/iken(u)/yuken(u)/ikemasen(u)/yukemasen(u)/dame ja/dame ya/dame desu",
+   "Eastern protasis + western apodosis: ‑nakereba/‑nakerya(a)/‑nakya(a) naran(u)/narimasen(u)/iken(u)/yuken(u)/ikemasen(u)/yukemasen(u)/dame ja/dame ya/dame desu",
+   "Western protasis + eastern apodosis: ‑neba/‑nya(a) naranai/ikenai/yukenai/dame da"
+  ],
+  "proib": [
+   {
+    "jp": "私をあまりあてにしてはいけない",
+    "ro": "Watashi o amari ate ni shite wa ikenai",
+    "en": "You must not expect too much of me",
+    "neg": [
+     "してはいけない"
+    ]
+   },
+   {
+    "jp": "戦争の記憶を風化させてはならない",
+    "ro": "Sensō no kioku o fūka sasete wa naranai",
+    "en": "We must not allow our memories of war to fade away",
+    "neg": [
+     "させてはならない"
+    ]
+   },
+   {
+    "jp": "うそを言ってはだめだ",
+    "ro": "Uso o itte wa dame da",
+    "en": "You mustn't tell a lie",
+    "neg": [
+     "言ってはだめだ"
+    ]
+   }
+  ],
+  "wtTai": {
+   "defs": [
+    {
+     "id": 0,
+     "nivel": 1,
+     "pai": null,
+     "en": "Used to form the desiderative of verbs: want (to do); hope (to do)",
+     "bruto": "{{n-g|Used to form the desiderative of verbs:}} [[want]] {{q|to do}}; [[hope]] {{q|to do}}",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "読み[たい]なら貸すよ",
+       "kana": "よみ[たい] なら かす よ",
+       "en": "If you want to read it, I can lend it to you.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[読む|読み]]'''たい'''[[なら]][[貸す]][[よ]]|よみ'''たい''' なら かす よ|If you '''want to''' read it, I can lend it to you.}}"
+      },
+      {
+       "jp": "彼は注目され[たい]",
+       "kana": "かれ は ちゅうもく され[たい]",
+       "en": "He wants to gain other people's attention.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[彼]][[は]][[注%目|注%目され]]'''たい'''|かれ は ちゅう%もく され'''たい'''|He '''wants to''' gain other people's attention.}}"
+      },
+      {
+       "jp": "アイスが食べ[たい]",
+       "kana": "アイス が たべ[たい]",
+       "en": "I want to eat ice cream.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[アイス]][[が]][[食べる|食べ]]'''たい'''|アイス が たべ'''たい'''|I '''want to''' eat ice cream.}}"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "nivel": 1,
+     "pai": null,
+     "en": "(only with verb ある, である and honorifics) Expressing a wish of the speaker: I hope that; I wish that",
+     "bruto": "{{q|only with verb {{ja-l|ある}}, {{ja-l|である}} and honorifics}} {{n-g|Expressing a wish of the speaker:}} I hope that; I wish that",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "正直者がばかを見ない世の中であり[たい]",
+       "kana": "しょうじきもの が ばか を みない よ の なか で あり[たい]",
+       "en": "I wish in this world the honest people would not suffer losses.",
+       "lit": null,
+       "bruto": "{{ja-x|[[正%直%者]]が[[ばか]][[を]][[見る|見ない]][[世の中]]であり'''たい'''|しょう%じき%もの が ばか を みない よ の なか で あり'''たい'''|'''I wish''' in this world the honest people would not suffer losses.}}"
+      },
+      {
+       "jp": "別表を参照され[たい]",
+       "kana": "べっぴょう を さんしょう され[たい]",
+       "en": "Please see the appendix table.",
+       "lit": null,
+       "bruto": "{{ja-x|[[別%表]]を[[参%照|参%照され]]'''たい'''|べっ%ぴょう を さん%しょう され'''たい'''|'''Please''' see the appendix table.}}"
+      }
+     ]
+    }
+   ],
+   "usos": [
+    {
+     "nivel": 1,
+     "en": "Outside of questions, the suffix -たい is used mainly to talk about the speaker's own wants. When describing the wants of someone else, the suffix -たがる is used instead.",
+     "bruto": "Outside of questions, the suffix {{ja-r|-たい}} is used mainly to talk about the speaker's own wants.  When describing the wants of someone else, the suffix {{ja-r|-たがる}} is used instead.",
+     "ex": []
+    },
+    {
+     "nivel": 1,
+     "en": "Attaches to the 連用形 of verbs. The result is conjugated like an adjective (形容詞) but allows for the combination with nominal particles such as を, unlike regular adjectives. Both particle uses have been widespread since the Muromachi period.",
+     "bruto": "Attaches to the {{m|ja|連用形|tr=ren'yōkei|t=continuative or stem form}} of verbs. The result is conjugated like an adjective ({{m|ja|形容詞}}) but allows for the combination with nominal particles such as を, unlike regular adjectives. Both particle uses have been widespread since the {{w|Muromachi period}}.<ref name=\"Daijisen\">{{R:Daijisen}}</ref>",
+     "ex": [
+      {
+       "jp": "死に[たく]ない",
+       "kana": "しに[たく]ない",
+       "en": "do not want to die",
+       "lit": null,
+       "bruto": "{{ja-usex-inline|[[死]][[に]]'''たく'''[[ない]]|しに'''たく'''ない|do not '''want to''' die}}"
+      },
+      {
+       "jp": "それを食べ[たかった]。",
+       "kana": "それ を たべ[たかった]。",
+       "en": "I wanted to eat that.",
+       "lit": null,
+       "bruto": "{{ja-usex-inline|[[それ]]を食べ'''たかった'''。|それ を たべ'''たかった'''。|I '''wanted to''' eat that.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 1,
+     "en": "Except for sense 2 (see above), たい does not express the meaning \"someone wants other people to do something\". In that case, 欲しい is usually used instead. Compare:",
+     "bruto": "Except for sense 2 (see above), {{lang|ja|たい}} does not express the meaning \"someone wants '''other people''' to do something\". In that case, {{ja-l|欲しい}} is usually used instead. Compare:",
+     "ex": [
+      {
+       "jp": "彼女は帰り[たい]",
+       "kana": "かのじょ は かえり[たい]",
+       "en": "She wants to go home.",
+       "lit": null,
+       "bruto": "{{ja-x|[[彼%女]]は[[帰る|帰り]]'''たい'''|かの%じょ は かえり'''たい'''|'''She wants''' to go home.}}"
+      },
+      {
+       "jp": "彼女は帰って[ほしい]",
+       "kana": "かのじょ は かえって [ほしい]",
+       "en": "I want that she goes home. → I want her to go home.",
+       "lit": null,
+       "bruto": "{{ja-x|彼%女は帰って'''ほしい'''|かの%じょ は かえって '''ほし.い'''|'''I want''' that she goes home. → '''I want''' her to go home.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 1,
+     "en": "Verb with たい can sometimes mark the grammatical object with が, besides the normal object marker を.",
+     "bruto": "Verb with {{lang|ja|たい}} can sometimes mark the grammatical object with {{lang|ja|が}}, besides the normal object marker {{lang|ja|を}}.",
+     "ex": [
+      {
+       "jp": "アイス[が]食べたい",
+       "kana": "アイス [が] たべたい",
+       "en": "I want to eat ice cream.",
+       "lit": null,
+       "bruto": "{{ja-x|アイス'''が'''食べたい|アイス '''が''' たべたい|I want to eat ice cream.}}"
+      },
+      {
+       "jp": "アイス[を]食べたい",
+       "kana": "アイス [を] たべたい",
+       "en": "I want to eat ice cream.",
+       "lit": null,
+       "bruto": "{{ja-x|アイス'''を'''食べたい|アイス '''を''' たべたい|I want to eat ice cream.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 1,
+     "en": "This word is morphologically an inflectional suffix. It is classified as 助動詞 in traditional Japanese grammar.",
+     "bruto": "This word is morphologically an [[inflectional]] [[suffix]]. It is classified as {{m|ja|助動詞|tr=jodōshi||auxiliary verb}} in traditional Japanese grammar.",
+     "ex": []
+    }
+   ],
+   "conj": null,
+   "ichi": null,
+   "tipo": null,
+   "tr": null,
+   "veja": []
+  },
+  "wtTagaru": {
+   "defs": [
+    {
+     "id": 0,
+     "nivel": 1,
+     "pai": null,
+     "en": "seem to want to",
+     "bruto": "[[seem]] to [[want]] to",
+     "rot": [],
+     "kanji": [],
+     "ex": []
+    }
+   ],
+   "usos": [
+    {
+     "nivel": 0,
+     "en": "Attaches to the 連用形 of verbs. See たい and がる.",
+     "bruto": "Attaches to the {{m|ja|連用形|tr=ren'yōkei|t=continuative or stem form}} of verbs. See {{m|ja|たい|tr=-tai}} and {{m|ja|がる|tr=-garu}}.",
+     "ex": []
+    },
+    {
+     "nivel": 0,
+     "en": "Outside of questions, the suffix -たい is used exclusively to talk about the speaker's own wants. When describing the wants of someone else, the suffix -たがる is used instead.",
+     "bruto": "Outside of questions, the suffix {{ja-r|-たい}} is used exclusively to talk about the speaker's own wants.  When describing the wants of someone else, the suffix {{ja-r|-たがる}} is used instead.",
+     "ex": []
+    },
+    {
+     "nivel": 0,
+     "en": "This word is morphologically an inflectional suffix. It is classified as 助動詞 in traditional Japanese grammar.",
+     "bruto": "This word is morphologically an [[inflectional]] [[suffix]]. It is classified as {{m|ja|助動詞|tr=jodōshi||auxiliary verb}} in traditional Japanese grammar.",
+     "ex": []
+    }
+   ],
+   "conj": null,
+   "ichi": null,
+   "tipo": null,
+   "tr": null,
+   "veja": []
+  },
+  "wtDekiru": {
+   "defs": [
+    {
+     "id": 0,
+     "nivel": 1,
+     "pai": null,
+     "en": "to be able to do",
+     "bruto": "to [[be able to]] do",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "ジョンさんはフランス語が[できる]。",
+       "kana": "ジョンさん は フランスご が [できる]。",
+       "en": "John knows French.",
+       "lit": "John can do French.",
+       "bruto": "{{ja-usex|ジョンさんは[[フランス語]]が'''できる'''。|^ジョン-さん は ^フランスご が '''できる'''。|John '''knows''' French.|lit=John '''can do''' French.}}"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "nivel": 1,
+     "pai": null,
+     "en": "to be finished, to be ready",
+     "bruto": "to be [[finish]]ed, to be [[ready]]",
+     "rot": [],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 2,
+     "nivel": 1,
+     "pai": null,
+     "en": "be made",
+     "bruto": "be [[made]]",
+     "rot": [],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 3,
+     "nivel": 1,
+     "pai": null,
+     "en": "(slang) to have sex, to do it, to get some, to get it on",
+     "bruto": "{{lb|ja|sort=てきる'|slang}} to [[have sex]], to [[do it]], to [[get some]], to [[get it on]]",
+     "rot": [
+      "sort=てきる', slang"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "彼女と[出来た]ことは一度もない。",
+       "kana": "かのじょ と [できた] こと は いちど も ない。",
+       "en": "I haven't done it with my girlfriend even once.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[彼%女]]と'''出%来た'''[[こと]]は[[一%度]]もない。|かの%じょ と '''で%きた''' こと は いち%ど も ない。|I haven't '''done it''' with my girlfriend even once.}}"
+      }
+     ]
+    }
+   ],
+   "usos": [],
+   "conj": null,
+   "ichi": "でき",
+   "tipo": "2",
+   "tr": "intrans",
+   "veja": []
+  },
+  "taiDemo": [
+   {
+    "grupo": "godan",
+    "k": "書く",
+    "kana": "かく",
+    "tai": [
+     "かきたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "泳ぐ",
+    "kana": "およぐ",
+    "tai": [
+     "およぎたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "話す",
+    "kana": "はなす",
+    "tai": [
+     "はなしたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "待つ",
+    "kana": "まつ",
+    "tai": [
+     "まちたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "死ぬ",
+    "kana": "しぬ",
+    "tai": [
+     "しにたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "呼ぶ",
+    "kana": "よぶ",
+    "tai": [
+     "よびたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "読む",
+    "kana": "よむ",
+    "tai": [
+     "よみたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "作る",
+    "kana": "つくる",
+    "tai": [
+     "つくりたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "godan",
+    "k": "買う",
+    "kana": "かう",
+    "tai": [
+     "かいたい"
+    ],
+    "hist": "かひたい"
+   },
+   {
+    "grupo": "ichidan",
+    "k": "見る",
+    "kana": "みる",
+    "tai": [
+     "みたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "ichidan",
+    "k": "開ける",
+    "kana": "あける",
+    "tai": [
+     "あけたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "irregular",
+    "k": "来る",
+    "kana": "くる",
+    "tai": [
+     "きたい"
+    ],
+    "hist": null
+   },
+   {
+    "grupo": "irregular",
+    "k": "する",
+    "kana": "する",
+    "tai": [
+     "したい"
+    ],
+    "hist": null
+   }
+  ]
  }
 }

@@ -1294,7 +1294,9 @@ def _inner(s):
         if not m: break
         a = _args2(m.group(1)); nome = a[0].strip(); pos = [x for x in a[1:] if not re.match(r"^\s*\w+=", x)]
         nom = dict(x.split("=", 1) for x in a[1:] if re.match(r"^\s*\w+=", x))
-        if nome in ("ll", "l", "m", "ja-r", "ja-lg"): t = (nom.get("pos") or (pos[1] if len(pos) > 1 and nome in ("ll", "l", "m") else pos[0] if pos else "")) if nome == "m" else (pos[1] if nome in ("ll", "l") and len(pos) > 1 else pos[0] if pos else "")
+        if nome in ("ja-l", "w"): t = pos[0] if pos else ""
+        elif nome == "lang": t = pos[1] if len(pos) > 1 else ""
+        elif nome in ("ll", "l", "m", "ja-r", "ja-lg"): t = (nom.get("pos") or (pos[1] if len(pos) > 1 and nome in ("ll", "l", "m") else pos[0] if pos else "")) if nome == "m" else (pos[1] if nome in ("ll", "l") and len(pos) > 1 else pos[0] if pos else "")
         elif nome in ("n-g", "ng", "m-g", "gloss"): t = pos[0] if pos else ""
         elif nome == "q": t = "(" + (pos[0] if pos else "") + ")"
         elif nome == "lb": t = "(" + ", ".join(pos[1:]) + ")"
@@ -1319,7 +1321,7 @@ def _exemplos(linha):
         if len(pos) < 3: out.append({"sem_kana": True, "bruto": linha[m.start():f]}); continue
         out.append({"jp": _jp(pos[0]), "kana": _kana(pos[1]), "en": _txt(pos[2]), "lit": _txt(nom["lit"]) if "lit" in nom else None, "bruto": linha[m.start():f]})
     return out
-def _verbete(nome):
+def _verbete(nome, cab="====Verb===="):
     if not WT: erros.append("sem a pasta dos verbetes (segundo argumento)"); return None
     cam = os.path.join(WT, nome + ".txt")
     if not os.path.exists(cam): erros.append("verbete %s não baixado" % nome); return None
@@ -1327,14 +1329,19 @@ def _verbete(nome):
     if not t: erros.append("verbete %s sem seção Japanese" % nome); return None
     i = t.find("===Etymology 1==="); j = t.find("===Etymology 2===")
     e1 = t[i:j] if i >= 0 and j > i else t
-    vb = e1[e1.find("====Verb===="):]
-    defs = []; pilha = {}; usos = []; em_uso = False
+    vb = e1[e1.find(cab):]
+    defs = []; pilha = {}; usos = []; em_uso = False; tpl = False
     for ln in vb.split("\n"):
-        if ln.startswith("=====Usage notes"): em_uso = True; continue
-        if ln.startswith("====") or ln.startswith("=====") and not ln.startswith("=====Usage"): em_uso = em_uso and not ln.startswith("=====Conj") and not ln.startswith("====")
+        if tpl: tpl = ln.strip() != "}}"; continue
+        if em_uso and ln.startswith("{{") and "}}" not in ln: tpl = True; continue
+        if re.match(r"^=+Usage notes=+", ln): em_uso = True; continue
+        if ln.startswith("==="): em_uso = False
         if em_uso:
+            if ln.startswith(":") and usos: usos[-1]["ex"] += _exemplos(ln); continue
             m = re.match(r"^(\*+)(:?)\s*(.*)$", ln)
-            if not m: continue
+            if not m:
+                if ln.strip() and not ln.startswith(("{", "|", "}", "<")): usos.append({"nivel": 0, "en": _txt(ln), "bruto": ln, "ex": []})
+                continue
             if m.group(2): 
                 if usos:
                     usos[-1]["ex"] += _exemplos(ln)
@@ -1406,6 +1413,104 @@ for cab in ("| be ''(inanimate)''<sup>1</sup>", "| be ''(animate)''<sup>1</sup>"
     hon16.append({"en": limpa(cab.strip("| ").replace("<sup>1</sup>", "")).replace("''", ""), "dic": _hk(cel[0]), "pol": _hk(cel[1]), "resp": _hk(cel[2]), "hum": _hk(cel[3])})
 i_ = hon_.find(":<sup>1</sup> The distinction"); hon_rod = limpa(hon_[i_:hon_.find("\n", i_)].replace(":<sup>1</sup>", "")).strip()
 sai["existir"] = {"aru": ex_aru, "iru": ex_iru, "aux": aux16, "classes": cls16, "hon": hon16, "honRodape": hon_rod}
+
+# ---------------------------------------------------------------- 20. querer, poder e dever (JG17)
+# Fontes: "Japanese potential form conjugation (mizenkei base)" (tabela de conjugação do potencial, exemplos do começo, frases de
+# regra), "Japanese conjugation (ren'yōkei base)" (linhas たい e たがる da tabela de compatibilidade do infinitivo; frases de
+# -te wa + ikenai/naranai/dame do "Gerund focus") e "Japanese conjugation" (tabela "Idiomatic provisional apodoses": só as linhas
+# em que a frase japonesa não é citação de livro, isto é, sem <ref> dentro do modelo).
+def _c20(s):
+    s = re.sub(r"\{\{#invoke:[Nn]ihongo\|nihongo(_krt)?\|", lambda m: "{{nihongo krt|" if m.group(1) else "{{nihongo|", s)
+    s = re.sub(r"<s>(.*?)</s>", r"(\1)", s); s = re.sub(r"</?u>", "", s)
+    s = re.sub(r"\{\{(?:xlat|gloss|lit)\|([^{}]*)\}\}", r"\1", s)
+    return _c17(pre9(s))
+def _ex20(bl):
+    """frases {{#invoke:Nihongo|nihongo||japonês|leitura|tradução}} de um bloco; devolve [{jp, ro, en, neg}]"""
+    out = []
+    for m in re.finditer(r"\{\{#invoke:[Nn]ihongo\|nihongo\|\|", bl):
+        f = _tpl(bl, m.start()); a = _args2(bl[m.start() + 2:f - 2])
+        if len(a) < 5: continue
+        jp_, ro_ = a[3], a[4]
+        if "<ref" in jp_: out.append({"ref": True}); continue
+        en_ = _c20(a[5]) if len(a) > 5 else ""
+        neg = re.findall(r"'''(.*?)'''", jp_)
+        out.append({"jp": re.sub(r"'''", "", re.sub(r"<br\s*/?>", " ", jp_)).strip(), "ro": re.sub(r"'''|''", "", ro_).strip(), "en": en_.strip(), "neg": neg})
+    return out
+pp = le("Japanese_potential_form_conjugation_(mizenkei_base)")
+sai["fontes"].append({"nome": "Wikipedia (en), Japanese potential form conjugation (mizenkei base)", "url": URL + "Japanese_potential_form_conjugation_(mizenkei_base)", "lic": LIC})
+a_ = pp.find("! Dictionary form"); b_ = pp.find("\n|}", a_); pot20 = []; sec = None
+def _rb(s): return re.sub(r"\{\{ruby-ja\|([^|]*)\|[^}]*\}\}", r"\1", s)
+for bl in pp[a_:b_].split("\n|-")[1:]:
+    m = re.search(r"colspan=5 style=text-align:left \| (.*)", bl)
+    if m: sec = {"''Godan'' and pseudo‑''yodan'' verbs": "godan", "''Ichidan'' verbs": "ichidan", "Irregular verbs": "irreg"}.get(m.group(1).strip()); continue
+    d = [(x[0], _rb(x[1]), x[2]) for x in re.findall(r"nihongo_krt\|([^|{}]*)\|((?:[^|{}]|\{\{ruby-ja\|[^{}]*\}\})*)\|([^|{}]*)\}\}", bl)]
+    if not d: continue
+    if d[0][0].startswith("can ") and pot20:   # linha que continua a de cima (rowspan)
+        pot20[-1]["pot"] += [{"k": x[1], "r": x[2], "en": x[0]} for x in d]; continue
+    pot20.append({"sec": sec, "dic": {"k": d[0][1], "r": d[0][2], "en": d[0][0]}, "pot": [{"k": x[1], "r": x[2], "en": x[0]} for x in d[1:]]})
+if not pot20 or any(x["sec"] is None for x in pot20) or len(pot20) != 26: erros.append("tabela do potencial: %d linhas" % len(pot20))
+i_ = pp.find("describes the possibility for an action to happen"); b_ = pp.find("== Potential ==", i_)
+pot_ex = [{"jp": m.group(1), "ro": m.group(2), "en": _c20(m.group(3))} for m in re.finditer(r"\{\{#invoke:nihongo\|nihongo\|\|([^|{}]*)\|([^|{}]*)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}", pp[i_:b_])]
+if len(pot_ex) != 3: erros.append("exemplos do começo do potencial: %d" % len(pot_ex))
+cp = _c20(pp)
+for c, a, b in [
+    ("pt_def", "Potentiality (可能, kanō) describes the possibility", "or not:"),
+    ("pt_ga", "The patient of an action is customarily marked with the nominative particle", "(rather than the accusative o),"),
+    ("pt_ranuki", "Such ambiguity can be resolved, at least colloquially, by a process dubbed", "for the passive."),
+    ("pt_tokyo", "This process was originally dialectal", "adopted by Tokyo speakers."),
+    ("pt_koto", "Apart from the dedicated potential verbs, the less ambiguous", "can be used instead of ga."),
+    ("pt_suru", "Most contemporary \u2011suru verbs do not really have underlying potential verbs", "\u2011A verbs."),
+    ("pt_ichi", "A potential verb is an ichidan verb", "due to semantic difficulty.")]:
+    nota10(c, re.sub(r"''+", "", cp), "Japanese potential form conjugation (mizenkei base)", a, b)
+# -tai e -tagaru (tabela de compatibilidade do infinitivo)
+ry = le("Japanese_conjugation_(ren'yōkei_base)"); tai20 = []
+for aux, r in (("たい", "‑tai"), ("たがる", "‑tagaru")):
+    i_ = ry.find("! {{#invoke:nihongo|nihongo||%s|%s}}" % (aux, r))
+    if i_ < 0: erros.append("linha %s da tabela do infinitivo" % aux); continue
+    bl = ry[i_:ry.find("\n|-", i_)]
+    cel = [c.strip() for c in bl.split("\n|")[1:]]
+    exs = _ex20(cel[1]) if len(cel) > 1 else []
+    tai20.append({"aux": aux, "r": r.replace("‑", "-"), "en": cel[0], "ex": exs[0] if exs else None, "tipo": re.sub(r"''", "", cel[2]).strip(),
+                  "fn": re.sub(r"^rowspan=2 \| ", "", cel[3]).strip() if len(cel) > 3 else None})
+if len(tai20) == 2 and tai20[1]["fn"] is None: tai20[1]["fn"] = tai20[0]["fn"]   # rowspan=2: a função vale para as duas linhas
+if [t["fn"] for t in tai20] != ["wanting to do something"] * 2: erros.append("função de たい: %r" % [t["fn"] for t in tai20])
+# obrigação: tabela "Idiomatic provisional apodoses"
+cj = le("Japanese_conjugation")
+a_ = cj.find("|+ style=text-align:left | Idiomatic provisional apodoses"); b_ = cj.find("\n|}", a_); obr20 = []; apod = None
+for bl in cj[a_:b_].split("\n|-")[1:]:
+    h = re.match(r"\s*!\s*(?:rowspan=\d+ \| )?(.*)", bl.strip().split("\n")[0])
+    lns20 = bl.strip().split("\n")
+    if lns20[0].lstrip().startswith("!"):
+        apod = [{"k": m.group(1), "r": m.group(2)} for m in re.finditer(r"\{\{#invoke:Nihongo\|nihongo\|\|([^|{}]*)\|([^|{}]*)(?:\|[^{}]*(?:\{\{[^{}]*\}\})?)?\}\}", lns20[0])]
+        lns20 = lns20[1:]
+    en_ = re.sub(r"\{\{efn\|.*", "", lns20[0].lstrip("| ")).strip() if lns20 else ""
+    efn = re.search(r"\{\{efn\|([^{}]*)\}\}", lns20[0]) if lns20 else None
+    exs = _ex20("\n".join(lns20[1:]))
+    if exs and not exs[0].get("ref"): obr20.append({**exs[0], "apod": apod, "en": limpa(_c20(en_)), "lit": efn.group(1) if efn else None})
+if len(obr20) < 5: erros.append("linhas da obrigação sem citação de livro: %d" % len(obr20))
+i_ = cj.find("The provisional can be followed by certain idiomatic apodoses"); ob_formas = [limpa(x) for x in re.findall(r"^\* (.*)$", cj[i_:cj.find("{|", i_)], re.M)]
+if len(ob_formas) != 4: erros.append("formas da obrigação: %d" % len(ob_formas))
+nota10("ob_def", re.sub(r"''+", "", _c20(cj)), "Japanese conjugation", "The provisional can be followed by certain idiomatic apodoses", "must\").")
+# proibição: -te wa + ikenai / naranai / dame ("Gerund focus")
+i_ = ry.find("====Gerund focus===="); b_ = ry.find("With ''mo''", i_)
+proib20 = [x for x in _ex20(ry[i_:b_]) if not x.get("ref") and re.search(r"(いけない|ならない|だめだ)$", x["jp"])]
+if len(proib20) != 3: erros.append("frases de proibição: %d" % len(proib20))
+nota10("gf_wa", re.sub(r"''+", "", _c20(ry)), "Japanese conjugation (ren'yōkei base)", "With wa (\"as for\", \"speaking of\"), the gerund can form a type of conditional clause", "(ba):")
+sai["dever"] = {"pot": pot20, "potEx": pot_ex, "tai": tai20, "obr": obr20, "obFormas": ob_formas, "proib": proib20}
+
+# verbetes do Wiktionary: たい (sentidos, notas de uso, tabela "ren'yōkei + -tai"), たがる (nota de uso), できる (sentido "be able to do")
+wt_tai = _verbete("たい", "====Suffix===="); wt_tagaru = _verbete("たがる", "===Suffix==="); wt_dekiru = _verbete("できる")
+demo20 = []
+if WT and os.path.exists(os.path.join(WT, "たい.txt")):
+    _bt = sec_ja(open(os.path.join(WT, "たい.txt"), encoding="utf-8").read()); _i = _bt.find("{{ja-infl-demo"); _g = None
+    for ln in _bt[_i:_bt.find("}}", _i)].split("\\n")[1:] if False else _bt[_i:_bt.find("\n}}", _i)].split("\n")[1:]:
+        ln = ln.strip()
+        if ln in ("godan", "ichidan", "irregular"): _g = ln; continue
+        c = ln.split(";")
+        if len(c) >= 3 and _g: demo20.append({"grupo": _g, "k": c[0], "kana": re.sub(r"\d", "", c[1]), "tai": sorted(set(re.sub(r"\d", "", x) for x in c[2].split("/"))), "hist": c[3] if len(c) > 3 else None})
+if len(demo20) != 13: erros.append("tabela ren'yōkei + -tai: %d linhas" % len(demo20))
+sai["dever"].update({"wtTai": wt_tai, "wtTagaru": wt_tagaru, "wtDekiru": wt_dekiru, "taiDemo": demo20})
+if WT: sai["fontes"].append({"nome": "Wiktionary (en), verbetes たい, たがる e できる", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
 
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
