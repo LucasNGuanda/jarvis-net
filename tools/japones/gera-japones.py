@@ -1776,7 +1776,9 @@ VM_PT = [
     ["方程式", "equation", "equação", "álgebra e funções"], ["関数", "(mathematics) function", "função", "álgebra e funções"],
     ["三角形", "triangle", "triângulo", "geometria"], ["四角形", "quadrilateral", "quadrilátero", "geometria"], ["直線", "straight line", "reta", "geometria"], ["面積", "area", "área", "geometria"], ["体積", "volume", "volume", "geometria"],
     ["平方根", "square root", "raiz quadrada", "números"], ["分数", "fraction", "fração", "números"], ["小数", "decimal", "número decimal", "números"], ["整数", "integer", "número inteiro", "números"], ["偶数", "even number", "número par", "números"], ["奇数", "odd number", "número ímpar", "números"], ["素数", "prime number", "número primo", "números"],
-    ["確率", "probability", "probabilidade", "contas"], ["平均", "average", "média", "contas"],
+    ["確率", "probability", "probabilidade", "contas"], ["平均", "average", "média", "contas"], ["計算", "calculation", "cálculo, conta", "contas"],
+    ["図形", "(geometry, math) figure", "figura (geométrica)", "geometria"], ["半径", "radius", "raio", "geometria"], ["直径", "(geometry) diameter", "diâmetro", "geometria"], ["角度", "angle measure", "medida do ângulo", "geometria"],
+    ["微分", "differentiation", "derivação (cálculo da derivada)", "álgebra e funções"], ["積分", "integration", "integração (cálculo da integral)", "álgebra e funções"],
 ]
 VF_PT = []
 LX_PT = []

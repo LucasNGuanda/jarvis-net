@@ -10985,6 +10985,15 @@
    "classe": "noun",
    "trecho": "{{bor+|ja|en|ice cream … # ice cream"
   },
+  "エネルギー": {
+   "defs": [
+    "energy"
+   ],
+   "lingua": "de",
+   "origem": "Energie",
+   "classe": "noun",
+   "trecho": "{{bor+|ja|de|Energie … # energy"
+  },
   "カメラ": {
    "defs": [
     "camera",
@@ -101021,6 +101030,28 @@
     }
    ]
   },
+  "エネルギー": {
+   "kanjitab": [],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "エネルギー"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "energy",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "カメラ": {
    "kanjitab": [],
    "etim": null,
@@ -103139,6 +103170,58 @@
     }
    ]
   },
+  "仕事": {
+   "kanjitab": [
+    [
+     "し",
+     "こと"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "しごと"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "a job; an occupation; work",
+       "rot": []
+      },
+      {
+       "en": "job, work task",
+       "rot": []
+      },
+      {
+       "en": "(physics) work, change of energy",
+       "rot": [
+        "physics"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "しごと"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "to work",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "休": {
    "kanjitab": [],
    "etim": null,
@@ -103501,6 +103584,75 @@
      "defs": [
       {
        "en": "before, previous",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "光": {
+   "kanjitab": [
+    [
+     "ひかり"
+    ],
+    [
+     "ひか"
+    ],
+    [
+     "こう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ひかり"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "a physically perceived light:",
+       "rot": []
+      },
+      {
+       "en": "a metaphorical light:",
+       "rot": []
+      },
+      {
+       "en": "(optics) relating to light or vision: optical, photo-",
+       "rot": [
+        ", optics"
+       ]
+      },
+      {
+       "en": "(colloquial) : sashimi with some of the silver-colored skin left",
+       "rot": [
+        ", colloquial"
+       ]
+      },
+      {
+       "en": "(hanafuda) any of the five highest ranked playing cards in a hanafuda deck",
+       "rot": [
+        ", hanafuda"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Proper noun",
+     "cl": "nome próprio",
+     "kana": [
+      "ひかり"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "one of the bullet train services running on the 東海道 or 山陽 shinkansen",
        "rot": []
       }
      ]
@@ -104001,6 +104153,79 @@
     }
    ]
   },
+  "力学": {
+   "kanjitab": [
+    [
+     "りき",
+     "がく"
+    ]
+   ],
+   "etim": {
+    "partes": [
+     [
+      "力",
+      "りき"
+     ],
+     [
+      "学",
+      "がく"
+     ]
+    ],
+    "bruto": "{{ja-com|力|りき|t1=[[force]]|学|-がく|t2=[[-ics]]; [[-graphy]]; [[-logy]]}}"
+   },
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "りきがく"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "mechanics",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "加速度": {
+   "kanjitab": [
+    [
+     "か",
+     "そく",
+     "ど"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "かそくど"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "acceleration amount",
+       "rot": []
+      },
+      {
+       "en": "(physics) acceleration",
+       "rot": [
+        "physics"
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "十": {
    "kanjitab": [
     [
@@ -104184,6 +104409,35 @@
        "en": "(geometry) radius",
        "rot": [
         "geometry"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "原子": {
+   "kanjitab": [
+    [
+     "げん",
+     "し"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "げんし"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(physics, chemistry) atom",
+       "rot": [
+        "physics, chemistry"
        ]
       }
      ]
@@ -104740,6 +104994,49 @@
       },
       {
        "en": "Saturday",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "圧力": {
+   "kanjitab": [
+    [
+     "あつ",
+     "りょく"
+    ]
+   ],
+   "etim": {
+    "partes": [
+     [
+      "圧",
+      "あつ"
+     ],
+     [
+      "力",
+      "りょく"
+     ]
+    ],
+    "bruto": "{{ja-com|圧|あつ|力|-りょく|t1=[[pressure]]|t2=[[power]]}}"
+   },
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "あつりょく"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "pressure (a force applied to a surface)",
+       "rot": []
+      },
+      {
+       "en": "pressure, coercion",
        "rot": []
       }
      ]
@@ -105516,6 +105813,48 @@
        "rot": [
         "sciences"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "実験": {
+   "kanjitab": [
+    [
+     "じつ",
+     "けん"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "じっけん"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "experiment",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "じっけん"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "to do an experiment",
+       "rot": []
       }
      ]
     }
@@ -106344,6 +106683,102 @@
     }
    ]
   },
+  "抵抗": {
+   "kanjitab": [
+    [
+     "てい",
+     "こう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ていこう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "resistance",
+       "rot": []
+      },
+      {
+       "en": "(electric) resistance",
+       "rot": [
+        "electric"
+       ]
+      },
+      {
+       "en": "(electrical device) resistor",
+       "rot": [
+        "electrical device"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "ていこう"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "to resist",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "振動": {
+   "kanjitab": [
+    [
+     "しん",
+     "どう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "しんどう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "oscillation, vibration",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "しんどう"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "oscillate, vibrate",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "掛け算": {
    "kanjitab": [
     [
@@ -106368,6 +106803,58 @@
        "rot": [
         "arithmetic"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "摩擦": {
+   "kanjitab": [
+    [
+     "ま",
+     "さつ"
+    ],
+    [
+     "ま",
+     "さつ"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "まさつ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(physics) friction",
+       "rot": [
+        "physics"
+       ]
+      },
+      {
+       "en": "friction; conflict; disagreement",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "まさつ"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "rub; chafe",
+       "rot": []
       }
      ]
     }
@@ -106746,6 +107233,106 @@
       {
        "en": "already, now",
        "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "時間": {
+   "kanjitab": [
+    [
+     "じ",
+     "かん"
+    ],
+    [
+     "じ",
+     "かん"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "じかん"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "time",
+       "rot": []
+      },
+      {
+       "en": "hour",
+       "rot": []
+      },
+      {
+       "en": "the hours or time when something happens",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Counter",
+     "cl": "contador",
+     "kana": [
+      "じかん"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "an hour-long period",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ちかん"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(Ibaraki) time",
+       "rot": [
+        "Ibaraki"
+       ]
+      },
+      {
+       "en": "(Ibaraki) hour",
+       "rot": [
+        "Ibaraki"
+       ]
+      },
+      {
+       "en": "(Ibaraki) the hours or time when something happens",
+       "rot": [
+        "Ibaraki"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Counter",
+     "cl": "contador",
+     "kana": [
+      "ちかん"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(Ibaraki) an hour-long period",
+       "rot": [
+        "Ibaraki"
+       ]
       }
      ]
     }
@@ -107726,6 +108313,107 @@
     }
    ]
   },
+  "法則": {
+   "kanjitab": [
+    [
+     "ほう",
+     "そく"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ほうそく"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "A statement that is true under specified conditions; law.",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "波": {
+   "kanjitab": [
+    [
+     "なみ"
+    ],
+    [
+     "は"
+    ],
+    [
+     "ぽ"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "なみ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "a wave",
+       "rot": []
+      }
+     ]
+    },
+    {
+     "pos": "Proper noun",
+     "cl": "nome próprio",
+     "kana": [
+      "ぽ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "Poland",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "温度": {
+   "kanjitab": [
+    [
+     "おん",
+     "ど"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "おんど"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "temperature",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "火": {
    "kanjitab": [
     [
@@ -107826,6 +108514,55 @@
       {
        "en": "Antares, in the constellation Scorpio",
        "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "熱": {
+   "kanjitab": [
+    [
+     "ねつ"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "ねつ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "fever",
+       "rot": []
+      },
+      {
+       "en": "(physics) heat",
+       "rot": [
+        "physics"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Suffix",
+     "cl": "sufixo",
+     "kana": [
+      "ねつ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(informal) passion; mania; fever (towards an activity or topic)",
+       "rot": [
+        "informal"
+       ]
       }
      ]
     }
@@ -109193,6 +109930,33 @@
     }
    ]
   },
+  "磁石": {
+   "kanjitab": [
+    [
+     "じ",
+     "しゃく"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "じしゃく"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "magnet",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "積分": {
    "kanjitab": [
     [
@@ -110205,6 +110969,39 @@
     }
    ]
   },
+  "質量": {
+   "kanjitab": [
+    [
+     "しつ",
+     "りょう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "しつりょう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(physics) mass",
+       "rot": [
+        "physics"
+       ]
+      },
+      {
+       "en": "quality and quantity",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "赤": {
    "kanjitab": [
     [
@@ -110334,6 +111131,49 @@
     }
    ]
   },
+  "距離": {
+   "kanjitab": [
+    [
+     "きょ",
+     "り"
+    ]
+   ],
+   "etim": {
+    "partes": [
+     [
+      "距",
+      "きょ"
+     ],
+     [
+      "離",
+      "り"
+     ]
+    ],
+    "bruto": "{{ja-com|sort=きょり|距|きょ|t1=to be [[away]] from|離|り|t2=[[separation]]}}"
+   },
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "きょり"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "distance",
+       "rot": []
+      },
+      {
+       "en": "mental distance, psychological gap",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
   "車": {
    "kanjitab": [
     [
@@ -110425,6 +111265,154 @@
       {
        "en": "speed",
        "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "速度": {
+   "kanjitab": [
+    [
+     "そく",
+     "ど"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "そくど"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "speed; velocity",
+       "rot": []
+      },
+      {
+       "en": "(physics) velocity",
+       "rot": [
+        "physics"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "運動": {
+   "kanjitab": [
+    [
+     "うん",
+     "どう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "うんどう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "athletics, exercise",
+       "rot": []
+      },
+      {
+       "en": "(politics) movement, drive, campaign",
+       "rot": [
+        "politics"
+       ]
+      },
+      {
+       "en": "(physics) motion",
+       "rot": [
+        "physics"
+       ]
+      }
+     ]
+    },
+    {
+     "pos": "Verb",
+     "cl": "verbo",
+     "kana": [
+      "うんどう"
+     ],
+     "tipo": "suru",
+     "infl": null,
+     "defs": [
+      {
+       "en": "to exercise, to work out",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "重さ": {
+   "kanjitab": [
+    [
+     "おも"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "おもさ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "weight",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "重力": {
+   "kanjitab": [
+    [
+     "じゅう",
+     "りょく"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "じゅうりょく"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(physics) gravity, gravitational force",
+       "rot": [
+        "physics"
+       ]
+      },
+      {
+       "en": "(rare) considerable strength or power",
+       "rot": [
+        ", rare"
+       ]
       }
      ]
     }
@@ -110639,6 +111627,138 @@
        "rot": [
         ", hanafuda"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "電圧": {
+   "kanjitab": [
+    [
+     "でん",
+     "あつ"
+    ]
+   ],
+   "etim": {
+    "partes": [
+     [
+      "電",
+      "でん"
+     ],
+     [
+      "圧",
+      "あつ"
+     ]
+    ],
+    "bruto": "{{ja-com|電|でん|t1=electricity|圧|あつ|t2=pressure}}"
+   },
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "でんあつ"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "(electricity) voltage",
+       "rot": [
+        "electricity"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "電子": {
+   "kanjitab": [
+    [
+     "でん",
+     "し"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "でんし"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "electron",
+       "rot": []
+      },
+      {
+       "en": "(attributive) the quality of being electronic",
+       "rot": [
+        "attributive"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "電気": {
+   "kanjitab": [
+    [
+     "でん",
+     "き"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "でんき"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "electricity",
+       "rot": []
+      },
+      {
+       "en": "electric light",
+       "rot": []
+      }
+     ]
+    }
+   ]
+  },
+  "電流": {
+   "kanjitab": [
+    [
+     "でん",
+     "りゅう"
+    ]
+   ],
+   "etim": null,
+   "bor": null,
+   "secs": [
+    {
+     "pos": "Noun",
+     "cl": "substantivo",
+     "kana": [
+      "でんりゅう"
+     ],
+     "tipo": null,
+     "infl": null,
+     "defs": [
+      {
+       "en": "electric current",
+       "rot": []
       }
      ]
     }

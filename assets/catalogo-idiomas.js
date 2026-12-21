@@ -104,7 +104,7 @@ window.CATALOGO.push(
     ["JL01","Frases só em kana",[]],
     ["JL02","Os kanji do primeiro ano em palavras",[],true],
     ["JL03","Textos curtos com furigana",[]],
-    ["JL04","Vocabulário de matemática em japonês",[]],
+    ["JL04","Vocabulário de matemática em japonês",[],true],
     ["JL05","Vocabulário de física em japonês",[]],
     ["JL06","Palavras emprestadas em katakana",[]],
     ["JL07","Frases para o dia a dia de um intercâmbio",[]],
