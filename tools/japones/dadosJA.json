@@ -109,6 +109,11 @@
    "nome": "Wikipedia (en), Japanese calendar",
    "url": "https://en.wikipedia.org/wiki/Japanese_calendar",
    "lic": "CC BY-SA 4.0"
+  },
+  {
+   "nome": "Wiktionary (en), verbetes ある e いる",
+   "url": "https://en.wiktionary.org/wiki/",
+   "lic": "CC BY-SA 4.0"
   }
  ],
  "kana": {
@@ -2921,6 +2926,21 @@
    "en": "To express a period of time one may add 間 kan to the following words: 秒 byō, 分 fun, 時 ji, 日 nichi (and its irregular readings aside from tsuitachi), 週 shū, ヶ月 kagetsu and 年 nen. Usage varies depending on the word, though. For example, omitting kan in the case of 時間 jikan would be a mistake, whereas shūkan and shū are both in frequent use. In addition, kagetsukan is rarely heard due to essentially being superfluous, the ka already functioning to express the length.",
    "pagina": "Japanese counter word",
    "trecho": "To express a period of time one may add 間 kan to the following words: 秒 byō, 分 fun, 時 ji, 日 nichi (and its irregular readings aside from tsuitachi), 週 shū, ヶ月 kagetsu and 年 nen. Usage varies depending on the word, though. For example, omitting kan in the case of 時間 jikan would be a mistake, whereas shūkan and shū are both in frequent use. In addition, kagetsukan is rarely heard due to essentially "
+  },
+  "ex_estat": {
+   "en": "Stative verbs: indicate existential properties, such as \"to be\" (いる, iru), \"to be able to do\" (出来る, dekiru), \"to need\" (要る, iru), etc. These verbs generally do not have a continuative conjugation with -iru because they are semantically continuative already.",
+   "pagina": "Japanese grammar",
+   "trecho": "Stative verbs: indicate existential properties, such as {{nihongo|\"to be\"|いる|iru}}, {{nihongo|\"to be able to do\"|出来る|dekiru}}, {{nihongo|\"to need\"|要る|iru}}, etc. These verbs generally do not have a continuative conjugation with {{transliteration|ja|-iru}} because they are semantically continuative already."
+  },
+  "ex_cont": {
+   "en": "Continual verbs: conjugate with the auxiliary -iru to indicate the progressive aspect.",
+   "pagina": "Japanese grammar",
+   "trecho": "Continual verbs: conjugate with the auxiliary {{transliteration|ja|-iru}} to indicate the progressive aspect."
+  },
+  "ex_pont": {
+   "en": "Punctual verbs: conjugate with -iru to indicate a repeated action, or a continuing state after some action.",
+   "pagina": "Japanese grammar",
+   "trecho": "Punctual verbs: conjugate with {{transliteration|ja|-iru}} to indicate a repeated action, or a continuing state after some action."
   }
  },
  "notas_brutas": {
@@ -31643,5 +31663,1153 @@
    }
   ],
   "avisoSemana": true
+ },
+ "existir": {
+  "aru": {
+   "defs": [
+    {
+     "id": 0,
+     "nivel": 1,
+     "pai": null,
+     "en": "to exist, to be, to have",
+     "bruto": "to [[exist]], to [[be]], to [[have]]",
+     "rot": [],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 1,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[有る] (inanimate) to exist, be in existence",
+     "bruto": "{{ja-def|有る}}<ref group=\"note\" name=\"kanji\"/> {{lb|ja|inanimate}} to [[exist]], be [[in existence]]",
+     "rot": [
+      "inanimate"
+     ],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "日本には多くの神社が[ある]。",
+       "kana": "にほん に は おおく の じんじゃ が [ある]。",
+       "en": "There are many shrines in Japan.",
+       "lit": null,
+       "bruto": "{{ja-x|日%本には多くの神%社が'''ある'''。|に%ほん に は おおく の じん%じゃ が '''ある'''。|There '''are''' many shrines in Japan.}}"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[在る] (inanimate) to be at a location; to be located",
+     "bruto": "{{ja-def|在る}}<ref group=\"note\" name=\"kanji\"/> {{lb|ja|inanimate}} to [[be]] at a [[location]]; to be [[located]]",
+     "rot": [
+      "inanimate"
+     ],
+     "kanji": [
+      "在る"
+     ],
+     "ex": [
+      {
+       "jp": "テーブルの上に植木鉢が[あります]。",
+       "kana": "テーブル の うえ に うえきばち が [あります]。",
+       "en": "The flowerpot is on top of the table.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[テーブル]]の[[上]]に[[植%木%鉢]]が'''あります'''。|テーブル の うえ に うえ%き%ばち が '''あります'''。|The flowerpot '''is''' on top of the table.}}"
+      },
+      {
+       "jp": "汝に幸[あれ]。",
+       "kana": "なんじ に さち [あれ]。",
+       "en": "I wish you happiness.",
+       "lit": "May happiness be with you.",
+       "bruto": "{{ja-usex|[[汝]]に[[幸'''あれ''']]。|なんじ に さち '''あれ'''。|I wish you happiness.|lit=May happiness '''be''' with you.}}"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[有る] (animate) to exist, with the existence considered objective and abstract",
+     "bruto": "{{ja-def|有る}} {{lb|ja|animate}} to [[exist]], {{n-g|with the [[existence]] considered [[objective]] and [[abstract]]}}",
+     "rot": [
+      "animate"
+     ],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "昔々、おじいさんとおばあさんが[ありました]。",
+       "kana": "むかしむかし、おじいさん と おばあさん が [ありました]。",
+       "en": "Once upon a time, there was an old man and an old woman.",
+       "lit": null,
+       "bruto": "{{ja-x|昔%々、おじいさんとおばあさんが'''ありました'''。|むかし%むかし、おじいさん と おばあさん が '''ありました'''。|Once upon a time, '''there was''' an old man and an old woman.}}"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[有る] to happen, occur; to be performed, carried out",
+     "bruto": "{{ja-def|有る}} to [[happen]], [[occur]]; to be [[perform]]ed, [[carry out|carried out]]",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "何か[あったら]連絡してください。",
+       "kana": "なにか [あったら] れんらく して ください。",
+       "en": "If anything happens, please call me.",
+       "lit": null,
+       "bruto": "{{ja-usex|[[何か]]'''あったら'''[[連%絡]]して[[ください]]。|なにか '''あったら''' れん%らく して ください。|If anything '''happens''', please call me.}}"
+      },
+      {
+       "jp": "今晩、会議が[あります]。",
+       "kana": "こんばん、かいぎ が [あります]。",
+       "en": "There is a meeting tonight.",
+       "lit": null,
+       "bruto": "{{ja-x|今%晩、会%議が'''あります'''。|こん%ばん、かい%ぎ が '''あります'''。|There '''is''' a meeting tonight.}}"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[在る] to be put in a certain location, position or situation",
+     "bruto": "{{ja-def|在る}} to be [[put]] in a certain [[location]], [[position]] or [[situation]]",
+     "rot": [],
+     "kanji": [
+      "在る"
+     ],
+     "ex": [
+      {
+       "jp": "彼女は新しい職に[ある]。",
+       "kana": "かのじょ は あたらしい しょく に [ある]。",
+       "en": "She is in a new position.",
+       "lit": null,
+       "bruto": "{{ja-x|彼女は新しい職に'''ある'''。|かのじょ は あたらしい しょく に '''ある'''。|She '''is''' in a new position.}}"
+      },
+      {
+       "jp": "彼は今 逆境に[ある]。",
+       "kana": "かれ は いま ぎゃっきょう に [ある]。",
+       "en": "He is put currently in difficult circumstances.",
+       "lit": null,
+       "bruto": "{{ja-x|彼は今 逆%境に'''ある'''。|かれ は いま ぎゃっ%きょう に '''ある'''。|He '''is put''' currently in difficult circumstances.}}"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[有る] to have a certain number, amount, size, etc.",
+     "bruto": "{{ja-def|有る}} to [[have]] a certain [[number]], [[amount]], [[size]], etc.",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "開幕まで一週間[ある]。",
+       "kana": "かいまく まで いっしゅうかん [ある]。",
+       "en": "There is one week until the opening.",
+       "lit": null,
+       "bruto": "{{ja-x|開%幕まで一%週%間'''ある'''。|かい%まく まで いっ%しゅう%かん '''ある'''。|'''There is''' one week until the opening.}}"
+      },
+      {
+       "jp": "2 GBも[ある]",
+       "kana": "に ギガバイト も [ある]",
+       "en": "To have an entire 2 gigabytes large",
+       "lit": null,
+       "bruto": "{{ja-usex-inline|2 GB{{ll|ja|も|id=emphasis}}'''ある'''|に ギガバイト も '''ある'''|To '''have''' an entire 2 gigabytes large}}"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "nivel": 2,
+     "pai": 0,
+     "en": "[有る] (of time) to pass, go by",
+     "bruto": "{{ja-def|有る}} {{q|of [[time]]}} to [[pass]], [[go by]]",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "あの日からもう数年が[ある]。",
+       "kana": "あの ひ から もう すうねん が [ある]。",
+       "en": "There are several years since that day.",
+       "lit": null,
+       "bruto": "{{ja-x|あの日からもう数%年が'''ある'''。|あの ひ から もう すう%ねん が '''ある'''。|There '''are''' several years since that day.}}"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "nivel": 1,
+     "pai": null,
+     "en": "[有る] (of a matter or state) to be recognized, be acknowledged",
+     "bruto": "{{ja-def|有る}} {{q|of a [[matter]] or [[state]]}} to be [[recognize]]d, be [[acknowledge]]d",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "近年、物価の上昇に[ある]。",
+       "kana": "きんねん、ぶっか の じょうしょう に [ある]。",
+       "en": "It is known that prices have been rising in recent years.",
+       "lit": "In recent years, price rise is recognized.",
+       "bruto": "{{ja-x|近%年、物%価の上%昇に'''ある'''。|きん%ねん、ぶっ%か の じょう%しょう に '''ある'''。|It is known that prices have been rising in recent years.|lit=In recent years, price rise '''is recognized'''.}}"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "nivel": 1,
+     "pai": null,
+     "en": "[在る] to depend on, lie in, be influenced by",
+     "bruto": "{{ja-def|在る}} to [[depend]] on, [[lie]] in, be [[influence]]d by",
+     "rot": [],
+     "kanji": [
+      "在る"
+     ],
+     "ex": [
+      {
+       "jp": "成功の秘訣は努力に[ある]。",
+       "kana": "せいこう の ひけつ は どりょく に [ある]。",
+       "en": "The secret to success lies in hard work.",
+       "lit": null,
+       "bruto": "{{ja-x|成%功の秘%訣は努%力に'''ある'''。|せい%こう の ひ%けつ は ど%りょく に '''ある'''。|The secret to success '''lies''' in hard work.}}"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "nivel": 1,
+     "pai": null,
+     "en": "[在る, 存る] to be alive, surviving",
+     "bruto": "{{ja-def|在る|存る}} to be [[alive]], [[surviving]]",
+     "rot": [],
+     "kanji": [
+      "在る|存る"
+     ],
+     "ex": [
+      {
+       "jp": "世に[ある]間",
+       "kana": "よ に [ある] あいだ",
+       "en": "during one's lifetime",
+       "lit": "while alive in the world",
+       "bruto": "{{ja-x|世に'''ある'''間|よ に '''ある''' あいだ|during one's lifetime|lit=while '''alive''' in the world}}"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "nivel": 1,
+     "pai": null,
+     "en": "to have",
+     "bruto": "to {{l|en|have|id=to possess}}",
+     "rot": [],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 12,
+     "nivel": 2,
+     "pai": 11,
+     "en": "[有る] to be owned, be possessed",
+     "bruto": "{{ja-def|有る}} to be [[own]]ed, be [[possess]]ed",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "車が[ある]。",
+       "kana": "くるま が [ある]。",
+       "en": "I have a car.",
+       "lit": null,
+       "bruto": "{{ja-x|車が'''ある'''。|くるま が '''ある'''。|I have a car.}}"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "nivel": 2,
+     "pai": 11,
+     "en": "[有る] to be a characteristic or ability; to be included as a part",
+     "bruto": "{{ja-def|有る}} to be a [[characteristic]] or [[ability]]; to be [[include]]d as a [[part]]",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "歌う才能が[ある]",
+       "kana": "うたう さいのう が [ある]",
+       "en": "have the talent for singing",
+       "lit": null,
+       "bruto": "{{ja-x|歌う才%能が'''ある'''|うたう さい%のう が '''ある'''|'''have''' the talent for singing}}"
+      },
+      {
+       "jp": "教養が[ある]",
+       "kana": "きょうよう が [ある]",
+       "en": "be culturally refined",
+       "lit": "cultural refinement exists",
+       "bruto": "{{ja-x-inline|教%養が'''ある'''|きょう%よう が '''ある'''|be culturally refined|lit=cultural refinement '''exists'''}}"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "nivel": 2,
+     "pai": 11,
+     "en": "[有る] (of thoughts, emotions or sensations) to be felt",
+     "bruto": "{{ja-def|有る}} {{q|of [[thought]]s, [[emotion]]s or [[sensation]]s}} to be [[feel|felt]]",
+     "rot": [],
+     "kanji": [
+      "有る"
+     ],
+     "ex": [
+      {
+       "jp": "言いたいことが[ある]。",
+       "kana": "いいたい こと が [ある]。",
+       "en": "I have something to say.",
+       "lit": "(The feeling) that I want to say exists.",
+       "bruto": "{{ja-x|言いたいことが'''ある'''。|い.いたい こと が '''ある'''。|I have something to say.|lit=(The feeling) that I want to say '''exists'''.}}"
+      },
+      {
+       "jp": "私には不安が[ある]。",
+       "kana": "わたし に は ふあん が [ある]。",
+       "en": "I have anxiety.",
+       "lit": null,
+       "bruto": "{{ja-x|私には不%安が'''ある'''。|わたし に は ふ%あん が '''ある'''。|I have anxiety.}}"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "nivel": 2,
+     "pai": 11,
+     "en": "(auxiliary, after the continuative form of an adjective sometimes followed by a particle) Indicating that something has a particular quality or is in a particular state",
+     "bruto": "{{lb|ja|auxiliary|after the {{m|ja|連用形|tr=ren'yōkei|pos=continuative form}} of an adjective sometimes followed by a particle}} {{n-g|Indicating that something has a particular [[quality]] or is in a particular [[state]]}}",
+     "rot": [
+      "auxiliary, after the continuative form of an adjective sometimes followed by a particle"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "その料理は辛く[ある]。",
+       "kana": "その りょうり は からく [ある]。",
+       "en": "That dish is spicily flavored.",
+       "lit": null,
+       "bruto": "{{ja-x|その料%理は辛く'''ある'''。|その りょう%り は からく '''ある'''。|That dish is spicily '''flavored'''.}}"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "nivel": 1,
+     "pai": null,
+     "en": "(auxiliary, after the conjunctive て form of a transitive verb)",
+     "bruto": "{{lb|ja|auxiliary|after the conjunctive {{ja-r|て}} form of a transitive verb}}",
+     "rot": [
+      "auxiliary, after the conjunctive て form of a transitive verb"
+     ],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 17,
+     "nivel": 2,
+     "pai": 16,
+     "en": "Indicating that the result of a certain action or behavior has continued until now.",
+     "bruto": "{{n-g|Indicating that the [[result]] of a certain [[action]] or [[behavior]] has [[continue]]d until now}}.",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "ドアが閉めて[ある]。",
+       "kana": "ドア が しめて [ある]。",
+       "en": "The door is closed (and remains closed).",
+       "lit": null,
+       "bruto": "{{ja-x|ドアが閉めて'''ある'''。|ドア が しめて '''ある'''。|The door is closed (and remains closed).}}"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "nivel": 2,
+     "pai": 16,
+     "en": "Indicating that something is done in advance",
+     "bruto": "{{n-g|Indicating that something is done [[in advance]]}}",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "旅行に行く前に、荷物を詰めて[ある]。",
+       "kana": "りょこう に いく まえ に、にもつ を つめて [ある]。",
+       "en": "I've packed my luggage (in advance) before going on a trip.",
+       "lit": null,
+       "bruto": "{{ja-x|旅%行に行く前に、荷%物を詰めて'''ある'''。|りょ%こう に いく まえ に、に%もつ を つめて '''ある'''。|I''''ve''' packed my luggage (in advance) before going on a trip.}}"
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "nivel": 1,
+     "pai": null,
+     "en": "(auxiliary, after the continuative form of a verb followed by つつ) Indicating that the action or effect is currently ongoing.",
+     "bruto": "{{lb|ja|auxiliary|after the {{m|ja|連用形|tr=ren'yōkei|pos=continuative form}} of a verb followed by {{ja-r|つつ}}}} {{n-g|Indicating that the [[action]] or [[effect]] is [[currently]] [[ongoing]]}}.",
+     "rot": [
+      "auxiliary, after the continuative form of a verb followed by つつ"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "彼女の体調は徐々に回復しつつ[ある]。",
+       "kana": "かのじょ の たいちょう は じょじょに かいふく しつつ [ある]。",
+       "en": "Her health condition is gradually improving.",
+       "lit": null,
+       "bruto": "{{ja-x|彼女%の体%調は徐%々に回%復しつつ'''ある'''。|かのじょ %の たい%ちょう は じょ%じょに かい%ふく しつつ '''ある'''。|Her health condition '''is''' gradually improving.}}"
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "nivel": 1,
+     "pai": null,
+     "en": "(auxiliary, after a noun followed by で) Judging that something has a certain nature or state based on its explanation; or simply expressing assertion ()",
+     "bruto": "{{lb|ja|auxiliary|after a noun followed by {{ja-r|で}}}} {{n-g|Judging that something has a certain [[nature]] or [[state]] based on its [[explanation]]; or simply expressing [[assertion]]}} ({{see|ja|である|tr=de aru|noast=1}})",
+     "rot": [
+      "auxiliary, after a noun followed by で"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "ロバは馬と同族で[ある]。",
+       "kana": "ロバ は うま と どうぞく で [ある]。",
+       "en": "The donkey belongs to the same family as the horse.",
+       "lit": null,
+       "bruto": "{{ja-x|ロバは馬と同%族で'''ある'''。|ロバ は うま と どう%ぞく で '''ある'''。|The donkey '''belongs''' to the same family as the horse.}}"
+      },
+      {
+       "jp": "この仕事は簡単では[ある]が、単調だ。",
+       "kana": "この しごと は かんたん で は [ある] が、たんちょう だ。",
+       "en": "Easy as the job is, it's monotonous.",
+       "lit": null,
+       "bruto": "{{ja-x|この仕%事は簡%単では'''ある'''が、単%調だ。|この し%ごと は かん%たん で は '''ある''' が、たん%ちょう だ。|Easy as the job '''is''', it's monotonous.}}"
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "nivel": 1,
+     "pai": null,
+     "en": "(auxiliary, after the continuative form of a verb or a Sino-Japanese action noun which is usually prefixed with お or ご respectively) Expressing respect toward the person performing the action",
+     "bruto": "{{lb|ja|auxiliary|after the {{m|ja|連用形|tr=ren'yōkei|pos=continuative form}} of a verb or a [[Sino-Japanese]] [[action noun]] which is usually prefixed with {{ja-r|お}} or {{ja-r|ご}} respectively}} {{n-g|Expressing [[respect]] toward the person [[perform]]ing the [[action]]}}",
+     "rot": [
+      "auxiliary, after the continuative form of a verb or a Sino-Japanese action noun which is usually prefixed with お or ご respectively"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "sem_kana": true,
+       "bruto": "{{ja-x|お-いで '''あれ'''。|Please come.}}"
+      },
+      {
+       "jp": "ご理解[ある]とありがたいです。",
+       "kana": "ごりかい [ある] と ありがたい です。",
+       "en": "It would be greatly appreciated if there is understanding (from you).",
+       "lit": null,
+       "bruto": "{{ja-x|ご理%解'''ある'''とありがたいです。|ご-り%かい '''ある''' と ありがたい です。|It would be greatly appreciated if there '''is''' understanding (from you).}}"
+      }
+     ]
+    }
+   ],
+   "usos": [
+    {
+     "nivel": 1,
+     "en": "Various combinations with the term have certain meanings:",
+     "bruto": "Various combinations with the term have certain meanings:",
+     "ex": []
+    },
+    {
+     "nivel": 2,
+     "en": "Used after と, meaning to say; to give information, similar to と いう.",
+     "bruto": "Used after {{ja-r|と|pos=quotation particle}}, meaning {{m-g|to [[say]]; to give [[information]]}}, similar to {{ja-r|と いう}}.",
+     "ex": [
+      {
+       "jp": "メモには午後 二時に来社する[とある]。",
+       "kana": "メモ に は ごご にじ に らいしゃ する [と ある]。",
+       "en": "On the memo it says \"Come to the company at 2 p.m.\"",
+       "lit": null,
+       "bruto": "{{ja-x|メモには午%後 二%時に来%社する'''とある'''。|メモ に は ご%ご に%-じ に らい%しゃ する '''と ある'''。|On the memo it '''says''' \"Come to the company at 2 p.m.\"}}"
+      }
+     ]
+    },
+    {
+     "nivel": 2,
+     "en": "Used in the form と あって, meaning due to (the situation or result), which is more formal than だから.",
+     "bruto": "Used in the form {{ja-r|[[と]] あって}}, meaning {{m-g|[[due to]] (the [[situation]] or [[result]])}}, which is more formal than {{ja-r|だから}}.",
+     "ex": [
+      {
+       "jp": "このイベントは、無料で参加できる[とあって]、多くの人が集まった。",
+       "kana": "この イベント は、むりょう で さんか できる [と あって]、おおく の ひと が あつまった。",
+       "en": "Many people gathered for this event due to the fact that it was free to participate.",
+       "lit": null,
+       "bruto": "{{ja-x|このイベントは、無%料で参%加できる'''とあって'''、多くの人が集まった。|この イベント は、む%りょう で さん%か できる '''と あって'''、おおく の ひと が あつまった。|Many people gathered for this event '''due to the fact''' that it was free to participate.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 2,
+     "en": "Used in the form だけ ある or だけ の こと は ある, expressing that a suitable state or result can be obtained, which roughly translates as as expected; it is no surprise.",
+     "bruto": "Used in the form {{ja-r|[[だけ]] ある}} or {{ja-r|だけ の [[こと]] は ある}}, expressing that a [[suitable]] [[state]] or [[result]] can be [[obtain]]ed, which roughly translates as {{m-g|as [[expect]]ed; it is no [[surprise]]}}.",
+     "ex": [
+      {
+       "jp": "彼女は有名 大学を出ている[だけあって]、とても頭がいい。",
+       "kana": "かのじょ は ゆうめい だいがく を でて いる [だけ あって]、とても あたま が いい。",
+       "en": "As expected from someone who graduated from a famous university, she is very intelligent.",
+       "lit": null,
+       "bruto": "{{ja-x|彼女は有%名 大%学を出ている'''だけあって'''、とても頭がいい。|かのじょ は ゆう%めい だい%がく を でて いる '''だけ あって'''、とても あたま が い.い。|'''As expected from''' someone who graduated from a famous university, she is very intelligent.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 2,
+     "en": "Used in the form こと が ある, indicating a possible reaction to or result from a situation, or referring to experience, literally There exists that ....",
+     "bruto": "Used in the form {{ja-r|[[こと]] が ある}}, indicating a [[possible]] [[reaction]] to or [[result]] from a [[situation]], or referring to [[experience]], literally {{m-g|There exists that ...}}.",
+     "ex": [
+      {
+       "jp": "練習すれば上達することが[ある]。",
+       "kana": "れんしゅう すれば じょうたつ する こと が [ある]。",
+       "en": "If you practice, you may improve.",
+       "lit": null,
+       "bruto": "{{ja-x|練%習すれば上%達することが'''ある'''。|れん%しゅう すれば じょう%たつ する こと が '''ある'''。|If you practice, you '''may''' improve.}}"
+      },
+      {
+       "jp": "日本に行ったことが[あります]か。",
+       "kana": "にほん に いった こと が [あります] か。",
+       "en": "Have you ever been to Japan?",
+       "lit": null,
+       "bruto": "{{ja-x|日%本に行ったことが'''あります'''か。|に%ほん に いった こと が '''あります''' か。|Have you '''ever''' been to Japan?}}"
+      }
+     ]
+    },
+    {
+     "nivel": 2,
+     "en": "Used in the form に あって, meaning in terms of; within the context of.",
+     "bruto": "Used in the form {{ja-r|[[に]] あって}}, meaning {{m-g|[[in terms of]]; [[within]] the [[context]] of}}.",
+     "ex": [
+      {
+       "jp": "世界的なパンデミック[にあって]、人々はマスクや手洗いをすることが重要です。",
+       "kana": "せかいてき な パンデミック [に あって]、ひとびと は マスク や てあらい を する こと が じゅうよう です。",
+       "en": "During the global pandemic, it is important for people to wear masks and wash their hands.",
+       "lit": null,
+       "bruto": "{{ja-x|世%界%的なパンデミック'''にあって'''、人%々はマスクや手%洗いをすることが重%要です。|せ%かい%-てき な パンデミック '''に あって'''、ひと%びと は マスク や て%あらい を する こと が じゅう%よう です。|'''During''' the global pandemic, it is important for people to wear masks and wash their hands.}}"
+      }
+     ]
+    },
+    {
+     "nivel": 2,
+     "en": "Used in the form に して ある, indicating that someone is intentionally considering something as if it were a certain way, even if it is not actually so.",
+     "bruto": "Used in the form {{ja-r|[[に]] [[する|して]] ある}}, indicating that someone is [[intentionally]] [[consider]]ing something as if it were a certain way, even if it is not actually so.",
+     "ex": [
+      {
+       "jp": "彼女は結婚していないが、既に結婚した気分[にしてある]。",
+       "kana": "かのじょ は けっこん して いない が、すでに けっこん した きぶん [に して ある]。",
+       "en": "She's not married yet, but she already feels as if she were.",
+       "lit": null,
+       "bruto": "{{ja-x|彼女は結%婚していないが、既に結%婚した気%分'''にしてある'''。|かのじょ は けっ%こん して いない が、すでに けっ%こん した き%ぶん '''に して ある'''。|She's not married yet, but she already '''feels as if''' she were.}}"
+      }
+     ]
+    }
+   ],
+   "conj": {
+    "lema": "ある",
+    "colunas": [
+     {
+      "k": [
+       "有ら"
+      ],
+      "kana": [
+       "あら"
+      ],
+      "r": [
+       "ara"
+      ]
+     },
+     {
+      "k": [
+       "有り"
+      ],
+      "kana": [
+       "あり"
+      ],
+      "r": [
+       "ari"
+      ]
+     },
+     {
+      "k": [
+       "有る"
+      ],
+      "kana": [
+       "ある"
+      ],
+      "r": [
+       "aru"
+      ]
+     },
+     {
+      "k": [
+       "有る"
+      ],
+      "kana": [
+       "ある"
+      ],
+      "r": [
+       "aru"
+      ]
+     },
+     {
+      "k": [
+       "有れ"
+      ],
+      "kana": [
+       "あれ"
+      ],
+      "r": [
+       "are"
+      ]
+     },
+     {
+      "k": [
+       "有れ"
+      ],
+      "kana": [
+       "あれ"
+      ],
+      "r": [
+       "are"
+      ]
+     },
+     {
+      "k": [
+       "有られる"
+      ],
+      "kana": [
+       "あられる"
+      ],
+      "r": [
+       "arareru"
+      ]
+     },
+     {
+      "k": [
+       "有らせる",
+       "有らす"
+      ],
+      "kana": [
+       "あらせる",
+       "あらす"
+      ],
+      "r": [
+       "araseru",
+       "arasu"
+      ]
+     },
+     {
+      "k": [
+       "有れる"
+      ],
+      "kana": [
+       "あれる"
+      ],
+      "r": [
+       "areru"
+      ]
+     },
+     {
+      "k": [
+       "有ろう"
+      ],
+      "kana": [
+       "あろう"
+      ],
+      "r": [
+       "arō"
+      ]
+     },
+     {
+      "k": [
+       "無い",
+       "有らぬ",
+       "有らん"
+      ],
+      "kana": [
+       "ない",
+       "あらぬ",
+       "あらん"
+      ],
+      "r": [
+       "nai",
+       "aranu",
+       "aran"
+      ]
+     },
+     {
+      "k": [
+       "無く(て)",
+       "有らず"
+      ],
+      "kana": [
+       "なく(て)",
+       "あらず"
+      ],
+      "r": [
+       "naku(te)",
+       "arazu"
+      ]
+     },
+     {
+      "k": [
+       "有ります"
+      ],
+      "kana": [
+       "あります"
+      ],
+      "r": [
+       "arimasu"
+      ]
+     },
+     {
+      "k": [
+       "有った"
+      ],
+      "kana": [
+       "あった"
+      ],
+      "r": [
+       "atta"
+      ]
+     },
+     {
+      "k": [
+       "有って"
+      ],
+      "kana": [
+       "あって"
+      ],
+      "r": [
+       "atte"
+      ]
+     },
+     {
+      "k": [
+       "有れば"
+      ],
+      "kana": [
+       "あれば"
+      ],
+      "r": [
+       "areba"
+      ]
+     }
+    ]
+   },
+   "ichi": null,
+   "tipo": "1",
+   "tr": "intrans",
+   "veja": [
+    "いる",
+    "だ, です",
+    "ござる"
+   ]
+  },
+  "iru": {
+   "defs": [
+    {
+     "id": 0,
+     "nivel": 1,
+     "pai": null,
+     "en": "(of animate objects) to exist, to be",
+     "bruto": "{{senseid|ja|be}} {{lb|ja|of animate objects}} to [[exist]], to [[be]]",
+     "rot": [
+      "of animate objects"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "鈴木ですが、田中さん[います]か？",
+       "kana": "すずき です が、たなかさん [います] か？",
+       "en": "This is Suzuki calling; may I speak to Tanaka?",
+       "lit": "[This] is Suzuki; is Tanaka present?",
+       "bruto": "{{ja-x|鈴%木ですが、田%中さん'''います'''か？|^すず%き です が、^た%なか-さん '''います''' か？|This is Suzuki calling; may I speak to Tanaka?|lit=[This] is Suzuki; is Tanaka '''present'''?}}"
+      },
+      {
+       "jp": "あなたが[いない]と何もできない",
+       "kana": "あなた が [いない] と なに も できない",
+       "en": "I can't do anything if you aren't here/there",
+       "lit": null,
+       "bruto": "{{ja-x|[[あなた]]が'''いない'''と何も[[できる|でき]]ない|あなた が '''いない''' と なに も できない|I can't do anything if you '''aren't here/there'''}}"
+      },
+      {
+       "jp": "君が[いた]夏",
+       "kana": "きみ が [いた] なつ",
+       "en": "the summer you were there [with me; by my side]",
+       "lit": null,
+       "bruto": "{{ja-x|君が'''いた'''夏|きみ が '''いた''' なつ|the summer you '''were there''' [with me; by my side]}}"
+      },
+      {
+       "jp": "君と[いた]夏",
+       "kana": "きみ と [いた] なつ",
+       "en": "the summer [I] was with you",
+       "lit": null,
+       "bruto": "{{ja-x|君と'''いた'''夏|きみ と '''いた''' なつ|the summer [I] '''was''' with you}}"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "nivel": 1,
+     "pai": null,
+     "en": "(of animate objects) to have",
+     "bruto": "{{lb|ja|of animate objects}} to [[have]]",
+     "rot": [
+      "of animate objects"
+     ],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "彼氏[います]か？",
+       "kana": "かれし [います] か？",
+       "en": "Do you have a boyfriend?",
+       "lit": null,
+       "bruto": "{{ja-x|[[彼%氏]]'''います'''か？|かれ%し '''います''' か？|Do you '''have''' a boyfriend?}}"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "nivel": 1,
+     "pai": null,
+     "en": "(auxiliary)",
+     "bruto": "{{senseid|ja|teiru}} {{lb|ja|auxiliary}} {{+obj|ja|::て<tr:te>(verb in {{ja-lg|ren'yōkei}})}}",
+     "rot": [
+      "auxiliary"
+     ],
+     "kanji": [],
+     "ex": []
+    },
+    {
+     "id": 3,
+     "nivel": 2,
+     "pai": 2,
+     "en": "used to express the progressive aspect; to be (doing)",
+     "bruto": "{{ng|used to express the [[progressive aspect]]}}; to be (doing)",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "朝ご飯を食べて[います]か？",
+       "kana": "あさごはん を たべて [います] か？",
+       "en": "Are you eating breakfast [now]?",
+       "lit": null,
+       "bruto": "{{ja-x|[[朝ご飯]]を[[食べる|食べ]]て'''います'''か？|あさごはん を たべて '''います''' か？|Are you eat'''ing''' breakfast [now]?}}"
+      },
+      {
+       "jp": "黙って[いられる]もんか！",
+       "kana": "だまって [いられる] もん か！",
+       "en": "Like hell this is something I can silently let pass!",
+       "lit": "Is this something that I can be quiet about!?",
+       "bruto": "{{ja-x|[[黙る|黙って]]'''いられる'''もんか！|だまって '''いられる''' もん か！|Like hell this is something I can silently let pass!|lit=Is this something that I '''can be''' quiet about!?}}"
+      },
+      {
+       "jp": "子供が遊んで[いる]。",
+       "kana": "こども が あそんで [いる]。",
+       "en": "The children are playing.",
+       "lit": null,
+       "bruto": "{{ja-x|[[子%供]]が[[遊ぶ|遊ん]]で'''いる'''。|こ%ども が あそんで '''いる'''。|The children '''are''' play'''ing'''.}}"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "nivel": 2,
+     "pai": 2,
+     "en": "used to express a regular, repeated action",
+     "bruto": "{{ng|used to express a regular, repeated action}}",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "朝ご飯を食べて[います]か？",
+       "kana": "あさごはん を たべて [います] か？",
+       "en": "Are you eating breakfast these days?",
+       "lit": null,
+       "bruto": "{{ja-x|[[朝ご飯]]を[[食べる|食べ]]て'''います'''か？|あさごはん を たべて '''います''' か？|Are you eat'''ing''' breakfast these days?}}"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "nivel": 2,
+     "pai": 2,
+     "en": "used to express a state resulting from the action",
+     "bruto": "{{ng|used to express a state resulting from the action}}",
+     "rot": [],
+     "kanji": [],
+     "ex": [
+      {
+       "jp": "壁には絵がかかって[いる]。",
+       "kana": "かべ に は え が かかって [いる]。",
+       "en": "There is a picture hanging on the wall.",
+       "lit": null,
+       "bruto": "{{ja-x|壁には絵がかかって'''いる'''。|かべ に は え が かかって '''いる'''。|There is a picture hanging on the wall.}}"
+      },
+      {
+       "jp": "豚が肥えて[いる]。",
+       "kana": "ぶた が こえて [いる]。",
+       "en": "The pig is fat.",
+       "lit": null,
+       "bruto": "{{ja-x|[[豚]]が[[肥える|肥え]]て'''いる'''。|ぶた が こえて '''いる'''。|The pig is fat.}}"
+      },
+      {
+       "jp": "何もして[ねー]って。",
+       "kana": "なに も して [ねー] って。",
+       "en": "I'm telling you, I haven't done anything.",
+       "lit": null,
+       "bruto": "{{ja-x|何もして'''ねー'''って。|なに も して '''ねー''' って。|I'm telling you, I haven't done anything.}}"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "nivel": 1,
+     "pai": null,
+     "en": "(obsolete) to sit",
+     "bruto": "{{lb|ja|obsolete}} to [[sit]]",
+     "rot": [
+      "obsolete"
+     ],
+     "kanji": [],
+     "ex": []
+    }
+   ],
+   "usos": [
+    {
+     "nivel": 1,
+     "en": "The ren'yōkei of this verb, い, cannot be used conjunctively (see 中止法); instead おり (from おる) is preferred. Put another way, the 中止形 of いる is おり. The negatives いなく and いず are likewise avoided and おらず preferred.",
+     "bruto": "The {{ja-lg|ren'yōkei}} of this verb, {{ja-r|い}}, cannot be used conjunctively (see {{ja-r|中%止%法|ちゅう%し%ほう|conjunctive usage}}); instead {{ja-r|おり}} (from {{ja-r|おる}}) is preferred. Put another way, the {{ja-r|中%止%形|ちゅう%し%けい|conjunctive usage form}} of {{ja-r|いる}} is {{ja-r|おり}}. The negatives {{ja-r|いなく}} and {{ja-r|いず}} are likewise avoided and {{ja-r|おらず}} preferred.",
+     "ex": []
+    },
+    {
+     "nivel": 1,
+     "en": "(): Colloquially the initial い is often omitted, resulting in forms such as",
+     "bruto": "({{senseno|ja|teiru}}): Colloquially the initial {{ja-r|い|linkto=-}} is often omitted, resulting in forms such as",
+     "ex": [],
+     "pares": [
+      {
+       "de": "〜て いる",
+       "para": "〜て る"
+      },
+      {
+       "de": "〜て います",
+       "para": "〜て ます"
+      },
+      {
+       "de": "〜て いない",
+       "para": "〜て ない"
+      }
+     ]
+    }
+   ],
+   "conj": null,
+   "ichi": "い",
+   "tipo": "2",
+   "tr": "intrans",
+   "veja": []
+  },
+  "aux": [
+   {
+    "aux": "ある",
+    "r": "aru",
+    "classe": "inanimate",
+    "grupo": "1",
+    "liga": "-te form only for trans.",
+    "sentido": "indicates state modification",
+    "de": {
+     "en": "to open",
+     "k": "開く",
+     "r": "hiraku"
+    },
+    "para": {
+     "en": "opened and is still open",
+     "k": "開いてある",
+     "r": "hiraite-aru"
+    }
+   },
+   {
+    "aux": "いる",
+    "r": "iru",
+    "classe": "animate",
+    "grupo": "2a",
+    "liga": "-te form for trans.",
+    "sentido": "progressive aspect",
+    "de": {
+     "en": "to sleep",
+     "k": "寝る",
+     "r": "neru"
+    },
+    "para": {
+     "en": "is sleeping",
+     "k": "寝ている",
+     "r": "nete-iru"
+    }
+   },
+   {
+    "aux": "いる",
+    "r": "iru",
+    "classe": "animate",
+    "grupo": "2a",
+    "liga": "-te form for intrans.",
+    "sentido": "indicates state modification",
+    "de": {
+     "en": "to close (intransitive)",
+     "k": "閉まる",
+     "r": "shimaru"
+    },
+    "para": {
+     "en": "is closed",
+     "k": "閉まっている",
+     "r": "shimatte-iru"
+    }
+   }
+  ],
+  "classes": {
+   "estativo": {
+    "bruto": "; Stative verbs: indicate existential properties, such as {{nihongo|\"to be\"|いる|iru}}, {{nihongo|\"to be able to do\"|出来る|dekiru}}, {{nihongo|\"to need\"|要る|iru}}, etc. These verbs generally do not have a continuative conjugation with {{transliteration|ja|-iru}} because they are semantically continuative already.",
+    "ex": [
+     {
+      "en": "to be",
+      "k": "いる",
+      "r": "iru"
+     },
+     {
+      "en": "to be able to do",
+      "k": "出来る",
+      "r": "dekiru"
+     },
+     {
+      "en": "to need",
+      "k": "要る",
+      "r": "iru"
+     }
+    ]
+   },
+   "continuo": {
+    "bruto": "; Continual verbs: conjugate with the auxiliary {{transliteration|ja|-iru}} to indicate the progressive aspect. Examples: {{nihongo|\"to eat\"|食べる|taberu}}, {{nihongo|\"to drink\"|飲む|nomu}}, {{nihongo|\"to think\"|考える|kangaeru}}. To illustrate the conjugation, {{nihongo3|\"to eat\"|食べる|taberu}} → {{nihongo3|\"to be eating\"|食べている|tabete iru}}.",
+    "ex": [
+     {
+      "en": "to eat",
+      "k": "食べる",
+      "r": "taberu"
+     },
+     {
+      "en": "to drink",
+      "k": "飲む",
+      "r": "nomu"
+     },
+     {
+      "en": "to think",
+      "k": "考える",
+      "r": "kangaeru"
+     },
+     {
+      "en": "to eat",
+      "k": "食べる",
+      "r": "taberu"
+     },
+     {
+      "en": "to be eating",
+      "k": "食べている",
+      "r": "tabete iru"
+     }
+    ]
+   },
+   "pontual": {
+    "bruto": "; Punctual verbs: conjugate with {{transliteration|ja|-iru}} to indicate a repeated action, or a continuing state after some action. Example: {{nihongo3|\"to know\"|知る|shiru}} → {{nihongo3|\"to be knowing\"|知っている|shitte iru}}; {{nihongo3|\"to hit\"|打つ|utsu}} → {{nihongo3|\"to be hitting (repeatedly)\"|打っている|utte iru}}.",
+    "ex": [
+     {
+      "en": "to know",
+      "k": "知る",
+      "r": "shiru"
+     },
+     {
+      "en": "to be knowing",
+      "k": "知っている",
+      "r": "shitte iru"
+     },
+     {
+      "en": "to hit",
+      "k": "打つ",
+      "r": "utsu"
+     },
+     {
+      "en": "to be hitting (repeatedly)",
+      "k": "打っている",
+      "r": "utte iru"
+     }
+    ]
+   }
+  },
+  "hon": [
+   {
+    "en": "be (inanimate)",
+    "dic": {
+     "k": "ある",
+     "r": "aru"
+    },
+    "pol": {
+     "k": "あります",
+     "r": "arimasu"
+    },
+    "resp": null,
+    "hum": {
+     "k": "ござる",
+     "r": "gozaru"
+    }
+   },
+   {
+    "en": "be (animate)",
+    "dic": {
+     "k": "いる",
+     "r": "iru"
+    },
+    "pol": {
+     "k": "います",
+     "r": "imasu"
+    },
+    "resp": {
+     "k": "いらっしゃる",
+     "r": "irassharu"
+    },
+    "hum": {
+     "k": "おる",
+     "r": "oru"
+    }
+   }
+  ],
+  "honRodape": "The distinction between these three verbs is lost in some respectful forms."
  }
 }

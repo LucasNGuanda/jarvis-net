@@ -301,6 +301,10 @@ NOTAS_PT.update({
     "cal_arab": "A lista mostra as datas escritas com numerais tradicionais, mas o uso de algarismos arábicos (1日, 2日, 3日 etc.) é muitíssimo comum na comunicação do dia a dia, quase a norma.",
     "ct_kan": "Para dizer um período de tempo, pode-se juntar 間 kan a estas palavras: 秒 byō, 分 fun, 時 ji, 日 nichi (e suas leituras irregulares, menos tsuitachi), 週 shū, ヶ月 kagetsu e 年 nen. O uso varia conforme a palavra, porém. Por exemplo, tirar o kan de 時間 jikan seria um erro, enquanto shūkan e shū são os dois muito usados. Além disso, kagetsukan quase não se ouve, porque é redundante: o ka já expressa a duração.",
 })
+NOTAS_PT.update({
+    "ex_estat": "Verbos estativos: indicam propriedades de existência, como “estar” (いる, iru), “conseguir fazer” (出来る, dekiru), “precisar” (要る, iru) etc. Em geral, esses verbos não têm forma contínua com -iru, porque o sentido deles já é contínuo.",
+    "ex_cont": "Verbos contínuos: levam o auxiliar -iru para indicar o aspecto progressivo (a ação em andamento).",
+    "ex_pont": "Verbos pontuais: levam -iru para indicar uma ação repetida, ou um estado que continua depois de uma ação."})
 for k in D["notas"]: exige(k in NOTAS_PT, "nota sem tradução: " + k)
 for k in NOTAS_PT: exige(k in D["notas"], "tradução sem nota: " + k)
 
@@ -1171,6 +1175,129 @@ for l in D["numeros"]["exc"]:
 exige(CRUZ15["dias"] >= 12 and CRUZ15["meses"] == 3, "cruzamento das duas páginas: " + str(CRUZ15))
 CAL = {"meses": MESES15, "semana": SEMANA15, "dias": CA["dias"], "jun": JUN15, "avisoSemana": CA["avisoSemana"], "cont": CTEMPO15, "cruz": CRUZ15}
 
+
+# ---------------------------------------------------------------- existir e estar: aru e iru (JG16)
+# À mão: o nome em português de cada sentido usado (SN16_PT, com o trecho em inglês que tem de estar na definição da fonte), o grupo
+# de cada sentido para os treinos (do site) e a tradução de cada exemplo (EX16_PT; chave "verbo/sentido/japonês"). Conferido: os
+# exemplos e sentidos escolhidos existem no verbete; o pedaço em negrito de cada exemplo é uma forma do verbo do sentido (ou -te +
+# verbo); as formas de ある que o site sabe montar são procuradas na tabela de conjugação do verbete; a negativa da tabela bate com a
+# do JG10 (有る → 無い); as três linhas da tabela dos auxiliares e as duas da tabela dos verbos respeitosos.
+EXI = D["existir"]
+SN16_PT = {
+    ("aru", 1): ["existir (coisas)", "to exist, be in existence", "existe"],
+    ("aru", 2): ["estar num lugar (coisas)", "to be at a location", "existe"],
+    ("aru", 3): ["existir (seres, visto de fora)", "considered objective and abstract", "excecao"],
+    ("aru", 4): ["acontecer, ser realizado", "to happen, occur", "existe"],
+    ("aru", 5): ["estar numa posição ou situação", "position or situation", "excecao"],
+    ("aru", 6): ["ter certa quantidade ou duração", "number, amount, size", "existe"],
+    ("aru", 9): ["estar em, depender de", "to depend on, lie in", "existe"],
+    ("aru", 12): ["ter, possuir", "to be owned, be possessed", "existe"],
+    ("aru", 13): ["ter uma característica ou capacidade", "characteristic or ability", "existe"],
+    ("aru", 14): ["ter um pensamento ou sentimento", "to be felt", "existe"],
+    ("aru", 17): ["-te aru: o resultado continua", "result of a certain action or behavior has continued until now", "teaux"],
+    ("aru", 18): ["-te aru: feito de antemão", "done in advance", "teaux"],
+    ("aru", 20): ["de aru: afirmação", "expressing assertion", "dearu"],
+    ("iru", 0): ["existir, estar (seres vivos)", "to exist, to be", "existe"],
+    ("iru", 1): ["ter (seres vivos)", "to have", "existe"],
+    ("iru", 3): ["-te iru: ação em andamento", "progressive aspect", "teaux"],
+    ("iru", 4): ["-te iru: ação repetida", "regular, repeated action", "teaux"],
+    ("iru", 5): ["-te iru: estado que resulta da ação", "state resulting from the action", "teaux"],
+}
+EX16_PT = {
+    "aru/1/日本には多くの神社が[ある]。": "No Japão há muitos santuários.",
+    "aru/2/テーブルの上に植木鉢が[あります]。": "O vaso de planta está em cima da mesa.",
+    "aru/3/昔々、おじいさんとおばあさんが[ありました]。": "Era uma vez um velho e uma velha.",
+    "aru/4/何か[あったら]連絡してください。": "Se acontecer alguma coisa, por favor me avise.",
+    "aru/4/今晩、会議が[あります]。": "Hoje à noite tem uma reunião.",
+    "aru/5/彼女は新しい職に[ある]。": "Ela está num cargo novo.",
+    "aru/5/彼は今 逆境に[ある]。": "Ele está agora numa situação difícil.",
+    "aru/6/開幕まで一週間[ある]。": "Há uma semana até a abertura.",
+    "aru/9/成功の秘訣は努力に[ある]。": "O segredo do sucesso está no esforço.",
+    "aru/12/車が[ある]。": "Tenho um carro.",
+    "aru/13/歌う才能が[ある]": "ter talento para cantar",
+    "aru/13/教養が[ある]": "ser culto",
+    "aru/14/言いたいことが[ある]。": "Tenho uma coisa para dizer.",
+    "aru/14/私には不安が[ある]。": "Tenho ansiedade.",
+    "aru/17/ドアが閉めて[ある]。": "A porta foi fechada (e continua fechada).",
+    "aru/18/旅行に行く前に、荷物を詰めて[ある]。": "Antes de viajar, já deixei a bagagem arrumada.",
+    "aru/20/ロバは馬と同族で[ある]。": "O burro é da mesma família do cavalo.",
+    "aru/20/この仕事は簡単では[ある]が、単調だ。": "Este trabalho é fácil, mas é monótono.",
+    "iru/0/鈴木ですが、田中さん[います]か？": "Aqui é o Suzuki; o Tanaka está?",
+    "iru/0/あなたが[いない]と何もできない": "Se você não está, eu não consigo fazer nada.",
+    "iru/0/君が[いた]夏": "o verão em que você estava (comigo)",
+    "iru/0/君と[いた]夏": "o verão em que eu estive com você",
+    "iru/1/彼氏[います]か？": "Você tem namorado?",
+    "iru/3/朝ご飯を食べて[います]か？": "Você está tomando o café da manhã (agora)?",
+    "iru/3/子供が遊んで[いる]。": "As crianças estão brincando.",
+    "iru/4/朝ご飯を食べて[います]か？": "Você tem tomado café da manhã (ultimamente)?",
+    "iru/5/壁には絵がかかって[いる]。": "Há um quadro pendurado na parede.",
+    "iru/5/豚が肥えて[いる]。": "O porco está gordo.",
+}
+# formas de cada verbo que podem aparecer em negrito (conferência do pedaço marcado)
+_F16 = {"aru": {"ある", "あります", "ありました", "あった", "あったら", "あれ"}, "iru": {"いる", "います", "いない", "いた", "いられる"}}
+SENT16 = []; _usados = set()
+for v in ("aru", "iru"):
+    for d in EXI[v]["defs"]:
+        ch = (v, d["id"])
+        if ch not in SN16_PT: continue
+        pt, trecho, grupo = SN16_PT[ch]
+        exige(trecho in d["en"], "sentido %s/%d sem o trecho %r: %s" % (v, d["id"], trecho, d["en"]))
+        exs = []
+        for e in d["ex"]:
+            if e.get("sem_kana"): continue
+            k = "%s/%d/%s" % (v, d["id"], e["jp"])
+            if k not in EX16_PT: continue
+            _usados.add(k)
+            al = re.findall(r"\[([^\]]*)\]", e["jp"]); ak = re.findall(r"\[([^\]]*)\]", e["kana"])
+            exige(len(al) == 1 and al == ak, "exemplo sem um pedaço marcado igual na escrita e na leitura: " + k)
+            exige(al[0] in _F16[v], "pedaço marcado que não é forma de %s: %s" % (v, k))
+            if grupo == "teaux": exige(re.search(r"[てで]\[", e["jp"]) is not None, "exemplo de -te + auxiliar sem て/で antes: " + k)
+            exs.append({"jp": e["jp"].replace("[", "").replace("]", ""), "alvo": al[0], "kana": e["kana"].replace("[", "").replace("]", ""), "en": e["en"], "lit": e["lit"], "pt": EX16_PT[k]})
+        exige(exs, "sentido sem exemplo usado: %s/%d" % ch)
+        SENT16.append({"v": v, "id": d["id"], "pt": pt, "en": d["en"], "grupo": grupo, "kanji": d["kanji"], "ex": exs})
+for k in EX16_PT: exige(k in _usados, "tradução sem exemplo na fonte: " + k)
+# notas de uso: こと が ある (experiência ou possibilidade)
+KGA16_PT = {"練習すれば上達することが[ある]。": "Se você treinar, pode melhorar.", "日本に行ったことが[あります]か。": "Você já foi ao Japão?"}
+_kg = [u for u in EXI["aru"]["usos"] if u["en"].startswith("Used in the form こと が ある")]
+exige(len(_kg) == 1, "nota de uso de こと が ある: %d" % len(_kg))
+KOTO16 = {"en": _kg[0]["en"], "ex": [{"jp": e["jp"].replace("[", "").replace("]", ""), "kana": e["kana"].replace("[", "").replace("]", ""), "en": e["en"], "pt": KGA16_PT[e["jp"]]} for e in _kg[0]["ex"] if e["jp"] in KGA16_PT]}
+exige(len(KOTO16["ex"]) == 2, "exemplos de こと が ある: %d" % len(KOTO16["ex"]))
+# tabela de conjugação de ある: as formas que o site monta (JG09 a JG12) procuradas na tabela da fonte
+_cj = EXI["aru"]["conj"]; exige(_cj and len(_cj["colunas"]) == 16, "tabela de conjugação de ある")
+_todas = [(i, kk, kana, r) for i, c in enumerate(_cj["colunas"]) for kk, kana, r in zip(c["k"], c["kana"], c["r"])]
+REG16 = {"dic": "aru", "masu": "arimasu", "nai": "aranai", "ta": "atta", "te": "atte", "ba": "areba", "vol": "arō", "pass": "arareru", "caus": "araseru", "pot": "areru"}
+CONJ16 = {}
+for f, r in REG16.items():
+    ach = [x for x in _todas if x[3] == r]
+    CONJ16[f] = {"regra": r, "fonte": [{"k": x[1], "kana": x[2], "r": x[3]} for x in ach]}
+_neg = [c for c in _cj["colunas"] if "nai" in c["r"]]
+exige(len(_neg) == 1 and _neg[0]["k"][0] == "無い", "coluna da negativa de ある")
+CONJ16["nai"]["tabela"] = [{"k": k_, "kana": a_, "r": r_} for k_, a_, r_ in zip(_neg[0]["k"], _neg[0]["kana"], _neg[0]["r"])]
+exige(not CONJ16["nai"]["fonte"] and all(CONJ16[f]["fonte"] for f in REG16 if f != "nai"), "regras × tabela de ある mudaram")
+_pn = [x for x in PNAI if x["k"] == "有る"]
+exige(len(_pn) == 1 and _pn[0]["f"]["k"] == "無い", "a negativa de 有る do JG10 não é 無い")
+# いる: o verbete só traz o modelo ichidan (sem as formas por extenso); a nota de uso sobre い, いなく, いず e おらず; as contrações
+exige(EXI["iru"]["ichi"] == "い" and EXI["iru"]["tipo"] == "2", "いる não é ichidan no verbete")
+_in = [u for u in EXI["iru"]["usos"] if "cannot be used conjunctively" in u["en"]]
+_ic = [u for u in EXI["iru"]["usos"] if u.get("pares")]
+exige(len(_in) == 1 and len(_ic) == 1 and len(_ic[0]["pares"]) == 3, "notas de uso de いる")
+IRU16 = {"nota": {"en": _in[0]["en"], "pt": "A forma contínua (ren'yōkei) deste verbo, い, não pode ser usada para ligar orações; no lugar dela se prefere おり (de おる). Ou seja, a forma de ligar orações de いる é おり. As negativas いなく e いず também são evitadas, e se prefere おらず."},
+         "contr": [{"de": p_["de"].replace(" ", ""), "para": p_["para"].replace(" ", "")} for p_ in _ic[0]["pares"]], "contrEn": _ic[0]["en"].replace("(): ", "")}
+# tabela dos auxiliares e tabela dos verbos respeitosos
+AUX16_PT = {"indicates state modification": "indica mudança de estado", "progressive aspect": "aspecto progressivo (ação em andamento)"}
+LIGA16_PT = {"-te form only for trans.": "forma -te, só de verbo transitivo", "-te form for trans.": "forma -te de verbo transitivo", "-te form for intrans.": "forma -te de verbo intransitivo"}
+AUXEX16_PT = {"開いてある": "aberto, e continua aberto", "寝ている": "está dormindo", "閉まっている": "está fechado"}
+exige(len(EXI["aux"]) == 3, "linhas dos auxiliares")
+AUX16 = []
+for a in EXI["aux"]:
+    exige(a["sentido"] in AUX16_PT and a["liga"] in LIGA16_PT and a["para"]["k"] in AUXEX16_PT, "linha de auxiliar sem tradução: %r" % a)
+    AUX16.append(dict(a, sentidoPt=AUX16_PT[a["sentido"]], ligaPt=LIGA16_PT[a["liga"]], paraPt=AUXEX16_PT[a["para"]["k"]]))
+exige([h["dic"]["k"] for h in EXI["hon"]] == ["ある", "いる"] and EXI["hon"][0]["pol"]["k"] == "あります" and EXI["hon"][1]["pol"]["k"] == "います", "tabela dos verbos respeitosos")
+CLS16 = {k: [{"en": e["en"], "k": e["k"], "r": e["r"]} for e in v["ex"]] for k, v in EXI["classes"].items()}
+exige([e["k"] for e in CLS16["estativo"]] == ["いる", "出来る", "要る"], "exemplos dos verbos estativos")
+EXIS = {"sent": SENT16, "koto": KOTO16, "conj": CONJ16, "conjTab": _cj["colunas"], "iru": IRU16, "aux": AUX16, "hon": EXI["hon"], "honRod": EXI["honRodape"], "classes": CLS16,
+        "veja": EXI["aru"]["veja"], "medida": {"sentidos": len(SENT16), "exemplos": sum(len(s["ex"]) for s in SENT16)}}
+
 # ---------------------------------------------------------------- adjetivos (JG11)
 # Banco = os adjetivos que as fontes escrevem com leitura e sentido (páginas de adjetivos e de gramática, e as linhas de adjetivo
 # das tabelas do JG10). À mão: a tradução e o tipo (AJ_PT; o tipo é conferido: -i tem de terminar em い, e -na tem de ter uma forma
@@ -1256,7 +1383,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

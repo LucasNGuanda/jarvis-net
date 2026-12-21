@@ -1262,6 +1262,151 @@ for c, a, b in [("ct_kan", "To express a period of time one may add", "the ka al
     nota17(c, re.sub(r"''+", "", cw), "Japanese counter word", a, b)
 sai["calendario"] = {"meses": meses, "semana": semana, "dias": dias, "jun": jun, "avisoSemana": cal_aviso}
 
+# ---------------------------------------------------------------- 19. existir e estar: aru e iru (JG16)
+# Fontes: os verbetes ある e いる do Wiktionary (texto bruto: sentidos, rótulos, exemplos com leitura em kana e tradução inglesa,
+# notas de uso, tabela de conjugação de ある), a tabela "Some helper auxiliary verbs" e a lista das classes de verbo da
+# "Japanese grammar" e a linha "be (inanimate)" / "be (animate)" da tabela de verbos respeitosos da "Honorific speech in Japanese".
+def _tpl(s, i):
+    """Devolve o fim do modelo {{...}} que começa em i (chaves equilibradas)."""
+    n = 0; j = i
+    while j < len(s):
+        if s.startswith("{{", j): n += 1; j += 2; continue
+        if s.startswith("}}", j):
+            n -= 1; j += 2
+            if n == 0: return j
+            continue
+        j += 1
+    return -1
+def _args2(corpo):
+    out = []; cur = ""; n = 0; m = 0; k = 0
+    while k < len(corpo):
+        if corpo.startswith("{{", k): n += 1; cur += "{{"; k += 2; continue
+        if corpo.startswith("}}", k): n -= 1; cur += "}}"; k += 2; continue
+        if corpo.startswith("[[", k): m += 1; cur += "[["; k += 2; continue
+        if corpo.startswith("]]", k): m -= 1; cur += "]]"; k += 2; continue
+        if corpo[k] == "|" and n == 0 and m == 0: out.append(cur); cur = ""; k += 1; continue
+        cur += corpo[k]; k += 1
+    out.append(cur); return out
+def _inner(s):
+    """Troca os modelos de dentro para fora por texto (os que importam) ou nada."""
+    for _ in range(12):
+        m = re.search(r"\{\{([^{}]*)\}\}", s)
+        if not m: break
+        a = _args2(m.group(1)); nome = a[0].strip(); pos = [x for x in a[1:] if not re.match(r"^\s*\w+=", x)]
+        nom = dict(x.split("=", 1) for x in a[1:] if re.match(r"^\s*\w+=", x))
+        if nome in ("ll", "l", "m", "ja-r", "ja-lg"): t = (nom.get("pos") or (pos[1] if len(pos) > 1 and nome in ("ll", "l", "m") else pos[0] if pos else "")) if nome == "m" else (pos[1] if nome in ("ll", "l") and len(pos) > 1 else pos[0] if pos else "")
+        elif nome in ("n-g", "ng", "m-g", "gloss"): t = pos[0] if pos else ""
+        elif nome == "q": t = "(" + (pos[0] if pos else "") + ")"
+        elif nome == "lb": t = "(" + ", ".join(pos[1:]) + ")"
+        elif nome == "ja-def": t = "[" + ", ".join(pos) + "]"
+        else: t = ""
+        s = s[:m.start()] + t + s[m.end():]
+    return s
+def _lk(s): return re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
+def _txt(s): return re.sub(r"\s+", " ", _lk(_inner(re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", s)))).replace("'''", "").replace("''", "").replace("%", "").strip()
+def _jp(s):
+    """Texto japonês de um exemplo: tira links, % e ^, e marca o pedaço em negrito com [ ]."""
+    s = _lk(_inner(s)).replace("%", "").replace("^", "")
+    return re.sub(r"'''(.*?)'''", r"[\1]", s).strip()
+def _kana(s): return re.sub(r"'''(.*?)'''", r"[\1]", re.sub(r"[%^.\-]", "", _lk(_inner(s)))).strip()
+def _exemplos(linha):
+    out = []
+    for m in re.finditer(r"\{\{(ja-x|ja-usex|ja-x-inline|ja-usex-inline)\|", linha):
+        f = _tpl(linha, m.start())
+        a = _args2(linha[m.start() + 2:f - 2])[1:]
+        nom = dict(x.split("=", 1) for x in a if re.match(r"^(lit|rom|ref|tr)=", x))
+        pos = [x for x in a if not re.match(r"^(lit|rom|ref|tr)=", x)]
+        if len(pos) < 3: out.append({"sem_kana": True, "bruto": linha[m.start():f]}); continue
+        out.append({"jp": _jp(pos[0]), "kana": _kana(pos[1]), "en": _txt(pos[2]), "lit": _txt(nom["lit"]) if "lit" in nom else None, "bruto": linha[m.start():f]})
+    return out
+def _verbete(nome):
+    if not WT: erros.append("sem a pasta dos verbetes (segundo argumento)"); return None
+    cam = os.path.join(WT, nome + ".txt")
+    if not os.path.exists(cam): erros.append("verbete %s não baixado" % nome); return None
+    t = sec_ja(open(cam, encoding="utf-8").read())
+    if not t: erros.append("verbete %s sem seção Japanese" % nome); return None
+    i = t.find("===Etymology 1==="); j = t.find("===Etymology 2===")
+    e1 = t[i:j] if i >= 0 and j > i else t
+    vb = e1[e1.find("====Verb===="):]
+    defs = []; pilha = {}; usos = []; em_uso = False
+    for ln in vb.split("\n"):
+        if ln.startswith("=====Usage notes"): em_uso = True; continue
+        if ln.startswith("====") or ln.startswith("=====") and not ln.startswith("=====Usage"): em_uso = em_uso and not ln.startswith("=====Conj") and not ln.startswith("====")
+        if em_uso:
+            m = re.match(r"^(\*+)(:?)\s*(.*)$", ln)
+            if not m: continue
+            if m.group(2): 
+                if usos:
+                    usos[-1]["ex"] += _exemplos(ln)
+                    pr = re.match(r"^\*+:\s*\{\{ja-r\|([^|{}]*)\|linkto=-\}\}\s*→\s*\{\{ja-r\|([^|{}]*)\|linkto=-\}\}", ln)
+                    if pr: usos[-1].setdefault("pares", []).append({"de": pr.group(1), "para": pr.group(2)})
+            else: usos.append({"nivel": len(m.group(1)), "en": _txt(m.group(3)), "bruto": m.group(3), "ex": _exemplos(ln)})
+            continue
+        m = re.match(r"^(#+)([:*]*)\s*(.*)$", ln)
+        if not m: continue
+        nv = len(m.group(1))
+        if not m.group(2):
+            d = {"id": len(defs), "nivel": nv, "pai": pilha.get(nv - 1), "en": _txt(m.group(3)), "bruto": m.group(3),
+                 "rot": re.findall(r"\{\{lb\|ja\|([^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*)\}\}", m.group(3)),
+                 "kanji": re.findall(r"\{\{ja-def\|([^{}]*)\}\}", m.group(3)), "ex": []}
+            d["rot"] = [_txt(x).replace("|", ", ") for x in d["rot"]]
+            defs.append(d); pilha[nv] = d["id"]
+            for k in list(pilha): 
+                if k > nv: del pilha[k]
+        elif m.group(2).startswith(":") and not m.group(2).startswith(":*") and defs:
+            if "{{syn|" in ln: continue
+            alvo = pilha.get(nv)
+            if alvo is not None: defs[alvo]["ex"] += _exemplos(ln)
+    conj = None
+    mc = re.search(r"\{\{ja-verbconj\|", vb)
+    if mc:
+        f = _tpl(vb, mc.start()); a = _args2(vb[mc.start() + 2:f - 2])[1:]
+        if (len(a) - 1) % 3: erros.append("%s: ja-verbconj com %d argumentos" % (nome, len(a)))
+        conj = {"lema": a[0], "colunas": [{"k": [_lk(x) for x in a[i_].split("<br>")], "kana": [_lk(x) for x in a[i_ + 1].split("<br>")], "r": a[i_ + 2].split("<br>")} for i_ in range(1, len(a) - 2, 3)]}
+    mi = re.search(r"\{\{ja-ichi\|([^{}]*)\}\}", vb)
+    tipo = re.search(r"\{\{ja-verb\|[^{}]*type=(\w+)[^{}]*tr=(\w+)", vb)
+    return {"defs": defs, "usos": usos, "conj": conj, "ichi": mi.group(1) if mi else None, "tipo": tipo.group(1) if tipo else None, "tr": tipo.group(2) if tipo else None,
+            "veja": [_txt(x) for x in re.findall(r"^\* (.*)$", e1[e1.find("====See also===="):] if "====See also====" in e1 else "", re.M)]}
+ex_aru = _verbete("ある"); ex_iru = _verbete("いる")
+if WT: sai["fontes"].append({"nome": "Wiktionary (en), verbetes ある e いる", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
+# tabela dos verbos auxiliares da "Japanese grammar": as linhas de ある e いる
+a_ = gr.find("'''Some helper auxiliary verbs'''"); b_ = gr.find("\n|}", a_); aux16 = []; atual = None
+for bl in gr[a_:b_].split("\n|-")[1:]:
+    cel = [c.strip() for c in re.split(r"\n\|(?:rowspan=\"\d\"\|)?", "\n" + bl.strip()) if c.strip()]
+    m = re.match(r"\{\{nihongo3\|'([^']*)' \[(\w+)\]\|([^|{}]*)\|([^|{}]*)\}\}", cel[0]) if cel else None
+    if m: atual = {"en": m.group(1), "classe": m.group(2), "k": m.group(3), "r": m.group(4)}; cel = cel[1:]
+    elif cel and cel[0].startswith("{{nihongo"): atual = None
+    if not atual or atual["k"] not in ("ある", "いる"): continue
+    if len(cel) < 4: continue
+    ex = re.findall(r"\{\{nihongo3\|'([^']*)'\|([^|{}]*)\|([^|{}]*)\}\}", cel[3])
+    aux16.append({"aux": atual["k"], "r": atual["r"], "classe": atual["classe"], "grupo": cel[0], "liga": limpa(cel[1].replace("<br />", " ").replace("{{transliteration|ja|-te}}", "-te")), "sentido": cel[2],
+                  "de": {"en": ex[0][0], "k": ex[0][1], "r": ex[0][2]} if ex else None, "para": {"en": ex[1][0], "k": ex[1][1], "r": ex[1][2]} if len(ex) > 1 else None})
+if len(aux16) != 3: erros.append("linhas de ある e いる na tabela dos auxiliares: %d" % len(aux16))
+# classes de verbo da "Japanese grammar"
+cls16 = {}
+for nome, cab in (("estativo", "; Stative verbs:"), ("continuo", "; Continual verbs:"), ("pontual", "; Punctual verbs:")):
+    i_ = gr.find(cab)
+    if i_ < 0: erros.append("classe de verbo sem frase: " + cab); continue
+    ln = gr[i_:gr.find("\n", i_)]
+    cls16[nome] = {"bruto": ln, "ex": [{"en": m.group(1), "k": m.group(2), "r": m.group(3)} for m in re.finditer(r"\{\{nihongo3?\|\"([^\"]*)\"\|([^|{}]*)\|([^|{}]*)\}\}", ln)]}
+for c, a, b in [
+    ("ex_estat", "Stative verbs: indicate existential properties", "because they are semantically continuative already."),
+    ("ex_cont", "Continual verbs: conjugate with the auxiliary", "to indicate the progressive aspect."),
+    ("ex_pont", "Punctual verbs: conjugate with", "or a continuing state after some action.")]:
+    nota10(c, re.sub(r"''+", "", gr), "Japanese grammar", a, b)
+# linha "be (inanimate)" e "be (animate)" da tabela de verbos respeitosos
+hon_ = le("Honorific_speech_in_Japanese"); hon16 = []
+for cab in ("| be ''(inanimate)''<sup>1</sup>", "| be ''(animate)''<sup>1</sup>"):
+    i_ = hon_.find(cab)
+    if i_ < 0: erros.append("tabela de verbos respeitosos sem a linha " + cab); continue
+    bl = hon_[i_:hon_.find("\n|-", i_)]
+    cel = bl.split("\n")[1:]
+    def _hk(c):
+        m = re.search(r"\{\{nihongo krt\|\|([^|{}]*)\|([^|{}]*)\}\}", c); return {"k": m.group(1), "r": m.group(2)} if m else None
+    hon16.append({"en": limpa(cab.strip("| ").replace("<sup>1</sup>", "")).replace("''", ""), "dic": _hk(cel[0]), "pol": _hk(cel[1]), "resp": _hk(cel[2]), "hum": _hk(cel[3])})
+i_ = hon_.find(":<sup>1</sup> The distinction"); hon_rod = limpa(hon_[i_:hon_.find("\n", i_)].replace(":<sup>1</sup>", "")).strip()
+sai["existir"] = {"aru": ex_aru, "iru": ex_iru, "aux": aux16, "classes": cls16, "hon": hon16, "honRodape": hon_rod}
+
 if erros:
     print("\n".join("ERRO " + e for e in erros)); sys.exit(1)
 with open(os.path.join(AQUI, "dadosJA.json"), "w", encoding="utf-8") as f:

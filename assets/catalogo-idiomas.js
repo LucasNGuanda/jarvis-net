@@ -94,7 +94,7 @@ window.CATALOGO.push(
     ["JG13","Forma de dicionário e fala informal",[],true],
     ["JG14","Numerais e contadores",[],true],
     ["JG15","Horas, datas e tempo",[],true],
-    ["JG16","Existir e estar: aru e iru",[]],
+    ["JG16","Existir e estar: aru e iru",[],true],
     ["JG17","Querer, poder e dever",[]],
     ["JG18","Perguntas e palavras interrogativas",[]],
     ["JG19","Juntar orações: conectores e orações que explicam um substantivo",[]],
