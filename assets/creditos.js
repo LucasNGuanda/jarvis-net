@@ -59,7 +59,7 @@
   C.EQ_OPENSTAX = ["EQ08", "EQ09", "EQ11"];
   C.TATOEBA = ["RL01", "RL02", "RL03", "RL06"]; /* temas de leitura do russo com frases do Tatoeba */
   C.TATOEBA_DE = ["DL01", "DL02", "DL03"]; /* temas de leitura do alemão com frases do Tatoeba */
-  C.TATOEBA_JA = ["JL01", "JL02"]; /* temas de leitura do japonês com frases do Tatoeba */
+  C.TATOEBA_JA = ["JL01", "JL02", "JL06"]; /* temas de leitura do japonês com frases do Tatoeba */
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;

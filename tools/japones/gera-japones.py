@@ -553,7 +553,7 @@ for w, v in sorted(D.get("kata_wt", {}).items()):
     d = next((t for t in v["defs"] if alvo in t.lower()), None)
     r = romaji(w)
     if not d or r is None: fora_wt.append(w); continue   # a palavra em inglês exigida não está em nenhuma definição do verbete: fica fora
-    KATA.append({"k": w, "r": r, "en": d[:80], "pt": KW_PT[w], "g": "nome" if w in ("ブラジル", "ドイツ", "ロシア", "インド", "アメリカ") else "emprestada", "de": "wt", "lingua": LING.get(v.get("lingua") or "", v.get("lingua")), "origem": v.get("origem")})
+    KATA.append({"k": w, "r": r, "en": d[:80], "pt": KW_PT[w], "g": "nome" if w in ("ブラジル", "ドイツ", "ロシア", "インド", "アメリカ") else "emprestada", "de": "wt", "lingua": LING.get(v.get("lingua") or "", v.get("lingua")), "origem": v.get("origem"), "clip": v.get("clip"), "outras": v.get("outras") or []})
 
 # ---------------------------------------------------------------- kanji em palavras: o que as fontes escrevem com a leitura (JG04)
 # (palavra, leitura) → [tradução do site, o que a FONTE diz da leitura (kun | on | on-on | kun-on | None = a frase não diz), nota em que está, pedaço da nota que sustenta]
@@ -1783,7 +1783,7 @@ def _voc(w, trecho, pt, grupo, tema):
                 ks = [c for c in w if re.match(r"[\u4e00-\u9fff\u3005]", c)]
                 partes = [p for p in (v["etim"] or {}).get("partes", [])] if v["etim"] else ([[c, kt[i]] for i, c in enumerate(ks)] if len(kt) == len(ks) and ks else [])
                 tipo = {"1": "godan", "2": "ichidan", "suru": "suru"}.get(s["tipo"]) if s["cl"] == "verbo" else None
-                return {"k": w, "kana": kana, "kanas": s["kana"], "cl": s["cl"], "tipo": tipo, "en": d["en"], "rot": d["rot"], "pt": pt, "grupo": grupo, "partes": partes, "bor": v.get("bor"), "tema": tema, "defs": [e["en"] for e in s["defs"]]}
+                return {"k": w, "kana": kana, "kanas": s["kana"], "cl": s["cl"], "tipo": tipo, "en": d["en"], "rot": d["rot"], "pt": pt, "grupo": grupo, "partes": partes, "bor": v.get("bor"), "orig": s.get("orig") or [], "tema": tema, "defs": [e["en"] for e in s["defs"]]}
     erros.append("vocabulário: %s sem definição com %r" % (w, trecho)); return None
 VM_PT = [
     ["数学", "mathematics", "matemática", "a área"],
@@ -1810,10 +1810,30 @@ LX_PT = [
     ["はい", "yes; okay", "sim; certo"], ["うるさい", "shut up", "cale a boca! (interjeição)"], ["いい", "(colloquial, informal) good", "bom"],
     ["ちょっと", "slightly, a little", "um pouco (de tempo, de quantidade ou de grau)"], ["ミス", "mistake, error", "erro"],
     ["トム", "Tom", "Tom (nome próprio)"], ["トイレ", "bathroom, restroom", "banheiro"], ["ママ", "(childish) mama", "mamãe"], ["パパ", "(childish) papa", "papai"],
+    ["好き", "liked, likable", "de que se gosta (gostar de)"],
 ]
 VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
 VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
 LEX = [x for x in (_voc(a, b, c, "", "JL") for a, b, c in LX_PT) if x]
+# JL06: palavras em katakana com mais de uma origem no verbete (uma entrada de etimologia por origem; a primeira emprestada de cada
+# entrada). À mão só a tradução do sentido de cada origem (KTET_PT, chave "palavra|língua:palavra de origem"); o gerador recusa origem
+# sem tradução e tradução sem origem.
+KTET_PT = {"バス|en:bus": "ônibus (e, em computação, barramento)", "バス|en:bath": "banho, banheira", "バス|en:bass": "um peixe (o verbete escreve só bass, \"fish\")", "バス|de:Bass": "baixo (a voz grave; o contrabaixo)",
+           "パン|pt:pão": "pão", "パン|en:pan": "panela; panorâmica (no cinema); fazer uma panorâmica", "パン|grc:Πάν": "Pã (o deus grego); Pã (a lua de Saturno)"}
+KTET = {}
+for w_ in ("バス", "パン"):
+    v_ = VOCD.get(w_)
+    if not v_: erros.append("JL06: verbete %s não baixado" % w_); continue
+    ets = []
+    for s_ in v_["secs"]:
+        o_ = next((x for x in s_["orig"] if x[0] == "bor"), None) or (s_["orig"][0] if s_["orig"] else None)
+        if not o_: continue
+        ch = "%s|%s:%s" % (w_, o_[1], o_[2])
+        if ets and ets[-1]["ch"] == ch: ets[-1]["defs"] += [d["en"] for d in s_["defs"]]; ets[-1]["cl"].append(s_["cl"]); continue
+        ets.append({"ch": ch, "l": o_[1], "w": o_[2], "cl": [s_["cl"]], "defs": [d["en"] for d in s_["defs"]], "pt": KTET_PT.get(ch), "alt": [[x[1], x[2]] for x in s_["orig"] if x[0] == "bor" and x is not o_]})
+        exige(ch in KTET_PT, "JL06: origem %s sem tradução" % ch)
+    KTET[w_] = ets
+for ch in KTET_PT: exige(any(e["ch"] == ch for v in KTET.values() for e in v), "JL06: tradução %s sem origem no verbete" % ch)
 exige(len(set(x["k"] for x in VOCM + VOCF)) == len(VOCM + VOCF), "vocabulário: palavra repetida nas listas")
 
 # Dicionário de kanji (JL08): os 214 radicais de Kangxi (Wikipedia "Kangxi radicals", sentido em inglês e nome japonês da tabela) e,
@@ -1876,6 +1896,18 @@ LT_PT = {
     10798004: ["Isto é uma frase?", "JL02", "sentence"], 11588172: ["Estou ouvindo passos.", "JL02", "footsteps"], 11648687: ["As aulas começam em abril.", "JL02", "April"], 168964: ["É primeiro de abril.", "JL02", "April first"],
     3507479: ["Um é azul.", "JL02", "blue"], 175677: ["A lua apareceu.", "JL02", "moon"], 869273: ["Aquele livro é pequeno.", "JL02", "small"], 10624307: ["Você é professor?", "JL02", "teacher"], 11029578: ["Que cachorro grande!", "JL02", "big dog"],
     11052427: ["O professor está ali.", "JL02", "over there"],
+    # JL06: frases com palavras emprestadas em katakana
+    164115: ["Não use a minha caneta.", "JL06", "my pen"], 174630: ["É um piano velho.", "JL06", "old piano"], 178709: ["Eu te dou esta câmera.", "JL06", "this camera"],
+    198222: ["Lá vem o ônibus.", "JL06", "bus"], 202412: ["Está embaixo da mesa.", "JL06", "under the table"], 205454: ["Isso é uma televisão.", "JL06", "TV"],
+    229711: ["Aquilo é uma câmera velha.", "JL06", "old camera"], 229736: ["Aquilo é uma mesa.", "JL06", "table"], 878467: ["Onde tem um restaurante?", "JL06", "restaurant"],
+    924916: ["Você toma café?", "JL06", "coffee"], 1274165: ["Que tal um café?", "JL06", "coffee"], 2684821: ["De quem é este violão?", "JL06", "guitar"],
+    5348327: ["Onde fica o hotel?", "JL06", "hotel"], 6828238: ["Você toma suco?", "JL06", "juice"], 8532660: ["Pode ver televisão.", "JL06", "television"],
+    8828985: ["O Tom joga futebol?", "JL06", "soccer"], 9176287: ["Quando o ônibus vem?", "JL06", "bus"], 9344335: ["Será que o Tom joga tênis?", "JL06", "tennis"],
+    9699016: ["O Tom não vê o noticiário.", "JL06", "news"], 10793155: ["Tem um hotel aí.", "JL06", "hotel"], 11071139: ["Você não viu a minha câmera?", "JL06", "my camera"],
+    11535697: ["Chame um táxi.", "JL06", "taxi"], 11624070: ["Eu te mando uma mensagem.", "JL06", "text you"], 12488285: ["Será que tem piano?", "JL06", "piano"],
+    10895580: ["De quem é esta câmera?", "JL06", "camera"], 11065664: ["Você não tem televisão?", "JL06", "television"], 12829702: ["Chegou a mensagem?", "JL06", "text"],
+    10177350: ["Você viu o noticiário de hoje?", "JL06", "news today"], 9194985: ["Você não vê televisão?", "JL06", "TV"], 9471582: ["Você joga tênis?", "JL06", "tennis"],
+    10739232: ["De que tipo de pão você gosta?", "JL06", "bread"],
 }
 LEIT = []
 for i_, (pt_, tema_, tr_) in LT_PT.items():
@@ -1971,7 +2003,7 @@ ADJS = {"lista": AJ, "formaPt": AJF_PT, "comum": [{"lin": li["lin"], "f": _FCOM[
 NOTAS = {k: {"en": v["en"], "pt": NOTAS_PT.get(k, ""), "pagina": v["pagina"]} for k, v in D["notas"].items()}
 sai = {
     "FONTES": [[f["nome"], f["url"], f["lic"]] for f in D["fontes"]],
-    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO, "VOCM": VOCM, "VOCF": VOCF, "LEX": LEX, "LEIT": LEITS, "DIC": DIC,
+    "KANA": KANA, "LINHAS": LINHAS, "NOTAS": NOTAS, "EX": EX, "KANJI": KANJI, "EXT": EXT, "KATA": KATA, "KJW": KJW, "FURI": FURI, "KJN": KJN, "FRASES": FRASES, "PARTS": PARTS, "COP": COP, "MED_FR": MED_FR, "PUSOS": PUSOS, "PCONTR": PCONTR, "ELEF": ELEF, "NOMS": NOMS, "VERBS": VERBS, "PASS": PASS, "ADJS": ADJS, "TE": TE, "INFO": INFO, "NUMS": NUMS, "CAL": CAL, "EXIS": EXIS, "DEVER": DEVER, "PERG": PERG, "JUNT": JUNT, "KEIGO": KEIGO, "VOCM": VOCM, "VOCF": VOCF, "LEX": LEX, "KTET": KTET, "LEIT": LEITS, "DIC": DIC,
     "MEDIDA": {"base": 46, "antigas": 2, "marca": 25, "comb": 36, "regraComb": [36, 36], "romaji": MED_ROM, "kanji": MED_KJ},
 }
 chaves = list(sai)

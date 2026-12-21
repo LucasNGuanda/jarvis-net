@@ -56,7 +56,7 @@
   Z.ltPartOps = (k) => { const r = PART[k], fora = (Z.PU_NAO || {})[r] || []; return Object.keys(PART).filter((y) => y !== k && !fora.includes(PART[y]) && !((Z.PU_NAO || {})[PART[y]] || []).includes(r)); };
 
   /* ---------- laboratórios ---------- */
-  /* nome: "Leitor: clique no pedaço e veja de onde ele vem" · matéria: Japonês · tema: JL01, JL02 */
+  /* nome: "Leitor: clique no pedaço e veja de onde ele vem" · matéria: Japonês · tema: JL01, JL02, JL06 */
   SIM.jaLeitor = (el, F, op = {}) => { const L = op.frases || []; let k = 0, furi = true, rom = false, trad = false, sel = -1;
     el.insertAdjacentHTML("beforeend", `<div class="bts" style="justify-content:center;flex-wrap:wrap"><button class="bt peq" data-a="ant">◀ anterior</button><button class="bt peq" data-a="prox">próxima ▶</button><button class="bt peq" data-a="furi" aria-pressed="true">furigana</button><button class="bt peq" data-a="rom" aria-pressed="false">romaji</button><button class="bt peq" data-a="trad" aria-pressed="false">tradução</button></div><div class="palco" data-v="pal" style="padding:12px;text-align:center"></div><div class="bts" data-v="ps" style="justify-content:center;flex-wrap:wrap;gap:6px"></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s);
@@ -72,12 +72,12 @@
       else if (a === "furi" || a === "rom" || a === "trad") { if (a === "furi") furi = !furi; if (a === "rom") rom = !rom; if (a === "trad") trad = !trad; b.setAttribute("aria-pressed", String(a === "furi" ? furi : a === "rom" ? rom : trad)); desenha(); } });
     SIM.jaLeitor._ult = { est: () => ({ k, id: L[k].id, sel, furi, rom, trad, pecas: Z.ltPecas(L[k]).map((t) => t.t) }), poe: (n) => vai(n), clica: (i) => { sel = i; desenha(); } }; desenha(); };
 
-  /* nome: "Qual é a tradução? Leia e escolha" · matéria: Japonês · tema: JL01, JL02 */
+  /* nome: "Qual é a tradução? Leia e escolha" · matéria: Japonês · tema: JL01, JL02, JL06 */
   SIM.jaLeTraduz = (el, F, op = {}) => { const L = op.frases || [], pts = [...new Set(L.map((f) => f.pt))];
     Z.quiz(el, L, (f) => ({ id: f.id, pal: `<p>${Z.ltRuby(f, 28)}</p><small>Qual é a tradução?</small>`, certa: { v: f.pt, h: esc(f.pt) }, erradas: pts.filter((p) => p !== f.pt).map((p) => ({ v: p, h: esc(p) })),
       dica: "Ache primeiro o verbo, o adjetivo ou a cópula: ficam no fim da frase.", porque: `${esc(f.pt)} <small>(tradução do site)</small> · <span lang="en">"${esc(f.en)}"</span> <small>(Tatoeba nº ${f.id})</small>` }), "jaLeTraduz"); };
 
-  /* nome: "Que partícula a fonte usa aqui?" · matéria: Japonês · tema: JL01, JL02 */
+  /* nome: "Que partícula a fonte usa aqui?" · matéria: Japonês · tema: JL01, JL02, JL06 */
   SIM.jaLeParticula = (el, F, op = {}) => { const P = Z.ltLacunas(op.frases || []);
     Z.quiz(el, P, (x) => ({ id: x.f.id + ":" + x.i, pal: `<p>${Z.ltRuby(x.f, 28, { i: x.i, n: x.t.length }, true)}</p><p>${esc(x.f.pt)} <small>(tradução do site)</small></p><small>Que partícula a frase da fonte tem no lugar do traço?</small>`,
       certa: { v: x.t, h: jp(x.t, 22) }, erradas: Z.ltPartOps(x.t).map((y) => ({ v: y, h: jp(y, 22) })),
@@ -86,7 +86,7 @@
   /* nome: "Remonte a frase: ponha os pedaços na ordem da fonte" · matéria: Japonês · tema: JL02 */
   // blocos para remontar: pedaços do leitor, com os kanji soltos vizinhos juntos (a ordem das letras de uma palavra não é o treino)
   Z.ltBlocos = (f) => { const out = []; Z.ltPecas(f).forEach((t) => { const u = out[out.length - 1]; if (u && u.kj && t.tipo === "kanji") u.t += t.t; else out.push({ t: t.t, kj: t.tipo === "kanji" }); }); return out.map((x) => x.t); };
-  /* nome: "Remonte a frase: ponha os pedaços na ordem da fonte" · matéria: Japonês · tema: JL01, JL02 */
+  /* nome: "Remonte a frase: ponha os pedaços na ordem da fonte" · matéria: Japonês · tema: JL01, JL02, JL06 */
   SIM.jaLeMonta = (el, F, op = {}) => { const L = (op.frases || []).filter((f) => { const n = Z.ltBlocos(f).length; return n >= 3 && n <= 8; }); let rnd = Math.random, k = 0, pecas = [], feitas = [], certas = 0, total = 0, fim = false;
     el.insertAdjacentHTML("beforeend", `<div class="palco" data-v="pal" style="padding:12px;text-align:center"></div><div class="bts" data-v="ps" style="justify-content:center;flex-wrap:wrap;gap:6px"></div><div class="bts" style="justify-content:center"><button class="bt peq" data-a="apaga">desfazer</button><button class="bt peq" data-a="prox">outra frase</button></div><div class="leitor" data-v="lt"></div><div class="status" data-v="st"></div>`);
     const q = (s) => el.querySelector(s), alvo = () => Z.ltBlocos(L[k]);
@@ -169,6 +169,7 @@
       F.secao("traduz", "Treino 1: escolher a tradução", R`<p>Leia a frase inteira antes de olhar as opções.</p><div id="lab-quiz"></div>`),
       F.secao("particula", "Treino 2: a partícula que falta", R`<p>A tradução está na tela; falta uma partícula na frase japonesa. As opções nunca trazem outra partícula que também daria uma frase possível ali.</p><div id="lab-part"></div>`),
       F.secao("monta", "Treino 3: remontar a frase", R`<p>Os pedaços (o corte do leitor, com os kanji soltos vizinhos juntos) estão embaralhados. Ponha-os na ordem da fonte.</p><div id="lab-monta"></div>`),
+      cfg.secoes || "",
       F.secao("caixas", "Olho vivo", R`
         ${F.caixa("fisico", cfg.pense, "Pense como leitor")}
         ${F.caixa("pegadinha", cfg.pegadinha)}

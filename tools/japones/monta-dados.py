@@ -213,6 +213,19 @@ def sec_ja(s):
     if i < 0: return None
     m = re.search(r"\n==[^=\n]+==\n", s[i + 12:])
     return s[i:i + 12 + m.start()] if m else s[i:]
+def origens(ln):
+    """Origens escritas numa linha de etimologia, na ordem: [tipo, língua, palavra]. tipo = "bor" (emprestada: bor, bor+, lbor),
+    "der" (derivada: der, inh) ou "clip" (encurtamento: clip of / etymon :clip, língua "ja"). Parâmetros com nome (sort=...) são ignorados."""
+    sai_ = []
+    for m in re.finditer(r"\{\{(bor\+?|lbor|der|inh|clip of|clipping of)\|([^{}]*)\}\}", ln):
+        a = [x.strip() for x in m.group(2).split("|") if "=" not in x]
+        if not a or a[0] != "ja": continue
+        if m.group(1) in ("clip of", "clipping of"):
+            if len(a) > 1 and a[1]: sai_.append(["clip", "ja", a[1]])
+            continue
+        if len(a) > 2 and a[2]: sai_.append(["bor" if m.group(1).startswith(("bor", "lbor")) else "der", a[1], a[2]])
+    for m in re.finditer(r"\{\{etymon\|ja\|:clip\|([^|{}]+)", ln): sai_.append(["clip", "ja", m.group(1).strip()])
+    return sai_
 if WT:
     sai["fontes"].append({"nome": "Wiktionary (en), verbetes dos kanji", "url": "https://en.wiktionary.org/wiki/", "lic": LIC})
     for x in kanji:
@@ -285,10 +298,14 @@ if WT:
         if not t: continue
         defs = [limpa(re.sub(r"\{\{[^{}]*\}\}", "", d)).strip(" :;,") for d in re.findall(r"^# ([^\n]+)", t, re.M)]
         defs = [d for d in defs if d]
-        em = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|(\w[\w-]*)\|([^|}]+)", t)
+        ors = [o for o in origens(t) if o[0] != "clip"]   # a primeira origem do verbete (parâmetros com nome, como sort=, ficam fora)
+        bloco1 = re.split(r"\n=+\s*(?:Noun|Verb|Proper noun|Adjective|Etymology 2)\s*=+", t)[0]   # a etimologia de cima da primeira classe
+        outras = [[o[1], o[2]] for o in origens(bloco1) if o[0] == "bor"][1:]   # outras emprestadas citadas na mesma etimologia ("possibly via")
+        em = re.search(re.escape("{{") + r"[^{}]*" + re.escape(ors[0][2]), t) if ors else None
+        em_l = ors[0][1] if ors else None; em_or = ors[0][2] if ors else None
         cl = re.search(r"\{\{ja-(noun|pos\|proper|pos\|[a-z]+|verb|adj)", t)
         if not defs: continue
-        kwt[w] = {"defs": defs[:4], "lingua": em.group(1) if em else None, "origem": em.group(2) if em else None, "classe": cl.group(1) if cl else None, "trecho": (em.group(0) + " … " if em else "") + "# " + defs[0]}
+        kwt[w] = {"defs": defs[:4], "lingua": em_l, "origem": em_or, "clip": next((o[2] for o in origens(t) if o[0] == "clip"), None), "outras": outras, "classe": cl.group(1) if cl else None, "trecho": (em.group(0) + " … " if em else "") + "# " + defs[0]}
 sai["kata_wt"] = kwt
 
 # ---------------------------------------------------------------- 7. kanji: leituras on e kun, okurigana, furigana e as palavras que a fonte escreve com a leitura
@@ -1782,14 +1799,18 @@ def _vocab25(nome):
     if m:   # primeiro argumento sem nome (o verbete pode trazer sort=... antes)
         livres = [x.strip() for x in m.group(1).split("|") if "=" not in x and x.strip()]
         bor = livres[0] if livres else None
-    secs = []; atual = None
+    secs = []; atual = None; orig = []   # orig = origem lida na etimologia de cima da classe: [[língua, palavra], ...] na ordem do verbete
     for ln in t.split("\n"):
         h = re.match(r"^(=+)\s*([^=]+?)\s*=+\s*$", ln)
         if h:
             nm = h.group(2); atual = None
-            if nm in POS25: atual = {"pos": nm, "cl": POS25[nm], "kana": [], "tipo": None, "infl": None, "defs": []}; secs.append(atual)
+            if nm.startswith("Etymology"): orig = []
+            if nm in POS25: atual = {"pos": nm, "cl": POS25[nm], "kana": [], "tipo": None, "infl": None, "defs": [], "orig": orig}; secs.append(atual)
             continue
-        if not atual: continue
+        if not atual:
+            orig.extend(origens(ln))
+            continue
+        if not atual["defs"] and not orig: orig.extend(o for o in origens(ln) if o[0] == "clip")   # "clip of" na própria definição
         hm = re.match(r"^\{\{ja-(noun|verb|adj|pos|verb-suru|phrase)\|([^{}]*)\}\}", ln)
         if hm and not atual["kana"]:
             a = hm.group(2).split("|"); nom = dict(x.split("=", 1) for x in a if "=" in x); pos_ = [x for x in a if "=" not in x]
