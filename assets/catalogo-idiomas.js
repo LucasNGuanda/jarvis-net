@@ -108,7 +108,7 @@ window.CATALOGO.push(
     ["JL05","Vocabulário de física em japonês",[],true],
     ["JL06","Palavras emprestadas em katakana",[]],
     ["JL07","Frases para o dia a dia de um intercâmbio",[]],
-    ["JL08","Como usar um dicionário de kanji",[]],
+    ["JL08","Como usar um dicionário de kanji",[],true],
   ] },
 );
 })();
