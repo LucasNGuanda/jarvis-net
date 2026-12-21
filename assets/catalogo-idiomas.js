@@ -101,7 +101,7 @@ window.CATALOGO.push(
     ["JG20","Keigo: os níveis de polidez",[],true],
   ] },
   { id:"JL", area:"japleit", letra:"JL", cor:"--mK3", nome:"Leitura", desc:"Frases e textos curtos, os kanji do primeiro ano e o vocabulário de exatas.", temas:[
-    ["JL01","Frases só em kana",[]],
+    ["JL01","Frases só em kana",[],true],
     ["JL02","Os kanji do primeiro ano em palavras",[],true],
     ["JL03","Textos curtos com furigana",[]],
     ["JL04","Vocabulário de matemática em japonês",[],true],

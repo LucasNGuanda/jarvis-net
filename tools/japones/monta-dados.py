@@ -1778,8 +1778,10 @@ def _vocab25(nome):
         a = [x for x in m.group(1).split("|") if "=" not in x]
         etim = {"partes": [[a[i].strip(), a[i + 1].strip().replace("-", "")] for i in range(0, len(a) - 1, 2)], "bruto": m.group(0)[:300]}
     bor = None
-    m = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|en\|([^{}|]*)", t)
-    if m: bor = m.group(1).strip()
+    m = re.search(r"\{\{(?:bor|bor\+|der|lbor)\|ja\|en\|([^{}]*)\}\}", t)
+    if m:   # primeiro argumento sem nome (o verbete pode trazer sort=... antes)
+        livres = [x.strip() for x in m.group(1).split("|") if "=" not in x and x.strip()]
+        bor = livres[0] if livres else None
     secs = []; atual = None
     for ln in t.split("\n"):
         h = re.match(r"^(=+)\s*([^=]+?)\s*=+\s*$", ln)
@@ -1793,6 +1795,8 @@ def _vocab25(nome):
             a = hm.group(2).split("|"); nom = dict(x.split("=", 1) for x in a if "=" in x); pos_ = [x for x in a if "=" not in x]
             if hm.group(1) == "pos": pos_ = pos_[1:]
             atual["kana"] = [re.sub(r"[%^.\-\s]", "", x) for x in pos_ if re.match(r"^[\u3040-\u30ff%^.\-\s]+$", x)]
+            # sinal de repetição do kana (ヽ, ゝ) no cabeçalho: escreve a letra de novo (ママ vem como マヽ)
+            atual["kana"] = [re.sub(r"(.)[ヽゝ]", r"\1\1", x) for x in atual["kana"]]
             atual["tipo"] = nom.get("type"); atual["infl"] = nom.get("infl")
             if hm.group(1) == "verb-suru": atual["tipo"] = "suru"
             continue

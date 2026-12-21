@@ -22,7 +22,9 @@ module.exports = async (p, ok, cod, esp) => {
   ok(a.ruins.length === 0 && a.n === esp.n, `${cod}: ${a.n} frases com licença e autor; pedaços e leituras refazem a frase e a furigana`, JSON.stringify(a.ruins.slice(0, 6)));
   ok(a.on === a.M.on && a.kun === a.M.kun && a.nem === a.M.nem && (esp.on === undefined || (a.on === esp.on && a.kun === esp.kun && a.nem === esp.nem)), `${cod}: on ${a.on}, kun ${a.kun}, fora da tabela ${a.nem} (recontado na tabela bruta)`, JSON.stringify([a.M.on, a.M.kun, a.M.nem]));
   ok(a.M.banco === esp.banco && a.M.letras === esp.letras && a.M.fora === esp.fora, `${cod}: o leitor lê ${a.M.banco} de ${a.M.letras} letras pelas tabelas (${a.M.kjSolto} em kanji soltos, ${a.M.fora} sem leitura)`, JSON.stringify(a.M));
-  ok(a.desmente > 0, `${cod}: sem a furigana o leitor aceitaria ${a.desmente} pedaço(s) com leitura que a frase desmente (a furigana serve)`);
+  // frases só em kana (JL01): a furigana é o próprio texto, e não há o que desmentir
+  if (esp.soKana) ok(a.desmente === 0 && a.on + a.kun + a.nem === 0, `${cod}: frases só em kana: nenhum kanji, nada a desmentir`);
+  else ok(a.desmente > 0, `${cod}: sem a furigana o leitor aceitaria ${a.desmente} pedaço(s) com leitura que a frase desmente (a furigana serve)`);
   ok(a.ops.every((o) => o.length >= 4), `${cod}: ${a.lac} lacunas de partícula, todas com pelo menos 4 opções erradas`, JSON.stringify(a.ops.map((o) => o.length)));
 
   const b = await p.evaluate(() => { const ruins = [], q = (s) => document.querySelector(s);

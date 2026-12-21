@@ -1804,7 +1804,13 @@ VF_PT = [
     ["電子", "electron", "elétron", "eletricidade"], ["電気", "electricity", "eletricidade", "eletricidade"], ["電流", "electric current", "corrente elétrica", "eletricidade"], ["電圧", "voltage", "tensão elétrica", "eletricidade"], ["抵抗", "(electric) resistance", "resistência elétrica", "eletricidade"], ["磁石", "magnet", "ímã", "eletricidade"],
     ["光", "physically perceived light", "luz", "ondas e luz"], ["波", "a wave", "onda", "ondas e luz"], ["振動", "oscillation", "oscilação, vibração", "ondas e luz"],
 ]
-LX_PT = []
+LX_PT = [
+    # palavras das frases da aba Leitura (verbete do Wiktionary; [palavra, trecho em inglês de uma definição, tradução do site])
+    ["ありがとう", "thank you", "obrigado"], ["すみません", "sorry! in apology", "desculpe; com licença"], ["おはよう", "good morning", "bom dia"],
+    ["はい", "yes; okay", "sim; certo"], ["うるさい", "shut up", "cale a boca! (interjeição)"], ["いい", "(colloquial, informal) good", "bom"],
+    ["ちょっと", "slightly, a little", "um pouco (de tempo, de quantidade ou de grau)"], ["ミス", "mistake, error", "erro"],
+    ["トム", "Tom", "Tom (nome próprio)"], ["トイレ", "bathroom, restroom", "banheiro"], ["ママ", "(childish) mama", "mamãe"], ["パパ", "(childish) papa", "papai"],
+]
 VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
 VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
 LEX = [x for x in (_voc(a, b, c, "", "JL") for a, b, c in LX_PT) if x]
@@ -1851,6 +1857,17 @@ DIC = {"div": DIC_DIV, "rad": DIC_R, "kanji": DIC_K, "aviso": (D.get("dic_aviso"
 # ({número da frase no Tatoeba: [tradução, tema, trecho que tem de estar na tradução inglesa da fonte]}).
 TAT = {f["id"]: f for f in D.get("tatoeba", {}).get("frases", [])}
 LT_PT = {
+    # JL01: frases escritas só em kana
+    5332: ["Quanto é?", "JL01", "How much is it?"], 201726: ["Onde é o banheiro?", "JL01", "Where is the bathroom?"], 408301: ["Desculpe.", "JL01", "I'm sorry."],
+    551962: ["Cale a boca!", "JL01", "shut up"], 1001616: ["É você?", "JL01", "Is it you?"], 1110588: ["E você?", "JL01", "How about you?"],
+    1531875: ["Obrigado!", "JL01", "Thank you!"], 1598216: ["Bom dia.", "JL01", "Good morning!"], 1680694: ["Como foi?", "JL01", "How was it?"],
+    3454063: ["Desde quando?", "JL01", "Since when?"], 3491563: ["Onde estou?", "JL01", "Where am I?"], 3509647: ["Cadê o Tom?", "JL01", "Where's Tom?"],
+    3553339: ["Aqui é o banheiro.", "JL01", "This is the bathroom."], 5675047: ["Quanto tempo?", "JL01", "How long?"], 8687007: ["Assim está bom?", "JL01", "Is that okay?"],
+    8694906: ["O Tom está aí?", "JL01", "Is Tom there?"], 9026117: ["O Tom está no banheiro.", "JL01", "Tom is in the restroom."], 9466572: ["Obrigado, como sempre.", "JL01", "Thanks, as always."],
+    9475684: ["Tudo bem! Obrigado.", "JL01", "Ok! Thanks."], 9740651: ["Você tem uma caneta?", "JL01", "Do you have a pen?"], 9842777: ["Isso mesmo!", "JL01", "That's right!"],
+    9842778: ["Sim!", "JL01", "Yes!"], 10033367: ["Bom dia, Tom.", "JL01", "Good morning, Tom."], 10157623: ["Cadê a mamãe?", "JL01", "Where is mom?"],
+    10157748: ["Cadê o papai?", "JL01", "Where's my daddy?"], 10587982: ["Preciso ir ao banheiro um instante.", "JL01", "I need to go to the toilet."], 10934618: ["Quanto custou?", "JL01", "How much did it cost?"],
+    10985082: ["Com licença.", "JL01", "Excuse me."], 12055984: ["Foi um erro.", "JL01", "It was a mistake."], 12662550: ["Quando e onde?", "JL01", "Where and when?"],
     # JL02: frases em que todo kanji é do primeiro ano
     137609: ["Sou estudante universitário.", "JL02", "university student"], 1446302: ["Qual é a sua data de nascimento?", "JL02", "date of birth"], 2095012: ["Como vai a escola?", "JL02", "school"],
     2560046: ["Estou sozinho.", "JL02", "alone"], 3583382: ["Sou do primeiro ano.", "JL02", "freshman"], 6828196: ["Tem gente na escola.", "JL02", "people at school"], 6828192: ["Tenho um carro.", "JL02", "have a car"],
