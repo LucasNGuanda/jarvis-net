@@ -1,5 +1,10 @@
 # PROGRESSO — Jarvis (sistema de estudo do autor)
 
+
+## Tela inicial e perfis (21/12/2026; branch `claude/affectionate-volta-pgsek8`)
+- Cartões da tela inicial só com desenho e nome; menu das Línguas só com os idiomas liberados; perfis com nome (até 10) e senha, guardados só no navegador, com o perfil ADM do autor pronto no código (só o resultado do PBKDF2, sem a senha). Detalhes e decisões no CLAUDE.md, "Tela inicial e perfis".
+- Testes: `tperfil` (41 verificações; com a senha do ADM no ambiente, mais 6) e a regressão da tela inicial (ver o fim desta seção).
+
 ## Sessão do japonês, continuação (20/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`, versão continua α 8.1)
 - **JG10 escrito (passado e negativo):** 16 exercícios, 3 exemplos, chefão "Passados iguais", 6 laboratórios (5 novos: as oito formas de um verbo, a regra contra a tabela da fonte, qual é a forma, do simples ao polido, ache a forma na frase da fonte; reaproveitado: escrever a forma), mapa mental. Medidas: -ta 18 + 7 de 25 (sem a exceção de 行く, 17), -nai 20 + 1 de 21, -nakatta 6 de 6, polido 6 de 6.
 - Bateria do JG10, sem falha: gerador, fonte recortada, etiquetas, índice, tsim, tlabsJA (todos os temas), tmec, tchaves, texemp (2 vezes), tfigtexto (2 vezes), tvaria (10 versões), diag, tbusca, tkanji, tjapones, tmaterias, tcreditos; capturas dos 5 laboratórios novos olhadas. **Não rodados:** tgeral e a regressão completa antiga.
