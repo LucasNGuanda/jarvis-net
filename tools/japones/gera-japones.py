@@ -1774,9 +1774,10 @@ VOCD = D.get("vocab", {})
 def _voc(w, trecho, pt, grupo, tema):
     v = VOCD.get(w)
     if not v: erros.append("vocabulário: verbete %s não baixado" % w); return None
-    for s in v["secs"]:
-        for d in s["defs"]:
-            if trecho.lower() in d["en"].lower():
+    # definição IGUAL ao trecho primeiro (友達: "friend" estaria dentro de "(archaic) : friends"); depois, a primeira que o contém
+    achou = [(s, d) for s in v["secs"] for d in s["defs"] if d["en"].lower() == trecho.lower()] or [(s, d) for s in v["secs"] for d in s["defs"] if trecho.lower() in d["en"].lower()]
+    for s, d in achou[:1]:
+        if True:
                 kana = s["kana"][0] if s["kana"] else None
                 exige(kana, "vocabulário: %s sem leitura no cabeçalho" % w)
                 kt = v["kanjitab"][0] if v["kanjitab"] else []
@@ -1811,6 +1812,13 @@ LX_PT = [
     ["ちょっと", "slightly, a little", "um pouco (de tempo, de quantidade ou de grau)"], ["ミス", "mistake, error", "erro"],
     ["トム", "Tom", "Tom (nome próprio)"], ["トイレ", "bathroom, restroom", "banheiro"], ["ママ", "(childish) mama", "mamãe"], ["パパ", "(childish) papa", "papai"],
     ["好き", "liked, likable", "de que se gosta (gostar de)"],
+    # JL07: o dia a dia de um intercâmbio
+    ["駅", "station", "estação"], ["電車", "any train", "trem"], ["先生", "a teacher or a professor", "professor, professora"], ["友達", "friend", "amigo, amiga"],
+    ["道", "a way, a street", "caminho, rua"], ["病院", "hospital", "hospital"], ["店", "a store", "loja"], ["部屋", "room (of a house or hotel)", "quarto, sala"],
+    ["家族", "a family", "família"], ["日本語", "the Japanese language", "a língua japonesa"], ["銀行", "a bank", "banco (instituição)"], ["切符", "ticket", "bilhete, passagem"],
+    ["地図", "a map", "mapa"], ["住所", "address", "endereço"], ["寮", "dormitory", "alojamento, dormitório"], ["授業", "lesson, class", "aula"],
+    ["宿題", "homework", "lição de casa"], ["図書館", "library", "biblioteca"], ["郵便局", "post office", "agência dos correios"], ["朝ご飯", "breakfast", "café da manhã"],
+    ["手伝う", "to help; to assist", "ajudar"], ["お願い", "to ask for a favor", "pedir (um favor)"], ["何時", "what time, when", "que horas"],
 ]
 VOCM = [x for x in (_voc(a, b, c, g, "JL04") for a, b, c, g in VM_PT) if x]
 VOCF = [x for x in (_voc(a, b, c, g, "JL05") for a, b, c, g in VF_PT) if x]
@@ -1908,6 +1916,18 @@ LT_PT = {
     10895580: ["De quem é esta câmera?", "JL06", "camera"], 11065664: ["Você não tem televisão?", "JL06", "television"], 12829702: ["Chegou a mensagem?", "JL06", "text"],
     10177350: ["Você viu o noticiário de hoje?", "JL06", "news today"], 9194985: ["Você não vê televisão?", "JL06", "TV"], 9471582: ["Você joga tênis?", "JL06", "tennis"],
     10739232: ["De que tipo de pão você gosta?", "JL06", "bread"],
+    # JL07: frases para o dia a dia de um intercâmbio
+    926739: ["Por favor.", "JL07", "Please."], 11851955: ["Com caneta, por favor.", "JL07", "pen, please"], 163312: ["Me ajuda com a lição de casa.", "JL07", "homework"],
+    4272414: ["Você me ajuda?", "JL07", "help me"], 11464831: ["Posso ajudar?", "JL07", "May I help?"],
+    79170: ["Onde fica a agência dos correios?", "JL07", "post office"], 143866: ["Onde fica a biblioteca?", "JL07", "library"], 188894: ["Onde fica a estação?", "JL07", "station"],
+    9701212: ["Onde está o mapa?", "JL07", "map"], 218870: ["Este é o endereço.", "JL07", "address"], 220313: ["É por este caminho?", "JL07", "right road"], 9859466: ["Onde é o meu quarto?", "JL07", "my room"],
+    1485500: ["O trem está chegando!", "JL07", "train"], 13115757: ["Vou de trem.", "JL07", "by train"], 2226546: ["Eu fui à estação.", "JL07", "station"],
+    8942280: ["O Tom foi à agência dos correios.", "JL07", "post office"], 10142760: ["Hoje vou ao hospital.", "JL07", "hospital today"], 5067234: ["Quem vai à loja?", "JL07", "store"],
+    10759889: ["Quando você vai à biblioteca?", "JL07", "library"], 5804556: ["Que horas são?", "JL07", "What time is it?"], 5762757: ["A que horas você sai?", "JL07", "What time are you leaving?"],
+    12304961: ["Que horário é bom para você?", "JL07", "What time is good"], 2277964: ["Até amanhã, na biblioteca.", "JL07", "library"],
+    9932160: ["Você é o professor novo?", "JL07", "new teacher"], 10778311: ["Tem aula no sábado?", "JL07", "class on Saturday"], 12037782: ["Hoje não tem aula?", "JL07", "classes today"],
+    9483395: ["Tem alguém no quarto?", "JL07", "in the room"], 760552: ["O quarto está quente.", "JL07", "room is hot"], 2225443: ["O que você quer no café da manhã?", "JL07", "breakfast"],
+    3552041: ["Encontrei um amigo.", "JL07", "met a friend"], 11071196: ["Sou amigo do Tom.", "JL07", "friend of Tom"], 10917227: ["Minha família tem cinco pessoas.", "JL07", "five people"],
 }
 LEIT = []
 for i_, (pt_, tema_, tr_) in LT_PT.items():

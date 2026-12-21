@@ -115,7 +115,7 @@
   Z.lxKanaFrase = (f) => Z.lxKanaPorLetra(f).map((x) => (x.k == null ? x.c : x.k)).join("");
   // pedaços da frase com as leituras; a que a furigana confirma vem marcada
   Z.lxFrase = (f) => Z.lxCorta(f.jp, f).map((t) => { const q = Z.lxKanaDe(f, t); t.kana = q.inteiro ? q.k : null; if (t.L && t.kana) t.L.forEach((x) => { x.bate = !!x.kana && x.kana === t.kana; });
-    if (t.tipo === "kanji" && t.kana) { const K = t.K; t.bateOn = (K.on || []).some((l) => l.kana === t.kana); t.bateKun = (K.kun || []).some((l) => l.kana === t.kana || (l.corte && l.corte.split("-")[0] === t.kana)); }
+    if (t.tipo === "kanji" && t.kana && t.K) { const K = t.K; t.bateOn = (K.on || []).some((l) => l.kana === t.kana); t.bateKun = (K.kun || []).some((l) => l.kana === t.kana || (l.corte && l.corte.split("-")[0] === t.kana)); }
     t.r = t.tipo === "pont" ? t.t : t.kana ? (t.tipo === "banco" && t.L.some((x) => x.cl === "partícula") && t.kana === "は" ? "wa" : t.tipo === "banco" && t.L.some((x) => x.cl === "partícula") && t.kana === "へ" ? "e" : rom(t.kana)) : ""; return t; });
   // romaji da frase: pedaço que termina em っ (consoante dobrada) é lido junto com o seguinte, senão a dobra se perderia; kanji soltos
   // vizinhos são escritos juntos (são uma palavra que as tabelas do site não têm inteira)
