@@ -33,13 +33,31 @@ let falhas = 0, n = 0; const conf = (c, m, x) => { n++; if (!c) { falhas++; cons
   /* Sim */
   await p.click('.tj-aviso [data-r=sim]');
   conf(!(await tem(p)) && (await abertoTut(p)), 'Sim: o tutorial abre');
+  await p.waitForFunction(() => JARVIS._tutorialJa.pronto(), null, { timeout: 8000 }); await p.waitForTimeout(600);
   { const r = await p.evaluate(() => { const a = document.querySelector('.tj-anel'), t = document.querySelector('.topo .abas').getBoundingClientRect(), q = a.getBoundingClientRect(); return { vis: !a.hidden, cobre: q.left <= t.left && q.right >= t.right && q.top <= t.top && q.bottom >= t.bottom }; });
     conf(r.vis && r.cobre, 'passo 1: as abas do topo ficam marcadas na tela', JSON.stringify(r)); }
   const total = await p.evaluate(() => JARVIS.tutorialJa.PASSOS.length);
   conf(total >= 8, 'o tutorial tem os passos de tudo', total);
   const titulos = [];
-  for (let i = 0; i < total; i++) { titulos.push(await p.textContent('#tj-t')); conf((await p.textContent('.tj-n')) === `${i + 1} de ${total}`, 'contador do passo ' + (i + 1)); if (i < total - 1) await p.click('.tj-jan [data-n="1"]'); }
-  for (const t of ['Kana', 'Kanji', 'Exercícios', 'Modo foco', 'Modo simulado', 'Na tela inicial']) conf(titulos.includes(t), 'há o passo ' + t, titulos.join(' | '));
+  /* o passeio: cada passo vai sozinho à página dele, acha o lugar, acende, põe o ponteiro em cima e o cartão ao lado, sem cobrir */
+  const PAS = await p.evaluate(() => JARVIS.tutorialJa.PASSOS.map((x) => ({ rota: x.rota, sel: x.sel || null })));
+  for (let i = 0; i < total; i++) {
+    await p.waitForFunction(() => JARVIS._tutorialJa.pronto(), null, { timeout: 8000 }); await p.waitForTimeout(650);
+    titulos.push(await p.textContent('#tj-t')); conf((await p.textContent('.tj-n')) === `${i + 1} de ${total}`, 'contador do passo ' + (i + 1));
+    const e = await p.evaluate(() => { const a = JARVIS._tutorialJa.alvo(), j = document.querySelector('.tj-jan').getBoundingClientRect(), r = a && a.getBoundingClientRect(), an = document.querySelector('.tj-anel').getBoundingClientRect(), d = document.querySelector('.tj-dedo').getBoundingClientRect();
+      const dentro = (q, x, y) => x >= q.left - 1 && x <= q.right + 1 && y >= q.top - 1 && y <= q.bottom + 1;
+      return { h: location.hash, alvo: !!a, cobre: r ? !(j.right <= r.left || j.left >= r.right || j.bottom <= r.top || j.top >= r.bottom) : false, tela: j.left >= 0 && j.top >= 0 && j.right <= innerWidth && j.bottom <= innerHeight,
+        anel: r ? an.left <= Math.max(r.left, 4) + 1 && an.top <= Math.max(r.top, 4) + 1 : true, dedo: r ? !document.querySelector('.tj-dedo').hidden && dentro(r, d.left + d.width / 2, d.top + d.height / 2) : true, aviso: !!document.querySelector('.tj-aviso') }; });
+    const P = PAS[i];
+    conf(e.h === P.rota, `passo ${i + 1}: foi sozinho para ${P.rota}`, e.h);
+    conf(!P.sel || e.alvo, `passo ${i + 1}: achou o lugar ${P.sel}`);
+    conf(!e.cobre && e.tela, `passo ${i + 1}: o cartão fica ao lado do lugar, dentro da tela`, JSON.stringify(e));
+    conf(e.anel && e.dedo, `passo ${i + 1}: o lugar fica aceso e o ponteiro em cima dele`, JSON.stringify(e));
+    conf(!e.aviso, `passo ${i + 1}: o passeio não chama o aviso de novo`);
+    if (i < total - 1) await p.click('.tj-jan [data-n="1"]'); }
+  for (const t of ['Kana: a tabela', 'Kanji', 'Gramática', 'Exercício: responder', 'Exercício: a sua certeza', 'Exercício: as dicas', 'O chefão', 'Modo foco', 'Modo simulado', 'Na tela inicial']) conf(titulos.includes(t), 'há o passo ' + t, titulos.join(' | '));
+  conf(PAS.filter((x) => x.rota === '#/japones/JG01').length >= 8, 'o passeio abre a primeira lição e mostra o exercício por partes');
+  conf(await p.evaluate(() => !!document.querySelector('.tj-jan') && location.hash === '#/home'), 'ir à tela inicial não fecha o tutorial');
   { const txt = await p.evaluate(() => JARVIS.tutorialJa.PASSOS.map((x) => x.h).join(' ')); for (const w of ['Dica 1', 'Dica 2', '●', 'Favoritar', 'Notas', 'Marca-texto', 'Modo foco', 'Modo simulado', 'Bônus', 'Ctrl K', 'chefão']) conf(txt.includes(w), 'o tutorial fala de ' + w); }
   conf((await p.textContent('.tj-jan [data-n="1"]')) === 'Terminar', 'último passo: botão Terminar');
   await p.click('.tj-jan [data-n="-1"]'); conf((await p.textContent('.tj-n')) === `${total - 1} de ${total}`, 'Voltar volta um passo');
