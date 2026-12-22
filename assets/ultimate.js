@@ -43,9 +43,12 @@
   const spotify = (url) => { const m = String(url || "").trim().match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{10,40})(?:[/?#].*)?$/); return m ? { tipo: m[1], id: m[2], uri: `spotify:${m[1]}:${m[2]}`, src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0` } : null; };
   /* clima de verdade: Open-Meteo (uso pessoal não comercial, sem chave; dados CC BY 4.0, com link ao lado). Guardado 30 min. */
   async function clima(forcar) { const c = cfg().cidade; if (!c) return null; let cache = null; try { cache = JSON.parse(localStorage.getItem(CLIMA)); } catch (e) {}
-    if (!forcar && cache && cache.lat === c.lat && cache.lon === c.lon && Date.now() - cache.em < 30 * 60 * 1000) return cache;
-    try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`); if (!r.ok) return null; const j = await r.json();
-      const v = { lat: c.lat, lon: c.lon, cidade: c.n, agora: j.current && j.current.temperature_2m, max: j.daily && j.daily.temperature_2m_max && j.daily.temperature_2m_max[0], min: j.daily && j.daily.temperature_2m_min && j.daily.temperature_2m_min[0], chuva: j.daily && j.daily.precipitation_probability_max ? j.daily.precipitation_probability_max[0] : null, em: Date.now() };
+    if (!forcar && cache && Array.isArray(cache.dias) && cache.lat === c.lat && cache.lon === c.lon && Date.now() - cache.em < 30 * 60 * 1000) return cache;
+    try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`); if (!r.ok) return null; const j = await r.json(), dl = j.daily || {}, ok = (x) => typeof x === "number" && isFinite(x);
+      /* α 9.2: a previsão dos próximos dias (até 7), para "vai chover amanhã?" e "quantos graus no sábado?"; dia sem número da fonte fica de fora */
+      const dias = (dl.temperature_2m_max || []).map((mx, i) => ({ d: dl.time && dl.time[i] || null, max: mx, min: dl.temperature_2m_min && dl.temperature_2m_min[i], chuva: dl.precipitation_probability_max && ok(dl.precipitation_probability_max[i]) ? dl.precipitation_probability_max[i] : null }));
+      let fim = dias.findIndex((x) => !ok(x.max) || !ok(x.min)); if (fim >= 0) dias.length = fim;
+      const v = { lat: c.lat, lon: c.lon, cidade: c.n, agora: j.current && j.current.temperature_2m, max: dl.temperature_2m_max && dl.temperature_2m_max[0], min: dl.temperature_2m_min && dl.temperature_2m_min[0], chuva: dl.precipitation_probability_max ? dl.precipitation_probability_max[0] : null, dias, em: Date.now() };
       if (![v.agora, v.max, v.min].every((x) => typeof x === "number" && isFinite(x))) return null; try { localStorage.setItem(CLIMA, JSON.stringify(v)); } catch (e) {} return v; } catch (e) { return null; } }
   async function procuraCidade(nome) { try { const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nome)}&count=1&language=pt`); if (!r.ok) return null; const j = await r.json(), x = j.results && j.results[0]; return x ? { n: [x.name, x.admin1, x.country].filter(Boolean).join(", ").slice(0, 60), lat: +x.latitude, lon: +x.longitude } : null; } catch (e) { return null; } }
   const graus = (x) => Math.round(x) + (Math.round(x) === 1 || Math.round(x) === -1 ? " grau" : " graus");
@@ -141,8 +144,8 @@
       <div class="ult-hud ult-hud-e"><div class="ult-rot">SISTEMA</div><div class="ult-lin"><span>versão</span><b class="ult-ver"></b></div><div class="ult-lin"><span>usuário</span><b class="ult-usu"></b></div><div class="ult-lin"><span>matérias abertas</span><b>${P.length}</b></div><div class="ult-lin"><span>entrada de hoje</span><b class="ult-ent"></b></div><div class="ult-lin"><span>tema</span><b class="ult-tema-n"></b></div></div>
       <div class="ult-ondas" aria-hidden="true"></div><div class="ult-prot" aria-hidden="true"><div class="ult-prot-h"></div><div class="ult-prot-d"></div><div class="ult-prot-m">mexa o mouse ou aperte uma tecla para voltar</div></div>
       <div class="ult-hud ult-hud-d"><div class="ult-rot">AGORA</div><div class="ult-relogio">--:--:--</div><div class="ult-data"></div><div class="ult-lin"><span>temas feitos</span><b>${D.feitos}</b></div><div class="ult-lin"><span>dias estudados</span><b>${D.dias}</b></div><div class="ult-clima" hidden><b></b><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></div></div>
-      <form class="jv-pergunta jv-busca-ativa ult-busca" role="search" aria-label="Perguntar ao Jarvis"><input type="text" placeholder="Perguntar algo ao Jarvis…" aria-label="Perguntar algo ao Jarvis" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
-      <div class="ult-fala" aria-live="polite"></div>
+      <form class="jv-pergunta jv-busca-ativa ult-busca" role="search" aria-label="Perguntar ao Jarvis"><input type="text" placeholder="Pergunte ao Jarvis: o que estudar, onde parei, vai chover…" aria-label="Perguntar algo ao Jarvis" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+      <div class="ult-fala" aria-live="polite"></div><div class="ult-resp" hidden></div>
       <div class="ult-bts"><button type="button" class="ult-mic-bt" title="Comando de voz: fale depois de apertar">🎤 comando de voz</button><button type="button" class="ult-mus-bt" aria-expanded="false" hidden>♪ música</button><button type="button" class="ult-cfg-bt" aria-expanded="false" aria-controls="ult-cfg" title="Voz, clima, sons e música">⚙ voz, clima e música</button></div>
       <div class="ult-cfg" id="ult-cfg" hidden>
         <label>Como o Jarvis te chama <input type="text" class="ult-c-nome" maxlength="24" autocomplete="off" spellcheck="false"></label>
@@ -157,6 +160,8 @@
         <label>Música do Spotify (link de faixa, playlist, álbum, artista ou podcast) <span class="ult-c-linha"><input type="url" class="ult-c-mus" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button type="button" class="ult-c-musok">pôr</button><button type="button" class="ult-c-mustira" title="tirar a música">×</button></span></label>
         <label class="ult-ck"><input type="checkbox" class="ult-c-musauto"> a música começa sozinha quando o Jarvis abre</label>
         <button type="button" class="ult-c-ouvir">ouvir a saudação de novo</button>
+        <div class="ult-c-rot">Perguntas que eu não entendi <button type="button" class="ult-c-naocopia">copiar</button><button type="button" class="ult-c-naolimpa">limpar</button></div><p class="ult-c-naovazio">Nenhuma ainda.</p><ul class="ult-c-nao"></ul>
+        <p class="ult-c-nota">Eu entendo por palavras-chave, sem IA. Para eu entender uma pergunta nova, ponha a palavra-chave no arquivo assets/ultimate-respostas.js (o começo dele explica como).</p>
         <p class="ult-c-nota">A cidade é enviada à Open-Meteo só para buscar o clima; o nome e as escolhas ficam só neste navegador. No comando de voz, o Chrome manda o áudio do que você fala para o reconhecimento de voz do Google; o site recebe só o texto. Diga "ajuda" para ver os comandos.</p>
       </div>
       <div class="ult-mus"><div class="ult-mus-cx"></div><p class="ult-mus-msg" hidden></p></div>
@@ -165,6 +170,8 @@
     ov.querySelectorAll(".ult-pn").forEach((a) => { const p = P[+a.dataset.i]; a.querySelector(".ult-pn-l span").textContent = p.letra; a.querySelector(".ult-pn-n").textContent = p.nome; a.querySelector(".ult-pn-d").textContent = (D.mats[p.id] || 0) + " temas feitos"; });
     document.body.appendChild(ov); document.body.classList.add("ult-on"); aplicaTema(C0.tema, ov); if (prot) ov.classList.add("ult-protetor");
     if (window.ACESSO && window.ACESSO.jarvis && window.ACESSO.jarvis() && J.busca) J.busca.monta(ov.querySelector(".ult-busca"), "home");
+    ov.addEventListener("submit", (e) => { const f = e.target; if (!f.classList || !f.classList.contains("ult-busca") || !U) return; const i = f.querySelector("input"), q = i.value.trim(); if (!q) return;
+      if (/^(procura|procurar|pesquisa|pesquisar|busca|buscar|acha|achar)\b/i.test(q)) return; const r = comando(q, { digitado: true }); if (r && r.acao && r.acao !== "busca") { e.preventDefault(); e.stopPropagation(); i.value = ""; const pn = f.querySelector(".jb-painel"); if (pn) pn.hidden = true; } }, true);
     const cv = ov.querySelector("canvas"), g = cv.getContext("2d");
     U = { ov, cv, g, t: 0, t0: performance.now(), fase: rapido || prot || calmo() ? "idle" : "intro", nome, chama, ent, protetor: prot ? "so" : false, P, quadros: 0, amp: 0, ampV: 0, barras: new Float32Array(72), rastro: [], glitchT: 4 + Math.random() * 5, varreT: 2.5, ultPico: -9, espec: null,
       yaw: 0.4, pitch: -0.18, vy: 0, mx: -9999, my: -9999, mIn: false, tiltX: 0, tiltY: 0, arr: null, burst: 0, burstT: -9, aberto: false, ondas: [], faiscas: [], raios: [], raioT: 0, saindo: -1 };
@@ -200,7 +207,7 @@
     U.W = W; U.H = H; U.cx = W / 2; U.cy = H * 0.43; U.R = Math.min(W, H) * 0.165;
     const nc = U.ov.querySelector(".ult-nucleo"), rn = U.R * 0.62; Object.assign(nc.style, { left: U.cx - rn + "px", top: U.cy - rn + "px", width: rn * 2 + "px", height: rn * 2 + "px" });
     const yt = Math.min(H - 150, U.cy + U.R * 2.32); U.ov.querySelector(".ult-tit").style.top = yt + "px"; U.ov.querySelector(".ult-dica").style.top = Math.max(14, U.cy - U.R * 2.62) + "px"; U.ov.querySelector(".ult-fala").style.top = Math.max(14, U.cy - U.R * 2.62) + "px"; /* a legenda da fala aparece no lugar da dica e some depois */
-    U.ov.querySelector(".ult-busca").style.top = Math.min(H - 64, yt + 74) + "px";
+    U.ov.querySelector(".ult-busca").style.top = Math.min(H - 64, yt + 74) + "px"; U.ov.querySelector(".ult-resp").style.top = Math.max(14, U.cy - U.R * 2.62) + 74 + "px";
     /* painéis numa elipse em volta, sem o alto (título do canto) nem o centro de baixo (busca) */
     const n = U.P.length, rx = Math.min(W * 0.38, U.R * 3.1), ry = Math.min(H * 0.36, U.R * 2.05); U.alvos = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 0.86 + (i / Math.max(1, n - 1)) * Math.PI * 1.28; /* do lado de baixo à esquerda, por cima, ao de baixo à direita */
@@ -378,7 +385,7 @@
     U.rsz = () => { if (U) { mede(); U.raios = []; } }; addEventListener("resize", U.rsz);
     U.hora = setInterval(relogio, 1000); relogio();
   }
-  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; listaVozes(); q(".ult-c-vel").value = String(c.vel); q(".ult-c-veln").textContent = c.vel.toFixed(2).replace(".", ",") + "×"; q(".ult-c-prot").checked = c.protetor; q(".ult-c-protmin").value = String(c.protetorMin); U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === c.tema))); q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; q(".ult-c-musauto").checked = c.musicaAuto; }
+  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; listaVozes(); q(".ult-c-vel").value = String(c.vel); q(".ult-c-veln").textContent = c.vel.toFixed(2).replace(".", ",") + "×"; q(".ult-c-prot").checked = c.protetor; q(".ult-c-protmin").value = String(c.protetorMin); U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === c.tema))); q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; q(".ult-c-musauto").checked = c.musicaAuto; pintaNao(); }
   function listaVozes() { if (!U) return; const sel = U.ov.querySelector(".ult-c-vozes"), vs = vozesPt().sort((a, b) => nota(b) - nota(a)), esc = cfg().vozNome; while (sel.options.length > 1) sel.remove(1);
     vs.forEach((v) => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); }); sel.value = vs.some((v) => v.name === esc) ? esc : ""; }
   /* Spotify: o reprodutor oficial com a API deles (open.spotify.com/embed/iframe-api/v1), que permite mandar tocar (play).
@@ -422,6 +429,10 @@
     q(".ult-c-musauto").addEventListener("change", (e) => poeCfg({ musicaAuto: e.target.checked }));
     q(".ult-c-mustira").addEventListener("click", () => { poeCfg({ musica: "" }); q(".ult-c-mus").value = ""; musica(); msg.textContent = "Música tirada."; });
     q(".ult-c-ouvir").addEventListener("click", () => saudacao());
+    q(".ult-c-naocopia").addEventListener("click", async () => { const t = naoLista().map((x) => x.t).join("\n"); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+      if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); }
+      msg.textContent = ok ? "Lista copiada: cole no chat para ensinar as palavras que faltam." : "Não consegui copiar; mande um print da lista."; });
+    q(".ult-c-naolimpa").addEventListener("click", () => { try { localStorage.removeItem(NAO); } catch (e) {} pintaNao(); });
     q(".ult-c-vozes").addEventListener("change", (e) => poeCfg({ vozNome: e.target.value }));
     q(".ult-c-vel").addEventListener("input", (e) => { const v = +e.target.value; poeCfg({ vel: v }); q(".ult-c-veln").textContent = v.toFixed(2).replace(".", ",") + "×"; });
     q(".ult-c-testa").addEventListener("click", () => fala(`Olá, ${cfg().nome || NOME_PADRAO}. Esta é a minha voz. Todos os sistemas prontos.`));
@@ -446,8 +457,8 @@
   /* ---------- comandos de voz (Web Speech: no Chrome o áudio vai para o reconhecimento do Google; o site recebe só o texto) ---------- */
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(jarvis|por favor|pfv|pf|ai|ae)\b/g, " ").replace(/\s+/g, " ").trim();
   const SIN = { matematica: ["matematica", "mat"], fisica: ["fisica"], quimica: ["quimica"], russo: ["russo"], alemao: ["alemao"], sanscrito: ["sanscrito"], japones: ["japones"], abaco: ["abaco"] };
-  const AJUDA = "Comandos: abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
-  function comando(txt) { const n = norm(txt), d = new Date(); let r = null, acao = null;
+  const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
+  function comando(txt, opt) { const n = norm(txt), d = new Date(), dig = !!(opt && opt.digitado); let r = null, acao = null, est = null;
     const T = { dourado: /\b(dourad|ouro|amarel)/, azul: /\bazul/, vermelho: /\bvermelh/, verde: /\bverde/ };
     const busca = String(txt).trim().match(/^(?:jarvis[, ]*)?(?:procura|procurar|pesquisa|pesquisar|busca|buscar|acha|achar)\s+(?:por\s+)?(.+)$/i);
     if (!n) r = "Não ouvi nada.";
@@ -456,17 +467,89 @@
     else if (/\b(tema|cor|muda|mudar|troca|trocar|fica|deixa)\b/.test(n) && Object.keys(T).some((k) => T[k].test(n))) { const k = Object.keys(T).find((k) => T[k].test(n)); tema(k); acao = "tema"; r = `Tema ${TEMAS[k].n}.`; }
     else if (/(fecha|fechar|recolhe|recolher|esconde|esconder|guarda|guardar)/.test(n)) { acao = "fecha"; if (U && U.aberto) abrePaineis(false); r = "Painéis recolhidos."; }
     else if (/(paineis|painel|mostra tudo|mostrar tudo|abre tudo|abrir tudo)/.test(n)) { acao = "abre"; if (U && !U.aberto) abrePaineis(true); r = "Painéis abertos."; }
+    else if ((est = perguntaEstudo(n))) { acao = est.acao; r = est.r; linkResposta(est.link); }
     else if (/\bhoras?\b/.test(n)) { const h = d.getHours(), m = d.getMinutes(); acao = "hora"; r = `São ${h} ${h === 1 ? "hora" : "horas"}${m ? ` e ${m} ${m === 1 ? "minuto" : "minutos"}` : ""}.`; }
-    else if (/(que dia|dia e hoje|dia de hoje|data)/.test(n)) { acao = "data"; r = `Hoje é ${d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`; }
-    else if (/(clima|temperatura|tempo la fora|chover|chuva|calor|frio|graus)/.test(n)) { acao = "clima"; const cl = U && U.clima; r = cl ? `Agora faz ${graus(cl.agora)} em ${cl.cidade.split(",")[0]}, com máxima de ${graus(cl.max)} e mínima de ${graus(cl.min)}${typeof cl.chuva === "number" ? `, e ${cl.chuva}% de chance de chuva` : ""}.` : "Não tenho o clima agora. Escolha uma cidade no painel de configurações."; }
     else if (/(musica|spotify|toca)/.test(n)) { acao = "musica"; if (U && spotify(cfg().musica)) { musica(true); r = "Tocando a sua música."; } else r = "Ainda não tem música: cole um link do Spotify no painel de configurações."; }
     else if (/(protetor|descansa|descansar|modo espera|dormir)/.test(n)) { acao = "protetor"; setTimeout(protetor, 1600); r = "Protetor de tela em instantes."; }
     else if (/(ajuda|comandos|o que voce faz|o que voce sabe)/.test(n)) { acao = "ajuda"; r = AJUDA; }
     else if (/(obrigad|valeu)/.test(n)) { acao = "obrigado"; r = `Às ordens, ${cfg().nome || NOME_PADRAO}.`; }
     else if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(n)) { acao = "oi"; r = `Olá, ${cfg().nome || NOME_PADRAO}. Estou ouvindo.`; }
     else { const m = paineis().find((p) => (SIN[p.id] || [norm(p.nome)]).some((w) => new RegExp("\\b" + w + "\\b").test(n))); if (m) { acao = "abrir:" + m.id; r = `Abrindo ${m.nome}.`; setTimeout(() => { location.hash = m.rota; }, 900); }
-      else r = `Não entendi "${String(txt).slice(0, 60)}". Diga ajuda para ver os comandos.`; }
-    if (U && r) fala(r); return { acao, r }; }
+      else { if (!dig || pareceP(String(txt).trim(), n)) anotaNao(txt); if (dig) return { acao: null, r: null }; r = diz("naoEntendi", { texto: String(txt).slice(0, 60) }) || `Não entendi "${String(txt).slice(0, 60)}". Diga ajuda para ver os comandos.`; } }
+    if (U && r) { fala(r); if (!est) linkResposta(null); } return { acao, r, link: est && est.link }; }
+  /* ---------- perguntas sobre o estudo: respostas com os dados do próprio site (regras do site, sem IA; nada inventado) ---------- */
+  const FM = () => window.F, nomeTema = (cod, mat) => { try { const t = FM().achar(cod, mat); return t && t.nome ? t.nome : cod; } catch (e) { return cod; } }, hrefTema = (cod, mat) => { try { return FM().href(cod, mat); } catch (e) { return "#/home"; } };
+  const hojeK = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const diasJson = () => { try { const d = JSON.parse(localStorage.getItem("jarvis:dias") || "{}"); return d && typeof d === "object" ? d : {}; } catch (e) { return {}; } };
+  const pl = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+  function matDe(n) { return paineis().find((p) => (SIN[p.id] || [norm(p.nome)]).some((w) => new RegExp("\\b" + w + "\\b").test(n))) || null; }
+  /* ---------- perguntas por palavras-chave (α 9.2): a lista de palavras e as frases ficam em assets/ultimate-respostas.js (o autor edita) ---------- */
+  const RESP = () => { const R = window.ULT_RESP; return R && Array.isArray(R.perguntas) && R.respostas ? R : { perguntas: [], respostas: {} }; };
+  const NAO = "jarvis:ultimate-naoentendi";
+  function casaW(n, w) { w = String(w); const pre = /\*\s*$/.test(w), t = norm(w.replace(/\*\s*$/, "")); if (!t) return false; return new RegExp("(^| )" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (pre ? "" : "( |$)")).test(n); }
+  function entende(n) { let best = null; RESP().perguntas.forEach((q, i) => { if (!q || !FAZ[q.faz] || !Array.isArray(q.palavras) || !q.palavras.length) return; let pts = 0;
+      for (const g of q.palavras) { const k = (Array.isArray(g) ? g : [g]).filter((w) => casaW(n, w)).length; if (!k) return; pts += k; }
+      if (Array.isArray(q.nao) && q.nao.some((w) => casaW(n, w))) return; if (!best || pts > best.pts) best = { q, pts, i }; }); return best ? best.q : null; }
+  const maius = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
+  const ultVar = {};
+  /* escolhe uma frase do caso (sem repetir a última) e põe os dados; frase com dado que o caso não tem é pulada */
+  function diz(caso, v) { const nome = cfg().nome || NOME_PADRAO, V = Object.assign({ nome, Nome: maius(nome) }, v || {}); if (typeof V.quando === "string") V.Quando = maius(V.quando);
+    const R = RESP().respostas, base = caso.split(".")[0], L0 = (Array.isArray(R[caso]) ? R[caso] : Array.isArray(R[base]) ? R[base] : []).filter((t) => typeof t === "string"),
+      L = L0.filter((t) => (t.match(/\{(\w+)\}/g) || []).every((k) => V[k.slice(1, -1)] !== undefined && V[k.slice(1, -1)] !== null));
+    if (!L.length) return null; let i; if (typeof J._ultVar === "number") i = J._ultVar % L.length; else { i = (Math.random() * L.length) | 0; if (L.length > 1 && i === ultVar[caso]) i = (i + 1) % L.length; } ultVar[caso] = i;
+    return L[i].replace(/\{(\w+)\}/g, (m, k) => String(V[k])); }
+  /* quando: hoje, amanhã, depois de amanhã ou um dia da semana (o próximo; o de hoje é hoje) */
+  const SEMANA = [["domingo", "no domingo"], ["segunda", "na segunda"], ["terca", "na terça"], ["quarta", "na quarta"], ["quinta", "na quinta"], ["sexta", "na sexta"], ["sabado", "no sábado"]];
+  function quando(n) { if (/(^| )depois de amanha( |$)/.test(n)) return { i: 2, txt: "depois de amanhã" }; if (/(^| )amanha( |$)/.test(n)) return { i: 1, txt: "amanhã" };
+    const hoje = new Date().getDay(); for (let k = 0; k < 7; k++) if (new RegExp("(^| )" + SEMANA[k][0] + "( |$)").test(n)) { const i = (k - hoje + 7) % 7; return i === 0 ? { i: 0, txt: "hoje" } : i === 1 ? { i: 1, txt: "amanhã" } : { i, txt: SEMANA[k][1] }; }
+    return { i: 0, txt: "hoje" }; }
+  const diaTxt = (i) => { const d = new Date(); d.setDate(d.getDate() + i); return d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); };
+  const MATS = () => (J.perfilDados ? J.perfilDados().mats : []);
+  function totalTemas(mid) { const C = window.CATALOGO || [], vistos = new Set(); C.forEach((m) => (m.temas || []).forEach((t) => { if (t && t[3] && !vistos.has(t[0]) && J.podeTema && J.podeTema(t[0], mid)) vistos.add(t[0]); })); return vistos.size; }
+  function topErro(mat) { let top = null; MATS().filter((m) => !mat || m.id === mat.id).forEach((m) => Object.entries(m.temasErro || {}).forEach(([cod, k]) => { if (!top || k > top.k) top = { cod, k, mat: m.id, matNome: m.nome }; })); return top; }
+  /* cada "faz": a conta de verdade e o caso da resposta */
+  const FAZ = {
+    chuva(n) { const cl = U && U.clima, q = quando(n); if (!cl) return { caso: "clima.sem" }; const dia = q.i === 0 ? { chuva: cl.chuva } : cl.dias && cl.dias[q.i];
+      if (!dia || typeof dia.chuva !== "number") return { caso: "clima.semDia", v: { quando: q.txt, ultimo: cl.dias && cl.dias.length ? diaTxt(cl.dias.length - 1) : "hoje" } };
+      return { caso: "chuva." + (dia.chuva >= 60 ? "alta" : dia.chuva >= 30 ? "media" : "baixa"), v: { quando: q.txt, cidade: cl.cidade.split(",")[0], chuva: dia.chuva, agoraFrase: q.i === 0 && typeof cl.agora === "number" ? ` Agora faz ${graus(cl.agora)}.` : "" } }; },
+    clima(n) { const cl = U && U.clima, q = quando(n); if (!cl) return { caso: "clima.sem" }; const dia = q.i === 0 ? { max: cl.max, min: cl.min, chuva: cl.chuva } : cl.dias && cl.dias[q.i];
+      if (!dia) return { caso: "clima.semDia", v: { quando: q.txt, ultimo: cl.dias && cl.dias.length ? diaTxt(cl.dias.length - 1) : "hoje" } };
+      return { caso: q.i === 0 ? "clima.hoje" : "clima.dia", v: { quando: q.txt, cidade: cl.cidade.split(",")[0], max: graus(dia.max), min: graus(dia.min), agora: q.i === 0 && typeof cl.agora === "number" ? graus(cl.agora) : null, chuvaFrase: typeof dia.chuva === "number" ? `, e ${dia.chuva}% de chance de chuva` : "" } }; },
+    data(n) { const q = quando(n), d = new Date(); d.setDate(d.getDate() + q.i); const data = d.toLocaleDateString("pt-BR", q.i === 0 ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "long", day: "numeric", month: "long" });
+      return { caso: q.i === 0 ? "data.hoje" : "data.dia", v: { quando: q.txt, data } }; },
+    recomenda(n, mat) { return recomendaCaso(mat); },
+    continuar(n, mat) { const C = (J.bonusContinuar ? J.bonusContinuar() : []).filter((x) => !mat || x.mat === mat.id); if (!C.length) return { caso: "continuar.nada" }; const x = C[0];
+      return { caso: "continuar", v: { tema: x.nome, mat: x.matNome }, link: { href: hrefTema(x.cod, x.mat), txt: `continuar ${x.cod} · ${x.nome}` } }; },
+    erros(n, mat) { const D = MATS().filter((m) => !mat || m.id === mat.id), er = D.reduce((a, m) => a + m.errado, 0), ce = D.reduce((a, m) => a + m.certo, 0), E = (J.bonusErros ? J.bonusErros() : []).filter((x) => !mat || x.mat === mat.id);
+      if (!er && !ce) return { caso: "erros.nada" }; const rc = recomendaCaso(mat); return { caso: "erros", v: { acertos: pl(ce, "acerto", "acertos"), erros: pl(er, "erro", "erros"), certezaFrase: E.length ? `; ${pl(E.length, "erro foi", "erros foram")} com certeza ●, os mais graves` : "" }, link: rc.link }; },
+    maisErrou(n, mat) { const t = topErro(mat); if (!t) return { caso: "maisErrou.nada" }; const nm = nomeTema(t.cod, t.mat); return { caso: "maisErrou", v: { tema: nm, mat: t.matNome, qtd: pl(t.k, "erro", "erros") }, link: { href: hrefTema(t.cod, t.mat), txt: `abrir ${t.cod} · ${nm}` } }; },
+    acerto(n, mat) { const D = MATS().filter((m) => !mat || m.id === mat.id), er = D.reduce((a, m) => a + m.errado, 0), ce = D.reduce((a, m) => a + m.certo, 0); if (!er && !ce) return { caso: "acerto.nada" };
+      return { caso: "acerto", v: { pct: Math.round((100 * ce) / (ce + er)), certo: ce, total: ce + er } }; },
+    faltam(n, mat) { const D = MATS().filter((m) => !mat || m.id === mat.id); let feitos = 0, total = 0; D.forEach((m) => { const t = totalTemas(m.id); total += t; feitos += Math.min(m.feitos, t); });
+      return { caso: mat ? "faltam" : "faltam.todas", v: { mat: mat ? mat.nome : null, feitos, total, faltam: Math.max(0, total - feitos) } }; },
+    progresso(n, mat) { const D = MATS().filter((m) => !mat || m.id === mat.id), t = D.reduce((a, m) => a + m.feitos, 0), dest = D.filter((m) => m.feitos).sort((a, b) => b.feitos - a.feitos).slice(0, 3).map((m) => `${m.nome} ${m.feitos}`);
+      return { caso: "progresso", v: { temas: pl(t, "tema feito", "temas feitos"), destaque: dest.length ? `: ${dest.join(", ")}` : "" } }; },
+    dias() { const d = diasJson(), x = d[hojeK()] || {}, dias = Object.keys(d).filter((k) => d[k] && (d[k].a || d[k].m || (d[k].f || 0) >= 60)).length;
+      return { caso: "dias", v: { foco: pl(Math.floor((x.f || 0) / 60), "minuto", "minutos"), abertos: pl(x.a || 0, "tema aberto", "temas abertos"), dias: pl(dias, "dia estudado", "dias estudados") } }; },
+    quem() { return { caso: "quem" }; },
+    comoVai() { return { caso: "comoVai" }; }
+  };
+  /* recomendação: regra fixa do site, nesta ordem: erros com ●, tema com mais erros, continuar o último, matéria com menos temas */
+  function recomendaCaso(mat) { const so = (x) => !mat || x.mat === mat.id || x.id === mat.id;
+    const E = (J.bonusErros ? J.bonusErros() : []).filter(so); if (E.length) { const x = E[0]; return { caso: "recomenda.certeza", v: { qtd: pl(E.length, "exercício errado com ●", "exercícios errados com ●"), ondeMats: mat ? "" : ` em ${[...new Set(E.map((e) => e.matNome))].join(", ")}`, tema: x.nome, mat: x.matNome }, link: { href: hrefTema(x.cod, x.mat), txt: `abrir ${x.cod} · ${x.nome}` } }; }
+    const top = topErro(mat); if (top) { const nm = nomeTema(top.cod, top.mat); return { caso: "recomenda.maisErros", v: { tema: nm, mat: top.matNome, qtd: pl(top.k, "exercício", "exercícios") }, link: { href: hrefTema(top.cod, top.mat), txt: `abrir ${top.cod} · ${nm}` } }; }
+    const C = (J.bonusContinuar ? J.bonusContinuar() : []).filter(so); if (C.length) { const x = C[0]; return { caso: "recomenda.continuar", v: { tema: x.nome, mat: x.matNome }, link: { href: hrefTema(x.cod, x.mat), txt: `continuar ${x.cod} · ${x.nome}` } }; }
+    const L = MATS().filter((m) => !mat || m.id === mat.id).sort((a, b) => a.feitos - b.feitos); if (L.length) { const m = L[0], pn = paineis().find((p) => p.id === m.id); return { caso: "recomenda.menos", v: { mat: m.nome, feitos: m.feitos }, link: pn ? { href: pn.rota, txt: `abrir ${m.nome}` } : null }; }
+    return { caso: "recomenda.nada" }; }
+  function recomenda(mat) { const c = recomendaCaso(mat); return { r: diz(c.caso, c.v) || "", link: c.link || null }; }
+  function perguntaEstudo(n) { const q = entende(n); if (!q) return null; const c = FAZ[q.faz](n, matDe(n)); if (!c) return null; const r = diz(c.caso, c.v); return r ? { acao: q.faz, r, link: c.link || null, caso: c.caso } : null; }
+  /* perguntas que ele não entendeu (só as que parecem pergunta): ficam no painel para o autor ver que palavra falta ensinar */
+  const pareceP = (t, n) => /\?\s*$/.test(t) || /^(qual|quais|quanto|quantos|quantas|quando|como|onde|o que|oque|que|por que|porque|quem|vai|sera|tem|voce|me diz|me fala)( |$)/.test(n);
+  function anotaNao(t) { let L = []; try { L = JSON.parse(localStorage.getItem(NAO) || "[]"); } catch (e) {} if (!Array.isArray(L)) L = []; t = String(t).trim().slice(0, 120); if (!t) return; L = L.filter((x) => x && x.t !== t); L.unshift({ t, em: Date.now() }); try { localStorage.setItem(NAO, JSON.stringify(L.slice(0, 30))); } catch (e) {} pintaNao(); }
+  function naoLista() { try { const L = JSON.parse(localStorage.getItem(NAO) || "[]"); return Array.isArray(L) ? L.filter((x) => x && typeof x.t === "string") : []; } catch (e) { return []; } }
+  function pintaNao() { if (!U) return; const ul = U.ov.querySelector(".ult-c-nao"); if (!ul) return; ul.textContent = ""; const L = naoLista(); U.ov.querySelector(".ult-c-naovazio").hidden = !!L.length; U.ov.querySelector(".ult-c-naolimpa").hidden = !L.length; U.ov.querySelector(".ult-c-naocopia").hidden = !L.length; L.forEach((x) => { const li = document.createElement("li"); li.textContent = x.t; ul.appendChild(li); }); }
+  /* mostra um link da resposta (abrir o tema recomendado), perto da busca */
+  function linkResposta(l) { if (!U) return; const e = U.ov.querySelector(".ult-resp"); e.textContent = ""; if (!l) { e.hidden = true; return; } const a = document.createElement("a"); a.href = l.href; a.textContent = l.txt + " →"; e.appendChild(a); e.hidden = false; clearTimeout(U.tiraResp); U.tiraResp = setTimeout(() => { if (U) e.hidden = true; }, 20000); }
   const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
   function ouve() { if (!U) return; const RC = Rec(); if (!RC) { fala("Este navegador não tem reconhecimento de voz. No Chrome funciona."); return; } if (U.rec) { try { U.rec.stop(); } catch (e) {} return; }
     const r = new RC(); r.lang = "pt-BR"; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false; U.rec = r; U.ouviu = false; U.ov.classList.add("ult-ouvindo"); U.ov.querySelector(".ult-mic-bt").textContent = "🎤 ouvindo… (aperte para parar)"; micLiga();
@@ -500,5 +583,5 @@
   /* atalho: Ctrl + Shift + U liga e desliga (de qualquer página: leva à tela inicial e faz a entrada longa) */
   document.addEventListener("keydown", (e) => { if (!(e.ctrlKey && e.shiftKey && (e.key === "U" || e.key === "u" || e.code === "KeyU")) || !pode()) return; e.preventDefault();
     if (aberto() && U.protetor === "so") remove(); if (aberto()) return sai(false); grava(true); if (naHome()) return entra(false); try { sessionStorage.setItem("jarvis:ultimate-pede", "1"); } catch (x) {} location.hash = "#/home"; });
-  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, musicaEstado: () => (U && U.sp ? { uri: U.sp.uri, pronto: U.sp.pronto, tocando: U.sp.tocando, pedidos: U.sp.pedidos, semApi: !!U.sp.semApi } : null), estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
+  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, recomenda: (m) => recomenda(m ? paineis().find((p) => p.id === m) : null), entende: (t) => { const q = entende(norm(t)); return q ? q.faz : null; }, quando: (t) => quando(norm(t)), naoEntendi: naoLista, musicaEstado: () => (U && U.sp ? { uri: U.sp.uri, pronto: U.sp.pronto, tocando: U.sp.tocando, pedidos: U.sp.pedidos, semApi: !!U.sp.semApi } : null), estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
 })();
