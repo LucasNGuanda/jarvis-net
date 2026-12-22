@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -70,7 +70,7 @@
 
   /* O exercício 123456789 da fonte: somar nove vezes (e, com o.tirar, tirar nove vezes). Anda quando o ábaco mostra o próximo total;
      conta, pelas regras do site (Z.conta), os passos de cada tipo e as linhas da tabela já usadas. */
-  /* nome: "O exercício 123456789" · matéria: Ábaco · tema: U06 */
+  /* nome: "O exercício 123456789" · matéria: Ábaco · tema: U06, U08 */
   SIM.ab123 = (el, F, o = {}) => {
     const NUM = 123456789, alvos = []; let st = Z.vazio(13), i = 0; const usos = {}, linhas = new Set(), pares = new Set();
     const ops = o.tirar ? ["+", "-"] : ["+"];

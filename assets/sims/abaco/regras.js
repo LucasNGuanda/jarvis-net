@@ -5,7 +5,7 @@
   const caixa = (el, extra) => { const d = document.createElement("div"); d.className = "ab-palco"; el.appendChild(d); const op = window.JARVIS && JARVIS.abacoOp ? JARVIS.abacoOp(Object.assign({ hastes: 13 }, extra || {})) : Object.assign({ hastes: 13 }, extra || {}); return ABACO.cria(d, op); };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
-  /* nome: "Tabela das regras: algarismo da haste × algarismo somado" · matéria: Ábaco · tema: U04, U05 */
+  /* nome: "Tabela das regras: algarismo da haste × algarismo somado" · matéria: Ábaco · tema: U04, U05, U08 */
   SIM.abRegras = (el, F, o = {}) => {
     let op = o.op || "+";
     const COR = { trivial: "var(--card2)", cinco: "color-mix(in srgb,var(--mod) 28%,var(--card2))", dez: "color-mix(in srgb,var(--acc) 26%,var(--card2))", "dez+cinco": "color-mix(in srgb,var(--ok, #3a9) 30%,var(--card2))" };
@@ -30,7 +30,7 @@
     desenha();
   };
 
-  /* nome: "Qual regra usar?" · matéria: Ábaco · tema: U04, U05, U06 */
+  /* nome: "Qual regra usar?" · matéria: Ábaco · tema: U04, U05, U06, U08 */
   SIM.abQualRegra = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 5), cur = null, certos = 0, total = 0;
     const ops = o.ops || ["+"], tipos = o.tipos || ["trivial", "cinco", "dez", "dez+cinco"];

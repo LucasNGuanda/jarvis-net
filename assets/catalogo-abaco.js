@@ -23,7 +23,7 @@ window.CATALOGO.push(
   ] },
   { id: "ABT", area: "abaco", letra: "3", cor: "--mAB", nome: "Subtrair", desc: "Tirar contas, com e sem trocas.", temas: [
     ["U07", "Subtrair sem trocas", [], true],
-    ["U08", "Subtrair com a conta de 5 e com o empresta-um", [], false],
+    ["U08", "Subtrair com a conta de 5 e com o empresta-um", [], true],
   ] },
   { id: "ABM", area: "abaco", letra: "4", cor: "--mAB", nome: "Multiplicar e dividir", desc: "Onde pôr cada número e como andar pelas hastes.", temas: [
     ["U09", "Multiplicar", [], false],
