@@ -14,6 +14,7 @@ module.exports = async (p, ok, id, cod, o = {}) => {
       if (m && m[2] === '÷') { const md = m[3].length, fim = md + 3 + m[1].length - 1, q = SIM.abl.numDe(dg, md, fim - md - 1), rr = SIM.abl.numDe(dg, fim - md + 1, fim);
         if (q !== Math.floor(+m[1] / +m[3]) || rr !== +m[1] % +m[3]) res.ruins.push(c.titulo + ' deu q ' + q + ' r ' + rr); }
       else if (m) { const e = m[2] === '+' ? +m[1] + +m[3] : m[2] === '−' ? +m[1] - +m[3] : +m[1] * +m[3]; if (v !== e) res.ruins.push(c.titulo + ' deu ' + v); }
+      if (c.x != null && Math.abs(SIM.abl.valor(dg, un) - (c.op === '-' ? c.x - c.y : c.x + c.y)) > 1e-9) res.ruins.push(c.titulo + ' deu ' + SIM.abl.valor(dg, un));
       if (o.notaSrc && c.passos.some((q) => new RegExp(o.notaSrc).test(q.nota))) res.vistos++;
     }
     return res;

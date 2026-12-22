@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09, U10 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09, U10, U11 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -41,6 +41,17 @@
         if (!c.ok || !c.passos.every((p) => o.tipos.includes(p.tipo)) || (o.precisa && !c.passos.some((p) => p.tipo === o.precisa))) continue;
         const ps = [{ estado: Z.estadoDe(x, 12), nota: "partida" }].concat(c.passos.map((p) => ({ estado: p.estado, nota: Z.textoPasso(p) })));
         return { titulo: `${x} ${op === "+" ? "+" : "−"} ${y}`, passos: ps, uni: 12, fim: `${x} ${op === "+" ? "+" : "−"} ${y} = ${op === "+" ? x + y : x - y}.` };
+      }
+      return null;
+    },
+    /* soma ou subtração com vírgula: unidades na haste J (com ponto), duas casas decimais no máximo */
+    dec: (o) => (R) => {
+      const tx = (v) => (v / 100).toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+      for (let t = 0; t < 2000; t++) {
+        const op = o.op || "+", x = sorteio(R, o.x0 || 101, o.x1 || 99999), y = sorteio(R, o.y0 || 11, o.y1 || 9999); if (op === "-" && y > x) continue;
+        const X = tx(x), Y = tx(y), c = Z.conta(Z.estadoDec(X, 9), Y, 9, op); if (!c.ok) continue;
+        const ps = [{ estado: Z.estadoDec(X, 9), nota: "partida" }].concat(c.passos.map((p) => ({ estado: p.estado, nota: Z.textoPasso(p) })));
+        return { titulo: `${X} ${op === "+" ? "+" : "−"} ${Y}`, passos: ps, uni: 9, fim: `${X} ${op === "+" ? "+" : "−"} ${Y} = ${tx(op === "+" ? x + y : x - y)}.`, x: x / 100, y: y / 100, op };
       }
       return null;
     },
@@ -137,6 +148,25 @@
     el.querySelector(".asr-tira").addEventListener("click", tira);
     el.querySelector(".asr-novo").addEventListener("click", novo);
     el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, par: () => [x, y], tira, estado: () => ({ resto, cont }) };
+    novo();
+  };
+
+  /* Multiplicar com vírgula: o produto dos números sem vírgula fica no ábaco; a pessoa escolhe a haste das unidades. */
+  /* nome: "Onde fica a vírgula do produto?" · matéria: Ábaco · tema: U11 */
+  SIM.ablVirgula = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 111), x = 0, y = 0, px = 0, py = 0, dig = [], uni = 12, certos = 0, total = 0;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="avg-ped" aria-live="polite" style="font-weight:600"></p><div class="avg-ab"></div>
+      <div class="bts" role="group" aria-label="haste das unidades">${Z.LET.split("").map((c, i) => `<button type="button" data-u="${i}" aria-pressed="${i === 12}">${c}</button>`).join("")}</div>
+      <p class="avg-val" aria-live="polite" style="font-size:1.1em;font-weight:600"></p><div class="bts"><button type="button" class="avg-novo">outro</button></div><p class="avg-res" aria-live="polite"></p></div>`);
+    const a = caixa(el.querySelector(".avg-ab")), txt = (v, c) => v.toFixed(c).replace(".", ",");
+    const mostra = () => { el.querySelectorAll("[data-u]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.u === uni))); a.unidadeEm(uni); const v = Z.valor(dig, uni); el.querySelector(".avg-val").textContent = `Unidades na haste ${Z.LET[uni]}: o ábaco vale ${Z.fmt(v)}`; return v; };
+    const novo = () => { px = 1 + Math.floor(R() * 2); py = Math.floor(R() * 2); const X = 11 + Math.floor(R() * 989), Y = 2 + Math.floor(R() * 97); x = X / Math.pow(10, px); y = Y / Math.pow(10, py);
+      dig = Z.estadoDe(X * Y, 12); a.poe(dig); uni = 12; el.querySelector(".avg-ped").textContent = `${txt(x, px)} × ${txt(y, py)}: o ábaco mostra ${X} × ${Y} = ${X * Y} (sem vírgula). Escolha a haste das unidades para ele valer o produto com vírgula.`; el.querySelector(".avg-res").textContent = ""; mostra(); };
+    const alvo = () => Math.round(x * y * 1e6) / 1e6;
+    el.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => { uni = +b.dataset.u; const v = mostra(); total++; const ok = Math.abs(v - alvo()) < 1e-9; if (ok) certos++;
+      el.querySelector(".avg-res").textContent = (ok ? `Certo: ${px + py} ${px + py === 1 ? "casa" : "casas"} depois da vírgula (${px} de um, ${py} do outro).` : "Ainda não.") + ` Nesta sessão: ${certos} de ${total}.`; }));
+    el.querySelector(".avg-novo").addEventListener("click", novo);
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, caso: () => ({ x, y, px, py }), alvo, escolhe: (i) => el.querySelector(`[data-u="${i}"]`).click(), valor: () => Z.valor(dig, uni), abaco: a };
     novo();
   };
 })();
