@@ -4,6 +4,9 @@
 
 
 
+## α 9.8 (22/12/2026): lições do Ábaco no `main`
+- Pedido do autor: "Publicar α 9.8". A branch entrou no `main` com as 12 lições do capítulo 1 do Ábaco (U01 a U12) e foi publicada.
+
 ## Lições do Ábaco, capítulo 1 (22/12/2026, na branch `claude/affectionate-volta-pgsek8`, fora do `main`)
 - Pedido do autor: "agora faz as lições do ábaco". **Os 12 temas U01 a U12 estão escritos**, um commit por tema, cada um depois da bateria sem falha: U01 partes do soroban e leitura; U02 a haste das unidades; U03 somar sem trocas; U04 a conta de 5; U05 o vai-um; U06 as duas trocas (e o exercício 123456789 da fonte); U07 subtrair sem trocas; U08 conta de 5, empresta-um e duas trocas para tirar; U09 multiplicar; U10 dividir; U11 números com vírgula; U12 potências e raiz quadrada.
 - Cada tema: pergunta, chute, 2 ou 3 laboratórios, teoria com demonstrações ("com números primeiro" e em geral), pelo menos 2 fórmulas, 3 exemplos, as quatro caixas, "Para lembrar", 16 exercícios com sorteio e figura (todos com correção automática; os numéricos com `py`) e chefão.
