@@ -983,3 +983,38 @@ button.jv-mat:focus-visible{outline:2px solid var(--cor);outline-offset:3px}
 .jv-pf-msg.erro{color:#ff7a7a}
 .jv-pf-nota{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.4}
 .jv-pf-ola{margin:0 0 12px;font-size:14px}
+
+/* α 8.5 (pedido do autor): os desenhos dos cartões da tela inicial se mexem quando o mouse passa por cima (ou com o foco do teclado).
+   Átomo: as órbitas giram, os elétrons aparecem e o núcleo pulsa. Frasco: o vidro balança e as bolhas sobem. Integral: o sinal se
+   desenha de novo e o x gira. Livro (Línguas): começa FECHADO; abre e vai virando a página. Cartão trancado não se mexe.
+   Com "reduzir movimento" do sistema: nada gira; o livro só aparece aberto. */
+.jv-ic svg *{transform-box:view-box}
+.ic-orb{transform-origin:16px 16px}
+.ic-el{opacity:0;transition:opacity .25s}
+.ic-nuc{transform-origin:16px 16px}
+.ic-vidro{transform-origin:16px 28px}
+.ic-bol{opacity:1}
+.ic-x{transform-origin:24px 16px}
+.lv-fechado{transform-origin:16px 16px;transition:transform .22s ease-in,opacity .22s}
+.lv-aberto{transform-origin:16px 16px;transform:scaleX(0);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1.15) .16s,opacity .2s .16s}
+.lv-folha{transform-origin:16px 16px;opacity:0}
+@keyframes icGira{to{transform:rotate(360deg)}}
+@keyframes icPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes icBalanca{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes icBolha{0%{transform:translateY(0);opacity:1}80%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+@keyframes icDesenha{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes icX{to{transform:rotate(180deg)}}
+@keyframes lvFolha{0%,18%{transform:scaleX(1);opacity:1}62%,100%{transform:scaleX(-1);opacity:1}}
+a.jv-mat:not(.sem-acesso):hover .ic-orb,a.jv-mat:not(.sem-acesso):focus-visible .ic-orb,.jv-mat-idioma:hover .ic-orb,.jv-mat-idioma.aberto .ic-orb,.jv-mat-idioma:focus-within .ic-orb{animation:icGira 2.4s linear infinite}
+a.jv-mat:not(.sem-acesso):hover .ic-el,a.jv-mat:not(.sem-acesso):focus-visible .ic-el,.jv-mat-idioma:hover .ic-el,.jv-mat-idioma.aberto .ic-el,.jv-mat-idioma:focus-within .ic-el{opacity:1}
+a.jv-mat:not(.sem-acesso):hover .ic-nuc,a.jv-mat:not(.sem-acesso):focus-visible .ic-nuc,.jv-mat-idioma:hover .ic-nuc,.jv-mat-idioma.aberto .ic-nuc,.jv-mat-idioma:focus-within .ic-nuc{animation:icPulsa 1.2s ease-in-out infinite}
+a.jv-mat:not(.sem-acesso):hover .ic-vidro,a.jv-mat:not(.sem-acesso):focus-visible .ic-vidro,.jv-mat-idioma:hover .ic-vidro,.jv-mat-idioma.aberto .ic-vidro,.jv-mat-idioma:focus-within .ic-vidro{animation:icBalanca 1.4s ease-in-out infinite}
+a.jv-mat:not(.sem-acesso):hover .ic-bol,a.jv-mat:not(.sem-acesso):focus-visible .ic-bol,.jv-mat-idioma:hover .ic-bol,.jv-mat-idioma.aberto .ic-bol,.jv-mat-idioma:focus-within .ic-bol{animation:icBolha 1.3s ease-in infinite}
+a.jv-mat:not(.sem-acesso):hover .ic-bol.b2,a.jv-mat:not(.sem-acesso):focus-visible .ic-bol.b2,.jv-mat-idioma:hover .ic-bol.b2,.jv-mat-idioma.aberto .ic-bol.b2,.jv-mat-idioma:focus-within .ic-bol.b2{animation-delay:.45s}
+a.jv-mat:not(.sem-acesso):hover .ic-bol.b3,a.jv-mat:not(.sem-acesso):focus-visible .ic-bol.b3,.jv-mat-idioma:hover .ic-bol.b3,.jv-mat-idioma.aberto .ic-bol.b3,.jv-mat-idioma:focus-within .ic-bol.b3{animation-delay:.85s}
+a.jv-mat:not(.sem-acesso):hover .ic-int,a.jv-mat:not(.sem-acesso):focus-visible .ic-int,.jv-mat-idioma:hover .ic-int,.jv-mat-idioma.aberto .ic-int,.jv-mat-idioma:focus-within .ic-int{stroke-dasharray:1;animation:icDesenha .7s ease-out}
+a.jv-mat:not(.sem-acesso):hover .ic-x,a.jv-mat:not(.sem-acesso):focus-visible .ic-x,.jv-mat-idioma:hover .ic-x,.jv-mat-idioma.aberto .ic-x,.jv-mat-idioma:focus-within .ic-x{animation:icX .6s cubic-bezier(.3,1.4,.5,1) .35s both}
+a.jv-mat:not(.sem-acesso):hover .lv-fechado,a.jv-mat:not(.sem-acesso):focus-visible .lv-fechado,.jv-mat-idioma:hover .lv-fechado,.jv-mat-idioma.aberto .lv-fechado,.jv-mat-idioma:focus-within .lv-fechado{transform:scaleX(0);opacity:0}
+a.jv-mat:not(.sem-acesso):hover .lv-aberto,a.jv-mat:not(.sem-acesso):focus-visible .lv-aberto,.jv-mat-idioma:hover .lv-aberto,.jv-mat-idioma.aberto .lv-aberto,.jv-mat-idioma:focus-within .lv-aberto{transform:scaleX(1);opacity:1}
+a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visible .lv-folha,.jv-mat-idioma:hover .lv-folha,.jv-mat-idioma.aberto .lv-folha,.jv-mat-idioma:focus-within .lv-folha{animation:lvFolha 1.7s ease-in-out .5s infinite}
+@media (prefers-reduced-motion:reduce){.jv-ic svg *{animation:none!important;transition:none!important}}
