@@ -1435,3 +1435,8 @@ O histórico acima usa os códigos antigos.
 
 ## α 9.1 (22/12/2026)
 - Música do Spotify que começa sozinha ao abrir o modo Ultimate: no `main` e publicada.
+
+## Perguntas ao Jarvis por palavras-chave (22/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+- Feito: perguntas digitadas ou faladas no modo Ultimate respondidas com os dados do site, por palavras-chave (sem IA), do jeito que o autor descreveu. Palavras e frases em `assets/ultimate-respostas.js` (o autor edita). Treze tipos: chuva, clima, data, o que estudar, onde parei, onde mais errei, quantos erros, aproveitamento, quantos temas faltam, progresso, quanto estudei, quem é você, tudo bem. A previsão passou a vir com 7 dias (amanhã, depois de amanhã, dia da semana). Várias frases por resposta, sorteadas sem repetir a última. Perguntas não entendidas ficam guardadas no painel do modo (`jarvis:ultimate-naoentendi`, as últimas 30), com botão "copiar" para mandar a lista. Cada resposta tem pelo menos 3 jeitos de falar (121 frases em 29 casos).
+- Testes: `tultimate` 168 ok. Prova: com "amanhã" estragado de propósito (sempre "hoje"), 4 falhas. A checagem "a legenda mostra o que a voz fala" falhou uma vez em duas rodadas, por tempo: passou a esperar a legenda até 8 s, em vez de 2,5 s fixos.
+- Não feito: publicar; voz e microfone de verdade continuam nunca ouvidos.

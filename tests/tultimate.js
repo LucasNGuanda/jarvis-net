@@ -97,7 +97,7 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
     conf((await p.evaluate(() => window.__falas.length)) === 0, 'durante a entrada, a voz ainda não fala'); await p.keyboard.press('Escape'); await p.waitForTimeout(900);
     let fl = await p.evaluate(() => window.__falas);
     conf(fl.length === 1 && /^Bem-vindo de volta, Teste\. Hoje é /.test(fl[0].t) && fl[0].lang === 'pt-BR' && fl[0].lang === 'pt-BR' && /Quais são os planos para hoje\?$/.test(fl[0].t), 'ao abrir, fala "Bem-vindo de volta, <nome>." e a frase, com a voz em português', JSON.stringify(fl));
-    await p.waitForTimeout(2500); conf((await p.textContent('.ult-fala')) === fl[0].t, 'a legenda mostra o que a voz fala');
+    await p.waitForFunction((t) => document.querySelector('.ult-fala').textContent === t, fl[0].t, { timeout: 8000 }).catch(() => {}); { const lg = await p.textContent('.ult-fala'); conf(lg === fl[0].t, 'a legenda mostra o que a voz fala', JSON.stringify([lg, fl[0].t])); }
     conf(await p.evaluate(() => { const f = document.querySelector('.ult-fala').getBoundingClientRect(), b = document.querySelector('.ult-sair').getBoundingClientRect(), h = document.querySelector('.ult-hud-d').getBoundingClientRect(); return f.left > b.right && f.right < h.left; }), 'a legenda não encosta no botão de sair nem no quadro do canto');
     /* clima pela tela */
     await p.click('.ult-cfg-bt'); await p.fill('.ult-c-cid', 'qualquer'); await p.click('.ult-c-busca'); await p.waitForTimeout(800);
@@ -158,6 +158,64 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
     await p.evaluate(() => window.JARVIS.ultimate.comando('toca música')); await p.waitForTimeout(300); conf((await p.evaluate(() => window.__sp.play)) === 1, 'comando "toca música" dá o play'); await ctx.close();
     ({ ctx, p } = await abre(null, false, true)); await p.waitForTimeout(7600); e = await p.evaluate(() => ({ src: (document.querySelector('.ult-mus iframe') || {}).src, m: window.JARVIS.ultimate.musicaEstado() }));
     conf(/open\.spotify\.com\/embed\/playlist\/37i9dQZF1DXcBWIGoYBM5M/.test(e.src || '') && e.m.semApi, 'sem a API do Spotify: volta o reprodutor simples', JSON.stringify(e)); await ctx.close(); }
+  /* ---------- perguntas sobre o estudo: respostas com os dados do site (sem IA) ---------- */
+  { const hj = (() => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); })();
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 860 } });
+    await semeia(ctx, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify({ cidade: { n: 'Cidade Falsa, Estado', lat: -23.5, lon: -46.6 } }),
+      'fisica:marca:A01-2': JSON.stringify('●'), 'fisica:resultado:A01-2': JSON.stringify({ r: 'errado', dada: 'B' }), 'fisica:resultado:A01-3': JSON.stringify({ r: 'certo', dada: 'C' }), 'mat:resultado:MB01-4': JSON.stringify({ r: 'errado', dada: '7' }), 'mat:resultado:MB01-5': JSON.stringify({ r: 'errado', dada: '8' }),
+      'mat:ultimo:mat': JSON.stringify({ cod: 'MB01', secao: '', t: Date.now() }), 'fisica:feitos': JSON.stringify({ A01: 1, A02: 1 }), 'jarvis:dias': JSON.stringify({ [hj]: { a: 2, f: 1800 }, '2026-12-01': { a: 1 } }) });
+    await ctx.addInitScript(() => { window.__falas = []; Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speaking: false, pending: false, getVoices: () => [{ name: 'Voz pt falsa', lang: 'pt-BR' }], speak: (u) => window.__falas.push(u.text), cancel() {}, addEventListener() {} } }); });
+    await ctx.route(/open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ current: { temperature_2m: 26.2 }, daily: { time: ['d0','d1','d2','d3','d4','d5','d6'], temperature_2m_max: [29.6, 31.4, 27.2, 25, 24, 26, 28], temperature_2m_min: [20.1, 22.3, 19.8, 18, 17, 19, 20], precipitation_probability_max: [70, 10, 45, 30, 20, 60, 5] } }) }));
+    const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(800);
+    await p.click('.jv-ult-bt'); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(1200); await p.evaluate(() => { window.JARVIS._ultVar = 0; });
+    const nomeA01 = await p.evaluate(() => window.F.achar('A01', 'fisica').nome), nomeMB01 = await p.evaluate(() => window.F.achar('MB01', 'matematica').nome);
+    const pergunta = async (q) => { await p.evaluate(() => { window.__falas.length = 0; }); await p.fill('.ult-busca input', q); await p.press('.ult-busca input', 'Enter'); await p.waitForTimeout(500); return { fala: (await p.evaluate(() => window.JARVIS.ultimate.estado().falou)), voz: await p.evaluate(() => window.__falas.join(' ')), input: await p.inputValue('.ult-busca input'), link: await p.evaluate(() => { const a = document.querySelector('.ult-resp:not([hidden]) a'); return a ? [a.getAttribute('href'), a.textContent] : null; }) }; };
+    let r = await pergunta('qual matéria você recomenda eu estudar?');
+    conf(/primeiro os erros que você marcou com certeza: 1 exercício errado com ● em Física\. Comece por /.test(r.fala) && r.fala.includes(nomeA01) && r.link && /A01/.test(r.link[0]) && r.input === '' && /primeiro os erros/.test(r.voz), 'digitou "qual matéria você recomenda": responde falando, com o erro ● de verdade e o link do tema', JSON.stringify(r));
+    r = await pergunta('o que estudar em matemática'); conf(/Onde você mais errou foi em /.test(r.fala) && r.fala.includes(nomeMB01) && r.fala.includes('2 exercícios') && /MB01/.test(r.link[0]), 'recomendação só da matemática: o tema com mais erros', JSON.stringify(r));
+    r = await pergunta('onde parei?'); conf(r.fala === `Você parou em ${nomeMB01}, de Matemática.` && /MB01/.test(r.link[0]), 'onde parei: o último tema aberto', JSON.stringify(r));
+    r = await pergunta('quantos erros eu tenho'); conf(r.fala === 'Na primeira tentativa: 1 acerto e 3 erros; 1 erro foi com certeza ●, os mais graves.', 'quantos erros: as contas de verdade', r.fala);
+    r = await pergunta('quanto eu estudei hoje'); conf(r.fala === 'Hoje: 30 minutos no modo foco e 2 temas abertos. No total, 2 dias estudados no calendário.', 'quanto estudei hoje: modo foco e temas de hoje', r.fala);
+    r = await pergunta('meu progresso'); conf(r.fala === 'Você marcou 2 temas feitos: Física 2.', 'progresso: temas feitos por matéria', r.fala);
+    r = await pergunta('vai chover hoje?'); conf(r.fala === 'A chance de chuva hoje em Cidade Falsa é de 70%. Agora faz 26 graus. Melhor levar guarda-chuva.', 'vai chover: a chance de chuva da fonte', r.fala);
+    r = await pergunta('quantos graus vai fazer hoje'); conf(r.fala.includes('máxima de 30 graus e mínima de 20 graus'), 'quantos graus: máxima e mínima da fonte', r.fala);
+    r = await pergunta('você é uma IA?'); conf(/Não sou uma inteligência artificial de conversa/.test(r.fala), 'pergunta se é IA: responde a verdade', r.fala);
+    /* α 9.2: palavras-chave, previsão dos próximos dias, variações e perguntas não entendidas */
+    const nomeFeira = (i) => p.evaluate((i) => { const d = new Date(); d.setDate(d.getDate() + i); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); }, i);
+    r = await pergunta('e aí jarvis, qual o clima de amanhã?'); conf(r.fala === 'Chefe, amanhã a máxima será de 31 graus e a mínima de 22 graus em Cidade Falsa, e 10% de chance de chuva.', 'clima de amanhã: máxima e mínima do segundo dia da previsão', r.fala);
+    r = await pergunta('vai chover depois de amanhã?'); conf(r.fala === 'A chance de chuva depois de amanhã em Cidade Falsa é de 45%.', 'chuva depois de amanhã: terceiro dia, sem "agora faz"', r.fala);
+    const dSab = await p.evaluate(() => (6 - new Date().getDay() + 7) % 7), chSab = [70, 10, 45, 30, 20, 60, 5][dSab];
+    r = await pergunta('vai chover no sábado?'); conf(r.fala.includes(chSab + '%') && (dSab > 1 ? r.fala.includes('no sábado') : true), 'dia da semana: pega o dia certo da previsão', JSON.stringify([dSab, r.fala]));
+    r = await pergunta('que dia é amanhã'); conf(r.fala === 'Amanhã será ' + (await nomeFeira(1)) + '.', 'que dia é amanhã', r.fala);
+    r = await pergunta('qual o meu ponto fraco'); conf(r.fala.includes(nomeMB01) && r.fala.includes('2 erros') && /MB01/.test(r.link[0]), 'ponto fraco: o tema com mais erros', r.fala);
+    r = await pergunta('qual meu aproveitamento?'); conf(r.fala === 'Na primeira tentativa você acertou 25%: 1 de 4.', 'aproveitamento: a porcentagem de verdade', r.fala);
+    const totF = await p.evaluate(() => { const v = new Set(); window.CATALOGO.forEach((m) => m.temas.forEach((t) => { if (t[3] && window.JARVIS.podeTema(t[0], 'fisica')) v.add(t[0]); })); return v.size; });
+    r = await pergunta('quantos temas faltam em física?'); conf(r.fala === `Em Física você marcou 2 de ${totF} temas; faltam ${totF - 2}.`, 'quantos temas faltam: contado no catálogo', r.fala);
+    r = await pergunta('tudo bem jarvis?'); conf(r.fala === 'Todos os sistemas funcionando, chefe.', 'tudo bem: responde', r.fala);
+    const vari = await p.evaluate(() => { window.JARVIS._ultVar = undefined; const S = new Set(); for (let i = 0; i < 12; i++) S.add(window.JARVIS.ultimate.comando('o que você recomenda eu estudar agora').r); window.JARVIS._ultVar = 0; return [...S]; });
+    conf(vari.length >= 2 && vari.every((x) => x.includes(nomeA01)), 'a mesma pergunta sai com frases diferentes, todas com o dado de verdade', JSON.stringify(vari));
+    const semRep = await p.evaluate(() => { window.JARVIS._ultVar = undefined; let a = null, rep = 0; for (let i = 0; i < 20; i++) { const x = window.JARVIS.ultimate.comando('tudo bem').r; if (x === a) rep++; a = x; } window.JARVIS._ultVar = 0; return rep; });
+    conf(semRep === 0, 'não repete a última frase', String(semRep));
+    r = await pergunta('qual a capital da frança?'); const nao = await p.evaluate(() => window.JARVIS.ultimate.naoEntendi().map((x) => x.t));
+    conf(nao[0] === 'qual a capital da frança?', 'pergunta que ele não entende fica guardada para o autor ensinar', JSON.stringify(nao));
+    await p.click('.ult-cfg-bt'); conf((await p.textContent('.ult-c-nao')).includes('capital da frança') && !(await p.isHidden('.ult-c-naolimpa')), 'o painel mostra as perguntas não entendidas');
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write']); await p.click('.ult-c-naocopia'); await p.waitForTimeout(200);
+    conf((await p.evaluate(() => navigator.clipboard.readText())).includes('qual a capital da frança?') && /copiada/.test(await p.textContent('.ult-c-msg')), 'copiar põe a lista na área de transferência');
+    const poucas = await p.evaluate(() => Object.entries(window.ULT_RESP.respostas).filter(([k, v]) => v.length < 3).map(([k]) => k)); conf(poucas.length === 0, 'toda resposta tem pelo menos 3 jeitos de falar', JSON.stringify(poucas));
+    const quebradas = await p.evaluate(() => { const ok = new Set(['nome', 'Nome', 'quando', 'Quando', 'cidade', 'chuva', 'agoraFrase', 'agora', 'max', 'min', 'chuvaFrase', 'ultimo', 'data', 'qtd', 'ondeMats', 'tema', 'mat', 'feitos', 'acertos', 'erros', 'certezaFrase', 'pct', 'certo', 'total', 'faltam', 'temas', 'destaque', 'foco', 'abertos', 'dias', 'texto']); const L = []; Object.entries(window.ULT_RESP.respostas).forEach(([k, v]) => v.forEach((t) => (t.match(/\{(\w+)\}/g) || []).forEach((x) => { if (!ok.has(x.slice(1, -1))) L.push(k + ': ' + x); }))); return L; });
+    conf(quebradas.length === 0, 'nenhuma frase usa um dado que não existe', JSON.stringify(quebradas));
+    await p.click('.ult-c-naolimpa'); conf((await p.evaluate(() => window.JARVIS.ultimate.naoEntendi().length)) === 0 && (await p.isVisible('.ult-c-naovazio')), 'limpar apaga a lista'); await p.click('.ult-cfg-bt');
+    const inj = await p.evaluate(() => { localStorage.setItem('jarvis:ultimate-naoentendi', JSON.stringify([{ t: '<img src=x onerror=window.__inj=1>' }])); return 1; }); await p.click('.ult-cfg-bt'); await p.waitForTimeout(200);
+    conf(!(await p.evaluate(() => window.__inj)) && (await p.textContent('.ult-c-nao')).includes('<img'), 'texto guardado entra como texto, não como HTML'); await p.click('.ult-cfg-bt');
+    const kw = await p.evaluate(() => { const U = window.JARVIS.ultimate, o = window.ULT_RESP; window.ULT_RESP = { perguntas: [{ faz: 'comoVai', palavras: [['abacaxi*']] }], respostas: { comoVai: ['Teste {nome} {inexistente}', 'Ok {Nome}.'] } }; const a = U.entende('quero abacaxis'), b = U.comando('abacaxi').r; window.ULT_RESP = o; return [a, b]; });
+    conf(kw[0] === 'comoVai' && kw[1] === 'Ok Chefe.', 'o arquivo de respostas manda: palavra com * casa o começo, e frase com dado que não existe é pulada', JSON.stringify(kw));
+    const estr = await p.evaluate(() => { const o = window.ULT_RESP; window.ULT_RESP = { perguntas: 5 }; let ok = true; try { window.JARVIS.ultimate.comando('vai chover amanhã'); } catch (e) { ok = false; } window.ULT_RESP = o; return ok; });
+    conf(estr, 'arquivo de respostas estragado não quebra o Jarvis');
+    const antes = await p.evaluate(() => window.JARVIS.ultimate.estado().falou); await p.fill('.ult-busca input', 'derivada'); await p.waitForTimeout(400); await p.press('.ult-busca input', 'Enter'); await p.waitForTimeout(600);
+    conf((await p.evaluate(() => window.JARVIS.ultimate.estado().falou)) === antes && (await p.inputValue('.ult-busca input')) === 'derivada', 'o que não é pergunta conhecida segue para a busca normal do site');
+    await ctx.close();
+    const c2 = await b.newContext(); await semeia(c2, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify({ cidade: null, voz: false }) }); const p2 = await c2.newPage(); await require('./adm')(p2); await p2.goto(RAIZ + '#/home'); await p2.waitForTimeout(700);
+    const sem = await p2.evaluate(() => { window.JARVIS._ultVar = 0; return window.JARVIS.ultimate.recomenda(); }); conf(/Comece por /.test(sem.r) && /menos temas feitos \(0\)/.test(sem.r), 'sem nenhum dado: recomenda a matéria com menos temas, sem inventar', sem.r); await c2.close(); }
   /* ---------- parte 3: padrões, temas, comandos de voz, microfone, fala, despedida, protetor e as sete entradas ----------
      Microfone, reconhecimento de voz e voz do Jarvis são SIMULADOS: um tom de volume controlado entra no lugar do microfone
      (o site mede esse som de verdade), e o reconhecimento falso entrega o texto como o do Chrome entregaria. */
@@ -190,7 +248,7 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
       conf(corV[0] > corV[2] * 1.15 && corA[2] > corA[0] * 1.1, 'o desenho muda de cor com o tema (vermelho puxa o vermelho, azul puxa o azul)', JSON.stringify({ corV, corA }));
       await p.reload(); await p.waitForTimeout(1400); conf((await p.evaluate(() => document.querySelector('.ult').dataset.tema)) === 'azul', 'o tema continua depois de recarregar');
       /* comandos (o texto como o reconhecimento entregaria) */
-      const C = (t) => p.evaluate((t) => window.JARVIS.ultimate.comando(t), t);
+      const C = (t) => p.evaluate((t) => { window.JARVIS._ultVar = 0; return window.JARVIS.ultimate.comando(t); }, t);
       let r = await C('Jarvis, que horas são?'); conf(r.acao === 'hora' && /^São \d+ horas?( e \d+ minutos?)?\.$/.test(r.r), 'comando: que horas são', r.r);
       r = await C('que dia é hoje'); conf(r.acao === 'data' && /^Hoje é /.test(r.r), 'comando: que dia é hoje', r.r);
       r = await C('como está o clima'); conf(r.acao === 'clima' && r.r.includes('Agora faz 29 graus em São Paulo, com máxima de 30 graus e mínima de 21 graus, e 55% de chance de chuva.'), 'comando: clima (com o dado que veio da fonte)', r.r);
