@@ -457,11 +457,29 @@
   /* ---------- comandos de voz (Web Speech: no Chrome o áudio vai para o reconhecimento do Google; o site recebe só o texto) ---------- */
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(jarvis|por favor|pfv|pf|ai|ae)\b/g, " ").replace(/\s+/g, " ").trim();
   const SIN = { matematica: ["matematica", "mat"], fisica: ["fisica"], quimica: ["quimica"], russo: ["russo"], alemao: ["alemao"], sanscrito: ["sanscrito"], japones: ["japones"], abaco: ["abaco"] };
-  const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
+  const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: modo conversação (e o idioma), abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
+  /* ---------- modo conversação: "modo conversação" → "de qual idioma?"; só o russo tem conversação (aba Conversação do russo).
+     Idioma cadastrado no site e sem conversação → "não está disponível"; idioma que o site não tem → "não entendi". ---------- */
+  let convAguarda = 0, convErros = 0;
+  const CONV_RE = /(^| )(modo (de )?conversa(cao)?|conversacao|conversar|conversa)( |$)/;
+  const IDIOMAS_SITE = { russo: /(^| )(russo|russa|russian|ruso)( |$)/, alemao: /(^| )(alemao|alema|german|deutsch)( |$)/, japones: /(^| )(japones|japonesa|japanese)( |$)/, sanscrito: /(^| )(sanscrito|sanskrit)( |$)/ };
+  const IDIOMA_NOME = { alemao: "alemão", japones: "japonês", sanscrito: "sânscrito" };
+  function conversaIdioma(n) {
+    if (/(^| )(cancela|cancelar|esquece|deixa pra la|nao quero|depois)( |$)/.test(n)) { convAguarda = 0; return { acao: "conversa:cancela", r: diz("conversa.cancela") || "Tudo bem." }; }
+    const id = Object.keys(IDIOMAS_SITE).find((k) => IDIOMAS_SITE[k].test(n));
+    const podeRu = !(window.ACESSO && ACESSO.materia && !ACESSO.materia("russo"));
+    if (id === "russo" && podeRu) { convAguarda = 0; try { sessionStorage.setItem("jarvis:conv-ultimate", "1"); } catch (e) {} setTimeout(() => { location.hash = "#/russo-conversa"; }, 1400); return { acao: "conversa:russo", r: diz("conversa.russo") || "Entrando no modo conversação em russo." }; }
+    if (id) { convAguarda = Date.now(); const idioma = id === "russo" ? "russo" : IDIOMA_NOME[id]; return { acao: "conversa:indisponivel", r: diz("conversa.indisponivel", { idioma }) || `O modo conversação em ${idioma} ainda não está disponível.` }; }
+    if (++convErros >= 3) convAguarda = 0; else convAguarda = Date.now();
+    return { acao: "conversa:naoEntendi", r: diz("conversa.naoEntendi") || "Não entendi o idioma." };
+  }
   function comando(txt, opt) { const n = norm(txt), d = new Date(), dig = !!(opt && opt.digitado); let r = null, acao = null, est = null;
     const T = { dourado: /\b(dourad|ouro|amarel)/, azul: /\bazul/, vermelho: /\bvermelh/, verde: /\bverde/ };
     const busca = String(txt).trim().match(/^(?:jarvis[, ]*)?(?:procura|procurar|pesquisa|pesquisar|busca|buscar|acha|achar)\s+(?:por\s+)?(.+)$/i);
     if (!n) r = "Não ouvi nada.";
+    else if ((convAguarda && Date.now() - convAguarda < 90000) || CONV_RE.test(n)) { const pede = CONV_RE.test(n), temIdioma = Object.keys(IDIOMAS_SITE).some((k) => IDIOMAS_SITE[k].test(n));
+      if (pede && !temIdioma) { convAguarda = Date.now(); convErros = 0; acao = "conversa:pergunta"; r = diz("conversa.pergunta") || "Você quer entrar no modo conversação de qual idioma?"; }
+      else { const c = conversaIdioma(n); acao = c.acao; r = c.r; } }
     else if (busca) { const q = busca[1].replace(/[.!?]+$/, "").slice(0, 80); acao = "busca"; r = `Procurando ${q}.`; if (U) { const f = U.ov.querySelector(".ult-busca"), i = f && f.querySelector("input"); if (i) { i.value = q; i.dispatchEvent(new Event("input", { bubbles: true })); i.focus({ preventScroll: true }); } } }
     else if (/\b(sai|sair|desliga|desligar|encerra|encerrar|tchau)\b/.test(n) || /fecha(r)? o modo/.test(n)) { acao = "sair"; setTimeout(() => sai(false), 50); return { acao, r: despedida() }; }
     else if (/\b(tema|cor|muda|mudar|troca|trocar|fica|deixa)\b/.test(n) && Object.keys(T).some((k) => T[k].test(n))) { const k = Object.keys(T).find((k) => T[k].test(n)); tema(k); acao = "tema"; r = `Tema ${TEMAS[k].n}.`; }
@@ -591,5 +609,5 @@
   /* atalho: Ctrl + Shift + U liga e desliga (de qualquer página: leva à tela inicial e faz a entrada longa) */
   document.addEventListener("keydown", (e) => { if (!(e.ctrlKey && e.shiftKey && (e.key === "U" || e.key === "u" || e.code === "KeyU")) || !pode()) return; e.preventDefault();
     if (aberto() && U.protetor === "so") remove(); if (aberto()) return sai(false); grava(true); if (naHome()) return entra(false); try { sessionStorage.setItem("jarvis:ultimate-pede", "1"); } catch (x) {} location.hash = "#/home"; });
-  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, recomenda: (m) => recomenda(m ? paineis().find((p) => p.id === m) : null), entende: (t) => { const q = entende(norm(t)); return q ? q.faz : null; }, quando: (t) => quando(norm(t)), tempoLivre: (t) => tempoLivre(norm(t)), naoEntendi: naoLista, musicaEstado: () => (U && U.sp ? { uri: U.sp.uri, pronto: U.sp.pronto, tocando: U.sp.tocando, pedidos: U.sp.pedidos, semApi: !!U.sp.semApi } : null), estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
+  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, conversa: () => ({ aguarda: !!(convAguarda && Date.now() - convAguarda < 90000) }), tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, recomenda: (m) => recomenda(m ? paineis().find((p) => p.id === m) : null), entende: (t) => { const q = entende(norm(t)); return q ? q.faz : null; }, quando: (t) => quando(norm(t)), tempoLivre: (t) => tempoLivre(norm(t)), naoEntendi: naoLista, musicaEstado: () => (U && U.sp ? { uri: U.sp.uri, pronto: U.sp.pronto, tocando: U.sp.tocando, pedidos: U.sp.pedidos, semApi: !!U.sp.semApi } : null), estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
 })();

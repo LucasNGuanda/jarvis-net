@@ -22,7 +22,7 @@
     { parte: "Russo", itens: [
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "formas das palavras (declinações e conjugações), acento, pronúncia, definições e frases de exemplo"],
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "alfabeto, fonologia e regras de gramática"],
-      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR (algumas frases em CC0)", "frases dos temas de leitura; o autor e o número de cada frase aparecem na página que a usa"],
+      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR (algumas frases em CC0)", "frases dos temas de leitura e as falas dos personagens da aba Conversação; o autor e o número de cada frase aparecem na página que a usa"],
       ["Wikisource (russo e inglês)", "https://wikisource.org/", "textos em domínio público", "fábulas na versão de L. Tolstói e a tradução inglesa de Leo Wiener (1904)"],
     ] },
     { parte: "Alemão", itens: [

@@ -68,6 +68,12 @@ window.ULT_RESP = {
     "dias": ["Hoje: {foco} no modo foco e {abertos}. No total, {dias} no calendário.", "{Nome}, hoje foram {foco} no modo foco e {abertos}. No calendário, {dias}.", "Hoje você ficou {foco} no modo foco e teve {abertos}, {nome}. No total, {dias}.", "Placar de hoje: {foco} de foco e {abertos}. No calendário, {dias}."],
     "quem": ["Sou o Jarvis do seu site. Não sou uma inteligência artificial de conversa: respondo com os dados do site, do seu estudo e do clima, e procuro nos temas. O que eu não sei, eu digo.", "Sou o Jarvis, {nome}. Não sou uma IA de conversa: entendo palavras-chave e respondo com os seus dados de verdade.", "Sou o Jarvis, {nome}: o assistente do seu site. Não sou uma IA; funciono por palavras-chave e respondo com dados de verdade.", "Eu sou o Jarvis. Nada de inteligência artificial: eu reconheço palavras-chave e busco as respostas nos seus dados e na previsão do tempo."],
     "comoVai": ["Todos os sistemas funcionando, {nome}.", "Tudo pronto por aqui, {nome}. E você?", "Sistemas em ordem, {nome}. Em que posso ajudar?", "Funcionando a cem por cento, {nome}.", "Tudo certo por aqui, {nome}. Pode perguntar."],
+    /* modo conversação: "modo conversação" → pergunta o idioma; só o russo tem conversação ({idioma} = nome do idioma) */
+    "conversa.pergunta": ["Você quer entrar no modo conversação de qual idioma?", "Modo conversação: de qual idioma, {nome}?", "Claro. Conversação em qual idioma?"],
+    "conversa.russo": ["Entrando no modo conversação em russo.", "Modo conversação em russo. Vamos lá!", "Russo, então. Abrindo as conversas."],
+    "conversa.indisponivel": ["O modo conversação em {idioma} ainda não está disponível. Por enquanto, só em russo.", "Ainda não tem conversação em {idioma}, {nome}. Só em russo, por enquanto.", "Conversação em {idioma} ainda não existe. Quer em russo?"],
+    "conversa.naoEntendi": ["Não entendi o idioma. De qual idioma você quer a conversação?", "Não entendi, {nome}. Qual idioma?", "Esse idioma eu não conheço. Qual você quer?"],
+    "conversa.cancela": ["Tudo bem, fica para depois.", "Certo, cancelado.", "Sem problema, {nome}. Fica para outra hora."],
     "naoEntendi": ["Não entendi \"{texto}\". Diga ajuda para ver os comandos.", "Essa eu não sei responder ainda, {nome}. Guardei a pergunta para você me ensinar.", "Não entendi, {nome}. A pergunta ficou guardada no painel."]
   }
 };
