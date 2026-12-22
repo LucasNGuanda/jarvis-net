@@ -11,7 +11,8 @@
    uma rota e um alvo; o tutorial abre a página, rola até o alvo, desliza um ponteiro até ele, acende o lugar (o resto da tela escurece)
    e põe o cartão do passo ao lado. Ele não clica em nada por você: não mexe no progresso. Enquanto ele está aberto, sair do Japonês
    (o último passo vai à tela inicial) não fecha o tutorial nem faz o aviso aparecer de novo.
-   Tudo o que o tutorial diz foi conferido no código do site (rótulos dos botões e regras). */
+   Tudo o que o tutorial diz foi conferido no código do site (rótulos dos botões e regras).
+   Os passos da Conversação abrem a conversa do café para mostrar a tela; abrir e começar uma conversa não marca nada. */
 (function () {
   "use strict";
   const J = window.JARVIS || (window.JARVIS = {});
@@ -22,7 +23,7 @@
   const calmo = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* passos: t = título, rota = para onde ir (sem rota, fica onde está), sel = o que acender, h = texto */
   const PASSOS = [
-    { t: "As abas do Japonês", rota: "#/japones-kana", sel: ".topo .abas", h: `No topo ficam as quatro abas: <b>Kana</b>, <b>Kanji</b>, <b>Gramática</b> e <b>Leitura e tradução</b>. A casinha à esquerda volta para a tela inicial. Vou passear com você por elas: é só ir apertando <b>Próximo</b> (ou a seta →).` },
+    { t: "As abas do Japonês", rota: "#/japones-kana", sel: ".topo .abas", h: `No topo ficam as cinco abas: <b>Kana</b>, <b>Kanji</b>, <b>Gramática</b>, <b>Leitura e tradução</b> e <b>Conversação</b>. A casinha à esquerda volta para a tela inicial. Vou passear com você por elas: é só ir apertando <b>Próximo</b> (ou a seta →).` },
     { t: "Kana: a tabela", rota: "#/japones-kana", sel: ".kjx > div:first-child", h: `A tabela do hiragana e do katakana: a linha dá a consoante e a coluna dá a vogal. O botão em cima troca entre hiragana e katakana. <b>Clique numa letra</b> para abrir a ficha dela.` },
     { t: "Kana: a ficha da letra", rota: "#/japones-kana", sel: ".kj-fi", h: `Aqui aparece a ficha da letra escolhida: a leitura, a pronúncia, a mesma letra na outra escrita e as observações. O botão de ouvir usa a voz japonesa do navegador, se o computador tiver uma.` },
     { t: "Kana: o treino", rota: "#/japones-kana", sel: ".kj-tre", h: `O treino pergunta letra → leitura, leitura → letra ou hiragana ↔ katakana. Dá para escolher só algumas linhas. O placar vale só para a sessão.` },
@@ -42,6 +43,18 @@
     { t: "Modo foco", rota: "#/japones/JG01", sel: '.est-barra [data-e="foco"]', h: `O <b>Modo foco</b> esconde o menu e o topo para você estudar sem distração, e liga um relógio de 25 ou 50 minutos. O tempo estudado entra no calendário da barra Bônus. Esc sai do foco.` },
     { t: "Modo simulado", rota: "#/japones/JG01", sel: '.est-barra [data-e="sim"]', h: `O <b>Modo simulado</b> transforma os exercícios da lição numa prova: relógio, sem dicas, sem resolução e sem correção até você terminar. No fim aparece o cartão no formato <b>1C● 2AX 3D/</b>, com o tempo e a correção. Só aparece nas lições com exercícios corrigidos pelo site.` },
     { t: "Leitura e tradução", rota: "#/japones-leitura", sel: ".modc", h: `A aba Leitura tem 8 lições (JL01 a JL08), com frases de verdade e um <b>leitor</b> que mostra a frase palavra por palavra, com a leitura de cada kanji.` },
+    /* Conversação (22/12/2026, pedido do autor: "já inclui no tutorial para ensinar a entrar lá"): o primeiro passo espera a
+       pessoa escolher uma conversa ("Fazer por mim" abre a do café); os dois seguintes abrem a do café para mostrar a tela
+       (abrir e começar uma conversa não marca nada: a marca de concluída só vem no fim das perguntas). */
+    { t: "Conversação: como entrar", rota: "#/japones-conversa", sel: ".cv-cartao",
+      get h() { const ult = !!(J.ultimate && J.ultimate.pode && J.ultimate.pode()); return `A aba <b>Conversação</b>, no topo: o Jarvis vira um personagem e conversa com você em japonês. São três conversas, <b>no café</b>, <b>na estação</b> e <b>um colega novo</b> na escola, e o cenário muda a cada vez. <b>Clique numa delas</b> (esta é a primeira; as outras estão ao lado) para entrar.${ult ? ` No <b>modo Ultimate</b> também dá para entrar falando ou digitando <b>“modo conversação”</b> e depois <b>“japonês”</b>.` : ""}`; },
+      pede: "Clique numa das três conversas.", espera: () => !!(window.JACONV && JACONV.estado().tela !== "escolha"), faz: () => { if (window.JACONV) JACONV.abre("cafe"); } },
+    { t: "Conversação: o nível", rota: "#/japones-conversa", sel: ".cv-niveis", precisa: ".cv", antes: () => { if (window.JACONV && JACONV.estado().tela === "escolha") JACONV.abre("cafe"); },
+      h: `Antes de começar, escolha o nível: <b>Fácil</b> (aparece a tradução em português), <b>Médio</b> (só o japonês) ou <b>Difícil</b> (só a voz: se vira nos 30). Em cima ficam os botões <b>voz</b> e <b>furigana</b> (a leitura em cima dos kanji).` },
+    { t: "Conversação: a ordem", rota: "#/japones-conversa", sel: ".cv-ordem", precisa: ".cv", antes: () => { if (!window.JACONV) return; if (JACONV.estado().tela === "escolha") JACONV.abre("cafe"); if (JACONV.estado().tela === "intro") JACONV.comeca(); },
+      h: `Começou: o personagem fala e aqui embaixo aparece a <b>ordem</b>, sempre em japonês. Faça o que ela manda. Resposta que contraria a ordem dá <b>“ordem não cumprida”</b>.` },
+    { t: "Conversação: responder", rota: "#/japones-conversa", sel: ".cv-resp", precisa: ".cv", antes: () => { if (!window.JACONV) return; if (JACONV.estado().tela === "escolha") JACONV.abre("cafe"); if (JACONV.estado().tela === "intro") JACONV.comeca(); },
+      h: `Responda em japonês pelo <b>microfone</b> ou digitando em kana, kanji ou rōmaji (o site passa o rōmaji para kana). No fim vêm perguntas sobre o que o personagem disse, e a conversa fica marcada como concluída.` },
     { t: "Na tela inicial", rota: "#/home", sel: ".jv-bonus", h: `Na tela inicial, a <b>barra Bônus</b>, à esquerda: calendário dos dias estudados, continuar de onde parou, refazer os erros com ●, foco rápido, bloco de notas e folha de simulado. A <b>busca do Jarvis</b> acha qualquer lição (Ctrl K em qualquer página) e a <b>engrenagem</b> personaliza a tela.` },
     { t: "Pronto", rota: "#/home", h: `É isso! O aviso do tutorial aparece toda vez que você entra no Japonês; se não quiser mais vê-lo, escolha <b>Nunca mais mostrar isso</b>. がんばって!` },
   ];

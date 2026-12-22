@@ -54,6 +54,8 @@ let falhas = 0, n = 0; const conf = (c, m, x) => { n++; if (!c) { falhas++; cons
     conf(!e.cobre && e.tela, `passo ${i + 1}: o cartão fica ao lado do lugar, dentro da tela`, JSON.stringify(e));
     conf(e.anel && e.dedo, `passo ${i + 1}: o lugar fica aceso e o ponteiro em cima dele`, JSON.stringify(e));
     conf(!e.aviso, `passo ${i + 1}: o passeio não chama o aviso de novo`);
+    /* passo que espera a pessoa fazer algo (entrar numa conversa): usa o "Fazer por mim" */
+    if (await p.$('.tj-faz:not([hidden]) [data-faz]:not([hidden])')) { await p.click('.tj-faz [data-faz]'); await p.waitForSelector('.tj-jan [data-n="1"]:not([disabled])', { timeout: 5000 }); conf(true, `passo ${i + 1}: o "Fazer por mim" faz o que o passo pede`); }
     if (i < total - 1) await p.click('.tj-jan [data-n="1"]'); }
   for (const t of ['Kana: a tabela', 'Kanji', 'Gramática', 'Exercício: responder', 'Exercício: a sua certeza', 'Exercício: as dicas', 'O chefão', 'Modo foco', 'Modo simulado', 'Na tela inicial']) conf(titulos.includes(t), 'há o passo ' + t, titulos.join(' | '));
   conf(PAS.filter((x) => x.rota === '#/japones/JG01').length >= 8, 'o passeio abre a primeira lição e mostra o exercício por partes');
