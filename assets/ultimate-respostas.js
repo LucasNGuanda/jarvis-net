@@ -72,7 +72,9 @@ window.ULT_RESP = {
     "conversa.pergunta": ["Você quer entrar no modo conversação de qual idioma?", "Modo conversação: de qual idioma, {nome}?", "Claro. Conversação em qual idioma?"],
     "conversa.russo": ["Entrando no modo conversação em russo.", "Modo conversação em russo. Vamos lá!", "Russo, então. Abrindo as conversas."],
     "conversa.japones": ["Entrando no modo conversação em japonês.", "Modo conversação em japonês. Vamos lá!", "Japonês, então. Abrindo as conversas."],
-    "conversa.indisponivel": ["O modo conversação em {idioma} ainda não está disponível. Por enquanto, só em russo e em japonês.", "Ainda não tem conversação em {idioma}, {nome}. Só em russo e em japonês, por enquanto.", "Conversação em {idioma} ainda não existe. Quer em russo ou em japonês?"],
+    "conversa.alemao": ["Entrando no modo conversação em alemão.", "Modo conversação em alemão. Vamos lá!", "Alemão, então. Abrindo as conversas."],
+    "conversa.sanscrito": ["Entrando no modo conversação em sânscrito.", "Modo conversação em sânscrito. Vamos lá!", "Sânscrito, então. Abrindo as conversas."],
+    "conversa.indisponivel": ["O modo conversação em {idioma} não está disponível para você.", "Conversação em {idioma} não está liberada, {nome}.", "Você ainda não tem acesso à conversação em {idioma}."],
     "conversa.naoEntendi": ["Não entendi o idioma. De qual idioma você quer a conversação?", "Não entendi, {nome}. Qual idioma?", "Esse idioma eu não conheço. Qual você quer?"],
     "conversa.cancela": ["Tudo bem, fica para depois.", "Certo, cancelado.", "Sem problema, {nome}. Fica para outra hora."],
     "naoEntendi": ["Não entendi \"{texto}\". Diga ajuda para ver os comandos.", "Essa eu não sei responder ainda, {nome}. Guardei a pergunta para você me ensinar.", "Não entendi, {nome}. A pergunta ficou guardada no painel."]

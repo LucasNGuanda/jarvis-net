@@ -1,5 +1,6 @@
 /* Motor comum da aba Conversação (russo: #/russo-conversa, pedido do autor de 22/12/2026; japonês: #/japones-conversa,
-   pedido de 22/12/2026: "cria aí o modo conversação em japonês"). Também se entra pelo modo Ultimate ("modo conversação" →
+   pedido de 22/12/2026: "cria aí o modo conversação em japonês"; alemão e sânscrito: #/alemao-conversa e
+   #/sanscrito-conversa, pedido de 22/12/2026). Também se entra pelo modo Ultimate ("modo conversação" →
    "de qual idioma?").
    O Jarvis vira um personagem (atendente do café, alguém na rua, um colega novo). Ele fala na língua; embaixo aparece uma
    ORDEM, sempre na língua, e o aluno tem de obedecer respondendo na língua, falando (reconhecimento de voz do navegador) ou
@@ -13,7 +14,7 @@
    e vêm as perguntas de compreensão sobre o que o personagem disse (o que ele diz muda a cada vez, por sorteio).
    Cada língua chama window.CONVMOTOR(L) com o que é dela: os dados gerados (falas do Tatoeba, ordens montadas pelo site,
    palavras-chave), os desenhos dos cenários, a leitura das respostas, a voz, o idioma do microfone e como pôr um texto na tela
-   (o japonês põe furigana). Este arquivo não traz palavra de língua estrangeira nenhuma. */
+   (o japonês põe furigana; o sânscrito, a leitura em IAST embaixo do devanágari). Este arquivo não traz palavra de língua estrangeira nenhuma. */
 (function () {
   "use strict";
   const CSS = `
@@ -55,7 +56,7 @@
   .cv-ops button.certa{background:color-mix(in srgb,#4caf50 28%,var(--card));border-color:#4caf50}.cv-ops button.errada{background:color-mix(in srgb,#ef5350 24%,var(--card));border-color:#ef5350}
   .cv-q small{display:block;color:var(--ink2);font-size:13px;margin-top:6px}
   .cv-nao{margin-top:14px}.cv-nao summary{cursor:pointer;color:var(--ink2);font-size:13.5px}.cv-nao ul{margin:8px 0;padding-left:18px;font-size:14px}.cv-nao li small{color:var(--ink3)}
-  .cv.sem-furi rt{visibility:hidden}.cv-m ruby rt,.cv-ordem ruby rt{font-size:.55em;color:var(--ink2);font-weight:400}.cv-romaji{font-size:13px;color:var(--ink3);margin-top:6px}
+  .cv.sem-furi rt{visibility:hidden}.cv.sem-furi .cv-iast{display:none}.cv-iast{display:block;font-size:.72em;color:var(--ink2);font-weight:400;font-style:italic;margin-top:1px}.cv-m ruby rt,.cv-ordem ruby rt{font-size:.55em;color:var(--ink2);font-weight:400}.cv-romaji{font-size:13px;color:var(--ink3);margin-top:6px}
   @media (max-width:900px){.cv-cartoes,.cv-niveis{grid-template-columns:1fr}}`;
 
 
@@ -111,13 +112,13 @@
 
     function raiz(fundo) {
       el.innerHTML = `<div class="cv${L.furi && !cfg().furi ? " sem-furi" : ""}" data-fundo="${fundo || ""}" data-lingua="${L.pre}"><div class="cv-cab"><h1>Conversação</h1><p>Você responde em ${L.nome}; o Jarvis faz o papel do personagem.</p></div>
-        <div class="cv-op"><button type="button" data-o="voz" aria-pressed="${cfg().voz}">voz ${cfg().voz ? "ligada" : "desligada"}</button>${L.furi ? `<button type="button" data-o="furi" aria-pressed="${!!cfg().furi}">furigana ${cfg().furi ? "ligada" : "desligada"}</button>` : ""}<span class="cv-nivtxt">nível: ${nivelNome()}</span>${st.tela !== "escolha" ? `<button type="button" data-o="voltar">← escolher outra conversa</button>` : ""}</div>
+        <div class="cv-op"><button type="button" data-o="voz" aria-pressed="${cfg().voz}">voz ${cfg().voz ? "ligada" : "desligada"}</button>${L.furi ? `<button type="button" data-o="furi" aria-pressed="${!!cfg().furi}">${L.furiRot || "furigana"} ${cfg().furi ? (L.furiFem === false ? "ligado" : "ligada") : (L.furiFem === false ? "desligado" : "desligada")}</button>` : ""}<span class="cv-nivtxt">nível: ${nivelNome()}</span>${st.tela !== "escolha" ? `<button type="button" data-o="voltar">← escolher outra conversa</button>` : ""}</div>
         <div class="cv-corpo"></div>
         <details class="cv-nao"><summary>Respostas que o Jarvis não entendeu (<span class="cv-nn"></span>)</summary><p style="font-size:13px;color:var(--ink3);margin:6px 0">Mande esta lista no chat: a palavra que faltou entra nas palavras-chave da ordem (com fonte).</p><ul class="cv-nl"></ul><button type="button" class="cv-bt" data-o="copia">copiar</button> <button type="button" class="cv-bt" data-o="limpa">limpar</button> <span class="cv-nmsg" style="font-size:12.5px;color:var(--ink3)"></span></details>
         <p class="cv-pe">As falas do personagem são frases do <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR; autor e número de cada frase ao passar o mouse e no fim da conversa). As ordens em ${L.nome} são montadas pelo site, com cada palavra conferida nas fontes do site; a leitura das respostas é feita por palavras-chave, sem inteligência artificial. As traduções para o português são do site; os cenários são desenhos do site. O reconhecimento de voz é o do navegador: no Chrome, o áudio vai para o serviço do Google e o site recebe só o texto.${L.pe ? " " + L.pe : ""}</p></div>`;
       const q = (s) => el.querySelector(s);
       q("[data-o=voz]").onclick = () => { poeCfg({ voz: !cfg().voz }); if (!cfg().voz) { try { speechSynthesis.cancel(); } catch (e) {} } desenha(); };
-      const fu = q("[data-o=furi]"); if (fu) fu.onclick = () => { poeCfg({ furi: !cfg().furi }); fu.setAttribute("aria-pressed", String(cfg().furi)); fu.textContent = "furigana " + (cfg().furi ? "ligada" : "desligada"); el.querySelector(".cv").classList.toggle("sem-furi", !cfg().furi); };
+      const fu = q("[data-o=furi]"); if (fu) fu.onclick = () => { poeCfg({ furi: !cfg().furi }); fu.setAttribute("aria-pressed", String(cfg().furi)); fu.textContent = (L.furiRot || "furigana") + " " + (cfg().furi ? (L.furiFem === false ? "ligado" : "ligada") : (L.furiFem === false ? "desligado" : "desligada")); el.querySelector(".cv").classList.toggle("sem-furi", !cfg().furi); };
       const v = q("[data-o=voltar]"); if (v) v.onclick = () => { st.tela = "escolha"; st.cena = null; try { speechSynthesis.cancel(); } catch (e) {} desenha(); };
       q("[data-o=copia]").onclick = () => { const t = naoLista().map((x) => `${x.t}  (ordem: ${x.ordem})`).join("\n"); const msg = q(".cv-nmsg"); try { navigator.clipboard.writeText(t).then(() => { msg.textContent = "Lista copiada."; }, () => { msg.textContent = "Não deu para copiar."; }); } catch (e) { msg.textContent = "Não deu para copiar."; } };
       q("[data-o=limpa]").onclick = () => { grava(NAO, []); pintaNao(); };

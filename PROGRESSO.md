@@ -4,6 +4,14 @@
 
 
 
+## Conversação em alemão e em sânscrito (22/12/2026, na branch, fora do `main`)
+- Pedido do autor: "criar o modo conversação em alemão e sânscrito agora" e "lembra de adicionar no tutorial de alemão da Maisa a parte de conversação".
+- **Alemão** (`#/alemao-conversa`): 3 conversas (padaria, a caminho da estação, colega novo), 9 cenários, 45 frases do Tatoeba (de 454 baixadas em 88 consultas), ordens em alemão montadas pelo site com cada palavra conferida em 9208 palavras alemãs das fontes (sem o inglês das definições).
+- **Sânscrito** (`#/sanscrito-conversa`): 3 conversas (beira do rio, escola do mestre, amigo novo), 9 cenários, 17 das 46 frases do Tatoeba com tradução direta; ordens em devanágari com cada palavra conferida em 7172 palavras das tabelas do site, da Gita e do Tatoeba; leitura em IAST embaixo de cada fala; resposta em devanágari, IAST ou letras simples.
+- Ultimate: "modo conversação" → alemão e sânscrito entram. Tutorial da Maisa: 4 passos novos da conversação em alemão.
+- Testes sem falha: tconversade e tconversasa (novos; prova com --estraga: 3 falhas cada), tconversa, tconversaja, ttutorialja (196), ttutorialmaisa (201), tultimate (173), tacesso, tbusca, tsim, thome, tmaterias, tcreditos, confere-alemao, recorta-fonte, etiquetas, versao. O `tacesso` esperava 2 abas no alemão; passou a 3 (teste desatualizado pelo pedido do autor, em commit separado). Geradores: recusam palavra inventada, palavra-chave sem apoio e inglês errado.
+- **Não testado:** voz e microfone de verdade (alemão e sânscrito; quase nenhum navegador tem voz ou reconhecimento de sânscrito, e a tela diz para digitar); regressão completa do site.
+
 ## α 9.6 (22/12/2026): conserto e publicação
 - Bug achado pelo autor no perfil de um amigo: a Conversação chamava o amigo pelo nome que o ADM pôs no Ultimate. Agora esse nome só vale para o ADM; os outros perfis são chamados pelo próprio nome. `tconversaja` cobre os dois casos (prova: com o código antigo, 1 falha); `tconversa` sem falha.
 

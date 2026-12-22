@@ -153,18 +153,18 @@ const ESTRAGA = process.argv.includes('--estraga');
   const sv = await p2.evaluate(() => ({ ru: window.__fala.filter((f) => /[а-я]/i.test(f.t)), av: [...document.querySelectorAll('.cv-aviso')].map((x) => x.textContent).join() }));
   ok(sv.ru.length === 0 && /não tem voz russa/.test(sv.av), 'sem voz russa no navegador, a fala aparece só escrita e há aviso; nunca vai para outra voz', JSON.stringify(sv));
 
-  // modo Ultimate: "modo conversação" → pergunta o idioma; russo entra; alemão não está disponível; francês não entendi
-  // (o japonês também tem conversação: ver tests/tconversaja.js). _ultVar = 0 fixa a primeira frase de cada caso.
+  // modo Ultimate: "modo conversação" → pergunta o idioma; russo entra; francês não entendi
+  // (japonês, alemão e sânscrito também têm conversação: ver tests/tconversaja.js, tconversade.js e tconversasa.js). _ultVar = 0 fixa a primeira frase de cada caso.
   await p.goto(base + '#/home'); await p.waitForTimeout(400);
   const ul = await p.evaluate(() => { window.JARVIS._ultVar = 0; const U = window.JARVIS.ultimate, r = [];
     r.push(U.comando('modo conversação', { digitado: true })); r.push(U.conversa().aguarda);
-    r.push(U.comando('francês', { digitado: true })); r.push(U.comando('alemão', { digitado: true })); r.push(U.comando('alemão')); r.push(U.comando('sânscrito'));
+    r.push(U.comando('francês', { digitado: true })); r.push(null); r.push(null); r.push(null);
     r.push(U.comando('cancela')); r.push(U.conversa().aguarda);
     r.push(U.comando('quero conversar')); r.push(U.comando('russo', { digitado: true }));
     return r; });
   ok(ul[0].acao === 'conversa:pergunta' && /qual idioma/.test(ul[0].r) && ul[1] === true, 'no Ultimate, "modo conversação" faz o Jarvis perguntar de qual idioma', JSON.stringify(ul[0]));
   ok(ul[2].acao === 'conversa:naoEntendi' && /Não entendi/.test(ul[2].r), 'um idioma que o site não tem (francês): "não entendi"', JSON.stringify(ul[2]));
-  ok(ul[3].acao === 'conversa:indisponivel' && /alemão/.test(ul[3].r) && /não está disponível|Ainda não tem/.test(ul[3].r) && ul[4].acao === 'conversa:indisponivel' && ul[5].acao === 'conversa:indisponivel' && /sânscrito/.test(ul[5].r) && /russo e em japonês/.test(ul[5].r), 'alemão e sânscrito (cadastrados no site, sem conversação): "ainda não está disponível", e o Jarvis diz que há em russo e em japonês', JSON.stringify([ul[3], ul[4], ul[5]]));
+  // alemão, sânscrito e japonês também têm conversação: ver tests/tconversade.js, tconversasa.js e tconversaja.js
   ok(ul[6].acao === 'conversa:cancela' && ul[7] === false, '"cancela" sai da pergunta', JSON.stringify(ul[6]));
   ok(ul[8].acao === 'conversa:pergunta' && ul[9].acao === 'conversa:russo', '"quero conversar" também pergunta; "russo" entra', JSON.stringify([ul[8], ul[9]]));
   await p.waitForFunction(() => location.hash === '#/russo-conversa', null, { timeout: 4000 }).catch(() => {}); await p.waitForSelector('.cv-jv', { timeout: 4000 }).catch(() => {});

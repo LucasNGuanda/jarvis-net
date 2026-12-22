@@ -1,0 +1,437 @@
+{
+ "tatoeba": {
+  "consultas": {
+   "todas (página 1)": [
+    "4171202",
+    "4156312",
+    "4156175",
+    "4156148",
+    "4156109",
+    "4149016",
+    "3031696",
+    "705150",
+    "4171213"
+   ],
+   "todas (página 2)": [
+    "4163483",
+    "4159671",
+    "4159453",
+    "4156327",
+    "4156324",
+    "4156243",
+    "4156233",
+    "4149107",
+    "4149002",
+    "4144637"
+   ],
+   "todas (página 3)": [
+    "3632493",
+    "3631973",
+    "2800408",
+    "2657538",
+    "1071668",
+    "8922464",
+    "8922460",
+    "4167157"
+   ],
+   "todas (página 4)": [
+    "4162859",
+    "4159665",
+    "4156192",
+    "4149087",
+    "4144620",
+    "3291522",
+    "3291516",
+    "3291514",
+    "2434410"
+   ],
+   "todas (página 5)": [
+    "4171407",
+    "4144630",
+    "3632538",
+    "2663680",
+    "899619",
+    "11809300"
+   ],
+   "todas (página 6)": [
+    "11858218",
+    "11766004",
+    "11766002",
+    "11765999"
+   ]
+  },
+  "fonte": "Tatoeba (tatoeba.org), API api_v0/search, de sânscrito para inglês",
+  "frases": {
+   "1071668": {
+    "autor": "tigro1973",
+    "en": "I have no appetite.",
+    "en_id": 1071660,
+    "id": 1071668,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "न भिभक्षामि ।"
+   },
+   "11765999": {
+    "autor": "taro",
+    "en": "Dhritarashtra said: O Sanjay, after gathering on the holy field of Kurukshetra, and desiring to fight, what did my sons and the sons of Pandu do?",
+    "en_id": 11766001,
+    "id": 11765999,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "धृतराष्ट्र उवाच | धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः | मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय |"
+   },
+   "11766002": {
+    "autor": "taro",
+    "en": "Sanjay said: On observing the Pandava army standing in military formation, King Duryodhan approached his teacher Dronacharya, and said the following words.",
+    "en_id": 11766003,
+    "id": 11766002,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "सञ्जय उवाच । दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा । आचार्यमुपसङ्गम्य राजा वचनमब्रवीत् ।"
+   },
+   "11766004": {
+    "autor": "taro",
+    "en": "Duryodhan said: Respected teacher! Behold the mighty army of the sons of Pandu, so expertly arrayed for battle by your own gifted disciple, the son of Drupad.",
+    "en_id": 11766005,
+    "id": 11766004,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम् । व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता ।"
+   },
+   "11809300": {
+    "autor": "taro",
+    "en": "I like Japanese trains very much.",
+    "en_id": 11809295,
+    "id": 11809300,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "जापानी-रेलयानानि मम अतीव रोचन्ते।"
+   },
+   "11858218": {
+    "autor": "taro",
+    "en": "\"Resham Firiri\" is a very popular Nepali song.",
+    "en_id": 11858214,
+    "id": 11858218,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "\"रेशम फिरिरी\" इति नेपालीगीतं अत्यन्तं प्रसिद्धम् अस्ति।"
+   },
+   "2434410": {
+    "autor": "dochash",
+    "en": "That is you.",
+    "en_id": 2226901,
+    "id": 2434410,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "तत् त्वम् असि ।"
+   },
+   "2657538": {
+    "autor": "taro",
+    "en": "Truth alone triumphs.",
+    "en_id": 2657541,
+    "id": 2657538,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "सत्यमेव जयते ।"
+   },
+   "2663680": {
+    "autor": "taro",
+    "en": "Mother and motherland are greater than heaven.",
+    "en_id": 2663681,
+    "id": 2663680,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "जननी जन्मभूमिश्च स्वर्गादपि गरीयसी ।"
+   },
+   "2800408": {
+    "autor": "Objectivesea",
+    "en": "I go to school.",
+    "en_id": 472089,
+    "id": 2800408,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अहम्विद्यालय गच्छामि ।"
+   },
+   "3031696": {
+    "autor": "taro",
+    "en": "Congratulations!",
+    "en_id": 1437,
+    "id": 3031696,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अभिनन्दनम् !"
+   },
+   "3291514": {
+    "autor": "taro",
+    "en": "Knowledge is the supreme goal.",
+    "en_id": 3291515,
+    "id": 3291514,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "ज्ञानं परमं ध्येयम् ।"
+   },
+   "3291516": {
+    "autor": "taro",
+    "en": "Lead us from darkness to light.",
+    "en_id": 3291517,
+    "id": 3291516,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "तमसो मा ज्योतिर्गमय ।"
+   },
+   "3291522": {
+    "autor": "taro",
+    "en": "Knowledge is the supreme power.",
+    "en_id": 3291524,
+    "id": 3291522,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "ज्ञानं परमं बलम् ।"
+   },
+   "3631973": {
+    "autor": "taro",
+    "en": "Sit here.",
+    "en_id": 2111553,
+    "id": 3631973,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अत्र उपविशन्तु।"
+   },
+   "3632493": {
+    "autor": "taro",
+    "en": "Brush your teeth.",
+    "en_id": 263638,
+    "id": 3632493,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "दन्तधावनं क्रियाताम्।"
+   },
+   "3632538": {
+    "autor": "taro",
+    "en": "The capital of India is New Delhi.",
+    "en_id": 487564,
+    "id": 3632538,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "भारतदेशस्य राजधानी नवदेहली अस्ति।"
+   },
+   "4144620": {
+    "autor": "richke",
+    "en": "Boys and girls read.",
+    "en_id": 4144622,
+    "id": 4144620,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "बालका बालिकाश्च पठन्ति।"
+   },
+   "4144630": {
+    "autor": "richke",
+    "en": "The girls read and write.",
+    "en_id": 4144631,
+    "id": 4144630,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "कन्याः पठन्ति लिखन्ति च​।"
+   },
+   "4144637": {
+    "autor": "richke",
+    "en": "The tree falls.",
+    "en_id": 6381166,
+    "id": 4144637,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "वृक्षः पतति।"
+   },
+   "4149002": {
+    "autor": "richke",
+    "en": "He is a teacher.",
+    "en_id": 295346,
+    "id": 4149002,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "सो ऽध्यापकः।"
+   },
+   "4149016": {
+    "autor": "richke",
+    "en": "She is a teacher.",
+    "en_id": 315459,
+    "id": 4149016,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "साध्यापिका।"
+   },
+   "4149087": {
+    "autor": "richke",
+    "en": "Elephants drink water.",
+    "en_id": 4149089,
+    "id": 4149087,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "गजा जलं पिबन्ति।"
+   },
+   "4149107": {
+    "autor": "richke",
+    "en": "Horses run.",
+    "en_id": 4149109,
+    "id": 4149107,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "घोटका धवन्ति।"
+   },
+   "4156109": {
+    "autor": "richke",
+    "en": "You are wandering.",
+    "en_id": 4156112,
+    "id": 4156109,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "भ्रमसि।"
+   },
+   "4156148": {
+    "autor": "richke",
+    "en": "Now we understand.",
+    "en_id": 4156151,
+    "id": 4156148,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अधुनावगच्छामः।"
+   },
+   "4156175": {
+    "autor": "richke",
+    "en": "Let us two sit down.",
+    "en_id": 4156177,
+    "id": 4156175,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "उपविशावः।"
+   },
+   "4156192": {
+    "autor": "richke",
+    "en": "What shall I write here?",
+    "en_id": 4156195,
+    "id": 4156192,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अत्र किं लिखामि।"
+   },
+   "4156233": {
+    "autor": "richke",
+    "en": "I am not coming today.",
+    "en_id": 860090,
+    "id": 4156233,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अद्य नागच्छामि।"
+   },
+   "4156243": {
+    "autor": "richke",
+    "en": "They are not coming today.",
+    "en_id": 1108774,
+    "id": 4156243,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अद्य नागच्छन्ति।"
+   },
+   "4156312": {
+    "autor": "richke",
+    "en": "Let's go!",
+    "en_id": 241077,
+    "id": 4156312,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "गच्छामः।"
+   },
+   "4156324": {
+    "autor": "richke",
+    "en": "What is he saying?",
+    "en_id": 1572854,
+    "id": 4156324,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "किं वदति।"
+   },
+   "4156327": {
+    "autor": "richke",
+    "en": "What are they saying?",
+    "en_id": 2646763,
+    "id": 4156327,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "किं वदन्ति।"
+   },
+   "4159453": {
+    "autor": "richke",
+    "en": "The teacher can see you.",
+    "en_id": 4159459,
+    "id": 4159453,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "पश्यति त्वामाचार्यः।"
+   },
+   "4159665": {
+    "autor": "richke",
+    "en": "I see the sun and the moon.",
+    "en_id": 4159666,
+    "id": 4159665,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अहं सूर्यचन्द्रौ पश्यामि।"
+   },
+   "4159671": {
+    "autor": "richke",
+    "en": "The man takes the horses to the water.",
+    "en_id": 4159672,
+    "id": 4159671,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "जलमश्वान्नरो नयति।"
+   },
+   "4162859": {
+    "autor": "richke",
+    "en": "Are you students?",
+    "en_id": 71256,
+    "id": 4162859,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "किं शिष्या यूयम्।"
+   },
+   "4163483": {
+    "autor": "richke",
+    "en": "I am reading a book.",
+    "en_id": 322105,
+    "id": 4163483,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "पुस्तकं पठामि।"
+   },
+   "4167157": {
+    "autor": "richke",
+    "en": "He attains happiness by means of yoga.",
+    "en_id": 4167158,
+    "id": 4167157,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "सुखं योगेन गच्छति।"
+   },
+   "4171202": {
+    "autor": "richke",
+    "en": "This is quite beautiful.",
+    "en_id": 4171203,
+    "id": 4171202,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "शोभनमेवैतत्।"
+   },
+   "4171213": {
+    "autor": "richke",
+    "en": "We came only today.",
+    "en_id": 4171215,
+    "id": 4171213,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अद्यैवागता वयम्।"
+   },
+   "4171407": {
+    "autor": "richke",
+    "en": "I have already seen this man.",
+    "en_id": 4171411,
+    "id": 4171407,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "प्रथममेव दृष्टो मयैष नर:।"
+   },
+   "705150": {
+    "autor": "Objectivesea",
+    "en": "That is you.",
+    "en_id": 2226901,
+    "id": 705150,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "तत्त्वमसि ।"
+   },
+   "8922460": {
+    "autor": "Akenaseryan",
+    "en": "You are my friend.",
+    "en_id": 370562,
+    "id": 8922460,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "त्वं मम मित्रम्।"
+   },
+   "8922464": {
+    "autor": "Akenaseryan",
+    "en": "Where are you today?",
+    "en_id": 2647293,
+    "id": 8922464,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "अद्य त्वं कुत्रसि?"
+   },
+   "899619": {
+    "autor": "shanghainese",
+    "en": "Om mani padme hum.",
+    "en_id": 13960819,
+    "id": 899619,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "ॐ मणि पद्मे हूँ ।"
+   }
+  },
+  "obs": "cada item é a cópia literal da resposta (id, texto, licença, autor; primeira tradução DIRETA em inglês e o id dela); só frases com licença CC BY 2.0 FR ou CC0 1.0; a resposta não traz autor nem licença da tradução",
+  "url": "https://tatoeba.org/en/sentences/show/<id>"
+ }
+}

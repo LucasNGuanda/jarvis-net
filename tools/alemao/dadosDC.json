@@ -1,0 +1,4274 @@
+{
+ "tatoeba": {
+  "consultas": {
+   "Angenehm": [
+    "4943003",
+    "10995051",
+    "10995050",
+    "1685144",
+    "6615345",
+    "4976610",
+    "2798320"
+   ],
+   "Auf Wiedersehen": [
+    "4238069",
+    "409153",
+    "8861484",
+    "4822189",
+    "3102932",
+    "3102929",
+    "370421"
+   ],
+   "Bitte schön": [
+    "2657200",
+    "403067",
+    "1607654",
+    "1607653",
+    "1607652",
+    "1607651",
+    "561069",
+    "12420837"
+   ],
+   "Brezel": [
+    "11489202",
+    "11489189",
+    "12511890",
+    "12511889",
+    "11489213",
+    "10296306",
+    "8989900",
+    "7456832",
+    "2263451"
+   ],
+   "Brot": [
+    "13382092",
+    "13382091",
+    "13607230",
+    "13382095",
+    "12429381",
+    "12386144",
+    "11769745",
+    "11072943"
+   ],
+   "Brötchen": [
+    "8320779",
+    "8320778",
+    "6619416",
+    "4843965",
+    "4843963",
+    "4843961",
+    "9237038",
+    "383255",
+    "13798441"
+   ],
+   "Danke": [
+    "1876052",
+    "397489",
+    "13995647",
+    "13738864",
+    "10265679",
+    "9969368",
+    "9559707"
+   ],
+   "Das Brot ist frisch": [
+    "4296490"
+   ],
+   "Der Kaffee ist heiß": [
+    "3550269",
+    "744009",
+    "483264"
+   ],
+   "Der Kaffee ist kalt": [
+    "465298",
+    "10741571"
+   ],
+   "Der Tee ist heiß": [
+    "782019"
+   ],
+   "Der Tee ist kalt": [
+    "8320531"
+   ],
+   "Die Brezel ist frisch": [],
+   "Ein Brötchen bitte": [],
+   "Entschuldigung": [
+    "8752649",
+    "410211",
+    "397872",
+    "350185",
+    "8647425",
+    "5368327",
+    "1588568"
+   ],
+   "Es ist nicht weit": [
+    "2441598",
+    "11182633",
+    "11182632",
+    "772469",
+    "726008",
+    "388530",
+    "13002540",
+    "6611882",
+    "1137104"
+   ],
+   "Es ist weit": [
+    "12365518",
+    "1836265",
+    "1836257",
+    "12603829",
+    "12293747",
+    "7664590",
+    "7451858",
+    "5581328",
+    "13693541",
+    "12293748"
+   ],
+   "Freut mich": [
+    "6615482",
+    "5338970"
+   ],
+   "Fußball": [
+    "13423918",
+    "12293895",
+    "11538179",
+    "11534811",
+    "11052963",
+    "9969448",
+    "9809943",
+    "8828853"
+   ],
+   "Gehst du zur Schule": [
+    "6626057",
+    "12407954",
+    "6624936",
+    "1771178",
+    "445062",
+    "13010554",
+    "1688064",
+    "12407953"
+   ],
+   "Gern geschehen": [
+    "2161786",
+    "414674",
+    "11136865",
+    "8807793",
+    "5551987",
+    "11780427",
+    "13138900"
+   ],
+   "Gleis": [
+    "10650153",
+    "9207486",
+    "8060493",
+    "5294922",
+    "3865615",
+    "644392",
+    "644391",
+    "5732741",
+    "3420886"
+   ],
+   "Gleis drei": [],
+   "Guten Morgen": [
+    "4325231",
+    "382123",
+    "13678478",
+    "12723485",
+    "11905078",
+    "11604036",
+    "10733848",
+    "10208700"
+   ],
+   "Guten Tag": [
+    "3631301",
+    "676082",
+    "1725817",
+    "6644873",
+    "1789498"
+   ],
+   "Hallo": [
+    "10298103",
+    "3623146",
+    "380701",
+    "13540441",
+    "13513076",
+    "12849187",
+    "11176661"
+   ],
+   "Heute ist es heiß": [
+    "352998"
+   ],
+   "Heute ist es kalt": [
+    "352999",
+    "10081892"
+   ],
+   "Heute ist es warm": [
+    "10018377",
+    "2391489",
+    "499006"
+   ],
+   "Ich bin Schüler": [
+    "10052987",
+    "1538196",
+    "1391253",
+    "10016640",
+    "2032244",
+    "1511274",
+    "1407040"
+   ],
+   "Ich bin aus München": [],
+   "Ich gehe zur Schule": [
+    "8320387",
+    "8320385",
+    "3987465",
+    "3320005",
+    "708626",
+    "354816",
+    "6626177",
+    "10967014"
+   ],
+   "Ich habe das nicht verstanden": [],
+   "Ich heiße": [
+    "14109564",
+    "13987751",
+    "13987750",
+    "13727196",
+    "13399722",
+    "13347971"
+   ],
+   "Ich höre gern Musik": [
+    "3104410",
+    "596596"
+   ],
+   "Ich komme aus Wien": [],
+   "Ich lese gern": [
+    "10039725",
+    "8389369",
+    "8368143",
+    "6644214",
+    "903968",
+    "731273",
+    "697812",
+    "4532498",
+    "3243292",
+    "915996"
+   ],
+   "Ich mag Mathematik": [
+    "2232522",
+    "922011",
+    "362095"
+   ],
+   "Ich mag Physik": [
+    "361117"
+   ],
+   "Ich möchte": [
+    "13850686"
+   ],
+   "Ich möchte ein Brötchen": [],
+   "Ich möchte einen Kaffee": [
+    "2302289",
+    "826603",
+    "3258213"
+   ],
+   "Ich spiele gern Fußball": [
+    "594899",
+    "459086"
+   ],
+   "Ich verstehe nicht": [
+    "478075",
+    "478074",
+    "455404",
+    "8100554",
+    "8100552",
+    "6643900",
+    "4699836",
+    "3662779"
+   ],
+   "Ich zahle bar": [
+    "9982453",
+    "6216152",
+    "1048918"
+   ],
+   "Ich zahle mit Karte": [],
+   "Ist es weit": [
+    "11517163",
+    "4970474",
+    "4128202",
+    "456",
+    "8737391"
+   ],
+   "Kaffee": [
+    "13139641",
+    "12585928",
+    "11734033",
+    "10103220",
+    "8629793",
+    "8627342",
+    "348865",
+    "13175947",
+    "12546240"
+   ],
+   "Kaffee oder Tee": [
+    "1080150",
+    "7707949",
+    "4806510",
+    "12862707",
+    "12862706",
+    "8636999"
+   ],
+   "Mathematik": [
+    "14099067",
+    "13987762",
+    "13987761",
+    "13083079",
+    "12406897",
+    "12222852",
+    "11677522",
+    "8928074",
+    "8843320",
+    "7712428"
+   ],
+   "Musik": [
+    "12849187",
+    "10297395",
+    "13672355",
+    "13112001",
+    "12338253",
+    "12338251",
+    "12293931",
+    "11658258"
+   ],
+   "Physik": [
+    "7635795",
+    "783311",
+    "641132",
+    "353729",
+    "14111138",
+    "13721124",
+    "11983893",
+    "4010020",
+    "2888408"
+   ],
+   "Sehr erfreut": [
+    "10071712",
+    "10041354",
+    "7592621",
+    "1314849",
+    "11537721",
+    "8806729",
+    "8099059",
+    "7024190",
+    "366767"
+   ],
+   "Studierst du": [
+    "444782",
+    "5295709",
+    "2262405"
+   ],
+   "Tee": [
+    "12258498",
+    "10101369",
+    "7961671",
+    "13745452",
+    "13745451",
+    "11526442",
+    "10479100",
+    "10116567",
+    "10103214"
+   ],
+   "Tschüss": [
+    "647453",
+    "10201038",
+    "8648383",
+    "8647436",
+    "1315303",
+    "485464",
+    "13633818",
+    "11136908"
+   ],
+   "Vielen Dank": [
+    "368",
+    "11616534",
+    "8328741",
+    "7836413",
+    "2830121",
+    "1559897",
+    "1224680",
+    "12455717"
+   ],
+   "Was darf es sein": [
+    "5523411",
+    "4857186"
+   ],
+   "Was machst du gern": [
+    "1847971",
+    "3281000"
+   ],
+   "Was möchten Sie": [
+    "3012911",
+    "533486",
+    "533485",
+    "414575",
+    "392863",
+    "11469101",
+    "10769987"
+   ],
+   "Wie bitte": [
+    "403056",
+    "8875671",
+    "6046600",
+    "2738775",
+    "1515147",
+    "9638312",
+    "8286173",
+    "2871586",
+    "14061695"
+   ],
+   "Wie heißt du": [
+    "13048297",
+    "8160757",
+    "4819473",
+    "3709167",
+    "451378",
+    "439763",
+    "352559"
+   ],
+   "Wie viele": [
+    "1558638",
+    "1108678",
+    "403104",
+    "12338764",
+    "12338759"
+   ],
+   "Wo ist das Gleis": [],
+   "Wo ist der Bahnhof": [
+    "544538"
+   ],
+   "Wo ist die U-Bahn": [
+    "4730650",
+    "4730647",
+    "4585610",
+    "4730648"
+   ],
+   "Woher kommst du": [
+    "10074947",
+    "7364565",
+    "3383785",
+    "2796601",
+    "868708",
+    "414182",
+    "378034"
+   ],
+   "Zug": [
+    "13777906",
+    "13176125",
+    "10495219",
+    "5473950",
+    "5171980",
+    "929644",
+    "615531",
+    "514702",
+    "494298",
+    "438340"
+   ],
+   "aus Berlin": [
+    "10032171",
+    "5235014",
+    "10796714",
+    "6624256"
+   ],
+   "aus Brasilien": [
+    "1227236",
+    "511873",
+    "13213260",
+    "9299545",
+    "9117444",
+    "523468",
+    "9430619",
+    "1931126"
+   ],
+   "aus Hamburg": [],
+   "bar": [
+    "13796284",
+    "12457715",
+    "9982453",
+    "6216163",
+    "6216152",
+    "3490014",
+    "3174526"
+   ],
+   "frisch": [
+    "5229416",
+    "8237736",
+    "7456548",
+    "2600876",
+    "14135790",
+    "13799848",
+    "12860827",
+    "12858275"
+   ],
+   "geradeaus": [
+    "8641031",
+    "843676",
+    "403094",
+    "10849295",
+    "8817722",
+    "783800",
+    "13350240"
+   ],
+   "heiß": [
+    "11808573",
+    "8647441",
+    "8196273",
+    "14109564",
+    "13987751",
+    "13987750",
+    "13727196"
+   ],
+   "in der Nähe": [
+    "7060133",
+    "13628792",
+    "13483023",
+    "13437454",
+    "12417356",
+    "11078325",
+    "11078324",
+    "11078323"
+   ],
+   "links": [
+    "8598389",
+    "13152303",
+    "13074626",
+    "7697401",
+    "1862681",
+    "1524516"
+   ],
+   "mit Karte": [
+    "406342",
+    "7480309",
+    "3301182",
+    "912341",
+    "10254371",
+    "4418087"
+   ],
+   "mit Zucker": [
+    "1662947",
+    "12408965",
+    "9687289",
+    "6848461",
+    "3386018",
+    "973573",
+    "504367"
+   ],
+   "nach links": [
+    "8598389",
+    "13399233",
+    "10086026",
+    "12402013"
+   ],
+   "nach rechts": [
+    "1275308",
+    "1149251",
+    "776244",
+    "2712073",
+    "2423580",
+    "1712513"
+   ],
+   "nicht weit": [
+    "2260910",
+    "12128971",
+    "1521356",
+    "788516",
+    "13664716"
+   ],
+   "nicht weit von hier": [
+    "726008",
+    "10072200",
+    "910445",
+    "383086",
+    "383085",
+    "10072060"
+   ],
+   "ohne Zucker": [
+    "2252353",
+    "11312540",
+    "2287668",
+    "1187582",
+    "13746343",
+    "13712540",
+    "13622026",
+    "10111079"
+   ],
+   "rechts": [
+    "4659672",
+    "12450401",
+    "12293980",
+    "12274797",
+    "11808560",
+    "11531511",
+    "9998831",
+    "9847341"
+   ],
+   "weit": [
+    "11704059",
+    "10141324",
+    "10028785",
+    "7726737",
+    "7369967",
+    "7369964",
+    "7277197"
+   ],
+   "zur Schule": [
+    "13413828",
+    "13121194",
+    "12459898",
+    "10242531",
+    "8320387",
+    "8320385",
+    "7552614",
+    "6643978"
+   ],
+   "zwei": [
+    "11179251",
+    "606216",
+    "11780836",
+    "10101023"
+   ]
+  },
+  "fonte": "Tatoeba (tatoeba.org), API api_v0/search, de alemão para inglês",
+  "frases": {
+   "10016640": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I’m a beginner-level student.",
+    "en_id": 10016372,
+    "id": 10016640,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin Schüler auf dem Anfangsniveau."
+   },
+   "10018377": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "It was warm today.",
+    "en_id": 10018336,
+    "id": 10018377,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute war es warm."
+   },
+   "10028785": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Continue reading.",
+    "en_id": 10028694,
+    "id": 10028785,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Lies weiter!"
+   },
+   "10032171": {
+    "autor": "Melang",
+    "en": "I'm from Berlin.",
+    "en_id": 10029782,
+    "id": 10032171,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin aus Berlin."
+   },
+   "10039725": {
+    "autor": "Yorwba",
+    "en": "She likes reading novels.",
+    "en_id": 10047100,
+    "id": 10039725,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie liest gern Romane."
+   },
+   "10041354": {
+    "autor": "wolfgangth",
+    "en": "She was very pleased.",
+    "en_id": 1690434,
+    "id": 10041354,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie war sehr erfreut."
+   },
+   "10052987": {
+    "autor": "wolfgangth",
+    "en": "You are a student.",
+    "en_id": 1163562,
+    "id": 10052987,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du bist Schüler."
+   },
+   "10071712": {
+    "autor": "wolfgangth",
+    "en": "I was very pleased.",
+    "en_id": 5430742,
+    "id": 10071712,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich war sehr erfreut."
+   },
+   "10072060": {
+    "autor": "wolfgangth",
+    "en": "The restaurant is not far from here.",
+    "en_id": 5272624,
+    "id": 10072060,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das Restaurant ist nicht weit von hier entfernt."
+   },
+   "10072200": {
+    "autor": "sakslane",
+    "en": "The restaurant is not far from here.",
+    "en_id": 5272624,
+    "id": 10072200,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das Restaurant ist nicht weit von hier."
+   },
+   "10074947": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Where did we come from?",
+    "en_id": 3183535,
+    "id": 10074947,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommen wir?"
+   },
+   "10081892": {
+    "autor": "wolfgangth",
+    "en": "It's cold today, isn't it?",
+    "en_id": 6354321,
+    "id": 10081892,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute ist es kalt, nicht wahr?"
+   },
+   "10086026": {
+    "autor": "wolfgangth",
+    "en": "Turn the key to the left.",
+    "en_id": 9015746,
+    "id": 10086026,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Dreh den Schlüssel nach links."
+   },
+   "10101023": {
+    "autor": "wolfgangth",
+    "en": "Two vanilla ice creams, please.",
+    "en_id": 35120,
+    "id": 10101023,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Zwei Vanilleeis, bitte."
+   },
+   "10101369": {
+    "autor": "Yorwba",
+    "en": "Drink tea.",
+    "en_id": 8108694,
+    "id": 10101369,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trink Tee!"
+   },
+   "10103214": {
+    "autor": "wolfgangth",
+    "en": "More tea?",
+    "en_id": 5009425,
+    "id": 10103214,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Noch etwas Tee?"
+   },
+   "10103220": {
+    "autor": "wolfgangth",
+    "en": "Drink coffee.",
+    "en_id": 7428280,
+    "id": 10103220,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trink Kaffee."
+   },
+   "10111079": {
+    "autor": "wolfgangth",
+    "en": "He likes his coffee without sugar.",
+    "en_id": 7385446,
+    "id": 10111079,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er mag seinen Kaffee ohne Zucker."
+   },
+   "10116567": {
+    "autor": "wolfgangth",
+    "en": "She loves tea.",
+    "en_id": 10099223,
+    "id": 10116567,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie liebt Tee."
+   },
+   "10141324": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Go back to sleep.",
+    "en_id": 2990865,
+    "id": 10141324,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Schlaf weiter!"
+   },
+   "10201038": {
+    "autor": "Yorwba",
+    "en": "Bye, José!",
+    "en_id": 10565498,
+    "id": 10201038,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss, José!"
+   },
+   "10208700": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Good morning, princess.",
+    "en_id": 7033278,
+    "id": 10208700,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Prinzessin!"
+   },
+   "10242531": {
+    "autor": "wolfgangth",
+    "en": "Does Tom go to school?",
+    "en_id": 6233362,
+    "id": 10242531,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geht Tom zur Schule?"
+   },
+   "10254371": {
+    "autor": "Yorwba",
+    "en": "Are you paying by card or cash?",
+    "en_id": 10250984,
+    "id": 10254371,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Zahlst du mit Karte oder in bar?"
+   },
+   "10265679": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Thanks again.",
+    "en_id": 2649233,
+    "id": 10265679,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nochmals danke!"
+   },
+   "10296306": {
+    "autor": "Vortarulo",
+    "en": "Do you want a pretzel?",
+    "en_id": 6713552,
+    "id": 10296306,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Möchtest du eine Brezel?"
+   },
+   "10297395": {
+    "autor": "Vortarulo",
+    "en": "Music unites.",
+    "en_id": 839045,
+    "id": 10297395,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Musik vereint."
+   },
+   "10298103": {
+    "autor": "mutskt",
+    "en": "Hello.",
+    "en_id": 1858850,
+    "id": 10298103,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo."
+   },
+   "10479100": {
+    "autor": "Adelpa",
+    "en": "The tea is brewing.",
+    "en_id": 7792759,
+    "id": 10479100,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Tee zieht."
+   },
+   "1048918": {
+    "autor": "Sudajaengi",
+    "en": "I pay in cash.",
+    "en_id": 707178,
+    "id": 1048918,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich zahle bar."
+   },
+   "10495219": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "The train is waiting.",
+    "en_id": 8684144,
+    "id": 10495219,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug wartet."
+   },
+   "10650153": {
+    "autor": "Yorwba",
+    "en": "Don't walk across the tracks!",
+    "en_id": 12137541,
+    "id": 10650153,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geh nicht über die Gleise!"
+   },
+   "10733848": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Good morning, your excellence!",
+    "en_id": 10733840,
+    "id": 10733848,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Exzellenz!"
+   },
+   "10741571": {
+    "autor": "Amghar",
+    "en": "Sorry, the coffee is cold.",
+    "en_id": 12921708,
+    "id": 10741571,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung, der Kaffee ist kalt."
+   },
+   "10769987": {
+    "autor": "Yorwba",
+    "en": "What would you like to drink?",
+    "en_id": 24765,
+    "id": 10769987,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was möchtet ihr trinken?"
+   },
+   "10796714": {
+    "autor": "Yorwba",
+    "en": "I'm from Berlin, Germany.",
+    "en_id": 7790251,
+    "id": 10796714,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin aus Berlin in Deutschland."
+   },
+   "1080150": {
+    "autor": "Espi",
+    "en": "Coffee or tea?",
+    "en_id": 1080170,
+    "id": 1080150,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kaffee oder Tee?"
+   },
+   "10849295": {
+    "autor": "Yorwba",
+    "en": "Keep walking straight ahead.",
+    "en_id": 3537666,
+    "id": 10849295,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geh immer geradeaus!"
+   },
+   "10967014": {
+    "autor": "Yorwba",
+    "en": "Mum, I'm going to school. Bye!",
+    "en_id": 11378921,
+    "id": 10967014,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mama, ich gehe zur Schule. Tschüss!"
+   },
+   "10995050": {
+    "autor": "mraz",
+    "en": "Have a good rest!",
+    "en_id": 5941364,
+    "id": 10995050,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Angenehme Ruhe!"
+   },
+   "10995051": {
+    "autor": "mraz",
+    "en": "Have a nice trip!",
+    "en_id": 339238,
+    "id": 10995051,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Angenehme Reise!"
+   },
+   "11052963": {
+    "autor": "carlosalberto",
+    "en": "Tom liked soccer.",
+    "en_id": 11047485,
+    "id": 11052963,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom mochte Fußball."
+   },
+   "11072943": {
+    "autor": "Vortarulo",
+    "en": "Eat the bread!",
+    "en_id": 801146,
+    "id": 11072943,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Esst das Brot!"
+   },
+   "11078323": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Are you close?",
+    "en_id": 9039350,
+    "id": 11078323,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bist du in der Nähe?"
+   },
+   "11078324": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Are you close?",
+    "en_id": 9039350,
+    "id": 11078324,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Seid ihr in der Nähe?"
+   },
+   "11078325": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Are you close?",
+    "en_id": 9039350,
+    "id": 11078325,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sind Sie in der Nähe?"
+   },
+   "1108678": {
+    "autor": "megamanenm",
+    "en": "How many died?",
+    "en_id": 1108662,
+    "id": 1108678,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie viele Tote?"
+   },
+   "11136865": {
+    "autor": "carlosalberto",
+    "en": "\"Thank you!\" \"You're welcome!\"",
+    "en_id": 11136841,
+    "id": 11136865,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Danke!” - „Gern geschehen!”"
+   },
+   "11136908": {
+    "autor": "carlosalberto",
+    "en": "Goodbye and good night.",
+    "en_id": 11136879,
+    "id": 11136908,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss und gute Nacht."
+   },
+   "11176661": {
+    "autor": "mramosch",
+    "en": "Hello world!",
+    "en_id": 11144401,
+    "id": 11176661,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo Welt!"
+   },
+   "11179251": {
+    "autor": "maaster",
+    "en": "Bring two.",
+    "en_id": 7892124,
+    "id": 11179251,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bring zwei!"
+   },
+   "11182632": {
+    "autor": "Boshnjanin",
+    "en": "It's not far from the square.",
+    "en_id": 12572964,
+    "id": 11182632,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit vom Platz."
+   },
+   "11182633": {
+    "autor": "Boshnjanin",
+    "en": "It's not far from the marketplace.",
+    "en_id": 12119351,
+    "id": 11182633,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit vom Marktplatz."
+   },
+   "11312540": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I prefer tea without sugar.",
+    "en_id": 11101894,
+    "id": 11312540,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bevorzuge Tee ohne Zucker."
+   },
+   "1137104": {
+    "autor": "Esperantostern",
+    "en": "It is not far away from the hotel.",
+    "en_id": 42650,
+    "id": 1137104,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit vom Hotel aus gesehen."
+   },
+   "11469101": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I wonder what he's thinking.",
+    "en_id": 10579223,
+    "id": 11469101,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was mag er denken?"
+   },
+   "11489189": {
+    "autor": "Adelpa",
+    "en": "I like pretzels.",
+    "en_id": 12312166,
+    "id": 11489189,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag Brezel."
+   },
+   "11489202": {
+    "autor": "Adelpa",
+    "en": "Do you like pretzels?",
+    "en_id": 2263362,
+    "id": 11489202,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Magst du Brezel?"
+   },
+   "11489213": {
+    "autor": "Adelpa",
+    "en": "This is a pretzel.",
+    "en_id": 12312167,
+    "id": 11489213,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das ist eine Brezel."
+   },
+   "1149251": {
+    "autor": "kolonjano",
+    "en": "A little more to the right, just like so!",
+    "en_id": 31281,
+    "id": 1149251,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Etwas mehr nach rechts, so!"
+   },
+   "11517163": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Are you guys far away?",
+    "en_id": 11516556,
+    "id": 11517163,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Seid ihr weit weg?"
+   },
+   "11526442": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I will make some tea.",
+    "en_id": 1629196,
+    "id": 11526442,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mache Tee."
+   },
+   "11531511": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Quite right, mate.",
+    "en_id": 10731041,
+    "id": 11531511,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ganz recht, Kumpel!"
+   },
+   "11534811": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Football is the people's game.",
+    "en_id": 9972071,
+    "id": 11534811,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Fußball ist Volkssport."
+   },
+   "11537721": {
+    "autor": "carlosalberto",
+    "en": "Tom looked very pleased.",
+    "en_id": 3732428,
+    "id": 11537721,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom sah sehr erfreut aus."
+   },
+   "11538179": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Football is good.",
+    "en_id": 513074,
+    "id": 11538179,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Fußball ist gut."
+   },
+   "11604036": {
+    "autor": "Adelpa",
+    "en": "Good morning, my love.",
+    "en_id": 5587302,
+    "id": 11604036,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Liebling."
+   },
+   "11616534": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Whoops. Ta very much.",
+    "en_id": 11616532,
+    "id": 11616534,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Huch! Vielen Dank!"
+   },
+   "11658258": {
+    "autor": "Adelpa",
+    "en": "We love music.",
+    "en_id": 11658257,
+    "id": 11658258,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir lieben Musik."
+   },
+   "11677522": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "He teaches math.",
+    "en_id": 11677516,
+    "id": 11677522,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er unterrichtet Mathematik."
+   },
+   "11704059": {
+    "autor": "Yorwba",
+    "en": "Scroll further.",
+    "en_id": 10289563,
+    "id": 11704059,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Scroll weiter!"
+   },
+   "11734033": {
+    "autor": "Adelpa",
+    "en": "Coffee, please.",
+    "en_id": 1907148,
+    "id": 11734033,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kaffee, bitte."
+   },
+   "11769745": {
+    "autor": "mayabe",
+    "en": "Eat this bread.",
+    "en_id": 10037977,
+    "id": 11769745,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Iss dieses Brot."
+   },
+   "11780427": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "You are very welcome, Ms. Lindsey.",
+    "en_id": 7964600,
+    "id": 11780427,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gern geschehen, Ms. Lindsey."
+   },
+   "11780836": {
+    "autor": "Yorwba",
+    "en": "Will two cloves of garlic be enough?",
+    "en_id": 10131196,
+    "id": 11780836,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Reichen zwei Knoblauchzehen?"
+   },
+   "11808560": {
+    "autor": "mhr",
+    "en": "You guys were right.",
+    "en_id": 2713661,
+    "id": 11808560,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ihr hattet recht."
+   },
+   "11808573": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Be careful. It's hot.",
+    "en_id": 11140842,
+    "id": 11808573,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Vorsicht! Heiß!"
+   },
+   "1187582": {
+    "autor": "Sudajaengi",
+    "en": "We have to do without sugar.",
+    "en_id": 243590,
+    "id": 1187582,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir müssen ohne Zucker auskommen."
+   },
+   "11905078": {
+    "autor": "Naina",
+    "en": "Good morning, America!",
+    "en_id": 11137121,
+    "id": 11905078,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Amerika!"
+   },
+   "11983893": {
+    "autor": "Naina",
+    "en": "I'm interested in physics.",
+    "en_id": 11977343,
+    "id": 11983893,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich interessiere mich für Physik."
+   },
+   "12128971": {
+    "autor": "carlosalberto",
+    "en": "Do not swim far!",
+    "en_id": 12128953,
+    "id": 12128971,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Schwimmen Sie nicht weit!"
+   },
+   "12222852": {
+    "autor": "mhr",
+    "en": "He is interested in mathematics.",
+    "en_id": 8452069,
+    "id": 12222852,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik interessiert ihn."
+   },
+   "1224680": {
+    "autor": "Esperantostern",
+    "en": "No, thank you very much.",
+    "en_id": 12013239,
+    "id": 1224680,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nein, vielen Dank."
+   },
+   "12258498": {
+    "autor": "Prowal",
+    "en": "Drink tea.",
+    "en_id": 8108694,
+    "id": 12258498,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trink Tee."
+   },
+   "1227236": {
+    "autor": "Espi",
+    "en": "I am from Brazil.",
+    "en_id": 730626,
+    "id": 1227236,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin aus Brasilien."
+   },
+   "12274797": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom is on the right.",
+    "en_id": 12274791,
+    "id": 12274797,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom ist rechts."
+   },
+   "12293747": {
+    "autor": "mayabe",
+    "en": "We continued north.",
+    "en_id": 11430294,
+    "id": 12293747,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir sind weiter nach Norden."
+   },
+   "12293748": {
+    "autor": "mayabe",
+    "en": "We continued north.",
+    "en_id": 11430294,
+    "id": 12293748,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir sind weiter in Richtung Norden."
+   },
+   "12293895": {
+    "autor": "mayabe",
+    "en": "I hate soccer.",
+    "en_id": 1634982,
+    "id": 12293895,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich hasse Fußball."
+   },
+   "12293931": {
+    "autor": "mayabe",
+    "en": "Music is universal.",
+    "en_id": 25431,
+    "id": 12293931,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Musik ist universell."
+   },
+   "12293980": {
+    "autor": "mayabe",
+    "en": "I have rights.",
+    "en_id": 2245897,
+    "id": 12293980,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich habe Rechte."
+   },
+   "12338251": {
+    "autor": "Adelpa",
+    "en": "Music is life.",
+    "en_id": 12336314,
+    "id": 12338251,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Musik ist Leben."
+   },
+   "12338253": {
+    "autor": "Adelpa",
+    "en": "Life is music.",
+    "en_id": 12336313,
+    "id": 12338253,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Leben ist Musik."
+   },
+   "12338759": {
+    "autor": "Naina",
+    "en": "How many were injured?",
+    "en_id": 4500287,
+    "id": 12338759,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie viele wurden verletzt?"
+   },
+   "12338764": {
+    "autor": "Naina",
+    "en": "How many were wounded?",
+    "en_id": 4494638,
+    "id": 12338764,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie viele wurden verwundet?"
+   },
+   "12365518": {
+    "autor": "mhr",
+    "en": "I was far away.",
+    "en_id": 12070004,
+    "id": 12365518,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich war weit weg."
+   },
+   "12386144": {
+    "autor": "mhr",
+    "en": "Eat this bread!",
+    "en_id": 10015599,
+    "id": 12386144,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Esst dieses Brot!"
+   },
+   "12402013": {
+    "autor": "mhr",
+    "en": "The car turned left.",
+    "en_id": 3639547,
+    "id": 12402013,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das Auto bog nach links ab."
+   },
+   "12406897": {
+    "autor": "Waldelfe",
+    "en": "Mathematics is difficult.",
+    "en_id": 11559480,
+    "id": 12406897,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik ist schwer."
+   },
+   "12407953": {
+    "autor": "mayabe",
+    "en": "What time do you leave for school?",
+    "en_id": 69576,
+    "id": 12407953,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Um wie viel Uhr gehst du zur Schule?"
+   },
+   "12407954": {
+    "autor": "mayabe",
+    "en": "What time do you leave for school?",
+    "en_id": 69576,
+    "id": 12407954,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wann geht ihr zur Schule?"
+   },
+   "12408965": {
+    "autor": "mayabe",
+    "en": "Tom doesn't like coffee with sugar.",
+    "en_id": 1026046,
+    "id": 12408965,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom mag keinen Kaffee mit Zucker."
+   },
+   "12417356": {
+    "autor": "Rovo",
+    "en": "We live close by.",
+    "en_id": 10480367,
+    "id": 12417356,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir wohnen in der Nähe."
+   },
+   "12420837": {
+    "autor": "Waldelfe",
+    "en": "\"Thanks for your help.\" \"You're welcome.\"",
+    "en_id": 12420830,
+    "id": 12420837,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Danke für die Hilfe!“ – „Bitte schön!“"
+   },
+   "12429381": {
+    "autor": "Adelpa",
+    "en": "Bread is life.",
+    "en_id": 12429379,
+    "id": 12429381,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Brot ist Leben."
+   },
+   "12450401": {
+    "autor": "Waldelfe",
+    "en": "Please make a right turn.",
+    "en_id": 485148,
+    "id": 12450401,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bitte rechts abbiegen!"
+   },
+   "12455717": {
+    "autor": "Waldelfe",
+    "en": "Thank you very much for everything.",
+    "en_id": 65805,
+    "id": 12455717,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Vielen Dank für alles!"
+   },
+   "12457715": {
+    "autor": "mayabe",
+    "en": "I need cash.",
+    "en_id": 2246002,
+    "id": 12457715,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich brauche Bares."
+   },
+   "12459898": {
+    "autor": "Waldelfe",
+    "en": "Tom has to go to school.",
+    "en_id": 7306669,
+    "id": 12459898,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom muß zur Schule."
+   },
+   "12511889": {
+    "autor": "Naina",
+    "en": "I want a pretzel.",
+    "en_id": 11899664,
+    "id": 12511889,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich möchte eine Brezel."
+   },
+   "12511890": {
+    "autor": "Naina",
+    "en": "I want a pretzel.",
+    "en_id": 11899664,
+    "id": 12511890,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich will eine Brezel."
+   },
+   "12546240": {
+    "autor": "Waldelfe",
+    "en": "Did you want some coffee?",
+    "en_id": 12326181,
+    "id": 12546240,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wollten Sie Kaffee?"
+   },
+   "12585928": {
+    "autor": "Naina",
+    "en": "\"Morning.\" \"Coffee.\"",
+    "en_id": 11795453,
+    "id": 12585928,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "\"Morgen.\" \"Kaffee.\""
+   },
+   "12603829": {
+    "autor": "Waldelfe",
+    "en": "It's well after midnight.",
+    "en_id": 4014427,
+    "id": 12603829,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist weit nach Mitternacht."
+   },
+   "12723485": {
+    "autor": "mhr",
+    "en": "Morning, sleepyheads!",
+    "en_id": 4421505,
+    "id": 12723485,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Schlafmützen!"
+   },
+   "1275308": {
+    "autor": "Esperantostern",
+    "en": "Turn the key to the right.",
+    "en_id": 239404,
+    "id": 1275308,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Drehe den Schlüssel nach rechts."
+   },
+   "12849187": {
+    "autor": "MihaiPopa12",
+    "en": "Hello, music!",
+    "en_id": 12849212,
+    "id": 12849187,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo, Musik!"
+   },
+   "12858275": {
+    "autor": "Waldelfe",
+    "en": "These figs are fresh.",
+    "en_id": 9777780,
+    "id": 12858275,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese Feigen sind frisch."
+   },
+   "12860827": {
+    "autor": "Waldelfe",
+    "en": "Refresh your knowledge.",
+    "en_id": 10795395,
+    "id": 12860827,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Frische dein Wissen auf!"
+   },
+   "12862706": {
+    "autor": "Waldelfe",
+    "en": "Which do you drink more often, coffee or tea?",
+    "en_id": 12852572,
+    "id": 12862706,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinkt ihr häufiger Kaffee oder Tee?"
+   },
+   "12862707": {
+    "autor": "Waldelfe",
+    "en": "Which do you drink more often, coffee or tea?",
+    "en_id": 12852572,
+    "id": 12862707,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinken Sie häufiger Kaffee oder Tee?"
+   },
+   "13002540": {
+    "autor": "Quaissa",
+    "en": "It's not far from the airport.",
+    "en_id": 11679916,
+    "id": 13002540,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit vom Flughafen entfernt."
+   },
+   "13010554": {
+    "autor": "Waldelfe",
+    "en": "This morning I am going to go to school.",
+    "en_id": 8975814,
+    "id": 13010554,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute morgen gehe ich zur Schule."
+   },
+   "13048297": {
+    "autor": "Vortarulo",
+    "en": "What is my name?",
+    "en_id": 12975760,
+    "id": 13048297,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heiße ich?"
+   },
+   "13074626": {
+    "autor": "Vortarulo",
+    "en": "Jacob is a leftist.",
+    "en_id": 8610407,
+    "id": 13074626,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Jacob ist links."
+   },
+   "13083079": {
+    "autor": "Cerwjenawka",
+    "en": "Maths is boring.",
+    "en_id": 13225759,
+    "id": 13083079,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik ist langweilig."
+   },
+   "13112001": {
+    "autor": "atitarev",
+    "en": "Ziri was listening to music.",
+    "en_id": 11251600,
+    "id": 13112001,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ziri hörte Musik."
+   },
+   "13121194": {
+    "autor": "frpzzd",
+    "en": "Leonid came to school.",
+    "en_id": 11869195,
+    "id": 13121194,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Leonid kam zur Schule."
+   },
+   "13138900": {
+    "autor": "Waldelfe",
+    "en": "“Thanks for the help!” “Not at all!”",
+    "en_id": 8161307,
+    "id": 13138900,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Danke für die Hilfe!“ – „Gern geschehen!“"
+   },
+   "13139641": {
+    "autor": "Babelball",
+    "en": "Coffee?",
+    "en_id": 12576419,
+    "id": 13139641,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kaffee?"
+   },
+   "1314849": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "He was very happy.",
+    "en_id": 292094,
+    "id": 1314849,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er war sehr erfreut."
+   },
+   "13152303": {
+    "autor": "atitarev",
+    "en": "Please turn to the left.",
+    "en_id": 6355637,
+    "id": 13152303,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bitte links abbiegen!"
+   },
+   "1315303": {
+    "autor": "enteka",
+    "en": "Bye then!",
+    "en_id": 8962301,
+    "id": 1315303,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss dann!"
+   },
+   "13175947": {
+    "autor": "Vortarulo",
+    "en": "Three coffees, please.",
+    "en_id": 62180,
+    "id": 13175947,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Drei Kaffee, bitte."
+   },
+   "13176125": {
+    "autor": "Vortarulo",
+    "en": "The train is coming.",
+    "en_id": 1518447,
+    "id": 13176125,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug kommt."
+   },
+   "13213260": {
+    "autor": "Biderl",
+    "en": "Tom's friend is from Brazil.",
+    "en_id": 13985086,
+    "id": 13213260,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Toms Freund kommt aus Brasilien."
+   },
+   "13347971": {
+    "autor": "Vortarulo",
+    "en": "My name is Lucy.",
+    "en_id": 10617869,
+    "id": 13347971,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich heiße Lucy."
+   },
+   "13350240": {
+    "autor": "Vortarulo",
+    "en": "Please go straight ahead.",
+    "en_id": 6354995,
+    "id": 13350240,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bitte gehen Sie geradeaus."
+   },
+   "13382091": {
+    "autor": "Waldelfe",
+    "en": "Buy some bread.",
+    "en_id": 13187344,
+    "id": 13382091,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kauf Brot!"
+   },
+   "13382092": {
+    "autor": "Waldelfe",
+    "en": "Buy some bread.",
+    "en_id": 13187344,
+    "id": 13382092,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kauft Brot!"
+   },
+   "13382095": {
+    "autor": "Waldelfe",
+    "en": "Buy some bread.",
+    "en_id": 13187344,
+    "id": 13382095,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kaufen Sie Brot!"
+   },
+   "13399233": {
+    "autor": "Waldelfe",
+    "en": "Go straight ahead and turn to the left.",
+    "en_id": 9145955,
+    "id": 13399233,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geradeaus und dann nach links!"
+   },
+   "13399722": {
+    "autor": "mhr",
+    "en": "My name is Laura.",
+    "en_id": 13371801,
+    "id": 13399722,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich heiße Laura."
+   },
+   "13413828": {
+    "autor": "Vortarulo",
+    "en": "I walk to school.",
+    "en_id": 437011,
+    "id": 13413828,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich laufe zur Schule."
+   },
+   "13423918": {
+    "autor": "Waldelfe",
+    "en": "We're playing soccer.",
+    "en_id": 6548978,
+    "id": 13423918,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir spielen Fußball."
+   },
+   "13437454": {
+    "autor": "Biderl",
+    "en": "Do you live near by?",
+    "en_id": 13427575,
+    "id": 13437454,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wohnt ihr in der Nähe?"
+   },
+   "13483023": {
+    "autor": "Waldelfe",
+    "en": "I'll stay close.",
+    "en_id": 2247810,
+    "id": 13483023,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bleibe in der Nähe."
+   },
+   "13513076": {
+    "autor": "TATAR1",
+    "en": "Hello, Lisa!",
+    "en_id": 5280847,
+    "id": 13513076,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo, Lisa!"
+   },
+   "13540441": {
+    "autor": "Die_Katze",
+    "en": "Hello, Mother.",
+    "en_id": 7262550,
+    "id": 13540441,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo, Mutter."
+   },
+   "13607230": {
+    "autor": "Babelball",
+    "en": "Who needs bread?",
+    "en_id": 13607228,
+    "id": 13607230,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wer braucht Brot?"
+   },
+   "13622026": {
+    "autor": "Biderl",
+    "en": "Do you serve any sugar-free beverages?",
+    "en_id": 5379573,
+    "id": 13622026,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Haben Sie auch Getränke ohne Zucker?"
+   },
+   "13628792": {
+    "autor": "Waldelfe",
+    "en": "Do you live near by?",
+    "en_id": 13427575,
+    "id": 13628792,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wohnst du in der Nähe?"
+   },
+   "13633818": {
+    "autor": "Babelball",
+    "en": "I love you! Goodbye.",
+    "en_id": 13624984,
+    "id": 13633818,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich liebe dich! Tschüss."
+   },
+   "13664716": {
+    "autor": "Biderl",
+    "en": "Tom should stop working.",
+    "en_id": 13664719,
+    "id": 13664716,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom sollte nicht weiter arbeiten."
+   },
+   "13672355": {
+    "autor": "frpzzd",
+    "en": "The music fades.",
+    "en_id": 13672376,
+    "id": 13672355,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Die Musik verklingt."
+   },
+   "13678478": {
+    "autor": "mhr",
+    "en": "Good morning, Tatoeba.",
+    "en_id": 9489288,
+    "id": 13678478,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen, Tatoeba!"
+   },
+   "13693541": {
+    "autor": "Waldelfe",
+    "en": "We remained very much in love.",
+    "en_id": 2953760,
+    "id": 13693541,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir waren weiter sehr verliebt ineinander."
+   },
+   "13712540": {
+    "autor": "Waldelfe",
+    "en": "Real coffee is drunk without sugar.",
+    "en_id": 12891786,
+    "id": 13712540,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Richtiger Kaffee wird ohne Zucker getrunken."
+   },
+   "13721124": {
+    "autor": "Ioan_Cristian",
+    "en": "My girlfriend wants to study physics.",
+    "en_id": 13721125,
+    "id": 13721124,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Meine Freundin will Physik studieren."
+   },
+   "13727196": {
+    "autor": "Vortarulo",
+    "en": "My name is Roy.",
+    "en_id": 13714861,
+    "id": 13727196,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich heiße Roy."
+   },
+   "13738864": {
+    "autor": "mhr",
+    "en": "Yes. Thanks.",
+    "en_id": 6586565,
+    "id": 13738864,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ja. Danke!"
+   },
+   "13745451": {
+    "autor": "Waldelfe",
+    "en": "Drink the tea.",
+    "en_id": 11540714,
+    "id": 13745451,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trink den Tee!"
+   },
+   "13745452": {
+    "autor": "Waldelfe",
+    "en": "Drink the tea.",
+    "en_id": 11540714,
+    "id": 13745452,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinkt den Tee!"
+   },
+   "13746343": {
+    "autor": "Waldelfe",
+    "en": "I usually drink tea without sugar.",
+    "en_id": 12070330,
+    "id": 13746343,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich trinke Tee gewöhnlich ohne Zucker."
+   },
+   "13777906": {
+    "autor": "TanukiKun",
+    "en": "I like trains!",
+    "en_id": 13779284,
+    "id": 13777906,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag Züge!"
+   },
+   "13796284": {
+    "autor": "frpzzd",
+    "en": "Cash or card?",
+    "en_id": 13796285,
+    "id": 13796284,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Karte oder bar?"
+   },
+   "13798441": {
+    "autor": "Waldelfe",
+    "en": "They sold freshly baked buns.",
+    "en_id": 11879905,
+    "id": 13798441,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es wurden frisch gebackene Brötchen verkauft."
+   },
+   "13799848": {
+    "autor": "Rovo",
+    "en": "The salad is fresh.",
+    "en_id": 13803971,
+    "id": 13799848,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Salat ist frisch."
+   },
+   "13850686": {
+    "autor": "Vortarulo",
+    "en": "I liked Australia.",
+    "en_id": 5858162,
+    "id": 13850686,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mochte Australien."
+   },
+   "1391253": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "We are students.",
+    "en_id": 248532,
+    "id": 1391253,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir sind Schüler."
+   },
+   "13987750": {
+    "autor": "mhr",
+    "en": "My name is Jatalo.",
+    "en_id": 8266802,
+    "id": 13987750,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich heiße Jatalo."
+   },
+   "13987751": {
+    "autor": "mhr",
+    "en": "Her name is Eve.",
+    "en_id": 11791579,
+    "id": 13987751,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie heißt Eva."
+   },
+   "13987761": {
+    "autor": "mhr",
+    "en": "Tom is interested in mathematics.",
+    "en_id": 37083,
+    "id": 13987761,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom interessiert Mathematik."
+   },
+   "13987762": {
+    "autor": "mhr",
+    "en": "Tom is interested in mathematics.",
+    "en_id": 37083,
+    "id": 13987762,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik interessiert Tom."
+   },
+   "13995647": {
+    "autor": "Rovo",
+    "en": "\"Welcome!\" \"Thanks.\"",
+    "en_id": 13995684,
+    "id": 13995647,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Willkommen!“ „Danke.“"
+   },
+   "14061695": {
+    "autor": "Ioan_Cristian",
+    "en": "Excuse me? I can't hear you well.",
+    "en_id": 14061696,
+    "id": 14061695,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bitte? Ich kann Sie nicht gut hören."
+   },
+   "1407040": {
+    "autor": "Zaghawa",
+    "en": "I am a student, but he isn't.",
+    "en_id": 256687,
+    "id": 1407040,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin Schüler, aber er nicht."
+   },
+   "14099067": {
+    "autor": "Lily_at_School",
+    "en": "Mathematics is difficult.",
+    "en_id": 11559480,
+    "id": 14099067,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik ist schwierig."
+   },
+   "14109564": {
+    "autor": "mhr",
+    "en": "My name is Lily.",
+    "en_id": 12251427,
+    "id": 14109564,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich heiße Lily."
+   },
+   "14111138": {
+    "autor": "Ioan_Cristian",
+    "en": "Is physics the most beautiful science?",
+    "en_id": 14111140,
+    "id": 14111138,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ist Physik die schönste Wissenschaft?"
+   },
+   "14135790": {
+    "autor": "Naina",
+    "en": "Our vegetables are fresh.",
+    "en_id": 12317723,
+    "id": 14135790,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Unser Gemüse ist frisch."
+   },
+   "1511274": {
+    "autor": "Esperantostern",
+    "en": "I'm a high school student.",
+    "en_id": 257432,
+    "id": 1511274,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin Schüler an einer Highschool."
+   },
+   "1515147": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Eh? Hundreds of thousands of Yen plus betrothal gifts?",
+    "en_id": 328833,
+    "id": 1515147,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bitte? Hunderttausende Yen plus Verlobungsgeschenke?"
+   },
+   "1521356": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "We're not getting anywhere.",
+    "en_id": 31136,
+    "id": 1521356,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir kommen nicht weiter."
+   },
+   "1524516": {
+    "autor": "al_ex_an_der",
+    "en": "Mary is a liberal.",
+    "en_id": 1397695,
+    "id": 1524516,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mary ist links."
+   },
+   "1538196": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I'm a high school student.",
+    "en_id": 257432,
+    "id": 1538196,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin Schüler."
+   },
+   "1558638": {
+    "autor": "waeltken",
+    "en": "How many people?",
+    "en_id": 24515,
+    "id": 1558638,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie viele Leute?"
+   },
+   "1559897": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Thanks all the same.",
+    "en_id": 1559896,
+    "id": 1559897,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trotzdem vielen Dank."
+   },
+   "1588568": {
+    "autor": "jackhayes",
+    "en": "Okay. Sorry.",
+    "en_id": 28610,
+    "id": 1588568,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Okay. Entschuldigung."
+   },
+   "1607651": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"You're very welcome,\" replied the steward.",
+    "en_id": 2852114,
+    "id": 1607651,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Bitte schön“, sagt der Flugbegleiter."
+   },
+   "1607652": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"You're very welcome,\" replied the steward.",
+    "en_id": 2852114,
+    "id": 1607652,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Bitte schön“, sagt der Zugbegleiter."
+   },
+   "1607653": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"You're very welcome,\" replied the steward.",
+    "en_id": 2852114,
+    "id": 1607653,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Bitte schön“, sagt der Schiffskellner."
+   },
+   "1607654": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"You're very welcome,\" replied the steward.",
+    "en_id": 2852114,
+    "id": 1607654,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Bitte schön“, sagt die Bordbedienung."
+   },
+   "1662947": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom is mixing flour with sugar.",
+    "en_id": 1662697,
+    "id": 1662947,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom vermischt Mehl mit Zucker."
+   },
+   "1685144": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Have a nice summer vacation!",
+    "en_id": 12233477,
+    "id": 1685144,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Angenehme Sommerferien!"
+   },
+   "1688064": {
+    "autor": "Esperantostern",
+    "en": "Sick as he was, he went to school.",
+    "en_id": 318390,
+    "id": 1688064,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Obwohl krank, ging er zur Schule."
+   },
+   "1712513": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Go straight, then turn right.",
+    "en_id": 1635237,
+    "id": 1712513,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gehe geradeaus und dann nach rechts."
+   },
+   "1725817": {
+    "autor": "Espi",
+    "en": "Good morning, doctor!",
+    "en_id": 1388921,
+    "id": 1725817,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Tag, Doktor!"
+   },
+   "1771178": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "What time do you leave for school?",
+    "en_id": 69576,
+    "id": 1771178,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wann gehst du zur Schule?"
+   },
+   "1789498": {
+    "autor": "Esperantostern",
+    "en": "Hello, ma'am.",
+    "en_id": 873787,
+    "id": 1789498,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Tag, gnädige Frau!"
+   },
+   "1836257": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "She has come a long way.",
+    "en_id": 1832190,
+    "id": 1836257,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie ist weit gekommen."
+   },
+   "1836265": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "He has come a long way.",
+    "en_id": 1832191,
+    "id": 1836265,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er ist weit gekommen."
+   },
+   "1847971": {
+    "autor": "jpchiron",
+    "en": "What do you like to do?",
+    "en_id": 464544,
+    "id": 1847971,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was machst du gern?"
+   },
+   "1862681": {
+    "autor": "Esperantostern",
+    "en": "Keep to the left.",
+    "en_id": 243568,
+    "id": 1862681,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Halte dich links."
+   },
+   "1876052": {
+    "autor": "Asma",
+    "en": "Thank you!",
+    "en_id": 374827,
+    "id": 1876052,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Danke."
+   },
+   "1931126": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom's company imports coffee from Brazil.",
+    "en_id": 1023861,
+    "id": 1931126,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Toms Firma importiert Kaffee aus Brasilien."
+   },
+   "2032244": {
+    "autor": "Espi",
+    "en": "I'm a college student.",
+    "en_id": 568944,
+    "id": 2032244,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin Schüler an einem College."
+   },
+   "2161786": {
+    "autor": "freddy1",
+    "en": "You're welcome!",
+    "en_id": 1198819,
+    "id": 2161786,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gern geschehen!"
+   },
+   "2232522": {
+    "autor": "Vortarulo",
+    "en": "I like maths.",
+    "en_id": 258920,
+    "id": 2232522,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag Mathematik."
+   },
+   "2252353": {
+    "autor": "Vortarulo",
+    "en": "Lemon tea without sugar, please.",
+    "en_id": 1392600,
+    "id": 2252353,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Zitronentee ohne Zucker, bitte."
+   },
+   "2260910": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Don't say another word.",
+    "en_id": 2260372,
+    "id": 2260910,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sprich nicht weiter!"
+   },
+   "2262405": {
+    "autor": "Vortarulo",
+    "en": "Do you study English?",
+    "en_id": 16289,
+    "id": 2262405,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Studierst du Anglistik?"
+   },
+   "2263451": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Do you like pretzels?",
+    "en_id": 2263362,
+    "id": 2263451,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Isst du gerne Brezeln?"
+   },
+   "2287668": {
+    "autor": "Zaghawa",
+    "en": "I take my tea without sugar.",
+    "en_id": 248721,
+    "id": 2287668,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich trinke Tee ohne Zucker."
+   },
+   "2302289": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I want a coffee.",
+    "en_id": 2302296,
+    "id": 2302289,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich möchte einen Kaffee."
+   },
+   "2391489": {
+    "autor": "al_ex_an_der",
+    "en": "It's become warmer today.",
+    "en_id": 6205948,
+    "id": 2391489,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute ist es wärmer geworden."
+   },
+   "2423580": {
+    "autor": "xtofu80",
+    "en": "He moved the desk to the right.",
+    "en_id": 295072,
+    "id": 2423580,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er bewegte den Tisch nach rechts."
+   },
+   "2441598": {
+    "autor": "karstenenh",
+    "en": "You didn't get very far.",
+    "en_id": 2283619,
+    "id": 2441598,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du bist nicht weit gekommen."
+   },
+   "2600876": {
+    "autor": "raggione",
+    "en": "Caution! Wet Paint",
+    "en_id": 1888937,
+    "id": 2600876,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Vorsicht! Frisch gestrichen!"
+   },
+   "2657200": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "You're welcome!",
+    "en_id": 1198819,
+    "id": 2657200,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bitte schön!"
+   },
+   "2712073": {
+    "autor": "Tamy",
+    "en": "This road curves gently to the right.",
+    "en_id": 57626,
+    "id": 2712073,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese Straße verläuft leicht nach rechts."
+   },
+   "2738775": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Oh, what? You don't know?",
+    "en_id": 2738240,
+    "id": 2738775,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bitte? Du weißt es nicht?"
+   },
+   "2796601": {
+    "autor": "Deerhound",
+    "en": "Where am I from?",
+    "en_id": 1003817,
+    "id": 2796601,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher komme ich?"
+   },
+   "2798320": {
+    "autor": "al_ex_an_der",
+    "en": "Ah! How nice!",
+    "en_id": 11279758,
+    "id": 2798320,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ah! Wie angenehm!"
+   },
+   "2830121": {
+    "autor": "raggione",
+    "en": "Thanks again.",
+    "en_id": 2649233,
+    "id": 2830121,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nochmals vielen Dank!"
+   },
+   "2871586": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"I don't like repeating myself.\" \"What?\"",
+    "en_id": 2871529,
+    "id": 2871586,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Ich wiederhole mich nicht gern.“ – „Wie bitte?“"
+   },
+   "2888408": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Mathematics is more difficult than physics.",
+    "en_id": 1499870,
+    "id": 2888408,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mathematik ist schwerer als Physik."
+   },
+   "3012911": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "What would you like?",
+    "en_id": 1839617,
+    "id": 3012911,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was möchtet ihr?"
+   },
+   "3102929": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Say goodbye.",
+    "en_id": 2111564,
+    "id": 3102929,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sag „Auf Wiedersehen!“!"
+   },
+   "3102932": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Say goodbye.",
+    "en_id": 2111564,
+    "id": 3102932,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sagt „Auf Wiedersehen!“!"
+   },
+   "3104410": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I like music, particularly classical music.",
+    "en_id": 256320,
+    "id": 3104410,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich höre gern Musik, besonders klassische."
+   },
+   "3174526": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom needs some cash.",
+    "en_id": 2548090,
+    "id": 3174526,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom braucht Bares."
+   },
+   "3243292": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I thought you loved reading.",
+    "en_id": 2543820,
+    "id": 3243292,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich dachte, du lesest gern."
+   },
+   "3258213": {
+    "autor": "Esperantostern",
+    "en": "I want coffee with milk.",
+    "en_id": 2744054,
+    "id": 3258213,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich möchte einen Kaffee mit Milch."
+   },
+   "3281000": {
+    "autor": "al_ex_an_der",
+    "en": "What do you like to do in your spare time?",
+    "en_id": 7033221,
+    "id": 3281000,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was machst du gern in deiner Freizeit?"
+   },
+   "3301182": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Can I pay by card?",
+    "en_id": 8758473,
+    "id": 3301182,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kann ich mit Karte bezahlen?"
+   },
+   "3320005": {
+    "autor": "ThouYS",
+    "en": "You're going to school.",
+    "en_id": 3315775,
+    "id": 3320005,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du gehst zur Schule."
+   },
+   "3383785": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Where do you come from?",
+    "en_id": 17150,
+    "id": 3383785,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommt ihr?"
+   },
+   "3386018": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom likes to drink coffee with sugar.",
+    "en_id": 12834796,
+    "id": 3386018,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom trinkt gerne Kaffee mit Zucker."
+   },
+   "3420886": {
+    "autor": "pne",
+    "en": "The train arrives at platform number 5.",
+    "en_id": 1642547,
+    "id": 3420886,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug kommt an Gleis 5 an."
+   },
+   "348865": {
+    "autor": "MUIRIEL",
+    "en": "Make coffee.",
+    "en_id": 62185,
+    "id": 348865,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mach Kaffee."
+   },
+   "3490014": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I want cash.",
+    "en_id": 2247441,
+    "id": 3490014,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich will Bares."
+   },
+   "350185": {
+    "autor": "human600",
+    "en": "Sorry...",
+    "en_id": 39996,
+    "id": 350185,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung..."
+   },
+   "352559": {
+    "autor": "MUIRIEL",
+    "en": "What is his name?",
+    "en_id": 287637,
+    "id": 352559,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heißt er?"
+   },
+   "352998": {
+    "autor": "MUIRIEL",
+    "en": "It's hot today.",
+    "en_id": 242881,
+    "id": 352998,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute ist es heiß."
+   },
+   "352999": {
+    "autor": "MUIRIEL",
+    "en": "It's cold today.",
+    "en_id": 242809,
+    "id": 352999,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute ist es kalt."
+   },
+   "353729": {
+    "autor": "MUIRIEL",
+    "en": "Physics is my favorite subject.",
+    "en_id": 319980,
+    "id": 353729,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Physik ist mein Lieblingsfach."
+   },
+   "354816": {
+    "autor": "MUIRIEL",
+    "en": "She goes to school.",
+    "en_id": 313002,
+    "id": 354816,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie geht zur Schule."
+   },
+   "3550269": {
+    "autor": "Esperantostern",
+    "en": "The coffee is hot.",
+    "en_id": 2977228,
+    "id": 3550269,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Kaffee ist heiß."
+   },
+   "361117": {
+    "autor": "Kerstin",
+    "en": "I like physics, and I like mathematics even more.",
+    "en_id": 261612,
+    "id": 361117,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag Physik und Mathematik mag ich noch mehr."
+   },
+   "362095": {
+    "autor": "Wolf",
+    "en": "He likes mathematics, but I don't.",
+    "en_id": 300227,
+    "id": 362095,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er mag Mathematik, aber ich nicht."
+   },
+   "3623146": {
+    "autor": "max2525",
+    "en": "Hello?",
+    "en_id": 3613319,
+    "id": 3623146,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo?"
+   },
+   "3631301": {
+    "autor": "JWeighardt",
+    "en": "Good day!",
+    "en_id": 855284,
+    "id": 3631301,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Tag."
+   },
+   "3662779": {
+    "autor": "Zaghawa",
+    "en": "I don't see why.",
+    "en_id": 2271916,
+    "id": 3662779,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich verstehe nicht, warum."
+   },
+   "366767": {
+    "autor": "cburgmer",
+    "en": "Nice to see you.",
+    "en_id": 32688,
+    "id": 366767,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sehr erfreut, Sie zu sehen!"
+   },
+   "368": {
+    "autor": "cburgmer",
+    "en": "Thank you very much!",
+    "en_id": 1564,
+    "id": 368,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Vielen Dank!"
+   },
+   "370421": {
+    "autor": "Wolf",
+    "en": "Goodbye, Sayoko.",
+    "en_id": 54013,
+    "id": 370421,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Auf Wiedersehen, Sayoko."
+   },
+   "3709167": {
+    "autor": "Esperantostern",
+    "en": "What's her name?",
+    "en_id": 773175,
+    "id": 3709167,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heißt sie?"
+   },
+   "378034": {
+    "autor": "MUIRIEL",
+    "en": "Where do you come from?",
+    "en_id": 17150,
+    "id": 378034,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommst du?"
+   },
+   "380701": {
+    "autor": "cburgmer",
+    "en": "Hello!",
+    "en_id": 373330,
+    "id": 380701,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hallo!"
+   },
+   "382123": {
+    "autor": "Dorenda",
+    "en": "Good morning!",
+    "en_id": 329713,
+    "id": 382123,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen!"
+   },
+   "383085": {
+    "autor": "MUIRIEL",
+    "en": "Your house isn't far from here.",
+    "en_id": 10641704,
+    "id": 383085,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ihr Haus ist nicht weit von hier."
+   },
+   "383086": {
+    "autor": "MUIRIEL",
+    "en": "His house is not far from here.",
+    "en_id": 285671,
+    "id": 383086,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sein Haus ist nicht weit von hier."
+   },
+   "383255": {
+    "autor": "Ole",
+    "en": "The baker has excellent rolls.",
+    "en_id": 11155395,
+    "id": 383255,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Bäcker hat hervorragende Brötchen."
+   },
+   "3865615": {
+    "autor": "Zaghawa",
+    "en": "Your train leaves from Platform 10.",
+    "en_id": 70550,
+    "id": 3865615,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Dein Zug fährt von Gleis zehn."
+   },
+   "388530": {
+    "autor": "MUIRIEL",
+    "en": "It is not far away from the hotel.",
+    "en_id": 42650,
+    "id": 388530,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit vom Hotel."
+   },
+   "392863": {
+    "autor": "xtofu80",
+    "en": "What do you like?",
+    "en_id": 16274,
+    "id": 392863,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was magst du?"
+   },
+   "397489": {
+    "autor": "MUIRIEL",
+    "en": "Thank you!",
+    "en_id": 374827,
+    "id": 397489,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Danke!"
+   },
+   "397872": {
+    "autor": "MikeMolto",
+    "en": "I'm sorry.",
+    "en_id": 38387,
+    "id": 397872,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung!"
+   },
+   "3987465": {
+    "autor": "nimfeo",
+    "en": "He goes to school.",
+    "en_id": 2611685,
+    "id": 3987465,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er geht zur Schule."
+   },
+   "4010020": {
+    "autor": "pullnosemans",
+    "en": "Tom is majoring in physics.",
+    "en_id": 3921535,
+    "id": 4010020,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom studiert Physik im Hauptfach."
+   },
+   "403056": {
+    "autor": "Ramses",
+    "en": "I beg your pardon?",
+    "en_id": 24940,
+    "id": 403056,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bitte?"
+   },
+   "403067": {
+    "autor": "Ramses",
+    "en": "You're welcome.",
+    "en_id": 403068,
+    "id": 403067,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bitte schön."
+   },
+   "403094": {
+    "autor": "Ramses",
+    "en": "There, straight ahead.",
+    "en_id": 403095,
+    "id": 403094,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Dort, geradeaus."
+   },
+   "403104": {
+    "autor": "Ramses",
+    "en": "All right. How many?",
+    "en_id": 403106,
+    "id": 403104,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gern. Wie viele?"
+   },
+   "406342": {
+    "autor": "xtofu80",
+    "en": "Charge it, please.",
+    "en_id": 63819,
+    "id": 406342,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mit Karte, bitte."
+   },
+   "409153": {
+    "autor": "MUIRIEL",
+    "en": "See you again.",
+    "en_id": 32635,
+    "id": 409153,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Auf Wiedersehen!"
+   },
+   "410211": {
+    "autor": "MUIRIEL",
+    "en": "I'm sorry.",
+    "en_id": 38387,
+    "id": 410211,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung."
+   },
+   "4128202": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "You're way ahead of us.",
+    "en_id": 3727655,
+    "id": 4128202,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du bist uns weit voraus."
+   },
+   "414182": {
+    "autor": "xtofu80",
+    "en": "Where do you come from?",
+    "en_id": 17150,
+    "id": 414182,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommen Sie?"
+   },
+   "414575": {
+    "autor": "xtofu80",
+    "en": "What are they after?",
+    "en_id": 306228,
+    "id": 414575,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was möchten sie?"
+   },
+   "414674": {
+    "autor": "Dorenda",
+    "en": "Don't mention it.",
+    "en_id": 63874,
+    "id": 414674,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gern geschehen."
+   },
+   "4238069": {
+    "autor": "JWeighardt",
+    "en": "Goodbye.",
+    "en_id": 2591566,
+    "id": 4238069,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Auf Wiedersehen."
+   },
+   "4296490": {
+    "autor": "quernd",
+    "en": "The bread is fresh.",
+    "en_id": 2412748,
+    "id": 4296490,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das Brot ist frisch."
+   },
+   "4325231": {
+    "autor": "abcd",
+    "en": "Good morning.",
+    "en_id": 2258234,
+    "id": 4325231,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Morgen."
+   },
+   "438340": {
+    "autor": "xtofu80",
+    "en": "The train was derailed.",
+    "en_id": 20268,
+    "id": 438340,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug entgleiste."
+   },
+   "439763": {
+    "autor": "xtofu80",
+    "en": "What is your name?",
+    "en_id": 70623,
+    "id": 439763,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heißen Sie?"
+   },
+   "4418087": {
+    "autor": "raggione",
+    "en": "In studying geography, you must make constant use of maps.",
+    "en_id": 277271,
+    "id": 4418087,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Beim Geografiestudium muss man sich ständig mit Karten befassen."
+   },
+   "444782": {
+    "autor": "al_ex_an_der",
+    "en": "Are you studying?",
+    "en_id": 68954,
+    "id": 444782,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Studierst du?"
+   },
+   "445062": {
+    "autor": "landano",
+    "en": "Where do you go to school?",
+    "en_id": 21538,
+    "id": 445062,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wo gehst du zur Schule?"
+   },
+   "451378": {
+    "autor": "MUIRIEL",
+    "en": "What is your name?",
+    "en_id": 70623,
+    "id": 451378,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heißt du?"
+   },
+   "4532498": {
+    "autor": "brauchinet",
+    "en": "I like to read with background music.",
+    "en_id": 5993906,
+    "id": 4532498,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich lese gern bei Hintergrundmusik."
+   },
+   "455404": {
+    "autor": "MUIRIEL",
+    "en": "I do not understand.",
+    "en_id": 376610,
+    "id": 455404,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich verstehe nicht."
+   },
+   "456": {
+    "autor": "MUIRIEL",
+    "en": "Is it far from here?",
+    "en_id": 1651,
+    "id": 456,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ist es weit von hier?"
+   },
+   "4585610": {
+    "autor": "Tamy",
+    "en": "Excuse me, where is the metro?",
+    "en_id": 4577199,
+    "id": 4585610,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung, wo ist die U-Bahn?"
+   },
+   "459086": {
+    "autor": "Espi",
+    "en": "We like playing soccer.",
+    "en_id": 459083,
+    "id": 459086,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir spielen gern Fußball."
+   },
+   "465298": {
+    "autor": "mamat",
+    "en": "The coffee is cold.",
+    "en_id": 462654,
+    "id": 465298,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Kaffee ist kalt."
+   },
+   "4659672": {
+    "autor": "AC",
+    "en": "Turn right.",
+    "en_id": 464290,
+    "id": 4659672,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Rechts abbiegen!"
+   },
+   "4699836": {
+    "autor": "tarsier",
+    "en": "I don't understand Tagalog.",
+    "en_id": 12899238,
+    "id": 4699836,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich versteh nicht Tagalog."
+   },
+   "4730647": {
+    "autor": "BeataB",
+    "en": "Excuse me. Where's the subway?",
+    "en_id": 4728332,
+    "id": 4730647,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung. Wo ist die U-Bahn?"
+   },
+   "4730648": {
+    "autor": "BeataB",
+    "en": "Excuse me. Where's the subway?",
+    "en_id": 4728332,
+    "id": 4730648,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigen Sie bitte! Wo ist die U-Bahn?"
+   },
+   "4730650": {
+    "autor": "BeataB",
+    "en": "Excuse me. Where's the subway?",
+    "en_id": 4728332,
+    "id": 4730650,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Verzeihung! Wo ist die U-Bahn?"
+   },
+   "478074": {
+    "autor": "Espi",
+    "en": "You don't understand.",
+    "en_id": 18073,
+    "id": 478074,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie verstehen nicht."
+   },
+   "478075": {
+    "autor": "Espi",
+    "en": "You don't understand.",
+    "en_id": 18073,
+    "id": 478075,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du verstehst nicht."
+   },
+   "4806510": {
+    "autor": "Raringo",
+    "en": "Would you like coffee or tea?",
+    "en_id": 62273,
+    "id": 4806510,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Möchtet ihr Kaffee oder Tee?"
+   },
+   "4819473": {
+    "autor": "Esperantostern",
+    "en": "What are their names?",
+    "en_id": 2646765,
+    "id": 4819473,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie heißen sie?"
+   },
+   "4822189": {
+    "autor": "ruth_tatoeba",
+    "en": "Goodbye, then.",
+    "en_id": 6178880,
+    "id": 4822189,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Dann auf Wiedersehen."
+   },
+   "483264": {
+    "autor": "Espi",
+    "en": "Ow, the coffee is very hot!",
+    "en_id": 456585,
+    "id": 483264,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Au, der Kaffee ist heiß!"
+   },
+   "4843961": {
+    "autor": "raggione",
+    "en": "Did you bring rolls?",
+    "en_id": 3821110,
+    "id": 4843961,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Hast du Brötchen mitgebracht?"
+   },
+   "4843963": {
+    "autor": "raggione",
+    "en": "Did you bring rolls?",
+    "en_id": 3821110,
+    "id": 4843963,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Haben Sie Brötchen mitgebracht?"
+   },
+   "4843965": {
+    "autor": "raggione",
+    "en": "Did you bring rolls?",
+    "en_id": 3821110,
+    "id": 4843965,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Habt ihr Brötchen mitgebracht?"
+   },
+   "485464": {
+    "autor": "Espi",
+    "en": "Goodbye till tomorrow.",
+    "en_id": 54011,
+    "id": 485464,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss, bis morgen."
+   },
+   "4857186": {
+    "autor": "elifcakir",
+    "en": "How may I help you?",
+    "en_id": 1839472,
+    "id": 4857186,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was darf es sein bitte?"
+   },
+   "494298": {
+    "autor": "MUIRIEL",
+    "en": "I like trains.",
+    "en_id": 1012609,
+    "id": 494298,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag Züge."
+   },
+   "4943003": {
+    "autor": "Hans_Adler",
+    "en": "Nice seeing you!",
+    "en_id": 22586,
+    "id": 4943003,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Angenehm."
+   },
+   "4970474": {
+    "autor": "raggione",
+    "en": "Is it far away?",
+    "en_id": 3826430,
+    "id": 4970474,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ist es weit weg?"
+   },
+   "4976610": {
+    "autor": "al_ex_an_der",
+    "en": "Have a pleasant weekend!",
+    "en_id": 4977079,
+    "id": 4976610,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ein angenehmes Wochenende!"
+   },
+   "499006": {
+    "autor": "MUIRIEL",
+    "en": "It is warmer today than yesterday.",
+    "en_id": 242854,
+    "id": 499006,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heute ist es wärmer als gestern."
+   },
+   "504367": {
+    "autor": "MUIRIEL",
+    "en": "We drink our tea with sugar.",
+    "en_id": 490841,
+    "id": 504367,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir trinken unseren Tee mit Zucker."
+   },
+   "511873": {
+    "autor": "MUIRIEL",
+    "en": "I come from Brazil.",
+    "en_id": 255520,
+    "id": 511873,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich komme aus Brasilien."
+   },
+   "514702": {
+    "autor": "xtofu80",
+    "en": "The train gathered speed.",
+    "en_id": 326217,
+    "id": 514702,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug beschleunigte."
+   },
+   "5171980": {
+    "autor": "bonny37",
+    "en": "She loves trains.",
+    "en_id": 5170166,
+    "id": 5171980,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie liebt Züge."
+   },
+   "5229416": {
+    "autor": "faehrmann",
+    "en": "Fresh paint.",
+    "en_id": 5228986,
+    "id": 5229416,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Frisch gestrichen!"
+   },
+   "523468": {
+    "autor": "MUIRIEL",
+    "en": "We import coffee from Brazil.",
+    "en_id": 23557,
+    "id": 523468,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir importieren Kaffee aus Brasilien."
+   },
+   "5235014": {
+    "autor": "Kriszti",
+    "en": "Do you come from Berlin?",
+    "en_id": 5234339,
+    "id": 5235014,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kommst du aus Berlin?"
+   },
+   "5294922": {
+    "autor": "Sudajaengi",
+    "en": "Take any train from platform 5.",
+    "en_id": 10728092,
+    "id": 5294922,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nimm irgendeinen Zug an Gleis 5."
+   },
+   "5295709": {
+    "autor": "Sudajaengi",
+    "en": "What do you study?",
+    "en_id": 3647231,
+    "id": 5295709,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was studieren Sie?"
+   },
+   "533485": {
+    "autor": "Espi",
+    "en": "What do you want?",
+    "en_id": 1622,
+    "id": 533485,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was möchten Sie?"
+   },
+   "533486": {
+    "autor": "Espi",
+    "en": "What do you want?",
+    "en_id": 1622,
+    "id": 533486,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was möchtest du?"
+   },
+   "5338970": {
+    "autor": "Sudajaengi",
+    "en": "Satan is pleased.",
+    "en_id": 3097115,
+    "id": 5338970,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Satan freut sich."
+   },
+   "5368327": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Apology accepted.",
+    "en_id": 3087460,
+    "id": 5368327,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung angenommen."
+   },
+   "544538": {
+    "autor": "jakov",
+    "en": "Where is the railroad station?",
+    "en_id": 26041,
+    "id": 544538,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wo ist der Bahnhof?"
+   },
+   "5473950": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom loves trains.",
+    "en_id": 5473716,
+    "id": 5473950,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom liebt Züge."
+   },
+   "5523411": {
+    "autor": "Edd",
+    "en": "What would you like?",
+    "en_id": 1839617,
+    "id": 5523411,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Was darf es sein?"
+   },
+   "5551987": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Don't mention it, Tom.",
+    "en_id": 2270505,
+    "id": 5551987,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gern geschehen, Tom!"
+   },
+   "5581328": {
+    "autor": "BlundaInte",
+    "en": "It's far from here.",
+    "en_id": 5578775,
+    "id": 5581328,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist weit von hier."
+   },
+   "561069": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"Here you are,\" the steward says.",
+    "en_id": 402303,
+    "id": 561069,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Bitte schön“, sagt der Steward."
+   },
+   "5732741": {
+    "autor": "dispy",
+    "en": "His train is departing from platform 10.",
+    "en_id": 7815438,
+    "id": 5732741,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sein Zug fährt auf Gleis 10 ab."
+   },
+   "594899": {
+    "autor": "juwu",
+    "en": "I like to play soccer.",
+    "en_id": 253860,
+    "id": 594899,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich spiele gern Fußball."
+   },
+   "596596": {
+    "autor": "samueldora",
+    "en": "I like listening to music, especially jazz.",
+    "en_id": 256341,
+    "id": 596596,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich höre gern Musik, vor allem Jazz."
+   },
+   "6046600": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"We're getting married Friday.\" \"What?\"",
+    "en_id": 4660453,
+    "id": 6046600,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Wir heiraten am Freitag?“ – „Wie bitte?“"
+   },
+   "606216": {
+    "autor": "virgil",
+    "en": "Yes, two.",
+    "en_id": 35589,
+    "id": 606216,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ja, zwei."
+   },
+   "615531": {
+    "autor": "virgil",
+    "en": "Here comes the train!",
+    "en_id": 72148,
+    "id": 615531,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Zug kommt!"
+   },
+   "6216152": {
+    "autor": "Naina",
+    "en": "They paid cash.",
+    "en_id": 2859065,
+    "id": 6216152,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie zahlten bar."
+   },
+   "6216163": {
+    "autor": "Naina",
+    "en": "They paid cash.",
+    "en_id": 2859065,
+    "id": 6216163,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie bezahlten bar."
+   },
+   "641132": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "He understands physics.",
+    "en_id": 303486,
+    "id": 641132,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er versteht Physik."
+   },
+   "644391": {
+    "autor": "al_ex_an_der",
+    "en": "Take the express train from platform 9.",
+    "en_id": 72272,
+    "id": 644391,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nehmt den Expresszug von Gleis 9."
+   },
+   "644392": {
+    "autor": "Zaghawa",
+    "en": "Take the express train from platform 9.",
+    "en_id": 72272,
+    "id": 644392,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nimm den Expresszug von Gleis 9."
+   },
+   "647453": {
+    "autor": "Hans07",
+    "en": "Goodbye!",
+    "en_id": 516745,
+    "id": 647453,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss!"
+   },
+   "6611882": {
+    "autor": "raggione",
+    "en": "It's close to my house.",
+    "en_id": 3823680,
+    "id": 6611882,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit weg von meinem Haus."
+   },
+   "6615345": {
+    "autor": "Felixjp",
+    "en": "Tom is pleasant.",
+    "en_id": 2236816,
+    "id": 6615345,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom ist angenehm."
+   },
+   "6615482": {
+    "autor": "Felixjp",
+    "en": "Tom is delighted.",
+    "en_id": 2236645,
+    "id": 6615482,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom freut sich."
+   },
+   "6619416": {
+    "autor": "Felixjp",
+    "en": "Tom bought rolls.",
+    "en_id": 4910908,
+    "id": 6619416,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom hat Brötchen gekauft."
+   },
+   "6624256": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "He is returning from Berlin tomorrow.",
+    "en_id": 6622797,
+    "id": 6624256,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er kommt morgen aus Berlin zurück."
+   },
+   "6624936": {
+    "autor": "Felixjp",
+    "en": "How does he go to school?",
+    "en_id": 291983,
+    "id": 6624936,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie geht er zur Schule?"
+   },
+   "6626057": {
+    "autor": "Felixjp",
+    "en": "Do you go to school?",
+    "en_id": 2985719,
+    "id": 6626057,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gehst du zur Schule?"
+   },
+   "6626177": {
+    "autor": "Felixjp",
+    "en": "You go to school, don't you?",
+    "en_id": 69527,
+    "id": 6626177,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du gehst zur Schule, oder?"
+   },
+   "6643900": {
+    "autor": "Felixjp",
+    "en": "I don't see how.",
+    "en_id": 2283764,
+    "id": 6643900,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich verstehe nicht wie."
+   },
+   "6643978": {
+    "autor": "Felixjp",
+    "en": "I ran to school.",
+    "en_id": 5850216,
+    "id": 6643978,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich rannte zur Schule."
+   },
+   "6644214": {
+    "autor": "Felixjp",
+    "en": "I love to read books.",
+    "en_id": 2650888,
+    "id": 6644214,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich lese gern Bücher."
+   },
+   "6644873": {
+    "autor": "Felixjp",
+    "en": "Have a good day.",
+    "en_id": 3326719,
+    "id": 6644873,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Einen guten Tag noch!"
+   },
+   "676082": {
+    "autor": "Manfredo",
+    "en": "Good afternoon.",
+    "en_id": 499689,
+    "id": 676082,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Guten Tag!"
+   },
+   "6848461": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I don't like coffee with sugar.",
+    "en_id": 6664501,
+    "id": 6848461,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich mag keinen Kaffee mit Zucker."
+   },
+   "697812": {
+    "autor": "Manfredo",
+    "en": "He likes to read newspapers.",
+    "en_id": 299946,
+    "id": 697812,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er liest gern Zeitungen."
+   },
+   "7024190": {
+    "autor": "benbika",
+    "en": "Tom is going to really be pleased.",
+    "en_id": 6437017,
+    "id": 7024190,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom wird sehr erfreut sein."
+   },
+   "7060133": {
+    "autor": "quicksanddiver",
+    "en": "Stay close.",
+    "en_id": 2111515,
+    "id": 7060133,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bleib in der Nähe."
+   },
+   "708626": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I am going to school.",
+    "en_id": 396887,
+    "id": 708626,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich gehe zur Schule."
+   },
+   "726008": {
+    "autor": "Dejo",
+    "en": "It's not far from here to there.",
+    "en_id": 398384,
+    "id": 726008,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit von hier."
+   },
+   "7277197": {
+    "autor": "Yorwba",
+    "en": "Keep running.",
+    "en_id": 2111640,
+    "id": 7277197,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Renn weiter."
+   },
+   "731273": {
+    "autor": "Manfredo",
+    "en": "She likes to read books.",
+    "en_id": 317038,
+    "id": 731273,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie liest gern Bücher."
+   },
+   "7364565": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Where does he come from?",
+    "en_id": 292027,
+    "id": 7364565,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommt er?"
+   },
+   "7369964": {
+    "autor": "Yorwba",
+    "en": "Keep climbing.",
+    "en_id": 2111653,
+    "id": 7369964,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Klettere weiter!"
+   },
+   "7369967": {
+    "autor": "Yorwba",
+    "en": "Keep climbing.",
+    "en_id": 2111653,
+    "id": 7369967,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Klettert weiter!"
+   },
+   "744009": {
+    "autor": "samueldora",
+    "en": "Great! The coffee is hot.",
+    "en_id": 742801,
+    "id": 744009,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gut! Der Kaffee ist heiß."
+   },
+   "7451858": {
+    "autor": "brauchinet",
+    "en": "There were well over a hundred.",
+    "en_id": 12177434,
+    "id": 7451858,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es waren weit über hundert."
+   },
+   "7456548": {
+    "autor": "Yorwba",
+    "en": "These are fresh.",
+    "en_id": 2252699,
+    "id": 7456548,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese sind frisch."
+   },
+   "7456832": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "These pretzels are stale.",
+    "en_id": 7422203,
+    "id": 7456832,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese Brezeln sind alt."
+   },
+   "7480309": {
+    "autor": "kutschektar",
+    "en": "Cash or credit card?",
+    "en_id": 1543463,
+    "id": 7480309,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Bar oder mit Karte?"
+   },
+   "7552614": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Tom rides a horse to school.",
+    "en_id": 7544315,
+    "id": 7552614,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom reitet zur Schule."
+   },
+   "7592621": {
+    "autor": "wolfgangth",
+    "en": "Tom was very pleased.",
+    "en_id": 2821636,
+    "id": 7592621,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom war sehr erfreut."
+   },
+   "7635795": {
+    "autor": "wolfgangth",
+    "en": "Tom understands physics.",
+    "en_id": 5747453,
+    "id": 7635795,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom versteht Physik."
+   },
+   "7664590": {
+    "autor": "list",
+    "en": "It's wide and broad.",
+    "en_id": 8557703,
+    "id": 7664590,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist weit und breit."
+   },
+   "7697401": {
+    "autor": "wolfgangth",
+    "en": "Tom is a liberal.",
+    "en_id": 2272823,
+    "id": 7697401,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom ist links."
+   },
+   "7707949": {
+    "autor": "felix63",
+    "en": "Do you drink coffee or tea?",
+    "en_id": 9548526,
+    "id": 7707949,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinkt sie Kaffee oder Tee?"
+   },
+   "7712428": {
+    "autor": "wolfgangth",
+    "en": "He studies mathematics.",
+    "en_id": 7493432,
+    "id": 7712428,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er studiert Mathematik."
+   },
+   "772469": {
+    "autor": "Esperantostern",
+    "en": "It is not far to Paris.",
+    "en_id": 35017,
+    "id": 772469,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Es ist nicht weit nach Paris."
+   },
+   "7726737": {
+    "autor": "brauchinet",
+    "en": "Keep reading.",
+    "en_id": 1815066,
+    "id": 7726737,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Lest weiter."
+   },
+   "776244": {
+    "autor": "Manfredo",
+    "en": "Turn the key to the right.",
+    "en_id": 239404,
+    "id": 776244,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Dreh den Schlüssel nach rechts."
+   },
+   "782019": {
+    "autor": "Hans_Adler",
+    "en": "The tea is hot.",
+    "en_id": 462952,
+    "id": 782019,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Tee ist heiß."
+   },
+   "783311": {
+    "autor": "Hans_Adler",
+    "en": "He is doing physics.",
+    "en_id": 303489,
+    "id": 783311,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er macht Physik."
+   },
+   "7836413": {
+    "autor": "bonny37",
+    "en": "OK, thanks a lot.",
+    "en_id": 5758117,
+    "id": 7836413,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Okay, vielen Dank."
+   },
+   "783800": {
+    "autor": "Hans_Adler",
+    "en": "Keep going straight.",
+    "en_id": 449158,
+    "id": 783800,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geh weiter geradeaus."
+   },
+   "788516": {
+    "autor": "Hans_Adler",
+    "en": "She didn't go far.",
+    "en_id": 312720,
+    "id": 788516,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie ging nicht weit."
+   },
+   "7961671": {
+    "autor": "wolfgangth",
+    "en": "Tea, please.",
+    "en_id": 1362032,
+    "id": 7961671,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tee bitte."
+   },
+   "8060493": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Your train leaves from Platform 3.",
+    "en_id": 8058768,
+    "id": 8060493,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ihr Zug geht auf Gleis 3."
+   },
+   "8099059": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I was very happy about it.",
+    "en_id": 3736605,
+    "id": 8099059,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich war darüber sehr erfreut."
+   },
+   "8100552": {
+    "autor": "manese",
+    "en": "No, you don't understand.",
+    "en_id": 2566011,
+    "id": 8100552,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nein, du verstehst nicht."
+   },
+   "8100554": {
+    "autor": "manese",
+    "en": "No, you don't understand.",
+    "en_id": 2566011,
+    "id": 8100554,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nein, Sie verstehen nicht."
+   },
+   "8160757": {
+    "autor": "TheNightAvl",
+    "en": "What was it called?",
+    "en_id": 8160756,
+    "id": 8160757,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie hieß es?"
+   },
+   "8196273": {
+    "autor": "patrickhofmann2001",
+    "en": "So?",
+    "en_id": 1014545,
+    "id": 8196273,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Das heißt?"
+   },
+   "8237736": {
+    "autor": "MisterTrouser",
+    "en": "Everything is fresh.",
+    "en_id": 8185357,
+    "id": 8237736,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Alles ist frisch."
+   },
+   "826603": {
+    "autor": "Manfredo",
+    "en": "I want to drink a coffee.",
+    "en_id": 715646,
+    "id": 826603,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich möchte einen Kaffee trinken."
+   },
+   "8286173": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "How do you ask for water in German?",
+    "en_id": 8589879,
+    "id": 8286173,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bittet man auf Deutsch um Wasser?"
+   },
+   "8320385": {
+    "autor": "MisterTrouser",
+    "en": "We're going to school.",
+    "en_id": 13249465,
+    "id": 8320385,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wir gehen zur Schule."
+   },
+   "8320387": {
+    "autor": "MisterTrouser",
+    "en": "You go to school.",
+    "en_id": 69523,
+    "id": 8320387,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie gehen zur Schule."
+   },
+   "8320531": {
+    "autor": "MisterTrouser",
+    "en": "The tea is cold.",
+    "en_id": 10121788,
+    "id": 8320531,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Tee ist kalt."
+   },
+   "8320778": {
+    "autor": "MisterTrouser",
+    "en": "I'm eating a sandwich.",
+    "en_id": 3132252,
+    "id": 8320778,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich esse ein Brötchen."
+   },
+   "8320779": {
+    "autor": "MisterTrouser",
+    "en": "They're eating rolls.",
+    "en_id": 12978042,
+    "id": 8320779,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie essen Brötchen."
+   },
+   "8328741": {
+    "autor": "MisterTrouser",
+    "en": "Thanks a lot, Tom.",
+    "en_id": 2549023,
+    "id": 8328741,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Vielen Dank, Tom."
+   },
+   "8368143": {
+    "autor": "Yorwba",
+    "en": "He likes to read newspapers.",
+    "en_id": 299946,
+    "id": 8368143,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er liest gern Zeitung."
+   },
+   "8389369": {
+    "autor": "Luiaard",
+    "en": "I like reading magazines.",
+    "en_id": 6784040,
+    "id": 8389369,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich lese gern Zeitschriften."
+   },
+   "843676": {
+    "autor": "jakov",
+    "en": "Go straight ahead.",
+    "en_id": 269559,
+    "id": 843676,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geh geradeaus."
+   },
+   "8598389": {
+    "autor": "Roujin",
+    "en": "Turn left!",
+    "en_id": 2158930,
+    "id": 8598389,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Nach links!"
+   },
+   "8627342": {
+    "autor": "Melang",
+    "en": "More coffee?",
+    "en_id": 6614309,
+    "id": 8627342,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Mehr Kaffee?"
+   },
+   "8629793": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "More coffee?",
+    "en_id": 6614309,
+    "id": 8629793,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Noch Kaffee?"
+   },
+   "8636999": {
+    "autor": "Melang",
+    "en": "Do you prefer to drink coffee or tea?",
+    "en_id": 8935568,
+    "id": 8636999,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinkst du lieber Kaffee oder Tee?"
+   },
+   "8641031": {
+    "autor": "Melang",
+    "en": "Eyes front.",
+    "en_id": 11235221,
+    "id": 8641031,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Augen geradeaus!"
+   },
+   "8647425": {
+    "autor": "Melang",
+    "en": "Oh, sorry.",
+    "en_id": 3384687,
+    "id": 8647425,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Oh, Entschuldigung!"
+   },
+   "8647436": {
+    "autor": "Melang",
+    "en": "Goodbye, Ian.",
+    "en_id": 4844769,
+    "id": 8647436,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss, Ian."
+   },
+   "8647441": {
+    "autor": "Melang",
+    "en": "Hot outside?",
+    "en_id": 4916405,
+    "id": 8647441,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Heiß draußen?"
+   },
+   "8648383": {
+    "autor": "Melang",
+    "en": "Goodbye, Anna!",
+    "en_id": 6750933,
+    "id": 8648383,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tschüss, Anna!"
+   },
+   "868708": {
+    "autor": "Swift",
+    "en": "Where are they from?",
+    "en_id": 867095,
+    "id": 868708,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Woher kommen sie?"
+   },
+   "8737391": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Is it far to town?",
+    "en_id": 3071668,
+    "id": 8737391,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ist es weit bis zur Stadt?"
+   },
+   "8752649": {
+    "autor": "skanne",
+    "en": "Sorry?",
+    "en_id": 9020701,
+    "id": 8752649,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Entschuldigung?"
+   },
+   "8806729": {
+    "autor": "Melang",
+    "en": "You look very pleased.",
+    "en_id": 5916778,
+    "id": 8806729,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Du siehst sehr erfreut aus."
+   },
+   "8807793": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "You're welcome by the way.",
+    "en_id": 6045040,
+    "id": 8807793,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Übrigens: Gern geschehen!"
+   },
+   "8817722": {
+    "autor": "carlosalberto",
+    "en": "Don't go straight!",
+    "en_id": 8817701,
+    "id": 8817722,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Geh nicht geradeaus!"
+   },
+   "8828853": {
+    "autor": "mramosch",
+    "en": "Does Tom play football?",
+    "en_id": 8826754,
+    "id": 8828853,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Spielt Tom Fußball?"
+   },
+   "8843320": {
+    "autor": "wolfgangth",
+    "en": "Tom studies mathematics.",
+    "en_id": 5498818,
+    "id": 8843320,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Tom studiert Mathematik."
+   },
+   "8861484": {
+    "autor": "mramosch",
+    "en": "Goodbye, Tom.",
+    "en_id": 6665105,
+    "id": 8861484,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Auf Wiedersehen, Thomas."
+   },
+   "8875671": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "What? What are you talking about?",
+    "en_id": 4124468,
+    "id": 8875671,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Wie bitte? Was redest du da?"
+   },
+   "8928074": {
+    "autor": "carlosalberto",
+    "en": "Do you like math?",
+    "en_id": 8928043,
+    "id": 8928074,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Magst du Mathematik?"
+   },
+   "8989900": {
+    "autor": "felix63",
+    "en": "This pretzel is delicious.",
+    "en_id": 8990170,
+    "id": 8989900,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese Brezel ist lecker."
+   },
+   "903968": {
+    "autor": "Esperantostern",
+    "en": "She likes to read magazines.",
+    "en_id": 5478275,
+    "id": 903968,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie liest gern Illustrierte."
+   },
+   "910445": {
+    "autor": "Sudajaengi",
+    "en": "The station is not far from here.",
+    "en_id": 26049,
+    "id": 910445,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Der Bahnhof ist nicht weit von hier."
+   },
+   "9117444": {
+    "autor": "carlosalberto",
+    "en": "These pieces of jewelry come from Brazil.",
+    "en_id": 9117425,
+    "id": 9117444,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Diese Schmuckstücke kommen aus Brasilien."
+   },
+   "912341": {
+    "autor": "Sudajaengi",
+    "en": "Can I pay by card?",
+    "en_id": 8758473,
+    "id": 912341,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Kann ich mit Karte zahlen?"
+   },
+   "915996": {
+    "autor": "Fingerhut",
+    "en": "I like to read the news.",
+    "en_id": 915841,
+    "id": 915996,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich lese gern die Nachrichten."
+   },
+   "9207486": {
+    "autor": "jast",
+    "en": "Which platform is it on?",
+    "en_id": 37580,
+    "id": 9207486,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "An welchem Gleis ist das?"
+   },
+   "922011": {
+    "autor": "Sudajaengi",
+    "en": "I want to study math.",
+    "en_id": 258938,
+    "id": 922011,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich möchte Mathematik studieren."
+   },
+   "9237038": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "I'll take two hot dogs.",
+    "en_id": 8100838,
+    "id": 9237038,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Zwei Würstchen im Brötchen bitte."
+   },
+   "929644": {
+    "autor": "Sudajaengi",
+    "en": "He loves trains.",
+    "en_id": 489677,
+    "id": 929644,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er liebt Züge."
+   },
+   "9299545": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Yes, he's from Brazil.",
+    "en_id": 9241040,
+    "id": 9299545,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ja, er kommt aus Brasilien."
+   },
+   "9430619": {
+    "autor": "Yorwba",
+    "en": "I am from Brazil, and you?",
+    "en_id": 9415359,
+    "id": 9430619,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich bin aus Brasilien, und du?"
+   },
+   "9559707": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Thank you very much!",
+    "en_id": 1564,
+    "id": 9559707,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Danke schön!"
+   },
+   "9638312": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "\"Tom likes you.\" \"What?\"",
+    "en_id": 7872067,
+    "id": 9638312,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "„Der Tom mag dich leiden.“ – „Wie bitte?“"
+   },
+   "9687289": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Do you take sugar with your coffee?",
+    "en_id": 8859140,
+    "id": 9687289,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Trinken Sie Ihren Kaffee mit Zucker?"
+   },
+   "973573": {
+    "autor": "Esperantostern",
+    "en": "I always take my tea with sugar.",
+    "en_id": 2071950,
+    "id": 973573,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich trinke Tee immer mit Zucker."
+   },
+   "9809943": {
+    "autor": "bzvbzy",
+    "en": "They're playing football.",
+    "en_id": 5588698,
+    "id": 9809943,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Sie spielen Fußball."
+   },
+   "9847341": {
+    "autor": "Pfirsichbaeumchen",
+    "en": "Thanks very much, indeed.",
+    "en_id": 9845524,
+    "id": 9847341,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Recht herzlichen Dank!"
+   },
+   "9969368": {
+    "autor": "wolfgangth",
+    "en": "Fine, thanks.",
+    "en_id": 707195,
+    "id": 9969368,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Gut, danke!"
+   },
+   "9969448": {
+    "autor": "Yorwba",
+    "en": "I play football.",
+    "en_id": 2175511,
+    "id": 9969448,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich spiele Fußball."
+   },
+   "9982453": {
+    "autor": "wolfgangth",
+    "en": "He paid cash.",
+    "en_id": 2859054,
+    "id": 9982453,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Er zahlte bar."
+   },
+   "9998831": {
+    "autor": "wolfgangth",
+    "en": "I was right.",
+    "en_id": 2247509,
+    "id": 9998831,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ich hatte recht."
+   }
+  },
+  "obs": "cada item é a cópia literal da resposta (id, texto, licença, autor; primeira tradução DIRETA em inglês e o id dela); só frases com licença CC BY 2.0 FR ou CC0 1.0; a resposta não traz autor nem licença da tradução",
+  "url": "https://tatoeba.org/en/sentences/show/<id>"
+ }
+}
