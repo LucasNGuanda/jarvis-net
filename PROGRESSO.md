@@ -3,6 +3,11 @@
 
 
 
+## Modo Ultimate (22/12/2026; branch, fora do `main`, versão continua α 8.8)
+- Feito: botão só do ADM ao lado do perfil; entrada animada (~6 s, pulável); esfera holográfica interativa; núcleo que solta raios azuis e espalha os painéis das matérias; busca do Jarvis embaixo; dados reais nos cantos; sair no mesmo lugar.
+- Testes: `tultimate` 54 ok (prova: aberto a todos → 4 falhas); `thome`, `tacesso`, `tperfil`, `tperfil2`, `tanimhome`, `tsim`, `tmaterias`, `tbusca`, `ttutorialmaisa`, `ttutorialja`: sem falha.
+- Não feito: regressão completa; desempenho medido só no navegador de teste (cerca de 50 quadros por segundo); não testado em celular nem com toque.
+
 ## α 8.8 (22/12/2026): junção e publicação
 - Juntado ao `main` e publicado a pedido do autor ("Junta e publica").
 

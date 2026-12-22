@@ -1479,3 +1479,66 @@ body.pg-ferramenta .menu{display:none}body.pg-ferramenta .pagina{max-width:none}
 .abo-vis-x:hover{color:var(--bad);border-color:var(--line)}
 .abo-vis-vazio{font-size:13px;color:var(--ink3)}
 .abo-vis .nota-fonte{margin:8px 0 0}
+
+/* ---------- Modo Ultimate (22/12/2026, só do ADM; assets/ultimate.js) ---------- */
+.jv-perfil{display:flex;align-items:center;gap:10px}
+.jv-ult-bt{display:flex;align-items:center;gap:8px;padding:7px 15px 7px 10px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;color:#ffd27a;background:linear-gradient(135deg,rgba(255,190,80,.14),rgba(90,190,255,.08));border:1px solid rgba(255,196,92,.55);box-shadow:0 0 0 0 rgba(255,196,92,.4),inset 0 0 12px rgba(255,196,92,.12);transition:box-shadow .25s,transform .2s,border-color .2s}
+.jv-ult-bt svg{width:20px;height:20px}
+.jv-ult-bt:hover,.jv-ult-bt:focus-visible{transform:translateY(-1px);border-color:#ffd27a;box-shadow:0 0 22px rgba(255,196,92,.45),inset 0 0 14px rgba(255,196,92,.2)}
+.jv-ult-bt:hover svg{animation:ultGira 2.4s linear infinite}
+@keyframes ultGira{to{transform:rotate(360deg)}}
+body.ult-on{overflow:hidden}
+.ult{position:fixed;inset:0;z-index:80;color:#ffe3a6;font-family:Inter,system-ui,sans-serif;overflow:hidden;user-select:none;cursor:crosshair}
+.ult-cv{position:absolute;inset:0;display:block}
+.ult button,.ult a,.ult input{cursor:pointer}
+.ult-sair{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 15px 7px 10px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.04em;color:#bfe6ff;background:rgba(10,24,40,.72);border:1px solid rgba(96,196,255,.6);box-shadow:0 0 18px rgba(96,196,255,.28);opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .5s,box-shadow .2s;z-index:3}
+.ult-sair svg{width:20px;height:20px}
+.ult-sair:hover,.ult-sair:focus-visible{box-shadow:0 0 26px rgba(96,196,255,.55)}
+.ult-hud-on .ult-sair{opacity:1;transform:none}
+.ult-pular{position:absolute;right:22px;bottom:20px;z-index:3;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;color:#ffe3a6;background:rgba(0,0,0,.45);border:1px solid rgba(255,196,92,.45)}
+.ult-tit{position:absolute;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s;z-index:2}
+.ult-tit-on .ult-tit{opacity:1}
+.ult-nome{font-size:30px;font-weight:800;letter-spacing:.42em;margin-right:-.42em;color:#ffd27a;text-shadow:0 0 18px rgba(255,190,80,.75),0 0 42px rgba(255,170,60,.35);font-variant-numeric:tabular-nums}
+.ult-sub{margin-top:6px;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:#9fd8ff;text-shadow:0 0 10px rgba(96,196,255,.6);min-height:16px}
+.ult-dica{position:absolute;left:0;right:0;text-align:center;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,220,150,.55);pointer-events:none;opacity:0;transition:opacity .6s}
+.ult-pronto .ult-dica{opacity:1}
+.ult-aberto .ult-dica{opacity:0}
+.ult-nucleo{position:absolute;z-index:2;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer !important}
+.ult-nucleo:focus-visible{outline:2px dashed rgba(96,196,255,.8);outline-offset:6px}
+.ult-pns{position:absolute;inset:0;pointer-events:none;z-index:2;perspective:900px}
+.ult-pn{position:absolute;width:168px;margin:-46px 0 0 -84px;padding:12px 14px 11px;border-radius:12px;text-decoration:none;color:#dff3ff;pointer-events:none;opacity:0;transform:translate(0,0) scale(.15);
+  background:linear-gradient(160deg,rgba(20,52,84,.78),rgba(6,16,30,.86));border:1px solid rgba(96,196,255,.55);box-shadow:0 0 22px rgba(96,196,255,.25),inset 0 0 18px rgba(96,196,255,.12);
+  transition:transform .75s cubic-bezier(.2,1.25,.35,1) var(--atraso),opacity .45s var(--atraso),box-shadow .2s,border-color .2s;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;overflow:hidden;--rx:0deg;--ry:0deg}
+.ult-aberto .ult-pn{opacity:1;pointer-events:auto;transform:translate(var(--x),var(--y)) scale(1) rotateX(var(--rx)) rotateY(var(--ry))}
+.ult-aberto .ult-pn:hover,.ult-aberto .ult-pn:focus-visible{border-color:#bfe6ff;box-shadow:0 0 34px rgba(96,196,255,.6),inset 0 0 22px rgba(96,196,255,.22);transition:transform .12s,opacity .45s,box-shadow .2s,border-color .2s;outline:none}
+.ult-pn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(160,220,255,.22),transparent 55%);pointer-events:none}
+.ult-pn-l{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:19px;font-weight:700;color:#ffd27a;border:1px solid rgba(255,196,92,.6);box-shadow:0 0 12px rgba(255,196,92,.35),inset 0 0 8px rgba(255,196,92,.25);text-shadow:0 0 8px rgba(255,190,80,.8)}
+.ult-pn-n{font-size:15px;font-weight:700;letter-spacing:.06em}
+.ult-pn-d{font-size:11.5px;color:#8fc9ec;letter-spacing:.04em}
+.ult-pn-scan{position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgba(150,215,255,.16),transparent);animation:ultScan 2.6s linear infinite;pointer-events:none}
+@keyframes ultScan{to{top:110%}}
+.ult-hud{position:absolute;z-index:2;min-width:190px;padding:12px 14px;border-left:2px solid rgba(255,196,92,.6);background:linear-gradient(90deg,rgba(255,190,80,.08),transparent);font-size:12px;letter-spacing:.06em;opacity:0;transition:opacity .6s .15s,transform .6s .15s;pointer-events:none}
+.ult-hud-e{left:26px;bottom:34px;transform:translateX(-20px)}
+.ult-hud-d{right:26px;top:26px;transform:translateX(20px);border-left:0;border-right:2px solid rgba(255,196,92,.6);text-align:right;background:linear-gradient(270deg,rgba(255,190,80,.08),transparent)}
+.ult-hud-on .ult-hud{opacity:1;transform:none}
+.ult-rot{font-size:10.5px;letter-spacing:.32em;color:#9fd8ff;margin-bottom:6px}
+.ult-lin{display:flex;justify-content:space-between;gap:16px;color:rgba(255,227,166,.7);line-height:1.75}
+.ult-lin b{color:#ffe3a6;font-variant-numeric:tabular-nums}
+.ult-relogio{font-size:28px;font-weight:800;letter-spacing:.08em;color:#ffd27a;text-shadow:0 0 14px rgba(255,190,80,.6);font-variant-numeric:tabular-nums}
+.ult-data{font-size:12px;color:#9fd8ff;margin-bottom:6px;text-transform:capitalize}
+.ult .ult-busca{position:absolute;left:50%;width:min(560px,80vw);transform:translate(-50%,14px);z-index:4;margin:0;opacity:0;transition:opacity .6s .25s,transform .6s .25s;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(8,20,34,.78);border:1px solid rgba(255,196,92,.55);box-shadow:0 0 26px rgba(255,190,80,.22),inset 0 0 16px rgba(255,190,80,.08)}
+.ult-hud-on .ult-busca{opacity:1;transform:translate(-50%,0)}
+.ult .ult-busca input{flex:1;background:transparent;border:0;outline:0;color:#ffe9bd;font:inherit;font-size:15px;letter-spacing:.03em;cursor:text}
+.ult .ult-busca input::placeholder{color:rgba(255,220,150,.5)}
+.ult .ult-busca:focus-within{border-color:#ffd27a;box-shadow:0 0 34px rgba(255,190,80,.4)}
+.ult .ult-busca > button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,196,92,.6);background:rgba(255,190,80,.14);color:#ffd27a;display:grid;place-items:center}
+.ult .ult-busca > button svg{width:18px;height:18px}
+.ult .jb-painel{color:var(--ink)}
+.ult-cantos i{position:absolute;width:38px;height:38px;border-color:rgba(96,196,255,.45);border-style:solid;opacity:0;transition:opacity .6s}
+.ult-hud-on .ult-cantos i{opacity:1}
+.ult-cantos i:nth-child(1){left:12px;top:12px;border-width:2px 0 0 2px}.ult-cantos i:nth-child(2){right:12px;top:12px;border-width:2px 2px 0 0}
+.ult-cantos i:nth-child(3){left:12px;bottom:12px;border-width:0 0 2px 2px}.ult-cantos i:nth-child(4){right:12px;bottom:12px;border-width:0 2px 2px 0}
+.ult-direto .ult-tit,.ult-direto .ult-hud,.ult-direto .ult-busca,.ult-direto .ult-sair{transition-delay:0s}
+.ult-saindo .ult-tit,.ult-saindo .ult-hud,.ult-saindo .ult-busca,.ult-saindo .ult-sair,.ult-saindo .ult-cantos i,.ult-saindo .ult-dica{opacity:0 !important;transition:opacity .35s}
+.ult-saindo{transition:opacity .4s .5s;opacity:0}
+@media (prefers-reduced-motion:reduce){.ult-pn,.ult-hud,.ult-busca,.ult-sair,.ult-tit{transition:none !important}.ult-pn-scan{animation:none}.jv-ult-bt:hover svg{animation:none}}

@@ -25,6 +25,7 @@
   /* β 4.3: EXCLUSIVOS DO ADM, fixos aqui no motor de propósito: nenhum nível do acesso-config.js (nem "config", nem avulso,
      nem tester) consegue liberar. Pedido do Lucas: "nem agora nem depois". */
   const SO_ADM = { figuras: ["buraconegro"] };
+  A.ultimate = () => A.adm(); /* 22/12/2026: o modo Ultimate é só do ADM, fixo aqui (nenhum código do acesso-config.js libera) */
   A.figura = (id) => (SO_ADM.figuras.includes(id) ? A.adm() : A.engrenagem("figura")); /* figura central do painel da engrenagem */
   A.tituloDourado = () => A.adm(); /* efeito dourado do título "Jarvis" */
   A.tituloEsmeralda = () => A.adm() || A.chaves().includes("tester"); /* β 4.5: cor esmeralda (título + figura), exclusiva do beta tester; o ADM também tem */
