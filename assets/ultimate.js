@@ -160,7 +160,7 @@
         <label>Música do Spotify (link de faixa, playlist, álbum, artista ou podcast) <span class="ult-c-linha"><input type="url" class="ult-c-mus" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button type="button" class="ult-c-musok">pôr</button><button type="button" class="ult-c-mustira" title="tirar a música">×</button></span></label>
         <label class="ult-ck"><input type="checkbox" class="ult-c-musauto"> a música começa sozinha quando o Jarvis abre</label>
         <button type="button" class="ult-c-ouvir">ouvir a saudação de novo</button>
-        <div class="ult-c-rot">Perguntas que eu não entendi <button type="button" class="ult-c-naolimpa">limpar</button></div><p class="ult-c-naovazio">Nenhuma ainda.</p><ul class="ult-c-nao"></ul>
+        <div class="ult-c-rot">Perguntas que eu não entendi <button type="button" class="ult-c-naocopia">copiar</button><button type="button" class="ult-c-naolimpa">limpar</button></div><p class="ult-c-naovazio">Nenhuma ainda.</p><ul class="ult-c-nao"></ul>
         <p class="ult-c-nota">Eu entendo por palavras-chave, sem IA. Para eu entender uma pergunta nova, ponha a palavra-chave no arquivo assets/ultimate-respostas.js (o começo dele explica como).</p>
         <p class="ult-c-nota">A cidade é enviada à Open-Meteo só para buscar o clima; o nome e as escolhas ficam só neste navegador. No comando de voz, o Chrome manda o áudio do que você fala para o reconhecimento de voz do Google; o site recebe só o texto. Diga "ajuda" para ver os comandos.</p>
       </div>
@@ -429,6 +429,9 @@
     q(".ult-c-musauto").addEventListener("change", (e) => poeCfg({ musicaAuto: e.target.checked }));
     q(".ult-c-mustira").addEventListener("click", () => { poeCfg({ musica: "" }); q(".ult-c-mus").value = ""; musica(); msg.textContent = "Música tirada."; });
     q(".ult-c-ouvir").addEventListener("click", () => saudacao());
+    q(".ult-c-naocopia").addEventListener("click", async () => { const t = naoLista().map((x) => x.t).join("\n"); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+      if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); }
+      msg.textContent = ok ? "Lista copiada: cole no chat para ensinar as palavras que faltam." : "Não consegui copiar; mande um print da lista."; });
     q(".ult-c-naolimpa").addEventListener("click", () => { try { localStorage.removeItem(NAO); } catch (e) {} pintaNao(); });
     q(".ult-c-vozes").addEventListener("change", (e) => poeCfg({ vozNome: e.target.value }));
     q(".ult-c-vel").addEventListener("input", (e) => { const v = +e.target.value; poeCfg({ vel: v }); q(".ult-c-veln").textContent = v.toFixed(2).replace(".", ",") + "×"; });
@@ -544,7 +547,7 @@
   const pareceP = (t, n) => /\?\s*$/.test(t) || /^(qual|quais|quanto|quantos|quantas|quando|como|onde|o que|oque|que|por que|porque|quem|vai|sera|tem|voce|me diz|me fala)( |$)/.test(n);
   function anotaNao(t) { let L = []; try { L = JSON.parse(localStorage.getItem(NAO) || "[]"); } catch (e) {} if (!Array.isArray(L)) L = []; t = String(t).trim().slice(0, 120); if (!t) return; L = L.filter((x) => x && x.t !== t); L.unshift({ t, em: Date.now() }); try { localStorage.setItem(NAO, JSON.stringify(L.slice(0, 30))); } catch (e) {} pintaNao(); }
   function naoLista() { try { const L = JSON.parse(localStorage.getItem(NAO) || "[]"); return Array.isArray(L) ? L.filter((x) => x && typeof x.t === "string") : []; } catch (e) { return []; } }
-  function pintaNao() { if (!U) return; const ul = U.ov.querySelector(".ult-c-nao"); if (!ul) return; ul.textContent = ""; const L = naoLista(); U.ov.querySelector(".ult-c-naovazio").hidden = !!L.length; U.ov.querySelector(".ult-c-naolimpa").hidden = !L.length; L.forEach((x) => { const li = document.createElement("li"); li.textContent = x.t; ul.appendChild(li); }); }
+  function pintaNao() { if (!U) return; const ul = U.ov.querySelector(".ult-c-nao"); if (!ul) return; ul.textContent = ""; const L = naoLista(); U.ov.querySelector(".ult-c-naovazio").hidden = !!L.length; U.ov.querySelector(".ult-c-naolimpa").hidden = !L.length; U.ov.querySelector(".ult-c-naocopia").hidden = !L.length; L.forEach((x) => { const li = document.createElement("li"); li.textContent = x.t; ul.appendChild(li); }); }
   /* mostra um link da resposta (abrir o tema recomendado), perto da busca */
   function linkResposta(l) { if (!U) return; const e = U.ov.querySelector(".ult-resp"); e.textContent = ""; if (!l) { e.hidden = true; return; } const a = document.createElement("a"); a.href = l.href; a.textContent = l.txt + " →"; e.appendChild(a); e.hidden = false; clearTimeout(U.tiraResp); U.tiraResp = setTimeout(() => { if (U) e.hidden = true; }, 20000); }
   const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
