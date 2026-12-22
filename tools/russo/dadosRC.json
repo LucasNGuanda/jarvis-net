@@ -10,6 +10,14 @@
     "11103321",
     "9168846"
    ],
+   "близко": [
+    "8299511",
+    "5892292",
+    "5892291",
+    "5892289",
+    "5018993",
+    "4375797"
+   ],
    "в школе": [
     "13485942",
     "12907481",
@@ -21,6 +29,28 @@
     "5689789",
     "5636992",
     "5503861"
+   ],
+   "вкусно": [
+    "6315896",
+    "5460801",
+    "2330708",
+    "13841145",
+    "11712028",
+    "10772320",
+    "10772319",
+    "8636471",
+    "8304198"
+   ],
+   "вкусный": [
+    "6315896",
+    "5460801",
+    "2330708",
+    "13841145",
+    "11712028",
+    "10772320",
+    "10772319",
+    "8636471",
+    "8304198"
    ],
    "вы любите": [
     "14118251",
@@ -36,6 +66,15 @@
    "где метро": [
     "5500865",
     "4936590"
+   ],
+   "горячий": [
+    "3249510",
+    "13285187",
+    "11852338",
+    "11835734",
+    "11142923",
+    "9095586",
+    "8193014"
    ],
    "далеко": [
     "13996931",
@@ -130,12 +169,34 @@
     "10408872",
     "6042583"
    ],
+   "кофе горячий": [
+    "5598376",
+    "3051683",
+    "12997478",
+    "4777968",
+    "4467338",
+    "4467337",
+    "7138717"
+   ],
+   "кофе очень": [
+    "3035061",
+    "12465278",
+    "6201183",
+    "5604562",
+    "3596971"
+   ],
    "кофе с сахаром": [
     "6592582",
     "4759043",
     "13925940",
     "13925932",
     "13925930"
+   ],
+   "кофе холодный": [
+    "2978907",
+    "656571",
+    "12921715",
+    "11178214"
    ],
    "куда вам": [
     "6787641",
@@ -174,6 +235,7 @@
     "10721881"
    ],
    "люблю физику": [],
+   "люблю химию": [],
    "меня зовут": [
     "14140524",
     "14140523",
@@ -184,6 +246,16 @@
     "14140499",
     "14102192",
     "13993978"
+   ],
+   "мой друг": [
+    "14112799",
+    "13495392",
+    "13166134",
+    "12258040",
+    "12103846",
+    "11933881",
+    "11267374",
+    "10716628"
    ],
    "налево": [
     "9038349",
@@ -218,6 +290,16 @@
     "8590600",
     "7717034"
    ],
+   "недалеко": [
+    "11938941",
+    "11883135",
+    "11546762",
+    "9061634",
+    "8117682",
+    "7119606",
+    "4894231",
+    "2934327"
+   ],
    "откуда вы": [
     "1407168",
     "418199",
@@ -236,6 +318,28 @@
     "3669901",
     "2874307",
     "2851978"
+   ],
+   "очень вкусно": [
+    "4961717",
+    "2241209",
+    "11714222",
+    "11194158",
+    "11156524",
+    "10779478",
+    "10708261",
+    "8616000"
+   ],
+   "очень горячий": [
+    "13566638",
+    "13566636",
+    "11259990",
+    "8342503",
+    "6627600",
+    "5865054",
+    "5865053",
+    "5865052",
+    "3035061",
+    "2278685"
    ],
    "очень приятно": [
     "426019",
@@ -300,6 +404,28 @@
     "12462506",
     "12462504",
     "11103322"
+   ],
+   "сегодня жарко": [
+    "6750935",
+    "376032",
+    "5484287",
+    "13916962",
+    "13916975",
+    "13916974",
+    "13916969",
+    "13916964"
+   ],
+   "сегодня холодно": [
+    "10130480",
+    "6397900",
+    "2753108",
+    "610344",
+    "6569161",
+    "2985458",
+    "2904881",
+    "7285856",
+    "4504109",
+    "1508298"
    ],
    "скажите": [
     "14005822",
@@ -378,6 +504,15 @@
     "13967599",
     "13874897"
    ],
+   "холодный": [
+    "8101861",
+    "351532",
+    "14163784",
+    "14149412",
+    "13364489",
+    "13093927",
+    "12985028"
+   ],
    "хочу чай": [
     "567181",
     "4477584"
@@ -445,6 +580,16 @@
     "2335234",
     "2095086"
    ],
+   "это далеко": [
+    "13996931",
+    "5648944",
+    "1997818",
+    "1775962",
+    "675601",
+    "10813169",
+    "10813165",
+    "8304444"
+   ],
    "я из": [
     "14148238",
     "13964210",
@@ -456,6 +601,36 @@
     "12330587",
     "12129822",
     "11532687"
+   ],
+   "я из Москвы": [
+    "8100322"
+   ],
+   "я из России": [
+    "803608",
+    "13568845",
+    "12992043"
+   ],
+   "я люблю музыку": [
+    "2185664",
+    "951978",
+    "426819",
+    "13312653"
+   ],
+   "я люблю физику": [],
+   "я люблю футбол": [
+    "2011002",
+    "8819700",
+    "3693965"
+   ],
+   "я люблю читать": [
+    "2678564",
+    "11951833",
+    "9191600",
+    "8929758",
+    "8929587",
+    "8421639",
+    "5477813",
+    "1369341"
    ],
    "я не понимаю": [
     "6796326",
@@ -496,6 +671,14 @@
     "id": 10048711,
     "licenca": "CC BY 2.0 FR",
     "texto": "Приятного чаепития!"
+   },
+   "10130480": {
+    "autor": "marafon",
+    "en": "It's colder today.",
+    "en_id": 13261152,
+    "id": 10130480,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холоднее."
    },
    "10244083": {
     "autor": "marafon",
@@ -569,6 +752,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Откуда ты сейчас?"
    },
+   "10708261": {
+    "autor": "Wezel",
+    "en": "That smells really good.",
+    "en_id": 7043396,
+    "id": 10708261,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Пахнет очень вкусно."
+   },
    "10708262": {
     "autor": "Wezel",
     "en": "It smells really good.",
@@ -577,6 +768,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Пахнет очень приятно."
    },
+   "10716628": {
+    "autor": "Balamax",
+    "en": "The author is my friend.",
+    "en_id": 10716618,
+    "id": 10716628,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Автор — мой друг."
+   },
    "10721881": {
     "autor": "marafon",
     "en": "I don't like math, much less physics.",
@@ -584,6 +783,46 @@
     "id": 10721881,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не люблю математику, а тем более физику."
+   },
+   "10772319": {
+    "autor": "marafon",
+    "en": "It tastes good.",
+    "en_id": 5895667,
+    "id": 10772319,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Она вкусная."
+   },
+   "10772320": {
+    "autor": "marafon",
+    "en": "It tastes good.",
+    "en_id": 5895667,
+    "id": 10772320,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Оно вкусное."
+   },
+   "10779478": {
+    "autor": "marafon",
+    "en": "The food is delicious.",
+    "en_id": 5546599,
+    "id": 10779478,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Еда очень вкусная."
+   },
+   "10813165": {
+    "autor": "marafon",
+    "en": "Is it far from your place?",
+    "en_id": 3273069,
+    "id": 10813165,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко от вас?"
+   },
+   "10813169": {
+    "autor": "marafon",
+    "en": "Is it far from your place?",
+    "en_id": 3273069,
+    "id": 10813169,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко от тебя?"
    },
    "10992644": {
     "autor": "marafon",
@@ -657,6 +896,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Спроси меня."
    },
+   "11142923": {
+    "autor": "Ooneykcall",
+    "en": "Be careful. It's hot.",
+    "en_id": 11140842,
+    "id": 11142923,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Осторожно, горячо."
+   },
+   "11156524": {
+    "autor": "carlosalberto",
+    "en": "The meat is delicious.",
+    "en_id": 11156503,
+    "id": 11156524,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Мясо очень вкусное."
+   },
    "11159413": {
     "autor": "marafon",
     "en": "Drink a cup of coffee.",
@@ -673,6 +928,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Выпейте чашку кофе."
    },
+   "11178214": {
+    "autor": "marafon",
+    "en": "This coffee is cold.",
+    "en_id": 1317744,
+    "id": 11178214,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Этот кофе холодный."
+   },
+   "11194158": {
+    "autor": "marafon",
+    "en": "The pear is very tasty.",
+    "en_id": 9701779,
+    "id": 11194158,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Груша очень вкусная."
+   },
    "11216967": {
     "autor": "Wezel",
     "en": "Is this a school?",
@@ -680,6 +951,22 @@
     "id": 11216967,
     "licenca": "CC BY 2.0 FR",
     "texto": "Это школа?"
+   },
+   "11259990": {
+    "autor": "marafon",
+    "en": "The sand is really hot.",
+    "en_id": 11260055,
+    "id": 11259990,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Песок очень горячий."
+   },
+   "11267374": {
+    "autor": "marafon",
+    "en": "My friend has arrived.",
+    "en_id": 772795,
+    "id": 11267374,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Приехал мой друг."
    },
    "11314852": {
     "autor": "carlosalberto",
@@ -720,6 +1007,14 @@
     "id": 11534169,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не понимаю контекста."
+   },
+   "11546762": {
+    "autor": "marafon",
+    "en": "We're not going far.",
+    "en_id": 11545480,
+    "id": 11546762,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Мы недалеко."
    },
    "11565004": {
     "autor": "marafon",
@@ -769,6 +1064,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Скажи когда."
    },
+   "11712028": {
+    "autor": "marafon",
+    "en": "Pineapple tastes good.",
+    "en_id": 10467969,
+    "id": 11712028,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ананас вкусный."
+   },
+   "11714222": {
+    "autor": "BIGfoot496",
+    "en": "The water tastes very good.",
+    "en_id": 13306207,
+    "id": 11714222,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вода очень вкусная."
+   },
    "11723478": {
     "autor": "marafon",
     "en": "The station is on the right.",
@@ -793,6 +1104,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Вам нужна чашка кофе."
    },
+   "11835734": {
+    "autor": "marafon",
+    "en": "The milk is hot.",
+    "en_id": 12807424,
+    "id": 11835734,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Молоко горячее."
+   },
    "11847651": {
     "autor": "Wezel",
     "en": "I got paid.",
@@ -800,6 +1119,22 @@
     "id": 11847651,
     "licenca": "CC BY 2.0 FR",
     "texto": "Мне заплатили."
+   },
+   "11852338": {
+    "autor": "marafon",
+    "en": "Are they hot?",
+    "en_id": 11062949,
+    "id": 11852338,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Они горячие?"
+   },
+   "11883135": {
+    "autor": "marafon",
+    "en": "Boston isn't far.",
+    "en_id": 11881648,
+    "id": 11883135,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Бостон недалеко."
    },
    "11916046": {
     "autor": "marafon",
@@ -833,6 +1168,30 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Принесите карту."
    },
+   "11933881": {
+    "autor": "marafon",
+    "en": "She's my friend.",
+    "en_id": 1649054,
+    "id": 11933881,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Она мой друг."
+   },
+   "11938941": {
+    "autor": "marafon",
+    "en": "Tom is near.",
+    "en_id": 11938936,
+    "id": 11938941,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Том недалеко."
+   },
+   "11951833": {
+    "autor": "Wezel",
+    "en": "I like to read at night.",
+    "en_id": 11950678,
+    "id": 11951833,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать ночью."
+   },
    "12088772": {
     "autor": "marafon",
     "en": "What are you going to write?",
@@ -857,6 +1216,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не знаю, куда вам надо."
    },
+   "12103846": {
+    "autor": "marafon",
+    "en": "My friend is sick.",
+    "en_id": 13072542,
+    "id": 12103846,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Мой друг болен."
+   },
    "12129822": {
     "autor": "marafon",
     "en": "I'm from Texas.",
@@ -872,6 +1239,14 @@
     "id": 12207996,
     "licenca": "CC BY 2.0 FR",
     "texto": "Что ты любишь есть летом?"
+   },
+   "12258040": {
+    "autor": "marafon",
+    "en": "My friend is here.",
+    "en_id": 2684437,
+    "id": 12258040,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Здесь мой друг."
    },
    "12330587": {
     "autor": "marafon",
@@ -944,6 +1319,14 @@
     "id": 12462506,
     "licenca": "CC BY 2.0 FR",
     "texto": "Вы пьёте чай с сахаром?"
+   },
+   "12465278": {
+    "autor": "marafon",
+    "en": "This coffee tastes really good.",
+    "en_id": 2642735,
+    "id": 12465278,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Этот кофе очень вкусный."
    },
    "12497064": {
     "autor": "marafon",
@@ -1025,6 +1408,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Дети в школе?"
    },
+   "12921715": {
+    "autor": "marafon",
+    "en": "Sorry, the coffee is cold.",
+    "en_id": 12921708,
+    "id": 12921715,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Простите, кофе холодный."
+   },
    "12924735": {
     "autor": "marafon",
     "en": "I'll take a shot in the dark.",
@@ -1049,6 +1440,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Хочешь чай или кофе?"
    },
+   "12985028": {
+    "autor": "marafon",
+    "en": "The wind is cold.",
+    "en_id": 12985016,
+    "id": 12985028,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ветер холодный."
+   },
+   "12992043": {
+    "autor": "Ergulis",
+    "en": "I come from Russia. I'm Russian, and I speak Russian.",
+    "en_id": 12991343,
+    "id": 12992043,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я из России. Я русская и говорю по-русски."
+   },
    "12995891": {
     "autor": "marafon",
     "en": "There's coffee in the mug.",
@@ -1056,6 +1463,14 @@
     "id": 12995891,
     "licenca": "CC BY 2.0 FR",
     "texto": "В чашке кофе."
+   },
+   "12997478": {
+    "autor": "marafon",
+    "en": "This coffee is hot.",
+    "en_id": 12997177,
+    "id": 12997478,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Этот кофе горячий."
    },
    "1307184": {
     "autor": "ihar",
@@ -1072,6 +1487,14 @@
     "id": 13090677,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я из Огайо."
+   },
+   "13093927": {
+    "autor": "Korovin_Ilya",
+    "en": "The night is cold.",
+    "en_id": 5150363,
+    "id": 13093927,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ночь холодна."
    },
    "13108375": {
     "autor": "marafon",
@@ -1096,6 +1519,14 @@
     "id": 13159875,
     "licenca": "CC BY 2.0 FR",
     "texto": "Скажи ей, как тебя зовут."
+   },
+   "13166134": {
+    "autor": "marafon",
+    "en": "Is he my friend?",
+    "en_id": 2684436,
+    "id": 13166134,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Он мой друг?"
    },
    "13174907": {
     "autor": "atitarev",
@@ -1152,6 +1583,14 @@
     "id": 13262926,
     "licenca": "CC BY 2.0 FR",
     "texto": "Его дом у станции метро."
+   },
+   "13285187": {
+    "autor": "Wezel",
+    "en": "The fire is hot.",
+    "en_id": 2843281,
+    "id": 13285187,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Огонь горячий."
    },
    "13287931": {
     "autor": "marafon",
@@ -1225,6 +1664,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Он повернул направо."
    },
+   "13312653": {
+    "autor": "marafon",
+    "en": "I like music, and I listen to it every day.",
+    "en_id": 28978,
+    "id": 13312653,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю музыку и слушаю её каждый день."
+   },
    "13320631": {
     "autor": "EugeneGS",
     "en": "Do you love yourself?",
@@ -1240,6 +1687,14 @@
     "id": 13341334,
     "licenca": "CC BY 2.0 FR",
     "texto": "До свидания, друзья."
+   },
+   "13364489": {
+    "autor": "marafon",
+    "en": "The tea is cold.",
+    "en_id": 10121788,
+    "id": 13364489,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Чай холодный."
    },
    "13422963": {
     "autor": "marafon",
@@ -1305,6 +1760,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Иерусалим далеко?"
    },
+   "13495392": {
+    "autor": "marafon",
+    "en": "My friend is bilingual.",
+    "en_id": 1989339,
+    "id": 13495392,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Мой друг - билингв."
+   },
    "13525415": {
     "autor": "EugeneGS",
     "en": "\"What's your name?\" \"I'm Robert.\"",
@@ -1337,6 +1800,30 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Вы любите молоко?"
    },
+   "13566636": {
+    "autor": "marafon",
+    "en": "Be careful, it's very hot!",
+    "en_id": 13571638,
+    "id": 13566636,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Осторожно, очень горячее!"
+   },
+   "13566638": {
+    "autor": "marafon",
+    "en": "Be careful, it's very hot!",
+    "en_id": 13571638,
+    "id": 13566638,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Осторожно, очень горячо!"
+   },
+   "13568845": {
+    "autor": "Ooneykcall",
+    "en": "I come from Russia. I'm Russian, and I speak Russian.",
+    "en_id": 12991343,
+    "id": 13568845,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я из России. Я русский и говорю по-русски."
+   },
    "13569632": {
     "autor": "Wezel",
     "en": "Can I pay cash?",
@@ -1368,6 +1855,14 @@
     "id": 13682414,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я из Индонезии."
+   },
+   "1369341": {
+    "autor": "Biga",
+    "en": "I love reading books.",
+    "en_id": 259747,
+    "id": 1369341,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать книги."
    },
    "13734920": {
     "autor": "marafon",
@@ -1440,6 +1935,14 @@
     "id": 1383945,
     "licenca": "CC BY 2.0 FR",
     "texto": "Пока."
+   },
+   "13841145": {
+    "autor": "Wezel",
+    "en": "The fruit is yummy.",
+    "en_id": 12807496,
+    "id": 13841145,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Фрукты вкусные."
    },
    "13845067": {
     "autor": "marafon",
@@ -1528,6 +2031,46 @@
     "id": 13893866,
     "licenca": "CC BY 2.0 FR",
     "texto": "Спросите Алекса."
+   },
+   "13916962": {
+    "autor": "marafon",
+    "en": "Today is hot so we can swim in the ocean.",
+    "en_id": 242882,
+    "id": 13916962,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко, и мы можем поплавать в океане."
+   },
+   "13916964": {
+    "autor": "marafon",
+    "en": "Today is hot so we can swim in the ocean.",
+    "en_id": 242882,
+    "id": 13916964,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко, так что мы можем поплавать в океане."
+   },
+   "13916969": {
+    "autor": "marafon",
+    "en": "Today is hot so we can swim in the ocean.",
+    "en_id": 242882,
+    "id": 13916969,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко, так что мы можем искупаться в океане."
+   },
+   "13916974": {
+    "autor": "marafon",
+    "en": "It's hot today, so we can take a swim in the sea.",
+    "en_id": 407984,
+    "id": 13916974,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко, так что мы можем поплавать в море."
+   },
+   "13916975": {
+    "autor": "marafon",
+    "en": "It's hot today, so we can take a swim in the sea.",
+    "en_id": 407984,
+    "id": 13916975,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко, так что мы можем искупаться в море."
    },
    "13925930": {
     "autor": "marafon",
@@ -1793,6 +2336,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Меня зовут Ева."
    },
+   "14112799": {
+    "autor": "marafon",
+    "en": "My friend is Acadian.",
+    "en_id": 13886532,
+    "id": 14112799,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Мой друг — акадиец."
+   },
    "14115219": {
     "autor": "marafon",
     "en": "Pay the secretary.",
@@ -1897,6 +2448,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Я из Таджикистана."
    },
+   "14149412": {
+    "autor": "marafon",
+    "en": "Is the milk cold?",
+    "en_id": 12053847,
+    "id": 14149412,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Молоко холодное?"
+   },
    "14162593": {
     "autor": "marafon",
     "en": "How old are you, old man?",
@@ -1904,6 +2463,14 @@
     "id": 14162593,
     "licenca": "CC BY 2.0 FR",
     "texto": "Сколько тебе лет, старик?"
+   },
+   "14163784": {
+    "autor": "marafon",
+    "en": "It's cold inside.",
+    "en_id": 14163782,
+    "id": 14163784,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Внутри холодно."
    },
    "1418818": {
     "autor": "tien_oroniel",
@@ -1937,6 +2504,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Извините?"
    },
+   "1508298": {
+    "autor": "Biga",
+    "en": "Today's the coldest day we've ever had.",
+    "en_id": 242644,
+    "id": 1508298,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холодно как никогда."
+   },
    "1607556": {
     "autor": "Biga",
     "en": "What is your name, sir?",
@@ -1969,6 +2544,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Куда идти?"
    },
+   "1775962": {
+    "autor": "marafon",
+    "en": "Is it far from here?",
+    "en_id": 1651,
+    "id": 1775962,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко отсюда?"
+   },
    "1910096": {
     "autor": "marafon",
     "en": "Turn to the left!",
@@ -1985,6 +2568,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Привет, как тебя зовут?"
    },
+   "1997818": {
+    "autor": "mrtaistoi",
+    "en": "How far is it?",
+    "en_id": 436123,
+    "id": 1997818,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко?"
+   },
+   "2011002": {
+    "autor": "Balamax",
+    "en": "I like football.",
+    "en_id": 858100,
+    "id": 2011002,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю футбол."
+   },
    "2095086": {
     "autor": "sharptoothed",
     "en": "How's school?",
@@ -1993,6 +2592,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Как школа?"
    },
+   "2185664": {
+    "autor": "sharptoothed",
+    "en": "I am fond of music.",
+    "en_id": 256323,
+    "id": 2185664,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю музыку."
+   },
    "2197724": {
     "autor": "Lenin_1917",
     "en": "Sit wherever you like.",
@@ -2000,6 +2607,30 @@
     "id": 2197724,
     "licenca": "CC BY 2.0 FR",
     "texto": "Присаживайтесь куда вам удобно."
+   },
+   "2241209": {
+    "autor": "KatrinI",
+    "en": "Very delicious!",
+    "en_id": 13051271,
+    "id": 2241209,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Очень вкусно!"
+   },
+   "2278685": {
+    "autor": "sharptoothed",
+    "en": "The tea is very hot.",
+    "en_id": 10050848,
+    "id": 2278685,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Чай очень горячий."
+   },
+   "2330708": {
+    "autor": "marafon",
+    "en": "This tastes good.",
+    "en_id": 1066826,
+    "id": 2330708,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вкусно."
    },
    "2335234": {
     "autor": "Balamax",
@@ -2073,6 +2704,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не люблю математику."
    },
+   "2678564": {
+    "autor": "Balamax",
+    "en": "I like reading.",
+    "en_id": 1276130,
+    "id": 2678564,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать."
+   },
    "2701524": {
     "autor": "marafon",
     "en": "I do not like mathematics very much.",
@@ -2080,6 +2719,14 @@
     "id": 2701524,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не очень люблю математику."
+   },
+   "2753108": {
+    "autor": "marafon",
+    "en": "It's cold today.",
+    "en_id": 242809,
+    "id": 2753108,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холодно."
    },
    "2771887": {
     "autor": "marafon",
@@ -2145,6 +2792,46 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Откуда ты, Том?"
    },
+   "2904881": {
+    "autor": "marafon",
+    "en": "The wind is cold today.",
+    "en_id": 242972,
+    "id": 2904881,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ветер сегодня холодный."
+   },
+   "2934327": {
+    "autor": "astyng",
+    "en": "He's pig-headed.",
+    "en_id": 2932021,
+    "id": 2934327,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Он недалёкий."
+   },
+   "2978907": {
+    "autor": "odexed",
+    "en": "This coffee is cold.",
+    "en_id": 1317744,
+    "id": 2978907,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Кофе холодное."
+   },
+   "2985458": {
+    "autor": "sharptoothed",
+    "en": "There's a cold wind today.",
+    "en_id": 2985457,
+    "id": 2985458,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холодный ветер."
+   },
+   "3035061": {
+    "autor": "marafon",
+    "en": "The coffee is very hot.",
+    "en_id": 2977230,
+    "id": 3035061,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Кофе очень горячий."
+   },
    "3036714": {
     "autor": "marafon",
     "en": "What's going to happen?",
@@ -2161,6 +2848,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не поняла."
    },
+   "3051683": {
+    "autor": "odexed",
+    "en": "The coffee is hot.",
+    "en_id": 2977228,
+    "id": 3051683,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Кофе горячий."
+   },
    "3084732": {
     "autor": "odexed",
     "en": "This is a school.",
@@ -2168,6 +2863,14 @@
     "id": 3084732,
     "licenca": "CC BY 2.0 FR",
     "texto": "Это школа."
+   },
+   "3249510": {
+    "autor": "marafon",
+    "en": "That's hot.",
+    "en_id": 9199404,
+    "id": 3249510,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Горячо."
    },
    "3260983": {
     "autor": "odexed",
@@ -2184,6 +2887,14 @@
     "id": 338488,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не понимаю."
+   },
+   "351532": {
+    "autor": "al_ex_an_der",
+    "en": "It's cold.",
+    "en_id": 1813,
+    "id": 351532,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Холодно."
    },
    "3535041": {
     "autor": "Lenin_1917",
@@ -2209,6 +2920,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Так как Вас зовут?"
    },
+   "3596971": {
+    "autor": "sharptoothed",
+    "en": "She put a lot of sugar in the coffee.",
+    "en_id": 503468,
+    "id": 3596971,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Она положила в кофе очень много сахара."
+   },
    "3647470": {
     "autor": "marafon",
     "en": "No sugar for you?",
@@ -2232,6 +2951,14 @@
     "id": 3669901,
     "licenca": "CC BY 2.0 FR",
     "texto": "Откуда ты шел?"
+   },
+   "3693965": {
+    "autor": "sharptoothed",
+    "en": "I am fond of soccer, rugby, football, and so on.",
+    "en_id": 253856,
+    "id": 3693965,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю футбол, регби, американский футбол и так далее."
    },
    "370366": {
     "autor": "reiji",
@@ -2272,6 +2999,14 @@
     "id": 3749197,
     "licenca": "CC BY 2.0 FR",
     "texto": "Учись!"
+   },
+   "376032": {
+    "autor": "reiji",
+    "en": "It's hot today.",
+    "en_id": 242881,
+    "id": 376032,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко."
    },
    "379409": {
     "autor": "Olya",
@@ -2353,6 +3088,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Очень приятно."
    },
+   "426819": {
+    "autor": "Hellerick",
+    "en": "I love music, especially rock.",
+    "en_id": 256344,
+    "id": 426819,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю музыку, особенно рок."
+   },
+   "4375797": {
+    "autor": "caponych",
+    "en": "The examination is close at hand.",
+    "en_id": 263415,
+    "id": 4375797,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Экзамены близко."
+   },
    "4408087": {
     "autor": "lovermann",
     "en": "Hello.",
@@ -2377,6 +3128,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Учись."
    },
+   "4467337": {
+    "autor": "Selena777",
+    "en": "Ow! This coffee is hot!",
+    "en_id": 4362627,
+    "id": 4467337,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ой! Этот кофе горячий!"
+   },
+   "4467338": {
+    "autor": "Selena777",
+    "en": "Ow! This coffee is hot!",
+    "en_id": 4362627,
+    "id": 4467338,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Ой! Это кофе горячее!"
+   },
    "4477584": {
     "autor": "odexed",
     "en": "I don't want tea.",
@@ -2392,6 +3159,14 @@
     "id": 4485229,
     "licenca": "CC BY 2.0 FR",
     "texto": "Неважно, сколько тебе лет."
+   },
+   "4504109": {
+    "autor": "marafon",
+    "en": "It is cold outside today.",
+    "en_id": 3258621,
+    "id": 4504109,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "На улице сегодня холодно."
    },
    "4577442": {
     "autor": "marafon",
@@ -2481,6 +3256,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Вам кофе с сахаром?"
    },
+   "4777968": {
+    "autor": "odexed",
+    "en": "Great! The coffee is hot.",
+    "en_id": 742801,
+    "id": 4777968,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Отлично! Кофе горячий."
+   },
    "4781251": {
     "autor": "marafon",
     "en": "I hate school!",
@@ -2505,6 +3288,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Чашку кофе?"
    },
+   "4894231": {
+    "autor": "odexed",
+    "en": "Tom is narrow-minded.",
+    "en_id": 3484033,
+    "id": 4894231,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Том недалёкий."
+   },
    "4920639": {
     "autor": "odexed",
     "en": "I didn't understand the meaning.",
@@ -2528,6 +3319,14 @@
     "id": 4936806,
     "licenca": "CC BY 2.0 FR",
     "texto": "Сиди прямо."
+   },
+   "4961717": {
+    "autor": "marafon",
+    "en": "It tastes very good.",
+    "en_id": 37861,
+    "id": 4961717,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Очень вкусно."
    },
    "4964939": {
     "autor": "Karok",
@@ -2585,6 +3384,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Мне очень приятно."
    },
+   "5018993": {
+    "autor": "Selena777",
+    "en": "Is the shop close?",
+    "en_id": 5018986,
+    "id": 5018993,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Магазин близко?"
+   },
    "5162621": {
     "autor": "marafon",
     "en": "Sit up straight.",
@@ -2633,6 +3440,30 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Я не понял анекдота."
    },
+   "5460801": {
+    "autor": "marafon",
+    "en": "Does that taste good?",
+    "en_id": 3357978,
+    "id": 5460801,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вкусно?"
+   },
+   "5477813": {
+    "autor": "marafon",
+    "en": "I like to read jokes.",
+    "en_id": 1665048,
+    "id": 5477813,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать анекдоты."
+   },
+   "5484287": {
+    "autor": "marafon",
+    "en": "Today is a hot day.",
+    "en_id": 882659,
+    "id": 5484287,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жаркий день."
+   },
    "5500865": {
     "autor": "odexed",
     "en": "Excuse me. Where's the metro?",
@@ -2672,6 +3503,22 @@
     "id": 5567107,
     "licenca": "CC BY 2.0 FR",
     "texto": "Сколько тебе лет, Том?"
+   },
+   "5598376": {
+    "autor": "marafon",
+    "en": "Is the coffee hot?",
+    "en_id": 3393003,
+    "id": 5598376,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Кофе горячий?"
+   },
+   "5604562": {
+    "autor": "odexed",
+    "en": "Grind this coffee very fine.",
+    "en_id": 2252989,
+    "id": 5604562,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Перемелите этот кофе очень мелко."
    },
    "5636992": {
     "autor": "marafon",
@@ -2721,6 +3568,54 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Том в школе?"
    },
+   "5865052": {
+    "autor": "marafon",
+    "en": "It's very hot.",
+    "en_id": 2249359,
+    "id": 5865052,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Он очень горячий."
+   },
+   "5865053": {
+    "autor": "marafon",
+    "en": "It's very hot.",
+    "en_id": 2249359,
+    "id": 5865053,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Она очень горячая."
+   },
+   "5865054": {
+    "autor": "marafon",
+    "en": "It's very hot.",
+    "en_id": 2249359,
+    "id": 5865054,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Оно очень горячее."
+   },
+   "5892289": {
+    "autor": "marafon",
+    "en": "It's close.",
+    "en_id": 2123611,
+    "id": 5892289,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Он близко."
+   },
+   "5892291": {
+    "autor": "marafon",
+    "en": "It's close.",
+    "en_id": 2123611,
+    "id": 5892291,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Она близко."
+   },
+   "5892292": {
+    "autor": "marafon",
+    "en": "It's close.",
+    "en_id": 2123611,
+    "id": 5892292,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Оно близко."
+   },
    "5927527": {
     "autor": "sharptoothed",
     "en": "I'm direct.",
@@ -2769,6 +3664,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Эта станция метро сегодня закрыта."
    },
+   "610344": {
+    "autor": "Vokabre",
+    "en": "It's cold today!",
+    "en_id": 456205,
+    "id": 610344,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холодно!"
+   },
    "611873": {
     "autor": "Tonari",
     "en": "I'm sorry.",
@@ -2776,6 +3679,22 @@
     "id": 611873,
     "licenca": "CC BY 2.0 FR",
     "texto": "Извините..."
+   },
+   "6201183": {
+    "autor": "Selena777",
+    "en": "This coffee is very strong.",
+    "en_id": 6202965,
+    "id": 6201183,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Этот кофе очень крепкий."
+   },
+   "6315896": {
+    "autor": "marafon",
+    "en": "Delicious!",
+    "en_id": 7917598,
+    "id": 6315896,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вкусно!"
    },
    "6319114": {
     "autor": "Selena777",
@@ -2824,6 +3743,14 @@
     "id": 6387249,
     "licenca": "CC BY 2.0 FR",
     "texto": "Библиотека далеко?"
+   },
+   "6397900": {
+    "autor": "marafon",
+    "en": "Is it cold today?",
+    "en_id": 6358169,
+    "id": 6397900,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холодно?"
    },
    "6404533": {
     "autor": "marafon",
@@ -2889,6 +3816,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Дерево прямое."
    },
+   "656571": {
+    "autor": "Tonari",
+    "en": "The coffee is cold.",
+    "en_id": 462654,
+    "id": 656571,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Кофе холодный."
+   },
+   "6569161": {
+    "autor": "odexed",
+    "en": "The water's cold today.",
+    "en_id": 6569153,
+    "id": 6569161,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вода сегодня холодная."
+   },
    "6571900": {
     "autor": "marafon",
     "en": "What are you going to order?",
@@ -2937,6 +3880,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Что вы хотите послушать?"
    },
+   "6627600": {
+    "autor": "marafon",
+    "en": "The water's very hot.",
+    "en_id": 6627525,
+    "id": 6627600,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Вода очень горячая."
+   },
    "666846": {
     "autor": "shanghainese",
     "en": "I come from Brazil.",
@@ -2961,6 +3912,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Как Вас зовут, напомните?"
    },
+   "6750935": {
+    "autor": "marafon",
+    "en": "Is it hot today?",
+    "en_id": 6750931,
+    "id": 6750935,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня жарко?"
+   },
    "675269": {
     "autor": "ae5s",
     "en": "What is your age?",
@@ -2968,6 +3927,14 @@
     "id": 675269,
     "licenca": "CC BY 2.0 FR",
     "texto": "Сколько тебе лет?"
+   },
+   "675601": {
+    "autor": "shanghainese",
+    "en": "It is far away from here.",
+    "en_id": 456109,
+    "id": 675601,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко отсюда."
    },
    "6764761": {
     "autor": "odexed",
@@ -3041,6 +4008,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Всем до свидания!"
    },
+   "7119606": {
+    "autor": "marafon",
+    "en": "Rome is not far away.",
+    "en_id": 7119548,
+    "id": 7119606,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Рим недалеко."
+   },
    "7125738": {
     "autor": "marafon",
     "en": "I think that she is from Brazil.",
@@ -3057,6 +4032,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Думаю, он из Бразилии."
    },
+   "7138717": {
+    "autor": "marafon",
+    "en": "I like coffee hot.",
+    "en_id": 62235,
+    "id": 7138717,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю пить кофе горячим."
+   },
    "7166452": {
     "autor": "marafon",
     "en": "Tell me where to go.",
@@ -3064,6 +4047,14 @@
     "id": 7166452,
     "licenca": "CC BY 2.0 FR",
     "texto": "Скажите мне, куда идти."
+   },
+   "7285856": {
+    "autor": "odexed",
+    "en": "Today is colder than yesterday.",
+    "en_id": 7290015,
+    "id": 7285856,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Сегодня холоднее, чем вчера."
    },
    "7435370": {
     "autor": "odexed",
@@ -3137,6 +4128,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Оно в школе."
    },
+   "803608": {
+    "autor": "afyodor",
+    "en": "I am from Russia.",
+    "en_id": 436345,
+    "id": 803608,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я из России."
+   },
    "805830": {
     "autor": "afyodor",
     "en": "Are you studying?",
@@ -3153,6 +4152,30 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Приятных выходных!"
    },
+   "8100322": {
+    "autor": "marafon",
+    "en": "I'm from Moscow.",
+    "en_id": 10029778,
+    "id": 8100322,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я из Москвы."
+   },
+   "8101861": {
+    "autor": "marafon",
+    "en": "Is it cold?",
+    "en_id": 7037651,
+    "id": 8101861,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Холодно?"
+   },
+   "8117682": {
+    "autor": "Ivanovb",
+    "en": "He's stupid.",
+    "en_id": 2550088,
+    "id": 8117682,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Он недалекий."
+   },
    "8180830": {
     "autor": "marafon",
     "en": "How far away is Japan?",
@@ -3161,6 +4184,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Япония далеко?"
    },
+   "8193014": {
+    "autor": "marafon",
+    "en": "It's hot.",
+    "en_id": 423405,
+    "id": 8193014,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Оно горячее."
+   },
    "8231051": {
     "autor": "marafon",
     "en": "What are you going to play?",
@@ -3168,6 +4199,46 @@
     "id": 8231051,
     "licenca": "CC BY 2.0 FR",
     "texto": "Что будете играть?"
+   },
+   "8299511": {
+    "autor": "marafon",
+    "en": "Winter is near.",
+    "en_id": 13475128,
+    "id": 8299511,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Зима близко."
+   },
+   "8304198": {
+    "autor": "marafon",
+    "en": "Chocolate is good.",
+    "en_id": 9015730,
+    "id": 8304198,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Шоколад вкусный."
+   },
+   "8304444": {
+    "autor": "marafon",
+    "en": "This is far from being the case.",
+    "en_id": 12974345,
+    "id": 8304444,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Это далеко не так."
+   },
+   "8342503": {
+    "autor": "marafon",
+    "en": "The soup is very hot!",
+    "en_id": 10050852,
+    "id": 8342503,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Суп очень горячий!"
+   },
+   "8421639": {
+    "autor": "Txoria",
+    "en": "I like reading comics.",
+    "en_id": 6770351,
+    "id": 8421639,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать комиксы."
    },
    "8439606": {
     "autor": "marafon",
@@ -3216,6 +4287,22 @@
     "id": 8596976,
     "licenca": "CC BY 2.0 FR",
     "texto": "Побеждать приятно."
+   },
+   "8616000": {
+    "autor": "marafon",
+    "en": "The cake is delicious.",
+    "en_id": 4580227,
+    "id": 8616000,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Пирог очень вкусный."
+   },
+   "8636471": {
+    "autor": "sharptoothed",
+    "en": "It tastes really yummy.",
+    "en_id": 4502546,
+    "id": 8636471,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Действительно вкусно."
    },
    "8666505": {
     "autor": "marafon",
@@ -3289,6 +4376,14 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Кстати, сколько тебе лет?"
    },
+   "8819700": {
+    "autor": "marafon",
+    "en": "Of course I like football.",
+    "en_id": 8280361,
+    "id": 8819700,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Конечно, я люблю футбол."
+   },
    "8827240": {
     "autor": "marafon",
     "en": "Does Tom know where to go?",
@@ -3304,6 +4399,22 @@
     "id": 8914127,
     "licenca": "CC BY 2.0 FR",
     "texto": "Скажи нам, что ты любишь."
+   },
+   "8929587": {
+    "autor": "marafon",
+    "en": "I like to read poems.",
+    "en_id": 8924213,
+    "id": 8929587,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать стихи."
+   },
+   "8929758": {
+    "autor": "marafon",
+    "en": "I like to read novels.",
+    "en_id": 8923265,
+    "id": 8929758,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать романы."
    },
    "8968572": {
     "autor": "ZegPhig",
@@ -3345,6 +4456,22 @@
     "licenca": "CC BY 2.0 FR",
     "texto": "Туалет направо."
    },
+   "9061634": {
+    "autor": "marafon",
+    "en": "The museum is nearby.",
+    "en_id": 13857673,
+    "id": 9061634,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Музей недалеко."
+   },
+   "9095586": {
+    "autor": "ZegPhig",
+    "en": "The sun is hot.",
+    "en_id": 9648089,
+    "id": 9095586,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Солнце горячее."
+   },
    "9168846": {
     "autor": "Selena777",
     "en": "I like my coffee without sugar.",
@@ -3352,6 +4479,14 @@
     "id": 9168846,
     "licenca": "CC BY 2.0 FR",
     "texto": "Я люблю кофе без сахара."
+   },
+   "9191600": {
+    "autor": "Selena777",
+    "en": "I like reading magazines.",
+    "en_id": 6784040,
+    "id": 9191600,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю читать журналы."
    },
    "9248651": {
     "autor": "marafon",
@@ -3440,6 +4575,14 @@
     "id": 9478341,
     "licenca": "CC BY 2.0 FR",
     "texto": "Учите."
+   },
+   "951978": {
+    "autor": "Tonari",
+    "en": "I like music, especially classical music.",
+    "en_id": 256319,
+    "id": 951978,
+    "licenca": "CC BY 2.0 FR",
+    "texto": "Я люблю музыку, особенно классическую."
    },
    "9820040": {
     "autor": "Ivanovb",

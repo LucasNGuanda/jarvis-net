@@ -3,6 +3,12 @@
 
 
 
+
+## Conversação em russo (22/12/2026, branch, fora do `main`)
+- Aba nova "Conversação" no Russo: 3 conversas (café, rua, colega), ordem sempre em russo embaixo, resposta por voz ou teclado, palavras-chave sem IA, "não entendi" guardado, 3 níveis (fácil, médio, difícil), perguntas de compreensão no fim, marca de concluída, 3 cenários sorteados por conversa, entrada pelo modo Ultimate ("modo conversação" → idioma).
+- 39 frases do Tatoeba (CC BY 2.0 FR), ordens e chaves conferidas nas fontes pelo gerador; `tconversa` sem falha; prova com a leitura estragada: 4 falhas.
+- Não feito: som nunca ouvido; progresso não separado por perfil; só russo (os outros idiomas respondem "ainda não está disponível").
+
 ## α 8.9 (22/12/2026): junção e publicação
 - O modo Ultimate (partes 1 e 2) entrou no `main` e foi publicado.
 

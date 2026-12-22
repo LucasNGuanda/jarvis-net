@@ -73,6 +73,12 @@ PT = {
     "4648275": "Estudo.",
     "396707": "Eu amo matemática.",
     "14140499": "Meu nome é André.",
+    "3035061": "O café está muito quente.", "2278685": "O chá está muito quente.",
+    "12921715": "Desculpe, o café está frio.", "13364489": "O chá está frio.",
+    "2753108": "Hoje está frio.", "376032": "Hoje está calor.",
+    "5892292": "É perto.", "675601": "É longe daqui.",
+    "8100322": "Eu sou de Moscou.",
+    "2185664": "Eu gosto de música.", "2011002": "Eu gosto de futebol.", "2678564": "Eu gosto de ler.",
 }
 EN_CHAVE = {
     "483499": "Hello", "4997527": "tea", "14134211": "sugar", "13796289": "card", "374869": "Thank", "396420": "bye",
@@ -81,6 +87,8 @@ EN_CHAVE = {
     "2836256": "like", "1387568": "Bye", "1436432": "coffee", "567181": "tea", "13481079": "without sugar",
     "13183803": "cash", "4936590": "metro", "1501816": "Brazil", "4648275": "studying", "396707": "math",
     "14140499": "name",
+    "3035061": "coffee", "2278685": "tea", "12921715": "coffee", "13364489": "tea", "2753108": "today", "376032": "today",
+    "5892292": "close", "675601": "far", "8100322": "Moscow", "2185664": "music", "2011002": "football", "2678564": "reading",
 }
 
 # ------------------------------------------------------------------ ordens (montadas pelo site) e tradução
@@ -98,11 +106,16 @@ def acucar(bebida_ru, bebida_pt, com):
                  "13481079" if (bebida_ru == "кофе" and not com) else None)
 
 
+# Fala de um passo (e o fim) = lista de partes; cada parte é o número de uma frase ou {"vars": [...], "v": {combinação: número}}.
+def V(vars_, **v):
+    return {"vars": vars_, "v": {k.replace("__", "|"): n for k, n in v.items()}}
+
+
 CENAS = [
     {
         "id": "cafe", "n": 1, "nome": "No café", "papel": "o atendente", "fundo": "cafe",
-        "intro": "História 1: no café. Eu sou o atendente. Vou te perguntar, em russo, o que você quer. Embaixo da tela aparece uma ordem, também em russo: obedeça a ordem respondendo em russo, falando ou digitando. Se eu não entender, eu peço de novo.",
-        "sorteio": {"bebida": ["kofe", "chai"], "acucar": ["com", "sem"], "pag": ["cartao", "dinheiro"]},
+        "intro": "História 1: no café. Eu sou o atendente. Vou te perguntar, em russo, o que você quer. Embaixo da tela aparece uma ordem, também em russo: obedeça a ordem respondendo em russo, falando ou digitando. Preste atenção no que eu comentar, porque no fim eu faço umas perguntas para ver se você entendeu.",
+        "sorteio": {"bebida": ["kofe", "chai"], "acucar": ["com", "sem"], "pag": ["cartao", "dinheiro"], "temp": ["quente", "frio"], "dia": ["frio", "calor"]},
         "passos": [
             {"fala": ["483499", "4997527"],
              "ordem": {"vars": ["bebida"], "v": {
@@ -116,19 +129,24 @@ CENAS = [
              "ordem": {"vars": ["pag"], "v": {
                  "cartao": ordem("Скажите, что вы заплатите картой.", "Diga que você vai pagar com cartão.", [["карт*"]], ["налич*"], [["налич*"]]),
                  "dinheiro": ordem("Скажите, что вы заплатите наличными.", "Diga que você vai pagar em dinheiro.", [["налич*"]], ["карт*"], [["карт*"]], "13183803")}}},
-            {"fala": ["374869"],
-             "ordem": ordem("Скажите «до свидания».", "Diga “até logo”.", [["до свидания", "пока"]], dica="396420")},
+            {"fala": [V(["bebida", "temp"], kofe__quente="3035061", kofe__frio="12921715", chai__quente="2278685", chai__frio="13364489"),
+                      V(["dia"], frio="2753108", calor="376032")],
+             "ordem": ordem("Скажите «спасибо».", "Diga “obrigado”.", [["спасибо"]], dica="374869")},
         ],
         "fim": ["396420"],
+        "perguntas": [
+            {"q": "A bebida que o atendente te deu estava quente ou fria?", "var": "temp", "ops": [["quente", "Quente", "hot"], ["frio", "Fria", "cold"]]},
+            {"q": "Segundo o atendente, hoje está frio ou calor?", "var": "dia", "ops": [["frio", "Frio", "cold"], ["calor", "Calor", "hot"]]},
+        ],
     },
     {
         "id": "rua", "n": 2, "nome": "Na rua", "papel": "uma pessoa que passa", "fundo": "rua",
-        "intro": "História 2: na rua. Eu sou uma pessoa que está passando. Você está perdido e precisa achar o metrô. Primeiro você me pergunta; depois preste atenção no caminho que eu disser, porque a ordem vai pedir que você repita para onde tem de ir.",
-        "sorteio": {"dir": ["direita", "esquerda", "frente"]},
+        "intro": "História 2: na rua. Eu sou uma pessoa que está passando. Você está perdido e precisa achar o metrô. Primeiro você me pergunta; depois preste atenção no caminho que eu disser, porque a ordem vai pedir que você repita para onde tem de ir. No fim, umas perguntas sobre o que eu falei.",
+        "sorteio": {"dir": ["direita", "esquerda", "frente"], "dist": ["perto", "longe"]},
         "passos": [
             {"fala": [],
              "ordem": ordem("Спросите, где метро.", "Pergunte onde fica o metrô.", [["метро", "станци*"], ["где", "куда"]], dica="4936590")},
-            {"fala": {"vars": ["dir"], "v": {"direita": ["11723478"], "esquerda": ["2780777"], "frente": ["10575628"]}},
+            {"fala": [V(["dir"], direita="11723478", esquerda="2780777", frente="10575628"), V(["dist"], perto="5892292", longe="675601")],
              "ordem": {"vars": ["dir"], "v": {
                  "direita": ordem("Скажите, куда вам идти.", "Diga para onde você tem de ir.", [["направо"]], ["налево", "прямо"], [["налево", "прямо"]]),
                  "esquerda": ordem("Скажите, куда вам идти.", "Diga para onde você tem de ir.", [["налево"]], ["направо", "прямо"], [["направо", "прямо"]]),
@@ -137,26 +155,33 @@ CENAS = [
              "ordem": ordem("Скажите «спасибо».", "Diga “obrigado”.", [["спасибо"]], dica="374869")},
         ],
         "fim": ["379409"],
+        "perguntas": [
+            {"q": "O metrô fica perto ou longe?", "var": "dist", "ops": [["perto", "Perto", "close"], ["longe", "Longe", "far"]]},
+        ],
     },
     {
         "id": "colega", "n": 3, "nome": "Um colega novo", "papel": "um estudante que acabou de te conhecer", "fundo": "escola",
-        "intro": "História 3: um colega novo. Eu sou um estudante russo que acabou de te conhecer. Vou fazer perguntas sobre você. A ordem embaixo diz o que responder; preste atenção, porque ela fala com você e a resposta é sobre você mesmo.",
-        "sorteio": {"materia": ["fisica", "matematica"]},
+        "intro": "História 3: um colega novo. Eu sou um estudante russo que acabou de te conhecer. Vou fazer perguntas sobre você e contar um pouco de mim. A ordem embaixo diz o que responder: ela fala com você, e a resposta é sobre você mesmo. No fim eu pergunto o que você entendeu de mim.",
+        "sorteio": {"materia": ["fisica", "matematica"], "gosto": ["musica", "futebol", "ler"]},
         "passos": [
             {"fala": ["1995471"],
              "ordem": ordem("Скажите, как вас зовут.", "Diga como você se chama.", [["зовут", "я"]], dica="14140499")},
             {"fala": ["426019", "1407167"],
              "ordem": ordem("Скажите, что вы из Бразилии.", "Diga que você é do Brasil.", [["бразили*"]], dica="1501816")},
-            {"fala": ["805830"],
+            {"fala": ["8100322", "805830"],
              "ordem": ordem("Скажите, что вы учитесь.", "Diga que você estuda.", [["учусь", "да"]], ["не", "нет"], [["не", "нет"]], "4648275")},
             {"fala": ["2836256"],
              "ordem": {"vars": ["materia"], "v": {
                  "fisica": ordem("Скажите, что вы любите физику.", "Diga que você gosta de física.", [["физик*"]], ["математик*"], [["математик*"]]),
                  "matematica": ordem("Скажите, что вы любите математику.", "Diga que você gosta de matemática.", [["математик*"]], ["физик*"], [["физик*"]], "396707")}}},
-            {"fala": ["1387568"],
+            {"fala": [V(["gosto"], musica="2185664", futebol="2011002", ler="2678564")],
              "ordem": ordem("Скажите «пока».", "Diga “tchau”.", [["пока", "до свидания"]], dica="1387568")},
         ],
-        "fim": [],
+        "fim": ["1387568"],
+        "perguntas": [
+            {"q": "De onde o colega é?", "var": None, "certa": "moscou", "ops": [["moscou", "De Moscou", "Moscow"], ["brasil", "Do Brasil", None], ["berlim", "De Berlim", None]]},
+            {"q": "Do que o colega gosta?", "var": "gosto", "ops": [["musica", "De música", "music"], ["futebol", "De futebol", "football"], ["ler", "De ler", "reading"]]},
+        ],
     },
 ]
 NAO_ENTENDI = ["1307184", "338488"]
@@ -165,12 +190,12 @@ NAO_ENTENDI = ["1307184", "338488"]
 usadas = set(NAO_ENTENDI)
 
 
-def ids_de(x):
-    if isinstance(x, list):
-        return x
-    if isinstance(x, dict):
-        return [i for v in x["v"].values() for i in v]
-    return []
+def partes_de(fala):
+    return fala if isinstance(fala, list) else []
+
+
+def ids_parte(pt):
+    return [pt] if isinstance(pt, str) else list(pt["v"].values())
 
 
 def ordens_de(o):
@@ -188,16 +213,25 @@ def confere_chave(w, onde):
             erros.append("palavra-chave sem apoio nas fontes: %r (%s)" % (t, onde))
 
 
+def combina(vals, vars_, onde, bloco):
+    esperadas = {"|".join(t) for t in itertools.product(*[vals[v] for v in vars_])}
+    if set(bloco["v"]) != esperadas:
+        erros.append("%s: combinações %s ≠ sorteio %s" % (onde, sorted(bloco["v"]), sorted(esperadas)))
+
+
 for c in CENAS:
     vals = c["sorteio"]
+    todas_partes = []
     for p_i, p in enumerate(c["passos"]):
         onde = "%s passo %d" % (c["id"], p_i + 1)
-        usadas.update(ids_de(p["fala"]))
-        for bloco in (p["fala"], p["ordem"]):
-            if isinstance(bloco, dict) and "vars" in bloco:
-                esperadas = {"|".join(t) for t in itertools.product(*[vals[v] for v in bloco["vars"]])}
-                if set(bloco["v"]) != esperadas:
-                    erros.append("%s: combinações %s ≠ sorteio %s" % (onde, sorted(bloco["v"]), sorted(esperadas)))
+        if not isinstance(p["fala"], list):
+            erros.append(onde + ": a fala tem de ser uma lista de partes")
+        for pt in partes_de(p["fala"]):
+            usadas.update(ids_parte(pt)); todas_partes.append(pt)
+            if isinstance(pt, dict):
+                combina(vals, pt["vars"], onde, pt)
+        if "vars" in p["ordem"]:
+            combina(vals, p["ordem"]["vars"], onde, p["ordem"])
         for o in ordens_de(p["ordem"]):
             for w in palavras(o["ru"]):
                 if not atestada(w):
@@ -209,7 +243,42 @@ for c in CENAS:
                 confere_chave(w, onde)
             if o["dica"]:
                 usadas.add(o["dica"])
-    usadas.update(c["fim"])
+    for pt in c["fim"]:
+        usadas.update(ids_parte(pt)); todas_partes.append(pt)
+    # perguntas de compreensão: a resposta certa tem de estar na fala do personagem (palavra inglesa na tradução da fonte)
+    for q in c["perguntas"]:
+        onde = "%s pergunta %r" % (c["id"], q["q"])
+        if q["var"]:
+            if [o[0] for o in q["ops"]] != vals.get(q["var"]):
+                erros.append(onde + ": as opções não são os valores do sorteio")
+            ligadas = [pt for pt in todas_partes if isinstance(pt, dict) and q["var"] in pt["vars"]]
+            if not ligadas:
+                erros.append(onde + ": nenhuma fala depende do sorteio desta pergunta")
+            for pt in ligadas:
+                for combo, n in pt["v"].items():
+                    val = combo.split("|")[pt["vars"].index(q["var"])]
+                    kw = next(o[2] for o in q["ops"] if o[0] == val)
+                    en = (TAT.get(n) or {}).get("en", "")
+                    if kw.lower() not in en.lower():
+                        erros.append("%s: a fala %s (%r) não diz %r" % (onde, n, en, kw))
+                    for o in q["ops"]:
+                        if o[0] != val and o[2] and re.search(r"\b" + re.escape(o[2].lower()) + r"\b", en.lower()):
+                            erros.append("%s: a fala %s diz também a opção errada %r" % (onde, n, o[2]))
+        else:
+            certa = next((o for o in q["ops"] if o[0] == q.get("certa")), None)
+            fixas = [n for pt in todas_partes if isinstance(pt, str) for n in [pt]]
+            if not certa or not any(certa[2].lower() in (TAT.get(n) or {}).get("en", "").lower() for n in fixas):
+                erros.append(onde + ": a resposta certa não aparece em nenhuma fala fixa do personagem")
+            for o in q["ops"]:
+                if o is not certa and o[2]:
+                    erros.append(onde + ": opção errada com palavra exigida")
+
+# letreiros dos cenários (desenho do site): toda palavra tem de existir nas fontes
+PLACAS = {"cafe": "КОФЕ", "cha": "ЧАЙ", "metro": "МЕТРО", "escola": "ШКОЛА"}
+for k, t in PLACAS.items():
+    for w in palavras(t):
+        if not atestada(w):
+            erros.append("letreiro sem apoio nas fontes: %r (%s)" % (w, k))
 
 frases = {}
 for i in sorted(usadas, key=int):
@@ -231,7 +300,7 @@ if erros:
     print("\n".join("ERRO " + e for e in erros))
     sys.exit("não gravado: %d erro(s)" % len(erros))
 
-saida = {"cenas": CENAS, "frases": frases, "naoEntendi": NAO_ENTENDI,
+saida = {"cenas": CENAS, "frases": frases, "placas": PLACAS, "naoEntendi": NAO_ENTENDI,
          "medida": {"palavrasFontes": len(PAL), "frases": len(frases)}}
 js = ("/* GERADO por tools/russo/gera-conversa.py a partir de tools/russo/dadosRC.json (Tatoeba): NÃO EDITAR À MÃO.\n"
       "   Aba Conversação do russo: cenas, falas (frases do Tatoeba, literais), ordens (montadas pelo site, cada palavra\n"
