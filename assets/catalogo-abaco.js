@@ -31,6 +31,6 @@ window.CATALOGO.push(
   ] },
   { id: "ABV", area: "abaco", letra: "5", cor: "--mAB", nome: "Vírgulas, potências e raízes", desc: "Números com vírgula, potências e raiz quadrada.", temas: [
     ["U11", "Números com vírgula", [], true],
-    ["U12", "Potências e raiz quadrada", [], false],
+    ["U12", "Potências e raiz quadrada", [], true],
   ] }
 );

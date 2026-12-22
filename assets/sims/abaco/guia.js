@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09, U10, U11 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09, U10, U11, U12 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -167,6 +167,23 @@
       el.querySelector(".avg-res").textContent = (ok ? `Certo: ${px + py} ${px + py === 1 ? "casa" : "casas"} depois da vírgula (${px} de um, ${py} do outro).` : "Ainda não.") + ` Nesta sessão: ${certos} de ${total}.`; }));
     el.querySelector(".avg-novo").addEventListener("click", novo);
     el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, caso: () => ({ x, y, px, py }), alvo, escolhe: (i) => el.querySelector(`[data-u="${i}"]`).click(), valor: () => Z.valor(dig, uni), abaco: a };
+    novo();
+  };
+
+  /* Raiz quadrada: achar o próximo algarismo b, o maior com (20y + b)·b ≤ resto (a regra da fonte). */
+  /* nome: "Achar o próximo algarismo da raiz" · matéria: Ábaco · tema: U12 */
+  SIM.ablAchaB = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 121), y = 0, resto = 0, certos = 0, total = 0;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="aab-ped" aria-live="polite" style="font-weight:600"></p>
+      <div class="bts" role="group" aria-label="algarismo b">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((b) => `<button type="button" data-b="${b}">${b}</button>`).join("")}</div>
+      <p class="aab-res" aria-live="polite"></p><div class="bts"><button type="button" class="aab-novo">outro</button></div></div>`);
+    const melhor = () => { let b = 0; while (b < 9 && (20 * y + b + 1) * (b + 1) <= resto) b++; return b; };
+    const novo = () => { y = 1 + Math.floor(R() * 40); const b = Math.floor(R() * 10); resto = (20 * y + b) * b + Math.floor(R() * (20 * y + 2 * b + 1)); if (resto > (20 * y + 9) * 9 + 20 * y + 18) resto = (20 * y + 9) * 9;
+      el.querySelector(".aab-ped").textContent = `Raiz até aqui: y = ${y}. Resto com o próximo grupo colado: ${resto}. Qual é o maior algarismo b com (20 × ${y} + b) × b ≤ ${resto}? (Estimativa: ${resto} ÷ ${20 * y} ≈ ${Math.min(9, Math.floor(resto / (20 * y)))}.)`; el.querySelector(".aab-res").textContent = ""; };
+    el.querySelectorAll("[data-b]").forEach((bt) => bt.addEventListener("click", () => { const b = +bt.dataset.b, v = (20 * y + b) * b, m = melhor(); total++; const ok = b === m; if (ok) certos++;
+      el.querySelector(".aab-res").textContent = `(20 × ${y} + ${b}) × ${b} = ${v} ${v <= resto ? "≤" : ">"} ${resto}. ` + (ok ? "Certo: é o maior." : v > resto ? "Passou: baixe." : "Cabe, mas há um maior.") + ` Nesta sessão: ${certos} de ${total}.`; }));
+    el.querySelector(".aab-novo").addEventListener("click", novo);
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, caso: () => ({ y, resto }), escolhe: (b) => { el.querySelector(`[data-b="${b}"]`).click(); return /Certo/.test(el.querySelector(".aab-res").textContent); } };
     novo();
   };
 })();
