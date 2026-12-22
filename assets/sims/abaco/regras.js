@@ -30,7 +30,7 @@
     desenha();
   };
 
-  /* nome: "Qual regra usar?" · matéria: Ábaco · tema: U04, U05 */
+  /* nome: "Qual regra usar?" · matéria: Ábaco · tema: U04, U05, U06 */
   SIM.abQualRegra = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 5), cur = null, certos = 0, total = 0;
     const ops = o.ops || ["+"], tipos = o.tipos || ["trivial", "cinco", "dez", "dez+cinco"];

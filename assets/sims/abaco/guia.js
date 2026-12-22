@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -66,5 +66,34 @@
     el.querySelector(".abd-novo").addEventListener("click", novo);
     el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, caso: () => cur, placar: () => [certos, total] };
     novo();
+  };
+
+  /* O exercício 123456789 da fonte: somar nove vezes (e, com o.tirar, tirar nove vezes). Anda quando o ábaco mostra o próximo total;
+     conta, pelas regras do site (Z.conta), os passos de cada tipo e as linhas da tabela já usadas. */
+  /* nome: "O exercício 123456789" · matéria: Ábaco · tema: U06 */
+  SIM.ab123 = (el, F, o = {}) => {
+    const NUM = 123456789, alvos = []; let st = Z.vazio(13), i = 0; const usos = {}, linhas = new Set(), pares = new Set();
+    const ops = o.tirar ? ["+", "-"] : ["+"];
+    ops.forEach((op) => { for (let k = 0; k < 9; k++) { const c = Z.conta(st, NUM, 12, op); alvos.push({ op, estado: c.estado, passos: c.passos, v: Z.valor(c.estado, 12) }); st = c.estado; } });
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="a123-ped" aria-live="polite" style="font-weight:600"></p><div class="a123-ab"></div>
+      <div class="bts"><button type="button" class="a123-faz">fazer esta conta</button><button type="button" class="a123-rec">recomeçar</button></div>
+      <p class="a123-msg" aria-live="polite"></p><div class="a123-tab"></div></div>`);
+    const a = caixa(el.querySelector(".a123-ab")), ped = el.querySelector(".a123-ped"), msg = el.querySelector(".a123-msg"), tab = el.querySelector(".a123-tab");
+    const NT = { trivial: "direta", cinco: "conta de 5", dez: "vai-um ou empresta-um", "dez+cinco": "as duas trocas" };
+    const total = SIM.ABL.REGRAS.filter((r) => r.tipo !== "trivial").length;
+    const desenha = () => {
+      if (i < alvos.length) { const al = alvos[i], ant = i ? alvos[i - 1].v : 0; ped.textContent = `${i + 1}ª conta de ${alvos.length}: ${al.op === "+" ? "some" : "tire"} 123456789 (de ${Z.fmt(ant)} para ${Z.fmt(al.v)})`; }
+      else ped.textContent = o.tirar ? "Pronto: o ábaco voltou a zero. Se não voltasse, haveria um erro no caminho." : "Pronto: nove somas, 1.111.111.101.";
+      tab.innerHTML = `<table class="tb"><tr><th>regra</th><th>somar</th>${o.tirar ? "<th>tirar</th>" : ""}</tr>${Object.keys(NT).map((t) => `<tr><td>${NT[t]}</td><td>${usos["+" + t] || 0}</td>${o.tirar ? `<td>${usos["-" + t] || 0}</td>` : ""}</tr>`).join("")}</table>
+        <p style="color:var(--ink2)">Linhas da tabela da fonte usadas até aqui: ${linhas.size} de ${o.tirar ? total : total / 2}. Pares (algarismo, algarismo) diferentes: ${pares.size}.</p>`;
+    };
+    const conta = (al) => al.passos.forEach((q) => { usos[q.op + q.tipo] = (usos[q.op + q.tipo] || 0) + 1; if (q.linha) linhas.add(q.op + q.linha.en); pares.add(q.op + q.a + "," + q.d); });
+    const anda = () => { if (i < alvos.length && Z.igual(a.digitos(), alvos[i].estado)) { conta(alvos[i]); i++; msg.textContent = i < alvos.length ? "Certo. Próxima conta." : ""; desenha(); } };
+    const rec = () => { i = 0; for (const k in usos) delete usos[k]; linhas.clear(); pares.clear(); a.unidadeEm(12); a.poe(Z.vazio(13)); msg.textContent = ""; desenha(); };
+    a.onMuda(anda);
+    el.querySelector(".a123-faz").addEventListener("click", () => { if (i < alvos.length) { a.poe(alvos[i].estado, true); anda(); } });
+    el.querySelector(".a123-rec").addEventListener("click", rec);
+    el._ult = { alvos: () => alvos, passo: () => i, usos: () => Object.assign({}, usos), linhas: () => linhas.size, pares: () => pares.size, abaco: a, recomeca: rec };
+    rec();
   };
 })();
