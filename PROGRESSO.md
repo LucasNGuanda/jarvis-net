@@ -2,6 +2,12 @@
 
 
 
+
+## α 8.5 (22/12/2026): junção e publicação
+- A pedido do autor ("Junta e publica"), a branch `claude/affectionate-volta-pgsek8` entrou no `main` com o trabalho da noite de 21 para 22/12/2026 (seção abaixo), e o site foi publicado.
+- Depois da junção rodaram, um por vez e sem falha: thome, tmaterias, tacesso, tbusca, tcreditos, tanimhome, tanimacoes, tbonus, tperfil, tperfil2, testudo, taparencia, tadesivos, tfiguras, tsegredo, tsegredo2. O tgeral não foi rodado de novo depois da troca de versão (passou no fim da noite, antes dela).
+- As decisões listadas na seção da noite continuam esperando a confirmação do autor.
+
 ## Noite de 21 para 22/12/2026: 28 das 30 ideias, barra Bônus e conserto do "sair" (branch `claude/affectionate-volta-pgsek8`, fora do `main`; versão continua α 8.4)
 - Pedido do autor: todas as 30 ideias menos a 6 (contagem regressiva) e a 7 (kana do dia), "foca nas animações", a barra lateral "Bônus" com o calendário e o conserto de "sair da conta mantém as coisas". Detalhes técnicos de cada item no CLAUDE.md ("Sessão da noite de 21 para 22/12/2026").
 - Commits, na ordem: desenhos dos cartões animados (1); sair do perfil volta a visitante; barra Bônus + calendário (19); animações (2, 3, 5, 8, 14, 15, 28, 30; a 29 já existia); perfil (4, 9, 10, 11, 12) + mapa de erros (18); ferramentas de estudo (13, 16, 17, 20, 21); favoritos e notas na página do perfil; aparência (22, 23, 26, 27), figuras (24) e adesivos (25).
