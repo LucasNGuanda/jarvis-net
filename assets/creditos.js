@@ -49,6 +49,10 @@
       ["Open-Meteo", "https://open-meteo.com/", "dados sob CC BY 4.0; API gratuita só para uso não comercial", "temperatura de agora, máxima, mínima e chance de chuva da cidade que o ADM escolher (com o link ao lado do dado), e a busca da cidade"],
       ["Spotify (reprodutor incorporado)", "https://open.spotify.com/", "conteúdo do Spotify, tocado no reprodutor deles", "só aparece quando o ADM põe um link de open.spotify.com; o site não guarda nem copia nenhuma música"],
     ] },
+    { parte: "Ábaco: lições do capítulo 1 (Como usar o ábaco)", itens: [
+      ["Wikipedia em inglês: “Soroban”", "https://en.wikipedia.org/wiki/Soroban", "CC BY-SA 4.0 (e GFDL)", "partes do soroban, valor das contas, pontos, haste das unidades e decimais, em tradução do site"],
+      ["Wikibooks em inglês: “Traditional Abacus and Bead Arithmetic”", "https://en.wikibooks.org/wiki/Traditional_Abacus_and_Bead_Arithmetic", "CC BY-SA 4.0 (lida no rodapé das páginas)", "a tabela das regras de somar e tirar, os passos da divisão, da multiplicação e da raiz quadrada e o exercício 123456789, em tradução do site"],
+    ] },
     { parte: "Barra Bônus", itens: [
       ["Wikipedia em inglês: “Soroban”", "https://en.wikipedia.org/wiki/Soroban", "CC BY-SA 4.0 (e GFDL)", "como se lê o ábaco japonês (contas de 5 e de 1, barra, pontos e haste das unidades), em tradução do site"],
     ] },
@@ -72,13 +76,13 @@
   /* linha curta no fim do tema: só nos temas que usam material de terceiros com licença de compartilhar igual */
   C.tipo = (info) => {
     if (!info) return null;
-    if (info.mat === "russo" || info.mat === "sanscrito" || info.mat === "alemao" || info.mat === "japones") return "wiki";
+    if (info.mat === "russo" || info.mat === "sanscrito" || info.mat === "alemao" || info.mat === "japones" || info.mat === "abaco") return "wiki";
     if (info.mat === "quimica") { if (/^[F-J]\d/.test(info.cod) || C.EQ_OPENSTAX.includes(info.cod)) return "ncsa"; if (/^E\d/.test(info.cod) || /^EQ\d/.test(info.cod)) return "wiki"; }
     return null;
   };
   C.linha = (info) => {
     const t = C.tipo(info); if (!t) return "";
-    const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "russo" || info.mat === "alemao" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
+    const de = info.mat === "quimica" ? "da Wikipedia" : info.mat === "abaco" ? "da Wikipedia e do Wikibooks" : info.mat === "russo" || info.mat === "alemao" ? "do Wiktionary e da Wikipedia" : "da Wikipedia e do Wiktionary";
     const mais = t === "ncsa" ? ` e da OpenStax (${a(NCSA, "CC BY-NC-SA 4.0")}, uso não comercial)` : (info.mat === "russo" && C.TATOEBA.includes(info.cod)) || (info.mat === "alemao" && C.TATOEBA_DE.includes(info.cod)) || (info.mat === "japones" && C.TATOEBA_JA.includes(info.cod)) ? ` e frases do Tatoeba (${a("https://creativecommons.org/licenses/by/2.0/fr/deed.pt-br", "CC BY 2.0 FR")})` : "";
     return `<p class="cred-linha" data-cred="${t}">Este tema usa dados adaptados ${de} (${a(BYSA, "CC BY-SA 4.0")})${mais}. <a href="#/creditos">Créditos e licenças</a></p>`;
   };
@@ -88,7 +92,7 @@
     el.innerHTML = `<div class="jv jv-codigos jv-creditos">
       <header class="cod-cab"><a class="cod-volta" href="#/home">← tela inicial</a><h1>Créditos e licenças</h1><p>De onde vêm os dados do site e sob que licença cada parte pode ser usada.</p></header>
       <section class="cod-linha cred-sec"><h2>Licença do conteúdo do site</h2><ul>
-        <li><b>Material adaptado da Wikipedia, do Wiktionary e do Wikisource</b> (valores de tabela, formas de palavras, frases de exemplo e traduções feitas a partir deles): ${a(BYSA, "Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)")}.</li>
+        <li><b>Material adaptado da Wikipedia, do Wiktionary, do Wikisource e do Wikibooks</b> (valores de tabela, formas de palavras, frases de exemplo e traduções feitas a partir deles): ${a(BYSA, "Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)")}.</li>
         <li><b>Módulos F a J da Química e os experimentos EQ08, EQ09 e EQ11</b> (usam também dados da OpenStax e da LibreTexts): ${a(NCSA, "Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 (CC BY-NC-SA 4.0)")}, à parte do resto. Uso não comercial.</li>
         <li><b>O código do site</b> (motor, simulações, laboratórios e testes) e o texto, os problemas e as figuras escritos para ele <b>não têm licença aberta</b>: os direitos são do autor.</li></ul>
         <p class="cred-obs">As traduções para o português são do site e estão indicadas onde aparecem. O que mudou em relação à fonte: os dados foram escolhidos, traduzidos, arredondados quando o tema diz e postos em tabelas, exercícios e laboratórios.</p></section>
