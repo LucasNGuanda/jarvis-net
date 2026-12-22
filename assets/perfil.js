@@ -24,6 +24,9 @@
   const K_ATUAL = "jarvis:perfil", K_CONVITE = "jarvis:perfil-convite";
   const MAX_NOME = 10;
   const JAP = ["japones", "jarvis", "config"]; /* japonês, busca do Jarvis, engrenagem */
+  /* tudo o que os códigos avulsos liberam (22/12/2026, perfil da avó do autor: "liberação de tudo, porém não coloca o nome de adm").
+     Os exclusivos do ADM (figura "buraco negro", título dourado) continuam só do ADM: nenhum outro código os libera (fixo no motor). */
+  const TUDO = ["fisica", "matematica", "quimica", "idiomas", "config", "alemao", "sanscrito", "japones", "jarvis"];
   const PERFIS = [
     { n: "ADM", s: "541695bb8e91ac5021cdbee9c253a6dc", h: "abe967108b267137778a74cf1cea44c5499afb3c9a37e0a21d0bb4e56abac123", it: 150000, chaves: ["adm"], anim: "adm" },
     { n: "miranda", s: "9a3f49481873d6bafa55f8fdefab82ab", h: "98f904ea4adec6ef3bd0796da68beae6e5ab7f88a358331b87d2c0b032a510ad", it: 150000, chaves: JAP },
@@ -31,6 +34,7 @@
     { n: "enzo", s: "54bc0bf71054eedf85f01e7b9f32a282", h: "d22776e790d7d18f85411fd321e7688764d4328339ae99c1182d95c880b281bd", it: 150000, chaves: JAP },
     { n: "beijocas", s: "92463a1c2163a58c8dcf6453a60813b1", h: "62ed8a4b8c6b6fcfec7d3a1081fa31bd442825b22b81a5c5a541223d6b85e174", it: 150000, chaves: JAP },
     { n: "modene", s: "7780584debfa449d9661b3050f23d48c", h: "4ce15e096cb9958cec59a41c78d5acb3559b15bab39902b6a355fbc8078fd72f", it: 150000, chaves: JAP },
+    { n: "maisa", s: "44d985b03e8b143dd8a9585ac80c9fe0", h: "98ef2a843d9ecdbd9e32ae7193f42832de1466addc7f931aef8fbc0e15b92015", it: 150000, chaves: TUDO, tutorial: "maisa" },
   ];
   const ler = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const por = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
@@ -173,6 +177,7 @@
         pintaBotao(); abre(false);
         if (r.novas.length) { const pg = document.getElementById("pagina"); if (pg && J.home) J.home(pg); } /* a tela é refeita com o que o perfil abriu */
         if (r.anim === "adm" && J._anim && J._anim.buraco) J._anim.buraco(); /* só o ADM tem animação; os outros perfis entram sem nenhuma */
+        try { window.dispatchEvent(new CustomEvent("jarvis-perfil", { detail: { nome: r.nome } })); } catch (x) {} /* o tutorial da Maisa ouve isto */
       });
     }
     bt.addEventListener("click", () => abre(painel.hidden));

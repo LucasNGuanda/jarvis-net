@@ -43,7 +43,7 @@
     const nivel = (opc && opc.nivel) || "facil", N = AB.NIVEIS[nivel], TOTAL = 10;
     el.innerHTML = `<div class="abq"><div class="abq-topo"><div class="abq-pts" aria-hidden="true">${Array.from({ length: TOTAL }, () => "<i></i>").join("")}</div><div class="abq-rel" aria-live="off">0:00</div></div>
       <div class="abq-conta" aria-live="polite"></div><div class="abq-vez"></div></div>`;
-    const ab = caixaAbaco(el, { }); ab.unidadeEm(ab.hastes() - 1);
+    const ab = caixaAbaco(el, { pontosNaUnidade: true }); ab.unidadeEm(ab.hastes() - 1);
     const baixo = document.createElement("div"); baixo.className = "abq-baixo";
     baixo.innerHTML = `<div class="abq-valor">no ábaco: <b>0</b></div><div class="bts"><button type="button" class="bt" data-a="confere">Conferir (Enter)</button><button type="button" class="bt peq" data-a="zera">Zerar o ábaco</button><button type="button" class="bt peq" data-a="mostra">Mostrar a resposta</button><button type="button" class="bt peq" data-a="nova">Nova rodada</button></div>
       <p class="abq-fb" aria-live="polite"></p><div class="abq-fim" hidden></div>
@@ -88,7 +88,8 @@
     const pn = document.createElement("div"); pn.className = "abo-painel"; el.appendChild(pn);
     const grupo = (k, tit, lista, cor) => `<div class="abo-g"><h5>${tit}</h5><div class="abo-ops" role="radiogroup" aria-label="${tit}">${Object.entries(lista).map(([id, o]) => `<button type="button" class="abo-op" data-k="${k}" data-v="${id}" role="radio" aria-checked="false">${cor ? `<i style="background:${cor(o)}"></i>` : ""}<span>${o.nome}</span></button>`).join("")}</div></div>`;
     const cc = (c) => (c ? `rgb(${c.join(",")})` : "transparent"), gd = (a, b) => `linear-gradient(135deg,rgb(${a.join(",")}),rgb(${b.join(",")}))`;
-    pn.innerHTML = `<div class="abo-acoes bts"><button type="button" class="bt" data-a="zera">Zerar (com onda)</button><button type="button" class="bt peq" data-a="sorteia">Sortear um número</button><button type="button" class="bt peq" data-a="padrao">Voltar ao padrão</button>
+    pn.innerHTML = `<div class="abo-g abo-vis"><h5>Meus visuais</h5><div class="abo-vis-salva"><input type="text" class="abo-vis-nome" maxlength="20" placeholder="nome do visual (opcional)" aria-label="nome do visual"><button type="button" class="bt" data-a="salva">Salvar visual</button><span class="abo-vis-msg" aria-live="polite"></span></div><div class="abo-ops abo-vis-lista"></div><p class="nota-fonte">Salvar visual guarda tudo de uma vez: moldura, contas, pano, hastes, barra, número de hastes, ângulo, movimento, algarismos e som. Clique num visual para voltar a ele. Fica salvo neste navegador (até 12).</p></div>
+      <div class="abo-acoes bts"><button type="button" class="bt" data-a="zera">Zerar (com onda)</button><button type="button" class="bt peq" data-a="sorteia">Sortear um número</button><button type="button" class="bt peq" data-a="padrao">Voltar ao padrão</button>
         <label class="bn-mini">haste das unidades <select class="abo-uni"></select></label></div>
       ${grupo("madeira", "Moldura", A.MADEIRAS, (o) => gd(o.a, o.b))}
       ${grupo("contas", "Contas", A.CONTAS, (o) => gd(o.base, o.escuro))}
@@ -103,14 +104,25 @@
     const grava = (patch) => { const op = Object.assign({}, JARVIS.abacoCfg().op, patch); JARVIS.abacoGrava({ op }); };
     function pinta() {
       const o = ab.op();
-      pn.querySelectorAll(".abo-op").forEach((b) => { const k = b.dataset.k, v = b.dataset.v, on = v === "b" ? !!o[k] : String(o[k]) === v; b.setAttribute("aria-checked", String(on)); });
+      pn.querySelectorAll(".abo-op[data-k]").forEach((b) => { const k = b.dataset.k, v = b.dataset.v, on = v === "b" ? !!o[k] : String(o[k]) === v; b.setAttribute("aria-checked", String(on)); });
       const r = pn.querySelector(".abo-ang input"); r.value = o.angulo; pn.querySelector(".abo-ang span").textContent = o.angulo + "°";
+      const vl = pn.querySelector(".abo-vis-lista"), vs = JARVIS.abacoVisuais(); vl.textContent = "";
+      if (!vs.length) { const p0 = document.createElement("span"); p0.className = "abo-vis-vazio"; p0.textContent = "Nenhum visual salvo ainda."; vl.appendChild(p0); }
+      vs.forEach((v, i) => { const w = document.createElement("span"); w.className = "abo-vis-item"; const bt = document.createElement("button"); bt.type = "button"; bt.className = "abo-op abo-vis-bt"; bt.dataset.vis = String(i);
+        bt.setAttribute("aria-pressed", String(JARVIS.abacoIgualVisual(o, v.op))); const A = ABACO, vo = JARVIS.abacoValida(v.op), ma = A.MADEIRAS[vo.madeira], ct = A.CONTAS[vo.contas];
+        const i0 = document.createElement("i"); i0.style.background = `linear-gradient(135deg,rgb(${ma.a.join(",")}) 0 50%,rgb(${ct.base.join(",")}) 50%)`; const sp = document.createElement("span"); sp.textContent = v.n; bt.append(i0, sp);
+        const x = document.createElement("button"); x.type = "button"; x.className = "abo-vis-x"; x.dataset.apaga = String(i); x.setAttribute("aria-label", "apagar o visual " + v.n); x.textContent = "×"; w.append(bt, x); vl.appendChild(w); });
       const s = pn.querySelector(".abo-uni"), n = ab.hastes(); s.innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i}">${i === n - 1 ? "a última (sem decimais)" : `a ${i + 1}ª da esquerda (${n - 1 - i} ${n - 1 - i === 1 ? "casa decimal" : "casas decimais"})`}${ab.pontos().includes(i) ? " ·" : ""}</option>`).join(""); s.value = String(ab.unidade());
     }
     pn.addEventListener("click", (e) => {
       const b = e.target.closest(".abo-op"), a = e.target.closest("[data-a]");
-      if (b) { const k = b.dataset.k, v = b.dataset.v, o = ab.op(); const novo = v === "b" ? !o[k] : k === "hastes" ? +v : v; ab.opcoes({ [k]: novo }); grava({ [k]: novo }); pinta(); return; }
+      const vb = e.target.closest("[data-vis]"), vx = e.target.closest("[data-apaga]"), msg = pn.querySelector(".abo-vis-msg");
+      if (vx) { const l = JARVIS.abacoVisuais(), i = +vx.dataset.apaga, nome = l[i] && l[i].n; JARVIS.abacoApagaVisual(i); msg.textContent = nome ? `“${nome}” apagado.` : ""; pinta(); return; }
+      if (vb) { const v = JARVIS.abacoVisuais()[+vb.dataset.vis]; if (!v) return; const op = JARVIS.abacoValida(v.op), so = {}; JARVIS.ABACO_VIS.forEach((k) => (so[k] = op[k])); ab.opcoes(so); grava(so); msg.textContent = `Visual “${v.n}” aplicado.`; pinta(); return; }
+      if (b && b.dataset.k) { const k = b.dataset.k, v = b.dataset.v, o = ab.op(); const novo = v === "b" ? !o[k] : k === "hastes" ? +v : v; ab.opcoes({ [k]: novo }); grava({ [k]: novo }); pinta(); return; }
       if (!a) return;
+      if (a.dataset.a === "salva") { const inp = pn.querySelector(".abo-vis-nome"), msg = pn.querySelector(".abo-vis-msg"), r = JARVIS.abacoSalvaVisual(inp.value, ab.op());
+        msg.textContent = r.ok ? (r.troca ? `Visual “${r.nome}” atualizado.` : `Visual “${r.nome}” salvo.`) : "Já há 12 visuais: apague um antes de salvar outro."; if (r.ok) inp.value = ""; pinta(); return; }
       if (a.dataset.a === "zera") ab.zera(true);
       if (a.dataset.a === "sorteia") { const n = ab.hastes(), R = Math.random, d = Array.from({ length: n }, (_, i) => (i < 2 ? 0 : Math.floor(R() * 10))); ab.poe(d, true); }
       if (a.dataset.a === "padrao") { JARVIS.abacoGrava({ op: {} }); ab.opcoes(Object.assign({}, A.PADRAO)); pinta(); }

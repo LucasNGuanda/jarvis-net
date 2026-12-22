@@ -68,6 +68,38 @@ const espera = (p, sel) => p.waitForFunction((s) => { const c = document.querySe
   ok(op.pano === 'feltro' && op.contas === 'jade' && op.hastes === 17, 'oficina: depois de recarregar, volta como estava', JSON.stringify(op));
   await p.evaluate(() => localStorage.setItem('jarvis:abaco', JSON.stringify({ ligado: true, op: { pano: '<b>', hastes: 999, angulo: 'x', contas: 'nada' } }))); await p.reload(); await p.waitForSelector(C);
   const op2 = await p.evaluate((s) => document.querySelector(s)._abaco.op(), C); ok(op2.pano === 'nenhum' && op2.hastes === 13 && op2.angulo === 12 && op2.contas === 'mel', 'dado estragado volta ao padrão', JSON.stringify(op2));
+  /* ---------- Meus visuais: salva TODAS as escolhas de uma vez e volta a elas ---------- */
+  await p.evaluate(() => localStorage.setItem('jarvis:abaco', JSON.stringify({ ligado: true, nivel: 'medio', op: {} }))); await p.reload(); await p.waitForSelector(C);
+  ok(/Nenhum visual/.test(await p.textContent('.abo-vis-lista')), 'visuais: começa sem nenhum');
+  for (const [k, v] of [['madeira', 'mogno'], ['contas', 'jade'], ['pano', 'veludo'], ['haste', 'metal'], ['barra', 'marfim'], ['hastes', '21'], ['mola', 'rapida']]) await p.click(`.abo-op[data-k=${k}][data-v="${v}"]`);
+  await p.click('.abo-op[data-k=som]'); await p.$eval('.abo-ang input', (r) => { r.value = '20'; r.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(250);
+  await p.fill('.abo-vis-nome', 'Mesa de jade'); await p.click('[data-a=salva]');
+  const v1 = await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:abaco')));
+  const esperado = { madeira: 'mogno', contas: 'jade', haste: 'metal', barra: 'marfim', pano: 'veludo', hastes: 21, angulo: 20, mola: 'rapida', algarismos: true, som: true };
+  ok(v1.visuais.length === 1 && v1.visuais[0].n === 'Mesa de jade' && Object.keys(esperado).every((k) => v1.visuais[0].op[k] === esperado[k]), 'Salvar visual guarda as 10 escolhas de aparência de uma vez', JSON.stringify(v1.visuais));
+  ok(v1.nivel === 'medio', 'gravar o visual não apaga o nível escolhido nas Contas rápidas (bug antigo)', v1.nivel);
+  ok(/salvo/.test(await p.textContent('.abo-vis-msg')) && (await p.getAttribute('.abo-vis-bt', 'aria-pressed')) === 'true', 'aviso de salvo e o visual aparece marcado como o atual');
+  await p.click('[data-a=padrao]'); await p.waitForTimeout(200);
+  ok((await p.evaluate((s) => document.querySelector(s)._abaco.op().contas, C)) === 'mel' && (await p.getAttribute('.abo-vis-bt', 'aria-pressed')) === 'false', 'Voltar ao padrão não apaga o visual, e ele deixa de estar marcado');
+  await p.click('.abo-vis-bt'); await p.waitForTimeout(200);
+  const o3 = await p.evaluate((s) => document.querySelector(s)._abaco.op(), C);
+  ok(Object.keys(esperado).every((k) => o3[k] === esperado[k]), 'clicar no visual volta tudo como estava', JSON.stringify(o3));
+  await p.reload(); await p.waitForSelector(C); const o4 = await p.evaluate((s) => document.querySelector(s)._abaco.op(), C);
+  ok(Object.keys(esperado).every((k) => o4[k] === esperado[k]) && (await p.textContent('.abo-vis-lista')).includes('Mesa de jade'), 'depois de recarregar: o visual aplicado continua e a lista também');
+  await p.click('.abo-op[data-k=contas][data-v=marfim]'); await p.fill('.abo-vis-nome', 'MESA DE JADE'); await p.click('[data-a=salva]');
+  const v2 = await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:abaco')).visuais);
+  ok(v2.length === 1 && v2[0].op.contas === 'marfim' && /atualizado/.test(await p.textContent('.abo-vis-msg')), 'mesmo nome (sem diferença de maiúsculas) atualiza em vez de duplicar', JSON.stringify(v2));
+  await p.fill('.abo-vis-nome', '<img src=x onerror="window.__xss=1">'); await p.click('[data-a=salva]'); await p.waitForTimeout(200);
+  ok(!(await p.evaluate(() => window.__xss)) && !(await p.$('.abo-vis-lista img')) && (await p.textContent('.abo-vis-lista')).includes('<img'), 'nome com tag aparece como texto, nada roda');
+  await p.fill('.abo-vis-nome', ''); await p.click('[data-a=salva]');
+  ok((await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:abaco')).visuais.map((v) => v.n))).includes('Visual 3'), 'sem nome, ganha "Visual N"');
+  for (let k = 0; k < 12; k++) { await p.fill('.abo-vis-nome', 'v' + k); await p.click('[data-a=salva]'); }
+  ok((await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:abaco')).visuais.length)) === 12 && /12 visuais/.test(await p.textContent('.abo-vis-msg')), 'no máximo 12 visuais, com aviso');
+  const antes = await p.$$eval('.abo-vis-bt', (x) => x.length); await p.click('.abo-vis-x'); await p.waitForTimeout(150);
+  ok((await p.$$eval('.abo-vis-bt', (x) => x.length)) === antes - 1 && !(await p.textContent('.abo-vis-lista')).includes('MESA DE JADE') && /apagado/.test(await p.textContent('.abo-vis-msg')), 'o × apaga só aquele visual');
+  await p.evaluate(() => localStorage.setItem('jarvis:abaco', JSON.stringify({ ligado: true, op: {}, visuais: [{ n: 'ruim', op: { contas: 'nada', hastes: 99 } }, { x: 1 }, 'lixo'] }))); await p.reload(); await p.waitForSelector(C);
+  await p.click('.abo-vis-bt'); await p.waitForTimeout(150); const o5 = await p.evaluate((s) => document.querySelector(s)._abaco.op(), C);
+  ok((await p.$$eval('.abo-vis-bt', (x) => x.length)) === 1 && o5.contas === 'mel' && o5.hastes === 13, 'visual estragado: os itens sem sentido somem e o resto volta ao padrão', JSON.stringify(o5));
   /* ---------- contas rápidas ---------- */
   const ger = await p.evaluate(() => { const out = {}; for (const nv of ['facil', 'medio', 'dificil', 'chefao']) { const R = SIM.ab.gera(42), ops = new Set(); let ruim = 0, max = 0;
     for (let k = 0; k < 3000; k++) { const c = SIM.ab.conta(nv, R), t = c.t.replace(/\./g, ''); ops.add(c.op); let r;
@@ -81,6 +113,17 @@ const espera = (p, sel) => p.waitForFunction((s) => { const c = document.querySe
   await p.evaluate(() => localStorage.setItem('jarvis:abaco', JSON.stringify({ ligado: true, op: {} })));
   await p.goto(RAIZ + '#/abaco-contas'); await p.waitForSelector('#ab-rodada canvas.ab3');
   ok((await p.$$('.abn-bt')).length === 4 && (await p.getAttribute('.abn-bt[data-n=facil]', 'aria-checked')) === 'true', 'capítulo 2: escolhe a dificuldade (4 níveis), fácil de começo');
+  { const CR = '#ab-rodada canvas.ab3'; await espera(p, CR);
+    const a0 = await p.evaluate((s) => { const a = document.querySelector(s)._abaco; return { uni: a.unidade(), n: a.hastes(), pts: a.pontos() }; }, CR);
+    ok(a0.uni === a0.n - 1 && a0.pts.includes(a0.uni) && a0.pts.every((x) => (a0.uni - x) % 3 === 0), 'contas rápidas: unidades na última haste e um ponto nela e a cada três para a esquerda', JSON.stringify(a0));
+    await p.focus(CR); await p.keyboard.type('7'); await p.keyboard.type('4'); await p.keyboard.type('0');
+    ok((await p.evaluate((s) => document.querySelector(s)._abaco.valor(), CR)) === 740, 'digitar 7, 4, 0 nas unidades dá 740, como numa calculadora (antes o 4 apagava o 7)');
+    await p.keyboard.press('ArrowLeft'); await p.keyboard.type('9');
+    ok((await p.evaluate((s) => document.querySelector(s)._abaco.valor(), CR)) === 790, 'fora das unidades o algarismo vai na haste escolhida');
+    await p.evaluate((s) => document.querySelector(s)._abaco.zera(), CR); await espera(p, CR);
+    const cor = await p.evaluate((s) => { const c = document.querySelector(s), a = c._abaco, gm = a.geometria(), dpr = c.width / c.getBoundingClientRect().width, g = c.getContext('2d');
+      return a.pontos().map((i) => { const d = g.getImageData(Math.round(gm.xH[i] * dpr), Math.round(gm.yBarra * dpr), 1, 1).data; return d[0] + d[1] + d[2]; }); }, CR);
+    ok(cor.length && cor.every((v) => v < 90), 'os pontos da barra são pretos (soma RGB no centro abaixo de 90)', JSON.stringify(cor)); }
   await p.click('.abn-bt[data-n=chefao]'); await p.waitForTimeout(300);
   ok((await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:abaco')).nivel)) === 'chefao' && (await p.$$('#ab-rodada canvas.ab3')).length === 1, 'trocar a dificuldade grava e refaz a rodada (um ábaco só)');
   await p.evaluate(() => document.querySelector('#pagina > *')._ult ? 0 : 0); await p.evaluate(() => document.querySelector('#ab-rodada')._ult.semente(7));

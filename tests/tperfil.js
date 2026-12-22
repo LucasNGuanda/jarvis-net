@@ -44,10 +44,11 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
   conf(!(await aberto()), 'clicar fora fecha o painel');
   await casa(); conf(!(await aberto()), 'na segunda visita o painel não abre sozinho');
   conf((await nomeBt()) === 'Entrar', 'sem perfil, o botão diz "Entrar"');
-  conf((await p.evaluate(() => JARVIS.perfil.nomes().join(','))) === 'ADM,' + AMIGOS.join(','), 'os seis perfis cadastrados', await p.evaluate(() => JARVIS.perfil.nomes().join(',')));
+  conf((await p.evaluate(() => JARVIS.perfil.nomes().join(','))) === 'ADM,' + AMIGOS.join(',') + ',maisa', 'os sete perfis cadastrados (o autor, os cinco amigos e a Maisa, 22/12/2026)', await p.evaluate(() => JARVIS.perfil.nomes().join(',')));
   conf(await p.evaluate(() => JARVIS.perfil.PERFIS.every((x) => Array.from(x.n).length <= 10 && /^[0-9a-f]{32}$/.test(x.s) && /^[0-9a-f]{64}$/.test(x.h) && x.it === 150000)), 'cada perfil: nome de até 10, sal, resultado do PBKDF2 e 150 000 voltas');
-  conf(await p.evaluate(() => new Set(JARVIS.perfil.PERFIS.map((x) => x.s)).size === 6), 'cada perfil tem um sal diferente');
-  conf(await p.evaluate(() => JARVIS.perfil.PERFIS.filter((x) => x.n !== 'ADM').every((x) => x.chaves.join(',') === 'japones,jarvis,config' && !x.anim)), 'os amigos liberam só japonês, Jarvis e engrenagem, sem animação');
+  conf(await p.evaluate(() => new Set(JARVIS.perfil.PERFIS.map((x) => x.s)).size === JARVIS.perfil.PERFIS.length), 'cada perfil tem um sal diferente');
+  conf(await p.evaluate(() => JARVIS.perfil.PERFIS.filter((x) => x.n !== 'ADM' && x.n !== 'maisa').every((x) => x.chaves.join(',') === 'japones,jarvis,config' && !x.anim)), 'os amigos liberam só japonês, Jarvis e engrenagem, sem animação');
+  conf(await p.evaluate(() => { const m = JARVIS.perfil.PERFIS.find((x) => x.n === 'maisa'); return !!m && !m.chaves.includes('adm') && !m.anim && m.chaves.length === 9; }), 'a Maisa libera os nove códigos avulsos, sem o ADM e sem animação');
 
   // 2. recusas
   await entra('', 'x'); conf((await msg()) === 'Nome ou senha não conferem.', 'nome vazio é recusado');
@@ -114,7 +115,7 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
     const i = par.indexOf('='), n = par.slice(0, i), s = par.slice(i + 1);
     await p.evaluate(() => { localStorage.clear(); localStorage.setItem('jarvis:perfil-convite', '1'); }); await casa();
     await entra(n, s);
-    conf((await nomeBt()) === n && (await chaves()) === 'japones,jarvis,config' && !(await p.$('.anim-acesso')), `perfil ${n}: entra com a senha dele, libera japonês, Jarvis e engrenagem, sem animação`, (await nomeBt()) + ' ' + (await chaves()));
+    conf((await nomeBt()) === n && (await chaves()) === (n === 'maisa' ? 'fisica,matematica,quimica,idiomas,config,alemao,sanscrito,japones,jarvis' : 'japones,jarvis,config') && !(await p.$('.anim-acesso')), `perfil ${n}: entra com a senha, libera ${n === 'maisa' ? 'os nove códigos avulsos' : 'japonês, Jarvis e engrenagem'}, sem animação`, (await nomeBt()) + ' ' + (await chaves()));
     await p.click('.jv-pf-bt'); await p.click('[data-a=sair]');
     await entra(n, s + 'x'); conf((await nomeBt()) === 'Entrar', `perfil ${n}: com outra senha, recusado`);
   }

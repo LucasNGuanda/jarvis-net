@@ -1469,3 +1469,13 @@ body.pg-ferramenta .menu{display:none}body.pg-ferramenta .pagina{max-width:none}
 @keyframes tjToque{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 .tj-fundo.indo .tj-anel,.tj-fundo.indo .tj-dedo{opacity:.35}
 @media (prefers-reduced-motion:reduce){.tj-fundo .tj-jan,.tj-anel,.tj-dedo{transition:none}.tj-dedo,.tj-dedo::after{animation:none}}
+.abo-vis{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.abo-vis-salva{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.abo-vis-nome{width:240px;font:inherit;font-size:14px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.abo-vis-msg{font-size:13px;color:var(--ink2)}
+.abo-vis-item{display:inline-flex;align-items:center;gap:2px}
+.abo-vis-bt[aria-pressed="true"]{border-color:var(--mAB);background:color-mix(in srgb,var(--mAB) 16%,transparent)}
+.abo-vis-x{width:24px;height:24px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--ink3);font-size:16px;line-height:1;cursor:pointer}
+.abo-vis-x:hover{color:var(--bad);border-color:var(--line)}
+.abo-vis-vazio{font-size:13px;color:var(--ink3)}
+.abo-vis .nota-fonte{margin:8px 0 0}

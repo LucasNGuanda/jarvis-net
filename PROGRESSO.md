@@ -3,6 +3,11 @@
 
 
 
+## Ábaco (visuais, pontos, unidades) e perfil e tutorial da Maisa (22/12/2026; branch, fora do `main`, versão continua α 8.7)
+- Feito: "Meus visuais" na oficina; pontos pretos; nas Contas rápidas os pontos seguem a haste das unidades; digitação de calculadora na haste das unidades; conserto do nível que se perdia; perfil "maisa" com tudo menos os exclusivos do ADM; motor comum `assets/tour.js`; tutorial da Maisa (31 passos, com ações que esperam por ela e a pergunta final Sim/Não).
+- Testes: `tabaco` 75 ok (provas: cor dos pontos e digitação estragadas → 3 falhas); `ttutorialmaisa` 179 ok (prova: sem a rolagem de reserva → 1 falha); `ttutorialja`, `tperfil` (com a senha da Maisa pelo ambiente), `tperfil2`, `tacesso`, `tsim`, `tmaterias`, `thome`, `tbonus2`: sem falha.
+- Não feito / não testado: a regressão completa do site; o som do ábaco e a voz alemã continuam nunca ouvidos; o tutorial foi testado em 1280 × 800 (em tela menor o cartão pode cobrir o lugar aceso).
+
 ## α 8.7 (22/12/2026): junção e publicação
 - Autor: "Aprovo e publica" (lista do capítulo 1 e visual do Ábaco aprovados). Entraram o Ábaco e o tutorial do Japonês que anda sozinho.
 
