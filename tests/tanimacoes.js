@@ -10,9 +10,9 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
 
   let p = await nova({});
   await p.goto(RAIZ + '#/home'); await p.waitForTimeout(80);
-  const ab0 = await p.evaluate(() => !!document.getElementById('abertura'));
+  const ab0 = await p.evaluate(() => !!document.getElementById('jv-abertura'));
   await p.waitForTimeout(1400);
-  conf(!(await p.evaluate(() => !!document.getElementById('abertura'))), 'a tela de abertura some sozinha depois de carregar' + (ab0 ? '' : ' (já tinha saído aos 80 ms)'));
+  conf(!(await p.evaluate(() => !!document.getElementById('jv-abertura'))), 'a tela de abertura some sozinha depois de carregar' + (ab0 ? '' : ' (já tinha saído aos 80 ms)'));
   // (2) estrelas
   conf(await p.evaluate(() => { const c = document.querySelector('.jv-ceu'); return !!c && getComputedStyle(c).pointerEvents === 'none' && getComputedStyle(c).position === 'fixed'; }), 'céu de estrelas atrás da tela inicial, sem receber clique');
   const q1 = await quadro(p); await p.waitForTimeout(600); const q2 = await quadro(p);
@@ -66,7 +66,7 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
 
   // reduzir movimento
   p = await nova({ reducedMotion: 'reduce' }); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(400);
-  conf(await p.evaluate(() => !document.getElementById('abertura') || getComputedStyle(document.getElementById('abertura')).display === 'none'), 'reduzir movimento: sem tela de abertura');
+  conf(await p.evaluate(() => !document.getElementById('jv-abertura') || getComputedStyle(document.getElementById('jv-abertura')).display === 'none'), 'reduzir movimento: sem tela de abertura');
   const z1 = await quadro(p); await p.waitForTimeout(600); const z2 = await quadro(p);
   conf(z1 !== null && z1 === z2, 'reduzir movimento: estrelas paradas');
   await p.hover('.jv-titulo h1', { position: { x: 30, y: 30 } }); await p.waitForTimeout(100);
@@ -77,6 +77,11 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
   conf(await p.evaluate(() => JARVIS.confete() === false && !document.querySelector('.jv-confete')), 'reduzir movimento: sem confete');
   await p.goto(RAIZ + '#/matematica/MB01'); await p.waitForTimeout(60);
   conf(await p.evaluate(() => getComputedStyle(document.getElementById('pagina')).animationName === 'none'), 'reduzir movimento: a página troca sem esmaecer');
+  await p.context().close();
+
+  // a tela de abertura não pode pegar o estilo da primeira seção dos temas (que também se chama "abertura"; erro visto na α 8.5)
+  p = await nova({}); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(200); await p.goto(RAIZ + '#/matematica/MB01'); await p.waitForSelector('#pagina #abertura'); await p.waitForTimeout(3600);
+  conf(await p.evaluate(() => { const s = document.querySelector('#pagina #abertura'), cs = getComputedStyle(s); return cs.position !== 'fixed' && cs.opacity === '1' && cs.zIndex !== '200'; }), 'a seção "abertura" dos temas fica normal (sem o estilo da tela de abertura)');
   await p.context().close();
 
   conf(!erros.length, 'sem erros de JavaScript', erros.join(' | '));

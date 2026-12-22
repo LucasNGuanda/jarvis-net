@@ -99,7 +99,7 @@
 
   /* ---------- (8) tela de abertura: some quando o site termina de carregar ---------- */
   function tiraAbertura() {
-    const ab = document.getElementById("abertura"); if (!ab) return;
+    const ab = document.getElementById("jv-abertura"); if (!ab) return;
     if (reduz()) { ab.remove(); return; }
     ab.classList.add("sai"); setTimeout(() => ab.remove(), 520);
   }

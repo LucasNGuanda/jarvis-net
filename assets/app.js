@@ -847,6 +847,7 @@
     const q = fila; fila = []; q.forEach((fn) => fn());
     lembraUltimo(info);
     if (def.montar) def.montar(F, el);
+    if (window.JARVIS && JARVIS.estudo) JARVIS.estudo(el, info); /* α 8.5: favorito, notas, marca-texto, foco, simulado e barra de leitura (assets/estudo.js) */
     if (ancora) { const a = achaAncora(ancora); if (a) setTimeout(() => a.scrollIntoView(), 30); }
   }
 

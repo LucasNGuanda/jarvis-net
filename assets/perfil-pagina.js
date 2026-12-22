@@ -38,7 +38,8 @@
       return d;
     });
     const dias = json("jarvis:dias", {}), ks = dias && typeof dias === "object" ? Object.keys(dias) : [];
-    return { mats: out, dias: ks.length, diasLista: ks.sort() };
+    const foco = ks.reduce((t, k) => t + (dias[k] && +dias[k].f > 0 ? +dias[k].f : 0), 0);
+    return { mats: out, dias: ks.length, diasLista: ks.sort(), focoMin: Math.round(foco / 60) };
   };
 
   const pl = (n, um, varios) => n + " " + (n === 1 ? um : varios);
@@ -59,6 +60,7 @@
         <div class="pp-num"><b data-conta="${pct(tot.certo, tot.certo + tot.errado)}">0</b><span>% de acerto na 1ª tentativa</span></div>
         <div class="pp-num"><b data-conta="${tot.chefoes}">0</b><span>chefões vencidos</span></div>
         <div class="pp-num"><b data-conta="${D.dias}">0</b><span>dias estudados</span></div>
+        <div class="pp-num"><b data-conta="${D.focoMin}">0</b><span>minutos no modo foco</span></div>
       </div>
       <section class="pp-sec"><h2>Por matéria</h2><div class="pp-mats"></div></section>
       <section class="pp-sec"><h2>Mapa de erros</h2>

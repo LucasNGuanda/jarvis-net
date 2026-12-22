@@ -21,7 +21,7 @@
   /* o motor chama ao abrir um tema */
   J.marcaDia = () => { const o = dias(), k = chaveDia(new Date()), d = o[k] || {}; d.a = (d.a || 0) + 1; o[k] = d; grava(o); };
   J.diasEstudados = () => dias();
-  const estudou = (d) => !!d && ((d.a || 0) > 0 || d.m === 1);
+  const estudou = (d) => !!d && ((d.a || 0) > 0 || d.m === 1 || (d.f || 0) >= 60); /* α 8.5: 1 minuto ou mais no modo foco (assets/estudo.js) também conta */
 
   const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   const SEMANA = ["D", "S", "T", "Q", "Q", "S", "S"];
@@ -41,8 +41,8 @@
       let conta = 0;
       for (let d = 1; d <= n; d++) {
         const k = ano + "-" + dois(mes + 1) + "-" + dois(d), x = o[k], fut = k > hk, cl = ["bn-dia"];
-        if (x && x.a > 0) cl.push("auto"); if (x && x.m === 1) cl.push("mao"); if (k === hk) cl.push("hoje"); if (fut) cl.push("futuro"); if (estudou(x)) conta++;
-        const dica = (d + "/" + dois(mes + 1)) + (x && x.a > 0 ? ` · ${x.a} ${x.a === 1 ? "tema aberto" : "temas abertos"}` : "") + (x && x.m === 1 ? " · marcado por você" : "") + (fut ? "" : " · clique para marcar ou desmarcar");
+        if (x && (x.a > 0 || (x.f || 0) >= 60)) cl.push("auto"); if (x && x.m === 1) cl.push("mao"); if (k === hk) cl.push("hoje"); if (fut) cl.push("futuro"); if (estudou(x)) conta++;
+        const dica = (d + "/" + dois(mes + 1)) + (x && x.a > 0 ? ` · ${x.a} ${x.a === 1 ? "tema aberto" : "temas abertos"}` : "") + (x && (x.f || 0) >= 60 ? ` · ${Math.round(x.f / 60)} min de foco` : "") + (x && x.m === 1 ? " · marcado por você" : "") + (fut ? "" : " · clique para marcar ou desmarcar");
         h += `<button type="button" class="${cl.join(" ")}" data-k="${k}" style="--i:${d}" title="${dica}" aria-label="${dica}" aria-pressed="${estudou(x)}"${fut ? " disabled" : ""}>${d}</button>`;
       }
       grade.innerHTML = h; grade.classList.remove("vai-esq", "vai-dir"); void grade.offsetWidth; if (dir) grade.classList.add(dir > 0 ? "vai-esq" : "vai-dir");

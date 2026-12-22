@@ -6,7 +6,7 @@
      (no cartão Línguas), a busca do Jarvis e a engrenagem de personalização, SEM animação (pedido do autor).
    - Sair do perfil VOLTA A VISITANTE (α 8.5, pedido do autor): o acesso inteiro é apagado.
    - Progresso separado por perfil (α 8.5, ideia 11 do autor): só as chaves de PROGRESSO (temas feitos, marcas ● X /, primeira
-     tentativa, chefões, "onde parei" e o calendário) trocam de lugar; configurações e estados de ferramenta continuam comuns.
+     tentativa, chefões, "onde parei", favoritos, notas, marca-texto e o calendário) trocam de lugar; configurações e estados de ferramenta continuam comuns.
      O progresso de quem está no navegador fica nas próprias chaves; o dos outros fica guardado em jarvis:espaco:<nome>
      (jarvis:espaco:~visitante para quem não está em perfil); o dono do que está nas chaves fica em jarvis:espaco-dono.
      Na PRIMEIRA vez que um perfil entra, ele herda o progresso que já estava no navegador (o visitante não abre nada, então
@@ -54,7 +54,7 @@
   }
   /* ---------- progresso separado por perfil ---------- */
   const K_DONO = "jarvis:espaco-dono", K_BACKUP = "jarvis:backup:antes-perfis", VISIT = "~visitante";
-  const PROG = /^(fisica|mat|qui|rus|ale|san|jap):(feitos$|ultimo:|marca:|resultado:|chefao:|vencido:)/;
+  const PROG = /^(fisica|mat|qui|rus|ale|san|jap):(feitos$|favoritos$|ultimo:|marca:|resultado:|chefao:|vencido:|nota:|grifo:)/;
   const ehProg = (k) => k === "jarvis:dias" || PROG.test(k);
   const chavesProg = () => { const o = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (ehProg(k)) o.push(k); } } catch (e) {} return o; };
   const grava = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } };

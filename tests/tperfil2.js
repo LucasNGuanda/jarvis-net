@@ -89,7 +89,7 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
   await p.goto(RAIZ + '#/perfil'); await p.waitForSelector('.pp.pronto'); await p.waitForTimeout(900);
   const num = await p.evaluate(() => [...document.querySelectorAll('.pp-num b')].map((b) => b.textContent).join(','));
   /* feitos: MB01..03 = 3; tentados: MB01-1, MB01-2, MB02-1, MB02-3, MB02-4, JG01-1 = 6; certos 3 → 50%; chefões 1; dias 2 */
-  conf(num === '3,6,50,1,2', 'números do perfil contados na hora (3 feitos, 6 tentados, 50%, 1 chefão, 2 dias)', num);
+  conf(num === '3,6,50,1,2,0', 'números do perfil contados na hora (3 feitos, 6 tentados, 50%, 1 chefão, 2 dias, 0 min de foco)', num);
   conf(await p.evaluate(() => document.querySelector('.pp-nome').textContent === 'Ana'), 'a página mostra o nome do perfil');
   const mats = await p.evaluate(() => [...document.querySelectorAll('.pp-mat b')].map((b) => b.textContent).join(','));
   conf(mats === 'Matemática,Japonês', 'só as matérias com progresso aparecem', mats);

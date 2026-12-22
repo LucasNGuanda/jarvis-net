@@ -1070,8 +1070,8 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .jv-mat::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cor) 22%,transparent),transparent 60%)}
 .jv-mat.inclina::before{opacity:1}
 /* (8) tela de abertura */
-#abertura{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);pointer-events:none;transition:opacity .45s;animation:abSome .45s 3s forwards}
-#abertura.sai{opacity:0}
+#jv-abertura{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);pointer-events:none;transition:opacity .45s;animation:abSome .45s 3s forwards}
+#jv-abertura.sai{opacity:0}
 .ab-logo{font:800 64px/1 var(--f-text);letter-spacing:.02em;background:linear-gradient(90deg,var(--mC),var(--mA),var(--mO));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:abLogo 1.2s ease-out both,abBrilho 2.4s linear infinite}
 .ab-barra{width:140px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .ab-barra span{display:block;width:40%;height:100%;border-radius:3px;background:var(--acc);animation:abBarra 1s ease-in-out infinite}
@@ -1100,7 +1100,7 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .topo .aba svg{transition:transform .2s}
 .topo .aba:hover svg{animation:abaBalanca .5s ease-in-out}
 @keyframes abaBalanca{30%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(8deg)}}
-@media (prefers-reduced-motion:reduce){.jv-letras.pula .jv-l,.jv-mat.inclina,#abertura,.ab-logo,.ab-barra span,.chefao.destrava .conteudo,.rev-painel:not([hidden]),#pagina.entra,.mod>button:hover .letra,.topo .aba:hover svg{animation:none!important}.jv-mat.inclina{transform:none}#abertura{display:none}}
+@media (prefers-reduced-motion:reduce){.jv-letras.pula .jv-l,.jv-mat.inclina,#jv-abertura,.ab-logo,.ab-barra span,.chefao.destrava .conteudo,.rev-painel:not([hidden]),#pagina.entra,.mod>button:hover .letra,.topo .aba:hover svg{animation:none!important}.jv-mat.inclina{transform:none}#jv-abertura{display:none}}
 
 /* α 8.5: desenho e cor do perfil (ideias 9 e 10) */
 .jv-pf-av.letra{background:color-mix(in srgb,var(--pf,var(--acc)) 20%,transparent);color:var(--pf,var(--acc));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--pf,var(--acc)) 55%,transparent)}
@@ -1126,7 +1126,7 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .pp-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pf) 18%,transparent);color:var(--pf);box-shadow:0 0 0 2px color-mix(in srgb,var(--pf) 55%,transparent);font:700 28px var(--f-text)}
 .pp-av svg{width:36px;height:36px}.pp-av .jv-pf-letra{font-size:28px}
 .pp-nome{margin:0;font-size:30px}.pp-sub{margin:4px 0 0;color:var(--ink2)}
-.pp-numeros{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pp-numeros{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .pp-num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
 .pp-num b{display:block;font-size:28px;color:var(--acc);font-variant-numeric:tabular-nums}
 .pp-num span{font-size:12.5px;color:var(--ink3)}
@@ -1154,3 +1154,55 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .jv-ola{margin:2px 0 0;text-align:center;font-size:15px;color:var(--ink3);animation:jvOla .6s ease both}
 @keyframes jvOla{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.jv-ola{animation:none}}
+
+/* α 8.5: ferramentas de estudo do tema (assets/estudo.js) */
+#leitura-barra{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none}
+#leitura-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mod,var(--acc)),color-mix(in srgb,var(--mod,var(--acc)) 50%,#fff));box-shadow:0 0 8px color-mix(in srgb,var(--mod,var(--acc)) 60%,transparent);transition:width .12s linear}
+.est-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}
+.est-barra button{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:13px var(--f-text);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.est-barra button svg{width:16px;height:16px}
+.est-barra button:hover{border-color:var(--mod,var(--acc));color:var(--ink)}
+.est-barra button[aria-pressed=true],.est-barra button.tem{border-color:var(--mod,var(--acc));color:var(--mod,var(--acc));background:color-mix(in srgb,var(--mod,var(--acc)) 10%,var(--card))}
+.est-barra [data-e=fav].on svg{fill:currentColor}
+.est-barra [data-e=fav].pulo svg{animation:favPulo .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes favPulo{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-12deg)}100%{transform:scale(1)}}
+.est-aviso{font-size:12.5px;color:var(--ink3)}
+.est-nota{margin:8px 0 6px;animation:revAbre .25s ease-out}
+.est-nota label{display:grid;gap:6px;font-size:13px;color:var(--ink3)}
+.est-nota textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:90px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14.5px/1.5 var(--f-text)}
+.est-nota textarea:focus{outline:none;border-color:var(--mod,var(--acc))}
+.est-nota-rod{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:4px}
+mark.grifo{background:color-mix(in srgb,#f5d90a 38%,transparent);color:inherit;border-radius:3px;padding:0 1px;animation:grifoEntra .35s ease-out}
+@keyframes grifoEntra{from{background:color-mix(in srgb,#f5d90a 0%,transparent)}}
+.grifando .secao{cursor:text}.grifando mark.grifo{cursor:pointer}.grifando mark.grifo:hover{outline:1px dashed var(--ink3)}
+/* relógio de foco e de simulado */
+.est-relogio{position:fixed;right:22px;bottom:22px;z-index:70;width:250px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:relEntra .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes relEntra{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.est-relogio .er-tit{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.est-relogio .er-tempo{font:700 38px/1.1 var(--f-text);font-variant-numeric:tabular-nums;margin:4px 0 8px;color:var(--ink)}
+.est-relogio .er-tempo.fim{color:var(--mod,var(--acc));animation:relPisca 1.2s ease-in-out 3}
+@keyframes relPisca{50%{opacity:.35}}
+.est-relogio .er-arco{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px;position:relative}
+.est-relogio .er-arco::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p));background:var(--mod,var(--acc));transition:transform .25s linear}
+.est-relogio .er-info{font-size:12.5px;color:var(--ink3);margin-bottom:10px}
+.est-relogio .er-bts{display:flex;flex-wrap:wrap;gap:6px}
+.est-relogio .er-bts button{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg,transparent);color:var(--ink2);font:13px var(--f-text);cursor:pointer}
+.est-relogio .er-bts button[aria-pressed=true],.est-relogio .er-bts button.pri{border-color:var(--mod,var(--acc));color:var(--mod,var(--acc))}
+.est-relogio .er-msg{font-size:13px;color:var(--ink2);margin:10px 0 0}
+/* modo foco: some o que distrai */
+body.modo-foco .menu,body.modo-foco .topo,body.modo-foco #bt-menu{opacity:0;pointer-events:none;transition:opacity .35s}
+body.modo-foco .principal{margin-left:0;transition:margin-left .35s}
+body.modo-foco #pagina{max-width:860px;margin:0 auto}
+/* modo simulado: sem dica, sem resolução, sem correção */
+body.modo-sim #pagina .ex .revela,body.modo-sim #pagina .ex .ex-par,body.modo-sim #pagina .ex .ex-prim,body.modo-sim #pagina .chefao{display:none}
+body.modo-sim #pagina .ex .alt.sim-escolha{border-color:var(--mod,var(--acc));background:color-mix(in srgb,var(--mod,var(--acc)) 14%,transparent);box-shadow:0 0 0 1px var(--mod,var(--acc))}
+.sim-cartao{margin:30px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--mod,var(--acc));background:var(--card);animation:revAbre .4s ease-out}
+.sim-cartao h2{margin:0 0 6px;font-size:20px}
+.sim-tempo,.sim-obs{color:var(--ink3);font-size:13.5px}.sim-nota{font-size:16px}.sim-nota .g{color:#e5484d}.sim-nota .f{color:#f5a524}
+.sim-linha{display:grid;gap:4px;font-size:13px;color:var(--ink3);margin:10px 0}
+.sim-linha input{font:15px ui-monospace,monospace;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg,transparent);color:var(--ink)}
+.sim-tab{border-collapse:collapse;width:100%;font-size:14px}
+.sim-tab th,.sim-tab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sim-tab tr.grave td{background:color-mix(in srgb,#e5484d 18%,transparent)}.sim-tab tr.fragil td{background:color-mix(in srgb,#f5a524 16%,transparent)}
+.sim-tab tr.erro td:last-child{color:#e5484d}.sim-tab tr.ok td:last-child{color:#30a46c}
+@media (prefers-reduced-motion:reduce){#leitura-barra i,.est-barra button,.est-relogio .er-arco::after{transition:none}.est-relogio,.sim-cartao,.est-nota,mark.grifo,.est-relogio .er-tempo.fim,.est-barra [data-e=fav].pulo svg{animation:none}body.modo-foco .menu,body.modo-foco .topo,body.modo-foco .principal{transition:none}}
