@@ -1429,6 +1429,6 @@ O histórico acima usa os códigos antigos.
 ## Problemas conhecidos
 - Depois que o LED queima, é preciso baixar a tensão/subir R antes de "Trocar o LED"; senão ele queima de novo na hora (é física, mas pode confundir).
 
-## Modo Ultimate, parte 3 (22/12/2026; branch, fora do `main`, versão continua α 8.9)
+## Modo Ultimate, parte 3 (22/12/2026; no `main` e publicado na α 9.0)
 - Comando de voz, temas, efeitos, despedida, protetor de tela, sete entradas, voz melhorada, padrões "chefe" e São Paulo. `tultimate` sem falha.
 - Não testado: microfone e reconhecimento de verdade (simulados), a voz de verdade (nunca ouvida), celular e toque.

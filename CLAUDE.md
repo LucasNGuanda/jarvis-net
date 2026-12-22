@@ -606,7 +606,7 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 ## α 8.9 (22/12/2026)
 - A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Junta no main"): o modo Ultimate, partes 1 e 2.
 
-## Modo Ultimate, parte 3 (pedido do autor, 22/12/2026: ideias 12 e 16 a 20; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+## Modo Ultimate, parte 3 (pedido do autor, 22/12/2026: ideias 12 e 16 a 20; no `main` e publicado na α 9.0)
 - **Padrões:** o Jarvis chama de "chefe" e o clima é o de São Paulo (coordenadas da busca de cidades da Open-Meteo: −23,5475 / −46,63611), a pedido do autor; a cidade fica no código público. `cidade: null` no `jarvis:ultimate-cfg` = sem clima.
 - **Comando de voz** (botão "🎤 comando de voz", Web Speech do navegador, pt-BR, aperta e fala): `J.ultimate.comando(texto)` entende abrir uma matéria, abrir e recolher os painéis, horas, data, clima, procurar (põe o texto na busca), tema, música, protetor de tela, ajuda, obrigado, oi e sair; o que não entende ele diz que não entendeu. **No Chrome o áudio do que se fala vai para o reconhecimento do Google** (dito no painel); o site recebe só o texto.
 - **O núcleo reage à voz:** com o microfone (só enquanto ouve um comando), o nível e o espectro são MEDIDOS (`AnalyserNode`): baixinho mexe pouco, grito estoura em raios e ondas. Enquanto o Jarvis fala, o movimento é ESTIMADO pelas sílabas do texto (o navegador não entrega o som da voz sintetizada ao site), sincronizado pelas palavras quando o navegador avisa.
@@ -614,3 +614,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - **Temas** (16): dourado, azul elétrico, vermelho e dourado, verde (`TEMAS` em `ultimate.js`; no CSS, variáveis `--uo`, `--ua` e derivadas dentro de `.ult`). **Efeitos** (17): varredura, falhas de holograma de vez em quando, rastro do mouse, colunas de dados nas laterais, satélites nos anéis, moldura hexagonal, anel de barras da voz. **Despedida** (18): "Até logo, <nome>." com os minutos de modo foco e os temas abertos HOJE (de `jarvis:dias`; sem estudo, "Sistemas em espera."), falada e num aviso. **Protetor de tela** (19): só ADM, depois de 5 minutos parado (2, 5 ou 10 no painel; desligável), a esfera com o relógio; qualquer movimento volta; não liga o modo nem fala. **Entradas por dia da semana** (20): constelação, espiral, grade, chuva, vórtice duplo, explosão reversa, anéis (`J._ultEntrada` força uma, para testes e vídeos).
 - Os painéis desviam dos quadros dos cantos (o da direita cresce quando o clima chega).
 - Teste: `tultimate` (microfone, reconhecimento e voz simulados; o microfone é um tom de volume controlado que o site mede de verdade).
+
+## α 9.0 (22/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Junta e publica"): o modo Ultimate, parte 3.
