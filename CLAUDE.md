@@ -631,7 +631,7 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 ## α 9.3 (22/12/2026)
 - A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("pode publicar"): a pergunta do tempo livre vira recomendação, as horas só respondem a pergunta de relógio e a recomendação ganhou ~60 palavras-chave.
 
-## Conversação em russo (pedido do autor, 22/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+## Conversação em russo (pedido do autor, 22/12/2026; no `main` e publicado na α 9.4)
 - **Aba-ferramenta nova do Russo, "Conversação"** (`pagina: "conversaRu"`, área `rusconv`, rota `#/russo-conversa`). O Jarvis faz um personagem; ele fala em russo e embaixo aparece uma **ORDEM, sempre em russo** ("diga que você quer café com açúcar"), que o aluno tem de cumprir respondendo em russo, falando (reconhecimento de voz do navegador, ru-RU) ou digitando (teclado cirílico da tela). Três conversas: 1 café (atendente), 2 na rua (pedir o caminho do metrô), 3 um colega novo.
 - **Leitura da resposta por palavras-chave, sem IA** (`SIM.ruConvAvalia`): cumpriu → a cena anda; entendeu-se mas contraria a ordem (cartão em vez de dinheiro) → "ordem não cumprida"; nada reconhecido → o personagem diz que não entendeu, e a resposta fica em `rus:conversa-naoentendi` (lista na página, com copiar), para o autor mandar e a palavra entrar nas chaves.
 - **Três níveis** (`rus:conversa.nivel`): fácil = fala em russo + tradução, ordem traduzida, botão de dica; médio = só o russo; difícil = só a voz (sem voz russa no navegador, ou com a voz desligada, o texto aparece). No fim do difícil, "ver o que foi dito" mostra tudo.
@@ -641,3 +641,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - **Entrada pelo modo Ultimate:** "modo conversação" (digitado ou falado; também "quero conversar") → "de qual idioma?" (`conversa.pergunta` em `assets/ultimate-respostas.js`); russo → `#/russo-conversa` (a página abre com "Modo conversação em russo"); alemão, japonês ou sânscrito → "ainda não está disponível"; qualquer outro (francês…) → "não entendi" (depois de 3 seguidos, sai da pergunta); "cancela" sai. Frases editáveis em `conversa.*`.
 - Teste: `node tests/tconversa.js` (voz e reconhecimento falsos; respostas certas montadas das chaves, erradas trocadas pela ordem contrária; as três conversas em 177 sorteios; níveis; perguntas conferidas pela tradução da fonte; cenários; Ultimate). Prova: com a leitura estragada (aceita tudo), 4 falhas.
 - **O som nunca foi ouvido por mim** (voz russa e reconhecimento de voz: testados só com versões falsas). O progresso da conversação (`rus:conversa-feitas`) ainda não é separado por perfil.
+
+## α 9.4 (22/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publicar α 9.4"): a aba Conversação do russo (3 conversas com 3 cenários sorteados cada, ordem em russo, 3 níveis, perguntas de compreensão, marca de concluída) e a entrada pelo modo Ultimate ("modo conversação" → idioma).
