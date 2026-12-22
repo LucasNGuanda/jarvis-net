@@ -1018,3 +1018,41 @@ a.jv-mat:not(.sem-acesso):hover .lv-fechado,a.jv-mat:not(.sem-acesso):focus-visi
 a.jv-mat:not(.sem-acesso):hover .lv-aberto,a.jv-mat:not(.sem-acesso):focus-visible .lv-aberto,.jv-mat-idioma:hover .lv-aberto,.jv-mat-idioma.aberto .lv-aberto,.jv-mat-idioma:focus-within .lv-aberto{transform:scaleX(1);opacity:1}
 a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visible .lv-folha,.jv-mat-idioma:hover .lv-folha,.jv-mat-idioma.aberto .lv-folha,.jv-mat-idioma:focus-within .lv-folha{animation:lvFolha 1.7s ease-in-out .5s infinite}
 @media (prefers-reduced-motion:reduce){.jv-ic svg *{animation:none!important;transition:none!important}}
+
+/* α 8.5: barra "Bônus" (assets/bonus.js): fica à esquerda, embaixo do botão do perfil; abre e fecha pela aba */
+.jv-bonus{position:fixed;left:0;top:74px;z-index:25;display:flex;align-items:flex-start;transform:translateX(calc(-100% + 34px));transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.jv-bonus.aberto{transform:none}
+.bn-corpo{order:1;width:262px;max-height:calc(100vh - 160px);overflow:auto;background:var(--card);border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bn-aba{order:2;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;width:34px;padding:12px 0;background:var(--card);border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s}
+.bn-aba:hover,.bn-aba:focus-visible{color:var(--acc);border-color:var(--acc)}
+.bn-aba-txt{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.06em}
+.bn-aba-seta{transition:transform .3s;transform:rotate(180deg)}
+.jv-bonus.aberto .bn-aba-seta{transform:none}
+.bn-tit{margin:0 0 10px;font-size:16px;letter-spacing:.02em;background:linear-gradient(90deg,var(--acc),var(--mK2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bn-sec h3{margin:0 0 8px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.bn-cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bn-mes{font-size:14px;text-transform:capitalize}
+.bn-seta{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.bn-seta:hover{border-color:var(--acc);color:var(--acc)}
+.bn-sem,.bn-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.bn-sem span{font-size:11px;color:var(--ink3)}
+.bn-dia{position:relative;aspect-ratio:1;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink2);font:inherit;font-size:12px;cursor:pointer;padding:0;transition:background .2s,color .2s,transform .15s}
+.bn-dia:hover:not(:disabled){border-color:var(--line);transform:scale(1.08)}
+.bn-dia.vazio{pointer-events:none}
+.bn-dia.futuro{color:var(--ink3);opacity:.45;cursor:default}
+.bn-dia.hoje{border-color:var(--acc);color:var(--ink);font-weight:700}
+.bn-dia.auto{background:color-mix(in srgb,var(--acc) 30%,transparent);color:var(--ink)}
+.bn-dia.mao::after{content:"";position:absolute;right:3px;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--mK2)}
+.bn-dia.mao:not(.auto){background:color-mix(in srgb,var(--mK2) 22%,transparent);color:var(--ink)}
+.bn-grade.vai-esq .bn-dia,.bn-grade.vai-dir .bn-dia{animation:bnEntra .32s calc(var(--i,0) * 8ms) both}
+.bn-grade.vai-dir .bn-dia{animation-name:bnEntraD}
+.bn-dia.pulou{animation:bnPula .35s}
+@keyframes bnEntra{from{opacity:0;transform:translateX(12px)}}
+@keyframes bnEntraD{from{opacity:0;transform:translateX(-12px)}}
+@keyframes bnPula{40%{transform:scale(1.25)}}
+.bn-conta{margin:8px 0 2px;font-size:13px;color:var(--ink)}
+.bn-leg{margin:0;font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bn-pt{display:inline-block;width:9px;height:9px;border-radius:3px}
+.bn-pt.auto{background:color-mix(in srgb,var(--acc) 45%,transparent)}
+.bn-pt.mao{background:var(--mK2);border-radius:50%;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.jv-bonus,.bn-aba-seta,.bn-dia{transition:none}.bn-grade .bn-dia,.bn-dia.pulou{animation:none!important}}

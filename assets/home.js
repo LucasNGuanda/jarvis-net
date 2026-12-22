@@ -155,7 +155,7 @@
         cx.addEventListener("mouseleave", () => { if (!cx.classList.contains("aberto") && cx.contains(document.activeElement)) document.activeElement.blur(); }); /* sem isso, o foco de um clique segura o menu aberto */
         document.addEventListener("click", fora); document.addEventListener("keydown", tecla); } }
     if (jarvisLivre) J.busca.monta(el.querySelector(".jv-pergunta"), "home");
-    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
+    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); if (J.bonus) J.bonus(el.querySelector(".jv")); /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
   };
   /* rota de uma matéria registrada que ainda não existe (ex.: #/quimica/inicio): nunca tela em branco */
   J.emBreve = (el, m) => {

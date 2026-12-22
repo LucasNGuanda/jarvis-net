@@ -821,6 +821,7 @@
   function pgTema(el, info, ancora) {
     const def = F.temas[info.chave];
     temaAtual = info.cod; exercicios = []; fila = [];
+    if (window.JARVIS && JARVIS.marcaDia) JARVIS.marcaDia(); /* α 8.5: calendário da barra Bônus (assets/bonus.js) */
     document.documentElement.style.setProperty("--mod", `var(${info.mod.cor})`);
     const corpo = def.html(F);
     el.innerHTML = `<div class="cab-tema"><div class="sobre"><span>${info.mod.letra} · ${info.mod.nome}</span></div>
