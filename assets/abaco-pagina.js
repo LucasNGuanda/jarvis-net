@@ -8,16 +8,32 @@
 (function () {
   "use strict";
   const J = window.JARVIS || (window.JARVIS = {}), CH = "jarvis:abaco";
-  J.abacoCfg = () => { try { const o = JSON.parse(localStorage.getItem(CH)); return o && typeof o === "object" ? { ligado: !!o.ligado, op: o.op && typeof o.op === "object" ? o.op : {} } : { ligado: false, op: {} }; } catch (e) { return { ligado: false, op: {} }; } };
-  J.abacoGrava = (patch) => { const c = J.abacoCfg(); const n = Object.assign(c, patch); try { localStorage.setItem(CH, JSON.stringify(n)); } catch (e) {} sincroniza(); return n; };
+  /* jarvis:abaco = { ligado, nivel, op, visuais: [{ n: nome, op }] } (visuais = "Meus visuais" da oficina, até 12) */
+  const VIS_MAX = 12, NOME_MAX = 20;
+  J.abacoCfg = () => { let o = null; try { o = JSON.parse(localStorage.getItem(CH)); } catch (e) {} if (!o || typeof o !== "object") o = {};
+    const vis = Array.isArray(o.visuais) ? o.visuais.filter((v) => v && typeof v.n === "string" && v.n.trim() && v.op && typeof v.op === "object").slice(0, VIS_MAX).map((v) => ({ n: v.n.trim().slice(0, NOME_MAX), op: v.op })) : [];
+    return { ligado: !!o.ligado, nivel: typeof o.nivel === "string" ? o.nivel : undefined, op: o.op && typeof o.op === "object" ? o.op : {}, visuais: vis }; };
+  J.abacoGrava = (patch) => { const c = J.abacoCfg(); const n = Object.assign(c, patch); if (n.nivel === undefined) delete n.nivel; try { localStorage.setItem(CH, JSON.stringify(n)); } catch (e) {} sincroniza(); return n; };
   J.abacoPode = () => !!(window.ACESSO ? window.ACESSO.materia("abaco") : true);
   J.abacoLigado = () => J.abacoPode() && J.abacoCfg().ligado;
   /* opções do ábaco válidas (dado estragado volta ao padrão) */
-  J.abacoOp = (extra) => { const A = window.ABACO, o = Object.assign({}, A ? A.PADRAO : {}), s = J.abacoCfg().op;
+  J.abacoValida = (s) => { const A = window.ABACO, o = Object.assign({}, A ? A.PADRAO : {}); s = s && typeof s === "object" ? s : {};
     if (A) { if (A.MADEIRAS[s.madeira]) o.madeira = s.madeira; if (A.CONTAS[s.contas]) o.contas = s.contas; if (A.HASTES[s.haste]) o.haste = s.haste; if (A.BARRAS[s.barra]) o.barra = s.barra; if (A.PANOS[s.pano]) o.pano = s.pano; }
     if ([13, 17, 21, 23].includes(s.hastes)) o.hastes = s.hastes; if (typeof s.angulo === "number" && s.angulo >= 0 && s.angulo <= 25) o.angulo = s.angulo;
     ["algarismos", "som"].forEach((k) => { if (typeof s[k] === "boolean") o[k] = s[k]; }); if (s.mola === "suave" || s.mola === "rapida") o.mola = s.mola;
-    return Object.assign(o, extra || {}); };
+    return o; };
+  J.abacoOp = (extra) => Object.assign(J.abacoValida(J.abacoCfg().op), extra || {});
+  /* "Meus visuais": guarda TODAS as escolhas de aparência de uma vez, com um nome; mesmo nome (sem diferença de maiúsculas) substitui */
+  J.ABACO_VIS = ["madeira", "contas", "haste", "barra", "pano", "hastes", "angulo", "mola", "algarismos", "som"];
+  J.abacoVisuais = () => J.abacoCfg().visuais;
+  J.abacoSalvaVisual = (nome, op) => { nome = String(nome || "").trim().slice(0, NOME_MAX); const c = J.abacoCfg(), l = c.visuais;
+    if (!nome) { let k = l.length + 1; while (l.some((v) => v.n.toLowerCase() === ("visual " + k))) k++; nome = "Visual " + k; }
+    const v = J.abacoValida(op), so = {}; J.ABACO_VIS.forEach((k) => (so[k] = v[k]));
+    const i = l.findIndex((x) => x.n.toLowerCase() === nome.toLowerCase());
+    if (i >= 0) l[i] = { n: nome, op: so }; else { if (l.length >= VIS_MAX) return { ok: false, motivo: "cheio" }; l.push({ n: nome, op: so }); }
+    J.abacoGrava({ visuais: l }); return { ok: true, nome, troca: i >= 0 }; };
+  J.abacoApagaVisual = (i) => { const l = J.abacoCfg().visuais; if (i < 0 || i >= l.length) return false; l.splice(i, 1); J.abacoGrava({ visuais: l }); return true; };
+  J.abacoIgualVisual = (op, vis) => { const a = J.abacoValida(op), b = J.abacoValida(vis); return J.ABACO_VIS.every((k) => a[k] === b[k]); };
   /* trava: o roteador (assets/app.js) pergunta antes de desenhar qualquer página de uma matéria */
   J.trava = (mat, pag) => {
     if (mat !== "abaco" || J.abacoLigado()) return false;
