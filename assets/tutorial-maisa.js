@@ -37,7 +37,7 @@
     { t: "Fazer uma conta", rota: "#/abaco-contas", sel: "#ab-rodada canvas.ab3", h: `A conta aparece em cima do ábaco. Mostre a resposta nas contas (a última haste, à direita, é a das <b>unidades</b>) e aperte <b>Conferir</b> ou a tecla Enter. Também dá para digitar: os algarismos entram pela direita, como numa calculadora.<br><br>Embaixo ficam <b>Zerar o ábaco</b>, <b>Mostrar a resposta</b> e <b>Nova rodada</b>.` },
     /* ---------- alemão ---------- */
     { t: "Agora, o alemão", rota: "#/home", sel: ".jv-mat-idioma", h: `O alemão fica no cartão <b>Línguas</b>: passe o mouse em cima (ou clique) e aparece o menu com os idiomas; escolha <b>Alemão</b>.` },
-    { t: "As abas do alemão", rota: "#/alemao", sel: ".topo .abas", h: `O alemão tem duas abas: <b>Gramática</b> (21 lições, do alfabeto ao discurso indireto) e <b>Leitura e tradução</b> (8 lições, com frases e textos de verdade).` },
+    { t: "As abas do alemão", rota: "#/alemao", sel: ".topo .abas", h: `O alemão tem três abas: <b>Gramática</b> (21 lições, do alfabeto ao discurso indireto), <b>Leitura e tradução</b> (8 lições, com frases e textos de verdade) e <b>Conversação</b> (conversas com o Jarvis, que vem já já).` },
     { t: "A lista de lições", rota: "#/alemao", sel: ".modc", h: `Aqui ficam as lições, em ordem. É bom começar pela primeira, a <b>DG01</b> (alfabeto e pronúncia). Vou abrir ela para você ver como é uma lição.` },
     { t: "Uma lição: a pergunta", rota: "#/alemao/DG01", sel: "#abertura", h: `Toda lição começa com uma <b>pergunta</b> para você pensar antes de estudar.` },
     { t: "Chuta antes de ver", rota: "#/alemao/DG01", sel: ".chute", h: `O <b>“chuta antes de ver”</b>: escolha um palpite antes de ler a explicação. Errar aqui não conta nada.` },
@@ -47,6 +47,18 @@
     { t: "Exercício: as dicas", rota: "#/alemao/DG01", sel: ".ex .rev-bts", h: `Travou? Abra a <b>Dica 1</b>; se ainda não sair, a <b>Dica 2</b>; e só no fim a <b>resposta e resolução</b>.` },
     { t: "Notas, marca-texto e foco", rota: "#/alemao/DG01", sel: ".est-barra", h: `No alto de cada lição fica esta barra: <b>Favoritar</b> guarda a lição, <b>Notas</b> abre um bloco de anotações que se salva sozinho, <b>Marca-texto</b> grifa um trecho e o <b>Modo foco</b> esconde o resto da tela e liga um relógio de estudo.` },
     { t: "Leitura e tradução", rota: "#/alemao-leitura", sel: ".modc", h: `Na aba <b>Leitura e tradução</b> ficam frases e textos com um <b>leitor</b>: clique numa palavra e ele mostra o que ela é; o botão <b>mostrar tradução</b> mostra a frase em português.` },
+    /* Conversação em alemão (22/12/2026, pedido do autor: "lembra de adicionar no tutorial de alemão da Maisa a parte de
+       conversação"): o primeiro passo espera ela escolher uma conversa ("Fazer por mim" abre a da padaria); os seguintes abrem
+       a da padaria para mostrar a tela (abrir e começar não marca nada). */
+    { t: "Conversar em alemão", rota: "#/alemao-conversa", sel: ".cv-cartao", pede: "Clique numa das três conversas.",
+      espera: () => !!(window.DECONV && DECONV.estado().tela !== "escolha"), faz: () => { if (window.DECONV) DECONV.abre("baeckerei"); },
+      h: `Na aba <b>Conversação</b>, o Jarvis vira um personagem e conversa com você em alemão. São três conversas: <b>na padaria</b>, <b>a caminho da estação</b> e <b>um colega novo</b>; o desenho muda a cada vez. <b>Clique numa delas</b> (esta é a primeira; as outras estão ao lado).` },
+    { t: "Conversação: o nível", rota: "#/alemao-conversa", sel: ".cv-niveis", precisa: ".cv", antes: () => { if (window.DECONV && DECONV.estado().tela === "escolha") DECONV.abre("baeckerei"); },
+      h: `Antes de começar, escolha o nível: <b>Fácil</b> (aparece a tradução em português), <b>Médio</b> (só o alemão) ou <b>Difícil</b> (só a voz). Para começar, é bom o <b>Fácil</b>. O botão <b>voz</b>, em cima, liga e desliga o som.` },
+    { t: "Conversação: a ordem", rota: "#/alemao-conversa", sel: ".cv-ordem", precisa: ".cv", antes: () => { if (!window.DECONV) return; if (DECONV.estado().tela === "escolha") DECONV.abre("baeckerei"); if (DECONV.estado().tela === "intro") DECONV.comeca(); },
+      h: `Começou: a pessoa do balcão fala, e aqui embaixo aparece a <b>ordem</b>, sempre em alemão (no Fácil, com a tradução embaixo). Faça o que ela manda: se a ordem pede um pretzel, peça um pretzel. Uma resposta que contraria a ordem dá <b>“ordem não cumprida”</b>.` },
+    { t: "Conversação: responder", rota: "#/alemao-conversa", sel: ".cv-resp", precisa: ".cv", antes: () => { if (!window.DECONV) return; if (DECONV.estado().tela === "escolha") DECONV.abre("baeckerei"); if (DECONV.estado().tela === "intro") DECONV.comeca(); },
+      h: `Responda em alemão: digite e aperte <b>Responder</b> (ou Enter), ou aperte o <b>microfone</b> e fale. O botão <b>ä ö ü ß</b> abre as letras com trema, mas também vale escrever sem elas (Brotchen ou Broetchen). No Fácil, o botão <b>dica</b> mostra uma resposta possível (quando a fonte tem uma). No fim vêm perguntas sobre o que o personagem disse, e a conversa fica marcada como concluída.` },
     /* ---------- personalizar ---------- */
     { t: "Personalizar o Jarvis", rota: "#/home", sel: ".jv-engrenagem", espera: () => !!document.querySelector(".jv-painel"), faz: abrePainel, pede: "Clique na engrenagem.",
       h: `Agora, deixar o site do seu jeito. Ao lado do campo de busca fica a <b>engrenagem</b>. <b>Clique nela</b> para abrir o painel <b>Personalizar</b>.` },
