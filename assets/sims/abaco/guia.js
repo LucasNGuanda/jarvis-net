@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
