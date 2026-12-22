@@ -1056,3 +1056,48 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .bn-pt.auto{background:color-mix(in srgb,var(--acc) 45%,transparent)}
 .bn-pt.mao{background:var(--mK2);border-radius:50%;margin-left:6px}
 @media (prefers-reduced-motion:reduce){.jv-bonus,.bn-aba-seta,.bn-dia{transition:none}.bn-grade .bn-dia,.bn-dia.pulou{animation:none!important}}
+
+/* α 8.5: animações do site (assets/animacoes.js) */
+/* (2) céu de estrelinhas da tela inicial: atrás de tudo, nunca clicável */
+.jv-ceu{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+/* (3) letras do título: a onda passa pelas letras quando o mouse entra (o degradê continua o do h1) */
+.jv-letras{display:inline}
+.jv-l{position:relative;top:0}
+.jv-letras.pula .jv-l{animation:jvLetra .55s cubic-bezier(.3,1.6,.5,1) calc(var(--i) * 55ms)}
+@keyframes jvLetra{0%,100%{top:0}40%{top:-.16em}70%{top:.03em}}
+/* (5) cartões em 3D: inclinam seguindo o mouse, com um brilho onde o mouse está */
+.jv-mat.inclina{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-3px);transition:transform .08s linear,border-color .15s,box-shadow .15s}
+.jv-mat::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cor) 22%,transparent),transparent 60%)}
+.jv-mat.inclina::before{opacity:1}
+/* (8) tela de abertura */
+#abertura{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);pointer-events:none;transition:opacity .45s;animation:abSome .45s 3s forwards}
+#abertura.sai{opacity:0}
+.ab-logo{font:800 64px/1 var(--f-text);letter-spacing:.02em;background:linear-gradient(90deg,var(--mC),var(--mA),var(--mO));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:abLogo 1.2s ease-out both,abBrilho 2.4s linear infinite}
+.ab-barra{width:140px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.ab-barra span{display:block;width:40%;height:100%;border-radius:3px;background:var(--acc);animation:abBarra 1s ease-in-out infinite}
+@keyframes abLogo{from{opacity:0;transform:scale(.9);letter-spacing:.3em;filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes abBrilho{to{background-position:-200% 0}}
+@keyframes abBarra{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@keyframes abSome{to{opacity:0;visibility:hidden}}
+/* (14) confete */
+.jv-confete{position:fixed;inset:0;width:100vw;height:100vh;z-index:150;pointer-events:none}
+.chefao-venci{margin:12px 0 4px;display:flex;justify-content:flex-end}
+.chefao.destrava .conteudo{animation:chefaoAbre .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes chefaoAbre{from{opacity:0;transform:translateY(10px) scale(.98)}}
+/* (15) dicas e resolução abrem deslizando */
+.rev-painel:not([hidden]){animation:revAbre .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes revAbre{from{opacity:0;transform:translateY(-6px)}}
+.rev-bt{transition:background .15s,border-color .15s,transform .12s}
+.rev-bt:active{transform:scale(.96)}
+/* (28) troca de página: só opacidade no contêiner (transform mexeria nos elementos fixos de dentro) */
+#pagina.entra{animation:pgEntra .3s ease-out}
+@keyframes pgEntra{from{opacity:0}}
+/* (30) menu lateral e abas do topo: a bolinha da letra pula, o código desliza, o desenho da aba balança */
+.mod>button:hover .letra{animation:menuLetra .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes menuLetra{40%{transform:scale(1.22) rotate(-10deg)}70%{transform:scale(.95) rotate(4deg)}}
+.mod li a .cod{transition:transform .15s}
+.mod li a:hover .cod{transform:translateX(3px)}
+.topo .aba svg{transition:transform .2s}
+.topo .aba:hover svg{animation:abaBalanca .5s ease-in-out}
+@keyframes abaBalanca{30%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.jv-letras.pula .jv-l,.jv-mat.inclina,#abertura,.ab-logo,.ab-barra span,.chefao.destrava .conteudo,.rev-painel:not([hidden]),#pagina.entra,.mod>button:hover .letra,.topo .aba:hover svg{animation:none!important}.jv-mat.inclina{transform:none}#abertura{display:none}}

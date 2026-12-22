@@ -80,7 +80,7 @@
     raiz._ouro = setInterval(() => {
       if (!document.body.contains(raiz) || !raiz.classList.contains(raiz._ouroModo)) { clearInterval(raiz._ouro); raiz._ouro = null; return; }
       if (document.hidden || tit.querySelectorAll(".jv-ouro-p").length >= 7) return;
-      const txt = [...h1.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!txt) return;
+      const txt = h1.querySelector(".jv-letras") || [...h1.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!txt) return; /* α 8.5: as letras podem estar em .jv-letras */
       const rg = document.createRange(); rg.selectNodeContents(txt); const r = rg.getBoundingClientRect(), b = tit.getBoundingClientRect();
       const L = raiz._ouroModo === "esmeralda" ? ESM_SIMB : OURO_SIMB, s = document.createElement("span"); s.className = "jv-ouro-p" + (raiz._ouroModo === "esmeralda" ? " esm" : ""); s.setAttribute("aria-hidden", "true"); s.textContent = L[Math.floor(Math.random() * L.length)];
       s.style.left = (r.left - b.left + r.width * (0.06 + 0.88 * Math.random())).toFixed(1) + "px"; s.style.top = (r.top - b.top + r.height * (0.35 + 0.4 * Math.random())).toFixed(1) + "px";
@@ -155,7 +155,7 @@
         cx.addEventListener("mouseleave", () => { if (!cx.classList.contains("aberto") && cx.contains(document.activeElement)) document.activeElement.blur(); }); /* sem isso, o foco de um clique segura o menu aberto */
         document.addEventListener("click", fora); document.addEventListener("keydown", tecla); } }
     if (jarvisLivre) J.busca.monta(el.querySelector(".jv-pergunta"), "home");
-    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); if (J.bonus) J.bonus(el.querySelector(".jv")); /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
+    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); if (J.bonus) J.bonus(el.querySelector(".jv")); { const jv = el.querySelector(".jv"); if (J.letrasTitulo) J.letrasTitulo(jv); if (J.inclinaCartoes) J.inclinaCartoes(jv); if (J.ceu) J.ceu(jv); } /* α 8.5: assets/animacoes.js */ /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
   };
   /* rota de uma matéria registrada que ainda não existe (ex.: #/quimica/inicio): nunca tela em branco */
   J.emBreve = (el, m) => {
