@@ -160,6 +160,8 @@
     el.classList.add("ab3-caixa"); el.appendChild(cv); el.appendChild(viva);
     const g = cv.getContext("2d");
     let N = O.hastes, pts = A.pontos(N), uni = pts.length ? pts[pts.length - 1] : N - 1;
+    /* pontosNaUnidade: os pontos seguem a haste das unidades (nela e a cada três para a esquerda); sem a opção, ficam fixos na barra, como num soroban de verdade */
+    const refazPts = () => { if (!O.pontosNaUnidade) return; pts = []; for (let i = uni; i >= 0; i -= 3) pts.unshift(i); };
     let dig = Array(N).fill(0), contas = [], U = 60, dpr = 1, Wc = 0, Hc = 0, L = {}, spr = null, sprH = null, somb = null, texH = null, texV = null, pano = null;
     let sel = -1, hover = null, arr = null, raf = 0, ouvintes = [], ultimo = 0, focoTeclado = false;
     const molas = { suave: { k: 520, z: 0.55 }, rapida: { k: 1300, z: 0.62 } };
@@ -221,7 +223,10 @@
       const fb = g.createLinearGradient(0, yb0, 0, yb1); fb.addColorStop(0, rgb(tom(bc, B0.metal ? 1.15 : 1))); fb.addColorStop(0.45, rgb(tom(bc, B0.metal ? 0.82 : 0.85))); fb.addColorStop(1, rgb(tom(bc, 0.45))); g.fillStyle = fb; g.fillRect(ix0, yb0, ix1 - ix0, yb1 - yb0);
       g.fillStyle = rgb(tom(bc, 1.3)); g.fillRect(ix0, yb0 - topoBarra, ix1 - ix0, topoBarra);
       if (B0.metal) { const br = g.createLinearGradient(ix0, 0, ix1, 0); br.addColorStop(0, "rgba(255,255,255,0)"); br.addColorStop(0.3, "rgba(255,255,255,.35)"); br.addColorStop(0.42, "rgba(255,255,255,0)"); br.addColorStop(0.75, "rgba(255,255,255,.18)"); br.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = br; g.fillRect(ix0, yb0, ix1 - ix0, (yb1 - yb0) * 0.5); }
-      for (const i of pts) { const x = xH(i), y = (yb0 + yb1) / 2, r = 0.045 * U, gp = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r); gp.addColorStop(0, "#fff"); gp.addColorStop(1, rgb(tom(bc, 0.55))); g.fillStyle = gp; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+      /* pontos das casas: pretos e grandes, com um aro claro para aparecer em qualquer barra (pedido do autor) */
+      for (const i of pts) { const x = xH(i), y = (yb0 + yb1) / 2, r = 0.075 * U;
+        g.fillStyle = "rgba(255,240,200,.9)"; g.beginPath(); g.arc(x, y, r * 1.28, 0, Math.PI * 2); g.fill();
+        const gp = g.createRadialGradient(x - r * 0.35, y - r * 0.35, 0, x, y, r); gp.addColorStop(0, "#3a3a3a"); gp.addColorStop(0.55, "#0b0b0b"); gp.addColorStop(1, "#000"); g.fillStyle = gp; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
       /* sombras das contas e as contas */
       const sx = spr.c.width / dpr, sy = spr.c.height / dpr, ox = spr.cx / dpr, oy = spr.cy / dpr;
       for (let i = 0; i < N; i++) for (const c of contas[i]) g.drawImage(somb, xH(i) - somb.width / dpr / 2 + 0.12 * U, yC(c.y) - somb.height / dpr / 2 + 0.2 * U, somb.width / dpr, somb.height / dpr);
@@ -321,7 +326,10 @@
       if (sel < 0) sel = uni; let ok = true; focoTeclado = true;
       if (e.key === "ArrowLeft") sel = Math.max(0, sel - 1); else if (e.key === "ArrowRight") sel = Math.min(N - 1, sel + 1);
       else if (e.key === "ArrowUp") { dig[sel] = (dig[sel] + 1) % 10; aplica(sel); muda(); } else if (e.key === "ArrowDown") { dig[sel] = (dig[sel] + 9) % 10; aplica(sel); muda(); }
-      else if (/^[0-9]$/.test(e.key)) { dig[sel] = +e.key; aplica(sel); muda(); if (sel < N - 1) sel++; }
+      else if (/^[0-9]$/.test(e.key)) {
+        /* na haste das unidades, digitar funciona como numa calculadora: o número anda para a esquerda e o algarismo novo entra nas unidades (74 = 7 e depois 4) */
+        if (sel === uni) { for (let k = 0; k < uni; k++) if (dig[k] !== dig[k + 1]) { dig[k] = dig[k + 1]; aplica(k); } dig[uni] = +e.key; aplica(uni); muda(); }
+        else { dig[sel] = +e.key; aplica(sel); muda(); if (sel < N - 1) sel++; } }
       else if (e.key === "Delete" || e.key === "Backspace") { dig[sel] = 0; aplica(sel); muda(); } else ok = false;
       if (ok) { e.preventDefault(); viva.textContent = `haste ${sel + 1} de ${N}: ${dig[sel]}`; pede(); }
     });
@@ -332,13 +340,13 @@
       el: cv, valor, digitos: () => dig.slice(), digitosDe, decs, hastes: () => N, unidade: () => uni, pontos: () => pts.slice(),
       poe(v, comOnda) { const nd = Array.isArray(v) ? v.slice(0, N) : digitosDe(v); nd.forEach((d, i) => { if (dig[i] !== d) { dig[i] = d; aplica(i, false, comOnda && !reduz() ? i * 0.025 : 0); } }); if (reduz()) for (let i = 0; i < N; i++) aplica(i, true); muda(); },
       zera(comOnda) { api.poe(Array(N).fill(0), comOnda !== false); },
-      unidadeEm(i) { uni = clamp(i, 0, N - 1); pede(); muda(); },
-      opcoes(o) { const n0 = O.hastes; Object.assign(O, o || {}); if (O.hastes !== n0) { N = O.hastes; pts = A.pontos(N); uni = pts.length ? pts[pts.length - 1] : N - 1; dig = Array(N).fill(0); novasContas(); sel = -1; muda(); } mede(); },
+      unidadeEm(i) { uni = clamp(i, 0, N - 1); refazPts(); pede(); muda(); },
+      opcoes(o) { const n0 = O.hastes; Object.assign(O, o || {}); if (O.hastes !== n0) { N = O.hastes; pts = A.pontos(N); uni = pts.length ? pts[pts.length - 1] : N - 1; refazPts(); dig = Array(N).fill(0); novasContas(); sel = -1; muda(); } mede(); },
       op: () => Object.assign({}, O),
       onMuda(f) { ouvintes.push(f); },
       clica: (i, j) => clique(i, j),
       parado: () => !raf && !arr,
-      geometria: () => ({ U, L: Object.assign({}, L), G: Object.assign({}, G), xH: Array.from({ length: N }, (_, i) => xH(i)), y: contas.map((cs) => cs.map((b) => yC(b.y))) }),
+      geometria: () => ({ U, L: Object.assign({}, L), G: Object.assign({}, G), xH: Array.from({ length: N }, (_, i) => xH(i)), y: contas.map((cs) => cs.map((b) => yC(b.y))), yBarra: (yC(G.HU) + yC(G.HU + G.BAR)) / 2 }),
       intro() { if (reduz()) return; for (let i = 0; i < N; i++) contas[i].forEach((b, j) => { b.y = j === 0 ? posOn(-1) : posOn(j - 1); b.atraso = 0.12 + i * 0.035; b.v = 0; }); pede(); },
       destroi() { if (ro) ro.disconnect(); cancelAnimationFrame(raf); cv.remove(); viva.remove(); },
     };
