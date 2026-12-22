@@ -191,7 +191,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
     const h = await p.evaluate(() => location.hash);
     conf(r.nome === nome && r.rota === rota && r.estilo.includes(cor) && h === rota, `menu das línguas → ${nome} (nome, cor ${cor}, abre ${rota})`, JSON.stringify(r) + ' ' + h);
   }
-  await ir('#/alemao'); conf(await p.evaluate(() => document.querySelectorAll('.abas-materia .aba').length === 2 && !!document.querySelector('.jv-anim svg, .hero2 svg')), 'página do alemão: 2 abas e desenho');
+  await ir('#/alemao'); conf(await p.evaluate(() => document.querySelectorAll('.abas-materia .aba').length === 3 && !!document.querySelector('.jv-anim svg, .hero2 svg')), 'página do alemão: 3 abas (Gramática, Leitura e Conversação) e desenho');
 
   // 7. exportar leva jarvis:acesso
   await ir('#/inicio', 700);
