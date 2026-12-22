@@ -78,7 +78,14 @@
   /* voz do Jarvis em português (explicações); sem voz em português, nada */
   const vozPt = () => { try { const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter((v) => /^pt(\b|[-_])/i.test(v.lang || "")); return vs.find((v) => /pt[-_]BR/i.test(v.lang) && /natural|neural|online|google/i.test(v.name)) || vs.find((v) => /pt[-_]BR/i.test(v.lang)) || vs[0] || null; } catch (e) { return null; } };
   const falaPt = (t) => { const v = vozPt(); if (!v) return false; try { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; } catch (e) { return false; } };
-    const nomeJarvis = () => { try { const c = JSON.parse(localStorage.getItem("jarvis:ultimate-cfg") || "{}"); return c && typeof c.nome === "string" ? c.nome.trim().slice(0, 30) : ""; } catch (e) { return ""; } };
+    /* nome com que o Jarvis chama a pessoa: o nome digitado no modo Ultimate vale só para o ADM (a configuração do Ultimate
+       fica no navegador e valeria para qualquer perfil aberto nele: bug achado pelo autor, 22/12/2026); outro perfil é
+       chamado pelo próprio nome; sem perfil, sem nome */
+    const nomeJarvis = () => { try {
+      const J = window.JARVIS || {};
+      if (window.ACESSO && ACESSO.ultimate && ACESSO.ultimate()) { const c = JSON.parse(localStorage.getItem("jarvis:ultimate-cfg") || "{}"); return c && typeof c.nome === "string" ? c.nome.trim().slice(0, 30) : ""; }
+      const n = J.perfil && J.perfil.atual && J.perfil.atual(); return n ? String(n).charAt(0).toUpperCase() + String(n).slice(1, 30) : "";
+    } catch (e) { return ""; } };
 
   /* gerador de números com semente (para o teste repetir o mesmo sorteio) */
   const gera = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; /* mulberry32: sementes vizinhas não dão sorteios parecidos */
