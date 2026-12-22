@@ -15,6 +15,7 @@ fonte += json.dumps(json.load(open(os.path.join(R, "tools", "russo", "dadosR4.js
 fonte += json.dumps(json.load(open(os.path.join(R, "tools", "russo", "dadosR5.json"), encoding="utf-8")), ensure_ascii=False)  # RG09 em diante
 fonte += json.dumps(json.load(open(os.path.join(R, "tools", "russo", "dadosR6.json"), encoding="utf-8")), ensure_ascii=False)  # RG14 em diante
 fonte += json.dumps(json.load(open(os.path.join(R, "tools", "russo", "dadosRL.json"), encoding="utf-8")), ensure_ascii=False)  # aba Leitura
+fonte += json.dumps(json.load(open(os.path.join(R, "tools", "russo", "dadosRC.json"), encoding="utf-8")), ensure_ascii=False)  # aba Conversação (Tatoeba)
 CIR = r"Ѐ-ӿ́"
 palavras_fonte = set(re.findall(f"[{CIR}]+", fonte))
 sem_acento = {w.replace("́", "") for w in palavras_fonte}
