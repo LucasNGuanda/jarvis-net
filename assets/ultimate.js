@@ -20,17 +20,24 @@
   const calmo = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const naHome = () => { const h = location.hash.replace(/^#\/?/, "").split("/")[0]; return h === "" || h === "home"; };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3), lerp = (a, b, t) => a + (b - a) * t;
-  const OURO = [255, 196, 92], AZUL = [96, 196, 255], esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* temas de cor (o principal = esfera, o de destaque = raios e detalhes); trocar o tema troca as duas variáveis e as do CSS */
+  const TEMAS = { dourado: { n: "dourado", o: [255, 196, 92], a: [96, 196, 255] }, azul: { n: "azul elétrico", o: [92, 200, 255], a: [176, 132, 255] }, vermelho: { n: "vermelho e dourado", o: [255, 196, 92], a: [255, 70, 62] }, verde: { n: "verde", o: [112, 255, 170], a: [80, 214, 255] } };
+  let OURO = TEMAS.dourado.o, AZUL = TEMAS.dourado.a;
+  const luz = (c, k) => c.map((x) => Math.round(x + (255 - x) * k));
+  const ENTRADAS = ["constelação", "espiral", "grade", "chuva", "vórtice duplo", "explosão reversa", "anéis"]; /* uma por dia da semana, de domingo a sábado */
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const INTRO = 6.2;
   /* gerador com semente (para o teste) */
   let semente = 1; const R = () => { semente = (semente * 1664525 + 1013904223) >>> 0; return semente / 4294967296; };
 
   /* ---------- configuração do modo (jarvis:ultimate-cfg): nome falado, voz, cidade do clima, sons, música ----------
      O nome que a voz fala é digitado pelo ADM e fica só neste navegador (nenhum nome no código do site). */
-  const CFG = "jarvis:ultimate-cfg", CLIMA = "jarvis:ultimate-clima";
+  const CFG = "jarvis:ultimate-cfg", CLIMA = "jarvis:ultimate-clima", NOME_PADRAO = "chefe", SP = { n: "São Paulo, São Paulo, Brasil", lat: -23.5475, lon: -46.63611 };
   const cfg = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(CFG)) || {}; } catch (e) {} if (typeof o !== "object" || !o) o = {};
+    /* padrão (pedido do autor): o Jarvis chama de "chefe" e o clima é o de São Paulo (coordenadas da busca de cidades da Open-Meteo); cidade: null = sem clima */
+    if (o.cidade === undefined) o.cidade = SP;
     const c = o.cidade && typeof o.cidade === "object" && isFinite(o.cidade.lat) && isFinite(o.cidade.lon) && typeof o.cidade.n === "string" ? { n: o.cidade.n.slice(0, 60), lat: +o.cidade.lat, lon: +o.cidade.lon } : null;
-    return { nome: typeof o.nome === "string" ? o.nome.slice(0, 24) : "", voz: o.voz !== false, sons: o.sons === true, cidade: c, musica: typeof o.musica === "string" ? o.musica : "" }; };
+    return { nome: typeof o.nome === "string" ? o.nome.slice(0, 24) : "", tema: TEMAS[o.tema] ? o.tema : "dourado", vozNome: typeof o.vozNome === "string" ? o.vozNome.slice(0, 120) : "", vel: typeof o.vel === "number" && o.vel >= 0.7 && o.vel <= 1.4 ? o.vel : 1, protetor: o.protetor !== false, protetorMin: [2, 5, 10].includes(o.protetorMin) ? o.protetorMin : 5, voz: o.voz !== false, sons: o.sons === true, cidade: c, musica: typeof o.musica === "string" ? o.musica : "" }; };
   const poeCfg = (patch) => { const n = Object.assign(cfg(), patch); try { localStorage.setItem(CFG, JSON.stringify(n)); } catch (e) {} return n; };
   /* Spotify: só links de open.spotify.com dos tipos que a documentação de "Embeds" lista; nada mais vai para o iframe */
   const spotify = (url) => { const m = String(url || "").trim().match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{10,40})(?:[/?#].*)?$/); return m ? { tipo: m[1], id: m[2], src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0` } : null; };
@@ -49,16 +56,41 @@
     const L = [`Quais são os planos para hoje?`, `Hoje é ${sem}, ${dia} de ${mes}. ${tc}${quente} Quais são os planos para hoje?`, `São ${h} ${h === 1 ? "hora" : "horas"}${mi ? ` e ${mi} ${mi === 1 ? "minuto" : "minutos"}` : ""}. ${tc || "Todos os sistemas prontos."} No que vamos trabalhar?`,
       `${tc ? tc + " " : ""}Você já marcou ${D.feitos} ${D.feitos === 1 ? "tema feito" : "temas feitos"} e estudou em ${D.dias} ${D.dias === 1 ? "dia" : "dias"}. Vamos continuar?`, `Sistemas prontos. Hoje é ${dia} de ${mes}.${quente || (tc ? " " + tc : "")} O que vamos estudar agora?`];
     return L.map((x) => x.replace(/\s+/g, " ").trim()); }
-  function vozPt() { const vs = window.speechSynthesis ? speechSynthesis.getVoices().filter((v) => /^pt/i.test(v.lang)) : []; const boa = (v) => /natural|online|neural|google/i.test(v.name); return vs.sort((a, b) => (boa(b) - boa(a)) || (/BR/i.test(b.lang) - /BR/i.test(a.lang)))[0] || null; }
+  /* a voz é a do aparelho: o site escolhe a melhor em português (as "Natural", "Neural" e "Online" costumam soar menos robóticas), ou a que o ADM escolheu no painel */
+  const vozesPt = () => (window.speechSynthesis ? speechSynthesis.getVoices().filter((v) => /^pt/i.test(v.lang)) : []);
+  const nota = (v) => (/natural|neural/i.test(v.name) ? 4 : 0) + (/online/i.test(v.name) ? 2 : 0) + (/google/i.test(v.name) ? 1 : 0) + (/BR/i.test(v.lang) ? 1 : 0) + (v.localService === false ? 0.5 : 0) + (/enhanced|premium|melhorad|aprimorad/i.test(v.name) ? 2 : 0) - (/espeak|compact/i.test(v.name) ? 3 : 0);
+  function vozPt() { const vs = vozesPt(), esc = cfg().vozNome, e = esc && vs.find((v) => v.name === esc); return e || vs.sort((a, b) => nota(b) - nota(a))[0] || null; }
+  /* frases curtas: o Chrome trava ou corta texto comprido falado de uma vez */
+  const partesFala = (txt) => { const fr = (String(txt).match(/[^.!?]+[.!?]*\s*/g) || [txt]).map((x) => x.trim()).filter(Boolean), L = []; const fr2 = []; fr.forEach((f) => { if (f.length <= 150) return fr2.push(f); let cur = ""; f.split(/(?<=,)\s+/).forEach((q) => { if (cur && (cur + " " + q).length > 120) { fr2.push(cur); cur = q; } else cur = cur ? cur + " " + q : q; }); if (cur) fr2.push(cur); });
+    fr2.forEach((f) => { if (L.length && (L[L.length - 1] + " " + f).length < 120) L[L.length - 1] += " " + f; else L.push(f); }); return L.length ? L : [String(txt)]; };
   /* fala (se houver voz em português) e mostra a legenda; sem voz, só a legenda. Sem nenhuma interação ainda na página (recarregou), espera o primeiro clique. */
-  function fala(txt) { if (!U) return; const leg = U.ov.querySelector(".ult-fala"); leg.textContent = ""; leg.classList.add("on"); let k = 0; clearInterval(U.digita); U.digita = setInterval(() => { if (!U) return; k += 2; leg.textContent = txt.slice(0, k); if (k >= txt.length) clearInterval(U.digita); }, 28);
-    U.falou = txt; U.ov.classList.add("ult-falando"); clearTimeout(U.tiraFala); U.tiraFala = setTimeout(() => { if (U) { U.ov.classList.remove("ult-falando"); leg.classList.remove("on"); } }, 4000 + txt.length * 65); if (!cfg().voz || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    const vai = () => { const v = vozPt(); if (!v) { U && (U.semVoz = true); return; } try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); try { u.voice = v; } catch (x) {} u.lang = v.lang; u.rate = 1.02; u.pitch = 0.92; speechSynthesis.speak(u); if (U) U.vozUsada = v.name; } catch (e) {} };
+  /* O navegador NÃO entrega o som da voz sintetizada ao site: o movimento do núcleo enquanto o Jarvis fala é estimado pelas sílabas do texto
+     (cada sílaba é um pulso; ponto e vírgula fazem pausa; palavra com "!" ou em maiúsculas pulsa mais forte), sincronizado com as palavras
+     quando o navegador avisa (onboundary). O que é medido de verdade é o microfone, enquanto o Jarvis ouve um comando (ver micLiga). */
+  const silabas = (w) => { const m = w.toLowerCase().match(/[aeiouáéíóúâêôãõàüy]+/g); return m ? m.length : 1; };
+  function envelope(txt, rate) { const L = [], ini = []; let t = 0, pos = 0; const sd = 0.2 / rate;
+    txt.split(/(\s+)/).forEach((w) => { if (!w.trim()) { pos += w.length; return; } ini.push({ c: pos, t }); pos += w.length; const n = silabas(w), forte = /!/.test(w) || (w.length > 2 && w === w.toUpperCase() && /[A-ZÁÉÍÓÚ]/.test(w)) ? 1.4 : 1;
+      for (let k = 0; k < n; k++) { L.push({ t, d: sd * 0.72, a: (0.55 + 0.45 * Math.random()) * forte * (k === n - 1 ? 1 : 0.82) }); t += sd; }
+      t += /[.!?]$/.test(w) ? 0.45 / rate : /[,;:]$/.test(w) ? 0.24 / rate : 0.05; });
+    return { L, ini, dur: t }; }
+  function vozComeca(txt, rate) { VOZ.env = envelope(txt, rate || 1); VOZ.t0 = performance.now() / 1000; VOZ.ativo = true; VOZ.i = 0; }
+  function vozPalavra(ch) { const E = VOZ.env; if (!E || !VOZ.ativo) return; let w = null; for (const x of E.ini) { if (x.c <= ch) w = x; else break; } if (w) VOZ.t0 = performance.now() / 1000 - w.t; }
+  function nivelFala() { if (!VOZ.ativo || !VOZ.env) return 0; const s = performance.now() / 1000 - VOZ.t0, E = VOZ.env; if (s > E.dur + 0.3) { VOZ.ativo = false; return 0; }
+    let v = 0; for (const x of E.L) { if (x.t > s) break; const k = (s - x.t) / x.d; if (k <= 1) v = Math.max(v, x.a * Math.pow(Math.sin(Math.PI * k), 0.7)); } return v; }
+  const VOZ = { env: null, t0: 0, ativo: false };
+  function fala(txt, despedida) { if (!U) return; const leg = U.ov.querySelector(".ult-fala"); leg.textContent = ""; leg.classList.add("on"); let k = 0; clearInterval(U.digita); U.digita = setInterval(() => { if (!U) return; k += 2; leg.textContent = txt.slice(0, k); if (k >= txt.length) clearInterval(U.digita); }, 28);
+    U.falou = txt; U.despedida = !!despedida; if (!cfg().voz || !window.speechSynthesis || !window.SpeechSynthesisUtterance) vozComeca(txt, 1); U.ov.classList.add("ult-falando"); clearTimeout(U.tiraFala); U.tiraFala = setTimeout(() => { if (U) { U.ov.classList.remove("ult-falando"); leg.classList.remove("on"); } }, 4000 + txt.length * 65); if (!cfg().voz || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    const vai = () => { const v = vozPt(); if (!v) { if (U) U.semVoz = true; vozComeca(txt, 1); return; } const rate = cfg().vel, P = partesFala(txt); let algum = false;
+      const fazer = () => { try { P.forEach((pt, i) => { const u = new SpeechSynthesisUtterance(pt); try { u.voice = v; } catch (x) {} u.lang = v.lang; u.rate = rate; u.pitch = 1; u.jarvisTexto = txt; u.jarvisParte = i;
+          let comecou = false; const inicio = () => { if (!comecou) { comecou = true; algum = true; vozComeca(pt, rate); } }; u.onstart = inicio; u.onboundary = (e) => { inicio(); vozPalavra(e.charIndex || 0); }; u.onend = () => { if (i === P.length - 1) VOZ.ativo = false; };
+          speechSynthesis.speak(u); }); setTimeout(() => { if (!algum) vozComeca(txt, rate); }, 1200); if (U) U.vozUsada = v.name; } catch (e) {} };
+      /* cortar e falar de novo no mesmo instante faz a voz engasgar: espera um pouco depois de cortar */
+      if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(fazer, 90); } else fazer(); };
     const ativo = !navigator.userActivation || navigator.userActivation.hasBeenActive; if (ativo) { if (speechSynthesis.getVoices().length) vai(); else speechSynthesis.addEventListener("voiceschanged", vai, { once: true }); }
     else { const um = () => { document.removeEventListener("pointerdown", um, true); document.removeEventListener("keydown", um, true); vai(); }; document.addEventListener("pointerdown", um, true); document.addEventListener("keydown", um, true); } }
-  async function saudacao() { if (!U) return; const c = cfg(), nome = c.nome || U.nome, cl = await clima(false); if (!U) return; U.clima = cl; pintaClima();
+  async function saudacao() { if (!U) return; const c = cfg(), nome = c.nome || NOME_PADRAO, cl = await clima(false); if (!U) return; U.clima = cl; pintaClima();
     const L = frases(cl, dadosReais()), i = typeof J._ultFrase === "number" ? J._ultFrase : (Math.random() * L.length) | 0; U.frase = i; fala(`Bem-vindo de volta, ${nome}. ${L[i]}`); }
-  function pintaClima() { if (!U) return; const b = U.ov.querySelector(".ult-clima"), cl = U.clima; b.hidden = !cl; if (!cl) return; b.querySelector("b").textContent = graus(cl.agora); b.querySelector("span").textContent = `${cl.cidade.split(",")[0]} · máx. ${Math.round(cl.max)}° · mín. ${Math.round(cl.min)}°${typeof cl.chuva === "number" ? ` · chuva ${cl.chuva}%` : ""}`; }
+  function pintaClima() { if (!U) return; const b = U.ov.querySelector(".ult-clima"), cl = U.clima; b.hidden = !cl; setTimeout(() => { if (U) { mede(); U.raios = []; } }, 0); if (!cl) return; b.querySelector("b").textContent = graus(cl.agora); b.querySelector("span").textContent = `${cl.cidade.split(",")[0]} · máx. ${Math.round(cl.max)}° · mín. ${Math.round(cl.min)}°${typeof cl.chuva === "number" ? ` · chuva ${cl.chuva}%` : ""}`; }
   /* sons (desligados de começo): feitos na hora pelo Web Audio, sem arquivo. Nunca ouvidos por quem escreveu isto. */
   let AC = null; const ac = () => { if (!cfg().sons) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } };
   const SONS = { n: 0 };
@@ -92,12 +124,13 @@
     (window.MATERIAS || []).forEach((m) => { if (m.id === "abaco") { if (J.abacoLigado && J.abacoLigado()) L.push(m); return; } if (!A || A.materia(m.id)) L.push(m); });
     return L.map((m) => ({ id: m.id, nome: m.nome, rota: m.rota, cor: m.cor, letra: m.letra || { fisica: "Φ", quimica: "⚗", matematica: "∫", abaco: "珠" }[m.id] || m.nome[0] }));
   }
-  function entra(rapido) {
+  function entra(rapido, opt) {
     if (!pode() || aberto()) return;
-    grava(true); semente = 7;
+    if (!(opt && opt.protetor)) grava(true); semente = 7; document.querySelectorAll(".ult-tchau").forEach((x) => x.remove());
     const ref = document.querySelector(".jv-ult-bt"), rr = ref ? ref.getBoundingClientRect() : { left: 18, top: 16 };
     const ov = document.createElement("div"); ov.className = "ult"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Modo Ultimate");
-    const nome = (J.perfil && J.perfil.atual && J.perfil.atual()) || "ADM", P = paineis(), D = dadosReais();
+    const nome = (J.perfil && J.perfil.atual && J.perfil.atual()) || "ADM", P = paineis(), D = dadosReais(), C0 = cfg(), chama = C0.nome || NOME_PADRAO, prot = !!(opt && opt.protetor);
+    aplicaTema(C0.tema, null); const ent = typeof J._ultEntrada === "number" ? J._ultEntrada : new Date().getDay();
     ov.innerHTML = `<canvas class="ult-cv" aria-hidden="true"></canvas>
       <button type="button" class="ult-sair" style="left:${Math.round(rr.left)}px;top:${Math.round(rr.top)}px">${ICO}<span>Sair do modo Ultimate</span></button>
       <button type="button" class="ult-pular">pular ⏭</button>
@@ -105,33 +138,38 @@
       <button type="button" class="ult-nucleo" aria-label="Núcleo: abrir os painéis" aria-expanded="false"></button>
       <div class="ult-dica">clique no núcleo · arraste para girar</div>
       <div class="ult-pns">${P.map((p, i) => `<a class="ult-pn" href="${esc(p.rota)}" data-i="${i}" style="--c:var(${esc(p.cor)})"><b class="ult-pn-l"><canvas width="88" height="88" aria-hidden="true"></canvas><span></span></b><span class="ult-pn-n"></span><small class="ult-pn-d"></small><i class="ult-pn-scan"></i></a>`).join("")}</div>
-      <div class="ult-hud ult-hud-e"><div class="ult-rot">SISTEMA</div><div class="ult-lin"><span>versão</span><b class="ult-ver"></b></div><div class="ult-lin"><span>usuário</span><b class="ult-usu"></b></div><div class="ult-lin"><span>matérias abertas</span><b>${P.length}</b></div></div>
+      <div class="ult-hud ult-hud-e"><div class="ult-rot">SISTEMA</div><div class="ult-lin"><span>versão</span><b class="ult-ver"></b></div><div class="ult-lin"><span>usuário</span><b class="ult-usu"></b></div><div class="ult-lin"><span>matérias abertas</span><b>${P.length}</b></div><div class="ult-lin"><span>entrada de hoje</span><b class="ult-ent"></b></div><div class="ult-lin"><span>tema</span><b class="ult-tema-n"></b></div></div>
+      <div class="ult-ondas" aria-hidden="true"></div><div class="ult-prot" aria-hidden="true"><div class="ult-prot-h"></div><div class="ult-prot-d"></div><div class="ult-prot-m">mexa o mouse ou aperte uma tecla para voltar</div></div>
       <div class="ult-hud ult-hud-d"><div class="ult-rot">AGORA</div><div class="ult-relogio">--:--:--</div><div class="ult-data"></div><div class="ult-lin"><span>temas feitos</span><b>${D.feitos}</b></div><div class="ult-lin"><span>dias estudados</span><b>${D.dias}</b></div><div class="ult-clima" hidden><b></b><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></div></div>
       <form class="jv-pergunta jv-busca-ativa ult-busca" role="search" aria-label="Perguntar ao Jarvis"><input type="text" placeholder="Perguntar algo ao Jarvis…" aria-label="Perguntar algo ao Jarvis" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
       <div class="ult-fala" aria-live="polite"></div>
-      <div class="ult-bts"><button type="button" class="ult-mus-bt" aria-expanded="false" hidden>♪ música</button><button type="button" class="ult-cfg-bt" aria-expanded="false" aria-controls="ult-cfg" title="Voz, clima, sons e música">⚙ voz, clima e música</button></div>
+      <div class="ult-bts"><button type="button" class="ult-mic-bt" title="Comando de voz: fale depois de apertar">🎤 comando de voz</button><button type="button" class="ult-mus-bt" aria-expanded="false" hidden>♪ música</button><button type="button" class="ult-cfg-bt" aria-expanded="false" aria-controls="ult-cfg" title="Voz, clima, sons e música">⚙ voz, clima e música</button></div>
       <div class="ult-cfg" id="ult-cfg" hidden>
         <label>Como o Jarvis te chama <input type="text" class="ult-c-nome" maxlength="24" autocomplete="off" spellcheck="false"></label>
+        <div class="ult-c-rot">Tema de cor</div><div class="ult-c-temas">${Object.keys(TEMAS).map((k) => `<button type="button" class="ult-c-tema" data-tema="${k}" aria-pressed="false" style="--t1:${TEMAS[k].o.join(",")};--t2:${TEMAS[k].a.join(",")}"><i></i>${esc(TEMAS[k].n)}</button>`).join("")}</div>
+        <label class="ult-ck"><input type="checkbox" class="ult-c-prot"> protetor de tela depois de <select class="ult-c-protmin"><option value="2">2</option><option value="5">5</option><option value="10">10</option></select> minutos parado</label>
         <label class="ult-ck"><input type="checkbox" class="ult-c-voz"> falar ao abrir (voz em português do computador)</label>
+        <label>Voz do Jarvis <select class="ult-c-vozes"><option value="">automática (a melhor deste aparelho)</option></select></label>
+        <label>Velocidade da voz <span class="ult-c-linha"><input type="range" class="ult-c-vel" min="0.8" max="1.3" step="0.05"><b class="ult-c-veln"></b><button type="button" class="ult-c-testa">testar voz</button></span></label>
         <label class="ult-ck"><input type="checkbox" class="ult-c-sons"> sons (zumbido ao ligar, estalo dos raios)</label>
         <label>Cidade do clima <span class="ult-c-linha"><input type="text" class="ult-c-cid" maxlength="60" autocomplete="off" spellcheck="false" placeholder="ex.: São Paulo"><button type="button" class="ult-c-busca">usar</button><button type="button" class="ult-c-tira" title="não usar clima">×</button></span></label>
         <p class="ult-c-msg" aria-live="polite"></p>
         <label>Música do Spotify (link de faixa, playlist, álbum, artista ou podcast) <span class="ult-c-linha"><input type="url" class="ult-c-mus" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button type="button" class="ult-c-musok">pôr</button><button type="button" class="ult-c-mustira" title="tirar a música">×</button></span></label>
         <button type="button" class="ult-c-ouvir">ouvir a saudação de novo</button>
-        <p class="ult-c-nota">A cidade é enviada à Open-Meteo só para buscar o clima; o nome e as escolhas ficam só neste navegador.</p>
+        <p class="ult-c-nota">A cidade é enviada à Open-Meteo só para buscar o clima; o nome e as escolhas ficam só neste navegador. No comando de voz, o Chrome manda o áudio do que você fala para o reconhecimento de voz do Google; o site recebe só o texto. Diga "ajuda" para ver os comandos.</p>
       </div>
       <div class="ult-mus"><div class="ult-mus-cx"></div></div>
       <div class="ult-cantos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
-    ov.querySelector(".ult-ver").textContent = window.VERSAO || ""; ov.querySelector(".ult-usu").textContent = nome;
+    ov.querySelector(".ult-ver").textContent = window.VERSAO || ""; ov.querySelector(".ult-usu").textContent = nome; ov.querySelector(".ult-ent").textContent = ENTRADAS[ent];
     ov.querySelectorAll(".ult-pn").forEach((a) => { const p = P[+a.dataset.i]; a.querySelector(".ult-pn-l span").textContent = p.letra; a.querySelector(".ult-pn-n").textContent = p.nome; a.querySelector(".ult-pn-d").textContent = (D.mats[p.id] || 0) + " temas feitos"; });
-    document.body.appendChild(ov); document.body.classList.add("ult-on");
+    document.body.appendChild(ov); document.body.classList.add("ult-on"); aplicaTema(C0.tema, ov); if (prot) ov.classList.add("ult-protetor");
     if (window.ACESSO && window.ACESSO.jarvis && window.ACESSO.jarvis() && J.busca) J.busca.monta(ov.querySelector(".ult-busca"), "home");
     const cv = ov.querySelector("canvas"), g = cv.getContext("2d");
-    U = { ov, cv, g, t: 0, t0: performance.now(), fase: rapido || calmo() ? "idle" : "intro", nome, P, quadros: 0,
+    U = { ov, cv, g, t: 0, t0: performance.now(), fase: rapido || prot || calmo() ? "idle" : "intro", nome, chama, ent, protetor: prot ? "so" : false, P, quadros: 0, amp: 0, ampV: 0, barras: new Float32Array(72), rastro: [], glitchT: 4 + Math.random() * 5, varreT: 2.5, ultPico: -9, espec: null,
       yaw: 0.4, pitch: -0.18, vy: 0, mx: -9999, my: -9999, mIn: false, tiltX: 0, tiltY: 0, arr: null, burst: 0, burstT: -9, aberto: false, ondas: [], faiscas: [], raios: [], raioT: 0, saindo: -1 };
     construir(); mede(); if (U.fase === "idle") { U.t = INTRO; pronto(true); }
-    liga(); U.raf = requestAnimationFrame(quadro); pintaCfg(); musica();
-    if (U.fase === "intro") somLiga(); else setTimeout(saudacao, 350);
+    liga(); U.raf = requestAnimationFrame(quadro); pintaCfg(); if (!prot) musica();
+    if (prot) { /* protetor de tela: sem saudação, sem som */ } else if (U.fase === "intro") somLiga(); else setTimeout(saudacao, 350);
     if (U.fase === "intro") ov.querySelector(".ult-pular").focus({ preventScroll: true }); else ov.querySelector(".ult-nucleo").focus({ preventScroll: true });
   }
   /* pontos da esfera (espiral de Fibonacci), poeira em volta, arame e anéis */
@@ -140,9 +178,18 @@
     for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), th = i * 2.399963; pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, f: R() * 6.28, s: 0.6 + R() * 1.4, dx: 0, dy: 0 }); }
     const poeira = []; for (let i = 0; i < 260; i++) { const a = R() * 6.283, b = Math.acos(2 * R() - 1), rr = 1.18 + R() * 0.55; poeira.push({ x: Math.sin(b) * Math.cos(a) * rr, y: Math.cos(b) * rr, z: Math.sin(b) * Math.sin(a) * rr, f: R() * 6.28 }); }
     /* faíscas da entrada: saem da borda e caem em espiral até um ponto da esfera */
-    const W = innerWidth, H = innerHeight, chegada = [];
-    for (let i = 0; i < 900; i++) { const lado = R() * 4 | 0, u = R(); const x = lado === 0 ? u * W : lado === 1 ? W + 20 : lado === 2 ? u * W : -20, y = lado === 0 ? -20 : lado === 1 ? u * H : lado === 2 ? H + 20 : u * H;
-      chegada.push({ x0: x, y0: y, alvo: pts[(R() * N) | 0], t0: 0.25 + R() * 1.25, d: 0.9 + R() * 0.6, giro: (R() < 0.5 ? -1 : 1) * (1.2 + R() * 1.6) }); }
+    const W = innerWidth, H = innerHeight, chegada = [], v = U.ent, cx = W / 2, cy = H * 0.43, estrelas = [], dg = Math.hypot(W, H);
+    if (v === 0) for (let k = 0; k < 28; k++) estrelas.push({ x: 40 + R() * (W - 80), y: 30 + R() * (H - 60), t: 0.1 + k * 0.035 });
+    for (let i = 0; i < 900; i++) { const alvo = pts[(R() * N) | 0]; let x, y, t0 = 0.25 + R() * 1.25, d = 0.9 + R() * 0.6, giro = 0, trilha = 0.022;
+      if (v === 1) { const lado = R() * 4 | 0, u = R(); x = lado === 0 ? u * W : lado === 1 ? W + 20 : lado === 2 ? u * W : -20; y = lado === 0 ? -20 : lado === 1 ? u * H : lado === 2 ? H + 20 : u * H; giro = (R() < 0.5 ? -1 : 1) * (1.2 + R() * 1.6); }
+      else if (v === 0) { const e = estrelas[i % estrelas.length]; x = e.x + (R() - 0.5) * 30; y = e.y + (R() - 0.5) * 30; t0 = e.t + 0.6 + R() * 0.5; }
+      else if (v === 2) { x = cx % 48 + Math.round((R() * W) / 48) * 48; y = cy % 48 + Math.round((R() * H) / 48) * 48; t0 = 0.25 + (1 - Math.hypot(x - cx, y - cy) / (dg * 0.6)) * 0.9 + R() * 0.12; }
+      else if (v === 3) { x = cx + (R() - 0.5) * W * 0.95; y = -30 - R() * H * 0.7; t0 = 0.2 + R() * 1.1; d = 0.8 + R() * 0.5; trilha = 0.06; }
+      else if (v === 4) { const esq = i % 2 === 0; x = esq ? -20 : W + 20; y = R() * H; giro = esq ? 2.6 : -2.6; }
+      else if (v === 5) { const a = R() * 6.2832, r = dg * 0.56; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r; t0 = 0.45 + R() * 0.18; d = 1.15 + R() * 0.25; }
+      else { const k = i % 3, a = R() * 6.2832, r = Math.min(W, H) * (0.95 - k * 0.2); x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r * 0.62; t0 = 0.3 + k * 0.38 + R() * 0.2; giro = (k % 2 ? -1 : 1) * 1.5; }
+      chegada.push({ x0: x, y0: y, alvo, t0, d, giro, trilha }); }
+    U.estrelas = estrelas;
     const ANEIS = [{ r: 1.42, ax: 1.25, az: 0.1, v: 0.32, tipo: "traco" }, { r: 1.6, ax: 0.35, az: 0.9, v: -0.21, tipo: "pontos" }, { r: 1.28, ax: -0.6, az: -0.4, v: 0.55, tipo: "arcos" }, { r: 1.78, ax: 1.5, az: -0.15, v: -0.12, tipo: "marcas" }];
     Object.assign(U, { pts, poeira, chegada, ANEIS });
   }
@@ -157,6 +204,11 @@
     const n = U.P.length, rx = Math.min(W * 0.38, U.R * 3.1), ry = Math.min(H * 0.36, U.R * 2.05); U.alvos = [];
     for (let i = 0; i < n; i++) { const ang = Math.PI * 0.86 + (i / Math.max(1, n - 1)) * Math.PI * 1.28; /* do lado de baixo à esquerda, por cima, ao de baixo à direita */
       const x = U.cx + Math.cos(ang) * rx, y = U.cy + Math.sin(ang) * ry; U.alvos.push({ x: clamp(x, 100, W - 100), y: clamp(y, 70, H - 120) }); }
+    /* os painéis desviam dos quadros dos cantos (o da direita cresce quando o clima chega) */
+    const huds = [...U.ov.querySelectorAll(".ult-hud")].map((e) => ({ l: e.offsetLeft - 8, t: e.offsetTop - 8, r: e.offsetLeft + e.offsetWidth + 8, b: e.offsetTop + e.offsetHeight + 8 }));
+    const bate = (A, h) => A.x - 84 < h.r && A.x + 84 > h.l && A.y - 46 < h.b && A.y + 23 > h.t, outros = (A) => U.alvos.some((B) => B !== A && Math.abs(B.x - A.x) < 176 && Math.abs(B.y - A.y) < 77);
+    U.alvos.forEach((A) => { for (const h of huds) { if (!bate(A, h)) continue; const x0 = A.x, y0 = A.y; A.x = A.x > W / 2 ? h.l - 86 : h.r + 86; /* primeiro para o lado, em direção ao centro */
+      if (outros(A) || bate(A, h)) { A.x = x0; A.y = h.t < H / 2 ? h.b + 46 : h.t - 23; if (outros(A)) A.y = y0; } } A.y = clamp(A.y, 70, H - 120); });
     U.ov.querySelectorAll(".ult-pn").forEach((p, i) => { const A = U.alvos[i]; p.style.setProperty("--x", A.x - U.cx + "px"); p.style.setProperty("--y", A.y - U.cy + "px"); p.style.left = U.cx + "px"; p.style.top = U.cy + "px"; p.style.setProperty("--atraso", i * 45 + "ms"); });
   }
   /* rotações e projeção */
@@ -172,10 +224,13 @@
     if (!U) return; U.raf = requestAnimationFrame(quadro); U.quadros++;
     const dt = Math.min(0.05, (agora - (U.ult || agora)) / 1000); U.ult = agora; if (U.fase === "intro") U.t = (agora - U.t0) / 1000; else U.t += dt;
     const { g, W, H, cx, cy } = U, t = U.t, parado = calmo();
+    /* nível de voz: o microfone (medido) enquanto ouve um comando; a fala estimada enquanto o Jarvis fala */
+    const nm = micNivel(), nf = nivelFala(), alvoA = Math.max(nm, nf); U.amp = lerp(U.amp, alvoA, alvoA > U.amp ? 0.5 : 0.3); const A = parado ? 0 : U.amp;
+    if (A > 0.82 && t - U.ultPico > 0.28) { U.ultPico = t; U.ondas.push({ x: cx, y: cy, t, r: U.R * (2.2 + A), c: A > 1 ? OURO : AZUL }); if (A > 1) for (let i = 0; i < 18; i++) { const a = R() * 6.283, v2 = 160 + R() * 260; U.faiscas.push({ x: cx, y: cy, vx: Math.cos(a) * v2, vy: Math.sin(a) * v2, t, d: 0.5 + R() * 0.4, c: OURO }); } }
     if (U.fase === "intro" && t >= INTRO) { U.fase = "idle"; pronto(false); saudacao(); }
     if (U.fase === "intro") intro(t);
     /* rotação: sozinha + arrasto com inércia + o mouse inclina */
-    if (!parado) { U.yaw += dt * 0.22 + U.vy * dt; U.vy *= Math.pow(0.12, dt); }
+    if (!parado) { U.yaw += dt * (U.protetor ? 0.1 : 0.22) + U.vy * dt + A * dt * 0.6; U.vy *= Math.pow(0.12, dt); }
     const alvoTX = U.mIn ? ((U.my - cy) / H) * 0.7 : 0, alvoTY = U.mIn ? ((U.mx - cx) / W) * 0.8 : 0; U.tiltX = lerp(U.tiltX, alvoTX, 0.06); U.tiltY = lerp(U.tiltY, alvoTY, 0.06);
     const yaw = U.yaw + U.tiltY, pitch = U.pitch + U.tiltX;
     const sai = U.saindo >= 0 ? ease((t - U.saindo) / 0.85) : 0, escala = 1 - sai;
@@ -185,13 +240,14 @@
     g.globalCompositeOperation = "source-over"; g.fillStyle = `rgba(3,7,14,${0.94 * apar + 0.06})`; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = "lighter";
     g.strokeStyle = cor(AZUL, 0.05 * apar * escala); g.lineWidth = 1; g.beginPath(); for (let x = (cx % 48); x < W; x += 48) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = (cy % 48); y < H; y += 48) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke();
+    dadosFundo(t, apar * escala);
     const vy = ((t * 0.18) % 1.2) * H; const gv = g.createLinearGradient(0, vy - 80, 0, vy); gv.addColorStop(0, cor(AZUL, 0)); gv.addColorStop(1, cor(AZUL, 0.06 * apar)); g.fillStyle = gv; g.fillRect(0, vy - 80, W, 80);
     /* esfera: quanto já se formou */
     const forma = U.fase === "intro" ? ease((t - 1.1) / 1.7) : 1, arame = U.fase === "intro" ? ease((t - 1.6) / 1.5) : 1;
     const hov = U.mIn && Math.hypot(U.mx - cx, U.my - cy) < U.R * 0.62, pulso = 0.5 + 0.5 * Math.sin(t * 2.4);
     /* halo do núcleo */
-    const nucleo = (U.fase === "intro" ? ease((t - 3.3) / 0.4) : 1) * escala, rh = U.R * (1.25 + 0.08 * pulso + (hov ? 0.18 : 0) + U.burst * 0.4);
-    if (nucleo > 0) { const gh = g.createRadialGradient(cx, cy, 0, cx, cy, rh); gh.addColorStop(0, cor([255, 236, 190], 0.55 * nucleo)); gh.addColorStop(0.18, cor(OURO, 0.32 * nucleo)); gh.addColorStop(0.55, cor(OURO, 0.07 * nucleo)); gh.addColorStop(1, cor(OURO, 0)); g.fillStyle = gh; g.fillRect(cx - rh, cy - rh, rh * 2, rh * 2); }
+    const nucleo = (U.fase === "intro" ? ease((t - 3.3) / 0.4) : 1) * escala, rh = U.R * (1.25 + 0.08 * pulso + (hov ? 0.18 : 0) + U.burst * 0.4 + A * 0.55);
+    if (nucleo > 0) { const gh = g.createRadialGradient(cx, cy, 0, cx, cy, rh); gh.addColorStop(0, cor(luz(OURO, 0.6), 0.55 * nucleo)); gh.addColorStop(0.18, cor(OURO, 0.32 * nucleo)); gh.addColorStop(0.55, cor(OURO, 0.07 * nucleo)); gh.addColorStop(1, cor(OURO, 0)); g.fillStyle = gh; g.fillRect(cx - rh, cy - rh, rh * 2, rh * 2); }
     /* arame: paralelos e meridianos, mais fortes na frente */
     if (arame > 0) { g.lineWidth = 1;
       const linha = (fn, n) => { const L = []; for (let k = 0; k <= n; k++) L.push(proj(gira(fn(k / n), yaw, pitch), escala)); const m = Math.max(1, Math.floor(L.length * arame)); for (let k = 1; k < m; k++) { const a = L[k - 1], b = L[k], fr = (b.z + a.z) / 2; g.strokeStyle = cor(OURO, (fr < 0 ? 0.42 : 0.12) * escala); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } };
@@ -199,7 +255,7 @@
       for (let lo = 0; lo < 12; lo++) { const a = (lo / 12) * Math.PI; linha((u) => { const b = u * Math.PI; return { x: Math.sin(b) * Math.cos(a), y: Math.cos(b), z: Math.sin(b) * Math.sin(a) }; }, 40); } }
     /* pontos da esfera: brilham, piscam e fogem do mouse */
     if (forma > 0) { const raioM = 120;
-      for (const p of U.pts) { const q = proj(gira(p, yaw, pitch), escala * (1 + U.burst * 0.05)); let ox = 0, oy = 0;
+      for (const p of U.pts) { const onda = A > 0.01 ? A * (0.035 + 0.06 * Math.sin(p.y * 9 + t * 15 + p.f)) : 0, q = proj(gira(p, yaw, pitch), escala * (1 + U.burst * 0.05 + onda)); let ox = 0, oy = 0;
         if (U.mIn) { const dx = q.x - U.mx, dy = q.y - U.my, d = Math.hypot(dx, dy); if (d < raioM && d > 0.1) { const f = Math.pow(1 - d / raioM, 2) * 30; ox = (dx / d) * f; oy = (dy / d) * f; } }
         p.dx = lerp(p.dx, ox, 0.18); p.dy = lerp(p.dy, oy, 0.18);
         const frente = q.z < 0, br = (frente ? 0.85 : 0.28) * (0.65 + 0.35 * Math.sin(t * 3 + p.f)) * forma, s = p.s * q.k * (frente ? 1.3 : 0.9);
@@ -209,6 +265,7 @@
     U.ANEIS.forEach((A, i) => { const ap = U.fase === "intro" ? ease((t - 2.0 - i * 0.28) / 0.8) : 1; if (ap <= 0) return; const rot = t * A.v * (parado ? 0 : 1), n = 120, L = [];
       for (let k = 0; k <= n * ap; k++) { const u = (k / n) * 6.2832 + rot; let p = { x: Math.cos(u) * A.r, y: 0, z: Math.sin(u) * A.r }; const ca = Math.cos(A.ax), sa = Math.sin(A.ax); p = { x: p.x, y: p.y * ca - p.z * sa, z: p.y * sa + p.z * ca }; const cz = Math.cos(A.az), sz = Math.sin(A.az); p = { x: p.x * cz - p.y * sz, y: p.x * sz + p.y * cz, z: p.z }; L.push(proj(gira(p, yaw * 0.5, pitch), escala)); }
       g.lineWidth = A.tipo === "traco" ? 1.6 : 1.1;
+      if (L.length > 20 && ap >= 1) { const j = Math.floor(((t * 0.09 * (i + 1)) % 1) * (L.length - 1)), s = L[j]; for (let k = 0; k < 8; k++) { const q = L[(j - k + L.length) % L.length]; g.fillStyle = cor(luz(AZUL, 0.5), (0.7 - k * 0.08) * (s.z < 0 ? 1 : 0.4) * escala); g.fillRect(q.x - 1.5, q.y - 1.5, 3, 3); } }
       for (let k = 1; k < L.length; k++) { const a = L[k - 1], b = L[k]; const on = A.tipo === "traco" ? (k % 10 < 7) : A.tipo === "arcos" ? (k % 40 < 22) : A.tipo === "pontos" ? (k % 3 === 0) : (k % 6 === 0); if (!on) continue; g.strokeStyle = cor(OURO, (b.z < 0 ? 0.6 : 0.2) * escala); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
         if (A.tipo === "marcas" && k % 12 === 0) { const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 1; g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x + (dx / d) * 7, b.y + (dy / d) * 7); g.stroke(); } } });
     /* anel de HUD plano, com marcas, em volta de tudo */
@@ -216,7 +273,8 @@
       for (let k = 0; k < 72 * ap; k++) { const a = (k / 72) * 6.2832 - (parado ? 0 : t * 0.05), l = k % 6 === 0 ? 9 : 4; g.beginPath(); g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(cx + Math.cos(a) * (r1 + l), cy + Math.sin(a) * (r1 + l)); g.stroke(); }
       g.strokeStyle = cor(AZUL, 0.35 * ap); g.lineWidth = 2; const a0 = (parado ? 0 : t * 0.4); g.beginPath(); g.arc(cx, cy, r1 + 16, a0, a0 + 0.7); g.stroke(); g.beginPath(); g.arc(cx, cy, r1 + 16, a0 + Math.PI, a0 + Math.PI + 0.7); g.stroke(); } }
     /* núcleo */
-    if (nucleo > 0) { const rc = U.R * (0.16 + 0.03 * pulso + (hov ? 0.05 : 0)) ; const gc = g.createRadialGradient(cx, cy, 0, cx, cy, rc * 2.2); gc.addColorStop(0, cor([255, 250, 230], 0.95 * nucleo)); gc.addColorStop(0.35, cor([255, 214, 130], 0.7 * nucleo)); gc.addColorStop(1, cor(OURO, 0)); g.fillStyle = gc; g.beginPath(); g.arc(cx, cy, rc * 2.2, 0, 6.2832); g.fill();
+    barrasVoz(t, A, nucleo); hexagono(t, nucleo, A, parado);
+    if (nucleo > 0) { const rc = U.R * (0.16 + 0.03 * pulso + (hov ? 0.05 : 0) + A * 0.12) ; const gc = g.createRadialGradient(cx, cy, 0, cx, cy, rc * 2.2); gc.addColorStop(0, cor(luz(OURO, 0.88), 0.95 * nucleo)); gc.addColorStop(0.35, cor(luz(OURO, 0.3), 0.7 * nucleo)); gc.addColorStop(1, cor(OURO, 0)); g.fillStyle = gc; g.beginPath(); g.arc(cx, cy, rc * 2.2, 0, 6.2832); g.fill();
       g.strokeStyle = cor(AZUL, (0.35 + 0.5 * U.burst) * nucleo); g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, rc * 1.25, 0, 6.2832); g.stroke(); }
     /* raios azuis até os painéis */
     raios(t);
@@ -224,16 +282,41 @@
     if (U.fase === "intro") faiscas(t, yaw, pitch);
     /* ondas de clique e faíscas soltas */
     U.ondas = U.ondas.filter((o) => t - o.t < 0.9); U.ondas.forEach((o) => { const k = (t - o.t) / 0.9; g.strokeStyle = cor(o.c, o.dentro ? 0.6 * k : 0.5 * (1 - k)); g.lineWidth = o.dentro ? 2.2 : 1.5; g.beginPath(); g.arc(o.x, o.y, o.dentro ? Math.max(4, o.r * (1 - ease(k))) : 6 + k * o.r, 0, 6.2832); g.stroke(); });
-    if (U.implode !== undefined && t - U.implode > 0.55 && t - U.implode < 0.95) { const k = (t - U.implode - 0.55) / 0.4, rr = U.R * (0.5 + 1.4 * k); const gi = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gi.addColorStop(0, cor([220, 240, 255], 0.5 * (1 - k))); gi.addColorStop(1, cor(AZUL, 0)); g.fillStyle = gi; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
+    if (U.implode !== undefined && t - U.implode > 0.55 && t - U.implode < 0.95) { const k = (t - U.implode - 0.55) / 0.4, rr = U.R * (0.5 + 1.4 * k); const gi = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gi.addColorStop(0, cor(luz(AZUL, 0.6), 0.5 * (1 - k))); gi.addColorStop(1, cor(AZUL, 0)); g.fillStyle = gi; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
     U.faiscas = U.faiscas.filter((f) => t - f.t < f.d); U.faiscas.forEach((f) => { const k = Math.max(0, (t - f.t) / f.d), x = f.x + f.vx * (f.puxa ? ease(k) : k), y = f.y + f.vy * (f.puxa ? ease(k) : k) + (f.puxa ? 0 : 40 * k * k); g.fillStyle = cor(f.c, 0.9 * (1 - k)); g.fillRect(x - 1, y - 1, 2.2, 2.2); });
     /* explosão da entrada: clarão e onda de choque */
-    if (U.fase === "intro" && t > 3.45) { const k = t - 3.45; const fl = Math.exp(-k * 5); g.fillStyle = cor([255, 230, 180], 0.55 * fl); g.fillRect(0, 0, W, H); const rs = k * Math.max(W, H) * 0.85; g.strokeStyle = cor(OURO, 0.6 * Math.exp(-k * 1.6)); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, rs, 0, 6.2832); g.stroke(); g.strokeStyle = cor(AZUL, 0.4 * Math.exp(-k * 1.6)); g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, rs * 0.82, 0, 6.2832); g.stroke(); }
+    if (U.fase === "intro" && t > 3.45) { const k = t - 3.45; const fl = Math.exp(-k * 5); g.fillStyle = cor(luz(OURO, 0.55), 0.55 * fl); g.fillRect(0, 0, W, H); const rs = k * Math.max(W, H) * 0.85; g.strokeStyle = cor(OURO, 0.6 * Math.exp(-k * 1.6)); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, rs, 0, 6.2832); g.stroke(); g.strokeStyle = cor(AZUL, 0.4 * Math.exp(-k * 1.6)); g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, rs * 0.82, 0, 6.2832); g.stroke(); }
+    rastroMouse(t, parado);
+    varredura(t, dt, parado);
     /* mira do cursor */
-    if (U.mIn && !parado && U.fase === "idle") { const s = hov ? 20 : 13, a = t * 1.6; g.strokeStyle = cor(hov ? AZUL : OURO, 0.75); g.lineWidth = 1.3; for (let k = 0; k < 4; k++) { const b = a + (k * Math.PI) / 2; g.beginPath(); g.arc(U.mx, U.my, s, b, b + 0.8); g.stroke(); } }
+    if (U.mIn && !parado && U.fase === "idle" && !U.protetor) { const s = hov ? 20 : 13, a = t * 1.6; g.strokeStyle = cor(hov ? AZUL : OURO, 0.75); g.lineWidth = 1.3; for (let k = 0; k < 4; k++) { const b = a + (k * Math.PI) / 2; g.beginPath(); g.arc(U.mx, U.my, s, b, b + 0.8); g.stroke(); } }
     if (U.aberto) miniEsferas(t, parado);
     U.burst = Math.max(0, U.burst - dt * 1.4);
     if (U.saindo >= 0 && t - U.saindo > 0.9) remove();
   }
+  /* anel de barras em volta do núcleo: com o microfone, o espectro de verdade; com a fala, barras puxadas pelo nível estimado */
+  function barrasVoz(t, A, nucleo) { const g = U.g, n = U.barras.length, r0 = U.R * 0.5, cx = U.cx, cy = U.cy;
+    for (let k = 0; k < n; k++) { let alvo; if (U.espec) { const m = k < n / 2 ? k : n - 1 - k, j = Math.min(U.espec.length - 1, Math.floor(Math.pow(m / (n / 2), 1.6) * U.espec.length * 0.55) + 1); alvo = (U.espec[j] / 255) * 1.3 * Math.min(1.4, 0.4 + U.amp); }
+      else alvo = A * (0.45 + 0.55 * Math.abs(Math.sin(k * 1.7 + t * 9) * Math.cos(k * 0.6 - t * 5))); U.barras[k] = lerp(U.barras[k], alvo, 0.35); }
+    let soma = 0; for (let k = 0; k < n; k++) soma += U.barras[k]; if (soma < 0.4 || nucleo <= 0) return;
+    g.lineWidth = 2.2; for (let k = 0; k < n; k++) { const b = U.barras[k]; if (b < 0.02) continue; const a = (k / n) * 6.2832 - Math.PI / 2, h = U.R * 0.55 * b; g.strokeStyle = cor(k % 2 ? AZUL : OURO, Math.min(0.9, 0.25 + b) * nucleo); g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * (r0 + h), cy + Math.sin(a) * (r0 + h)); g.stroke(); } }
+  /* moldura hexagonal que gira em volta do núcleo */
+  function hexagono(t, nucleo, A, parado) { if (nucleo <= 0) return; const g = U.g, r = U.R * (0.7 + A * 0.08); for (const [s, v, al] of [[1, 0.25, 0.32], [-1, 0.4, 0.18]]) { const a0 = parado ? 0 : t * v * s; g.strokeStyle = cor(AZUL, (al + A * 0.3) * nucleo); g.lineWidth = 1; g.beginPath();
+    for (let k = 0; k <= 6; k++) { const a = a0 + (k * Math.PI) / 3, rr = r * (s > 0 ? 1 : 1.12); const x = U.cx + Math.cos(a) * rr, y = U.cy + Math.sin(a) * rr; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } }
+  /* colunas de dados que descem nas laterais (letras do próprio sistema) */
+  const DADOS = "0123456789ABCDEFΣΔΩλπ∫";
+  function dadosFundo(t, al) { if (al <= 0 || calmo()) return; const g = U.g; g.font = "11px ui-monospace, Menlo, monospace"; g.textAlign = "center";
+    for (let c = 0; c < 8; c++) { const x = c < 4 ? 30 + c * 22 : U.W - 30 - (c - 4) * 22, vel = 26 + c * 7, off = (t * vel + c * 97) % (U.H + 200);
+      for (let k = 0; k < 16; k++) { const y = off - k * 15; if (y < -15 || y > U.H) continue; const ch = DADOS[(c * 7 + k * 3 + Math.floor(t * 3 + c)) % DADOS.length]; g.fillStyle = cor(k === 0 ? luz(AZUL, 0.6) : AZUL, (k === 0 ? 0.5 : 0.22 * (1 - k / 16)) * al); g.fillText(ch, x, y); } } }
+  /* rastro do mouse: partículas que seguem o cursor */
+  function rastroMouse(t, parado) { if (parado || U.protetor) return; const g = U.g; U.rastro = U.rastro.filter((p) => t - p.t < 0.55);
+    for (let k = 1; k < U.rastro.length; k++) { const a = U.rastro[k - 1], b = U.rastro[k], vida = 1 - (t - b.t) / 0.55; g.strokeStyle = cor(luz(OURO, 0.3), 0.5 * vida); g.lineWidth = 2.4 * vida; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+  /* varredura de tempos em tempos e falhas de holograma de leve */
+  function varredura(t, dt, parado) { if (parado) return; const g = U.g, { W, H } = U;
+    if (U.fase === "idle") { const per = 9, k = ((t - U.varreT) % per) / 1.4; if (t > U.varreT && k <= 1) { const y = ease(k) * H; const gv = g.createLinearGradient(0, y - 46, 0, y + 2); gv.addColorStop(0, cor(AZUL, 0)); gv.addColorStop(1, cor(luz(AZUL, 0.5), 0.22)); g.fillStyle = gv; g.fillRect(0, y - 46, W, 48); g.fillStyle = cor(luz(AZUL, 0.7), 0.5); g.fillRect(0, y, W, 1.2); } }
+    if (U.fase === "idle" && t > U.glitchT) { if (!U.glitch) { U.glitch = { t0: t, n: 3 + ((R() * 3) | 0), s: [] }; for (let i = 0; i < U.glitch.n; i++) U.glitch.s.push({ y: R() * H, h: 6 + R() * 26, dx: (R() - 0.5) * 50 }); U.ov.classList.add("ult-glitch"); }
+      if (t - U.glitch.t0 < 0.16) { const dpr = U.cv.width / W; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; for (const s of U.glitch.s) { try { g.drawImage(U.cv, 0, s.y * dpr, U.cv.width, s.h * dpr, s.dx * dpr, s.y * dpr, U.cv.width, s.h * dpr); } catch (e) {} } g.restore(); g.fillStyle = cor(AZUL, 0.06); for (const s of U.glitch.s) g.fillRect(0, s.y, W, s.h); }
+      else { U.glitch = null; U.glitchT = t + 7 + R() * 7; U.ov.classList.remove("ult-glitch"); } } }
   /* mini-esfera holográfica em cada painel: pontos e anel girando, cada uma num ritmo, com a letra da matéria no meio */
   function miniEsferas(t, parado) { if (!U.minis) U.minis = [...U.ov.querySelectorAll(".ult-pn-l canvas")].map((c, i) => ({ c, g: c.getContext("2d"), v: 0.6 + (i % 3) * 0.25, f: i * 1.3 }));
     for (const m of U.minis) { const g = m.g, W = 88, r = 30, a = (parado ? 0 : t * m.v) + m.f; g.clearRect(0, 0, W, W); g.globalCompositeOperation = "lighter";
@@ -244,23 +327,30 @@
     if (t > 3.9) { ov.classList.add("ult-tit-on"); const alvo = "J.A.R.V.I.S.", k = clamp((t - 3.9) / 0.9, 0, 1), n = Math.floor(alvo.length * k), SIMB = "01ΣΔΩ∫λπ#<>/∞";
       let s = alvo.slice(0, n); for (let i = n; i < alvo.length; i++) s += alvo[i] === "." ? "." : SIMB[(Math.random() * SIMB.length) | 0]; nm.textContent = s; }
     else nm.textContent = "";
-    sub.textContent = t > 4.7 ? "modo Ultimate · bem-vindo de volta, " + U.nome : "";
+    sub.textContent = t > 4.7 ? "modo Ultimate · bem-vindo de volta, " + U.chama : "";
     if (t > 5.0) ov.classList.add("ult-hud-on");
   }
-  function faiscas(t, yaw, pitch) { const g = U.g;
+  /* o que cada entrada desenha além das faíscas */
+  function extraEntrada(t) { const g = U.g, v = U.ent, { W, H, cx, cy } = U, some = clamp(1 - (t - 2.6) / 0.8, 0, 1); if (some <= 0) return;
+    if (v === 0) { for (let k = 0; k < U.estrelas.length; k++) { const e = U.estrelas[k], a = clamp((t - e.t) / 0.3, 0, 1) * some; if (a <= 0) continue; g.fillStyle = cor(luz(OURO, 0.6), a); g.beginPath(); g.arc(e.x, e.y, 2.4, 0, 6.2832); g.fill(); const n = U.estrelas[k + 1]; if (n && t > n.t) { g.strokeStyle = cor(AZUL, 0.35 * a); g.lineWidth = 1; g.beginPath(); g.moveTo(e.x, e.y); g.lineTo(n.x, n.y); g.stroke(); } } }
+    else if (v === 2) { const a = 0.22 * Math.sin(clamp(t / 2, 0, 1) * Math.PI) * some; g.strokeStyle = cor(AZUL, a); g.lineWidth = 1; g.beginPath(); for (let x = cx % 48; x < W; x += 48) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = cy % 48; y < H; y += 48) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke(); }
+    else if (v === 5) { const k = clamp((t - 0.3) / 1.3, 0, 1), r = Math.hypot(W, H) * 0.56 * (1 - ease(k)) + U.R * ease(k); g.strokeStyle = cor(AZUL, 0.7 * (1 - k * 0.6) * some); g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.stroke(); }
+    else if (v === 6) { for (let k = 0; k < 3; k++) { const a = clamp((t - 0.1 - k * 0.3) / 0.4, 0, 1) * clamp(1 - (t - 0.6 - k * 0.38) / 1.2, 0, 1); if (a <= 0) continue; const r = Math.min(W, H) * (0.95 - k * 0.2); g.strokeStyle = cor(k % 2 ? AZUL : OURO, 0.35 * a); g.lineWidth = 1.2; g.beginPath(); g.ellipse(cx, cy, r, r * 0.62, 0, 0, 6.2832); g.stroke(); } }
+    else if (v === 4) { const a = 0.3 * clamp(1 - Math.abs(t - 1.2) / 1.2, 0, 1); g.strokeStyle = cor(AZUL, a); g.lineWidth = 1.2; for (const s of [-1, 1]) { g.beginPath(); for (let k = 0; k <= 80; k++) { const u = k / 80, r = U.R * (1 + u * 5), an = s * (u * 7 - t * 2); const x = cx + Math.cos(an) * r * s, y = cy + Math.sin(an) * r * 0.7; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } } }
+  function faiscas(t, yaw, pitch) { const g = U.g; extraEntrada(t);
     for (const c of U.chegada) { const k = (t - c.t0) / c.d; if (k <= 0 || k >= 1.08) continue; const e = ease(Math.min(1, k)), q = proj(gira(c.alvo, yaw, pitch)), ang = (1 - e) * c.giro;
       const bx = lerp(c.x0, q.x, e) - U.cx, by = lerp(c.y0, q.y, e) - U.cy, x = U.cx + bx * Math.cos(ang) - by * Math.sin(ang), y = U.cy + bx * Math.sin(ang) + by * Math.cos(ang);
-      const e2 = ease(Math.max(0, k - 0.022)), bx2 = lerp(c.x0, q.x, e2) - U.cx, by2 = lerp(c.y0, q.y, e2) - U.cy, a2 = (1 - e2) * c.giro, x2 = U.cx + bx2 * Math.cos(a2) - by2 * Math.sin(a2), y2 = U.cy + bx2 * Math.sin(a2) + by2 * Math.cos(a2);
+      const e2 = ease(Math.max(0, k - c.trilha)), bx2 = lerp(c.x0, q.x, e2) - U.cx, by2 = lerp(c.y0, q.y, e2) - U.cy, a2 = (1 - e2) * c.giro, x2 = U.cx + bx2 * Math.cos(a2) - by2 * Math.sin(a2), y2 = U.cy + bx2 * Math.sin(a2) + by2 * Math.cos(a2);
       const al = k < 1 ? 1 : (1.08 - k) / 0.08; g.strokeStyle = cor(OURO, 0.55 * al); g.lineWidth = 1.2; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x, y); g.stroke();
-      g.fillStyle = cor([255, 240, 200], 0.95 * al); g.fillRect(x - 1.3, y - 1.3, 2.6, 2.6); g.fillStyle = cor(OURO, 0.18 * al); g.fillRect(x - 4, y - 4, 8, 8); } }
+      g.fillStyle = cor(luz(OURO, 0.7), 0.95 * al); g.fillRect(x - 1.3, y - 1.3, 2.6, 2.6); g.fillStyle = cor(OURO, 0.18 * al); g.fillRect(x - 4, y - 4, 8, 8); } }
   function raios(t) { const g = U.g; if (!U.aberto && U.burst <= 0) return;
     if (t - U.raioT > (calmo() ? 9e9 : 0.07) || !U.raios.length) { U.raioT = t; U.raios = [];
       U.P.forEach((p, i) => { const c = centroPn(i); if (!c) return; const a = Math.atan2(c.y - U.cy, c.x - U.cx), x0 = U.cx + Math.cos(a) * U.R * 0.3, y0 = U.cy + Math.sin(a) * U.R * 0.3; const seg = []; raio(x0, y0, c.x, c.y, Math.hypot(c.x - x0, c.y - y0) * 0.18, 6, seg); U.raios.push({ seg, i }); }); }
     const forte = clamp(U.burst * 1.2 + 0.3 + (Math.sin(t * 7) > 0.96 ? 0.5 : 0), 0, 1.4);
     for (const r of U.raios) { g.strokeStyle = cor(AZUL, 0.16 * forte); g.lineWidth = 5; g.beginPath(); r.seg.forEach((s) => { g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); }); g.stroke();
-      g.strokeStyle = cor([200, 236, 255], 0.75 * forte); g.lineWidth = 1.2; g.beginPath(); r.seg.forEach((s) => { g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); }); g.stroke(); } }
+      g.strokeStyle = cor(luz(AZUL, 0.5), 0.75 * forte); g.lineWidth = 1.2; g.beginPath(); r.seg.forEach((s) => { g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); }); g.stroke(); } }
   /* fim da entrada: título, painel de cima e de baixo */
-  function pronto(direto) { const ov = U.ov; ov.classList.add("ult-tit-on", "ult-hud-on", "ult-pronto"); ov.querySelector(".ult-nome").textContent = "J.A.R.V.I.S."; ov.querySelector(".ult-sub").textContent = "modo Ultimate · bem-vindo de volta, " + U.nome; ov.querySelector(".ult-pular").hidden = true; if (direto) ov.classList.add("ult-direto"); }
+  function pronto(direto) { const ov = U.ov; ov.classList.add("ult-tit-on", "ult-hud-on", "ult-pronto"); ov.querySelector(".ult-nome").textContent = "J.A.R.V.I.S."; ov.querySelector(".ult-sub").textContent = "modo Ultimate · bem-vindo de volta, " + U.chama; ov.querySelector(".ult-pular").hidden = true; if (direto) ov.classList.add("ult-direto"); }
   function abrePaineis(v) { if (!U) return; U.aberto = v; U.ov.classList.toggle("ult-aberto", v); U.ov.querySelector(".ult-nucleo").setAttribute("aria-expanded", String(v)); U.ov.querySelector(".ult-nucleo").setAttribute("aria-label", v ? "Núcleo: recolher os painéis" : "Núcleo: abrir os painéis");
     U.burstT = U.t; U.raios = [];
     if (v) { U.burst = 1; somRaio(1); for (let i = 0; i < 60; i++) { const a = R() * 6.283, v2 = 120 + R() * 260; U.faiscas.push({ x: U.cx, y: U.cy, vx: Math.cos(a) * v2, vy: Math.sin(a) * v2, t: U.t, d: 0.6 + R() * 0.5, c: R() < 0.6 ? AZUL : OURO }); } U.ondas.push({ x: U.cx, y: U.cy, t: U.t, r: U.R * 2.4, c: AZUL }); }
@@ -271,7 +361,7 @@
     const ov = U.ov, cv = U.cv;
     U.tecla = (e) => { if (!U) return; if (e.key === "Escape") { if (!U.ov.querySelector(".ult-cfg").hidden) { U.ov.querySelector(".ult-cfg").hidden = true; U.ov.querySelector(".ult-cfg-bt").setAttribute("aria-expanded", "false"); return; } if (U.fase === "intro") { e.preventDefault(); U.fase = "idle"; U.t = INTRO; pronto(false); saudacao(); } else if (U.aberto) abrePaineis(false); } };
     document.addEventListener("keydown", U.tecla);
-    U.move = (e) => { if (!U) return; U.mx = e.clientX; U.my = e.clientY; U.mIn = true; if (U.arr) { const dx = e.clientX - U.arr.x; U.arr.x = e.clientX; U.arr.mov += Math.abs(dx); U.yaw += dx * 0.006; U.vy = dx * 0.35; } };
+    U.move = (e) => { if (!U) return; U.mx = e.clientX; U.my = e.clientY; U.mIn = true; const ul = U.rastro[U.rastro.length - 1]; if (!ul || Math.hypot(ul.x - e.clientX, ul.y - e.clientY) > 4) { U.rastro.push({ x: e.clientX, y: e.clientY, t: U.t }); if (U.rastro.length > 40) U.rastro.shift(); if (R() < 0.25 && !calmo()) U.faiscas.push({ x: e.clientX, y: e.clientY, vx: (R() - 0.5) * 60, vy: (R() - 0.5) * 60 - 20, t: U.t, d: 0.45, c: R() < 0.5 ? OURO : AZUL }); } if (U.arr) { const dx = e.clientX - U.arr.x; U.arr.x = e.clientX; U.arr.mov += Math.abs(dx); U.yaw += dx * 0.006; U.vy = dx * 0.35; } };
     ov.addEventListener("pointermove", U.move); ov.addEventListener("pointerleave", () => { if (U) U.mIn = false; });
     cv.addEventListener("pointerdown", (e) => { U.arr = { x: e.clientX, mov: 0 }; });
     U.solta = (e) => { if (!U || !U.arr) return; const a = U.arr; U.arr = null; if (a.mov < 5 && e.target === cv && U.fase === "idle") { U.ondas.push({ x: e.clientX, y: e.clientY, t: U.t, r: 60, c: OURO }); for (let i = 0; i < 14; i++) { const an = R() * 6.283, v = 40 + R() * 120; U.faiscas.push({ x: e.clientX, y: e.clientY, vx: Math.cos(an) * v, vy: Math.sin(an) * v, t: U.t, d: 0.5 + R() * 0.4, c: OURO }); } } };
@@ -287,7 +377,9 @@
     U.rsz = () => { if (U) { mede(); U.raios = []; } }; addEventListener("resize", U.rsz);
     U.hora = setInterval(relogio, 1000); relogio();
   }
-  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; }
+  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; listaVozes(); q(".ult-c-vel").value = String(c.vel); q(".ult-c-veln").textContent = c.vel.toFixed(2).replace(".", ",") + "×"; q(".ult-c-prot").checked = c.protetor; q(".ult-c-protmin").value = String(c.protetorMin); U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === c.tema))); q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; }
+  function listaVozes() { if (!U) return; const sel = U.ov.querySelector(".ult-c-vozes"), vs = vozesPt().sort((a, b) => nota(b) - nota(a)), esc = cfg().vozNome; while (sel.options.length > 1) sel.remove(1);
+    vs.forEach((v) => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); }); sel.value = vs.some((v) => v.name === esc) ? esc : ""; }
   function musica() { if (!U) return; const m = spotify(cfg().musica), cx = U.ov.querySelector(".ult-mus"), dentro = cx.querySelector(".ult-mus-cx"), bm = U.ov.querySelector(".ult-mus-bt"); bm.hidden = !m; if (!m) { dentro.textContent = ""; gaveta(false); return; } const f = dentro.querySelector("iframe");
     if (f && f.dataset.src === m.src) return; dentro.textContent = ""; const fr = document.createElement("iframe"); fr.src = m.src; fr.dataset.src = m.src; fr.title = "Spotify"; fr.loading = "lazy"; fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; fr.height = m.tipo === "track" || m.tipo === "episode" ? "152" : "232"; dentro.appendChild(fr); }
   /* a gaveta da música não usa display:none (a música continua tocando com ela fechada) */
@@ -303,16 +395,83 @@
     q(".ult-c-musok").addEventListener("click", () => { const v = q(".ult-c-mus").value.trim(); if (!spotify(v)) { msg.textContent = "Esse link não é de open.spotify.com (faixa, playlist, álbum, artista, podcast ou episódio)."; return; } poeCfg({ musica: v }); musica(); gaveta(true); msg.textContent = "Música posta. Aperte o play no reprodutor; o botão ♪ abre e fecha a gaveta."; });
     q(".ult-c-mustira").addEventListener("click", () => { poeCfg({ musica: "" }); q(".ult-c-mus").value = ""; musica(); msg.textContent = "Música tirada."; });
     q(".ult-c-ouvir").addEventListener("click", () => saudacao());
+    q(".ult-c-vozes").addEventListener("change", (e) => poeCfg({ vozNome: e.target.value }));
+    q(".ult-c-vel").addEventListener("input", (e) => { const v = +e.target.value; poeCfg({ vel: v }); q(".ult-c-veln").textContent = v.toFixed(2).replace(".", ",") + "×"; });
+    q(".ult-c-testa").addEventListener("click", () => fala(`Olá, ${cfg().nome || NOME_PADRAO}. Esta é a minha voz. Todos os sistemas prontos.`));
+    if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", listaVozes);
+    U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.addEventListener("click", () => tema(b.dataset.tema)));
+    q(".ult-c-prot").addEventListener("change", (e) => poeCfg({ protetor: e.target.checked })); q(".ult-c-protmin").addEventListener("change", (e) => poeCfg({ protetorMin: +e.target.value }));
+    q(".ult-mic-bt").addEventListener("click", () => ouve());
     q(".ult-mus-bt").addEventListener("click", () => gaveta(!q(".ult-mus").classList.contains("on"))); }
-  function relogio() { if (!U) return; const d = new Date(), z = (n) => String(n).padStart(2, "0"); U.ov.querySelector(".ult-relogio").textContent = `${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; U.ov.querySelector(".ult-data").textContent = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); }
+  function relogio() { if (!U) return; const d = new Date(), z = (n) => String(n).padStart(2, "0"); U.ov.querySelector(".ult-relogio").textContent = `${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; U.ov.querySelector(".ult-prot-h").textContent = `${z(d.getHours())}:${z(d.getMinutes())}`; U.ov.querySelector(".ult-prot-d").textContent = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); U.ov.querySelector(".ult-data").textContent = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); }
   /* sair: tudo se recolhe para o núcleo (0,9 s) e o modo desliga */
-  function sai(semAnim) { if (!U) return; grava(false); if (semAnim || calmo()) return remove(); if (U.saindo >= 0) return; abrePaineis(false); U.ov.classList.add("ult-saindo"); U.saindo = U.t; U.burst = 1; }
-  function remove() { if (!U) return; const u = U; U = null; cancelAnimationFrame(u.raf); clearInterval(u.hora); clearInterval(u.digita); try { if (window.speechSynthesis && u.falou) speechSynthesis.cancel(); } catch (e) {} document.removeEventListener("keydown", u.tecla); document.removeEventListener("pointerup", u.solta); removeEventListener("resize", u.rsz); u.ov.remove(); document.body.classList.remove("ult-on");
+  function despedida() { const nome = cfg().nome || NOME_PADRAO, d = new Date(), k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); let x = null; try { x = (JSON.parse(localStorage.getItem("jarvis:dias") || "{}") || {})[k]; } catch (e) {}
+    const f = x && x.f > 0 ? Math.floor(x.f / 60) : 0, a = x && x.a > 0 ? x.a : 0;
+    if (f >= 1) return `Até logo, ${nome}. Hoje você estudou ${f} ${f === 1 ? "minuto" : "minutos"} no modo foco${a ? ` e abriu ${a} ${a === 1 ? "tema" : "temas"}` : ""}.`;
+    if (a) return `Até logo, ${nome}. Hoje você abriu ${a} ${a === 1 ? "tema" : "temas"}.`; return `Até logo, ${nome}. Sistemas em espera.`; }
+  function tchau(txt) { const b = document.createElement("div"); b.className = "ult-tchau"; b.setAttribute("role", "status"); b.textContent = txt; document.body.appendChild(b); setTimeout(() => b.classList.add("fora"), 4200); setTimeout(() => b.remove(), 5000); }
+  function sai(semAnim) { if (!U) return; grava(false); if (U.protetor !== "so") { const t = despedida(); fala(t, true); tchau(t); } if (semAnim || calmo()) return remove(); if (U.saindo >= 0) return; abrePaineis(false); U.ov.classList.add("ult-saindo"); U.saindo = U.t; U.burst = 1; }
+  function remove() { if (!U) return; const u = U; U = null; cancelAnimationFrame(u.raf); clearInterval(u.hora); clearInterval(u.digita); try { if (window.speechSynthesis && u.falou && !u.despedida) speechSynthesis.cancel(); } catch (e) {} micDesliga(u); if (u.rec) try { u.rec.abort(); } catch (e) {} document.removeEventListener("keydown", u.tecla); document.removeEventListener("pointerup", u.solta); removeEventListener("resize", u.rsz); u.ov.remove(); document.body.classList.remove("ult-on");
     const b = document.querySelector(".jv-ult-bt"); if (b && !ligado()) b.focus({ preventScroll: true }); }
+  function aplicaTema(k, ov) { const T = TEMAS[k] || TEMAS.dourado; OURO = T.o; AZUL = T.a; if (ov) { ov.dataset.tema = TEMAS[k] ? k : "dourado"; const q = ov.querySelector(".ult-tema-n"); if (q) q.textContent = T.n; } }
+  function tema(k) { if (!TEMAS[k]) return false; poeCfg({ tema: k }); if (U) { aplicaTema(k, U.ov); U.minis = null; pintaCfg(); U.burst = 1; U.ondas.push({ x: U.cx, y: U.cy, t: U.t, r: U.R * 3, c: AZUL }); } return true; }
+
+  /* ---------- comandos de voz (Web Speech: no Chrome o áudio vai para o reconhecimento do Google; o site recebe só o texto) ---------- */
+  const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(jarvis|por favor|pfv|pf|ai|ae)\b/g, " ").replace(/\s+/g, " ").trim();
+  const SIN = { matematica: ["matematica", "mat"], fisica: ["fisica"], quimica: ["quimica"], russo: ["russo"], alemao: ["alemao"], sanscrito: ["sanscrito"], japones: ["japones"], abaco: ["abaco"] };
+  const AJUDA = "Comandos: abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
+  function comando(txt) { const n = norm(txt), d = new Date(); let r = null, acao = null;
+    const T = { dourado: /\b(dourad|ouro|amarel)/, azul: /\bazul/, vermelho: /\bvermelh/, verde: /\bverde/ };
+    const busca = String(txt).trim().match(/^(?:jarvis[, ]*)?(?:procura|procurar|pesquisa|pesquisar|busca|buscar|acha|achar)\s+(?:por\s+)?(.+)$/i);
+    if (!n) r = "Não ouvi nada.";
+    else if (busca) { const q = busca[1].replace(/[.!?]+$/, "").slice(0, 80); acao = "busca"; r = `Procurando ${q}.`; if (U) { const f = U.ov.querySelector(".ult-busca"), i = f && f.querySelector("input"); if (i) { i.value = q; i.dispatchEvent(new Event("input", { bubbles: true })); i.focus({ preventScroll: true }); } } }
+    else if (/\b(sai|sair|desliga|desligar|encerra|encerrar|tchau)\b/.test(n) || /fecha(r)? o modo/.test(n)) { acao = "sair"; setTimeout(() => sai(false), 50); return { acao, r: despedida() }; }
+    else if (/\b(tema|cor|muda|mudar|troca|trocar|fica|deixa)\b/.test(n) && Object.keys(T).some((k) => T[k].test(n))) { const k = Object.keys(T).find((k) => T[k].test(n)); tema(k); acao = "tema"; r = `Tema ${TEMAS[k].n}.`; }
+    else if (/(fecha|fechar|recolhe|recolher|esconde|esconder|guarda|guardar)/.test(n)) { acao = "fecha"; if (U && U.aberto) abrePaineis(false); r = "Painéis recolhidos."; }
+    else if (/(paineis|painel|mostra tudo|mostrar tudo|abre tudo|abrir tudo)/.test(n)) { acao = "abre"; if (U && !U.aberto) abrePaineis(true); r = "Painéis abertos."; }
+    else if (/\bhoras?\b/.test(n)) { const h = d.getHours(), m = d.getMinutes(); acao = "hora"; r = `São ${h} ${h === 1 ? "hora" : "horas"}${m ? ` e ${m} ${m === 1 ? "minuto" : "minutos"}` : ""}.`; }
+    else if (/(que dia|dia e hoje|dia de hoje|data)/.test(n)) { acao = "data"; r = `Hoje é ${d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`; }
+    else if (/(clima|temperatura|tempo la fora|chover|chuva|calor|frio|graus)/.test(n)) { acao = "clima"; const cl = U && U.clima; r = cl ? `Agora faz ${graus(cl.agora)} em ${cl.cidade.split(",")[0]}, com máxima de ${graus(cl.max)} e mínima de ${graus(cl.min)}${typeof cl.chuva === "number" ? `, e ${cl.chuva}% de chance de chuva` : ""}.` : "Não tenho o clima agora. Escolha uma cidade no painel de configurações."; }
+    else if (/(musica|spotify|toca)/.test(n)) { acao = "musica"; if (U && spotify(cfg().musica)) { gaveta(true); r = "Abri o reprodutor. O play é com você: o navegador não deixa o site apertar."; } else r = "Ainda não tem música: cole um link do Spotify no painel de configurações."; }
+    else if (/(protetor|descansa|descansar|modo espera|dormir)/.test(n)) { acao = "protetor"; setTimeout(protetor, 1600); r = "Protetor de tela em instantes."; }
+    else if (/(ajuda|comandos|o que voce faz|o que voce sabe)/.test(n)) { acao = "ajuda"; r = AJUDA; }
+    else if (/(obrigad|valeu)/.test(n)) { acao = "obrigado"; r = `Às ordens, ${cfg().nome || NOME_PADRAO}.`; }
+    else if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(n)) { acao = "oi"; r = `Olá, ${cfg().nome || NOME_PADRAO}. Estou ouvindo.`; }
+    else { const m = paineis().find((p) => (SIN[p.id] || [norm(p.nome)]).some((w) => new RegExp("\\b" + w + "\\b").test(n))); if (m) { acao = "abrir:" + m.id; r = `Abrindo ${m.nome}.`; setTimeout(() => { location.hash = m.rota; }, 900); }
+      else r = `Não entendi "${String(txt).slice(0, 60)}". Diga ajuda para ver os comandos.`; }
+    if (U && r) fala(r); return { acao, r }; }
+  const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+  function ouve() { if (!U) return; const RC = Rec(); if (!RC) { fala("Este navegador não tem reconhecimento de voz. No Chrome funciona."); return; } if (U.rec) { try { U.rec.stop(); } catch (e) {} return; }
+    const r = new RC(); r.lang = "pt-BR"; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false; U.rec = r; U.ouviu = false; U.ov.classList.add("ult-ouvindo"); U.ov.querySelector(".ult-mic-bt").textContent = "🎤 ouvindo… (aperte para parar)"; micLiga();
+    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} VOZ.ativo = false;
+    const leg = U.ov.querySelector(".ult-fala");
+    r.onresult = (e) => { if (!U) return; let fim = null, parcial = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fim = x; else parcial += x[0].transcript; }
+      if (parcial) { leg.textContent = "“" + parcial + "”"; leg.classList.add("on"); U.ov.classList.add("ult-falando"); }
+      if (fim) { U.ouviu = true; const alts = [...fim].map((a) => a.transcript); U.ultimoOuvido = alts[0]; leg.textContent = "“" + alts[0] + "”"; micDesliga(); setTimeout(() => comando(alts[0]), 350); } };
+    r.onerror = (e) => { if (!U) return; const m = { "not-allowed": "O microfone foi bloqueado. Libere o microfone para este site no navegador.", "service-not-allowed": "O reconhecimento de voz foi bloqueado neste navegador.", "no-speech": "Não ouvi nada.", network: "O reconhecimento de voz precisa de internet.", "audio-capture": "Não achei um microfone." }[e.error]; if (m) { U.ouviu = true; fala(m); } };
+    r.onend = () => { if (!U) return; U.rec = null; U.ov.classList.remove("ult-ouvindo"); U.ov.querySelector(".ult-mic-bt").textContent = "🎤 comando de voz"; micDesliga(); if (!U.ouviu) fala("Não ouvi nada."); };
+    try { r.start(); } catch (e) { U.rec = null; U.ov.classList.remove("ult-ouvindo"); micDesliga(); } }
+  /* microfone: nível e espectro de verdade (só enquanto ouve um comando; desliga logo depois) */
+  async function micLiga() { if (!U || U.mic || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return; const eu = U;
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); if (U !== eu || !U.rec) { st.getTracks().forEach((x) => x.stop()); return; }
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(), src = ctx.createMediaStreamSource(st), an = ctx.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.5; src.connect(an);
+      U.mic = { st, ctx, an, td: new Float32Array(an.fftSize), fr: new Uint8Array(an.frequencyBinCount) }; } catch (e) { /* sem permissão: o comando funciona sem o núcleo medir a voz */ } }
+  function micDesliga(u) { u = u || U; if (!u || !u.mic) return; try { u.mic.st.getTracks().forEach((x) => x.stop()); u.mic.ctx.close(); } catch (e) {} u.mic = null; u.espec = null; }
+  function micNivel() { if (!U || !U.mic) return 0; const m = U.mic; m.an.getFloatTimeDomainData(m.td); let s = 0; for (let i = 0; i < m.td.length; i++) s += m.td[i] * m.td[i]; const rms = Math.sqrt(s / m.td.length), db = 20 * Math.log10(rms + 1e-9);
+    m.an.getByteFrequencyData(m.fr); U.espec = m.fr; U.micDb = db; return clamp((db + 52) / 40, 0, 1.35); }
+
+  /* ---------- protetor de tela (só ADM): depois de alguns minutos parado, a esfera ocupa a tela; qualquer movimento volta ---------- */
+  let parado0 = Date.now();
+  function ativo() { parado0 = Date.now(); if (U && U.protetor) acorda(); }
+  ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach((ev) => addEventListener(ev, ativo, { passive: true, capture: true }));
+  function protetor() { if (!pode()) return; if (U) { if (U.protetor) return; U.protetor = "dentro"; if (U.aberto) abrePaineis(false); U.ov.querySelector(".ult-cfg").hidden = true; U.ov.classList.add("ult-protetor"); relogio(); return; } entra(true, { protetor: true }); relogio(); }
+  function acorda() { if (!U || !U.protetor) return; if (Date.now() - (U.protIni || 0) < 600) return; if (U.protetor === "so") remove(); else { U.protetor = false; U.ov.classList.remove("ult-protetor"); } }
+  setInterval(() => { if (!pode() || !cfg().protetor || document.hidden) { parado0 = Date.now(); return; } if (U && U.protetor) return; if ((J.tour && J.tour.aberto && J.tour.aberto()) || (window.speechSynthesis && speechSynthesis.speaking) || (U && U.rec)) { parado0 = Date.now(); return; }
+    const lim = typeof J._ultProtetorMs === "number" ? J._ultProtetorMs : cfg().protetorMin * 60000; if (Date.now() - parado0 >= lim) { protetor(); if (U) U.protIni = Date.now(); } }, 500);
   /* sair da tela inicial (abrir uma matéria pelo painel ou pela busca) tira a cena e mantém o modo ligado; voltar a põe de novo */
-  addEventListener("hashchange", () => { if (U && !naHome()) remove(); });
+  addEventListener("hashchange", () => { parado0 = Date.now(); if (U && U.protetor === "so") return remove(); if (U && !naHome()) remove(); });
   /* atalho: Ctrl + Shift + U liga e desliga (de qualquer página: leva à tela inicial e faz a entrada longa) */
   document.addEventListener("keydown", (e) => { if (!(e.ctrlKey && e.shiftKey && (e.key === "U" || e.key === "u" || e.code === "KeyU")) || !pode()) return; e.preventDefault();
-    if (aberto()) return sai(false); grava(true); if (naHome()) return entra(false); try { sessionStorage.setItem("jarvis:ultimate-pede", "1"); } catch (x) {} location.hash = "#/home"; });
-  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, sons: () => SONS.n, estado: () => U && { fase: U.fase, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
+    if (aberto() && U.protetor === "so") remove(); if (aberto()) return sai(false); grava(true); if (naHome()) return entra(false); try { sessionStorage.setItem("jarvis:ultimate-pede", "1"); } catch (x) {} location.hash = "#/home"; });
+  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
 })();
