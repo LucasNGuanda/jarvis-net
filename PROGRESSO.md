@@ -4,7 +4,10 @@
 
 
 
-## Conversação em alemão e em sânscrito (22/12/2026, na branch, fora do `main`)
+## α 9.7 (22/12/2026): junção e publicação
+- Conversação em alemão e em sânscrito e os passos no tutorial da Maisa entraram no `main` e foram publicados, a pedido do autor.
+
+## Conversação em alemão e em sânscrito (22/12/2026, no `main` e publicado na α 9.7)
 - Pedido do autor: "criar o modo conversação em alemão e sânscrito agora" e "lembra de adicionar no tutorial de alemão da Maisa a parte de conversação".
 - **Alemão** (`#/alemao-conversa`): 3 conversas (padaria, a caminho da estação, colega novo), 9 cenários, 45 frases do Tatoeba (de 454 baixadas em 88 consultas), ordens em alemão montadas pelo site com cada palavra conferida em 9208 palavras alemãs das fontes (sem o inglês das definições).
 - **Sânscrito** (`#/sanscrito-conversa`): 3 conversas (beira do rio, escola do mestre, amigo novo), 9 cenários, 17 das 46 frases do Tatoeba com tradução direta; ordens em devanágari com cada palavra conferida em 7172 palavras das tabelas do site, da Gita e do Tatoeba; leitura em IAST embaixo de cada fala; resposta em devanágari, IAST ou letras simples.
