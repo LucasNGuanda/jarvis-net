@@ -4,6 +4,15 @@
 
 
 
+## Conversação em japonês (22/12/2026, na branch, fora do `main`)
+- Pedido do autor: "cria aí o modo conversação em japonês agora e já inclui no tutorial para ensinar a entrar lá".
+- Aba nova "Conversação" no Japonês: 3 conversas (café, estação, colega novo na escola), 3 cenários sorteados para cada uma, ordem sempre em japonês (com furigana), resposta por voz (ja-JP) ou digitada em kana, kanji ou rōmaji, 3 níveis, botão de furigana, perguntas de compreensão no fim, marca de concluída. Entrada pelo Ultimate: "modo conversação" → "japonês".
+- A tela do russo virou um motor comum (`assets/conversa-motor.js`); o russo continua igual (`tconversa` sem falha).
+- 42 frases do Tatoeba (CC BY 2.0 FR) com a furigana revisada; ordens, pedaços, palavras-chave e letreiros conferidos nas fontes pelo gerador (prova: 3 erros de propósito → nada gravado).
+- Tutorial do Japonês: 4 passos novos (entrar, nível, ordem, responder).
+- Testes sem falha: `tconversaja` (prova com a leitura estragada: 5 falhas), `tconversa`, `ttutorialja`, `ttutorialmaisa`, `tultimate`, `tsim`, `tbusca`, `tacesso`, `thome`, `tmaterias`, `tcreditos`, `tjapones`, `confere-russo`.
+- Não feito / não testado: voz japonesa e microfone reais (só versões falsas); progresso da conversação não separado por perfil; regressão completa do site.
+
 ## Conversação em russo (22/12/2026, no `main` e publicado na α 9.4)
 - Aba nova "Conversação" no Russo: 3 conversas (café, rua, colega), ordem sempre em russo embaixo, resposta por voz ou teclado, palavras-chave sem IA, "não entendi" guardado, 3 níveis (fácil, médio, difícil), perguntas de compreensão no fim, marca de concluída, 3 cenários sorteados por conversa, entrada pelo modo Ultimate ("modo conversação" → idioma).
 - 39 frases do Tatoeba (CC BY 2.0 FR), ordens e chaves conferidas nas fontes pelo gerador; `tconversa` sem falha; prova com a leitura estragada: 4 falhas.

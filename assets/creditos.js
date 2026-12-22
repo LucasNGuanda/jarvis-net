@@ -34,7 +34,7 @@
     { parte: "Japonês", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas do hiragana e do katakana, leitura (romanização Hepburn), pronúncia e regras de escrita; lista dos kanji do primeiro ano com sentido e leituras; frases sobre kanji, leituras on e kun, okurigana e furigana; frases de exemplo com transliteração, regras de gramática, tabelas de partículas, pronomes, demonstrativos e verbos"],
       ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "o kana de cada leitura dos kanji, as definições das palavras em katakana e do vocabulário da aba Leitura, e os exemplos dos verbetes de gramática (um verbete por kanji ou palavra)"],
-      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura, com a furigana revisada no Tatoeba; o autor e o número de cada frase aparecem na página que a usa"],
+      ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura e as falas dos personagens da aba Conversação, com a furigana revisada no Tatoeba; o autor e o número de cada frase aparecem na página que a usa"],
     ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
