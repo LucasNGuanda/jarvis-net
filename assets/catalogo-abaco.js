@@ -12,25 +12,25 @@ window.AREAS.push(
 );
 window.CATALOGO.push(
   { id: "ABU", area: "abaco", letra: "1", cor: "--mAB", nome: "Conhecendo o soroban", desc: "As partes do ábaco e como ler e escrever um número.", temas: [
-    ["U01", "As partes do soroban e como ler um número", [], false],
-    ["U02", "Escrever números e escolher a haste das unidades", [], false],
+    ["U01", "As partes do soroban e como ler um número", [], true],
+    ["U02", "Escrever números e escolher a haste das unidades", [], true],
   ] },
   { id: "ABS", area: "abaco", letra: "2", cor: "--mAB", nome: "Somar", desc: "Da soma sem trocas até as duas trocas juntas.", temas: [
-    ["U03", "Somar sem passar de uma conta para outra", [], false],
-    ["U04", "Somar usando a conta de 5", [], false],
-    ["U05", "Somar passando para a haste da esquerda (o vai-um)", [], false],
-    ["U06", "Somar com as duas trocas juntas", [], false],
+    ["U03", "Somar sem passar de uma conta para outra", [], true],
+    ["U04", "Somar usando a conta de 5", [], true],
+    ["U05", "Somar passando para a haste da esquerda (o vai-um)", [], true],
+    ["U06", "Somar com as duas trocas juntas", [], true],
   ] },
   { id: "ABT", area: "abaco", letra: "3", cor: "--mAB", nome: "Subtrair", desc: "Tirar contas, com e sem trocas.", temas: [
-    ["U07", "Subtrair sem trocas", [], false],
-    ["U08", "Subtrair com a conta de 5 e com o empresta-um", [], false],
+    ["U07", "Subtrair sem trocas", [], true],
+    ["U08", "Subtrair com a conta de 5 e com o empresta-um", [], true],
   ] },
   { id: "ABM", area: "abaco", letra: "4", cor: "--mAB", nome: "Multiplicar e dividir", desc: "Onde pôr cada número e como andar pelas hastes.", temas: [
-    ["U09", "Multiplicar", [], false],
-    ["U10", "Dividir", [], false],
+    ["U09", "Multiplicar", [], true],
+    ["U10", "Dividir", [], true],
   ] },
   { id: "ABV", area: "abaco", letra: "5", cor: "--mAB", nome: "Vírgulas, potências e raízes", desc: "Números com vírgula, potências e raiz quadrada.", temas: [
-    ["U11", "Números com vírgula", [], false],
-    ["U12", "Potências e raiz quadrada", [], false],
+    ["U11", "Números com vírgula", [], true],
+    ["U12", "Potências e raiz quadrada", [], true],
   ] }
 );

@@ -27,7 +27,7 @@ const espera = (p, sel) => p.waitForFunction((s) => { const c = document.querySe
   const caps = await p.evaluate(() => (window.AREAS || []).filter((a) => a.materia === 'abaco').map((a) => [a.id, a.nome, !!a.pagina]));
   ok(JSON.stringify(caps) === JSON.stringify([['abaco', 'Como usar o ábaco', false], ['abacocontas', 'Contas rápidas', true], ['abacolivre', 'Livre e personalizar', true]]), '3 capítulos = 3 abas; o 2 e o 3 são páginas únicas', JSON.stringify(caps));
   const mods = await p.evaluate(() => (window.CATALOGO || []).filter((m) => m.area === 'abaco').map((m) => [m.temas.length, m.temas.filter((t) => t[3]).length]));
-  ok(mods.length >= 2 && mods.every((m) => m[1] === 0) && mods.reduce((a, m) => a + m[0], 0) === 12, 'capítulo 1: só a carapaça (12 temas em breve, nenhum escrito)', JSON.stringify(mods));
+  ok(mods.length >= 2 && mods.reduce((a, m) => a + m[0], 0) === 12, 'capítulo 1: os 12 temas da lista aprovada (as lições são escritas uma a uma; o teste delas é o tests/tlabsAB.js)', JSON.stringify(mods));
   ok(!(await p.$('.ab-trava')) && /Conhecendo o soroban/.test(await p.textContent('#pagina')), 'ligado: o capítulo 1 abre com os módulos');
   const abas = await p.$$eval('.topo a', (x) => x.map((a) => a.textContent.trim()));
   ok(['Como usar o ábaco', 'Contas rápidas', 'Livre e personalizar'].every((t) => abas.some((a) => a.includes(t))), 'as três abas no topo', abas.join('|'));
