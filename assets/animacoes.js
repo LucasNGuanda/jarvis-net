@@ -36,6 +36,7 @@
     }
     function passo(tt) {
       if (!document.body.contains(cv)) { cancelAnimationFrame(raf); window.removeEventListener("resize", onRes); window.removeEventListener("pointermove", onMov); return; }
+      if (document.querySelector(".anim-acesso.cheia")) { raf = requestAnimationFrame(passo); return; } /* animação de tela cheia (ADM, tester) cobre o céu: ele para, para não roubar quadros dela */
       for (const e of est) {
         const dx = e.x - mx, dy = e.y - my, d2 = dx * dx + dy * dy, R = 120;
         if (d2 < R * R && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / R) * 2.4; e.vx += (dx / d) * f; e.vy += (dy / d) * f; }

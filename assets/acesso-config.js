@@ -53,7 +53,7 @@ window.ACESSO_CFG = {
   /* abas (ids de AREAS). Sem entrada aqui = a aba segue a matéria dela. */
   abas: {},
   /* painel da engrenagem na tela inicial */
-  engrenagem: { painel: "config", figura: "config", adesivos: "config", corTitulo: "config" }, /* corTitulo = o seletor de cor do título "Jarvis" */
+  engrenagem: { painel: "config", figura: "config", adesivos: "config", corTitulo: "config", aparencia: "config" }, /* corTitulo = o seletor de cor do título "Jarvis"; aparencia = paleta, fonte, tamanho, cursor e sons (α 8.5) */
   /* adesivos (ids de assets/adesivos.js). Sem entrada = segue engrenagem.adesivos. */
   adesivos: {},
   /* barrinha de idiomas ao lado do cartão do Russo */

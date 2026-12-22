@@ -59,6 +59,7 @@
         <p class="jv-painel-dica">Arraste um adesivo para a tela (ou clique nele). Clique num adesivo da tela para mover, girar, redimensionar ou remover. Eles não podem ficar em cima de nada clicável.</p>` +
         A.categorias.map((k) => { const lista = A.lista.filter((a) => a.cat === k.id && (!window.ACESSO || window.ACESSO.adesivo(a.id))); return lista.length ? `<div class="jv-painel-cat"><div class="jv-painel-tit" style="color:${k.cor}">${k.nome}</div><div class="jv-painel-grade">${lista.map((a) => `<button type="button" class="jv-painel-ad" data-id="${a.id}" title="${a.nome}" aria-label="Pôr adesivo: ${a.nome}">${A.svg(a)}</button>`).join("")}</div></div>` : ""; }).join("");
       el.appendChild(painel);
+      if (J.aparenciaPainel) J.aparenciaPainel(painel); /* α 8.5: paleta, fonte, tamanho, cursor e sons (assets/aparencia.js) */
       ligaFigura(painel, rotVel);
       painel.querySelector("[data-p=fim]").addEventListener("click", () => modo(false));
       painel.querySelector("[data-p=lado]").addEventListener("click", () => { lado = lado === "dir" ? "esq" : "dir"; painel.className = "jv-painel " + lado; desenha(); });

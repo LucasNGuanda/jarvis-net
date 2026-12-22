@@ -9,9 +9,9 @@ const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') +
   const res = []; const ok = (c, m) => res.push([c, m]);
   await p.goto(URL); await p.evaluate(() => localStorage.removeItem('jarvis:figura')); await p.reload(); await p.waitForTimeout(700);
   const cad = await p.evaluate(() => ({ n: FIGURAS.length, ids: FIGURAS.map((f) => f.id).join(), padrao: FIGURAS.filter((f) => f.padrao).map((f) => f.id).join(), atual: document.querySelector('.jv-ilu svg').classList.contains('jv-planeta') || document.querySelector('.jv-ilu svg').classList.contains('jv-globo') }));
-  ok(cad.n === 3 && cad.ids === 'planeta,galaxia,buraconegro' && cad.padrao === 'planeta' && cad.atual, 'cadastro: 3 figuras, planeta é a padrão e aparece sem escolher nada → ' + JSON.stringify(cad));
+  ok(cad.n === 6 && cad.ids === 'planeta,galaxia,buraconegro,dna,pendulo,torii' && cad.padrao === 'planeta' && cad.atual, 'cadastro: 6 figuras (α 8.5: DNA, pêndulo e torii), planeta é a padrão e aparece sem escolher nada → ' + JSON.stringify(cad));
   const foto = () => p.evaluate(() => document.querySelector('.jv-ilu svg').innerHTML + [...document.querySelectorAll('.jv-ilu svg *')].map((e) => e.getAttribute('style') || '').join(''));
-  for (const id of ['planeta', 'galaxia', 'buraconegro']) {
+  for (const id of ['planeta', 'galaxia', 'buraconegro', 'dna', 'pendulo', 'torii']) {
     await p.evaluate((i) => JARVIS.figura({ id: i }), id); await p.waitForTimeout(300);
     const a = await foto(); await p.waitForTimeout(500); const c = await foto();
     const n = await p.evaluate(() => document.querySelectorAll('.jv-ilu svg path, .jv-ilu svg ellipse, .jv-ilu svg circle, .jv-ilu svg line').length);
@@ -19,7 +19,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') +
   }
   /* painel */
   await p.click('.jv-engrenagem'); await p.waitForTimeout(250);
-  ok((await p.$$('.jv-painel-figbt')).length === 3, 'painel tem a seção "Figura central" com 3 miniaturas');
+  ok((await p.$$('.jv-painel-figbt')).length === 6, 'painel tem a seção "Figura central" com 6 miniaturas');
   ok(await p.evaluate(() => [...document.querySelectorAll('.jv-painel-figbt svg')].every((s) => s.innerHTML.length > 200)), 'miniaturas desenhadas');
   await p.click('.jv-painel-figbt[data-fig=galaxia]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => !!document.querySelector('.jv-ilu .jv-galaxia') && JSON.parse(localStorage.getItem('jarvis:figura')).id === 'galaxia' && document.querySelector('.jv-painel-figbt[data-fig=galaxia]').getAttribute('aria-pressed') === 'true'), 'clicar na miniatura troca a figura e salva em jarvis:figura');

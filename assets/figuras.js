@@ -117,6 +117,77 @@
       requestAnimationFrame(q);
     });
   };
-  const FIGURAS = (window.FIGURAS = [planeta, galaxia, buraco]);
+  /* ---------- α 8.5 (ideia 24 do autor): DNA, pêndulo e torii ---------- */
+  /* DNA: dupla hélice que gira em torno do eixo vertical. Cada fita é x = A·sen(k·y + φ), profundidade z = cos(k·y + φ);
+     a parte de trás é desenhada mais apagada, e os degraus (pares de bases) ligam as duas fitas na mesma altura. */
+  const DNA_A = 58, DNA_K = (2 * Math.PI) / 150, DNA_Y0 = -118, DNA_Y1 = 118, DNA_DEG = 15;
+  const dna = {
+    id: "dna", nome: "DNA (dupla hélice)",
+    svg() {
+      let deg = ""; for (let y = DNA_Y0 + 6; y <= DNA_Y1 - 6; y += DNA_DEG) deg += `<line class="jv-dna-deg" data-y="${y}" x1="0" y1="${y}" x2="0" y2="${y}"/>`;
+      return `<svg class="jv-fig jv-dna" viewBox="-160 -130 320 260" role="img" aria-label="Dupla hélice de DNA girando">${deg}
+        <path class="jv-dna-fita a tras"/><path class="jv-dna-fita b tras"/><path class="jv-dna-fita a frente"/><path class="jv-dna-fita b frente"/></svg>`;
+    },
+    quadro(sv, t) {
+      const fase = 0.9 * t, cam = { "a frente": "", "a tras": "", "b frente": "", "b tras": "" };
+      for (const [fita, d] of [["a", 0], ["b", Math.PI]]) {
+        let ant = null;
+        for (let y = DNA_Y0; y <= DNA_Y1; y += 3) {
+          const u = DNA_K * y + fase + d, x = DNA_A * Math.sin(u), lado = Math.cos(u) >= 0 ? "frente" : "tras", k = fita + " " + lado;
+          cam[k] += (ant === lado ? "L" : "M") + f1(x) + " " + y; ant = lado;
+          if (ant !== lado) ant = lado;
+        }
+      }
+      for (const k in cam) { const e = sv.querySelector(".jv-dna-fita." + k.replace(" ", ".")); if (e) e.setAttribute("d", cam[k] || "M0 0"); }
+      sv.querySelectorAll(".jv-dna-deg").forEach((e) => { const y = +e.dataset.y, u = DNA_K * y + fase, x = DNA_A * Math.sin(u); e.setAttribute("x1", f1(x)); e.setAttribute("x2", f1(-x)); e.style.opacity = (0.25 + 0.6 * Math.abs(Math.sin(u))).toFixed(2); });
+    },
+  };
+  /* Pêndulo simples com amplitude de 25°, resolvido pela equação EXATA θ'' = −(g/L)·sen θ (Runge-Kutta de 4ª ordem sobre um
+     período, guardado numa tabela). O período exato é T = 4K(sen(θ0/2))/ω0, com K pela média aritmético-geométrica:
+     T/T0 = 1,01203 para 25° (conferido em Python). O rastro mostra as últimas posições do peso. */
+  const PEN_T0 = 2.2, PEN_W = (2 * Math.PI) / PEN_T0, PEN_A = (25 * Math.PI) / 180, PEN_L = 168, PEN_PIVO = -112;
+  const agm = (a, b) => { for (let i = 0; i < 40; i++) [a, b] = [(a + b) / 2, Math.sqrt(a * b)]; return a; };
+  const PEN_T = (4 * (Math.PI / (2 * agm(1, Math.cos(PEN_A / 2))))) / PEN_W; /* T = 4K/ω0, K = π/(2·agm(1, cos(θ0/2))) */
+  const PEN_N = 600, PEN_TAB = (() => { const h = PEN_T / PEN_N, f = (th, w) => [w, -PEN_W * PEN_W * Math.sin(th)], o = [PEN_A]; let th = PEN_A, w = 0;
+    for (let i = 0; i < PEN_N; i++) { const k1 = f(th, w), k2 = f(th + (h / 2) * k1[0], w + (h / 2) * k1[1]), k3 = f(th + (h / 2) * k2[0], w + (h / 2) * k2[1]), k4 = f(th + h * k3[0], w + h * k3[1]);
+      th += (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); w += (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); o.push(th); } return o; })();
+  const penTheta = (t) => { const u = (((t % PEN_T) + PEN_T) % PEN_T) / PEN_T * PEN_N, i = Math.floor(u), r = u - i; return PEN_TAB[i] * (1 - r) + PEN_TAB[Math.min(i + 1, PEN_N)] * r; };
+  const pendulo = {
+    id: "pendulo", nome: "Pêndulo",
+    svg() {
+      const arco = `M${f1(-PEN_L * Math.sin(PEN_A))} ${f1(PEN_PIVO + PEN_L * Math.cos(PEN_A))}A${PEN_L} ${PEN_L} 0 0 0 ${f1(PEN_L * Math.sin(PEN_A))} ${f1(PEN_PIVO + PEN_L * Math.cos(PEN_A))}`;
+      return `<svg class="jv-fig jv-pendulo" viewBox="-160 -130 320 260" role="img" aria-label="Pêndulo simples balançando">
+        <path d="M-70 ${PEN_PIVO}H70" class="jv-pen-teto"/>${[-60, -40, -20, 0, 20, 40, 60].map((x) => `<path d="M${x} ${PEN_PIVO}l-8 -9" class="jv-pen-teto fino"/>`).join("")}
+        <path d="${arco}" class="jv-pen-arco"/><line x1="0" y1="${PEN_PIVO + PEN_L + 26}" x2="0" y2="${PEN_PIVO}" class="jv-pen-eixo"/>
+        ${Array.from({ length: 7 }, (_, k) => `<circle r="${(13 - k * 1.4).toFixed(1)}" class="jv-pen-rastro" style="opacity:${(0.3 - k * 0.04).toFixed(2)}"/>`).join("")}
+        <line x1="0" y1="${PEN_PIVO}" class="jv-pen-fio"/><circle cx="0" cy="${PEN_PIVO}" r="4" class="jv-pen-pivo"/><circle r="15" class="jv-pen-peso"/></svg>`;
+    },
+    quadro(sv, t) {
+      const pos = (tt) => { const th = penTheta(tt); return [PEN_L * Math.sin(th), PEN_PIVO + PEN_L * Math.cos(th)]; }, [x, y] = pos(t), fio = sv.querySelector(".jv-pen-fio"), peso = sv.querySelector(".jv-pen-peso");
+      fio.setAttribute("x2", f1(x)); fio.setAttribute("y2", f1(y)); peso.setAttribute("cx", f1(x)); peso.setAttribute("cy", f1(y));
+      sv.querySelectorAll(".jv-pen-rastro").forEach((c, k) => { const [a, b] = pos(t - (k + 1) * 0.05); c.setAttribute("cx", f1(a)); c.setAttribute("cy", f1(b)); });
+    },
+  };
+  pendulo._fis = { T: PEN_T, T0: PEN_T0, theta: penTheta, amp: PEN_A };
+  /* Torii: portal japonês em traço simples, com o sol atrás, pétalas caindo e o reflexo ondulando na água. */
+  let semP = 11; const aleP = () => ((semP = (semP * 16807) % 2147483647) / 2147483647);
+  const PETALAS = Array.from({ length: 11 }, () => ({ x: -150 + aleP() * 300, v: 9 + aleP() * 8, f: aleP() * 6.28, a: 8 + aleP() * 14, g: aleP() * 360 }));
+  const torii = {
+    id: "torii", nome: "Torii com pétalas",
+    svg() {
+      return `<svg class="jv-fig jv-torii" viewBox="-160 -130 320 260" role="img" aria-label="Portal torii com o sol atrás e pétalas caindo">
+        <circle cx="0" cy="-38" r="46" class="jv-to-sol"/>
+        <path d="M-108 -82Q0 -100 108 -82" class="jv-to-kasagi"/><path d="M-96 -70H96" class="jv-to-viga"/><path d="M-82 -48H82" class="jv-to-viga"/>
+        <path d="M0 -70V-48" class="jv-to-viga fino"/><path d="M-62 -78V72M62 -78V72" class="jv-to-pilar"/>
+        <path d="M-150 76H150" class="jv-to-agua"/><path class="jv-to-reflexo"/>
+        ${PETALAS.map(() => `<path d="M0 -4C3 -4 5 -1 4 2C3 4 0 5 0 5C0 5 -3 4 -4 2C-5 -1 -3 -4 0 -4Z" class="jv-to-petala"/>`).join("")}</svg>`;
+    },
+    quadro(sv, t) {
+      sv.querySelectorAll(".jv-to-petala").forEach((e, i) => { const p = PETALAS[i], y = -130 + ((p.v * t + i * 23) % 205), x = p.x + p.a * Math.sin(0.8 * t + p.f); e.setAttribute("transform", `translate(${f1(x)} ${f1(y)}) rotate(${f1(p.g + 40 * t)})`); });
+      let d = ""; for (const xp of [-62, 62]) { d += "M" + xp + " 82"; for (let k = 1; k <= 10; k++) { const y = 82 + k * 4; d += "L" + f1(xp + 2.2 * Math.sin(2.4 * t + k * 0.9)) + " " + y; } }
+      sv.querySelector(".jv-to-reflexo").setAttribute("d", d);
+    },
+  };
+  const FIGURAS = (window.FIGURAS = [planeta, galaxia, buraco, dna, pendulo, torii]);
   FIGURAS.porId = (id) => FIGURAS.find((f) => f.id === id) || FIGURAS.find((f) => f.padrao);
 })();

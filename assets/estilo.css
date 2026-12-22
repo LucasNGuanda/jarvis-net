@@ -1211,3 +1211,62 @@ body.modo-sim #pagina .ex .alt.sim-escolha{border-color:var(--mod,var(--acc));ba
 .pp-favs li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:9px;padding:9px 12px}
 .pp-favs a{color:var(--ink)}.pp-favs span{margin-left:8px;font-size:12.5px;color:var(--ink3)}
 .pp-favs q{display:block;margin-top:4px;font-size:13px;color:var(--ink2);quotes:"“" "”"}
+
+/* α 8.5: aparência do site (assets/aparencia.js): fontes Lora e Atkinson Hyperlegible (OFL 1.1, assets/fonts), paletas do tema escuro, tamanho do texto, cursor */
+@font-face{font-family:"Lora";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lora";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/lora-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Lora";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lora";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/lora-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400 500;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:600 900;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root[data-paleta="meianoite"]:not([data-tema="claro"]){--bg:#000000;--bg2:#05070a;--card:#0b0d12;--card2:#10131a;--line:#1c2230;--line2:#283044;--ink:#e8ecf4;--ink2:#a3adbf;--ink3:#7d8aa0;--acc:#8ab4ff}
+:root[data-paleta="floresta"]:not([data-tema="claro"]){--bg:#0b120e;--bg2:#0f1813;--card:#132019;--card2:#18271f;--line:#22362b;--line2:#2d4639;--ink:#e4efe8;--ink2:#a2b8ab;--ink3:#7c9486;--acc:#6fd39a}
+:root[data-paleta="oceano"]:not([data-tema="claro"]){--bg:#08121a;--bg2:#0b1822;--card:#0f1f2c;--card2:#132634;--line:#1c3446;--line2:#264359;--ink:#e2eef6;--ink2:#9fb6c6;--ink3:#7a93a6;--acc:#4fc3e8}
+:root[data-paleta="vinho"]:not([data-tema="claro"]){--bg:#140b12;--bg2:#1a0f18;--card:#22131e;--card2:#2a1826;--line:#3a2234;--line2:#4b2d44;--ink:#f3e6ee;--ink2:#c2a6b8;--ink3:#9c8094;--acc:#f28bb5}
+:root[data-paleta="grafite"]:not([data-tema="claro"]){--bg:#151515;--bg2:#1a1a1a;--card:#202020;--card2:#262626;--line:#323232;--line2:#404040;--ink:#ececec;--ink2:#b0b0b0;--ink3:#8a8a8a;--acc:#c9c9c9}
+:root[data-fonte="lora"]{--f-text:"Lora","Inter","Noto Sans Devanagari","Noto Sans JP",Georgia,serif}
+:root[data-fonte="atkinson"]{--f-text:"Atkinson Hyperlegible","Inter","Noto Sans Devanagari","Noto Sans JP",system-ui,sans-serif}
+.principal #pagina{font-size:calc(16px * var(--fs,1))}
+body{transition:background-color .35s ease,color .35s ease}
+.ap-anel{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 75%,transparent);pointer-events:none;z-index:300;transition:width .18s,height .18s,margin .18s,background .18s,border-color .18s}
+.ap-anel.sobre{width:46px;height:46px;margin:-23px 0 0 -23px;background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:var(--acc)}
+.ap-rastro{position:fixed;inset:0;pointer-events:none;z-index:300}
+.ap-sec .ap-rot{font-size:12px;color:var(--ink3);margin:10px 0 5px}
+.ap-paletas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ap-pal{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0;border-radius:9px;overflow:hidden;border:1.5px solid var(--line);background:none;cursor:pointer;transition:transform .15s,border-color .15s}
+.ap-pal span{height:20px}.ap-pal b{grid-column:1/-1;font:600 11.5px var(--f-text);color:var(--ink2);background:var(--card);padding:3px 0}
+.ap-pal:hover{transform:translateY(-2px)}.ap-pal[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ap-ops{display:flex;flex-wrap:wrap;gap:5px}.ap-ops .bt[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.ap-fonte-lora{font-family:"Lora",Georgia,serif}.ap-fonte-atkinson{font-family:"Atkinson Hyperlegible",sans-serif}
+.ap-nota{font-size:12px;color:var(--ink3);margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){body{transition:none}.ap-pal{transition:none}}
+
+/* α 8.5: figuras centrais novas (DNA, pêndulo, torii), sempre nas cores --fg1..3 */
+.jv-dna .jv-dna-fita{fill:none;stroke-width:3;stroke-linecap:round}
+.jv-dna .jv-dna-fita.a{stroke:var(--fg2)}.jv-dna .jv-dna-fita.b{stroke:var(--fg3)}
+.jv-dna .jv-dna-fita.tras{opacity:.32;stroke-width:2}
+.jv-dna .jv-dna-deg{stroke:var(--fg1);stroke-width:2;stroke-linecap:round}
+.jv-pendulo .jv-pen-teto{stroke:var(--fg1);stroke-width:2.4;fill:none;stroke-linecap:round}.jv-pendulo .jv-pen-teto.fino{stroke-width:1.2;opacity:.6}
+.jv-pendulo .jv-pen-arco{fill:none;stroke:var(--fg1);stroke-width:1;stroke-dasharray:3 5;opacity:.55}
+.jv-pendulo .jv-pen-eixo{stroke:var(--fg1);stroke-width:1;stroke-dasharray:2 6;opacity:.35}
+.jv-pendulo .jv-pen-fio{stroke:var(--fg2);stroke-width:1.8}
+.jv-pendulo .jv-pen-pivo{fill:var(--fg2)}
+.jv-pendulo .jv-pen-peso{fill:color-mix(in srgb,var(--fg3) 30%,transparent);stroke:var(--fg3);stroke-width:2.2}
+.jv-pendulo .jv-pen-rastro{fill:none;stroke:var(--fg3);stroke-width:1.2}
+.jv-torii .jv-to-sol{fill:color-mix(in srgb,var(--fg3) 14%,transparent);stroke:var(--fg3);stroke-width:1.4;opacity:.8}
+.jv-torii .jv-to-kasagi{fill:none;stroke:var(--fg2);stroke-width:7;stroke-linecap:round}
+.jv-torii .jv-to-viga{fill:none;stroke:var(--fg2);stroke-width:5;stroke-linecap:round}.jv-torii .jv-to-viga.fino{stroke-width:3}
+.jv-torii .jv-to-pilar{fill:none;stroke:var(--fg2);stroke-width:7;stroke-linecap:round}
+.jv-torii .jv-to-agua{stroke:var(--fg1);stroke-width:1.4;opacity:.55}
+.jv-torii .jv-to-reflexo{fill:none;stroke:var(--fg2);stroke-width:4;opacity:.25;stroke-linecap:round}
+.jv-torii .jv-to-petala{fill:color-mix(in srgb,var(--fg3) 45%,transparent);stroke:var(--fg3);stroke-width:.8}
+
+.ap-sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+.ap-sec>summary::-webkit-details-marker{display:none}
+.ap-sec>summary::before{content:"▸";transition:transform .2s;display:inline-block}
+.ap-sec[open]>summary::before{transform:rotate(90deg)}
+.ap-sec .ap-resumo{font-weight:400;color:var(--ink3);font-size:12px;text-transform:none;letter-spacing:0}
+.ap-sec[open]>summary~*{animation:revAbre .25s ease-out}
+@media (prefers-reduced-motion:reduce){.ap-sec>summary::before{transition:none}.ap-sec[open]>summary~*{animation:none}}
