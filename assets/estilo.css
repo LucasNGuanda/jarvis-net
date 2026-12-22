@@ -1458,3 +1458,14 @@ a.jv-mat:not(.sem-acesso):hover .jv-nome.onda::after,a.jv-mat:not(.sem-acesso):f
 body.pg-ferramenta .menu{display:none}body.pg-ferramenta .pagina{max-width:none}body.pg-ferramenta .principal{margin-left:0;padding-left:32px;padding-right:32px;padding-bottom:40px}
 .abn{align-items:stretch}.abn-bt{height:100%;justify-content:flex-start;box-sizing:border-box}
 .ab-lab{padding:14px 18px}
+/* tutorial do Japonês que anda sozinho (22/12/2026) */
+.tj-fundo{background:transparent;pointer-events:none}
+.tj-fundo .tj-jan{pointer-events:auto;transform:none;width:min(380px,calc(100vw - 28px));transition:left .45s cubic-bezier(.3,.7,.2,1),top .45s cubic-bezier(.3,.7,.2,1)}
+.tj-sombra{position:fixed;inset:0;background:rgba(0,0,0,.5)}
+.tj-anel{box-shadow:0 0 0 4000px rgba(4,7,12,.58),0 0 22px color-mix(in srgb,var(--mJA) 65%,transparent);transition:left .45s cubic-bezier(.3,.7,.2,1),top .45s cubic-bezier(.3,.7,.2,1),width .45s cubic-bezier(.3,.7,.2,1),height .45s cubic-bezier(.3,.7,.2,1)}
+.tj-dedo{position:fixed;width:22px;height:22px;border-radius:50%;background:var(--mJA);box-shadow:0 0 0 4px color-mix(in srgb,var(--mJA) 30%,transparent),0 4px 14px rgba(0,0,0,.5);transition:left .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1);animation:tjDedo 1.4s ease-in-out infinite}
+.tj-dedo::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--mJA);animation:tjToque 1.4s ease-out infinite}
+@keyframes tjDedo{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+@keyframes tjToque{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.tj-fundo.indo .tj-anel,.tj-fundo.indo .tj-dedo{opacity:.35}
+@media (prefers-reduced-motion:reduce){.tj-fundo .tj-jan,.tj-anel,.tj-dedo{transition:none}.tj-dedo,.tj-dedo::after{animation:none}}
