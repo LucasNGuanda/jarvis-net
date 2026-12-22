@@ -16,7 +16,7 @@ window.CATALOGO.push(
     ["U02", "Escrever números e escolher a haste das unidades", [], true],
   ] },
   { id: "ABS", area: "abaco", letra: "2", cor: "--mAB", nome: "Somar", desc: "Da soma sem trocas até as duas trocas juntas.", temas: [
-    ["U03", "Somar sem passar de uma conta para outra", [], false],
+    ["U03", "Somar sem passar de uma conta para outra", [], true],
     ["U04", "Somar usando a conta de 5", [], false],
     ["U05", "Somar passando para a haste da esquerda (o vai-um)", [], false],
     ["U06", "Somar com as duas trocas juntas", [], false],

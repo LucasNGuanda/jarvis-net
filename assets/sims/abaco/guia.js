@@ -1,0 +1,70 @@
+/* Ábaco, capítulo 1: laboratórios de conta guiada (e os geradores de conta) (núcleo SIM.abl; ábaco 3D, ABACO.cria). Todo sorteio aceita semente (el._ult.semente(n)); placar só da sessão. */
+(function () {
+  "use strict";
+  const Z = SIM.abl;
+  const caixa = (el, extra) => { const d = document.createElement("div"); d.className = "ab-palco"; el.appendChild(d); const op = window.JARVIS && JARVIS.abacoOp ? JARVIS.abacoOp(Object.assign({ hastes: 13 }, extra || {})) : Object.assign({ hastes: 13 }, extra || {}); return ABACO.cria(d, op); };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
+  /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
+     quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03 */
+  SIM.abGuia = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
+      <div class="bts"><button type="button" class="abg-dica">dica</button><button type="button" class="abg-faz">fazer este passo</button><button type="button" class="abg-rec">recomeçar</button><button type="button" class="abg-novo">outra conta</button></div>
+      <p class="abg-msg" aria-live="polite"></p><ol class="abg-lista" style="font-size:.92em"></ol></div>`);
+    const a = caixa(el.querySelector(".abg-ab")), tit = el.querySelector(".abg-tit"), msg = el.querySelector(".abg-msg"), lista = el.querySelector(".abg-lista");
+    const desenhaLista = () => { lista.innerHTML = conta.passos.slice(1).map((p, j) => `<li style="${j + 1 <= i ? "color:var(--ink2)" : j + 1 === i + 1 ? "font-weight:600" : "opacity:.35"}">${j + 1 <= i ? "✓ " + esc(p.nota) : j + 1 === i + 1 ? "agora: o próximo passo" : "…"}</li>`).join(""); };
+    const anda = () => {
+      const d = a.digitos();
+      for (let j = conta.passos.length - 1; j > i; j--) if (Z.igual(d, conta.passos[j].estado)) { i = j; break; }
+      desenhaLista();
+      if (i === conta.passos.length - 1) { msg.innerHTML = `<b>Pronto.</b> ${esc(conta.fim || "")}${dicas ? ` (com ${dicas} ${dicas === 1 ? "dica" : "dicas"})` : ""}`; el._ult.feito = true; }
+    };
+    const nova = () => { conta = o.gera(R); i = 0; dicas = 0; el._ult.feito = false; a.unidadeEm(conta.uni == null ? 12 : conta.uni); a.poe(conta.passos[0].estado); tit.innerHTML = conta.titulo; msg.textContent = "Mexa nas contas do ábaco; o próximo passo aparece quando você chegar nele."; desenhaLista(); };
+    a.onMuda(() => { if (conta) anda(); });
+    el.querySelector(".abg-dica").addEventListener("click", () => { if (i < conta.passos.length - 1) { dicas++; msg.textContent = "Próximo passo: " + conta.passos[i + 1].nota + "."; } });
+    el.querySelector(".abg-faz").addEventListener("click", () => { if (i < conta.passos.length - 1) { a.poe(conta.passos[i + 1].estado, true); anda(); } });
+    el.querySelector(".abg-rec").addEventListener("click", () => { a.poe(conta.passos[0].estado); i = 0; desenhaLista(); msg.textContent = ""; });
+    el.querySelector(".abg-novo").addEventListener("click", nova);
+    el._ult = { semente: (s) => { R = Z.gera(s); nova(); }, conta: () => conta, passo: () => i, abaco: a, feito: false };
+    nova();
+  };
+  /* geradores de conta guiada (somar e tirar com um tipo de regra, multiplicar, dividir, raiz) */
+  SIM.abGeraConta = {
+    /* soma ou subtração em que TODAS as regras usadas estão em tipos (e pelo menos uma é a do tema) */
+    soma: (o) => (R) => {
+      for (let t = 0; t < 4000; t++) {
+        const nd = o.alg || 3, x = sorteio(R, Math.pow(10, nd - 1), Math.pow(10, nd) - 1), y = sorteio(R, Math.pow(10, (o.alg2 || nd) - 1), Math.pow(10, o.alg2 || nd) - 1), op = o.op || "+";
+        if (op === "-" && y > x) continue;
+        const c = Z.conta(Z.estadoDe(x, 12), y, 12, op);
+        if (!c.ok || !c.passos.every((p) => o.tipos.includes(p.tipo)) || (o.precisa && !c.passos.some((p) => p.tipo === o.precisa))) continue;
+        const ps = [{ estado: Z.estadoDe(x, 12), nota: "partida" }].concat(c.passos.map((p) => ({ estado: p.estado, nota: Z.textoPasso(p) })));
+        return { titulo: `${x} ${op === "+" ? "+" : "−"} ${y}`, passos: ps, uni: 12, fim: `${x} ${op === "+" ? "+" : "−"} ${y} = ${op === "+" ? x + y : x - y}.` };
+      }
+      return null;
+    },
+    mul: (o) => (R) => { const x = sorteio(R, o.x0 || 12, o.x1 || 99), y = sorteio(R, o.y0 || 2, o.y1 || 9), c = Z.multiplica(x, y); return { titulo: `${x} × ${y}`, passos: c.passos, uni: c.ult, fim: `${x} × ${y} = ${x * y}.` }; },
+    div: (o) => (R) => { const y = sorteio(R, o.y0 || 2, o.y1 || 9), q = sorteio(R, o.q0 || 11, o.q1 || 99), r = o.resto ? sorteio(R, 0, y - 1) : 0, x = q * y + r, c = Z.divide(x, y); return { titulo: `${x} ÷ ${y}`, passos: c.passos, uni: 12, fim: `${x} ÷ ${y}: quociente ${c.q}, resto ${c.r}.` }; },
+    raiz: (o) => (R) => { const y = sorteio(R, o.y0 || 11, o.y1 || 49), x = y * y, c = Z.raiz(String(x), String(y).length); return { titulo: `√${x}`, passos: c.passos, uni: 12, fim: `As hastes da raiz guardam o dobro, ${c.dobro}: a raiz é ${c.dobro / 2}.` }; },
+  };
+
+  /* nome: "Dá para somar direto?" · matéria: Ábaco · tema: U03 */
+  SIM.ablDireto = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 31), cur = null, certos = 0, total = 0; const op = o.op || "+";
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abd-ped" aria-live="polite"></p><div class="abd-fig"></div>
+      <div class="bts"><button type="button" data-r="sim">dá direto</button><button type="button" data-r="nao">não dá direto</button><button type="button" class="abd-novo">outra</button></div>
+      <p class="abd-res" aria-live="polite"></p><p class="abd-plac" style="color:var(--ink2)"></p></div>`);
+    const novo = () => { let a, d; do { a = Math.floor(R() * 10); d = 1 + Math.floor(R() * 9); } while (op === "-" && d > a && R() < 0.7);
+      cur = { a, d, direto: Z.tipoRegra(a, d, op) === null };
+      el.querySelector(".abd-ped").innerHTML = `A haste tem <b>${a}</b>. Dá para ${op === "+" ? "somar" : "tirar"} <b>${d}</b> só mexendo nas contas desta haste, sem regra nenhuma?`;
+      el.querySelector(".abd-fig").innerHTML = Z.fig([a], { larg: 120 }); el.querySelector(".abd-res").textContent = ""; };
+    el.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { if (!cur) return; const ok = (b.dataset.r === "sim") === cur.direto; total++; if (ok) certos++;
+      const [c, u] = Z.cu(cur.a), [cd, ud] = Z.cu(cur.d);
+      el.querySelector(".abd-res").textContent = (ok ? "Certo. " : "Não. ") + (cur.direto ? `Dá: ${Z.trivialPt(cur.a, cur.d, op)}.` : op === "+" ? `Não dá: ${c + cd > 1 ? "a conta de 5 já está encostada" : cur.a + cur.d > 9 ? "passa de 9" : "faltam contas de 1 livres (" + (4 - u) + " livres, precisa de " + ud + ")"}.` : `Não dá: ${cd > c ? "não há conta de 5 encostada para tirar" : cur.d > cur.a ? "o algarismo é menor que " + cur.d : "faltam contas de 1 encostadas (" + u + " encostadas, precisa de " + ud + ")"}.`);
+      el.querySelector(".abd-plac").textContent = `Nesta sessão: ${certos} de ${total}.`; cur = null; }));
+    el.querySelector(".abd-novo").addEventListener("click", novo);
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, caso: () => cur, placar: () => [certos, total] };
+    novo();
+  };
+})();
