@@ -645,7 +645,7 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 ## α 9.4 (22/12/2026)
 - A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publicar α 9.4"): a aba Conversação do russo (3 conversas com 3 cenários sorteados cada, ordem em russo, 3 níveis, perguntas de compreensão, marca de concluída) e a entrada pelo modo Ultimate ("modo conversação" → idioma).
 
-## Conversação em japonês (pedido do autor, 22/12/2026: "cria aí o modo conversação em japonês agora e já inclui no tutorial para ensinar a entrar lá"; branch, fora do `main`)
+## Conversação em japonês (pedido do autor, 22/12/2026: "cria aí o modo conversação em japonês agora e já inclui no tutorial para ensinar a entrar lá"; no `main` e publicado na α 9.5)
 - **Aba-ferramenta nova do Japonês, "Conversação"** (`pagina: "conversaJa"`, área `japconv`, rota `#/japones-conversa`). Abre com o código do japonês (os amigos também) ou com o ADM; quem só tem o russo não abre.
 - **Motor comum: `assets/conversa-motor.js` (`window.CONVMOTOR(L)`)**: a tela que era do russo virou motor. `assets/sims/russo/conversa.js` e `assets/sims/japones/conversa.js` só passam o que é da língua (prefixo das chaves, dados, cenários, leitura das respostas, voz, idioma do microfone, teclado, como pôr um texto na tela, cores dos cenários). Língua nova = um arquivo de configuração + gerador de dados + cenários. O motor não traz palavra estrangeira nenhuma.
 - O gerador de números com semente do motor passou a ser o mulberry32: com o antigo, sementes vizinhas davam sorteios parecidos (no teste, a direção e a distância saíam sempre juntas).
@@ -659,3 +659,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - **Tutorial do Japonês:** 4 passos novos (como entrar, nível, ordem, responder). O primeiro espera a pessoa clicar numa conversa ("Fazer por mim" abre a do café); os outros abrem a do café para mostrar a tela (abrir e começar não marca nada). Para o ADM, o texto conta também a entrada pelo Ultimate. O primeiro passo fala de cinco abas. O `ttutorialja` usa o "Fazer por mim" nos passos que esperam ação.
 - Fonte japonesa recortada de novo (1018 caracteres, ~146 kB por peso).
 - Teste: `node tests/tconversaja.js` (prova com `--estraga`: 5 falhas). **Voz japonesa e microfone reais nunca testados** (só versões falsas).
+
+## α 9.5 (22/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publicar α 9.5"): a conversação em japonês (3 conversas, cenários sorteados, ordem com furigana, entrada pelo Ultimate, passos no tutorial) e o motor comum da conversação. **O que a seção "Conversação em japonês" diz estar na branch já está no `main` e publicado.**
