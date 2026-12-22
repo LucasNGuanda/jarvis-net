@@ -13,7 +13,7 @@ Uso: python3 tools/etiqueta-labs.py            (mostra o que faria)
 import glob, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 aplica = '--aplica' in sys.argv
-MAT = lambda rel: 'Química' if '/quimica/' in rel else 'Matemática' if '/matematica/' in rel else 'Russo' if '/russo/' in rel else 'Sânscrito' if '/sanscrito/' in rel else 'Alemão' if '/alemao/' in rel else 'Japonês' if '/japones/' in rel else 'Física'
+MAT = lambda rel: 'Química' if '/quimica/' in rel else 'Matemática' if '/matematica/' in rel else 'Russo' if '/russo/' in rel else 'Sânscrito' if '/sanscrito/' in rel else 'Alemão' if '/alemao/' in rel else 'Japonês' if '/japones/' in rel else 'Ábaco' if '/abaco/' in rel else 'Física'
 temas = {}
 for f in glob.glob(RAIZ + '/temas/**/*.js', recursive=True):
     rel = os.path.relpath(f, RAIZ + '/temas')[:-3]

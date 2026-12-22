@@ -49,6 +49,7 @@ window.ACESSO_CFG = {
     alemao: "alemao",       /* só o código do alemão (ou o ADM): nem o tester nem o código do russo abrem */
     sanscrito: "sanscrito", /* idem, só o código do sânscrito */
     japones: "japones",     /* idem, só o código do japonês */
+    abaco: "matematica",    /* α 8.7: o Ábaco (matéria escondida da tela inicial) vem com a Matemática; além disso, só abre com o interruptor ligado (assets/abaco-pagina.js) */
   },
   /* abas (ids de AREAS). Sem entrada aqui = a aba segue a matéria dela. */
   abas: {},

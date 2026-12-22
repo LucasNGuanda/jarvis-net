@@ -10,6 +10,9 @@ window.MATERIAS = [
   { id: "alemao", nome: "Alemão", desc: "29 temas de gramática e leitura.", rota: "#/alemao", cor: "--mDE", icone: "portao", pronta: true, prefixo: "ale", idioma: true, letra: "DE" },
   { id: "sanscrito", nome: "Sânscrito", desc: "22 temas de gramática e leitura, e o alfabeto.", rota: "#/sanscrito", cor: "--mSA", icone: "om", pronta: true, prefixo: "san", idioma: true, letra: "सं" },
   { id: "japones", nome: "Japonês", desc: "Kana, kanji, gramática e leitura.", rota: "#/japones", cor: "--mJA", icone: "torii", pronta: true, prefixo: "jap", idioma: true, letra: "あ" },
+  /* α 8.7: o Ábaco (soroban) é uma matéria ESCONDIDA da tela inicial (oculta: true): abre pela barra Bônus, em "Ferramentas especiais",
+     e só depois de ligar o interruptor ao lado do título da Matemática (assets/abaco-pagina.js). Vem com o acesso da Matemática. */
+  { id: "abaco", nome: "Ábaco", desc: "O soroban: como usar, contas rápidas e o ábaco livre.", rota: "#/abaco", cor: "--mAB", icone: "abaco", pronta: true, prefixo: "aba", oculta: true },
 ];
 /* cartão único das línguas na tela inicial (α 8.0): passar o mouse ou clicar abre o menu lateral com os idiomas (os de idioma: true, acima) */
 window.LINGUAS = { nome: "Línguas", icone: "livro", cor: "--acc" };

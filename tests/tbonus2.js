@@ -89,45 +89,12 @@ const estadoBarra = (p) => p.evaluate(() => {
 
   /* ---------- ferramentas (como ADM) ---------- */
   const p = await abre(ctx, ['adm']);
-  /* ábaco */
-  await p.click('[data-f=abaco]'); await p.waitForSelector('.bn-janela .ab-haste');
-  const ab = await p.evaluate(() => { const A = JARVIS._abaco, o = { n: document.querySelectorAll('.ab-haste').length, pontos: document.querySelectorAll('.ab-ponto').length, uni: A.est().uni };
-    o.digitos = []; for (let d = 0; d <= 9; d++) { A.poe(d); const h = document.querySelector('.ab-haste.uni'); o.digitos.push([d, h.querySelectorAll('.cinco.on').length, h.querySelectorAll('.um.on').length, A.est().valor]); }
-    A.poe(0); return o; });
-  ok(ab.n === 13 && ab.pontos === 3, `ábaco: ${ab.n} hastes, ${ab.pontos} pontos`);
-  ok(ab.uni === 9, 'ábaco: haste das unidades = a do ponto da direita');
-  ok(ab.digitos.every(([d, c5, c1, v]) => c5 === (d >= 5 ? 1 : 0) && c1 === d % 5 && v === d), 'ábaco: contas de cada algarismo ' + JSON.stringify(ab.digitos));
-  /* cliques de verdade: conta de 5 da haste das unidades e depois a 3ª conta de 1 → 8; clicar na 1ª conta de 1 tira todas → 5 */
-  const hU = '.ab-haste.uni';
-  await p.click(`${hU} .cinco`); let v = await p.evaluate(() => JARVIS._abaco.est().valor); ok(v === 5, 'clique na conta de 5: ' + v);
-  await p.click(`${hU} .um[data-j="2"]`); v = await p.evaluate(() => JARVIS._abaco.est().valor); ok(v === 8, 'clique na 3ª conta de 1: ' + v);
-  await p.click(`${hU} .um[data-j="0"]`); v = await p.evaluate(() => JARVIS._abaco.est().valor); ok(v === 5, 'clique na 1ª conta de 1 (tira todas): ' + v);
-  await p.click(`.ab-haste[data-i="8"] .um[data-j="0"]`); v = await p.evaluate(() => JARVIS._abaco.est().valor); ok(v === 15, 'dezenas: ' + v);
-  await p.click(`.ab-haste[data-i="10"] .um[data-j="1"]`); v = await p.evaluate(() => JARVIS._abaco.est().valor); ok(Math.abs(v - 15.2) < 1e-9, 'décimos: ' + v);
-  ok((await p.textContent('.ab-valor')) === '15,2', 'ábaco escreve 15,2: ' + (await p.textContent('.ab-valor')));
-  await p.evaluate(() => JARVIS._abaco.poe(1234)); ok((await p.textContent('.ab-valor')) === '1.234', 'milhar com ponto');
-  /* dica das contas: comparação antes × depois, haste por haste */
-  const mexe = await p.evaluate(() => [JARVIS.abacoMexe(3, 8), JARVIS.abacoMexe(8, 4), JARVIS.abacoMexe(4, 4), JARVIS.abacoMexe(9, 0)]);
-  ok(JSON.stringify(mexe[0]) === JSON.stringify(['desça a conta de 5 até a barra']), 'mexe 3→8 ' + mexe[0]);
-  ok(JSON.stringify(mexe[1]) === JSON.stringify(['suba a conta de 5 (longe da barra)', 'suba 1 conta de 1 até a barra']), 'mexe 8→4 ' + mexe[1]);
-  ok(mexe[2].length === 0 && mexe[3].length === 2, 'mexe 4→4 e 9→0');
-  /* prova de que a regra das contas não é cega: para todo par x→y, aplicar as instruções ao estado de x dá o estado de y */
-  const prova = await p.evaluate(() => { let bad = 0; for (let x = 0; x <= 9; x++) for (let y = 0; y <= 9; y++) { const a = JARVIS.abacoContas(x); JARVIS.abacoMexe(x, y).forEach((t) => { const m = t.match(/(\d+) contas? de 1/); if (/desça a conta de 5/.test(t)) a.c = 1; if (/suba a conta de 5/.test(t)) a.c = 0; if (m && /^suba/.test(t)) a.u += +m[1]; if (m && /^desça/.test(t)) a.u -= +m[1]; }); if (a.c * 5 + a.u !== y) bad++; } return bad; });
-  ok(prova === 0, 'instruções do ábaco levam ao algarismo certo: ' + prova + ' erros');
-  /* monte o número */
-  await p.click('[data-modo=monte]'); await p.evaluate(() => JARVIS._abaco.semente(7));
-  let est = await p.evaluate(() => JARVIS._abaco.est()); ok(est.alvo >= 1 && est.alvo <= 99, 'alvo até 99: ' + est.alvo);
-  await p.click('[data-a=dica]'); ok((await p.textContent('.ab-dica')).includes('→'), 'dica diz o que mexer');
-  await p.evaluate((a) => JARVIS._abaco.poe(a), est.alvo);
-  ok((await p.textContent('.ab-status')).includes('Certo'), 'monte: certo'); ok((await p.evaluate(() => JARVIS._abaco.est().certos)) === 1, 'certos 1');
-  /* contas */
-  await p.click('[data-modo=contas]'); await p.evaluate(() => JARVIS._abaco.semente(11));
-  est = await p.evaluate(() => JARVIS._abaco.est()); ok(est.fase === 0 && est.conta, 'contas: fase 0');
-  await p.evaluate((a) => JARVIS._abaco.poe(a), est.conta.a); est = await p.evaluate(() => JARVIS._abaco.est()); ok(est.fase === 1, 'contas: passou para a conta');
-  ok(est.conta.r === (est.conta.op === '+' ? est.conta.a + est.conta.b : est.conta.a - est.conta.b) && est.conta.r >= 0, 'contas: resultado ' + JSON.stringify(est.conta));
-  await p.evaluate((a) => JARVIS._abaco.poe(a), est.conta.r); ok((await p.textContent('.ab-status')).includes('Certo'), 'contas: certo');
-  /* janela fecha com Esc */
-  await p.press('.bn-janela .bn-jan-x', 'Escape'); ok(!(await p.$('.bn-janela')), 'Esc fecha a janela');
+  /* ábaco (α 8.7): virou a matéria #/abaco; desligado, o botão leva à Matemática (onde fica o interruptor); ligado, abre o Ábaco */
+  ok((await p.textContent('[data-f=abaco] span')).startsWith('Desligado'), 'ábaco desligado: o botão diz como ligar');
+  await p.click('[data-f=abaco]'); await p.waitForTimeout(300); ok((await p.evaluate(() => location.hash)) === '#/matematica', 'ábaco desligado: leva à Matemática');
+  await p.evaluate(() => { JARVIS.abacoGrava({ ligado: true }); location.hash = '#/home'; }); await p.waitForSelector('.jv-bonus'); await p.evaluate(() => document.querySelectorAll('.bn-sec:not(.aberta) .bn-sec-cab').forEach((b) => b.click()));
+  await p.click('[data-f=abaco]'); await p.waitForTimeout(300); ok((await p.evaluate(() => location.hash)) === '#/abaco', 'ábaco ligado: abre o Ábaco em tela inteira');
+  await p.evaluate(() => { JARVIS.abacoGrava({ ligado: false }); location.hash = '#/home'; }); await p.waitForSelector('.jv-bonus'); await p.evaluate(() => document.querySelectorAll('.bn-sec:not(.aberta) .bn-sec-cab').forEach((b) => b.click()));
   /* cálculo mental */
   await p.click('[data-f=calc]'); await p.waitForSelector('.cm');
   await p.evaluate(() => JARVIS._calc.semente(3)); await p.click('[data-a=vai]');

@@ -126,7 +126,7 @@
   }
   J.home = (el) => {
     const jarvisLivre = !!(AC() && AC().jarvis() && J.busca); /* β 4.2: busca do Jarvis só com o código (ou ADM) */
-    const P = window.PROJETO || { nome: "Jarvis" }, mats = (window.MATERIAS || []).filter((m) => !m.idioma), suf = AC() ? AC().sufixo() : "";
+    const P = window.PROJETO || { nome: "Jarvis" }, mats = (window.MATERIAS || []).filter((m) => !m.idioma && !m.oculta), suf = AC() ? AC().sufixo() : "";
     el.innerHTML = `<div class="jv">
       <header class="jv-cab"><div class="jv-titulo" tabindex="-1"><h1 title="Passe o mouse para mudar a cor">${esc(P.nome)}${window.VERSAO ? `<span class="jv-ver">${esc(window.VERSAO)}<span class="jv-suf${suf === ".ADM" ? " adm" : suf === ".tester" ? " tester" : ""}">${esc(suf)}</span></span>` : ""}</h1>
         <div class="jv-cor" role="group" aria-label="Cor do ${esc(P.nome)}"><label>cor<input type="range" min="0" max="${MATIZ_MAX}" step="1" value="50" aria-label="Cor, do vermelho ao lilás"></label><button type="button">voltar à cor original</button></div></div></header>
