@@ -3,6 +3,18 @@
 
 
 
+## Livro, nomes dos cartões e tutorial do Japonês (22/12/2026)
+- Livro das Línguas: a página vira quadro a quadro, sem o salto de volta (o "travado" era o salto e as poses paradas do CSS). Nome dos cartões: letras em onda com o mouse. Tutorial do Japonês com o aviso de três opções, como o autor descreveu.
+- Testes rodados um por um, todos sem falha: ttutorialja (novo, 56 verificações), tanimhome (com a página quadro a quadro: mais de 40 quadros em 1,5 s e os dois extremos conferidos), tjapones, tkanji, tlabsJA JG01 JL01, tmaterias, tacesso, tperfil, tperfil2, thome, tanimacoes, tbonus, tbonus2, testudo, taparencia, tsim, tbusca, tcreditos, tadesivos, tfiguras, tsegredo, tsegredo2.
+- Não testado: o tutorial com uma pessoa de verdade, e no celular.
+
+## Ferramentas da barra Bônus (22/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`; versão continua α 8.5)
+- Feitos os itens 1, 2, 3, 4, 5, 6 e 9 da lista de ideias da barra: ábaco (soroban), refazer os erros com ●, continuar de onde parei, folha de simulado, foco rápido, cálculo mental e bloco de notas. A barra virou seções que abrem e fecham.
+- Acesso: ábaco e cálculo mental só com a Matemática; continuar, erros, foco, notas e folha com qualquer código; calendário para todos. As listas filtram tema por tema (`J.podeTema`). Visto também e corrigido: a página `#/perfil` mostrava o progresso de matéria trancada (agora segue a mesma regra).
+- Testes rodados um por um, todos sem falha: tbonus2 (novo, 121 verificações; com a guarda estragada de propósito, 34 falhas), tbonus, thome, tmaterias, tperfil, tperfil2 (ajustado à regra nova: o perfil de teste ganhou a matemática, e um progresso de química semeado não pode aparecer), testudo, tcreditos, tanimacoes, tanimhome, taparencia, tsim, tacesso, tbusca, tadesivos, tfiguras, tsegredo, tsegredo2 e tgeral (491 páginas, 0 fórmula quebrada).
+- `tgeral` acusava "undefined" no JG06 desde a α 8.2: é a citação da Wikipedia "the topic cannot be undefined". Ganhou a mesma exceção que o `tchaves` já tinha (commit separado).
+- Não feito: os itens 7, 8 e 10 da lista (o autor escolheu os outros). O som de nada foi ouvido (o ábaco e o cálculo não têm som).
+
 ## α 8.5 (22/12/2026): junção e publicação
 - A pedido do autor ("Junta e publica"), a branch `claude/affectionate-volta-pgsek8` entrou no `main` com o trabalho da noite de 21 para 22/12/2026 (seção abaixo), e o site foi publicado.
 - Depois da junção rodaram, um por vez e sem falha: thome, tmaterias, tacesso, tbusca, tcreditos, tanimhome, tanimacoes, tbonus, tperfil, tperfil2, testudo, taparencia, tadesivos, tfiguras, tsegredo, tsegredo2. O tgeral não foi rodado de novo depois da troca de versão (passou no fim da noite, antes dela).

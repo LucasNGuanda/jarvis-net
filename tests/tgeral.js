@@ -36,7 +36,7 @@ const U = RAIZ;
       out.katex = document.querySelectorAll('#pagina .katex-error').length;
       out.katexMsg = [...document.querySelectorAll('#pagina .katex-error')].slice(0, 2).map(e => (e.getAttribute('title') || '').slice(0, 90));
       out.ruins = ruins;
-      out.nanTexto = /\bNaN\b|undefined|\[object Object\]/.test(document.querySelector('#pagina').innerText);
+      out.nanTexto = /\bNaN\b|undefined|\[object Object\]/.test(document.querySelector('#pagina').innerText.replace('the topic cannot be undefined', ''));
       return out;
     }, t.pr);
     resumo.links += r.links; resumo.exercicios += r.ex; resumo.labs += r.labs; resumo.katex += r.katex;

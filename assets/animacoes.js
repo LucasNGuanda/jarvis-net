@@ -112,4 +112,53 @@
     pag.classList.remove("entra"); void pag.offsetWidth; pag.classList.add("entra");
   };
   document.addEventListener("animationend", (e) => { if (e.target && e.target.id === "pagina") e.target.classList.remove("entra"); });
+
+  /* α 8.6 (autor: "ficou meio travada a animação do livro abrindo ... coloca mais frames"): a página que vira no livro das Línguas
+     agora é desenhada quadro a quadro (requestAnimationFrame, na taxa da tela), com a borda da página subindo e se curvando no meio
+     da volta. Antes era uma animação de CSS com só três poses (parada, virando, parada) e um salto de volta ao começo a cada página.
+     A página tem as próprias linhas de texto e, nos dois extremos, cobre exatamente uma das metades do livro aberto: por isso o
+     recomeço não aparece. Com "reduzir movimento", nada vira (o CSS já mostra o livro aberto parado). */
+  const LV = { volta: 820, pausa: 380 };
+  const lvCaminho = (t) => { /* t de 0 (página à direita) a 1 (à esquerda) */
+    const th = Math.PI * t, d = 10 * Math.cos(th), L = 2.4 * Math.sin(th), x = (f) => (16 + f * d).toFixed(2), y = (v) => v.toFixed(2);
+    const pg = `M16 9.5C${x(0.26)} ${y(7.6 - 0.5 * L)} ${x(0.59)} ${y(6.9 - 0.9 * L)} ${x(1)} ${y(7 - L)}L${x(1)} ${y(23.5 - L)}C${x(0.59)} ${y(23.4 - 0.9 * L)} ${x(0.26)} ${y(24.1 - 0.5 * L)} 16 26Z`;
+    const li = (y0) => `M${x(0.65)} ${y(y0 - 0.6 * L)}C${x(0.51)} ${y(y0 + 0.1 - 0.55 * L)} ${x(0.39)} ${y(y0 + 0.4 - 0.5 * L)} ${x(0.29)} ${y(y0 + 0.9 - 0.45 * L)}`;
+    return { pg, li: li(12.2) + li(16.2), brilho: Math.sin(th) };
+  };
+  J.livroPagina = lvCaminho;
+  J.livroAnima = (raiz) => {
+    const cx = raiz && raiz.querySelector(".jv-mat-idioma"), svg = cx && cx.querySelector(".ic-livro"), velha = svg && svg.querySelector(".lv-folha");
+    if (!svg || !velha) return;
+    const NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g"), pg = document.createElementNS(NS, "path"), li = document.createElementNS(NS, "path");
+    g.setAttribute("class", "lv-pagina"); pg.setAttribute("class", "lv-pg"); li.setAttribute("class", "lv-li"); g.appendChild(pg); g.appendChild(li);
+    velha.replaceWith(g);
+    let raf = 0, ini = 0, quadros = 0, ultimoAtivo = 0;
+    const ativo = () => cx.matches(":hover, .aberto, :focus-within");
+    const desenha = (t) => { const c = lvCaminho(t); pg.setAttribute("d", c.pg); li.setAttribute("d", c.li); g.style.setProperty("--lv-b", (c.brilho * 22).toFixed(1) + "%"); };
+    const passo = (agora) => {
+      if (!document.body.contains(cx)) { raf = 0; return; }
+      if (ativo()) ultimoAtivo = agora;
+      else if (agora - ultimoAtivo > 450) { raf = 0; desenha(0); g.classList.remove("on"); return; } /* espera o livro fechar antes de parar */
+      const ciclo = LV.volta + LV.pausa, k = Math.max(0, agora - ini - 420) % ciclo, u = Math.min(1, k / LV.volta);
+      desenha(u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); quadros++;
+      raf = requestAnimationFrame(passo);
+    };
+    const liga = () => { if (raf || reduz()) return; ini = ultimoAtivo = performance.now(); g.classList.add("on"); raf = requestAnimationFrame(passo); };
+    desenha(0);
+    ["mouseenter", "focusin", "click"].forEach((ev) => cx.addEventListener(ev, liga));
+    cx._livro = { quadros: () => quadros, rodando: () => !!raf, desenha };
+  };
+
+  /* α 8.6 (autor: "quando você passa o mouse em cima do nome, matemática, ele dá uma animação para não ficar estático"):
+     as letras do nome do cartão sobem em onda, uma depois da outra, e um traço na cor da matéria se desenha embaixo.
+     O texto continua o mesmo (cada letra vira um span; o textContent não muda). Cartão trancado não se mexe. */
+  J.ondaNomes = (raiz) => {
+    if (!raiz) return;
+    raiz.querySelectorAll(".jv-mat .jv-nome").forEach((n) => {
+      if (n.querySelector(".jv-nl")) return;
+      const txt = n.textContent; n.textContent = "";
+      [...txt].forEach((ch, i) => { const s = document.createElement("span"); s.className = "jv-nl"; s.style.setProperty("--i", i); s.textContent = ch; n.appendChild(s); });
+      n.classList.add("onda");
+    });
+  };
 })();

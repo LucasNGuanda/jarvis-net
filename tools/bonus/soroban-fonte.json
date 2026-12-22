@@ -1,0 +1,46 @@
+{
+ "fonte": "Wikipedia em inglês, \"Soroban\" (texto bruto, index.php?title=Soroban&action=raw), baixada em 22/12/2026",
+ "licenca": "CC BY-SA 4.0",
+ "itens": [
+  {
+   "uso": "cinco contas por haste",
+   "trecho": "A soroban has five beads on each rod, one bead above and four beads below."
+  },
+  {
+   "uso": "valores das contas",
+   "trecho": "one separate bead having a value of five, called"
+  },
+  {
+   "uso": "valores das contas (2)",
+   "trecho": "and four beads each having a value of one, called"
+  },
+  {
+   "uso": "barra",
+   "trecho": "Each set of beads of each rod is divided by a bar known as a reckoning bar."
+  },
+  {
+   "uso": "13 hastes",
+   "trecho": "a standard-sized 13-rod soroban"
+  },
+  {
+   "uso": "ponto a cada três hastes",
+   "trecho": "a dot marking every third rod in a soroban"
+  },
+  {
+   "uso": "decimais",
+   "trecho": "Any number that is represented on rods to the right of this designated rod is part of the decimal part of the answer"
+  },
+  {
+   "uso": "contam ao encostar",
+   "trecho": "By moving beads towards the reckoning bar, they are put in the \"on\" position; i.e., they assume value. For the \"five bead\" this means it is moved downwards, while \"one beads\" are moved upwards."
+  },
+  {
+   "uso": "algarismo por haste",
+   "trecho": "each of the rods can represent a single digit from 0 to 9"
+  },
+  {
+   "uso": "haste das unidades",
+   "trecho": "The soroban user is free to choose which rod is used for the units; typically this will be one of the rods marked with a dot"
+  }
+ ]
+}
