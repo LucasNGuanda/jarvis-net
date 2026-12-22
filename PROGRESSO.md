@@ -4,6 +4,9 @@
 
 
 
+## α 9.6 (22/12/2026): conserto e publicação
+- Bug achado pelo autor no perfil de um amigo: a Conversação chamava o amigo pelo nome que o ADM pôs no Ultimate. Agora esse nome só vale para o ADM; os outros perfis são chamados pelo próprio nome. `tconversaja` cobre os dois casos (prova: com o código antigo, 1 falha); `tconversa` sem falha.
+
 ## α 9.5 (22/12/2026): junção e publicação
 - Autor: "Publicar α 9.5". Entrou a conversação em japonês.
 

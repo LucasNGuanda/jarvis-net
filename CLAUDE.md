@@ -663,3 +663,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 ## α 9.5 (22/12/2026)
 - A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publicar α 9.5"): a conversação em japonês (3 conversas, cenários sorteados, ordem com furigana, entrada pelo Ultimate, passos no tutorial) e o motor comum da conversação. **O que a seção "Conversação em japonês" diz estar na branch já está no `main` e publicado.**
 - **Nome com que a Conversação chama a pessoa (bug achado pelo autor, 22/12/2026, no perfil de um amigo: "perguntou se o ADM quer escolher a conversa"):** o nome digitado no modo Ultimate fica em `jarvis:ultimate-cfg`, que é do navegador e não do perfil. Agora o motor (`nomeJarvis` em `assets/conversa-motor.js`) só usa esse nome quando o acesso é de ADM (`ACESSO.ultimate()`); outro perfil é chamado pelo próprio nome (`J.perfil.atual()`, com maiúscula); sem perfil, sem nome. Vale para o russo e o japonês. O `tconversaja` cobre os dois casos (prova: com o código antigo ele acusa "ADM, você quer…").
+
+## α 9.6 (22/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publicar α 9.6"): o conserto do nome na Conversação (o nome digitado no Ultimate só vale para o ADM; os outros perfis são chamados pelo próprio nome).
