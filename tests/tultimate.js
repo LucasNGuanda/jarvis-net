@@ -158,6 +158,33 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
     await p.evaluate(() => window.JARVIS.ultimate.comando('toca música')); await p.waitForTimeout(300); conf((await p.evaluate(() => window.__sp.play)) === 1, 'comando "toca música" dá o play'); await ctx.close();
     ({ ctx, p } = await abre(null, false, true)); await p.waitForTimeout(7600); e = await p.evaluate(() => ({ src: (document.querySelector('.ult-mus iframe') || {}).src, m: window.JARVIS.ultimate.musicaEstado() }));
     conf(/open\.spotify\.com\/embed\/playlist\/37i9dQZF1DXcBWIGoYBM5M/.test(e.src || '') && e.m.semApi, 'sem a API do Spotify: volta o reprodutor simples', JSON.stringify(e)); await ctx.close(); }
+  /* ---------- perguntas sobre o estudo: respostas com os dados do site (sem IA) ---------- */
+  { const hj = (() => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); })();
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 860 } });
+    await semeia(ctx, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify({ cidade: { n: 'Cidade Falsa, Estado', lat: -23.5, lon: -46.6 } }),
+      'fisica:marca:A01-2': JSON.stringify('●'), 'fisica:resultado:A01-2': JSON.stringify({ r: 'errado', dada: 'B' }), 'fisica:resultado:A01-3': JSON.stringify({ r: 'certo', dada: 'C' }), 'mat:resultado:MB01-4': JSON.stringify({ r: 'errado', dada: '7' }), 'mat:resultado:MB01-5': JSON.stringify({ r: 'errado', dada: '8' }),
+      'mat:ultimo:mat': JSON.stringify({ cod: 'MB01', secao: '', t: Date.now() }), 'fisica:feitos': JSON.stringify({ A01: 1, A02: 1 }), 'jarvis:dias': JSON.stringify({ [hj]: { a: 2, f: 1800 }, '2026-12-01': { a: 1 } }) });
+    await ctx.addInitScript(() => { window.__falas = []; Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speaking: false, pending: false, getVoices: () => [{ name: 'Voz pt falsa', lang: 'pt-BR' }], speak: (u) => window.__falas.push(u.text), cancel() {}, addEventListener() {} } }); });
+    await ctx.route(/open-meteo\.com/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ current: { temperature_2m: 26.2 }, daily: { temperature_2m_max: [29.6], temperature_2m_min: [20.1], precipitation_probability_max: [70] } }) }));
+    const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(800);
+    await p.click('.jv-ult-bt'); await p.waitForTimeout(250); await p.keyboard.press('Escape'); await p.waitForTimeout(1200);
+    const nomeA01 = await p.evaluate(() => window.F.achar('A01', 'fisica').nome), nomeMB01 = await p.evaluate(() => window.F.achar('MB01', 'matematica').nome);
+    const pergunta = async (q) => { await p.evaluate(() => { window.__falas.length = 0; }); await p.fill('.ult-busca input', q); await p.press('.ult-busca input', 'Enter'); await p.waitForTimeout(500); return { fala: (await p.evaluate(() => window.JARVIS.ultimate.estado().falou)), voz: await p.evaluate(() => window.__falas.join(' ')), input: await p.inputValue('.ult-busca input'), link: await p.evaluate(() => { const a = document.querySelector('.ult-resp:not([hidden]) a'); return a ? [a.getAttribute('href'), a.textContent] : null; }) }; };
+    let r = await pergunta('qual matéria você recomenda eu estudar?');
+    conf(/primeiro os erros que você marcou com certeza: 1 exercício errado com ● em Física\. Comece por /.test(r.fala) && r.fala.includes(nomeA01) && r.link && /A01/.test(r.link[0]) && r.input === '' && /primeiro os erros/.test(r.voz), 'digitou "qual matéria você recomenda": responde falando, com o erro ● de verdade e o link do tema', JSON.stringify(r));
+    r = await pergunta('o que estudar em matemática'); conf(/Onde você mais errou foi em /.test(r.fala) && r.fala.includes(nomeMB01) && r.fala.includes('2 exercícios') && /MB01/.test(r.link[0]), 'recomendação só da matemática: o tema com mais erros', JSON.stringify(r));
+    r = await pergunta('onde parei?'); conf(r.fala === `Você parou em ${nomeMB01}, de Matemática.` && /MB01/.test(r.link[0]), 'onde parei: o último tema aberto', JSON.stringify(r));
+    r = await pergunta('quantos erros eu tenho'); conf(r.fala === 'Na primeira tentativa: 1 acerto e 3 erros; 1 erro foi com certeza ●, os mais graves.', 'quantos erros: as contas de verdade', r.fala);
+    r = await pergunta('quanto eu estudei hoje'); conf(r.fala === 'Hoje: 30 minutos no modo foco e 2 temas abertos. No total, 2 dias estudados no calendário.', 'quanto estudei hoje: modo foco e temas de hoje', r.fala);
+    r = await pergunta('meu progresso'); conf(r.fala === 'Você marcou 2 temas feitos: Física 2.', 'progresso: temas feitos por matéria', r.fala);
+    r = await pergunta('vai chover hoje?'); conf(r.fala === 'A chance de chuva hoje em Cidade Falsa é de 70%. Agora faz 26 graus.', 'vai chover: a chance de chuva da fonte', r.fala);
+    r = await pergunta('quantos graus vai fazer hoje'); conf(r.fala.includes('máxima de 30 graus e mínima de 20 graus'), 'quantos graus: máxima e mínima da fonte', r.fala);
+    r = await pergunta('você é uma IA?'); conf(/Não sou uma inteligência artificial de conversa/.test(r.fala), 'pergunta se é IA: responde a verdade', r.fala);
+    const antes = await p.evaluate(() => window.JARVIS.ultimate.estado().falou); await p.fill('.ult-busca input', 'derivada'); await p.waitForTimeout(400); await p.press('.ult-busca input', 'Enter'); await p.waitForTimeout(600);
+    conf((await p.evaluate(() => window.JARVIS.ultimate.estado().falou)) === antes && (await p.inputValue('.ult-busca input')) === 'derivada', 'o que não é pergunta conhecida segue para a busca normal do site');
+    await ctx.close();
+    const c2 = await b.newContext(); await semeia(c2, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify({ cidade: null, voz: false }) }); const p2 = await c2.newPage(); await require('./adm')(p2); await p2.goto(RAIZ + '#/home'); await p2.waitForTimeout(700);
+    const sem = await p2.evaluate(() => window.JARVIS.ultimate.recomenda()); conf(/Comece por /.test(sem.r) && /menos temas feitos \(0\)/.test(sem.r), 'sem nenhum dado: recomenda a matéria com menos temas, sem inventar', sem.r); await c2.close(); }
   /* ---------- parte 3: padrões, temas, comandos de voz, microfone, fala, despedida, protetor e as sete entradas ----------
      Microfone, reconhecimento de voz e voz do Jarvis são SIMULADOS: um tom de volume controlado entra no lugar do microfone
      (o site mede esse som de verdade), e o reconhecimento falso entrega o texto como o do Chrome entregaria. */
