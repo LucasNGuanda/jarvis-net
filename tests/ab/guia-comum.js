@@ -9,8 +9,9 @@ module.exports = async (p, ok, id, cod, o = {}) => {
       G.abaco.poe(c.passos[0].estado); await espera();
       for (let i = 1; i < c.passos.length; i++) { G.abaco.poe(c.passos[i].estado); await espera(); }
       if (!G.feito) res.ruins.push('não terminou ' + c.titulo);
-      const m = c.titulo.match(/^(\d+) ([+−×÷]) (\d+)$/), v = SIM.abl.valor(G.abaco.digitos(), c.uni == null ? 12 : c.uni);
-      if (m && (m[2] === '+' || m[2] === '−')) { const e = m[2] === '+' ? +m[1] + +m[3] : +m[1] - +m[3]; if (v !== e) res.ruins.push(c.titulo + ' deu ' + v); }
+      const m = c.titulo.match(/^(\d+) ([+−×÷]) (\d+)$/), dg = G.abaco.digitos(), un = c.uni == null ? 12 : c.uni;
+      const v = m && m[2] === '×' ? SIM.abl.numDe(dg, m[3].length, un) : SIM.abl.valor(dg, un); /* no ×, o multiplicador fica em A…: lê só a parte do produto */
+      if (m && m[2] !== '÷') { const e = m[2] === '+' ? +m[1] + +m[3] : m[2] === '−' ? +m[1] - +m[3] : +m[1] * +m[3]; if (v !== e) res.ruins.push(c.titulo + ' deu ' + v); }
       if (o.notaSrc && c.passos.some((q) => new RegExp(o.notaSrc).test(q.nota))) res.vistos++;
     }
     return res;

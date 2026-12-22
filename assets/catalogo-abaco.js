@@ -26,7 +26,7 @@ window.CATALOGO.push(
     ["U08", "Subtrair com a conta de 5 e com o empresta-um", [], true],
   ] },
   { id: "ABM", area: "abaco", letra: "4", cor: "--mAB", nome: "Multiplicar e dividir", desc: "Onde pôr cada número e como andar pelas hastes.", temas: [
-    ["U09", "Multiplicar", [], false],
+    ["U09", "Multiplicar", [], true],
     ["U10", "Dividir", [], false],
   ] },
   { id: "ABV", area: "abaco", letra: "5", cor: "--mAB", nome: "Vírgulas, potências e raízes", desc: "Números com vírgula, potências e raiz quadrada.", temas: [

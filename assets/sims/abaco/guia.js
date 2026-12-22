@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -99,4 +99,25 @@
 
   /* nome: "Dá para tirar direto?" · matéria: Ábaco · tema: U07 */
   SIM.ablDiretoMenos = (el, F, o = {}) => SIM.ablDireto(el, F, Object.assign({ op: "-", semente: 71 }, o));
+
+  /* Produtos parciais: a tabela algarismo × algarismo (com o valor de cada casa) e a soma deles, que é o produto. */
+  /* nome: "Os produtos parciais" · matéria: Ábaco · tema: U09 */
+  SIM.ablParciais = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 91), x = 0, y = 0, certos = 0, total = 0;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="apc-ped" style="font-weight:600"></p><div class="apc-tab"></div>
+      <div class="bts"><input class="apc-in" inputmode="numeric" aria-label="produto" style="width:9em"><button type="button" class="apc-ok">conferir</button><button type="button" class="apc-mostra">mostrar a soma</button><button type="button" class="apc-novo">outro</button></div>
+      <p class="apc-res" aria-live="polite"></p></div>`);
+    const tab = el.querySelector(".apc-tab"), res = el.querySelector(".apc-res"), inp = el.querySelector(".apc-in");
+    const parciais = () => { const X = String(x), Y = String(y), v = []; [...X].forEach((a, i) => [...Y].forEach((b, j) => v.push({ a: +a, b: +b, e: (X.length - 1 - i) + (Y.length - 1 - j) }))); return v; };
+    const desenha = (comSoma) => { const X = String(x), Y = String(y), P = parciais();
+      el.querySelector(".apc-ped").textContent = `${x} × ${y}: ${P.length} produtos parciais`;
+      tab.innerHTML = `<table class="tb"><tr><th>×</th>${[...Y].map((b, j) => `<th>${b}${"0".repeat(Y.length - 1 - j)}</th>`).join("")}</tr>${[...X].map((a, i) => `<tr><th>${a}${"0".repeat(X.length - 1 - i)}</th>${[...Y].map((b, j) => { const v = a * b * Math.pow(10, X.length - 1 - i + Y.length - 1 - j); return `<td>${Z.fmt(v)}</td>`; }).join("")}</tr>`).join("")}</table>` +
+        (comSoma ? `<p>Soma: ${P.map((q) => Z.fmt(q.a * q.b * Math.pow(10, q.e))).join(" + ")} = <b>${Z.fmt(x * y)}</b></p>` : ""); };
+    const novo = () => { x = 10 + Math.floor(R() * 990); y = 10 + Math.floor(R() * 90); inp.value = ""; res.textContent = ""; desenha(false); };
+    el.querySelector(".apc-ok").addEventListener("click", () => { const v = Number(String(inp.value).replace(/\D/g, "")); total++; const ok = v === x * y; if (ok) certos++; res.textContent = (ok ? "Certo." : "Ainda não.") + ` (Nesta sessão: ${certos} de ${total}.)`; });
+    el.querySelector(".apc-mostra").addEventListener("click", () => desenha(true));
+    el.querySelector(".apc-novo").addEventListener("click", novo);
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, par: () => [x, y], parciais, confere: (v) => { inp.value = String(v); el.querySelector(".apc-ok").click(); return /^Certo/.test(res.textContent); } };
+    novo();
+  };
 })();
