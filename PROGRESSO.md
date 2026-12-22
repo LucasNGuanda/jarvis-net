@@ -1432,3 +1432,6 @@ O histórico acima usa os códigos antigos.
 ## Modo Ultimate, parte 3 (22/12/2026; no `main` e publicado na α 9.0)
 - Comando de voz, temas, efeitos, despedida, protetor de tela, sete entradas, voz melhorada, padrões "chefe" e São Paulo. `tultimate` sem falha.
 - Não testado: microfone e reconhecimento de verdade (simulados), a voz de verdade (nunca ouvida), celular e toque.
+
+## α 9.1 (22/12/2026)
+- Música do Spotify que começa sozinha ao abrir o modo Ultimate: no `main` e publicada.
