@@ -55,7 +55,7 @@
   /* ---------- progresso separado por perfil ---------- */
   const K_DONO = "jarvis:espaco-dono", K_BACKUP = "jarvis:backup:antes-perfis", VISIT = "~visitante";
   const PROG = /^(fisica|mat|qui|rus|ale|san|jap):(feitos$|favoritos$|ultimo:|marca:|resultado:|chefao:|vencido:|nota:|grifo:)/;
-  const ehProg = (k) => k === "jarvis:dias" || PROG.test(k);
+  const ehProg = (k) => k === "jarvis:dias" || k === "jarvis:notas" || k === "jarvis:simulados" || PROG.test(k); /* α 8.6: bloco de notas e folhas de simulado da barra Bônus também são de cada perfil */
   const chavesProg = () => { const o = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (ehProg(k)) o.push(k); } } catch (e) {} return o; };
   const grava = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } };
   /* põe nas chaves o progresso de "alvo" (nome do perfil ou null = visitante); devolve false se não conseguiu guardar a cópia */

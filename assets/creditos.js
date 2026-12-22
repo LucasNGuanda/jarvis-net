@@ -44,6 +44,9 @@
     { parte: "Física e Matemática", itens: [
       ["Texto, problemas, figuras e simulações", "", "do autor do site", "escritos para o site; resultados conhecidos da matemática aparecem marcados como clássicos"],
     ] },
+    { parte: "Barra Bônus", itens: [
+      ["Wikipedia em inglês: “Soroban”", "https://en.wikipedia.org/wiki/Soroban", "CC BY-SA 4.0 (e GFDL)", "como se lê o ábaco japonês (contas de 5 e de 1, barra, pontos e haste das unidades), em tradução do site"],
+    ] },
   ];
   C.PROGRAMAS = [
     ["KaTeX 0.16.11", "fórmulas", "MIT", "assets/katex/LICENSE-katex.txt"],

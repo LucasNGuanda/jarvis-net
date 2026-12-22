@@ -85,8 +85,12 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
     s('mat:resultado:MB02-3', { r: 'errado' }); s('mat:resultado:MB02-4', { r: 'certo' }); s('mat:marca:MB02-4', '●');
     s('jap:resultado:JG01-1', { r: 'certo' }); s('jap:marca:JG01-1', '/'); s('jap:vencido:JG01', true);
     s('jarvis:dias', { '2026-12-01': { a: 1 }, '2026-12-02': { m: 1 } });
+    /* α 8.6: a página só mostra o que o acesso abre. Com matemática e japonês, o progresso de química (semeado aqui) não pode aparecer nem contar */
+    s('jarvis:acesso', { chaves: ['matematica', 'japones'] });
+    s('qui:resultado:A01-1', { r: 'errado' }); s('qui:marca:A01-1', '●'); s('qui:feitos', { A01: 1 }); s('qui:favoritos', { A02: 1 });
   });
   await p.goto(RAIZ + '#/perfil'); await p.waitForSelector('.pp.pronto'); await p.waitForTimeout(900);
+  conf(await p.evaluate(() => !/Química/.test(document.querySelector('#pagina').innerText)), 'matéria trancada (Química) não aparece na página do perfil');
   const num = await p.evaluate(() => [...document.querySelectorAll('.pp-num b')].map((b) => b.textContent).join(','));
   /* feitos: MB01..03 = 3; tentados: MB01-1, MB01-2, MB02-1, MB02-3, MB02-4, JG01-1 = 6; certos 3 → 50%; chefões 1; dias 2 */
   conf(num === '3,6,50,1,2,0', 'números do perfil contados na hora (3 feitos, 6 tentados, 50%, 1 chefão, 2 dias, 0 min de foco)', num);
