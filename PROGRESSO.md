@@ -3,6 +3,11 @@
 
 
 
+## Livro, nomes dos cartões e tutorial do Japonês (22/12/2026)
+- Livro das Línguas: a página vira quadro a quadro, sem o salto de volta (o "travado" era o salto e as poses paradas do CSS). Nome dos cartões: letras em onda com o mouse. Tutorial do Japonês com o aviso de três opções, como o autor descreveu.
+- Testes rodados um por um, todos sem falha: ttutorialja (novo, 56 verificações), tanimhome (com a página quadro a quadro: mais de 40 quadros em 1,5 s e os dois extremos conferidos), tjapones, tkanji, tlabsJA JG01 JL01, tmaterias, tacesso, tperfil, tperfil2, thome, tanimacoes, tbonus, tbonus2, testudo, taparencia, tsim, tbusca, tcreditos, tadesivos, tfiguras, tsegredo, tsegredo2.
+- Não testado: o tutorial com uma pessoa de verdade, e no celular.
+
 ## Ferramentas da barra Bônus (22/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`; versão continua α 8.5)
 - Feitos os itens 1, 2, 3, 4, 5, 6 e 9 da lista de ideias da barra: ábaco (soroban), refazer os erros com ●, continuar de onde parei, folha de simulado, foco rápido, cálculo mental e bloco de notas. A barra virou seções que abrem e fecham.
 - Acesso: ábaco e cálculo mental só com a Matemática; continuar, erros, foco, notas e folha com qualquer código; calendário para todos. As listas filtram tema por tema (`J.podeTema`). Visto também e corrigido: a página `#/perfil` mostrava o progresso de matéria trancada (agora segue a mesma regra).
