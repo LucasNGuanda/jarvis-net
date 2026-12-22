@@ -7,7 +7,7 @@
   const sorteio = (R, a, b) => a + Math.floor(R() * (b - a + 1));
   /* Conta guiada: o.gera(R) → { titulo, passos: [{ estado, nota }], uni } (o primeiro estado é o de partida). A pessoa mexe nas contas;
      quando o ábaco fica igual a um estado mais à frente na lista, o laboratório anda até ele (pode pular passos, mas não errar o caminho). */
-  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09 */
+  /* nome: "Conta guiada no ábaco" · matéria: Ábaco · tema: U03, U04, U05, U06, U07, U08, U09, U10 */
   SIM.abGuia = (el, F, o = {}) => {
     let R = Z.gera(o.semente || 3), conta = null, i = 0, dicas = 0;
     el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abg-tit" aria-live="polite" style="font-weight:600"></p><div class="abg-ab"></div>
@@ -118,6 +118,25 @@
     el.querySelector(".apc-mostra").addEventListener("click", () => desenha(true));
     el.querySelector(".apc-novo").addEventListener("click", novo);
     el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, par: () => [x, y], parciais, confere: (v) => { inp.value = String(v); el.querySelector(".apc-ok").click(); return /^Certo/.test(res.textContent); } };
+    novo();
+  };
+
+  /* Dividir tirando o divisor de novo e de novo (a ideia da tabela "1225 ÷ 35" da fonte, com um contador). */
+  /* nome: "Dividir tirando de novo e de novo" · matéria: Ábaco · tema: U10 */
+  SIM.ablSubRep = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 101), x = 0, y = 0, resto = 0, cont = 0;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="asr-ped" style="font-weight:600"></p><div class="asr-fig"></div>
+      <div class="bts"><button type="button" class="asr-tira">tirar o divisor</button><button type="button" class="asr-novo">outra</button></div>
+      <p class="asr-res" aria-live="polite"></p></div>`);
+    const fig = el.querySelector(".asr-fig"), res = el.querySelector(".asr-res");
+    const desenha = () => { const st = Z.vazio(13); String(y).split("").forEach((c, i) => { st[i] = +c; }); String(cont).split("").reverse().forEach((c, i) => { st[5 - i] = +c; }); String(resto).split("").reverse().forEach((c, i) => { st[12 - i] = +c; });
+      fig.innerHTML = Z.fig(st, { letras: true, digitos: true }) + `<p style="color:var(--ink2);font-size:.9em">Divisor em A, contador terminando em F, o que sobra terminando em M.</p>`;
+      el.querySelector(".asr-ped").textContent = `${x} ÷ ${y}: o contador diz quantas vezes ${y} já foi tirado.`; };
+    const novo = () => { y = 2 + Math.floor(R() * 8); x = y * (2 + Math.floor(R() * 9)) + Math.floor(R() * y); resto = x; cont = 0; res.textContent = ""; desenha(); };
+    const tira = () => { if (resto < y) { res.textContent = `Não dá mais: o que sobrou (${resto}) é menor que ${y}. Quociente ${cont}, resto ${resto}.`; return false; } resto -= y; cont++; res.textContent = `Tirou ${y}: sobra ${resto}; contador ${cont}.`; desenha(); return true; };
+    el.querySelector(".asr-tira").addEventListener("click", tira);
+    el.querySelector(".asr-novo").addEventListener("click", novo);
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, par: () => [x, y], tira, estado: () => ({ resto, cont }) };
     novo();
   };
 })();

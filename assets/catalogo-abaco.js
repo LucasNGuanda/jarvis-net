@@ -27,7 +27,7 @@ window.CATALOGO.push(
   ] },
   { id: "ABM", area: "abaco", letra: "4", cor: "--mAB", nome: "Multiplicar e dividir", desc: "Onde pôr cada número e como andar pelas hastes.", temas: [
     ["U09", "Multiplicar", [], true],
-    ["U10", "Dividir", [], false],
+    ["U10", "Dividir", [], true],
   ] },
   { id: "ABV", area: "abaco", letra: "5", cor: "--mAB", nome: "Vírgulas, potências e raízes", desc: "Números com vírgula, potências e raiz quadrada.", temas: [
     ["U11", "Números com vírgula", [], false],
