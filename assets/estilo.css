@@ -34,7 +34,7 @@
   --ok:#4cc38a; --warn:#e8b04b; --bad:#ef6b6b;
   /* uma cor por módulo */
   /* uma cor por módulo, ~35° de matiz entre vizinhos dentro de cada área */
-  --mR:#39a6ef; --mDE:#ddd188; --mSA:#e4a281; --mJA:#61d168; --mF:#9aa7bd; --mA:#6f8dff; --mT:#ef5350; --mO:#ecd04a; --mC:#b48cf5;
+  --mR:#39a6ef; --mDE:#ddd188; --mSA:#e4a281; --mJA:#61d168; --mAB:#e0a64e; --mF:#9aa7bd; --mA:#6f8dff; --mT:#ef5350; --mO:#ecd04a; --mC:#b48cf5;
   --mM:#ec6fa6; --mU:#3fbf8a; --mN:#38c4dc;
   --mX:#a5cf4e; --mS:#f39c3c; --mK1:#f5b942; --mK2:#d58cff; --mK3:#4fc3c9; --mK4:#ef6f6f; --mK5:#f07fb5;
   --mod:var(--acc);                /* cor do módulo atual (trocada pelo JS) */
@@ -48,7 +48,7 @@
   --bg:#f5f6f9; --bg2:#eceff4; --card:#ffffff; --card2:#f7f8fb;
   --ink:#151a24; --ink2:#4c5568; --ink3:#7d8699; --line:#dde2ea; --line2:#c9d0dc;
   --acc:#2f63d6; --ok:#1f8f5c; --warn:#a86d09; --bad:#c43c3c;
-  --mR:#1080cb; --mDE:#6f721d; --mSA:#e04b00; --mJA:#028f00; --mF:#5d6b82; --mA:#3f5fd6; --mT:#c62828; --mO:#9c7a00; --mC:#7c4fc4;
+  --mR:#1080cb; --mDE:#6f721d; --mSA:#e04b00; --mJA:#028f00; --mAB:#9a6200; --mF:#5d6b82; --mA:#3f5fd6; --mT:#c62828; --mO:#9c7a00; --mC:#7c4fc4;
   --mM:#c23c78; --mU:#1a8a5e; --mN:#0f8aa0;
   --mX:#5c8a1e; --mS:#b86010; --mK1:#a87400; --mK2:#9447c9; --mK3:#14848a; --mK4:#c23b3b; --mK5:#b8326f;
   --shadow:0 1px 2px rgba(20,30,50,.06), 0 6px 18px rgba(20,30,50,.06);
@@ -1397,3 +1397,75 @@ a.jv-mat:not(.sem-acesso):hover .jv-nome.onda::after,a.jv-mat:not(.sem-acesso):f
 .tj-pts i.on{background:var(--mJA);transform:scale(1.3)}
 .tj-jan .tj-bts{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){.tj-aviso,.tj-jan.troca .tj-txt,.tj-jan.troca h3{animation:none}.tj-anel,.tj-pts i{transition:none}}
+
+/* α 8.7: Ábaco (assets/abaco3d.js, assets/sims/abaco/abaco.js, assets/abaco-pagina.js) */
+.ab3-caixa{position:relative;width:100%}
+.ab3{display:block;touch-action:none;border-radius:6px;outline:none}
+.ab3:focus-visible{box-shadow:0 0 0 2px var(--mAB)}
+.ab-palco{margin:10px 0}
+.ab-sw-cx{display:inline-flex;align-items:center;gap:8px;margin-left:14px;vertical-align:middle}
+.ab-sw-dica{font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0;font-family:Inter,system-ui,sans-serif}
+.ab-trava p{max-width:560px;margin:10px auto;color:var(--ink2);line-height:1.5}
+.abq-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.abq-pts{display:flex;gap:6px}
+.abq-pts i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);transition:background .25s,border-color .25s,transform .25s}
+.abq-pts i.agora{border-color:var(--mAB);transform:scale(1.2)}
+.abq-pts i.certo{background:var(--ok);border-color:var(--ok)}
+.abq-pts i.errou{background:var(--bad);border-color:var(--bad)}
+.abq-rel{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:15px}
+.abq-conta{text-align:center;font-size:34px;margin:14px 0 2px;min-height:48px}
+.abq-vez{text-align:center;font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.abq-baixo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.abq-valor{font-size:15px;color:var(--ink2)} .abq-valor b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.abq-fb{min-height:1.4em;font-weight:600;margin:2px 0} .abq-fb.certo{color:var(--ok)} .abq-fb.errado{color:var(--bad)}
+.abq-fim{border:1px solid var(--mAB);border-radius:12px;padding:10px 16px;text-align:center;animation:tjSobe .35s ease-out}
+.abq-fim h4{margin:0 0 4px;color:var(--mAB);font-size:18px}
+.abo-leitura{text-align:center;color:var(--ink2);font-size:15px} .abo-valor{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.abo-painel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 18px;margin-top:8px}
+.abo-acoes{grid-column:1/-1;justify-content:center;align-items:center}
+.abo-g h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.abo-ops{display:flex;flex-wrap:wrap;gap:6px}
+.abo-op{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.abo-op i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:none}
+.abo-op:hover{border-color:var(--mAB)}
+.abo-op[aria-checked="true"]{border-color:var(--mAB);background:color-mix(in srgb,var(--mAB) 16%,transparent)}
+.abo-ang{display:flex;align-items:center;gap:8px} .abo-ang input{width:180px;accent-color:var(--mAB)}
+.abo-uni{font:inherit;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 4px;max-width:260px}
+.abA-mold{fill:#4a2e1b;stroke:#2b190e;stroke-width:3}
+.abA-fundo{fill:#1d120b}
+.abA-haste{stroke:#d9bd86;stroke-width:3}
+.abA-barra{fill:#d7dbe0}
+.abA-c{fill:#d4923e;stroke:#8f5a20;stroke-width:1.5}
+.abA-h .abA-5{animation:abA5 5s ease-in-out calc(var(--i) * .45s) infinite}
+.abA-h .abA-1{animation:abA1 5s ease-in-out calc(var(--i) * .45s + .2s) infinite}
+.abA-h:nth-child(odd) .abA-1.j3,.abA-h:nth-child(even) .abA-1.j2{animation:none}
+@keyframes abA5{0%,30%{transform:translateY(0)}45%,75%{transform:translateY(12px)}90%,100%{transform:translateY(0)}}
+@keyframes abA1{0%,35%{transform:translateY(0)}50%,80%{transform:translateY(-12px)}95%,100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.abA-c{animation:none!important}}
+.abo-painel .nota-fonte{grid-column:1/-1;margin-top:4px}
+.ab-cab{max-width:860px;margin:0 auto 14px;text-align:center}
+.ab-cab h1{margin:6px 0 4px}
+.ab-cab p{color:var(--ink2);line-height:1.5;margin:0}
+.abn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1100px;margin:0 auto 14px}
+.abn-bt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card,transparent);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.abn-bt b{font-size:16px} .abn-bt span{font-size:13px;color:var(--ink2);line-height:1.4}
+.abn-bt:hover{border-color:var(--mAB);transform:translateY(-1px)}
+.abn-bt[aria-checked="true"]{border-color:var(--mAB);background:color-mix(in srgb,var(--mAB) 14%,transparent)}
+.abn-bt.abn-boss b::after{content:" ★";color:var(--mAB)}
+.ab-lab{max-width:1100px;margin:0 auto}
+.ab-ajuda{max-width:1100px;margin:12px auto 0;color:var(--ink3);font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.abn-bt{transition:none}.abn-bt:hover{transform:none}}
+body.pg-ferramenta .menu{display:none}body.pg-ferramenta .pagina{max-width:none}body.pg-ferramenta .principal{margin-left:0;padding-left:32px;padding-right:32px;padding-bottom:40px}
+.abn{align-items:stretch}.abn-bt{height:100%;justify-content:flex-start;box-sizing:border-box}
+.ab-lab{padding:14px 18px}
+/* tutorial do Japonês que anda sozinho (22/12/2026) */
+.tj-fundo{background:transparent;pointer-events:none}
+.tj-fundo .tj-jan{pointer-events:auto;transform:none;width:min(380px,calc(100vw - 28px));transition:left .45s cubic-bezier(.3,.7,.2,1),top .45s cubic-bezier(.3,.7,.2,1)}
+.tj-sombra{position:fixed;inset:0;background:rgba(0,0,0,.5)}
+.tj-anel{box-shadow:0 0 0 4000px rgba(4,7,12,.58),0 0 22px color-mix(in srgb,var(--mJA) 65%,transparent);transition:left .45s cubic-bezier(.3,.7,.2,1),top .45s cubic-bezier(.3,.7,.2,1),width .45s cubic-bezier(.3,.7,.2,1),height .45s cubic-bezier(.3,.7,.2,1)}
+.tj-dedo{position:fixed;width:22px;height:22px;border-radius:50%;background:var(--mJA);box-shadow:0 0 0 4px color-mix(in srgb,var(--mJA) 30%,transparent),0 4px 14px rgba(0,0,0,.5);transition:left .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1);animation:tjDedo 1.4s ease-in-out infinite}
+.tj-dedo::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--mJA);animation:tjToque 1.4s ease-out infinite}
+@keyframes tjDedo{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+@keyframes tjToque{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.tj-fundo.indo .tj-anel,.tj-fundo.indo .tj-dedo{opacity:.35}
+@media (prefers-reduced-motion:reduce){.tj-fundo .tj-jan,.tj-anel,.tj-dedo{transition:none}.tj-dedo,.tj-dedo::after{animation:none}}

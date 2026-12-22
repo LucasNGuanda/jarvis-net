@@ -72,7 +72,7 @@
     { id: "erros", tit: "Refazer os erros com ●", req: "algum" },
     { id: "foco", tit: "Foco rápido", req: "algum" },
     { id: "notas", tit: "Bloco de notas", req: "algum" },
-    { id: "ferr", tit: "Ferramentas", req: "algum" },
+    { id: "ferr", tit: "Ferramentas especiais", req: "algum" },
   ];
   J.BONUS_SECOES = SECOES;
 

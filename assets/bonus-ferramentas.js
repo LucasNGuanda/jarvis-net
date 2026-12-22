@@ -5,7 +5,7 @@
    - Refazer os erros com ●: exercícios cuja primeira tentativa foi errada e que estavam marcados com ● (certeza). Só lê; não muda nada.
    - Foco rápido: liga o mesmo relógio do modo foco dos temas (J.foco, assets/estudo.js); ele continua quando se abre um tema.
    - Bloco de notas: texto puro em jarvis:notas (até 5000 letras; de cada perfil).
-   - Ferramentas: ábaco e cálculo mental (só com a Matemática; assets/bonus-abaco.js) e a folha de simulado (jarvis:simulados; de cada perfil).
+   - Ferramentas especiais: o Ábaco (só com a Matemática; abre a matéria #/abaco, que pede o interruptor da Matemática ligado), o cálculo mental (só com a Matemática; assets/bonus-calculo.js) e a folha de simulado (jarvis:simulados; de cada perfil).
    Texto digitado pela pessoa sempre vai para a página com textContent ou value, nunca como HTML. */
 (function () {
   "use strict";
@@ -94,16 +94,17 @@
 
   /* ferramentas grandes: cada uma diz de que precisa (mesma regra das seções) */
   const FERR = [
-    { id: "abaco", tit: "Ábaco (soroban)", req: "matematica", desc: "Aprenda a mexer no ábaco japonês.", abre: (c) => J.bonusAbaco && J.bonusAbaco(c) },
+    /* α 8.7: o ábaco virou uma matéria de tela inteira (#/abaco) e só abre com o interruptor ao lado do título da Matemática ligado */
+    { id: "abaco", tit: "Ábaco (soroban)", req: "matematica", desc: "Abre o Ábaco em tela inteira.", vai: () => (J.abacoLigado && J.abacoLigado() ? "#/abaco" : "#/matematica"), descDe: () => (J.abacoLigado && J.abacoLigado() ? "Abre o Ábaco em tela inteira." : "Desligado: ligue o interruptor ao lado do título da Matemática.") },
     { id: "calc", tit: "Cálculo mental", req: "matematica", desc: "Contas rápidas contra o relógio.", abre: (c) => J.bonusCalculo && J.bonusCalculo(c) },
     { id: "folha", tit: "Folha de simulado", req: "algum", desc: "Anote as respostas com ● X / e corrija depois.", abre: (c) => J.bonusFolha(c) },
   ];
   J.BONUS_FERR = FERR;
-  J.bonusFerrVisiveis = () => FERR.filter((f) => J.bonusPode(f.req) && (f.id !== "abaco" || J.bonusAbaco) && (f.id !== "calc" || J.bonusCalculo));
+  J.bonusFerrVisiveis = () => FERR.filter((f) => J.bonusPode(f.req) && (f.id !== "abaco" || J.abacoCfg) && (f.id !== "calc" || J.bonusCalculo));
   T.ferr = { vale: () => J.bonusFerrVisiveis().length > 0, monta(c, onde) {
     const l = J.bonusFerrVisiveis();
-    c.innerHTML = `<div class="bn-ferr">${l.map((f) => `<button type="button" class="bn-ferr-bt" data-f="${f.id}"><b>${esc(f.tit)}</b><span>${esc(f.desc)}</span></button>`).join("")}</div>`;
-    c.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { const f = FERR.find((x) => x.id === b.dataset.f); if (f && J.bonusPode(f.req)) J.bonusJanela(f.tit, f.abre, onde); }));
+    c.innerHTML = `<div class="bn-ferr">${l.map((f) => `<button type="button" class="bn-ferr-bt" data-f="${f.id}"><b>${esc(f.tit)}</b><span>${esc(f.descDe ? f.descDe() : f.desc)}</span></button>`).join("")}</div>`;
+    c.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { const f = FERR.find((x) => x.id === b.dataset.f); if (!f || !J.bonusPode(f.req)) return; if (f.vai) { location.hash = f.vai(); return; } J.bonusJanela(f.tit, f.abre, onde); }));
   } };
 
   /* ---------- folha de simulado ----------
