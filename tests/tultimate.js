@@ -74,6 +74,69 @@ const sobre = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom
     }
     await ctx.close();
   }
+  /* ---------- voz, clima, frases, sons, Spotify, implosão, mini-esferas e atalho ----------
+     A voz, o clima e o Spotify são SIMULADOS aqui (vozes falsas e respostas prontas): o teste confere o que o site pede, não o som nem a rede. */
+  { const ctx = await b.newContext({ viewport: { width: 1440, height: 860 } }); await semeia(ctx, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify({ nome: 'Teste' }) });
+    await ctx.addInitScript(() => { window.__falas = []; const V = () => (window.__vozes || [{ name: 'Voz pt falsa', lang: 'pt-BR' }, { name: 'Voz en falsa', lang: 'en-US' }]);
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: V, speak: (u) => window.__falas.push({ t: u.text, lang: u.lang, v: u.voice && u.voice.name }), cancel() {}, addEventListener() {} } }); });
+    const pedidos = []; await ctx.route('**/*', (r) => { const u = r.request().url(); if (/open-meteo\.com/.test(u)) pedidos.push(u);
+      if (/geocoding-api\.open-meteo\.com/.test(u)) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [{ name: 'Cidade Falsa', admin1: 'Estado', country: 'País', latitude: -23.5, longitude: -46.6 }] }) });
+      if (/api\.open-meteo\.com/.test(u)) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ current: { temperature_2m: 27.4 }, daily: { temperature_2m_max: [31.2], temperature_2m_min: [24.6], precipitation_probability_max: [40] } }) });
+      if (/open\.spotify\.com/.test(u)) return r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>spotify falso</title>' });
+      return r.continue(); });
+    const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(1100);
+    /* frases: com clima, as cinco; sem clima, nenhum número de temperatura inventado */
+    const F = await p.evaluate(() => ({ com: window.JARVIS.ultimate.frases({ agora: 27.4, max: 31.2, min: 24.6, chuva: 40, cidade: 'Cidade Falsa, Estado' }, { feitos: 3, dias: 2 }), sem: window.JARVIS.ultimate.frases(null, { feitos: 0, dias: 1 }), dia: new Date().getDate() }));
+    conf(F.com.length === 5 && F.com[0] === 'Quais são os planos para hoje?' && F.com[1].includes(F.dia + ' de ') && F.com[1].includes('máxima de 31 graus e mínima de 25 graus') && F.com[1].includes('40% de chance de chuva') && /beba água/.test(F.com[1]), 'cinco frases; a do dia traz data, máxima, mínima e chuva', JSON.stringify(F.com));
+    conf(F.sem.every((x) => !/grau|chuva|máxima/.test(x)) && F.sem[3].includes('0 temas feitos') && F.sem[3].includes('1 dia'), 'sem clima, as frases não falam de temperatura (nada inventado)', JSON.stringify(F.sem));
+    conf(pedidos.length === 0, 'sem cidade escolhida, o site não pede nada à Open-Meteo');
+    /* saudação ao abrir */
+    await p.evaluate(() => { window.JARVIS._ultFrase = 1; }); await p.click('.jv-ult-bt'); await p.waitForTimeout(300);
+    conf((await p.evaluate(() => window.__falas.length)) === 0, 'durante a entrada, a voz ainda não fala'); await p.keyboard.press('Escape'); await p.waitForTimeout(900);
+    let fl = await p.evaluate(() => window.__falas);
+    conf(fl.length === 1 && /^Bem-vindo de volta, Teste\. Hoje é /.test(fl[0].t) && fl[0].lang === 'pt-BR' && fl[0].lang === 'pt-BR' && /Quais são os planos para hoje\?$/.test(fl[0].t), 'ao abrir, fala "Bem-vindo de volta, <nome>." e a frase, com a voz em português', JSON.stringify(fl));
+    await p.waitForTimeout(2500); conf((await p.textContent('.ult-fala')) === fl[0].t, 'a legenda mostra o que a voz fala');
+    conf(await p.evaluate(() => { const f = document.querySelector('.ult-fala').getBoundingClientRect(), b = document.querySelector('.ult-sair').getBoundingClientRect(), h = document.querySelector('.ult-hud-d').getBoundingClientRect(); return f.left > b.right && f.right < h.left; }), 'a legenda não encosta no botão de sair nem no quadro do canto');
+    /* clima pela tela */
+    await p.click('.ult-cfg-bt'); await p.fill('.ult-c-cid', 'qualquer'); await p.click('.ult-c-busca'); await p.waitForTimeout(800);
+    conf((await p.textContent('.ult-clima b')) === '27 graus' && /máx\. 31° · mín\. 25° · chuva 40%/.test(await p.textContent('.ult-clima span')) && (await p.getAttribute('.ult-clima a', 'href')) === 'https://open-meteo.com/', 'cidade escolhida: o canto mostra o clima com o link da Open-Meteo', await p.textContent('.ult-clima'));
+    conf(pedidos.some((u) => /latitude=-23\.5&longitude=-46\.6/.test(u)) && pedidos.every((u) => !/Teste/.test(u)), 'pede o clima só com as coordenadas da cidade (o nome não vai junto)');
+    await p.evaluate(() => { window.__falas.length = 0; window.JARVIS._ultFrase = 1; }); await p.click('.ult-c-ouvir'); await p.waitForTimeout(300);
+    fl = await p.evaluate(() => window.__falas); conf(fl.length === 1 && fl[0].t.includes('Agora faz 27 graus em Cidade Falsa, com máxima de 31 graus e mínima de 25 graus'), 'com o clima, a voz fala a temperatura de verdade', JSON.stringify(fl));
+    /* voz desligada: só legenda; sem voz em português: nunca fala com outra */
+    await p.uncheck('.ult-c-voz'); await p.evaluate(() => { window.__falas.length = 0; }); await p.click('.ult-c-ouvir'); await p.waitForTimeout(300);
+    conf((await p.evaluate(() => window.__falas.length)) === 0, 'com a voz desligada, não fala'); await p.check('.ult-c-voz');
+    await p.evaluate(() => { window.__vozes = [{ name: 'Voz en falsa', lang: 'en-US' }]; window.__falas.length = 0; }); await p.click('.ult-c-ouvir'); await p.waitForTimeout(300);
+    conf((await p.evaluate(() => window.__falas.length)) === 0 && (await p.evaluate(() => document.querySelector('.ult-fala').textContent.length)) > 0, 'sem voz em português, não fala com voz de outra língua (fica a legenda)'); await p.evaluate(() => { window.__vozes = undefined; });
+    /* Spotify */
+    const sp = await p.evaluate(() => { const f = window.JARVIS.ultimate.spotify; return [f('https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=abc'), f('https://open.spotify.com/intl-pt/track/4uLU6hMCjMI75M1A2tKUQC'), f('https://evil.com/open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC'), f('javascript:alert(1)'), f('https://open.spotify.com/user/abc')].map((x) => x && x.src); });
+    conf(sp[0] === 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?theme=0' && sp[1] === 'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC?theme=0' && !sp[2] && !sp[3] && !sp[4], 'Spotify: só links de open.spotify.com dos tipos permitidos viram reprodutor', JSON.stringify(sp));
+    await p.fill('.ult-c-mus', 'https://evil.com/x'); await p.click('.ult-c-musok'); conf(!(await p.$('.ult-mus iframe')) && /não é de open\.spotify\.com/.test(await p.textContent('.ult-c-msg')), 'link de fora é recusado com aviso');
+    await p.fill('.ult-c-mus', 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'); await p.click('.ult-c-musok'); await p.waitForTimeout(300);
+    conf((await p.getAttribute('.ult-mus iframe', 'src')) === 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?theme=0' && await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on')) && await p.isVisible('.ult-mus-bt'), 'link do Spotify: o reprodutor aparece e a gaveta abre');
+    await p.click('.ult-mus-bt'); conf(!(await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on'))) && !!(await p.$('.ult-mus iframe')), 'fechar a gaveta não tira o reprodutor (a música continua)');
+    await p.keyboard.press('Escape'); await p.reload(); await p.waitForTimeout(1500);
+    conf((await p.getAttribute('.ult-mus iframe', 'src') || '').includes('/embed/playlist/') && (await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:ultimate-cfg')).nome)) === 'Teste', 'depois de recarregar: a música e o nome continuam');
+    /* sons: desligados de começo; ligados, o site pede o som */
+    const n0 = await p.evaluate(() => window.JARVIS.ultimate.sons()); await p.click('.ult-nucleo'); await p.waitForTimeout(1300);
+    conf((await p.evaluate(() => window.JARVIS.ultimate.sons())) === n0, 'sons desligados de começo: nenhum som pedido');
+    conf(+(await p.evaluate(() => getComputedStyle(document.querySelector('.ult-fala')).opacity)) < 0.05, 'com os painéis abertos, a legenda some (não cobre o painel de cima)');
+    /* mini-esferas desenhadas */
+    conf(await p.evaluate(() => [...document.querySelectorAll('.ult-pn-l canvas')].every((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++; return n > 60; })), 'cada painel tem a mini-esfera desenhada');
+    /* implosão: clicar de novo no núcleo traz os painéis de volta para dentro */
+    await p.click('.ult-nucleo'); await p.waitForTimeout(1300);
+    const vol = await p.evaluate(() => { const E = window.JARVIS.ultimate.estado(); return { ab: E.aberto, pn: [...document.querySelectorAll('.ult-pn')].map((a) => { const r = a.getBoundingClientRect(); return { d: Math.hypot(r.left + r.width / 2 - E.cx, r.top + r.height / 2 - E.cy), op: +getComputedStyle(a).opacity }; }) }; });
+    conf(!vol.ab && vol.pn.every((x) => x.d < 40 && x.op < 0.05), 'clicar de novo no núcleo: os painéis voltam para dentro dele e somem', JSON.stringify(vol));
+    await p.click('.ult-cfg-bt'); await p.check('.ult-c-sons'); await p.keyboard.press('Escape'); const n1 = await p.evaluate(() => window.JARVIS.ultimate.sons()); await p.click('.ult-nucleo'); await p.waitForTimeout(400);
+    conf((await p.evaluate(() => window.JARVIS.ultimate.sons())) > n1, 'com os sons ligados, o site pede o estalo dos raios');
+    /* atalho Ctrl + Shift + U */
+    await p.keyboard.press('Control+Shift+U'); await p.waitForTimeout(1400); conf(!(await p.$('.ult')), 'Ctrl + Shift + U desliga o modo');
+    await p.evaluate(() => { location.hash = '#/quimica'; }); await p.waitForTimeout(700); await p.keyboard.press('Control+Shift+U'); await p.waitForTimeout(1200);
+    conf((await p.evaluate(() => location.hash)) === '#/home' && (await p.evaluate(() => window.JARVIS.ultimate.estado() && window.JARVIS.ultimate.estado().fase)) === 'intro', 'Ctrl + Shift + U de outra página: vai à tela inicial e faz a entrada longa');
+    await ctx.close();
+    const c2 = await b.newContext({ viewport: { width: 1280, height: 800 } }); await semeia(c2, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:acesso': JSON.stringify({ chaves: TUDO }) });
+    const p2 = await c2.newPage(); await p2.goto(RAIZ + '#/home'); await p2.waitForTimeout(900); await p2.keyboard.press('Control+Shift+U'); await p2.waitForTimeout(600);
+    conf(!(await p2.$('.ult')), 'o atalho não faz nada para quem não é ADM'); await c2.close(); }
   /* reduzir movimento: direto ao fim */
   { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); await semeia(ctx, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca') });
     const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(1000);

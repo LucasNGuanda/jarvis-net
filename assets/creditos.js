@@ -44,6 +44,10 @@
     { parte: "Física e Matemática", itens: [
       ["Texto, problemas, figuras e simulações", "", "do autor do site", "escritos para o site; resultados conhecidos da matemática aparecem marcados como clássicos"],
     ] },
+    { parte: "Modo Ultimate (só do ADM)", itens: [
+      ["Open-Meteo", "https://open-meteo.com/", "dados sob CC BY 4.0; API gratuita só para uso não comercial", "temperatura de agora, máxima, mínima e chance de chuva da cidade que o ADM escolher (com o link ao lado do dado), e a busca da cidade"],
+      ["Spotify (reprodutor incorporado)", "https://open.spotify.com/", "conteúdo do Spotify, tocado no reprodutor deles", "só aparece quando o ADM põe um link de open.spotify.com; o site não guarda nem copia nenhuma música"],
+    ] },
     { parte: "Barra Bônus", itens: [
       ["Wikipedia em inglês: “Soroban”", "https://en.wikipedia.org/wiki/Soroban", "CC BY-SA 4.0 (e GFDL)", "como se lê o ábaco japonês (contas de 5 e de 1, barra, pontos e haste das unidades), em tradução do site"],
     ] },
