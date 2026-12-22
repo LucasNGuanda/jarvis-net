@@ -19,6 +19,7 @@
       const p = m.prefixo + ":", d = { id: m.id, nome: m.nome, cor: m.cor, feitos: 0, certo: 0, errado: 0, marcas: { "●": 0, X: 0, "/": 0 }, cruz: {}, chefoes: 0, temasErro: {} };
       MARCAS.concat("sem").forEach((k) => { d.cruz[k] = { certo: 0, errado: 0 }; });
       const f = json(p + "feitos", {}); if (f && typeof f === "object") d.feitos = Object.keys(f).length;
+      const fv = json(p + "favoritos", {}); d.favs = fv && typeof fv === "object" && !Array.isArray(fv) ? Object.keys(fv) : []; d.notas = [];
       const res = {}, mar = {};
       try {
         for (let i = 0; i < localStorage.length; i++) {
@@ -27,6 +28,7 @@
           if (r.startsWith("resultado:")) { const v = json(k, null); if (v && (v.r === "certo" || v.r === "errado")) res[r.slice(10)] = v.r; }
           else if (r.startsWith("marca:")) { const v = json(k, ""); if (MARCAS.includes(v)) mar[r.slice(6)] = v; }
           else if (r.startsWith("vencido:")) { if (json(k, false) === true) d.chefoes++; }
+          else if (r.startsWith("nota:")) { const v = json(k, ""); if (typeof v === "string" && v.trim()) d.notas.push(r.slice(5)); }
         }
       } catch (e) {}
       Object.entries(res).forEach(([ex, r]) => {
@@ -67,6 +69,7 @@
         <p class="pp-nota">Cruza a primeira tentativa de cada exercício com a sua marcação. <b>Erro com ●</b> é o mais grave (conceito errado ou conta na pressa); <b>acerto com X ou /</b> é ponto frágil. Só entram os exercícios que você marcou e tentou.</p>
         <div class="pp-mapa"></div></section>
       <section class="pp-sec"><h2>Onde você mais errou</h2><ol class="pp-erros"></ol></section>
+      <section class="pp-sec"><h2>Favoritos e notas</h2><ul class="pp-favs"></ul></section>
       <p class="pp-nota pp-fim">Tudo aqui é contado com o que está salvo neste navegador${nome ? ", no perfil aberto" : ""}. Nada sai do computador.</p>
     </div>`;
     const av = pag.querySelector(".pp-av");
@@ -104,6 +107,18 @@
       a.href = hrefTema(t.cod, t.mid); a.textContent = nomeTema(t.cod, t.mid); li.style.setProperty("--c", `var(${t.cor})`);
       const s = document.createElement("span"); s.textContent = `${t.mat} · ${t.n} ${t.n === 1 ? "erro" : "erros"}`;
       li.append(a, s); ol.appendChild(li);
+    });
+
+    /* favoritos e temas com nota (a nota em si fica no tema; aqui só o começo, como texto) */
+    const ul = pag.querySelector(".pp-favs"), itens = [];
+    D.mats.forEach((m) => { const cods = new Set(m.favs.concat(m.notas)); cods.forEach((cod) => itens.push({ cod, m, fav: m.favs.includes(cod), nota: m.notas.includes(cod) })); });
+    if (!itens.length) ul.outerHTML = `<p class="pp-vazio">Nenhum favorito nem nota ainda. Use a estrela e o botão "Notas" no alto de cada tema.</p>`;
+    itens.forEach((t) => {
+      const li = document.createElement("li"), a = document.createElement("a"); li.style.setProperty("--c", `var(${t.m.cor})`);
+      a.href = hrefTema(t.cod, t.m.id); a.textContent = (t.fav ? "★ " : "") + nomeTema(t.cod, t.m.id);
+      const s = document.createElement("span"); s.textContent = t.m.nome; li.append(a, s);
+      if (t.nota) { const q = document.createElement("q"); const v = json(t.m.id === "fisica" ? "fisica:nota:" + t.cod : (window.MATERIAS.find((x) => x.id === t.m.id) || {}).prefixo + ":nota:" + t.cod, ""); q.textContent = String(v).slice(0, 120) + (String(v).length > 120 ? "…" : ""); li.appendChild(q); }
+      ul.appendChild(li);
     });
 
     /* números sobem contando (sem movimento: aparecem prontos) */

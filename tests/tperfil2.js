@@ -98,6 +98,10 @@ let falhas = 0; const conf = (c, m, x) => { console.log((c ? 'ok   ' : 'FALHA ')
   const er = await p.evaluate(() => [...document.querySelectorAll('.pp-erros li')].map((l) => l.textContent).join(' | '));
   conf(/^.*MB02|Fatora/.test(er) && /2 erros/.test(er.split(' | ')[0]) && er.split(' | ').length === 2, 'onde mais errou: o tema com 2 erros vem primeiro, com o nome do tema', er);
   conf(await p.evaluate(() => [...document.querySelectorAll('.pp-erros a')].every((a) => /^#\/matematica\/MB0[12]$/.test(a.getAttribute('href')))), 'cada tema da lista leva ao tema');
+  conf(await p.evaluate(() => /Nenhum favorito/.test(document.querySelector('.pp').textContent)), 'sem favorito nem nota, a página diz isso');
+  await p.evaluate(() => { localStorage.setItem('mat:favoritos', JSON.stringify({ MB02: 1 })); localStorage.setItem('jap:nota:JG01', JSON.stringify('rever <i>ん</i> antes de か')); });
+  await p.goto(RAIZ + '#/home'); await p.goto(RAIZ + '#/perfil'); await p.waitForSelector('.pp.pronto'); await p.waitForTimeout(300);
+  { const fv = await p.evaluate(() => [...document.querySelectorAll('.pp-favs li')].map((l) => l.textContent)); conf(fv.length === 2 && fv.some((t) => /^★ /.test(t) && /Matemática/.test(t)) && fv.some((t) => /Japonês/.test(t) && t.includes('rever <i>ん</i> antes de か')), 'favoritos e notas aparecem, com o começo da nota como texto', JSON.stringify(fv)); }
   await p.evaluate(() => { localStorage.setItem('mat:resultado:MB09-1', '<img src=x onerror=window.__x=1>'); localStorage.setItem('mat:feitos', '{lixo'); });
   await p.goto(RAIZ + '#/home'); await p.goto(RAIZ + '#/perfil'); await p.waitForSelector('.pp.pronto'); await p.waitForTimeout(300);
   conf(await p.evaluate(() => !window.__x && !!document.querySelector('.pp-num')), 'dado estragado não quebra a página nem vira HTML');
