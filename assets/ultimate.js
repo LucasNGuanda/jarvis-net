@@ -458,7 +458,7 @@
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(jarvis|por favor|pfv|pf|ai|ae)\b/g, " ").replace(/\s+/g, " ").trim();
   const SIN = { matematica: ["matematica", "mat"], fisica: ["fisica"], quimica: ["quimica"], russo: ["russo"], alemao: ["alemao"], sanscrito: ["sanscrito"], japones: ["japones"], abaco: ["abaco"] };
   const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: modo conversação (e o idioma), abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
-  /* ---------- modo conversação: "modo conversação" → "de qual idioma?"; só o russo tem conversação (aba Conversação do russo).
+  /* ---------- modo conversação: "modo conversação" → "de qual idioma?"; russo e japonês têm conversação (abas Conversação).
      Idioma cadastrado no site e sem conversação → "não está disponível"; idioma que o site não tem → "não entendi". ---------- */
   let convAguarda = 0, convErros = 0;
   const CONV_RE = /(^| )(modo (de )?conversa(cao)?|conversacao|conversar|conversa)( |$)/;
@@ -469,6 +469,8 @@
     const id = Object.keys(IDIOMAS_SITE).find((k) => IDIOMAS_SITE[k].test(n));
     const podeRu = !(window.ACESSO && ACESSO.materia && !ACESSO.materia("russo"));
     if (id === "russo" && podeRu) { convAguarda = 0; try { sessionStorage.setItem("jarvis:conv-ultimate", "1"); } catch (e) {} setTimeout(() => { location.hash = "#/russo-conversa"; }, 1400); return { acao: "conversa:russo", r: diz("conversa.russo") || "Entrando no modo conversação em russo." }; }
+    const podeJa = !(window.ACESSO && ACESSO.materia && !ACESSO.materia("japones"));
+    if (id === "japones" && podeJa) { convAguarda = 0; try { sessionStorage.setItem("jarvis:conv-ultimate-ja", "1"); } catch (e) {} setTimeout(() => { location.hash = "#/japones-conversa"; }, 1400); return { acao: "conversa:japones", r: diz("conversa.japones") || "Entrando no modo conversação em japonês." }; }
     if (id) { convAguarda = Date.now(); const idioma = id === "russo" ? "russo" : IDIOMA_NOME[id]; return { acao: "conversa:indisponivel", r: diz("conversa.indisponivel", { idioma }) || `O modo conversação em ${idioma} ainda não está disponível.` }; }
     if (++convErros >= 3) convAguarda = 0; else convAguarda = Date.now();
     return { acao: "conversa:naoEntendi", r: diz("conversa.naoEntendi") || "Não entendi o idioma." };
