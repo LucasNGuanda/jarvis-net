@@ -3,6 +3,9 @@
 
 
 
+## α 8.6 (22/12/2026): junção e publicação
+- Juntado ao `main` e publicado com a autorização do autor: barra Bônus (ábaco, cálculo mental, folha de simulado, erros com ●, continuar, foco rápido, notas, com filtro de acesso), livro e nomes animados e tutorial do Japonês. Depois da versão: tacesso, thome, tbusca, tmaterias, ttutorialja, tbonus2 e tgeral (491 páginas, 0 fórmula quebrada) sem falha.
+
 ## Livro, nomes dos cartões e tutorial do Japonês (22/12/2026)
 - Livro das Línguas: a página vira quadro a quadro, sem o salto de volta (o "travado" era o salto e as poses paradas do CSS). Nome dos cartões: letras em onda com o mouse. Tutorial do Japonês com o aviso de três opções, como o autor descreveu.
 - Testes rodados um por um, todos sem falha: ttutorialja (novo, 56 verificações), tanimhome (com a página quadro a quadro: mais de 40 quadros em 1,5 s e os dois extremos conferidos), tjapones, tkanji, tlabsJA JG01 JL01, tmaterias, tacesso, tperfil, tperfil2, thome, tanimacoes, tbonus, tbonus2, testudo, taparencia, tsim, tbusca, tcreditos, tadesivos, tfiguras, tsegredo, tsegredo2.
