@@ -333,13 +333,21 @@
     F.depois(() => {
       const el = document.getElementById(id);
       const chave = `chefao:${temaAtual}`;
+      let antes = null; /* α 8.5: confete quando o chefão destrava na hora (não ao abrir a página já destravado) */
       const confere = () => {
         const feitos = exercicios.filter((k) => F.store.get(k, "")).length;
         const livre = F.store.get(chave, false) || feitos >= exercicios.length;
         el.classList.toggle("trancado", !livre);
+        if (antes === false && livre) { el.classList.add("destrava"); const r = el.getBoundingClientRect(); if (window.JARVIS && JARVIS.confete) JARVIS.confete(r.left + r.width / 2, Math.max(60, r.top + 40)); }
+        antes = livre;
         $(".falta", el).textContent = `${feitos} de ${exercicios.length} exercícios marcados`;
       };
       $("[data-a=forca]", el).addEventListener("click", () => { F.store.set(chave, true); confere(); });
+      /* α 8.5: "Venci o chefão" (a pessoa diz, como nas marcas ● X /): guarda vencido:COD e solta confete */
+      const kv = `vencido:${temaAtual}`, bv = $("[data-a=venci]", el);
+      const pintaV = () => { const v = F.store.get(kv, false); bv.textContent = v ? "Chefão vencido ✓ (clique para desmarcar)" : "Venci o chefão"; bv.classList.toggle("pri", !v); bv.setAttribute("aria-pressed", String(!!v)); };
+      bv.addEventListener("click", (ev) => { const v = !F.store.get(kv, false); F.store.set(kv, v); pintaV(); if (v && window.JARVIS && JARVIS.confete) JARVIS.confete(ev.clientX, ev.clientY); });
+      pintaV();
       F.ouvir("marca", confere);
       confere();
     });
@@ -349,6 +357,7 @@
         <button class="bt peq" data-a="forca">Já fiz os exercícios no caderno: destravar</button></div>
       <div class="conteudo">${c.enun}${c.fig ? F.fig(c.fig) : ""}
         ${F.revela([...c.dicas.map((d, i) => ({ rot: `Dica ${i + 1}`, html: d })), { rot: "Solução completa (tem certeza?)", html: c.sol, resp: true }])}
+        <div class="chefao-venci"><button type="button" class="bt peq" data-a="venci" aria-pressed="false">Venci o chefão</button></div>
       </div></div>`;
   };
 
@@ -821,6 +830,7 @@
   function pgTema(el, info, ancora) {
     const def = F.temas[info.chave];
     temaAtual = info.cod; exercicios = []; fila = [];
+    if (window.JARVIS && JARVIS.marcaDia) JARVIS.marcaDia(); /* α 8.5: calendário da barra Bônus (assets/bonus.js) */
     document.documentElement.style.setProperty("--mod", `var(${info.mod.cor})`);
     const corpo = def.html(F);
     el.innerHTML = `<div class="cab-tema"><div class="sobre"><span>${info.mod.letra} · ${info.mod.nome}</span></div>
@@ -837,6 +847,7 @@
     const q = fila; fila = []; q.forEach((fn) => fn());
     lembraUltimo(info);
     if (def.montar) def.montar(F, el);
+    if (window.JARVIS && JARVIS.estudo) JARVIS.estudo(el, info); /* α 8.5: favorito, notas, marca-texto, foco, simulado e barra de leitura (assets/estudo.js) */
     if (ancora) { const a = achaAncora(ancora); if (a) setTimeout(() => a.scrollIntoView(), 30); }
   }
 
@@ -887,14 +898,16 @@
     gaveta(false);
     const h = (location.hash || "#/home").slice(2).split("/");
     const pag = $("#pagina");
+    if (window.JARVIS && JARVIS.entraPagina) JARVIS.entraPagina(pag); /* α 8.5: a página nova entra com um esmaecer curto */
     let cod = h[0] || "home", anc = h[1], mid = "fisica";
     renderizado = null;
     temaAtual = null;
     document.documentElement.style.removeProperty("--mod");
     /* tela inicial do projeto e matérias registradas em assets/materias.js (docs/MODELO_DE_DADOS.md) */
     const J = window.JARVIS, mat = J ? J.materia(cod) : null;
-    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || cod === "creditos" || (!!mat && !mat.pronta)));
+    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || cod === "creditos" || cod === "perfil" || (!!mat && !mat.pronta)));
     if (J && cod === "codigos" && J.codigos) { J.codigos(pag); window.scrollTo(0, 0); return; } /* β 4.1: página de códigos de acesso */
+    if (J && cod === "perfil" && J.paginaPerfil) { J.paginaPerfil(pag); window.scrollTo(0, 0); return; } /* α 8.5: página do perfil (só lê o progresso salvo) */
     if (J && cod === "creditos" && J.creditos) { J.creditos(pag); window.scrollTo(0, 0); return; } /* créditos e licenças: aberta a todos, inclusive ao visitante */
     if (J && cod === "home") { J.home(pag); window.scrollTo(0, 0); return; }
     if (mat && !mat.pronta) { J.emBreve(pag, mat); window.scrollTo(0, 0); return; }

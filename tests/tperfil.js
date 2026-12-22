@@ -64,7 +64,8 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
   await p.waitForTimeout(1500); conf(await p.evaluate(() => !document.querySelector('.anim-acesso')), 'nenhuma animação depois de 1,5 s');
   conf((await chaves()) === 'japones,jarvis,config', 'o acesso guardado: japones, jarvis, config', await chaves());
   { const d = await ls(); const mud = Object.keys(Object.assign({}, antes, d)).filter((k) => antes[k] !== d[k]).sort();
-    conf(JSON.stringify(mud) === JSON.stringify(['jarvis:acesso', 'jarvis:perfil']), 'só jarvis:acesso e jarvis:perfil mudaram', JSON.stringify(mud));
+    /* α 8.5: entrar também separa o progresso por perfil (jarvis:espaco*, cópia em jarvis:backup:antes-perfis; ver tests/tperfil2.js) */
+    conf(JSON.stringify(mud.filter((k) => !/^jarvis:(espaco|backup:antes-perfis)/.test(k))) === JSON.stringify(['jarvis:acesso', 'jarvis:perfil']), 'só jarvis:acesso e jarvis:perfil mudaram (fora as chaves do progresso por perfil)', JSON.stringify(mud));
     conf(!JSON.stringify(d).includes('teste-123'), 'a senha não fica guardada'); conf(sem.every((k) => d[k] === 'semente'), 'as outras chaves continuam iguais'); }
   conf((await p.evaluate(() => [...document.querySelectorAll('.jv-materias .jv-mat')].filter((c) => !c.closest('.jv-mat-idioma')).map((c) => c.classList.contains('sem-acesso')).join(','))) === 'true,true,true', 'a tela foi refeita: Física, Química e Matemática trancadas');
   conf((await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua).join(','))) === 'japones', 'no cartão Línguas, só o japonês', await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua).join(',')));
@@ -80,10 +81,12 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
   conf((await nomeBt()) === 'Tester' && (await p.evaluate(() => localStorage.getItem('jarvis:perfil'))) === 'Tester', 'depois de recarregar, continua no perfil');
   await p.click('.jv-pf-bt'); await p.click('[data-a=sair]'); await p.waitForTimeout(100);
   conf((await nomeBt()) === 'Entrar' && !(await p.evaluate(() => localStorage.getItem('jarvis:perfil'))), 'sair: volta a "Entrar"');
-  conf((await chaves()) === 'japones,jarvis,config', 'sair não tira o acesso (decisão registrada no CLAUDE.md)');
-  await poeTeste(); await entra('tester', 'teste-123'); conf((await chaves()) === 'japones,jarvis,config', 'entrar de novo não repete as chaves');
+  conf((await chaves()) === '' && (await p.evaluate(() => [...document.querySelectorAll('.jv-materias .jv-mat')].every((c) => c.classList.contains('sem-acesso')))), 'sair: o acesso inteiro some e tudo volta a trancar (pedido do autor, α 8.5)');
+  conf((await p.evaluate(() => localStorage.getItem('fisica:tema'))) === 'semente', 'sair: o progresso de estudo fica');
+  await p.evaluate(() => localStorage.setItem('jarvis:acesso', JSON.stringify({ chaves: ['japones'] }))); await poeTeste(); await entra('tester', 'teste-123'); conf((await chaves()) === 'japones,jarvis,config', 'entrar de novo não repete as chaves');
   await p.click('.jv-pf-bt'); await p.click('[data-a=trocar]'); await p.waitForTimeout(100);
-  conf(await p.evaluate(() => !!document.querySelector('.jv-pf-form [name=nome]') && JARVIS.perfil.atual() === null), 'trocar de perfil: sai e mostra o formulário de entrar');
+  conf(await p.evaluate(() => !!document.querySelector('.jv-pf-form [name=nome]') && !document.querySelector('.jv-pf-painel').hidden && JARVIS.perfil.atual() === null), 'trocar de perfil: sai e mostra o formulário de entrar');
+  conf((await chaves()) === '', 'trocar de perfil também volta a visitante');
 
   // 4. dado estranho em jarvis:perfil e a lista antiga jarvis:perfis não abrem perfil nenhum
   await p.evaluate(() => { localStorage.setItem('jarvis:perfil', 'Ninguem'); localStorage.setItem('jarvis:perfis', '[{"n":"Maria"}]'); }); await casa();
@@ -102,7 +105,8 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
     await p.keyboard.press('Escape'); await p.waitForTimeout(800);
     conf(await p.evaluate(() => !document.querySelectorAll('.jv .trancado').length), 'depois da animação: nada trancado');
     conf(!JSON.stringify(await ls()).includes(SENHA), 'a senha do ADM não fica guardada');
-    await p.click('.jv-pf-bt'); await p.click('[data-a=sair]');
+    await p.click('.jv-pf-bt'); await p.click('[data-a=sair]'); await p.waitForTimeout(200);
+    conf((await chaves()) === '', 'sair do perfil ADM também volta a visitante');
   }
   const AM = process.env.JARVIS_SENHAS_PERFIS;
   if (!AM) console.log('pulou: senhas dos perfis dos amigos (rode com JARVIS_SENHAS_PERFIS="nome=senha;…")');

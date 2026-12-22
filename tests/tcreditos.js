@@ -18,7 +18,7 @@ const ok = (c, m) => { console.log((c ? 'ok ' : 'FALHA ') + m); if (!c) falhas++
   ok(d.cc.some((h) => /by-sa\/4\.0/.test(h)) && d.cc.some((h) => /by-nc-sa\/4\.0/.test(h)), 'links para as duas licenças Creative Commons');
   ok(!/Royal Society|rsc\.org|Doc Brown|Purdue/i.test(d.txt), 'fontes retiradas (RSC, Doc Brown, Purdue) não aparecem na página');
   const faltam = d.lics.filter((h) => !fs.existsSync(path.join(PASTA, h)) || fs.statSync(path.join(PASTA, h)).size < 500);
-  ok(d.lics.length === 7 && faltam.length === 0, `os ${d.lics.length} arquivos de licença citados existem → ${faltam.join(', ') || 'todos'}`);
+  ok(d.lics.length === 8 && faltam.length === 0, /* α 8.5: + Atkinson Hyperlegible */ `os ${d.lics.length} arquivos de licença citados existem → ${faltam.join(', ') || 'todos'}`);
   ok(d.larg, 'a página cabe em 1280 px sem barra horizontal');
   const dados = fs.readFileSync(path.join(PASTA, 'assets/tabela-dados.js'), 'utf8'), dF = fs.readFileSync(path.join(PASTA, 'tools/quimica/dadosF.json'), 'utf8');
   ok(!/rsc\.org|Royal Society/i.test(dados) && /en\.wikipedia\.org\/wiki\/<nome do elemento>/.test(dados) && (dados.match(/usos:"[^"]{8,}"/g) || []).length === 118, 'tabela periódica: os 118 "usos" continuam preenchidos e a fonte deles é a Wikipedia, não a RSC');

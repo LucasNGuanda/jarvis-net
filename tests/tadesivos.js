@@ -10,11 +10,11 @@ const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') +
   const falhas = []; const ok = (cond, msg) => { if (!cond) falhas.push(msg); console.log((cond ? 'ok   ' : 'FALHA ') + msg); };
   await p.goto(URL); await p.evaluate(() => localStorage.removeItem('jarvis:adesivos')); await p.reload(); await p.waitForTimeout(900);
   const cat = await p.evaluate(() => { const A = window.ADESIVOS, ids = A.lista.map((a) => a.id); const svgs = A.lista.map((a) => A.svg(a)); return { n: A.lista.length, cats: A.categorias.length, unicos: new Set(ids).size === ids.length, porCat: A.categorias.map((k) => A.lista.filter((a) => a.cat === k.id).length), anim: svgs.filter((s) => /<animate|@keyframes|animation/.test(s)).length, vazios: A.lista.filter((a) => A.svg(a).length < 120).map((a) => a.id), trava: A.lista.every((a) => 'trava' in a && a.trava === null) }; });
-  ok(cat.n === 28, 'catálogo com 28 adesivos (' + cat.n + ')'); ok(cat.cats === 6 && cat.porCat.join() === '6,5,6,5,3,3', 'categorias 6/5/6/5/3/3 (com Cientistas) (' + cat.porCat.join('/') + ')');
+  ok(cat.n === 34, 'catálogo com 34 adesivos (α 8.5: japonês e alemão) (' + cat.n + ')'); ok(cat.cats === 8 && cat.porCat.join() === '6,5,6,5,3,3,3,3', 'categorias 6/5/6/5/3/3/3/3 (com Cientistas, Japonês e Alemão) (' + cat.porCat.join('/') + ')');
   ok(cat.unicos, 'ids únicos'); ok(cat.anim === 0, 'nenhuma animação nos SVG'); ok(!cat.vazios.length, 'nenhum desenho vazio ' + cat.vazios.join()); ok(cat.trava, 'campo trava preparado (null) em todos');
   ok(await p.$('.jv-engrenagem') !== null, 'engrenagem existe'); ok(await p.$eval('.jv-pergunta input', (i) => !i.disabled), 'campo do Jarvis ativo para o ADM (β 4.2)');
   await p.click('.jv-engrenagem'); await p.waitForTimeout(200);
-  ok(await p.$('.jv-painel') !== null, 'painel abre'); ok((await p.$$('.jv-painel-ad')).length === 28, 'painel mostra os 28');
+  ok(await p.$('.jv-painel') !== null, 'painel abre'); ok((await p.$$('.jv-painel-ad')).length === 34, 'painel mostra os 34');
   await p.screenshot({ path: 'tests/capturas/ad-painel.png' });
   /* arrastar a maçã para um lugar livre (à esquerda do globo) */
   const arrasta = async (de, para) => { await p.mouse.move(de.x, de.y); await p.mouse.down(); await p.mouse.move(de.x + 10, de.y + 10, { steps: 3 }); await p.mouse.move(para.x, para.y, { steps: 12 }); await p.mouse.up(); await p.waitForTimeout(100); };
@@ -44,7 +44,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '..', 'index.html') +
   /* todos os 28 na tela, para a captura */
   for (const id of await p.evaluate(() => ADESIVOS.lista.map((a) => a.id))) { if (!(await p.evaluate((i) => JARVIS._ad.itens().some((x) => x.id === i), id))) { await p.click(`.jv-painel-ad[data-id=${id}]`); } }
   await p.evaluate(() => JARVIS._ad.itens().forEach((it) => (it.s = 70))); await p.evaluate(() => JARVIS._ad.desenha());
-  const nTodos = await p.evaluate(() => JARVIS._ad.itens().length); ok(nTodos >= 28, 'cabem os 28 (' + nTodos + ')');
+  const nTodos = await p.evaluate(() => JARVIS._ad.itens().length); ok(nTodos >= 34, 'cabem os 34 (' + nTodos + ')');
   await p.screenshot({ path: 'tests/capturas/ad-editando.png' });
   /* remover pelo × */
   const antes = nTodos; await p.click('.jv-ad.sel .x'); ok((await p.evaluate(() => JARVIS._ad.itens().length)) === antes - 1, 'remover pelo ×');
