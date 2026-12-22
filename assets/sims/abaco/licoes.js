@@ -38,4 +38,25 @@
     el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, alvo: () => alvo, abaco: a, modo: (m) => el.querySelector(`[data-m=${m}]`).click(), confere, placar: () => [certos, total] };
   };
 
+
+  /* nome: "Escolher a haste das unidades" · matéria: Ábaco · tema: U02 */
+  SIM.ablUnidade = (el, F, o = {}) => {
+    let R = Z.gera(o.semente || 21), dig = [], alvo = null, certos = 0, total = 0, uni = 12;
+    el.insertAdjacentHTML("beforeend", `<div class="vis"><p class="abu-ped" aria-live="polite"></p><div class="abu-ab"></div>
+      <div class="bts" role="group" aria-label="haste das unidades">${"ABCDEFGHIJKLM".split("").map((c, i) => `<button type="button" data-u="${i}" aria-pressed="${i === 12}">${c}</button>`).join("")}</div>
+      <p class="abu-val" aria-live="polite" style="font-size:1.15em;font-weight:600"></p>
+      <div class="bts"><button type="button" class="abu-novo">outro desafio</button></div><p class="abu-res" aria-live="polite"></p><p class="abu-plac" style="color:var(--ink2)"></p></div>`);
+    const a = caixa(el.querySelector(".abu-ab"));
+    const txt = (v) => Z.fmt(v);
+    const mostra = () => { el.querySelectorAll("[data-u]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.u === uni))); a.unidadeEm(uni); const v = Z.valor(dig, uni); el.querySelector(".abu-val").textContent = `Unidades na haste ${Z.LET[uni]}: o ábaco vale ${txt(v)}.`; return v; };
+    const novo = () => {
+      dig = Z.vazio(13); const ini = 3 + Math.floor(R() * 5), n = 2 + Math.floor(R() * 3); for (let i = 0; i < n; i++) dig[ini + i] = 1 + Math.floor(R() * 9);
+      a.poe(dig); const u = ini + n - 1 + Math.floor(R() * (13 - (ini + n - 1))); alvo = Z.valor(dig, u); uni = 12;
+      el.querySelector(".abu-ped").textContent = `Sem mexer nas contas, escolha a haste das unidades para o ábaco valer ${txt(alvo)}.`; el.querySelector(".abu-res").textContent = ""; mostra();
+    };
+    el.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => { uni = +b.dataset.u; const v = mostra(); if (alvo !== null && Math.abs(v - alvo) < 1e-9) { total++; certos++; el.querySelector(".abu-res").textContent = "Certo: é essa a haste."; alvo = null; el.querySelector(".abu-plac").textContent = `Nesta sessão: ${certos} de ${total}.`; } }));
+    el.querySelector(".abu-novo").addEventListener("click", () => { if (alvo !== null) total++; novo(); el.querySelector(".abu-plac").textContent = `Nesta sessão: ${certos} de ${total}.`; });
+    novo();
+    el._ult = { semente: (s) => { R = Z.gera(s); novo(); }, alvo: () => alvo, digitos: () => dig.slice(), escolhe: (i) => el.querySelector(`[data-u="${i}"]`).click(), valor: () => Z.valor(dig, uni), placar: () => [certos, total], abaco: a };
+  };
 })();

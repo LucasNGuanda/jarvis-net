@@ -36,6 +36,7 @@ NOTAS_PT = {
   "wp_decimal_md": "Todo número que fica nas hastes à direita da haste escolhida é parte decimal da resposta, a menos que o número faça parte de uma divisão ou de uma multiplicação.",
   "wp_complemento": "a soma e a subtração básicas usam um número complementar para somar ou tirar dez no vai-um.",
   "wp_tabuada": "recomendou métodos chamados padrão, tanto para multiplicar quanto para dividir, que só exigem a tabuada.",
+  "wp_varios": "o que permite calcular com mais algarismos ou mostrar vários números diferentes ao mesmo tempo",
   "wp_biquinario": "O soroban usa um sistema decimal codificado em bi-quinário (dois e cinco).",
   "wp_anzan": "Pede-se aos alunos que resolvam contas de cabeça, imaginando o soroban e mexendo as contas em pensamento.",
   "in_41": "O ábaco moderno é do tipo 4+1, isto é, tem quatro contas na parte de baixo e uma na de cima.",

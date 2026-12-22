@@ -55,6 +55,7 @@ NOTAS = {
   "wp_decimal_md": ("wp", "Any number that is represented on rods to the right of this designated rod is part of the decimal part of the answer, unless the number is part of a division or multiplication calculation."),
   "wp_complemento": ("wp", "with basic addition and subtraction making use of a complementary number to add or subtract ten in carrying over."),
   "wp_tabuada": ("wp", "has recommended so-called standard methods for both multiplication and division which require only the use of the multiplication table."),
+  "wp_varios": ("wp", "thus allowing calculation of more digits or representations of several different numbers at the same time"),
   "wp_biquinario": ("wp", "The soroban uses a bi-quinary coded decimal system"),
   "wp_anzan": ("wp", "Students are asked to solve problems mentally by visualizing the soroban and working out the solution by moving the beads theoretically in one's mind."),
   "in_41": ("intro", "Modern abacus is of the 4+1 type, i.e. it has four beads on the lower deck and one on the upper deck."),

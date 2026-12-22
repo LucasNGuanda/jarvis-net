@@ -126,6 +126,10 @@
    "pg": "wp",
    "t": "has recommended so-called standard methods for both multiplication and division which require only the use of the multiplication table."
   },
+  "wp_varios": {
+   "pg": "wp",
+   "t": "thus allowing calculation of more digits or representations of several different numbers at the same time"
+  },
   "wp_biquinario": {
    "pg": "wp",
    "t": "The soroban uses a bi-quinary coded decimal system"

@@ -144,11 +144,12 @@
   };
 
   /* ---------- desenho do soroban (figura própria do site, em SVG) ---------- */
-  /* o = { D, uni (haste das unidades: ponto nela e a cada 3), marca: [hastes], antes: estado (contas que mudaram ganham um anel),
+  /* o = { D, uni (haste das unidades: ponto nela e a cada 3), pontos: [hastes com ponto fixo, no lugar dos de uni], unidade: haste marcada
+          com um triângulo embaixo (a escolhida como unidades), marca: [hastes], antes: estado (contas que mudaram ganham um anel),
           letras: true, digitos: true, rot: {haste: texto embaixo}, larg } */
   Z.fig = (st, o = {}) => {
     const N = st.length, W = o.larg || 560, passo = Math.min(42, (W - 40) / N), x0 = (W - passo * (N - 1)) / 2, topo = o.letras ? 20 : 6;
-    const yB = topo + 52, H = topo + 150 + (o.digitos || o.rot ? 22 : 0), bw = Math.min(34, passo - 6), bh = 13;
+    const yB = topo + 52, H = topo + 150 + (o.digitos || o.rot || o.unidade != null ? 22 : 0), bw = Math.min(34, passo - 6), bh = 13;
     const conta = (x, y, ativa, anel) => { const p = `M${x - bw / 2},${y} L${x - bw / 2 + 5},${y - bh / 2} L${x + bw / 2 - 5},${y - bh / 2} L${x + bw / 2},${y} L${x + bw / 2 - 5},${y + bh / 2} L${x - bw / 2 + 5},${y + bh / 2} Z`;
       return `<path d="${p}" style="fill:${ativa ? "var(--mod)" : "color-mix(in srgb,var(--mod) 22%,var(--card2))"};stroke:${anel ? "var(--acc)" : "color-mix(in srgb,var(--mod) 60%,var(--ink3))"};stroke-width:${anel ? 2.6 : 1}"/>`; };
     let s = `<rect x="${x0 - passo / 2 - 6}" y="${topo}" width="${passo * (N - 1) + passo + 12}" height="138" rx="8" style="fill:color-mix(in srgb,var(--card2) 70%,transparent);stroke:var(--ink3);stroke-width:2"/>`;
@@ -158,7 +159,9 @@
       s += `<line x1="${x}" x2="${x}" y1="${topo + 4}" y2="${topo + 134}" style="stroke:var(--ink3);stroke-width:1.4"/>`;
     }
     s += `<rect x="${x0 - passo / 2 - 6}" y="${yB - 4}" width="${passo * (N - 1) + passo + 12}" height="8" style="fill:var(--ink3)"/>`;
-    if (o.uni != null) for (let i = o.uni; i >= 0; i -= 3) s += `<circle cx="${x0 + i * passo}" cy="${yB}" r="2.6" style="fill:var(--bg)"/>`;
+    const pts = o.pontos || (o.uni != null ? Array.from({ length: Math.floor(o.uni / 3) + 1 }, (_, k) => o.uni - 3 * k) : []);
+    pts.forEach((i) => { s += `<circle cx="${x0 + i * passo}" cy="${yB}" r="2.6" style="fill:var(--bg)"/>`; });
+    if (o.unidade != null) { const x = x0 + o.unidade * passo; s += `<path d="M${x - 6},${topo + 147} L${x + 6},${topo + 147} L${x},${topo + 140} Z" style="fill:var(--acc)"/>`; }
     for (let i = 0; i < N; i++) {
       const x = x0 + i * passo, [c, u] = Z.cu(st[i]), [c0, u0] = o.antes ? Z.cu(o.antes[i]) : [c, u];
       s += conta(x, c ? yB - 4 - bh / 2 - 1 : topo + 4 + bh / 2 + 1, c, c !== c0);
