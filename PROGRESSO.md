@@ -1443,3 +1443,6 @@ O histórico acima usa os códigos antigos.
 
 ## α 9.2 (22/12/2026)
 - Perguntas por palavras-chave no modo Ultimate: no `main` e publicadas.
+
+## α 9.3 (22/12/2026)
+- Publicado: tempo livre vira recomendação no Jarvis Ultimate ("Com 1 hora livre, dá para fazer isto."), horas só com pergunta de relógio, ~60 palavras-chave novas. tultimate 173 ok, 0 falha.
