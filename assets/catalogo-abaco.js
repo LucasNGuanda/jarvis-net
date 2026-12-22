@@ -12,7 +12,7 @@ window.AREAS.push(
 );
 window.CATALOGO.push(
   { id: "ABU", area: "abaco", letra: "1", cor: "--mAB", nome: "Conhecendo o soroban", desc: "As partes do ábaco e como ler e escrever um número.", temas: [
-    ["U01", "As partes do soroban e como ler um número", [], false],
+    ["U01", "As partes do soroban e como ler um número", [], true],
     ["U02", "Escrever números e escolher a haste das unidades", [], false],
   ] },
   { id: "ABS", area: "abaco", letra: "2", cor: "--mAB", nome: "Somar", desc: "Da soma sem trocas até as duas trocas juntas.", temas: [
