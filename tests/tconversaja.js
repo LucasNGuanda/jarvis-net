@@ -147,6 +147,14 @@ const ESTRAGA = process.argv.includes('--estraga');
   ok(await p3.evaluate(() => !document.querySelector('.cv') && !window.JACONV), 'o visitante não abre a Conversação do japonês');
   const p4 = await nova({ chaves: ['japones'] }); await p4.goto(base + '#/japones-conversa'); await p4.waitForTimeout(700);
   ok(await p4.evaluate(() => !!document.querySelector('.cv-cartao') && !!window.JACONV), 'quem tem só o código do japonês abre a Conversação');
+  // bug achado pelo autor (22/12/2026): o nome digitado no Ultimate (configuração do navegador) aparecia para o perfil de um amigo
+  await p4.evaluate(() => { localStorage.setItem('jarvis:ultimate-cfg', JSON.stringify({ nome: 'ADM' })); localStorage.setItem('jarvis:perfil', 'beijocas'); });
+  await p4.goto(base + '#/home'); await p4.goto(base + '#/japones-conversa'); await p4.waitForSelector('.cv-jv p');
+  const nm = await p4.evaluate(() => document.querySelector('.cv-jv p').textContent);
+  ok(!/ADM/.test(nm) && /^Beijocas, você quer escolher a conversa 1, 2 ou 3/.test(nm), 'no perfil de um amigo, o Jarvis chama pelo nome do perfil, nunca pelo nome que o ADM pôs no Ultimate', nm);
+  await p.evaluate(() => localStorage.setItem('jarvis:ultimate-cfg', JSON.stringify({ nome: 'Chefinho' }))); await p.goto(base + '#/home'); await p.goto(base + '#/japones-conversa'); await p.waitForSelector('.cv-jv p');
+  const nmA = await p.evaluate(() => document.querySelector('.cv-jv p').textContent);
+  ok(/^Chefinho, você quer/.test(nmA), 'no ADM, continua o nome posto no Ultimate', nmA);
   const p5 = await nova({ chaves: ['idiomas'] }); await p5.goto(base + '#/japones-conversa'); await p5.waitForTimeout(700);
   ok(await p5.evaluate(() => !document.querySelector('.cv') && !window.JACONV), 'quem tem só o código do russo (idiomas) não abre a do japonês');
   ok(erros.length === 0, 'sem erro de JavaScript', erros.join(' | '));
