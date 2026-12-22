@@ -1101,3 +1101,56 @@ a.jv-mat:not(.sem-acesso):hover .lv-folha,a.jv-mat:not(.sem-acesso):focus-visibl
 .topo .aba:hover svg{animation:abaBalanca .5s ease-in-out}
 @keyframes abaBalanca{30%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.jv-letras.pula .jv-l,.jv-mat.inclina,#abertura,.ab-logo,.ab-barra span,.chefao.destrava .conteudo,.rev-painel:not([hidden]),#pagina.entra,.mod>button:hover .letra,.topo .aba:hover svg{animation:none!important}.jv-mat.inclina{transform:none}#abertura{display:none}}
+
+/* α 8.5: desenho e cor do perfil (ideias 9 e 10) */
+.jv-pf-av.letra{background:color-mix(in srgb,var(--pf,var(--acc)) 20%,transparent);color:var(--pf,var(--acc));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--pf,var(--acc)) 55%,transparent)}
+.jv-pf-sub{margin:10px 0 5px;font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+.jv-pf-avs{display:grid;grid-template-columns:repeat(7,30px);gap:5px}
+.jv-pf-avop{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--pf) 12%,transparent);color:var(--pf);display:grid;place-items:center;cursor:pointer;padding:0;font:700 14px var(--f-text);transition:transform .15s,border-color .15s}
+.jv-pf-avop svg{width:18px;height:18px}
+.jv-pf-avop:hover{transform:scale(1.12)}
+.jv-pf-avop[aria-pressed=true]{border-color:var(--pf);box-shadow:0 0 0 2px color-mix(in srgb,var(--pf) 45%,transparent)}
+.jv-pf-cores{display:grid;grid-template-columns:repeat(6,22px);gap:6px}
+.jv-pf-cor{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:var(--pf);cursor:pointer;padding:0;transition:transform .15s}
+.jv-pf-cor:hover{transform:scale(1.15)}
+.jv-pf-cor[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.jv-pf-ver{display:block;margin:12px 0 4px;font-size:13px;color:var(--acc)}
+.jv-pf-letra{font-size:15px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.jv-pf-avop,.jv-pf-cor{transition:none}}
+
+/* α 8.5: página do perfil e mapa de erros (ideias 12 e 18) */
+.pp{max-width:860px;margin:0 auto;padding:34px 22px 60px;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.pp.pronto{opacity:1;transform:none}
+.pp-volta{font-size:14px;color:var(--ink3)}
+.pp-cab{display:flex;align-items:center;gap:16px;margin:18px 0 22px}
+.pp-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pf) 18%,transparent);color:var(--pf);box-shadow:0 0 0 2px color-mix(in srgb,var(--pf) 55%,transparent);font:700 28px var(--f-text)}
+.pp-av svg{width:36px;height:36px}.pp-av .jv-pf-letra{font-size:28px}
+.pp-nome{margin:0;font-size:30px}.pp-sub{margin:4px 0 0;color:var(--ink2)}
+.pp-numeros{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pp-num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
+.pp-num b{display:block;font-size:28px;color:var(--acc);font-variant-numeric:tabular-nums}
+.pp-num span{font-size:12.5px;color:var(--ink3)}
+.pp-sec{margin-top:30px}.pp-sec h2{font-size:19px;margin:0 0 12px}
+.pp-mats{display:grid;gap:12px}
+.pp-mat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px}
+.pp-mat-cab{display:flex;justify-content:space-between;gap:10px;font-size:14px}.pp-mat-cab span{color:var(--ink3)}
+.pp-barra{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:9px 0 5px}
+.pp-barra i{display:block;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.pp.pronto .pp-barra i{width:var(--w)}
+.pp-barra .ok{background:var(--c)}.pp-barra .no{background:color-mix(in srgb,#e5484d 70%,var(--c))}
+.pp-leg{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.pp-tab{border-collapse:separate;border-spacing:6px;width:100%;max-width:520px}
+.pp-tab th{font-weight:600;font-size:13.5px;color:var(--ink2);text-align:left;padding:4px 6px}
+.pp-cel{text-align:center;border-radius:9px;padding:10px 6px;background:color-mix(in srgb,var(--cc) calc(var(--a)*100%),transparent);border:1px solid color-mix(in srgb,var(--cc) 40%,transparent)}
+.pp-cel b{font-size:20px;display:block}.pp-cel small{font-size:11px;color:var(--ink2)}
+.pp-cel.bom{--cc:#30a46c}.pp-cel.erro{--cc:#e5484d}.pp-cel.grave{--cc:#e5484d;border-width:2px}.pp-cel.fragil{--cc:#f5a524}
+.pp-erros{padding-left:20px;display:grid;gap:7px}
+.pp-erros li{padding-left:6px}.pp-erros li::marker{color:var(--c)}
+.pp-erros a{color:var(--ink)}.pp-erros span{margin-left:8px;font-size:13px;color:var(--ink3)}
+.pp-nota{font-size:13.5px;color:var(--ink3)}.pp-vazio{color:var(--ink3)}.pp-fim{margin-top:30px}
+@media (prefers-reduced-motion:reduce){.pp{opacity:1;transform:none;transition:none}.pp-barra i{transition:none}}
+
+/* α 8.5, ideia 4: saudação da tela inicial */
+.jv-ola{margin:2px 0 0;text-align:center;font-size:15px;color:var(--ink3);animation:jvOla .6s ease both}
+@keyframes jvOla{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jv-ola{animation:none}}

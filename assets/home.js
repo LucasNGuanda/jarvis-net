@@ -155,7 +155,8 @@
         cx.addEventListener("mouseleave", () => { if (!cx.classList.contains("aberto") && cx.contains(document.activeElement)) document.activeElement.blur(); }); /* sem isso, o foco de um clique segura o menu aberto */
         document.addEventListener("click", fora); document.addEventListener("keydown", tecla); } }
     if (jarvisLivre) J.busca.monta(el.querySelector(".jv-pergunta"), "home");
-    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); if (J.bonus) J.bonus(el.querySelector(".jv")); { const jv = el.querySelector(".jv"); if (J.letrasTitulo) J.letrasTitulo(jv); if (J.inclinaCartoes) J.inclinaCartoes(jv); if (J.ceu) J.ceu(jv); } /* α 8.5: assets/animacoes.js */ /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
+    if (J.perfilBotao) J.perfilBotao(el.querySelector(".jv")); { const pf = J.perfil && J.perfil.atual ? J.perfil.atual() : null, cab = el.querySelector(".jv-cab"); if (pf && cab && J.perfil.saudacao) { const o = document.createElement("p"); o.className = "jv-ola"; o.textContent = J.perfil.saudacao() + ", " + pf + "."; cab.appendChild(o); } } /* α 8.5, ideia 4: saudação pela hora, só com perfil aberto */
+    if (J.bonus) J.bonus(el.querySelector(".jv")); { const jv = el.querySelector(".jv"); if (J.letrasTitulo) J.letrasTitulo(jv); if (J.inclinaCartoes) J.inclinaCartoes(jv); if (J.ceu) J.ceu(jv); } /* α 8.5: assets/animacoes.js */ /* α 8.3: perfil (assets/perfil.js), canto de cima à esquerda */
   };
   /* rota de uma matéria registrada que ainda não existe (ex.: #/quimica/inicio): nunca tela em branco */
   J.emBreve = (el, m) => {

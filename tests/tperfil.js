@@ -64,7 +64,8 @@ const AMIGOS = ['miranda', 'giovanni', 'enzo', 'beijocas', 'modene'];
   await p.waitForTimeout(1500); conf(await p.evaluate(() => !document.querySelector('.anim-acesso')), 'nenhuma animação depois de 1,5 s');
   conf((await chaves()) === 'japones,jarvis,config', 'o acesso guardado: japones, jarvis, config', await chaves());
   { const d = await ls(); const mud = Object.keys(Object.assign({}, antes, d)).filter((k) => antes[k] !== d[k]).sort();
-    conf(JSON.stringify(mud) === JSON.stringify(['jarvis:acesso', 'jarvis:perfil']), 'só jarvis:acesso e jarvis:perfil mudaram', JSON.stringify(mud));
+    /* α 8.5: entrar também separa o progresso por perfil (jarvis:espaco*, cópia em jarvis:backup:antes-perfis; ver tests/tperfil2.js) */
+    conf(JSON.stringify(mud.filter((k) => !/^jarvis:(espaco|backup:antes-perfis)/.test(k))) === JSON.stringify(['jarvis:acesso', 'jarvis:perfil']), 'só jarvis:acesso e jarvis:perfil mudaram (fora as chaves do progresso por perfil)', JSON.stringify(mud));
     conf(!JSON.stringify(d).includes('teste-123'), 'a senha não fica guardada'); conf(sem.every((k) => d[k] === 'semente'), 'as outras chaves continuam iguais'); }
   conf((await p.evaluate(() => [...document.querySelectorAll('.jv-materias .jv-mat')].filter((c) => !c.closest('.jv-mat-idioma')).map((c) => c.classList.contains('sem-acesso')).join(','))) === 'true,true,true', 'a tela foi refeita: Física, Química e Matemática trancadas');
   conf((await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua).join(','))) === 'japones', 'no cartão Línguas, só o japonês', await p.evaluate(() => [...document.querySelectorAll('.jv-ling-item')].map((a) => a.dataset.lingua).join(',')));

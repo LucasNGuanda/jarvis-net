@@ -904,8 +904,9 @@
     document.documentElement.style.removeProperty("--mod");
     /* tela inicial do projeto e matérias registradas em assets/materias.js (docs/MODELO_DE_DADOS.md) */
     const J = window.JARVIS, mat = J ? J.materia(cod) : null;
-    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || cod === "creditos" || (!!mat && !mat.pronta)));
+    document.body.classList.toggle("modo-home", !!J && (cod === "home" || cod === "codigos" || cod === "creditos" || cod === "perfil" || (!!mat && !mat.pronta)));
     if (J && cod === "codigos" && J.codigos) { J.codigos(pag); window.scrollTo(0, 0); return; } /* β 4.1: página de códigos de acesso */
+    if (J && cod === "perfil" && J.paginaPerfil) { J.paginaPerfil(pag); window.scrollTo(0, 0); return; } /* α 8.5: página do perfil (só lê o progresso salvo) */
     if (J && cod === "creditos" && J.creditos) { J.creditos(pag); window.scrollTo(0, 0); return; } /* créditos e licenças: aberta a todos, inclusive ao visitante */
     if (J && cod === "home") { J.home(pag); window.scrollTo(0, 0); return; }
     if (mat && !mat.pronta) { J.emBreve(pag, mat); window.scrollTo(0, 0); return; }
