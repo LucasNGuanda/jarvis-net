@@ -3,10 +3,13 @@
 
 
 
-## Ábaco, em andamento (22/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`; versão continua α 8.6)
+## α 8.7 (22/12/2026): junção e publicação
+- Autor: "Aprovo e publica" (lista do capítulo 1 e visual do Ábaco aprovados). Entraram o Ábaco e o tutorial do Japonês que anda sozinho.
+
+## Ábaco (22/12/2026)
 - Feito: matéria escondida com três capítulos (abas): Como usar o ábaco (só a carapaça: 5 módulos, U01 a U12 "em breve", esperando o autor aprovar a lista), Contas rápidas (4 níveis, rodadas de 10) e Livre e personalizar (ábaco solto + oficina: moldura, contas, hastes, barra, pano, número de hastes, ângulo, movimento, algarismos, som). Interruptor ao lado do título da Matemática; Bônus → Ferramentas especiais → Ábaco. Motor 3D próprio em canvas (`assets/abaco3d.js`). Detalhes no CLAUDE.md, seção "Ábaco".
 - Testes: `tabaco` 58 de 58 (prova de que acusa: regra das contas estragada → 8 falhas); `tbonus2` 101 de 101 com o botão novo.
-- Falta: aprovação do autor (lista do capítulo 1 e o visual); escrever os temas U01 a U12 com fonte; o som nunca foi ouvido.
+- Falta: escrever os temas U01 a U12 do capítulo 1 (lista aprovada; cada tema precisa de fonte baixada); o som nunca foi ouvido.
 - Tutorial do Japonês que anda sozinho: feito no mesmo dia (20 passos, abre a JG01 e mostra o exercício, o modo foco e o modo simulado). `ttutorialja` 171 de 171; sem a navegação, 36 falhas.
 
 ## α 8.6 (22/12/2026): junção e publicação
