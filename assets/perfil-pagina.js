@@ -14,12 +14,12 @@
 
   /* junta tudo por matéria: { id, nome, cor, feitos, certo, errado, marcas {●,X,/}, cruz {marca: {certo, errado}}, chefoes, temasErro {cod: n} } */
   J.perfilDados = () => {
-    const mats = (window.MATERIAS || []).filter((m) => m.prefixo);
+    const mats = (window.MATERIAS || []).filter((m) => m.prefixo && (!window.ACESSO || window.ACESSO.materia(m.id))); /* α 8.6: só as matérias que a pessoa pode abrir (o progresso herdado do navegador não mostra matéria trancada) */
     const out = mats.map((m) => {
       const p = m.prefixo + ":", d = { id: m.id, nome: m.nome, cor: m.cor, feitos: 0, certo: 0, errado: 0, marcas: { "●": 0, X: 0, "/": 0 }, cruz: {}, chefoes: 0, temasErro: {} };
       MARCAS.concat("sem").forEach((k) => { d.cruz[k] = { certo: 0, errado: 0 }; });
       const f = json(p + "feitos", {}); if (f && typeof f === "object") d.feitos = Object.keys(f).length;
-      const fv = json(p + "favoritos", {}); d.favs = fv && typeof fv === "object" && !Array.isArray(fv) ? Object.keys(fv) : []; d.notas = [];
+      const fv = json(p + "favoritos", {}); d.favs = fv && typeof fv === "object" && !Array.isArray(fv) ? Object.keys(fv).filter((c) => !J.podeTema || J.podeTema(c, m.id)) : []; d.notas = [];
       const res = {}, mar = {};
       try {
         for (let i = 0; i < localStorage.length; i++) {
@@ -28,13 +28,13 @@
           if (r.startsWith("resultado:")) { const v = json(k, null); if (v && (v.r === "certo" || v.r === "errado")) res[r.slice(10)] = v.r; }
           else if (r.startsWith("marca:")) { const v = json(k, ""); if (MARCAS.includes(v)) mar[r.slice(6)] = v; }
           else if (r.startsWith("vencido:")) { if (json(k, false) === true) d.chefoes++; }
-          else if (r.startsWith("nota:")) { const v = json(k, ""); if (typeof v === "string" && v.trim()) d.notas.push(r.slice(5)); }
+          else if (r.startsWith("nota:")) { const v = json(k, ""); if (typeof v === "string" && v.trim() && (!J.podeTema || J.podeTema(r.slice(5), m.id))) d.notas.push(r.slice(5)); }
         }
       } catch (e) {}
       Object.entries(res).forEach(([ex, r]) => {
         d[r]++;
         d.cruz[mar[ex] || "sem"][r]++;
-        if (r === "errado") { const cod = ex.replace(/-\d+$/, ""); d.temasErro[cod] = (d.temasErro[cod] || 0) + 1; }
+        if (r === "errado") { const cod = ex.replace(/-\d+$/, ""); if (!J.podeTema || J.podeTema(cod, m.id)) d.temasErro[cod] = (d.temasErro[cod] || 0) + 1; }
       });
       Object.values(mar).forEach((v) => { d.marcas[v]++; });
       return d;

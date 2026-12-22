@@ -1,6 +1,7 @@
 /* Barra "Bônus" da tela inicial (α 8.5, pedido do autor: "adicione essa barra lateral, que será o conteúdo bônus ... coloca o calendário,
    o resto falo depois"). Fica à esquerda, embaixo do botão do perfil; abre e fecha (salvo em jarvis:bonus). Em tela com menos de 1520 px ela começa fechada
-   (aberta, ficaria por cima dos cartões) e fecha com clique fora ou Esc. Hoje traz só o calendário.
+   (aberta, ficaria por cima dos cartões) e fecha com clique fora ou Esc. Seções (α 8.6): calendário, continuar de onde parei, refazer os erros com ●, foco rápido, bloco de notas e as ferramentas (ábaco, cálculo mental, folha de simulado).
+   Cada seção e cada item obedecem ao acesso (J.bonusPode e J.podeTema, logo abaixo).
    - Calendário dos dias estudados (ideia 19 da lista): SÓ a marcação, sem pontos, sem sequência, sem XP (o autor não quer sistema de XP).
      O site marca sozinho o dia em que um tema é aberto (J.marcaDia, chamado no pgTema do motor); clicar num dia passado ou de hoje
      põe ou tira uma marca "feita por você" (estudo fora do site: Anki, livro, caderno).
@@ -56,20 +57,48 @@
     return { pinta, vai: (a, m) => { ano = a; mes = m; pinta(0); } };
   }
 
+  /* ---------- acesso: nada de matéria que a pessoa não pode abrir (pedido do autor: "se a pessoa só tem acesso a química, no bônus não pode
+     ter a opção de fazer algo de mat ... se só tem japonês, não pode ter de química, mat ou física") ----------
+     Toda seção diz de que precisa: "todos" (o calendário), "algum" (qualquer código: foco, notas, folha de simulado, que não mostram matéria)
+     ou o id de uma matéria (ábaco e cálculo mental = matemática). As listas (continuar, erros com ●) filtram TEMA POR TEMA com J.podeTema. */
+  const AC = () => window.ACESSO;
+  J.bonusPode = (req) => { const A = AC(); if (req === "todos") return true; if (!A) return false; if (req === "algum") return !A.visitante(); return A.materia(req); };
+  J.podeTema = (cod, mid) => { const F = window.F, A = AC(); if (!F || !F.achar || !A) return false; const t = F.achar(cod, mid); return !!(t && t.pronto && A.area(t.mod.area || "fisica")); };
+
+  /* seções: id, título, de que precisa, se abre de começo. Ferramentas grandes abrem numa janela (assets/bonus-ferramentas.js e bonus-abaco.js). */
+  const SECOES = [
+    { id: "cal", tit: "Calendário", req: "todos", aberta: true },
+    { id: "cont", tit: "Continuar de onde parei", req: "algum" },
+    { id: "erros", tit: "Refazer os erros com ●", req: "algum" },
+    { id: "foco", tit: "Foco rápido", req: "algum" },
+    { id: "notas", tit: "Bloco de notas", req: "algum" },
+    { id: "ferr", tit: "Ferramentas", req: "algum" },
+  ];
+  J.BONUS_SECOES = SECOES;
+
   J.bonus = (onde) => {
     if (!onde) return;
     const LARGA = 1520; /* abaixo disso a barra aberta fica por cima dos cartões: começa fechada e fecha com clique fora */
     const st = estado(), aberto = window.innerWidth < LARGA ? false : st.aberto === undefined ? true : !!st.aberto;
+    const abertas = st.secoes && typeof st.secoes === "object" ? st.secoes : {};
     const b = document.createElement("aside"); b.className = "jv-bonus" + (aberto ? " aberto" : ""); b.setAttribute("aria-label", "Bônus");
+    const T = J.bonusFerr || {}; /* conteúdo de cada seção (assets/bonus-ferramentas.js) */
+    const vis = SECOES.filter((s) => J.bonusPode(s.req) && (s.id === "cal" || (T[s.id] && (!T[s.id].vale || T[s.id].vale()))));
     b.innerHTML = `<button type="button" class="bn-aba" aria-expanded="${aberto}" aria-controls="bn-corpo" title="Bônus"><span class="bn-aba-txt">Bônus</span><span class="bn-aba-seta" aria-hidden="true">‹</span></button>
-      <div class="bn-corpo" id="bn-corpo"><h2 class="bn-tit">Bônus</h2><section class="bn-sec"><h3>Calendário</h3><div class="bn-cal-lugar"></div></section></div>`;
+      <div class="bn-corpo" id="bn-corpo"><h2 class="bn-tit">Bônus</h2>${vis.map((s) => { const ab = abertas[s.id] === undefined ? !!s.aberta : !!abertas[s.id];
+        return `<section class="bn-sec${ab ? " aberta" : ""}" data-sec="${s.id}"><h3><button type="button" class="bn-sec-cab" aria-expanded="${ab}" aria-controls="bn-s-${s.id}">${s.tit}<span class="bn-sec-seta" aria-hidden="true">›</span></button></h3><div class="bn-sec-corpo" id="bn-s-${s.id}"${ab ? "" : " hidden"}>${s.id === "cal" ? `<div class="bn-cal-lugar"></div>` : ""}</div></section>`; }).join("")}</div>`;
     onde.appendChild(b);
     const cal = calendario(b.querySelector(".bn-cal-lugar"));
-    b.querySelector(".bn-aba").addEventListener("click", () => { const v = !b.classList.contains("aberto"); b.classList.toggle("aberto", v); b.querySelector(".bn-aba").setAttribute("aria-expanded", String(v)); por(K_BONUS, JSON.stringify(Object.assign(estado(), { aberto: v }))); });
-    const fecha = () => { b.classList.remove("aberto"); b.querySelector(".bn-aba").setAttribute("aria-expanded", "false"); };
-    const fora = (e) => { if (!document.body.contains(b)) { document.removeEventListener("pointerdown", fora); return; } if (window.innerWidth < LARGA && b.classList.contains("aberto") && !b.contains(e.target)) fecha(); };
+    const monta = (sec) => { const id = sec.dataset.sec, corpo = sec.querySelector(".bn-sec-corpo"); if (id === "cal" || corpo.dataset.montado) return; corpo.dataset.montado = "1"; if (T[id]) T[id].monta(corpo, onde); };
+    b.querySelectorAll(".bn-sec.aberta").forEach(monta);
+    b.querySelectorAll(".bn-sec-cab").forEach((bt) => bt.addEventListener("click", () => {
+      const sec = bt.closest(".bn-sec"), v = !sec.classList.contains("aberta"); sec.classList.toggle("aberta", v); bt.setAttribute("aria-expanded", String(v)); sec.querySelector(".bn-sec-corpo").hidden = !v; if (v) monta(sec);
+      const e = estado(), sc = e.secoes && typeof e.secoes === "object" ? e.secoes : {}; sc[sec.dataset.sec] = v; e.secoes = sc; por(K_BONUS, JSON.stringify(e)); }));
+    b.querySelector(".bn-aba").addEventListener("click", () => { const v = !b.classList.contains("aberto"); b.classList.toggle("aberto", v); b.querySelector(".bn-aba").setAttribute("aria-expanded", String(v)); por(K_BONUS, JSON.stringify(Object.assign(estado(), { aberto: v }))); if (!v && J.bonusFecha) J.bonusFecha(); });
+    const fecha = () => { b.classList.remove("aberto"); b.querySelector(".bn-aba").setAttribute("aria-expanded", "false"); if (J.bonusFecha) J.bonusFecha(); };
+    const fora = (e) => { if (!document.body.contains(b)) { document.removeEventListener("pointerdown", fora); return; } const jan = document.querySelector(".bn-janela"); if (window.innerWidth < LARGA && b.classList.contains("aberto") && !b.contains(e.target) && !(jan && jan.contains(e.target))) fecha(); };
     document.addEventListener("pointerdown", fora);
-    b.addEventListener("keydown", (e) => { if (e.key === "Escape" && b.classList.contains("aberto")) { fecha(); b.querySelector(".bn-aba").focus(); } });
+    b.addEventListener("keydown", (e) => { if (e.key === "Escape" && b.classList.contains("aberto") && !document.querySelector(".bn-janela")) { fecha(); b.querySelector(".bn-aba").focus(); } });
     J._bonusCal = cal;
   };
 })();
