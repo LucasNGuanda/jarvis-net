@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   await p.addInitScript(() => { try { localStorage.setItem('jarvis:abaco', JSON.stringify({ ligado: true })); } catch (e) {} });
   const ok = (c, m, x) => { console.log((c ? "ok " : "FALHA ") + m + (c || !x ? "" : " → " + x)); if (!c) falhas++; };
   const pedidos = process.argv.slice(2), dir = path.resolve(__dirname, 'ab');
-  const temas = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => f.replace('.js', '')).filter((c) => !pedidos.length || pedidos.includes(c)).sort();
+  const temas = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => f.replace('.js', '')).filter((c) => /^U\d\d$/.test(c)).filter((c) => !pedidos.length || pedidos.includes(c)).sort();
   const abre = async (cod) => { await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '#/abaco/' + cod); await p.waitForSelector('.ex', { timeout: 20000 }); await p.waitForTimeout(500); };
   if (temas.length) { await abre(temas[0]); await require('./ab-nucleo.js')(p, ok); }
   for (const cod of temas) { await abre(cod); await require(path.join(dir, cod + '.js'))(p, ok);

@@ -4,6 +4,15 @@
 
 
 
+## Lições do Ábaco, capítulo 1 (22/12/2026, na branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+- Pedido do autor: "agora faz as lições do ábaco". **Os 12 temas U01 a U12 estão escritos**, um commit por tema, cada um depois da bateria sem falha: U01 partes do soroban e leitura; U02 a haste das unidades; U03 somar sem trocas; U04 a conta de 5; U05 o vai-um; U06 as duas trocas (e o exercício 123456789 da fonte); U07 subtrair sem trocas; U08 conta de 5, empresta-um e duas trocas para tirar; U09 multiplicar; U10 dividir; U11 números com vírgula; U12 potências e raiz quadrada.
+- Cada tema: pergunta, chute, 2 ou 3 laboratórios, teoria com demonstrações ("com números primeiro" e em geral), pelo menos 2 fórmulas, 3 exemplos, as quatro caixas, "Para lembrar", 16 exercícios com sorteio e figura (todos com correção automática; os numéricos com `py`) e chefão.
+- Fontes (CC BY-SA 4.0, licença lida no rodapé das páginas): Wikipedia em inglês "Soroban" e o Wikibooks "Traditional Abacus and Bead Arithmetic" (capítulos de introdução, soma e subtração, o exercício 123456789, multiplicação, divisão, divisão moderna, raízes). 55 frases com trecho em `tools/abaco/dadosAB.json`; a tabela das 34 regras (17 de somar, 17 de tirar) é aplicada conta por conta pelo gerador.
+- Números medidos: as 34 regras conferidas em todos os algarismos em que valem; 3000 divisões, 3000 multiplicações e a raiz de 1 a 9999 refeitas pelo método do site; o método passa pelos estados das tabelas da fonte (4727 ÷ 72, 1225 ÷ 35, 65 × 72 desfeito, √456,7890123); 20 000 divisões sorteadas, nenhuma precisou "subir" o algarismo provisório (demonstrado no U10); o exercício 123456789 usa as 34 linhas da tabela, e as regras de tirar são as de somar ao contrário nos 90 pares (demonstrado no U08).
+- Testes sem falha: `tlabsAB` (71 verificações, os 12 temas, com o núcleo e a prova de que acusa com a regra estragada), bateria por tema (tmec, tchaves, texemp 3×, tfigtexto 2×, tvaria + confere-py, tbusca, etiquetas, tsim), `tabaco` (75 ok, rodar SEM `JARVIS_ABACO_LIGADO`), `tcreditos`, `tmaterias`, `thome`.
+- **Escolhas do site, ditas no texto dos temas:** onde fica o quociente quando o divisor cabe nos primeiros algarismos (duas hastes à esquerda); a arrumação da multiplicação (lida da tabela da fonte desfeita); deslocar o radicando uma haste quando o primeiro algarismo da raiz é 5 ou mais; os pontos fixos das figuras em A, D, G, J, M; a estimativa do algarismo provisório; todas as traduções.
+- **Não feito / não testado:** regressão completa do site (rodou o `tgeral`; o resto da lista antiga não); o som do ábaco 3D (nunca ouvido); celular.
+
 ## α 9.7 (22/12/2026): junção e publicação
 - Conversação em alemão e em sânscrito e os passos no tutorial da Maisa entraram no `main` e foram publicados, a pedido do autor.
 
