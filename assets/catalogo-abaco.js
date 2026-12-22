@@ -18,7 +18,7 @@ window.CATALOGO.push(
   { id: "ABS", area: "abaco", letra: "2", cor: "--mAB", nome: "Somar", desc: "Da soma sem trocas até as duas trocas juntas.", temas: [
     ["U03", "Somar sem passar de uma conta para outra", [], true],
     ["U04", "Somar usando a conta de 5", [], true],
-    ["U05", "Somar passando para a haste da esquerda (o vai-um)", [], false],
+    ["U05", "Somar passando para a haste da esquerda (o vai-um)", [], true],
     ["U06", "Somar com as duas trocas juntas", [], false],
   ] },
   { id: "ABT", area: "abaco", letra: "3", cor: "--mAB", nome: "Subtrair", desc: "Tirar contas, com e sem trocas.", temas: [
