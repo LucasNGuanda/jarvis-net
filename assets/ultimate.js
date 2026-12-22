@@ -37,10 +37,10 @@
     /* padrão (pedido do autor): o Jarvis chama de "chefe" e o clima é o de São Paulo (coordenadas da busca de cidades da Open-Meteo); cidade: null = sem clima */
     if (o.cidade === undefined) o.cidade = SP;
     const c = o.cidade && typeof o.cidade === "object" && isFinite(o.cidade.lat) && isFinite(o.cidade.lon) && typeof o.cidade.n === "string" ? { n: o.cidade.n.slice(0, 60), lat: +o.cidade.lat, lon: +o.cidade.lon } : null;
-    return { nome: typeof o.nome === "string" ? o.nome.slice(0, 24) : "", tema: TEMAS[o.tema] ? o.tema : "dourado", vozNome: typeof o.vozNome === "string" ? o.vozNome.slice(0, 120) : "", vel: typeof o.vel === "number" && o.vel >= 0.7 && o.vel <= 1.4 ? o.vel : 1, protetor: o.protetor !== false, protetorMin: [2, 5, 10].includes(o.protetorMin) ? o.protetorMin : 5, voz: o.voz !== false, sons: o.sons === true, cidade: c, musica: typeof o.musica === "string" ? o.musica : "" }; };
+    return { nome: typeof o.nome === "string" ? o.nome.slice(0, 24) : "", tema: TEMAS[o.tema] ? o.tema : "dourado", vozNome: typeof o.vozNome === "string" ? o.vozNome.slice(0, 120) : "", vel: typeof o.vel === "number" && o.vel >= 0.7 && o.vel <= 1.4 ? o.vel : 1, protetor: o.protetor !== false, protetorMin: [2, 5, 10].includes(o.protetorMin) ? o.protetorMin : 5, voz: o.voz !== false, sons: o.sons === true, cidade: c, musica: typeof o.musica === "string" ? o.musica : "", musicaAuto: o.musicaAuto !== false }; };
   const poeCfg = (patch) => { const n = Object.assign(cfg(), patch); try { localStorage.setItem(CFG, JSON.stringify(n)); } catch (e) {} return n; };
   /* Spotify: só links de open.spotify.com dos tipos que a documentação de "Embeds" lista; nada mais vai para o iframe */
-  const spotify = (url) => { const m = String(url || "").trim().match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{10,40})(?:[/?#].*)?$/); return m ? { tipo: m[1], id: m[2], src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0` } : null; };
+  const spotify = (url) => { const m = String(url || "").trim().match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-zA-Z]{2})?\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{10,40})(?:[/?#].*)?$/); return m ? { tipo: m[1], id: m[2], uri: `spotify:${m[1]}:${m[2]}`, src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0` } : null; };
   /* clima de verdade: Open-Meteo (uso pessoal não comercial, sem chave; dados CC BY 4.0, com link ao lado). Guardado 30 min. */
   async function clima(forcar) { const c = cfg().cidade; if (!c) return null; let cache = null; try { cache = JSON.parse(localStorage.getItem(CLIMA)); } catch (e) {}
     if (!forcar && cache && cache.lat === c.lat && cache.lon === c.lon && Date.now() - cache.em < 30 * 60 * 1000) return cache;
@@ -155,10 +155,11 @@
         <label>Cidade do clima <span class="ult-c-linha"><input type="text" class="ult-c-cid" maxlength="60" autocomplete="off" spellcheck="false" placeholder="ex.: São Paulo"><button type="button" class="ult-c-busca">usar</button><button type="button" class="ult-c-tira" title="não usar clima">×</button></span></label>
         <p class="ult-c-msg" aria-live="polite"></p>
         <label>Música do Spotify (link de faixa, playlist, álbum, artista ou podcast) <span class="ult-c-linha"><input type="url" class="ult-c-mus" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"><button type="button" class="ult-c-musok">pôr</button><button type="button" class="ult-c-mustira" title="tirar a música">×</button></span></label>
+        <label class="ult-ck"><input type="checkbox" class="ult-c-musauto"> a música começa sozinha quando o Jarvis abre</label>
         <button type="button" class="ult-c-ouvir">ouvir a saudação de novo</button>
         <p class="ult-c-nota">A cidade é enviada à Open-Meteo só para buscar o clima; o nome e as escolhas ficam só neste navegador. No comando de voz, o Chrome manda o áudio do que você fala para o reconhecimento de voz do Google; o site recebe só o texto. Diga "ajuda" para ver os comandos.</p>
       </div>
-      <div class="ult-mus"><div class="ult-mus-cx"></div></div>
+      <div class="ult-mus"><div class="ult-mus-cx"></div><p class="ult-mus-msg" hidden></p></div>
       <div class="ult-cantos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
     ov.querySelector(".ult-ver").textContent = window.VERSAO || ""; ov.querySelector(".ult-usu").textContent = nome; ov.querySelector(".ult-ent").textContent = ENTRADAS[ent];
     ov.querySelectorAll(".ult-pn").forEach((a) => { const p = P[+a.dataset.i]; a.querySelector(".ult-pn-l span").textContent = p.letra; a.querySelector(".ult-pn-n").textContent = p.nome; a.querySelector(".ult-pn-d").textContent = (D.mats[p.id] || 0) + " temas feitos"; });
@@ -168,7 +169,7 @@
     U = { ov, cv, g, t: 0, t0: performance.now(), fase: rapido || prot || calmo() ? "idle" : "intro", nome, chama, ent, protetor: prot ? "so" : false, P, quadros: 0, amp: 0, ampV: 0, barras: new Float32Array(72), rastro: [], glitchT: 4 + Math.random() * 5, varreT: 2.5, ultPico: -9, espec: null,
       yaw: 0.4, pitch: -0.18, vy: 0, mx: -9999, my: -9999, mIn: false, tiltX: 0, tiltY: 0, arr: null, burst: 0, burstT: -9, aberto: false, ondas: [], faiscas: [], raios: [], raioT: 0, saindo: -1 };
     construir(); mede(); if (U.fase === "idle") { U.t = INTRO; pronto(true); }
-    liga(); U.raf = requestAnimationFrame(quadro); pintaCfg(); if (!prot) musica();
+    liga(); U.raf = requestAnimationFrame(quadro); pintaCfg(); if (!prot) { const C1 = cfg(); musica(C1.musicaAuto && !!spotify(C1.musica)); }
     if (prot) { /* protetor de tela: sem saudação, sem som */ } else if (U.fase === "intro") somLiga(); else setTimeout(saudacao, 350);
     if (U.fase === "intro") ov.querySelector(".ult-pular").focus({ preventScroll: true }); else ov.querySelector(".ult-nucleo").focus({ preventScroll: true });
   }
@@ -377,11 +378,36 @@
     U.rsz = () => { if (U) { mede(); U.raios = []; } }; addEventListener("resize", U.rsz);
     U.hora = setInterval(relogio, 1000); relogio();
   }
-  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; listaVozes(); q(".ult-c-vel").value = String(c.vel); q(".ult-c-veln").textContent = c.vel.toFixed(2).replace(".", ",") + "×"; q(".ult-c-prot").checked = c.protetor; q(".ult-c-protmin").value = String(c.protetorMin); U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === c.tema))); q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; }
+  function pintaCfg() { if (!U) return; const c = cfg(), q = (s) => U.ov.querySelector(s); q(".ult-c-nome").value = c.nome; q(".ult-c-nome").placeholder = U.nome; q(".ult-c-voz").checked = c.voz; listaVozes(); q(".ult-c-vel").value = String(c.vel); q(".ult-c-veln").textContent = c.vel.toFixed(2).replace(".", ",") + "×"; q(".ult-c-prot").checked = c.protetor; q(".ult-c-protmin").value = String(c.protetorMin); U.ov.querySelectorAll(".ult-c-tema").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === c.tema))); q(".ult-c-sons").checked = c.sons; q(".ult-c-cid").value = c.cidade ? c.cidade.n : ""; q(".ult-c-mus").value = c.musica; q(".ult-c-musauto").checked = c.musicaAuto; }
   function listaVozes() { if (!U) return; const sel = U.ov.querySelector(".ult-c-vozes"), vs = vozesPt().sort((a, b) => nota(b) - nota(a)), esc = cfg().vozNome; while (sel.options.length > 1) sel.remove(1);
     vs.forEach((v) => { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); }); sel.value = vs.some((v) => v.name === esc) ? esc : ""; }
-  function musica() { if (!U) return; const m = spotify(cfg().musica), cx = U.ov.querySelector(".ult-mus"), dentro = cx.querySelector(".ult-mus-cx"), bm = U.ov.querySelector(".ult-mus-bt"); bm.hidden = !m; if (!m) { dentro.textContent = ""; gaveta(false); return; } const f = dentro.querySelector("iframe");
-    if (f && f.dataset.src === m.src) return; dentro.textContent = ""; const fr = document.createElement("iframe"); fr.src = m.src; fr.dataset.src = m.src; fr.title = "Spotify"; fr.loading = "lazy"; fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; fr.height = m.tipo === "track" || m.tipo === "episode" ? "152" : "232"; dentro.appendChild(fr); }
+  /* Spotify: o reprodutor oficial com a API deles (open.spotify.com/embed/iframe-api/v1), que permite mandar tocar (play).
+     A documentação avisa que tocar sem interação "pode não funcionar em todos os navegadores": o site confere se tocou de verdade
+     (evento playback_update) e, se não, toca no primeiro clique. Se a API não carregar, fica o reprodutor simples (sem tocar sozinho). */
+  let SPAPI = null, spEspera = [];
+  const spSolta = (api) => { const L = spEspera; spEspera = []; L.forEach((f) => f(api)); };
+  function apiSpotify(cb) { if (SPAPI) return cb(SPAPI); spEspera.push(cb); if (document.getElementById("ult-sp-api")) return;
+    const antes = window.onSpotifyIframeApiReady; window.onSpotifyIframeApiReady = (api) => { SPAPI = api; if (typeof antes === "function") try { antes(api); } catch (e) {} spSolta(api); };
+    const sc = document.createElement("script"); sc.id = "ult-sp-api"; sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true; sc.onerror = () => { sc.remove(); spSolta(null); }; document.body.appendChild(sc);
+    setTimeout(() => { if (!SPAPI) spSolta(null); }, 7000); }
+  function msgMusica(t) { if (!U) return; const e = U.ov.querySelector(".ult-mus-msg"); e.textContent = t; e.hidden = !t; }
+  function spDestroi(u) { u = u || U; if (u && u.sp) { clearTimeout(u.sp.conf); if (u.sp.um) { removeEventListener("pointerdown", u.sp.um, true); removeEventListener("keydown", u.sp.um, true); } if (u.sp.ctrl) try { u.sp.ctrl.destroy(); } catch (e) {} u.sp = null; } }
+  function tocaMusica() { if (!U || !U.sp) return; const S = U.sp; S.querTocar = true; if (!S.ctrl || !S.pronto) return; S.pedidos++; try { S.ctrl.play(); } catch (e) {}
+    clearTimeout(S.conf); S.conf = setTimeout(() => { if (!U || U.sp !== S || S.tocando || S.um) return;
+      msgMusica("O navegador não deixou a música começar sozinha: ela começa no seu próximo clique (ou aperte o play aqui)."); gaveta(true);
+      S.um = () => { removeEventListener("pointerdown", S.um, true); removeEventListener("keydown", S.um, true); S.um = null; if (U && U.sp === S && !S.tocando) { S.pedidos++; try { S.ctrl.play(); } catch (e) {} } };
+      addEventListener("pointerdown", S.um, true); addEventListener("keydown", S.um, true); }, 3000); }
+  function iframeSimples(dentro, m) { dentro.textContent = ""; const fr = document.createElement("iframe"); fr.src = m.src; fr.dataset.src = m.src; fr.title = "Spotify"; fr.loading = "lazy"; fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"; fr.height = m.tipo === "track" || m.tipo === "episode" ? "152" : "232"; dentro.appendChild(fr); }
+  function musica(tocar) { if (!U) return; const m = spotify(cfg().musica), cx = U.ov.querySelector(".ult-mus"), dentro = cx.querySelector(".ult-mus-cx"), bm = U.ov.querySelector(".ult-mus-bt"); bm.hidden = !m; if (!m) { spDestroi(); dentro.textContent = ""; msgMusica(""); gaveta(false); return; }
+    if (U.sp && U.sp.uri === m.uri) { if (tocar) tocaMusica(); return; }
+    spDestroi(); dentro.textContent = ""; msgMusica(""); const alvo = document.createElement("div"); dentro.appendChild(alvo); const eu = U, h = m.tipo === "track" || m.tipo === "episode" ? "152" : "232";
+    U.sp = { uri: m.uri, ctrl: null, pronto: false, tocando: false, pedidos: 0, querTocar: false }; const S = U.sp;
+    apiSpotify((api) => { if (U !== eu || U.sp !== S) return; const plano = () => { S.semApi = true; iframeSimples(dentro, m); if (S.querTocar) msgMusica("O reprodutor do Spotify não deixou o site dar o play: aperte o play aqui."); };
+      if (!api) return plano();
+      try { api.createController(alvo, { uri: m.uri, width: "100%", height: h }, (ctrl) => { if (U !== eu || U.sp !== S) { try { ctrl.destroy(); } catch (e) {} return; } S.ctrl = ctrl;
+        ctrl.addListener("playback_update", (e) => { if (!e || !e.data || U !== eu || U.sp !== S) return; S.tocando = !e.data.isPaused; bm.textContent = S.tocando ? "♪ tocando" : "♪ música"; if (S.tocando) msgMusica(""); });
+        ctrl.addListener("ready", () => { if (U !== eu || U.sp !== S) return; S.pronto = true; if (S.querTocar) tocaMusica(); }); }); } catch (e) { plano(); } });
+    if (tocar) tocaMusica(); }
   /* a gaveta da música não usa display:none (a música continua tocando com ela fechada) */
   function gaveta(v) { if (!U) return; U.ov.querySelector(".ult-mus").classList.toggle("on", v); U.ov.querySelector(".ult-mus-bt").setAttribute("aria-expanded", String(v)); }
   function ligaCfg() { const q = (s) => U.ov.querySelector(s), bt = q(".ult-cfg-bt"), pn = q(".ult-cfg"), msg = q(".ult-c-msg");
@@ -392,7 +418,8 @@
     q(".ult-c-busca").addEventListener("click", async () => { const n = q(".ult-c-cid").value.trim(); if (!n) return; msg.textContent = "procurando…"; const c = await procuraCidade(n); if (!U) return;
       if (!c) { msg.textContent = "Não achei essa cidade (ou o serviço não respondeu)."; return; } poeCfg({ cidade: c }); q(".ult-c-cid").value = c.n; msg.textContent = "Buscando o clima de " + c.n + "…"; U.clima = await clima(true); if (!U) return; pintaClima(); msg.textContent = U.clima ? "Pronto: clima de " + c.n + "." : "Cidade guardada, mas o clima não veio agora."; });
     q(".ult-c-tira").addEventListener("click", () => { poeCfg({ cidade: null }); try { localStorage.removeItem(CLIMA); } catch (e) {} U.clima = null; pintaClima(); q(".ult-c-cid").value = ""; msg.textContent = "Clima desligado."; });
-    q(".ult-c-musok").addEventListener("click", () => { const v = q(".ult-c-mus").value.trim(); if (!spotify(v)) { msg.textContent = "Esse link não é de open.spotify.com (faixa, playlist, álbum, artista, podcast ou episódio)."; return; } poeCfg({ musica: v }); musica(); gaveta(true); msg.textContent = "Música posta. Aperte o play no reprodutor; o botão ♪ abre e fecha a gaveta."; });
+    q(".ult-c-musok").addEventListener("click", () => { const v = q(".ult-c-mus").value.trim(); if (!spotify(v)) { msg.textContent = "Esse link não é de open.spotify.com (faixa, playlist, álbum, artista, podcast ou episódio)."; return; } poeCfg({ musica: v }); musica(true); gaveta(true); msg.textContent = "Música posta. Aperte o play no reprodutor; o botão ♪ abre e fecha a gaveta."; });
+    q(".ult-c-musauto").addEventListener("change", (e) => poeCfg({ musicaAuto: e.target.checked }));
     q(".ult-c-mustira").addEventListener("click", () => { poeCfg({ musica: "" }); q(".ult-c-mus").value = ""; musica(); msg.textContent = "Música tirada."; });
     q(".ult-c-ouvir").addEventListener("click", () => saudacao());
     q(".ult-c-vozes").addEventListener("change", (e) => poeCfg({ vozNome: e.target.value }));
@@ -411,7 +438,7 @@
     if (a) return `Até logo, ${nome}. Hoje você abriu ${a} ${a === 1 ? "tema" : "temas"}.`; return `Até logo, ${nome}. Sistemas em espera.`; }
   function tchau(txt) { const b = document.createElement("div"); b.className = "ult-tchau"; b.setAttribute("role", "status"); b.textContent = txt; document.body.appendChild(b); setTimeout(() => b.classList.add("fora"), 4200); setTimeout(() => b.remove(), 5000); }
   function sai(semAnim) { if (!U) return; grava(false); if (U.protetor !== "so") { const t = despedida(); fala(t, true); tchau(t); } if (semAnim || calmo()) return remove(); if (U.saindo >= 0) return; abrePaineis(false); U.ov.classList.add("ult-saindo"); U.saindo = U.t; U.burst = 1; }
-  function remove() { if (!U) return; const u = U; U = null; cancelAnimationFrame(u.raf); clearInterval(u.hora); clearInterval(u.digita); try { if (window.speechSynthesis && u.falou && !u.despedida) speechSynthesis.cancel(); } catch (e) {} micDesliga(u); if (u.rec) try { u.rec.abort(); } catch (e) {} document.removeEventListener("keydown", u.tecla); document.removeEventListener("pointerup", u.solta); removeEventListener("resize", u.rsz); u.ov.remove(); document.body.classList.remove("ult-on");
+  function remove() { if (!U) return; const u = U; U = null; cancelAnimationFrame(u.raf); clearInterval(u.hora); clearInterval(u.digita); try { if (window.speechSynthesis && u.falou && !u.despedida) speechSynthesis.cancel(); } catch (e) {} micDesliga(u); spDestroi(u); if (u.rec) try { u.rec.abort(); } catch (e) {} document.removeEventListener("keydown", u.tecla); document.removeEventListener("pointerup", u.solta); removeEventListener("resize", u.rsz); u.ov.remove(); document.body.classList.remove("ult-on");
     const b = document.querySelector(".jv-ult-bt"); if (b && !ligado()) b.focus({ preventScroll: true }); }
   function aplicaTema(k, ov) { const T = TEMAS[k] || TEMAS.dourado; OURO = T.o; AZUL = T.a; if (ov) { ov.dataset.tema = TEMAS[k] ? k : "dourado"; const q = ov.querySelector(".ult-tema-n"); if (q) q.textContent = T.n; } }
   function tema(k) { if (!TEMAS[k]) return false; poeCfg({ tema: k }); if (U) { aplicaTema(k, U.ov); U.minis = null; pintaCfg(); U.burst = 1; U.ondas.push({ x: U.cx, y: U.cy, t: U.t, r: U.R * 3, c: AZUL }); } return true; }
@@ -432,7 +459,7 @@
     else if (/\bhoras?\b/.test(n)) { const h = d.getHours(), m = d.getMinutes(); acao = "hora"; r = `São ${h} ${h === 1 ? "hora" : "horas"}${m ? ` e ${m} ${m === 1 ? "minuto" : "minutos"}` : ""}.`; }
     else if (/(que dia|dia e hoje|dia de hoje|data)/.test(n)) { acao = "data"; r = `Hoje é ${d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`; }
     else if (/(clima|temperatura|tempo la fora|chover|chuva|calor|frio|graus)/.test(n)) { acao = "clima"; const cl = U && U.clima; r = cl ? `Agora faz ${graus(cl.agora)} em ${cl.cidade.split(",")[0]}, com máxima de ${graus(cl.max)} e mínima de ${graus(cl.min)}${typeof cl.chuva === "number" ? `, e ${cl.chuva}% de chance de chuva` : ""}.` : "Não tenho o clima agora. Escolha uma cidade no painel de configurações."; }
-    else if (/(musica|spotify|toca)/.test(n)) { acao = "musica"; if (U && spotify(cfg().musica)) { gaveta(true); r = "Abri o reprodutor. O play é com você: o navegador não deixa o site apertar."; } else r = "Ainda não tem música: cole um link do Spotify no painel de configurações."; }
+    else if (/(musica|spotify|toca)/.test(n)) { acao = "musica"; if (U && spotify(cfg().musica)) { musica(true); r = "Tocando a sua música."; } else r = "Ainda não tem música: cole um link do Spotify no painel de configurações."; }
     else if (/(protetor|descansa|descansar|modo espera|dormir)/.test(n)) { acao = "protetor"; setTimeout(protetor, 1600); r = "Protetor de tela em instantes."; }
     else if (/(ajuda|comandos|o que voce faz|o que voce sabe)/.test(n)) { acao = "ajuda"; r = AJUDA; }
     else if (/(obrigad|valeu)/.test(n)) { acao = "obrigado"; r = `Às ordens, ${cfg().nome || NOME_PADRAO}.`; }
@@ -473,5 +500,5 @@
   /* atalho: Ctrl + Shift + U liga e desliga (de qualquer página: leva à tela inicial e faz a entrada longa) */
   document.addEventListener("keydown", (e) => { if (!(e.ctrlKey && e.shiftKey && (e.key === "U" || e.key === "u" || e.code === "KeyU")) || !pode()) return; e.preventDefault();
     if (aberto() && U.protetor === "so") remove(); if (aberto()) return sai(false); grava(true); if (naHome()) return entra(false); try { sessionStorage.setItem("jarvis:ultimate-pede", "1"); } catch (x) {} location.hash = "#/home"; });
-  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
+  J.ultimate = { pode, ligado, botao, entra, sai: () => sai(false), aberto, spotify, frases, cfg, comando, tema, TEMAS, ENTRADAS, despedida, protetor, envelope, nivel: () => (U ? U.amp : 0), sons: () => SONS.n, musicaEstado: () => (U && U.sp ? { uri: U.sp.uri, pronto: U.sp.pronto, tocando: U.sp.tocando, pedidos: U.sp.pedidos, semApi: !!U.sp.semApi } : null), estado: () => U && { fase: U.fase, ent: U.ent, protetor: U.protetor, tema: U.ov.dataset.tema, micDb: U.micDb, ouvindo: !!U.rec, falou: U.falou || "", frase: U.frase, vozUsada: U.vozUsada || "", clima: U.clima || null, t: U.t, yaw: U.yaw, aberto: U.aberto, quadros: U.quadros, paineis: U.P.map((p) => p.id), R: U.R, cx: U.cx, cy: U.cy } };
 })();

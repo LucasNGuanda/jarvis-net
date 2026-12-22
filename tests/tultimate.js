@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
 const RAIZ = 'file://' + require('path').resolve(__dirname, '..', 'index.html');
 let falhas = 0, n = 0; const conf = (c, m, x) => { n++; if (!c) { falhas++; console.log('FALHA ' + m + (x !== undefined ? ' → ' + x : '')); } };
 const sobre = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!window.__spBloq }; setTimeout(() => window.onSpotifyIframeApiReady({ createController(el, opt, cb) { const f = document.createElement('iframe'); f.src = 'about:blank'; f.dataset.uri = opt.uri; f.height = opt.height; el.replaceWith(f); const L = {}; const c = { addListener(n, h) { (L[n] = L[n] || []).push(h); }, play() { window.__sp.play++; if (!window.__spBloq) (L.playback_update || []).forEach((h) => h({ data: { isPaused: false, isBuffering: false, position: 0, duration: 1000, playingURI: opt.uri } })); }, destroy() { f.remove(); } }; window.__sp.criados.push(opt.uri); cb(c); setTimeout(() => (L.ready || []).forEach((h) => h({})), 30); } }), 10);`;
 (async () => {
   const b = await chromium.launch(); const erros = [];
   const semeia = async (ctx, s) => ctx.addInitScript((s) => document.addEventListener('readystatechange', () => { if (document.readyState === 'interactive' && !localStorage.getItem('semeado')) { localStorage.setItem('semeado', '1'); Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)); } }), s);
@@ -82,6 +83,7 @@ const sobre = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom
     const pedidos = []; await ctx.route('**/*', (r) => { const u = r.request().url(); if (/open-meteo\.com/.test(u)) pedidos.push(u);
       if (/geocoding-api\.open-meteo\.com/.test(u)) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [{ name: 'Cidade Falsa', admin1: 'Estado', country: 'País', latitude: -23.5, longitude: -46.6 }] }) });
       if (/api\.open-meteo\.com/.test(u)) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ current: { temperature_2m: 27.4 }, daily: { temperature_2m_max: [31.2], temperature_2m_min: [24.6], precipitation_probability_max: [40] } }) });
+      if (/embed\/iframe-api/.test(u)) return r.fulfill({ contentType: 'application/javascript', body: SPFALSO });
       if (/open\.spotify\.com/.test(u)) return r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>spotify falso</title>' });
       return r.continue(); });
     const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(1100);
@@ -113,10 +115,10 @@ const sobre = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom
     conf(sp[0] === 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?theme=0' && sp[1] === 'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC?theme=0' && !sp[2] && !sp[3] && !sp[4], 'Spotify: só links de open.spotify.com dos tipos permitidos viram reprodutor', JSON.stringify(sp));
     await p.fill('.ult-c-mus', 'https://evil.com/x'); await p.click('.ult-c-musok'); conf(!(await p.$('.ult-mus iframe')) && /não é de open\.spotify\.com/.test(await p.textContent('.ult-c-msg')), 'link de fora é recusado com aviso');
     await p.fill('.ult-c-mus', 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'); await p.click('.ult-c-musok'); await p.waitForTimeout(300);
-    conf((await p.getAttribute('.ult-mus iframe', 'src')) === 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?theme=0' && await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on')) && await p.isVisible('.ult-mus-bt'), 'link do Spotify: o reprodutor aparece e a gaveta abre');
+    conf((await p.getAttribute('.ult-mus iframe', 'data-uri')) === 'spotify:playlist:37i9dQZF1DXcBWIGoYBM5M' && await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on')) && await p.isVisible('.ult-mus-bt'), 'link do Spotify: o reprodutor aparece e a gaveta abre');
     await p.click('.ult-mus-bt'); conf(!(await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on'))) && !!(await p.$('.ult-mus iframe')), 'fechar a gaveta não tira o reprodutor (a música continua)');
     await p.keyboard.press('Escape'); await p.reload(); await p.waitForTimeout(1500);
-    conf((await p.getAttribute('.ult-mus iframe', 'src') || '').includes('/embed/playlist/') && (await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:ultimate-cfg')).nome)) === 'Teste', 'depois de recarregar: a música e o nome continuam');
+    conf((await p.getAttribute('.ult-mus iframe', 'data-uri') || '') === 'spotify:playlist:37i9dQZF1DXcBWIGoYBM5M' && (await p.evaluate(() => JSON.parse(localStorage.getItem('jarvis:ultimate-cfg')).nome)) === 'Teste', 'depois de recarregar: a música e o nome continuam');
     /* sons: desligados de começo; ligados, o site pede o som */
     const n0 = await p.evaluate(() => window.JARVIS.ultimate.sons()); await p.click('.ult-nucleo'); await p.waitForTimeout(1300);
     conf((await p.evaluate(() => window.JARVIS.ultimate.sons())) === n0, 'sons desligados de começo: nenhum som pedido');
@@ -137,6 +139,25 @@ const sobre = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom
     const c2 = await b.newContext({ viewport: { width: 1280, height: 800 } }); await semeia(c2, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:acesso': JSON.stringify({ chaves: TUDO }) });
     const p2 = await c2.newPage(); await p2.goto(RAIZ + '#/home'); await p2.waitForTimeout(900); await p2.keyboard.press('Control+Shift+U'); await p2.waitForTimeout(600);
     conf(!(await p2.$('.ult')), 'o atalho não faz nada para quem não é ADM'); await c2.close(); }
+  /* ---------- música que toca sozinha quando o Jarvis abre (API do Spotify simulada, como a documentação descreve) ---------- */
+  { const PL = 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M';
+    const abre = async (cfgx, bloq, semApi) => { const ctx = await b.newContext({ viewport: { width: 1440, height: 860 } }); await semeia(ctx, { 'jarvis:perfil-convite': '1', 'jap:tutorial': JSON.stringify('nunca'), 'jarvis:ultimate-cfg': JSON.stringify(Object.assign({ cidade: null, voz: false, musica: PL }, cfgx || {})) });
+      if (bloq) await ctx.addInitScript(() => { window.__spBloq = true; });
+      await ctx.route(/open\.spotify\.com/, (r) => /iframe-api/.test(r.request().url()) ? (semApi ? r.abort() : r.fulfill({ contentType: 'application/javascript', body: SPFALSO })) : r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>spotify falso</title>' }));
+      const p = await ctx.newPage(); p.on('pageerror', (e) => erros.push(e.message)); await require('./adm')(p); await p.goto(RAIZ + '#/home'); await p.waitForTimeout(800); await p.click('.jv-ult-bt'); await p.waitForTimeout(1500); return { ctx, p }; };
+    let { ctx, p } = await abre(); let e = await p.evaluate(() => ({ sp: window.__sp, m: window.JARVIS.ultimate.musicaEstado(), bt: document.querySelector('.ult-mus-bt').textContent }));
+    conf(e.sp && e.sp.play === 1 && e.sp.criados.join() === 'spotify:playlist:37i9dQZF1DXcBWIGoYBM5M' && e.m.tocando && e.bt === '♪ tocando', 'ao abrir o Jarvis, a playlist recebe o play uma vez e o botão mostra "tocando"', JSON.stringify(e));
+    conf(!(await p.evaluate(() => document.querySelector('.ult-mus').classList.contains('on'))), 'tocando, a gaveta da música fica fechada (não cobre nada)');
+    await p.evaluate(() => { location.hash = '#/fisica'; }); await p.waitForTimeout(400); conf(!(await p.$('.ult-mus iframe')), 'ao sair da tela inicial, o reprodutor sai junto'); await ctx.close();
+    ({ ctx, p } = await abre(null, true)); await p.waitForTimeout(3300); e = await p.evaluate(() => ({ n: window.__sp.play, msg: document.querySelector('.ult-mus-msg').textContent, on: document.querySelector('.ult-mus').classList.contains('on') }));
+    conf(e.n === 1 && /não deixou a música começar sozinha/.test(e.msg) && e.on, 'navegador bloqueou: avisa e abre o reprodutor', JSON.stringify(e));
+    await p.mouse.click(700, 420); await p.waitForTimeout(300); conf((await p.evaluate(() => window.__sp.play)) === 2, 'bloqueado: o primeiro clique dá o play de novo');
+    await p.mouse.click(720, 430); await p.waitForTimeout(300); conf((await p.evaluate(() => window.__sp.play)) === 2, 'só no primeiro clique (não fica pedindo play a cada clique)'); await ctx.close();
+    ({ ctx, p } = await abre({ musicaAuto: false })); await p.waitForTimeout(500); e = await p.evaluate(() => ({ n: window.__sp && window.__sp.play, ck: document.querySelector('.ult-c-musauto').checked }));
+    conf(!e.n && !!(await p.$('.ult-mus iframe')), 'com "começa sozinha" desligado: o reprodutor aparece, sem play', JSON.stringify(e));
+    await p.evaluate(() => window.JARVIS.ultimate.comando('toca música')); await p.waitForTimeout(300); conf((await p.evaluate(() => window.__sp.play)) === 1, 'comando "toca música" dá o play'); await ctx.close();
+    ({ ctx, p } = await abre(null, false, true)); await p.waitForTimeout(7600); e = await p.evaluate(() => ({ src: (document.querySelector('.ult-mus iframe') || {}).src, m: window.JARVIS.ultimate.musicaEstado() }));
+    conf(/open\.spotify\.com\/embed\/playlist\/37i9dQZF1DXcBWIGoYBM5M/.test(e.src || '') && e.m.semApi, 'sem a API do Spotify: volta o reprodutor simples', JSON.stringify(e)); await ctx.close(); }
   /* ---------- parte 3: padrões, temas, comandos de voz, microfone, fala, despedida, protetor e as sete entradas ----------
      Microfone, reconhecimento de voz e voz do Jarvis são SIMULADOS: um tom de volume controlado entra no lugar do microfone
      (o site mede esse som de verdade), e o reconhecimento falso entrega o texto como o do Chrome entregaria. */
