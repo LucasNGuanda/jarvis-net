@@ -38,6 +38,8 @@
       { id: "matematica", nome: "Matemática", cor: "var(--mK2)" },
       { id: "russo", nome: "Russo e Olimpíadas", cor: "var(--mT)" },
       { id: "cientistas", nome: "Cientistas", cor: "var(--mO)" },
+      { id: "japones", nome: "Japonês", cor: "var(--mJA)" },
+      { id: "alemao", nome: "Alemão", cor: "var(--mDE)" },
       { id: "meus", nome: "Meus", cor: "var(--mS)" },
     ],
     lista: [
@@ -74,6 +76,13 @@
       /* ---------- MEUS ---------- */
       { id: "gato", cat: "meus", nome: "Gato de Schrödinger (EP17)", trava: null, desenho: () => (window.GATO ? `<g transform="translate(52 60) scale(.6)">${window.GATO.svg("acordado", 0)}</g>` : "") },
       { id: "karman", cat: "meus", nome: "Vórtice de von Kármán", trava: null, desenho: (c) => `<path d="M2 30H10M2 50H8M2 70H10" ${T(c, 1.4)} opacity=".5"/><circle cx="16" cy="50" r="8" ${P(c, 45)}/><path d="M22 44Q30 38 36 40M22 56Q30 62 38 61" ${T(c, 1.6)}/><path d="${espiral(40, 39, 9, 1.6, 1)}" ${T(c, 2)}/><path d="${espiral(56, 61, 10, 1.6, -1)}" ${T(c, 2)}/><path d="${espiral(72, 38, 11, 1.6, 1)}" ${T(c, 2)}/><path d="${espiral(88, 62, 10, 1.4, -1)}" ${T(c, 2)} opacity=".8"/>` },
+      /* ---------- JAPONÊS e ALEMÃO (α 8.5, ideia 25 do autor) ---------- */
+      { id: "torii", cat: "japones", nome: "Torii", trava: null, desenho: (c) => `<path d="M10 24Q50 14 90 24" ${T(c, 6)}/><path d="M18 34H82" ${T(c, 4.5)}/><path d="M50 34V24" ${T(c, 3)}/><path d="M30 26V88M70 26V88" ${T(c, 6)}/><path d="M24 88H36M64 88H76" ${T(c, 3)}/>` },
+      { id: "onigiri", cat: "japones", nome: "Onigiri", trava: null, desenho: (c) => `<path d="M50 12C58 12 88 62 88 74C88 86 78 88 50 88C22 88 12 86 12 74C12 62 42 12 50 12Z" ${P(c, 14)}/><path d="M36 60H64V88H36Z" fill="${c}" opacity=".85"/><path d="M33 38l2 3M62 32l2 3M46 26l1 3" ${T(c, 2)} opacity=".6"/>` },
+      { id: "sakura", cat: "japones", nome: "Flor de cerejeira", trava: null, desenho: (c) => [0, 72, 144, 216, 288].map((g) => `<path d="M50 50C40 40 38 24 46 14L50 20L54 14C62 24 60 40 50 50Z" transform="rotate(${g} 50 50)" ${P(c, 22)}/>`).join("") + `<circle cx="50" cy="50" r="5" fill="${c}"/>` + [0, 72, 144, 216, 288].map((g) => { const a = ((g + 36 - 90) * Math.PI) / 180; return `<circle cx="${(50 + 12 * Math.cos(a)).toFixed(1)}" cy="${(50 + 12 * Math.sin(a)).toFixed(1)}" r="1.8" fill="${c}"/>`; }).join("") },
+      { id: "brezel", cat: "alemao", nome: "Brezel", trava: null, desenho: (c) => { const d = "M30 68C34 50 58 38 64 24C68 13 84 12 87 26C91 48 76 76 50 85C24 76 9 48 13 26C16 12 32 13 36 24C42 38 66 50 70 68"; return `<path d="${d}" ${T(c, 8)}/><path d="${d}" fill="none" stroke="var(--card)" stroke-width="1.5" stroke-dasharray="1.5 7" opacity=".8"/><path d="M26 70l8 -2M66 70l8 2" ${T(c, 5)}/>`; } },
+      { id: "eszett", cat: "alemao", nome: "A letra ß", trava: null, desenho: (c) => `<path d="M32 88V30C32 18 40 10 52 10C64 10 72 18 72 28C72 38 62 44 54 46C68 48 78 56 78 68C78 82 66 90 52 88" ${T(c, 7)}/><path d="M24 88H40" ${T(c, 4)}/>` },
+      { id: "engrenagens", cat: "alemao", nome: "Engrenagens", trava: null, desenho: (c) => { const roda = (cx, cy, R, n, fase) => { let d = ""; for (let i = 0; i < n; i++) { const a0 = fase + (i * 2 * Math.PI) / n, w = Math.PI / n; [[a0 - w * 0.5, R - 5], [a0 - w * 0.3, R + 4], [a0 + w * 0.3, R + 4], [a0 + w * 0.5, R - 5], [a0 + w * 1.5, R - 5]].forEach(([a, r], j) => { d += (i === 0 && j === 0 ? "M" : "L") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); }); } return `<path d="${d}Z" ${P(c, 16)}/><circle cx="${cx}" cy="${cy}" r="${(R * 0.32).toFixed(1)}" ${T(c, 2.5)}/>`; }; return roda(36, 40, 22, 10, 0) + roda(68.5, 67, 17, 8, Math.PI / 8); } },
       { id: "primo", cat: "meus", nome: "Número primo com coroa", trava: null, desenho: (c) => `<path d="M26 34L22 12L37 24L50 8L63 24L78 12L74 34Z" ${P(c, 35)}/><circle cx="22" cy="12" r="2.6" fill="${c}"/><circle cx="50" cy="8" r="2.6" fill="${c}"/><circle cx="78" cy="12" r="2.6" fill="${c}"/><path d="M28 34H72" ${T(c, 3)}/><text x="50" y="90" text-anchor="middle" style="font:800 52px var(--f-text, sans-serif);fill:color-mix(in srgb, ${c} 25%, transparent);stroke:${c};stroke-width:2.4">7</text>` },
     ],
   });
