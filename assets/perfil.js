@@ -4,7 +4,7 @@
      A senha nunca está em arquivo nenhum do repositório. Não é segurança de verdade (site estático, repositório público).
    - "ADM" (o autor) libera o acesso de ADM, com a animação do buraco negro. Os perfis dos amigos (α 8.4) liberam só o japonês
      (no cartão Línguas), a busca do Jarvis e a engrenagem de personalização, SEM animação (pedido do autor).
-   - Sair do perfil não tira o acesso liberado (para isso existe "voltar a visitante" na página de códigos).
+   - Sair do perfil VOLTA A VISITANTE (α 8.5, pedido do autor): o acesso inteiro é apagado; o progresso de estudo fica.
    - O perfil aberto fica em jarvis:perfil. A lista jarvis:perfis da α 8.3 (perfis criados no navegador) não é mais lida nem apagada.
    - A senha é conferida sem os espaços do começo e do fim.
    - Na primeira visita o painel abre sozinho uma vez (jarvis:perfil-convite).
@@ -57,7 +57,9 @@
       const novas = libera(reg.chaves);
       return { ok: true, nome: reg.n, novas, anim: novas.length ? reg.anim || null : null };
     },
-    sair() { por(K_ATUAL, null); }
+    /* α 8.5 (pedido do autor: "quando sai da conta mantém as coisas, não tem sentido nenhum; faz perder tudo quando sai"):
+       sair do perfil volta a VISITANTE: apaga o acesso inteiro (jarvis:acesso), inclusive códigos digitados à parte. O progresso de estudo fica. */
+    sair() { por(K_ATUAL, null); if (window.ACESSO && window.ACESSO.zerar) window.ACESSO.zerar(); else por("jarvis:acesso", null); }
   });
 
   /* ---------- botão e painel (tela inicial, canto de cima à esquerda) ---------- */
@@ -70,6 +72,8 @@
     onde.appendChild(caixa);
     const bt = caixa.querySelector(".jv-pf-bt"), painel = caixa.querySelector(".jv-pf-painel");
     let ocupado = false;
+    /* depois de sair, a tela inicial é refeita (tudo volta a trancar); em "trocar de perfil" o painel de entrar abre de novo */
+    const refaz = (abrir) => { const pg = document.getElementById("pagina"); if (pg && J.home && location.hash.replace(/^#\/?/, "").split("/")[0] in { "": 1, home: 1 }) { J.home(pg); const nb = pg.querySelector(".jv-pf-bt"); if (nb) { if (abrir) nb.click(); nb.focus(); } } else { pintaBotao(); if (abrir) pintaPainel(); else abre(false); } };
     const pintaBotao = () => { const n = atual(), av = bt.querySelector(".jv-pf-av");
       if (n) { av.textContent = Array.from(n)[0].toLocaleUpperCase("pt-BR"); av.classList.add("letra"); } else { av.innerHTML = ICONE; av.classList.remove("letra"); }
       bt.querySelector(".jv-pf-nome").textContent = n || "Entrar"; bt.title = n ? "Perfil: " + n : "Entrar num perfil"; };
@@ -79,8 +83,8 @@
       if (n) {
         painel.innerHTML = `<p class="jv-pf-ola">Você está no perfil <b></b>.</p><div class="jv-pf-acoes"><button type="button" data-a="trocar">Trocar de perfil</button><button type="button" data-a="sair">Sair</button></div>`;
         painel.querySelector("b").textContent = n;
-        painel.querySelector("[data-a=trocar]").addEventListener("click", () => { P.sair(); pintaBotao(); pintaPainel(); });
-        painel.querySelector("[data-a=sair]").addEventListener("click", () => { P.sair(); pintaBotao(); abre(false); bt.focus(); });
+        painel.querySelector("[data-a=trocar]").addEventListener("click", () => { P.sair(); refaz(true); });
+        painel.querySelector("[data-a=sair]").addEventListener("click", () => { P.sair(); refaz(false); });
         return;
       }
       painel.innerHTML = `<form class="jv-pf-form" novalidate>
