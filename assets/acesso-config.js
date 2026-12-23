@@ -14,7 +14,7 @@
      • liberar a Química para os testers:         materias: { quimica: ["quimica", "tester"], ... }
      • abrir a Física para qualquer visitante:     materias: { fisica: "visitante", ... }
      • trancar só a aba Experimental (física) e deixá-la só para o ADM:   abas: { lab: "adm" }
-       (ids das abas, em assets/catalogo*.js: fisica, exp, lab, mat, matcalc, olim, qui, quiexp, rus, rusnum, rusleit, deu, deuleit, deuconv, sanalf, san, sanleit, sanconv, japkana, japkanji, japnum, jap, japleit, japconv)
+       (ids das abas, em assets/catalogo*.js: fisica, exp, lab, mat, matcalc, olim, qui, quiexp, rus, rusnum, rusleit, deu, deunum, deuleit, deuconv, sanalf, san, sannum, sanleit, sanconv, japkana, japkanji, japnum, jap, japleit, japconv)
      • deixar o adesivo do gato só para o ADM (adesivo "secreto"):  adesivos: { gato: "adm" }
        (os ids dos adesivos estão em assets/adesivos.js)
      • dar a engrenagem (adesivos e figura) aos testers:  engrenagem: { painel: ["config", "tester"], ... }
