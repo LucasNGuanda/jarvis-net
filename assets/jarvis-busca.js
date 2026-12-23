@@ -237,7 +237,7 @@
       J.carregaIndice().then(() => { B.un = null; if (!painel.hidden && inp.value.trim()) sugere(); });
       inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(sugere, 110); });
       inp.addEventListener("focus", () => { if (painel.hidden) inp.value.trim() ? sugere() : historico(); });
-      form.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(t); responde(); });
+      form.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(t); if (inp.value.trim() === "100" && J.cem) { const r = inp.getBoundingClientRect(); J.cem(r.left + r.width / 2, r.top); } responde(); });
       inp.addEventListener("keydown", (e) => {
         const itens = [...painel.querySelectorAll(".jb-item, .jb-hist")];
         if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!itens.length) return; sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + itens.length) % itens.length; itens.forEach((x, k) => x.classList.toggle("sel", k === sel)); itens[sel].scrollIntoView({ block: "nearest" }); }

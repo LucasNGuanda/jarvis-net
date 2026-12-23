@@ -64,6 +64,18 @@
   const linkTema = (x, anc, extra) => `<a class="bn-item" href="${esc(F().href(x.cod, x.mat, anc))}" style="--c:var(${esc(x.cor)})"><span class="bn-item-m">${esc(x.matNome)}</span><span class="bn-item-t">${esc(x.cod)} · ${esc(x.nome)}</span>${extra ? `<span class="bn-item-e">${esc(extra)}</span>` : ""}</a>`;
 
   const T = (J.bonusFerr = {});
+  /* α 10.0: números do projeto. Versões: assets/versoes-dados.js (do histórico do Git); temas, exercícios e laboratórios:
+     assets/projeto-dados.js (tools/gera-projeto.js abre cada tema e conta). Matéria que a pessoa não pode abrir não aparece, nem no total. */
+  T.proj = { monta(c) {
+    const R = J.versoesResumo ? J.versoesResumo() : null, P = window.PROJETO_NUM, A = window.ACESSO, fmt = (n) => n.toLocaleString("pt-BR");
+    const mats = (window.MATERIAS || []).filter((m) => P && P.materias[m.id] && A && A.materia(m.id) && (!m.oculta || (J.abacoLigado && J.abacoLigado())));
+    const tot = mats.reduce((a, m) => { const x = P.materias[m.id]; a.t += x.temas; a.e += x.ex; a.l += x.labs; return a; }, { t: 0, e: 0, l: 0 });
+    c.innerHTML = (R ? `<div class="bn-proj"><div><b>${R.total}</b><span>versões</span></div><div><b>${R.beta}</b><span>beta</span></div><div><b>${R.alfa}</b><span>alfa</span></div><div><b>${R.dias}</b><span>dias</span></div></div>
+      <p class="bn-mini">Desde ${esc(R.primeiraTxt)}. <a href="#/versoes">Ver a linha do tempo</a></p>` : "")
+      + (mats.length ? `<table class="bn-proj-tab"><thead><tr><th></th><th>temas</th><th>exercícios</th><th>labs</th></tr></thead><tbody>${mats.map((m) => { const x = P.materias[m.id]; return `<tr style="--c:var(${esc(m.cor)})"><th>${esc(m.nome)}</th><td>${fmt(x.temas)}</td><td>${fmt(x.ex)}</td><td>${fmt(x.labs)}</td></tr>`; }).join("")}
+        ${mats.length > 1 ? `<tr class="tot"><th>Total</th><td>${fmt(tot.t)}</td><td>${fmt(tot.e)}</td><td>${fmt(tot.l)}</td></tr>` : ""}</tbody></table>
+        <p class="bn-mini">Só as matérias que você pode abrir. Contados abrindo cada tema em ${esc(P.data.split("-").reverse().join("/"))}.</p>` : "");
+  } };
   T.cont = { monta(c) {
     const l = J.bonusContinuar().slice(0, 3);
     c.innerHTML = l.length ? `<div class="bn-lista">${l.map((x) => linkTema(x, x.secao)).join("")}</div><p class="bn-mini">O último tema que você abriu em cada aba, os mais recentes primeiro.</p>` : `<p class="bn-mini">Ainda não há tema aberto. Quando você abrir um, ele aparece aqui.</p>`;

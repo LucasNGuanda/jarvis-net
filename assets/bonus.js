@@ -68,6 +68,7 @@
   /* seções: id, título, de que precisa, se abre de começo. Ferramentas grandes abrem numa janela (assets/bonus-ferramentas.js e bonus-abaco.js). */
   const SECOES = [
     { id: "cal", tit: "Calendário", req: "todos", aberta: true },
+    { id: "proj", tit: "Números do projeto", req: "todos" }, /* α 10.0: as versões valem para todos; cada matéria só aparece para quem pode abri-la */
     { id: "cont", tit: "Continuar de onde parei", req: "algum" },
     { id: "erros", tit: "Refazer os erros com ●", req: "algum" },
     { id: "foco", tit: "Foco rápido", req: "algum" },
