@@ -4,6 +4,9 @@
 
 
 
+## α 10.0 (23/12/2026): a centésima versão da alfa
+- Publicada a pedido do autor ("Publicar α 10.0"): aba Números do alemão e do sânscrito no `main`. Os quatro idiomas têm a aba Números.
+
 ## Números de 1 a 100 no alemão e no sânscrito (23/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
 - Aba Números nos dois idiomas, no motor comum. Alemão: caixas do Wiktionary + regra do DG21 (unidade + und + dezena). Sânscrito: fonte nova, o "Module:number list/data/sa" do Wiktionary (1 a 100 completos, com algarismos devanágari e formas a mais), cruzado na tela com a tabela da Wikipedia (32 de 34; 82 e 83 divergem, mostrados sem escolher).
 - Topo: a regra compacta passou a valer com cinco abas (o sânscrito quebrava "Leitura e tradução" em duas linhas); medido a 1280 px em sânscrito, alemão, russo, japonês, matemática, química e física.
