@@ -4,7 +4,10 @@
 
 
 
-## Comemoração da α 10.0 (23/12/2026, branch, fora do `main`)
+## α 10.1 (23/12/2026)
+- Publicada a pedido do autor ("Publicar α 10.1"): a comemoração da α 10.0 no `main`. A linha do tempo foi gerada de novo depois do commit da α 10.1 (217 versões).
+
+## Comemoração da α 10.0 (23/12/2026, no `main` e publicada na α 10.1)
 - Pedido do autor: as oito ideias da comemoração, lembrando que o site já teve mais de cem versões. Contado no histórico do Git: 116 da beta (β 0.1 a β 11.6) + 100 da alfa (α 0.1 a α 10.0) = **216 versões** desde 13/11/2026.
 - Feito: (1) abertura com o "10.0" de faíscas e fogos, uma vez por navegador; (2) página `#/versoes` com a linha do tempo das 216 versões, gerada do histórico do Git por `tools/gera-versoes.py`; (3) selo brilhando na versão, que leva à linha do tempo; (4) fogos dourados e frase da comemoração no modo Ultimate (só ADM, uma vez); (5) adesivo "100" na categoria nova Marcos; (6) figura central do bolo com dez velas; (7) "Números do projeto" na barra Bônus (`tools/gera-projeto.js`; cada matéria só para quem pode abri-la); (8) **a surpresa nova: digitar exatamente "100" na busca do Jarvis e apertar Enter solta o confete** (com o "plim", se os sons estiverem ligados). Ela não é anunciada em nenhum texto do site.
 - Números do dia (`tools/gera-projeto.js`): Física 125 temas, 1095 exercícios, 130 laboratórios; Matemática 155, 2263, 296; Química 106, 1028, 107; Russo 25, 359, 102; Alemão 29, 464, 202; Sânscrito 22, 352, 78; Japonês 28, 448, 156; Ábaco 12, 192, 29 (temas = tudo o que está escrito no catálogo, inclusive experimentos e abas).
