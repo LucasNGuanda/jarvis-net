@@ -1,0 +1,1209 @@
+{
+ "fonte": "Wiktionary em inglês, Module:number list/data/sa",
+ "url": "https://en.wiktionary.org/wiki/Module:number_list/data/sa",
+ "licenca": "CC BY-SA 4.0 (conteúdo do Wiktionary)",
+ "nota_fonte": "-- Hindi numerals included",
+ "numeros": [
+  {
+   "n": 0,
+   "numeral": "०",
+   "cardinal": [
+    "शून्य"
+   ],
+   "ordinal": [],
+   "trecho": "export.numbers[0] = {\n    numeral = \"०\",\n\tcardinal = \"शून्य\",\n}"
+  },
+  {
+   "n": 1,
+   "numeral": "१",
+   "cardinal": [
+    "एक"
+   ],
+   "ordinal": [
+    "प्रथम"
+   ],
+   "trecho": "export.numbers[1] = {\n\tnumeral = \"१\",\n\tcardinal = \"एक\",\n\tordinal = \"प्रथम\",\n\tmultiplier = \"एकधा\",\n\tdistributive = \"एकशस्\"\n}"
+  },
+  {
+   "n": 2,
+   "numeral": "२",
+   "cardinal": [
+    "द्व"
+   ],
+   "ordinal": [
+    "द्वितीय"
+   ],
+   "trecho": "export.numbers[2] = {\n\tnumeral = \"२\",\n\tcardinal = \"द्व\",\n\tordinal = \"द्वितीय\",\n\tadverbial = \"द्विस्\",\n\tmultiplier = {\"द्विधा\", \"द्वेधा\"},\n\tdistributive = \"द्विशस्\"\n}"
+  },
+  {
+   "n": 3,
+   "numeral": "३",
+   "cardinal": [
+    "त्रि"
+   ],
+   "ordinal": [
+    "तृतीय"
+   ],
+   "trecho": "export.numbers[3] = {\n\tnumeral = \"३\",\n\tcardinal = \"त्रि\",\n\tordinal = \"तृतीय\",\n\tadverbial = \"त्रिस्\",\n\tmultiplier = {\"त्रिधा\", \"त्रेधा\"},\n\tdistributive = \"त्रिशस्\"\n}"
+  },
+  {
+   "n": 4,
+   "numeral": "४",
+   "cardinal": [
+    "चतुर्"
+   ],
+   "ordinal": [
+    "चतुर्थ",
+    "तुरीय"
+   ],
+   "trecho": "export.numbers[4] = {\n\tnumeral = \"४\",\n\tcardinal = \"चतुर्\",\n\tordinal = {\"चतुर्थ\", \"तुरीय\"},\n\tadverbial = \"चतुस्\",\n\tmultiplier = \"चतुर्धा\",\n}"
+  },
+  {
+   "n": 5,
+   "numeral": "५",
+   "cardinal": [
+    "पञ्च"
+   ],
+   "ordinal": [
+    "पञ्चम"
+   ],
+   "trecho": "export.numbers[5] = {\n\tnumeral = \"५\",\n\tcardinal = \"पञ्च\",\n\tordinal = \"पञ्चम\",\n\tmultiplier = \"पञ्चधा\",\n\tdistributive = \"पञ्चशस्\",\n\tcollective = \"पङ्क्ति\",\n}"
+  },
+  {
+   "n": 6,
+   "numeral": "६",
+   "cardinal": [
+    "षष्"
+   ],
+   "ordinal": [
+    "षष्ठ"
+   ],
+   "trecho": "export.numbers[6] = {\n\tnumeral = \"६\",\n\tcardinal = \"षष्\",\n\tordinal = \"षष्ठ\",\n\tmultiplier = \"षोढा\",\n\tdistributive = \"षट्शस्\",\n}"
+  },
+  {
+   "n": 7,
+   "numeral": "७",
+   "cardinal": [
+    "सप्त"
+   ],
+   "ordinal": [
+    "सप्तम",
+    "सप्तथ"
+   ],
+   "trecho": "export.numbers[7] = {\n\tnumeral = \"७\",\n\tcardinal = \"सप्त\",\n\tordinal = {\"सप्तम\",\"सप्तथ\"},\n\tmultiplier = \"सप्तधा\",\n}"
+  },
+  {
+   "n": 8,
+   "numeral": "८",
+   "cardinal": [
+    "अष्ट"
+   ],
+   "ordinal": [
+    "अष्टम"
+   ],
+   "trecho": "export.numbers[8] = {\n\tnumeral = \"८\",\n\tcardinal = \"अष्ट\",\n\tordinal = \"अष्टम\",\n\tmultiplier = \"अष्टधा\",\n}"
+  },
+  {
+   "n": 9,
+   "numeral": "९",
+   "cardinal": [
+    "नव"
+   ],
+   "ordinal": [
+    "नवम"
+   ],
+   "trecho": "export.numbers[9] = {\n\tnumeral = \"९\",\n\tcardinal = \"नव\",\n\tordinal = \"नवम\",\n\tmultiplier = \"नवधा\",\n}"
+  },
+  {
+   "n": 10,
+   "numeral": "१०",
+   "cardinal": [
+    "दश"
+   ],
+   "ordinal": [
+    "दशम"
+   ],
+   "trecho": "export.numbers[10] = {\n\tnumeral = \"१०\",\n\tcardinal = \"दश\",\n\tordinal = \"दशम\",\n\tmultiplier = \"दशधा\",\n\tcollective = \"दशत्\",\n}"
+  },
+  {
+   "n": 11,
+   "numeral": "११",
+   "cardinal": [
+    "एकादश"
+   ],
+   "ordinal": [
+    "एकादश"
+   ],
+   "trecho": "export.numbers[11] = {\n\tnumeral = \"११\",\n\tcardinal = \"एकादश\",\n\tordinal = \"एकादश\",\n\tmultiplier = \"एकादशधा\",\n}"
+  },
+  {
+   "n": 12,
+   "numeral": "१२",
+   "cardinal": [
+    "द्वादश"
+   ],
+   "ordinal": [
+    "द्वादश"
+   ],
+   "trecho": "export.numbers[12] = {\n\tnumeral = \"१२\",\n\tcardinal = \"द्वादश\",\n\tordinal = \"द्वादश\",\n\tmultiplier = \"द्वादशधा\",\n}"
+  },
+  {
+   "n": 13,
+   "numeral": "१३",
+   "cardinal": [
+    "त्रयोदश"
+   ],
+   "ordinal": [
+    "त्रयोदश"
+   ],
+   "trecho": "export.numbers[13] = {\n\tnumeral = \"१३\",\n\tcardinal = \"त्रयोदश\",\n\tordinal = \"त्रयोदश\",\n\tmultiplier = \"त्रयोदशधा\",\n}"
+  },
+  {
+   "n": 14,
+   "numeral": "१४",
+   "cardinal": [
+    "चतुर्दश"
+   ],
+   "ordinal": [
+    "चतुर्दश"
+   ],
+   "trecho": "export.numbers[14] = {\n\tnumeral = \"१४\",\n\tcardinal = \"चतुर्दश\",\n\tordinal = \"चतुर्दश\",\n\tmultiplier = \"चतुर्दशधा\",\n}"
+  },
+  {
+   "n": 15,
+   "numeral": "१५",
+   "cardinal": [
+    "पञ्चदश"
+   ],
+   "ordinal": [
+    "पञ्चदश"
+   ],
+   "trecho": "export.numbers[15] = {\n\tnumeral = \"१५\",\n\tcardinal = \"पञ्चदश\",\n\tordinal = \"पञ्चदश\",\n\tmultiplier = \"पञ्चदशधा\",\n}"
+  },
+  {
+   "n": 16,
+   "numeral": "१६",
+   "cardinal": [
+    "षोडश"
+   ],
+   "ordinal": [
+    "षोडश"
+   ],
+   "trecho": "export.numbers[16] = {\n\tnumeral = \"१६\",\n\tcardinal = \"षोडश\",\n\tordinal = \"षोडश\",\n\tmultiplier = \"षोडशधा\",\n}"
+  },
+  {
+   "n": 17,
+   "numeral": "१७",
+   "cardinal": [
+    "सप्तदश"
+   ],
+   "ordinal": [
+    "सप्तदश"
+   ],
+   "trecho": "export.numbers[17] = {\n\tnumeral = \"१७\",\n\tcardinal = \"सप्तदश\",\n\tordinal = \"सप्तदश\",\n\tmultiplier = \"सप्तदशधा\",\n}"
+  },
+  {
+   "n": 18,
+   "numeral": "१८",
+   "cardinal": [
+    "अष्टादश"
+   ],
+   "ordinal": [
+    "अष्टादश"
+   ],
+   "trecho": "export.numbers[18] = {\n\tnumeral = \"१८\",\n\tcardinal = \"अष्टादश\",\n\tordinal = \"अष्टादश\",\n\tmultiplier = \"अष्टादशधा\",\n}"
+  },
+  {
+   "n": 19,
+   "numeral": "१९",
+   "cardinal": [
+    "नवदश",
+    "एकोनविंशति",
+    "ऊनविंशति"
+   ],
+   "ordinal": [
+    "नवदश",
+    "एकोनविंश",
+    "ऊनविंश"
+   ],
+   "trecho": "export.numbers[19] = {\n\tnumeral = \"१९\",\n\tcardinal = {\"नवदश\", \"एकोनविंशति\", \"ऊनविंशति\"},\n\tordinal = {\"नवदश\", \"एकोनविंश\", \"ऊनविंश\"},\n}"
+  },
+  {
+   "n": 20,
+   "numeral": "२०",
+   "cardinal": [
+    "विंशति"
+   ],
+   "ordinal": [
+    "विंश",
+    "विंशतितम"
+   ],
+   "trecho": "export.numbers[20] = {\n\tnumeral = \"२०\",\n\tcardinal = \"विंशति\",\n\tordinal = {\"विंश\",\"विंशतितम\"},\n\tmultiplier = \"विंशतिधा\",\n}"
+  },
+  {
+   "n": 21,
+   "numeral": "२१",
+   "cardinal": [
+    "एकविंशति"
+   ],
+   "ordinal": [
+    "एकविंश",
+    "एकविंशतितम"
+   ],
+   "trecho": "export.numbers[21] = {\n\tnumeral = \"२१\",\n\tcardinal = \"एकविंशति\",\n\tordinal = {\"एकविंश\",\"एकविंशतितम\"},\n\tmultiplier = \"एकविंशतिधा\",\n}"
+  },
+  {
+   "n": 22,
+   "numeral": "२२",
+   "cardinal": [
+    "द्वाविंशति"
+   ],
+   "ordinal": [
+    "द्वाविंश",
+    "द्वाविंशतितम"
+   ],
+   "trecho": "export.numbers[22] = {\n\tnumeral = \"२२\",\n\tcardinal = \"द्वाविंशति\",\n\tordinal = {\"द्वाविंश\",\"द्वाविंशतितम\"},\n\tmultiplier = \"द्वाविंशतिधा\",\n}"
+  },
+  {
+   "n": 23,
+   "numeral": "२३",
+   "cardinal": [
+    "त्रयोविंशति"
+   ],
+   "ordinal": [
+    "त्रयोविंश",
+    "त्रयोविंशतितम"
+   ],
+   "trecho": "export.numbers[23] = {\n\tnumeral = \"२३\",\n\tcardinal = \"त्रयोविंशति\",\n\tordinal = {\"त्रयोविंश\",\"त्रयोविंशतितम\"},\n\tmultiplier = \"त्रयोविंशतिधा\",\n}"
+  },
+  {
+   "n": 24,
+   "numeral": "२४",
+   "cardinal": [
+    "चतुर्विंशति"
+   ],
+   "ordinal": [
+    "चतुर्विंश",
+    "चतुर्विंशतितम"
+   ],
+   "trecho": "export.numbers[24] = {\n\tnumeral = \"२४\",\n\tcardinal = \"चतुर्विंशति\",\n\tordinal = {\"चतुर्विंश\",\"चतुर्विंशतितम\"},\n\tmultiplier = \"चतुर्विंशतिधा\",\n}"
+  },
+  {
+   "n": 25,
+   "numeral": "२५",
+   "cardinal": [
+    "पञ्चविंशति"
+   ],
+   "ordinal": [
+    "पञ्चविंश",
+    "पञ्चविंशतितम"
+   ],
+   "trecho": "export.numbers[25] = {\n\tnumeral = \"२५\",\n\tcardinal = \"पञ्चविंशति\",\n\tordinal = {\"पञ्चविंश\",\"पञ्चविंशतितम\"},\n}"
+  },
+  {
+   "n": 26,
+   "numeral": "२६",
+   "cardinal": [
+    "षड्विंशति"
+   ],
+   "ordinal": [
+    "षड्विंश",
+    "षड्विंशतितम"
+   ],
+   "trecho": "export.numbers[26] = {\n\tnumeral = \"२६\",\n\tcardinal = \"षड्विंशति\",\n\tordinal = {\"षड्विंश\",\"षड्विंशतितम\"},\n}"
+  },
+  {
+   "n": 27,
+   "numeral": "२७",
+   "cardinal": [
+    "सप्तविंशति"
+   ],
+   "ordinal": [
+    "सप्तविंश",
+    "सप्तविंशतितम"
+   ],
+   "trecho": "export.numbers[27] = {\n\tnumeral = \"२७\",\n\tcardinal = \"सप्तविंशति\",\n\tordinal = {\"सप्तविंश\",\"सप्तविंशतितम\"},\n}"
+  },
+  {
+   "n": 28,
+   "numeral": "२८",
+   "cardinal": [
+    "अष्टाविंशति"
+   ],
+   "ordinal": [
+    "अष्टाविंश",
+    "अष्टाविंशतितम"
+   ],
+   "trecho": "export.numbers[28] = {\n\tnumeral = \"२८\",\n\tcardinal = \"अष्टाविंशति\",\n\tordinal = {\"अष्टाविंश\",\"अष्टाविंशतितम\"},\n}"
+  },
+  {
+   "n": 29,
+   "numeral": "२९",
+   "cardinal": [
+    "नवविंशति",
+    "एकोनत्रिंशत्",
+    "ऊनत्रिंशत्"
+   ],
+   "ordinal": [
+    "नवविंश",
+    "एकोनत्रिंश",
+    "ऊनत्रिंश"
+   ],
+   "trecho": "export.numbers[29] = {\n\tnumeral = \"२९\",\n\tcardinal = {\"नवविंशति\",\"एकोनत्रिंशत्\", \"ऊनत्रिंशत्\"},\n\tordinal = {\"नवविंश\",\"एकोनत्रिंश\", \"ऊनत्रिंश\"},\n}"
+  },
+  {
+   "n": 30,
+   "numeral": "३०",
+   "cardinal": [
+    "त्रिंशत्"
+   ],
+   "ordinal": [
+    "त्रिंश",
+    "त्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[30] = {\n\tnumeral = \"३०\",\n\tcardinal = \"त्रिंशत्\",\n\tordinal = {\"त्रिंश\",\"त्रिंशत्तम\"},\n\tmultiplier = \"त्रिंशद्धा\",\n}"
+  },
+  {
+   "n": 31,
+   "numeral": "३१",
+   "cardinal": [
+    "एकत्रिंशत्"
+   ],
+   "ordinal": [
+    "एकत्रिंश",
+    "एकत्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[31] = {\n\tnumeral = \"३१\",\n\tcardinal = \"एकत्रिंशत्\",\n\tordinal = {\"एकत्रिंश\",\"एकत्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 32,
+   "numeral": "३२",
+   "cardinal": [
+    "द्वात्रिंशत्"
+   ],
+   "ordinal": [
+    "द्वात्रिंश",
+    "द्वात्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[32] = {\n\tnumeral = \"३२\",\n\tcardinal = \"द्वात्रिंशत्\",\n\tordinal = {\"द्वात्रिंश\",\"द्वात्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 33,
+   "numeral": "३३",
+   "cardinal": [
+    "त्रयस्त्रिंशत्"
+   ],
+   "ordinal": [
+    "त्रयस्त्रिंश",
+    "त्रयस्त्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[33] = {\n\tnumeral = \"३३\",\n\tcardinal = \"त्रयस्त्रिंशत्\",\n\tordinal = {\"त्रयस्त्रिंश\",\"त्रयस्त्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 34,
+   "numeral": "३४",
+   "cardinal": [
+    "चतुस्त्रिंशत्"
+   ],
+   "ordinal": [
+    "चतुस्त्रिंश",
+    "चतुस्त्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[34] = {\n\tnumeral = \"३४\",\n\tcardinal = \"चतुस्त्रिंशत्\",\n\tordinal = {\"चतुस्त्रिंश\",\"चतुस्त्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 35,
+   "numeral": "३५",
+   "cardinal": [
+    "पञ्चत्रिंशत्"
+   ],
+   "ordinal": [
+    "पञ्चत्रिंश",
+    "पञ्चत्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[35] = {\n\tnumeral = \"३५\",\n\tcardinal = \"पञ्चत्रिंशत्\",\n\tordinal = {\"पञ्चत्रिंश\",\"पञ्चत्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 36,
+   "numeral": "३६",
+   "cardinal": [
+    "षट्त्रिंशत्"
+   ],
+   "ordinal": [
+    "षट्त्रिंश",
+    "षट्त्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[36] = {\n\tnumeral = \"३६\",\n\tcardinal = \"षट्त्रिंशत्\",\n\tordinal = {\"षट्त्रिंश\",\"षट्त्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 37,
+   "numeral": "३७",
+   "cardinal": [
+    "सप्तत्रिंशत्"
+   ],
+   "ordinal": [
+    "सप्तत्रिंश",
+    "सप्तत्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[37] = {\n\tnumeral = \"३७\",\n\tcardinal = \"सप्तत्रिंशत्\",\n\tordinal = {\"सप्तत्रिंश\",\"सप्तत्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 38,
+   "numeral": "३८",
+   "cardinal": [
+    "अष्टात्रिंशत्"
+   ],
+   "ordinal": [
+    "अष्टात्रिंश",
+    "अष्टात्रिंशत्तम"
+   ],
+   "trecho": "export.numbers[38] = {\n\tnumeral = \"३८\",\n\tcardinal = \"अष्टात्रिंशत्\",\n\tordinal = {\"अष्टात्रिंश\",\"अष्टात्रिंशत्तम\"},\n}"
+  },
+  {
+   "n": 39,
+   "numeral": "३९",
+   "cardinal": [
+    "नवत्रिंशत्",
+    "एकोनचत्वारिंशत्",
+    "ऊनचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "नवत्रिंश",
+    "एकोनचत्वारिंश",
+    "ऊनचत्वारिंश"
+   ],
+   "trecho": "export.numbers[39] = {\n\tnumeral = \"३९\",\n\tcardinal = {\"नवत्रिंशत्\",\"एकोनचत्वारिंशत्\", \"ऊनचत्वारिंशत्\"},\n\tordinal = {\"नवत्रिंश\",\"एकोनचत्वारिंश\", \"ऊनचत्वारिंश\"},\n}"
+  },
+  {
+   "n": 40,
+   "numeral": "४०",
+   "cardinal": [
+    "चत्वारिंशत्"
+   ],
+   "ordinal": [
+    "चत्वारिंश",
+    "चत्वारिंशत्तम"
+   ],
+   "trecho": "export.numbers[40] = {\n\tnumeral = \"४०\",\n\tcardinal = \"चत्वारिंशत्\",\n\tordinal = {\"चत्वारिंश\",\"चत्वारिंशत्तम\"},\n}"
+  },
+  {
+   "n": 41,
+   "numeral": "४१",
+   "cardinal": [
+    "एकचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "एकचत्वारिंश"
+   ],
+   "trecho": "export.numbers[41] = {\n\tnumeral = \"४१\",\n\tcardinal = \"एकचत्वारिंशत्\",\n\tordinal = \"एकचत्वारिंश\",\n}"
+  },
+  {
+   "n": 42,
+   "numeral": "४२",
+   "cardinal": [
+    "द्विचत्वारिंशत्",
+    "द्वाचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "द्विचत्वारिंश",
+    "द्वाचत्वारिंश"
+   ],
+   "trecho": "export.numbers[42] = {\n\tnumeral = \"४२\",\n\tcardinal = {\"द्विचत्वारिंशत्\", \"द्वाचत्वारिंशत्\"},\n\tordinal = {\"द्विचत्वारिंश\",\"द्वाचत्वारिंश\"},\n}"
+  },
+  {
+   "n": 43,
+   "numeral": "४३",
+   "cardinal": [
+    "त्रिचत्वारिंशत्",
+    "त्रयश्चत्वारिंशत्"
+   ],
+   "ordinal": [
+    "त्रिचत्वारिंश",
+    "त्रयश्चत्वारिंश"
+   ],
+   "trecho": "export.numbers[43] = {\n\tnumeral = \"४३\",\n\tcardinal = {\"त्रिचत्वारिंशत्\", \"त्रयश्चत्वारिंशत्\"},\n\tordinal = {\"त्रिचत्वारिंश\",\"त्रयश्चत्वारिंश\"},\n}"
+  },
+  {
+   "n": 44,
+   "numeral": "४४",
+   "cardinal": [
+    "चतुश्चत्वारिंशत्"
+   ],
+   "ordinal": [
+    "चतुश्चत्वारिंश"
+   ],
+   "trecho": "export.numbers[44] = {\n\tnumeral = \"४४\",\n\tcardinal = \"चतुश्चत्वारिंशत्\",\n\tordinal = \"चतुश्चत्वारिंश\",\n}"
+  },
+  {
+   "n": 45,
+   "numeral": "४५",
+   "cardinal": [
+    "पञ्चचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "पञ्चचत्वारिंश"
+   ],
+   "trecho": "export.numbers[45] = {\n\tnumeral = \"४५\",\n\tcardinal = \"पञ्चचत्वारिंशत्\",\n\tordinal = \"पञ्चचत्वारिंश\",\n}"
+  },
+  {
+   "n": 46,
+   "numeral": "४६",
+   "cardinal": [
+    "षट्चत्वारिंशत्"
+   ],
+   "ordinal": [
+    "षट्चत्वारिंश"
+   ],
+   "trecho": "export.numbers[46] = {\n\tnumeral = \"४६\",\n\tcardinal = \"षट्चत्वारिंशत्\",\n\tordinal = \"षट्चत्वारिंश\",\n}"
+  },
+  {
+   "n": 47,
+   "numeral": "४७",
+   "cardinal": [
+    "सप्तचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "सप्तचत्वारिंश"
+   ],
+   "trecho": "export.numbers[47] = {\n\tnumeral = \"४७\",\n\tcardinal = \"सप्तचत्वारिंशत्\",\n\tordinal = \"सप्तचत्वारिंश\",\n}"
+  },
+  {
+   "n": 48,
+   "numeral": "४८",
+   "cardinal": [
+    "अष्टचत्वारिंशत्",
+    "अष्टाचत्वारिंशत्"
+   ],
+   "ordinal": [
+    "अष्टचत्वारिंश",
+    "अष्टाचत्वारिंश"
+   ],
+   "trecho": "export.numbers[48] = {\n\tnumeral = \"४८\",\n\tcardinal = {\"अष्टचत्वारिंशत्\", \"अष्टाचत्वारिंशत्\"},\n\tordinal = {\"अष्टचत्वारिंश\",\"अष्टाचत्वारिंश\"},\n}"
+  },
+  {
+   "n": 49,
+   "numeral": "४९",
+   "cardinal": [
+    "नवचत्वारिंशत्",
+    "एकोनपञ्चाशत्",
+    "ऊनपञ्चाशत्"
+   ],
+   "ordinal": [
+    "नवचत्वारिंश",
+    "एकोनपञ्चाशत्तम",
+    "ऊनपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[49] = {\n\tnumeral = \"४९\",\n\tcardinal = {\"नवचत्वारिंशत्\",\"एकोनपञ्चाशत्\", \"ऊनपञ्चाशत्\"},\n\tordinal = {\"नवचत्वारिंश\",\"एकोनपञ्चाशत्तम\",\"ऊनपञ्चाशत्तम\"},\n}"
+  },
+  {
+   "n": 50,
+   "numeral": "५०",
+   "cardinal": [
+    "पञ्चाशत्"
+   ],
+   "ordinal": [
+    "पञ्चाशत्तम",
+    "पञ्चाश"
+   ],
+   "trecho": "export.numbers[50] = {\n\tnumeral = \"५०\",\n\tcardinal = \"पञ्चाशत्\",\n\tordinal = {\"पञ्चाशत्तम\",\"पञ्चाश\"},\n\tmultiplier = \"पञ्चाशद्धा\",\n\tdistributive = \"पञ्चाशच्छस्\"\n}"
+  },
+  {
+   "n": 51,
+   "numeral": "५१",
+   "cardinal": [
+    "एकपञ्चाशत्"
+   ],
+   "ordinal": [
+    "एकपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[51] = {\n\tnumeral = \"५१\",\n\tcardinal = \"एकपञ्चाशत्\",\n\tordinal = \"एकपञ्चाशत्तम\",\n}"
+  },
+  {
+   "n": 52,
+   "numeral": "५२",
+   "cardinal": [
+    "द्विपञ्चाशत्",
+    "द्वापञ्चाशत्"
+   ],
+   "ordinal": [
+    "द्विपञ्चाशत्तम",
+    "द्वापञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[52] = {\n\tnumeral = \"५२\",\n\tcardinal = {\"द्विपञ्चाशत्\", \"द्वापञ्चाशत्\"},\n\tordinal = {\"द्विपञ्चाशत्तम\",\"द्वापञ्चाशत्तम\"},\n}"
+  },
+  {
+   "n": 53,
+   "numeral": "५३",
+   "cardinal": [
+    "त्रिपञ्चाशत्",
+    "त्रयःपञ्चाशत्"
+   ],
+   "ordinal": [
+    "त्रिपञ्चाशत्तम",
+    "त्रयःपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[53] = {\n\tnumeral = \"५३\",\n\tcardinal = {\"त्रिपञ्चाशत्\", \"त्रयःपञ्चाशत्\"},\n\tordinal = {\"त्रिपञ्चाशत्तम\",\"त्रयःपञ्चाशत्तम\"},\n}"
+  },
+  {
+   "n": 54,
+   "numeral": "५४",
+   "cardinal": [
+    "चतुःपञ्चाशत्"
+   ],
+   "ordinal": [
+    "चतुःपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[54] = {\n\tnumeral = \"५४\",\n\tcardinal = \"चतुःपञ्चाशत्\",\n\tordinal = \"चतुःपञ्चाशत्तम\",\n}"
+  },
+  {
+   "n": 55,
+   "numeral": "५५",
+   "cardinal": [
+    "पञ्चपञ्चाशत्"
+   ],
+   "ordinal": [
+    "पञ्चपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[55] = {\n\tnumeral = \"५५\",\n\tcardinal = \"पञ्चपञ्चाशत्\",\n\tordinal = \"पञ्चपञ्चाशत्तम\",\n}"
+  },
+  {
+   "n": 56,
+   "numeral": "५६",
+   "cardinal": [
+    "षट्पञ्चाशत्"
+   ],
+   "ordinal": [
+    "षट्पञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[56] = {\n\tnumeral = \"५६\",\n\tcardinal = \"षट्पञ्चाशत्\",\n\tordinal = \"षट्पञ्चाशत्तम\",\n}"
+  },
+  {
+   "n": 57,
+   "numeral": "५७",
+   "cardinal": [
+    "सप्तपञ्चाशत्"
+   ],
+   "ordinal": [
+    "सप्तपञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[57] = {\n\tnumeral = \"५७\",\n\tcardinal = \"सप्तपञ्चाशत्\",\n\tordinal = \"सप्तपञ्चाशत्तम\",\n}"
+  },
+  {
+   "n": 58,
+   "numeral": "५८",
+   "cardinal": [
+    "अष्टपञ्चाशत्",
+    "अष्टापञ्चाशत्"
+   ],
+   "ordinal": [
+    "अष्टपञ्चाशत्तम",
+    "अष्टापञ्चाशत्तम"
+   ],
+   "trecho": "export.numbers[58] = {\n\tnumeral = \"५८\",\n\tcardinal = {\"अष्टपञ्चाशत्\", \"अष्टापञ्चाशत्\"},\n\tordinal = {\"अष्टपञ्चाशत्तम\",\"अष्टापञ्चाशत्तम\"},\n}"
+  },
+  {
+   "n": 59,
+   "numeral": "५९",
+   "cardinal": [
+    "नवपञ्चाशत्",
+    "एकोनषष्टि",
+    "ऊनषष्टि"
+   ],
+   "ordinal": [
+    "नवपञ्चाशत्तम",
+    "एकोनषष्टितम",
+    "ऊनषष्टितम"
+   ],
+   "trecho": "export.numbers[59] = {\n\tnumeral = \"५९\",\n\tcardinal = {\"नवपञ्चाशत्\",\"एकोनषष्टि\", \"ऊनषष्टि\"},\n\tordinal = {\"नवपञ्चाशत्तम\",\"एकोनषष्टितम\",\"ऊनषष्टितम\"},\n}"
+  },
+  {
+   "n": 60,
+   "numeral": "६०",
+   "cardinal": [
+    "षष्टि"
+   ],
+   "ordinal": [
+    "षष्टितम",
+    "षष्ट"
+   ],
+   "trecho": "export.numbers[60] = {\n\tnumeral = \"६०\",\n\tcardinal = \"षष्टि\",\n\tordinal = {\"षष्टितम\",\"षष्ट\"},\n\tmultiplier = \"षष्टिधा\",\n}"
+  },
+  {
+   "n": 61,
+   "numeral": "६१",
+   "cardinal": [
+    "एकषष्टि"
+   ],
+   "ordinal": [
+    "एकषष्टितम"
+   ],
+   "trecho": "export.numbers[61] = {\n\tnumeral = \"६१\",\n\tcardinal = \"एकषष्टि\",\n\tordinal = \"एकषष्टितम\",\n}"
+  },
+  {
+   "n": 62,
+   "numeral": "६२",
+   "cardinal": [
+    "द्विषष्टि",
+    "द्वाषष्टि"
+   ],
+   "ordinal": [
+    "द्विषष्टितम",
+    "द्वाषष्टितम"
+   ],
+   "trecho": "export.numbers[62] = {\n\tnumeral = \"६२\",\n\tcardinal = {\"द्विषष्टि\", \"द्वाषष्टि\"},\n\tordinal = {\"द्विषष्टितम\",\"द्वाषष्टितम\"},\n}"
+  },
+  {
+   "n": 63,
+   "numeral": "६३",
+   "cardinal": [
+    "त्रिषष्टि",
+    "त्रयःषष्टि"
+   ],
+   "ordinal": [
+    "त्रिषष्टितम",
+    "त्रयःषष्टितम"
+   ],
+   "trecho": "export.numbers[63] = {\n\tnumeral = \"६३\",\n\tcardinal = {\"त्रिषष्टि\", \"त्रयःषष्टि\"},\n\tordinal = {\"त्रिषष्टितम\",\"त्रयःषष्टितम\"},\n\tmultiplier = \"त्रिषष्टिधा\",\n}"
+  },
+  {
+   "n": 64,
+   "numeral": "६४",
+   "cardinal": [
+    "चतुष्षष्टि"
+   ],
+   "ordinal": [
+    "चतुष्षष्टितम"
+   ],
+   "trecho": "export.numbers[64] = {\n\tnumeral = \"६४\",\n\tcardinal = \"चतुष्षष्टि\",\n\tordinal = \"चतुष्षष्टितम\",\n}"
+  },
+  {
+   "n": 65,
+   "numeral": "६५",
+   "cardinal": [
+    "पञ्चषष्टि"
+   ],
+   "ordinal": [
+    "पञ्चषष्टितम"
+   ],
+   "trecho": "export.numbers[65] = {\n\tnumeral = \"६५\",\n\tcardinal = \"पञ्चषष्टि\",\n\tordinal = \"पञ्चषष्टितम\",\n}"
+  },
+  {
+   "n": 66,
+   "numeral": "६६",
+   "cardinal": [
+    "षट्षष्टि"
+   ],
+   "ordinal": [
+    "षट्षष्टितम"
+   ],
+   "trecho": "export.numbers[66] = {\n\tnumeral = \"६६\",\n\tcardinal = \"षट्षष्टि\",\n\tordinal = \"षट्षष्टितम\",\n}"
+  },
+  {
+   "n": 67,
+   "numeral": "६७",
+   "cardinal": [
+    "सप्तषष्टि"
+   ],
+   "ordinal": [
+    "सप्तषष्टितम"
+   ],
+   "trecho": "export.numbers[67] = {\n\tnumeral = \"६७\",\n\tcardinal = \"सप्तषष्टि\",\n\tordinal = \"सप्तषष्टितम\",\n}"
+  },
+  {
+   "n": 68,
+   "numeral": "६८",
+   "cardinal": [
+    "अष्टषष्टि",
+    "अष्टाषष्टि"
+   ],
+   "ordinal": [
+    "अष्टषष्टितम",
+    "अष्टाषष्टितम"
+   ],
+   "trecho": "export.numbers[68] = {\n\tnumeral = \"६८\",\n\tcardinal = {\"अष्टषष्टि\", \"अष्टाषष्टि\"},\n\tordinal = {\"अष्टषष्टितम\",\"अष्टाषष्टितम\"},\n}"
+  },
+  {
+   "n": 69,
+   "numeral": "६९",
+   "cardinal": [
+    "नवषष्टि",
+    "एकोनसप्तति",
+    "ऊनसप्तति"
+   ],
+   "ordinal": [
+    "नवषष्टितम",
+    "एकोनसप्ततितम",
+    "ऊनसप्ततितम"
+   ],
+   "trecho": "export.numbers[69] = {\n\tnumeral = \"६९\",\n\tcardinal = {\"नवषष्टि\",\"एकोनसप्तति\", \"ऊनसप्तति\"},\n\tordinal = {\"नवषष्टितम\",\"एकोनसप्ततितम\",\"ऊनसप्ततितम\"},\n}"
+  },
+  {
+   "n": 70,
+   "numeral": "७०",
+   "cardinal": [
+    "सप्तति"
+   ],
+   "ordinal": [
+    "सप्ततितम",
+    "सप्तत"
+   ],
+   "trecho": "export.numbers[70] = {\n\tnumeral = \"७०\",\n\tcardinal = \"सप्तति\",\n\tordinal = {\"सप्ततितम\",\"सप्तत\"},\n\tmultiplier = \"सप्ततिधा\",\n}"
+  },
+  {
+   "n": 71,
+   "numeral": "७१",
+   "cardinal": [
+    "एकसप्तति"
+   ],
+   "ordinal": [
+    "एकसप्ततितम"
+   ],
+   "trecho": "export.numbers[71] = {\n\tnumeral = \"७१\",\n\tcardinal = \"एकसप्तति\",\n\tordinal = \"एकसप्ततितम\",\n}"
+  },
+  {
+   "n": 72,
+   "numeral": "७२",
+   "cardinal": [
+    "द्विसप्तति",
+    "द्वासप्तति"
+   ],
+   "ordinal": [
+    "द्विसप्ततितम",
+    "द्वासप्ततितम"
+   ],
+   "trecho": "export.numbers[72] = {\n\tnumeral = \"७२\",\n\tcardinal = {\"द्विसप्तति\", \"द्वासप्तति\"},\n\tordinal = {\"द्विसप्ततितम\",\"द्वासप्ततितम\"},\n}"
+  },
+  {
+   "n": 73,
+   "numeral": "७३",
+   "cardinal": [
+    "त्रिसप्तति",
+    "त्रयस्सप्तति"
+   ],
+   "ordinal": [
+    "त्रिसप्ततितम",
+    "त्रयस्सप्ततितम"
+   ],
+   "trecho": "export.numbers[73] = {\n\tnumeral = \"७३\",\n\tcardinal = {\"त्रिसप्तति\", \"त्रयस्सप्तति\"},\n\tordinal = {\"त्रिसप्ततितम\",\"त्रयस्सप्ततितम\"},\n}"
+  },
+  {
+   "n": 74,
+   "numeral": "७४",
+   "cardinal": [
+    "चतुस्सप्तति"
+   ],
+   "ordinal": [
+    "चतुस्सप्ततितम"
+   ],
+   "trecho": "export.numbers[74] = {\n\tnumeral = \"७४\",\n\tcardinal = \"चतुस्सप्तति\",\n\tordinal = \"चतुस्सप्ततितम\",\n}"
+  },
+  {
+   "n": 75,
+   "numeral": "७५",
+   "cardinal": [
+    "पञ्चसप्तति"
+   ],
+   "ordinal": [
+    "पञ्चसप्ततितम"
+   ],
+   "trecho": "export.numbers[75] = {\n\tnumeral = \"७५\",\n\tcardinal = \"पञ्चसप्तति\",\n\tordinal = \"पञ्चसप्ततितम\",\n}"
+  },
+  {
+   "n": 76,
+   "numeral": "७६",
+   "cardinal": [
+    "षट्सप्तति"
+   ],
+   "ordinal": [
+    "षट्सप्ततितम"
+   ],
+   "trecho": "export.numbers[76] = {\n\tnumeral = \"७६\",\n\tcardinal = \"षट्सप्तति\",\n\tordinal = \"षट्सप्ततितम\",\n}"
+  },
+  {
+   "n": 77,
+   "numeral": "७७",
+   "cardinal": [
+    "सप्तसप्तति"
+   ],
+   "ordinal": [
+    "सप्तसप्ततितम"
+   ],
+   "trecho": "export.numbers[77] = {\n\tnumeral = \"७७\",\n\tcardinal = \"सप्तसप्तति\",\n\tordinal = \"सप्तसप्ततितम\",\n}"
+  },
+  {
+   "n": 78,
+   "numeral": "७८",
+   "cardinal": [
+    "अष्टसप्तति",
+    "अष्टासप्तति"
+   ],
+   "ordinal": [
+    "अष्टसप्ततितम",
+    "अष्टासप्ततितम"
+   ],
+   "trecho": "export.numbers[78] = {\n\tnumeral = \"७८\",\n\tcardinal = {\"अष्टसप्तति\", \"अष्टासप्तति\"},\n\tordinal = {\"अष्टसप्ततितम\",\"अष्टासप्ततितम\"},\n}"
+  },
+  {
+   "n": 79,
+   "numeral": "७९",
+   "cardinal": [
+    "नवसप्तति",
+    "एकोनाशीति",
+    "ऊनाशीति"
+   ],
+   "ordinal": [
+    "नवसप्ततितम",
+    "एकोनाशीतितम",
+    "ऊनाशीतितम"
+   ],
+   "trecho": "export.numbers[79] = {\n\tnumeral = \"७९\",\n\tcardinal = {\"नवसप्तति\",\"एकोनाशीति\", \"ऊनाशीति\"},\n\tordinal = {\"नवसप्ततितम\",\"एकोनाशीतितम\",\"ऊनाशीतितम\"},\n}"
+  },
+  {
+   "n": 80,
+   "numeral": "८०",
+   "cardinal": [
+    "अशीति"
+   ],
+   "ordinal": [
+    "अशीतितम",
+    "अशीत"
+   ],
+   "trecho": "export.numbers[80] = {\n\tnumeral = \"८०\",\n\tcardinal = \"अशीति\",\n\tordinal = {\"अशीतितम\",\"अशीत\"},\n}"
+  },
+  {
+   "n": 81,
+   "numeral": "८१",
+   "cardinal": [
+    "एकाशीति"
+   ],
+   "ordinal": [
+    "एकाशीतितम"
+   ],
+   "trecho": "export.numbers[81] = {\n\tnumeral = \"८१\",\n\tcardinal = \"एकाशीति\",\n\tordinal = \"एकाशीतितम\",\n}"
+  },
+  {
+   "n": 82,
+   "numeral": "८२",
+   "cardinal": [
+    "द्व्यशीति"
+   ],
+   "ordinal": [
+    "द्व्यशीतितम"
+   ],
+   "trecho": "export.numbers[82] = {\n\tnumeral = \"८२\",\n\tcardinal = \"द्व्यशीति\",\n\tordinal = \"द्व्यशीतितम\",\n}"
+  },
+  {
+   "n": 83,
+   "numeral": "८३",
+   "cardinal": [
+    "त्र्यशीति"
+   ],
+   "ordinal": [
+    "त्र्यशीतितम"
+   ],
+   "trecho": "export.numbers[83] = {\n\tnumeral = \"८३\",\n\tcardinal = \"त्र्यशीति\",\n\tordinal = \"त्र्यशीतितम\",\n}"
+  },
+  {
+   "n": 84,
+   "numeral": "८४",
+   "cardinal": [
+    "चतुरशीति"
+   ],
+   "ordinal": [
+    "चतुरशीतितम"
+   ],
+   "trecho": "export.numbers[84] = {\n\tnumeral = \"८४\",\n\tcardinal = \"चतुरशीति\",\n\tordinal = \"चतुरशीतितम\",\n}"
+  },
+  {
+   "n": 85,
+   "numeral": "८५",
+   "cardinal": [
+    "पञ्चाशीति"
+   ],
+   "ordinal": [
+    "पञ्चाशीतितम"
+   ],
+   "trecho": "export.numbers[85] = {\n\tnumeral = \"८५\",\n\tcardinal = \"पञ्चाशीति\",\n\tordinal = \"पञ्चाशीतितम\",\n}"
+  },
+  {
+   "n": 86,
+   "numeral": "८६",
+   "cardinal": [
+    "षडशीति"
+   ],
+   "ordinal": [
+    "षडशीतितम"
+   ],
+   "trecho": "export.numbers[86] = {\n\tnumeral = \"८६\",\n\tcardinal = \"षडशीति\",\n\tordinal = \"षडशीतितम\",\n}"
+  },
+  {
+   "n": 87,
+   "numeral": "८७",
+   "cardinal": [
+    "सप्ताशीति"
+   ],
+   "ordinal": [
+    "सप्ताशीतितम"
+   ],
+   "trecho": "export.numbers[87] = {\n\tnumeral = \"८७\",\n\tcardinal = \"सप्ताशीति\",\n\tordinal = \"सप्ताशीतितम\",\n}"
+  },
+  {
+   "n": 88,
+   "numeral": "८८",
+   "cardinal": [
+    "अष्टाशीति"
+   ],
+   "ordinal": [
+    "अष्टाशीतितम"
+   ],
+   "trecho": "export.numbers[88] = {\n\tnumeral = \"८८\",\n\tcardinal = \"अष्टाशीति\",\n\tordinal = \"अष्टाशीतितम\",\n}"
+  },
+  {
+   "n": 89,
+   "numeral": "८९",
+   "cardinal": [
+    "नवाशीति",
+    "एकोननवति",
+    "ऊननवति"
+   ],
+   "ordinal": [
+    "नवाशीतितम",
+    "एकोननवतितम",
+    "ऊननवतितम"
+   ],
+   "trecho": "export.numbers[89] = {\n\tnumeral = \"८९\",\n\tcardinal = {\"नवाशीति\",\"एकोननवति\",\"ऊननवति\"},\n\tordinal = {\"नवाशीतितम\",\"एकोननवतितम\",\"ऊननवतितम\"},\n}"
+  },
+  {
+   "n": 90,
+   "numeral": "९०",
+   "cardinal": [
+    "नवति"
+   ],
+   "ordinal": [
+    "नवतितम",
+    "नवत"
+   ],
+   "trecho": "export.numbers[90] = {\n\tnumeral = \"९०\",\n\tcardinal = \"नवति\",\n\tordinal = {\"नवतितम\",\"नवत\"},\n}"
+  },
+  {
+   "n": 91,
+   "numeral": "९१",
+   "cardinal": [
+    "एकनवति"
+   ],
+   "ordinal": [
+    "एकनवतितम"
+   ],
+   "trecho": "export.numbers[91] = {\n\tnumeral = \"९१\",\n\tcardinal = \"एकनवति\",\n\tordinal = \"एकनवतितम\",\n}"
+  },
+  {
+   "n": 92,
+   "numeral": "९२",
+   "cardinal": [
+    "द्विनवति",
+    "द्वानवति"
+   ],
+   "ordinal": [
+    "द्विनवतितम",
+    "द्वानवतितम"
+   ],
+   "trecho": "export.numbers[92] = {\n\tnumeral = \"९२\",\n\tcardinal = {\"द्विनवति\", \"द्वानवति\"},\n\tordinal = {\"द्विनवतितम\",\"द्वानवतितम\"},\n}"
+  },
+  {
+   "n": 93,
+   "numeral": "९३",
+   "cardinal": [
+    "त्रिनवति",
+    "त्रयोनवति"
+   ],
+   "ordinal": [
+    "त्रिनवतितम",
+    "त्रयोनवतितम"
+   ],
+   "trecho": "export.numbers[93] = {\n\tnumeral = \"९३\",\n\tcardinal = {\"त्रिनवति\", \"त्रयोनवति\"},\n\tordinal = {\"त्रिनवतितम\",\"त्रयोनवतितम\"},\n}"
+  },
+  {
+   "n": 94,
+   "numeral": "९४",
+   "cardinal": [
+    "चतुर्नवति"
+   ],
+   "ordinal": [
+    "चतुर्नवतितम"
+   ],
+   "trecho": "export.numbers[94] = {\n\tnumeral = \"९४\",\n\tcardinal = \"चतुर्नवति\",\n\tordinal = \"चतुर्नवतितम\",\n}"
+  },
+  {
+   "n": 95,
+   "numeral": "९५",
+   "cardinal": [
+    "पञ्चनवति"
+   ],
+   "ordinal": [
+    "पञ्चनवतितम"
+   ],
+   "trecho": "export.numbers[95] = {\n\tnumeral = \"९५\",\n\tcardinal = \"पञ्चनवति\",\n\tordinal = \"पञ्चनवतितम\",\n}"
+  },
+  {
+   "n": 96,
+   "numeral": "९६",
+   "cardinal": [
+    "षण्णवति"
+   ],
+   "ordinal": [
+    "षण्णवतितम"
+   ],
+   "trecho": "export.numbers[96] = {\n\tnumeral = \"९६\",\n\tcardinal = \"षण्णवति\",\n\tordinal = \"षण्णवतितम\",\n}"
+  },
+  {
+   "n": 97,
+   "numeral": "९७",
+   "cardinal": [
+    "सप्तनवति"
+   ],
+   "ordinal": [
+    "सप्तनवतितम"
+   ],
+   "trecho": "export.numbers[97] = {\n\tnumeral = \"९७\",\n\tcardinal = \"सप्तनवति\",\n\tordinal = \"सप्तनवतितम\",\n}"
+  },
+  {
+   "n": 98,
+   "numeral": "९८",
+   "cardinal": [
+    "अष्टनवति",
+    "अष्टानवति"
+   ],
+   "ordinal": [
+    "अष्टनवतितम",
+    "अष्टानवतितम"
+   ],
+   "trecho": "export.numbers[98] = {\n\tnumeral = \"९८\",\n\tcardinal = {\"अष्टनवति\", \"अष्टानवति\"},\n\tordinal = {\"अष्टनवतितम\",\"अष्टानवतितम\"},\n}"
+  },
+  {
+   "n": 99,
+   "numeral": "९९",
+   "cardinal": [
+    "नवनवति",
+    "एकोनशत",
+    "ऊनशत"
+   ],
+   "ordinal": [
+    "नवनवतितम",
+    "एकोनशततम",
+    "ऊनशततम"
+   ],
+   "trecho": "export.numbers[99] = {\n\tnumeral = \"९९\",\n\tcardinal = {\"नवनवति\",\"एकोनशत\",\"ऊनशत\"},\n\tordinal = {\"नवनवतितम\",\"एकोनशततम\",\"ऊनशततम\"},\n}"
+  },
+  {
+   "n": 100,
+   "numeral": "१००",
+   "cardinal": [
+    "शत"
+   ],
+   "ordinal": [
+    "शततम"
+   ],
+   "trecho": "export.numbers[100] = {\n\tnumeral = \"१००\",\n\tcardinal = \"शत\",\n\tordinal = \"शततम\",\n\tmultiplier = \"शतधा\",\n\tdistributive = \"शतशस्\"\n}"
+  }
+ ]
+}

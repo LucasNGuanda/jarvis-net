@@ -4,6 +4,12 @@
 
 
 
+## Números de 1 a 100 no alemão e no sânscrito (23/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+- Aba Números nos dois idiomas, no motor comum. Alemão: caixas do Wiktionary + regra do DG21 (unidade + und + dezena). Sânscrito: fonte nova, o "Module:number list/data/sa" do Wiktionary (1 a 100 completos, com algarismos devanágari e formas a mais), cruzado na tela com a tabela da Wikipedia (32 de 34; 82 e 83 divergem, mostrados sem escolher).
+- Topo: a regra compacta passou a valer com cinco abas (o sânscrito quebrava "Leitura e tradução" em duas linhas); medido a 1280 px em sânscrito, alemão, russo, japonês, matemática, química e física.
+- Testes: tnumeros (82 ok; `--estraga` dá 8 falhas), tsim, tmaterias, tbusca, tacesso (atualizado: 4 abas no alemão), thome, tcreditos, ttutorialmaisa (201 ok), ttutorialja, tconversade, tconversasa; `confere-alemao` 0 falha; `gera-numeros` recusa dado estragado.
+- **Não feito:** voz de verdade (só voz falsa nos testes); regressão completa do site.
+
 ## α 9.9 (23/12/2026): aba Números do russo e do japonês no `main`
 - Publicada a pedido do autor ("Publica"). A próxima (α 10.0) é a centésima versão da alfa.
 

@@ -27,7 +27,7 @@
     ] },
     { parte: "Alemão", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "alfabeto, tabelas de sons, regras de ortografia e de gramática"],
-      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras; apêndice de falsos amigos entre o inglês e o alemão"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "pronúncia, classe, gênero, plural, declinação, definições e frases de exemplo das palavras; apêndice de falsos amigos entre o inglês e o alemão; caixas de números dos verbetes (aba Números)"],
       ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "frases dos temas de leitura e as falas dos personagens da aba Conversação; o autor e o número de cada frase aparecem na página que a usa"],
       ["Wikisource (alemão e inglês)", "https://wikisource.org/", "textos em domínio público", "um conto dos irmãos Grimm (Kinder- und Hausmärchen, edição de 1857) e a tradução inglesa de Margaret Hunt (1884); sete frases de A. Einstein, Zur Elektrodynamik bewegter Körper (Annalen der Physik, 1905), e a tradução inglesa de Meghnad Saha (1920)"],
     ] },
@@ -38,7 +38,7 @@
     ] },
     { parte: "Sânscrito", itens: [
       ["Wikipedia em inglês", "https://en.wikipedia.org/", "CC BY-SA 4.0 (e GFDL)", "escrita devanágari, gramática, compostos, numerais e métrica"],
-      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas de declinação e de conjugação, definições e o apêndice de sandhi"],
+      ["Wiktionary em inglês", "https://en.wiktionary.org/", "CC BY-SA 4.0 (e GFDL)", "tabelas de declinação e de conjugação, definições, o apêndice de sandhi e a tabela dos números de 1 a 100 (Module:number list/data/sa) da aba Números"],
       ["Wikisource (sânscrito e inglês)", "https://wikisource.org/", "textos em domínio público", "Bhagavad Gita (capítulos 1 e 2); W. D. Whitney, Sanskrit Grammar; traduções de Annie Besant (1922) e de Edwin Arnold (1885)"],
       ["Tatoeba", "https://tatoeba.org/", "CC BY 2.0 FR", "as falas dos personagens da aba Conversação; o autor e o número de cada frase aparecem na página"],
     ] },
