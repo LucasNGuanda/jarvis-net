@@ -11,9 +11,9 @@ let nok = 0, nfalha = 0; const ok = (c, m) => { if (c) { nok++; console.log('ok 
 
 /* os dados, lidos aqui à parte */
 global.window = {}; require('../assets/versoes-dados.js'); const V = global.window.VERSOES;
-const ESP = [...Array.from({ length: 116 }, (_, i) => `β ${Math.floor((i + 1) / 10)}.${(i + 1) % 10}`), ...Array.from({ length: 100 }, (_, i) => `α ${Math.floor((i + 1) / 10)}.${(i + 1) % 10}`)];
-ok(V.total === 216 && V.beta === 116 && V.alfa === 100 && V.lista.length === 216, `dados: 216 versões, 116 beta e 100 alfa (${V.total}, ${V.beta}, ${V.alfa})`);
-ok(V.lista.map((x) => x.v).join() === ESP.join(), 'dados: todas as versões, da β 0.1 à β 11.6 e da α 0.1 à α 10.0, em ordem');
+const NA = V.alfa; const ESP = [...Array.from({ length: 116 }, (_, i) => `β ${Math.floor((i + 1) / 10)}.${(i + 1) % 10}`), ...Array.from({ length: NA }, (_, i) => `α ${Math.floor((i + 1) / 10)}.${(i + 1) % 10}`)];
+ok(V.beta === 116 && V.alfa >= 100 && V.total === V.beta + V.alfa && V.lista.length === V.total, `dados: ${V.total} versões = 116 beta + ${V.alfa} alfa (pelo menos 100)`);
+ok(V.lista.map((x) => x.v).join() === ESP.join(), 'dados: todas as versões, da β 0.1 à β 11.6 e da α 0.1 à ' + ESP[ESP.length - 1] + ', em ordem');
 ok(V.lista.every((x, i) => !i || x.d >= V.lista[i - 1].d), 'dados: datas em ordem');
 ok(V.lista.every((x) => x.t && x.t.length > 3), 'dados: toda versão tem texto');
 ok(!V.lista.some((x) => /surpresa|segredo|escondid|easter/i.test(x.t)), 'dados: nenhum texto fala das surpresas');
@@ -66,11 +66,11 @@ ok(PN && PN.materias.fisica && PN.materias.matematica.temas > 100 && Object.valu
   ok(await p.evaluate(() => { const s = window.VERSAO; window.VERSAO = 'α 11.0'; const r = JARVIS.festaVersao(); window.VERSAO = s; return r === false && JARVIS.festaVersao() === true; }), 'selo: só nas versões α 10.x');
   const vs = await p.evaluate(() => ({ n: document.querySelectorAll('.vs-item').length, nums: [...document.querySelectorAll('.vs-nums b')].map((b) => +b.dataset.alvo), marcos: document.querySelectorAll('.vs-item.marco').length }));
   ok(vs.n === V.total, `linha do tempo: abre para o visitante com as ${V.total} versões (${vs.n})`);
-  ok(vs.nums[0] === 216 && vs.nums[1] === 116 && vs.nums[2] === 100, 'linha do tempo: contadores 216, 116 e 100 (' + vs.nums.join(', ') + ')');
-  const ESPM = ['β 0.1', 'β 10.0', 'β 11.6', 'α 0.1', 'α 8.4', 'α 10.0'];
+  ok(vs.nums[0] === V.total && vs.nums[1] === 116 && vs.nums[2] === V.alfa, `linha do tempo: contadores ${V.total}, 116 e ${V.alfa} (` + vs.nums.join(', ') + ')');
+  const ESPM = ['β 0.1', 'β 10.0', 'β 11.6', 'α 0.1', 'α 8.4', 'α 10.0', ...(V.lista[V.total - 1].v !== 'α 10.0' ? [V.lista[V.total - 1].v] : [])];
   ok(await p.evaluate((e) => [...document.querySelectorAll('.vs-item.marco')].map((x) => x.dataset.v).join() === e.join(), ESPM), 'linha do tempo: marcos = 1ª, 100ª, última da beta, 1ª da alfa, 200ª e a centésima da alfa');
   const conta = async (f, q) => p.evaluate(({ f, q }) => { document.querySelector(`[data-f="${f}"]`).click(); const i = document.querySelector('.vs-busca input'); i.value = q; i.dispatchEvent(new Event('input')); return document.querySelectorAll('.vs-item:not([hidden])').length; }, { f, q });
-  ok((await conta('β', '')) === 116 && (await conta('α', '')) === 100 && (await conta('marcos', '')) === 6, 'linha do tempo: filtros beta 116, alfa 100, marcos 6');
+  ok((await conta('β', '')) === 116 && (await conta('α', '')) === V.alfa && (await conta('marcos', '')) === ESPM.length, `linha do tempo: filtros beta 116, alfa ${V.alfa}, marcos ${ESPM.length}`);
   const nRusso = V.lista.filter((x) => (x.v + ' ' + x.t).toLowerCase().includes('russo')).length;
   ok((await conta('todas', 'russo')) === nRusso, `linha do tempo: busca "russo" acha ${nRusso}, como nos dados`);
   ok((await conta('todas', 'zzqq')) === 0 && (await p.evaluate(() => document.querySelector('.vs-conta').textContent)).includes('Nenhuma'), 'linha do tempo: busca sem resultado avisa');

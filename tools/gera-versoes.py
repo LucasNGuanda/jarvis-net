@@ -11,7 +11,7 @@ ela aparece, limpa por regras fixas:
 Os códigos de acesso são lidos do próprio assets/acesso-config.js com o node (os mesmos que o site usa).
 Limpeza: sai qualquer trecho de aprovação ou de pedido com nome de pessoa ("aprovado por …", "pedido do …"); sai menção a
 surpresas escondidas (o site nunca fala delas); nenhum código de acesso pode aparecer (lidos de assets/acesso-config.js).
-Só grava sem erro: as 116 betas e as 100 alfas têm de estar todas lá, com texto.
+Só grava sem erro: as 116 betas e todas as alfas até a VERSAO de assets/catalogo.js têm de estar lá, com texto (a versão nova só entra depois do commit dela).
 """
 import json, os, re, subprocess, sys
 
@@ -22,7 +22,10 @@ if git("rev-parse", "--is-shallow-repository").strip() == "true":
     sys.exit("histórico raso: rode `git fetch --unshallow` antes")
 linhas = [l.split("|", 2) for l in git("log", "main", "--reverse", "--format=%h|%ad|%s", "--date=short").splitlines()]
 
-ESPERA = [("β", f"{i // 10}.{i % 10}") for i in range(1, 117)] + [("α", f"{i // 10}.{i % 10}") for i in range(1, 101)]
+atual = re.search(r'VERSAO\s*=\s*"α (\d+)\.(\d)"', open(os.path.join(RAIZ, "assets/catalogo.js"), encoding="utf-8").read())
+if not atual: sys.exit("não achei a VERSAO em assets/catalogo.js")
+NA = int(atual.group(1)) * 10 + int(atual.group(2))  # quantas alfas até a versão atual
+ESPERA = [("β", f"{i // 10}.{i % 10}") for i in range(1, 117)] + [("α", f"{i // 10}.{i % 10}") for i in range(1, NA + 1)]
 SURPRESA = re.compile(r"surpresa|segredo|escondid|easter", re.I)
 js = "global.window={};require(process.argv[1]);const o=[];(function j(x){if(typeof x==='string'){if(x.length>=4)o.push(x)}else if(x&&typeof x==='object')Object.values(x).forEach(j)})(window.ACESSO_CFG.codigos);console.log(JSON.stringify(o))"
 codigos = set(json.loads(subprocess.run(["node", "-e", js, os.path.join(RAIZ, "assets/acesso-config.js")], capture_output=True, text=True, check=True).stdout))
