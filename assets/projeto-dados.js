@@ -1,0 +1,2 @@
+/* GERADO por tools/gera-projeto.js em 2026-12-23: não editar à mão. */
+window.PROJETO_NUM = {"data":"2026-12-23","materias":{"fisica":{"temas":125,"ex":1095,"labs":130,"chefoes":101},"matematica":{"temas":155,"ex":2263,"labs":296,"chefoes":153},"quimica":{"temas":106,"ex":1028,"labs":107,"chefoes":79},"russo":{"temas":25,"ex":359,"labs":102,"chefoes":25},"alemao":{"temas":29,"ex":464,"labs":202,"chefoes":29},"sanscrito":{"temas":22,"ex":352,"labs":78,"chefoes":22},"japones":{"temas":28,"ex":448,"labs":156,"chefoes":28},"abaco":{"temas":12,"ex":192,"labs":29,"chefoes":12}}};
