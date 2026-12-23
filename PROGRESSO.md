@@ -4,6 +4,11 @@
 
 
 
+
+## Painel "Progresso" no modo Ultimate (23/12/2026, branch, sem versão nova)
+- Pedido do autor: um painel a mais saindo do núcleo, com os raios, que leva à linha do tempo das versões. Feito: "Progresso", com o número de versões, depois das matérias; o canto "matérias abertas" continua contando só as matérias.
+- Testes: tultimate 179 ok (prova: sem o painel, 6 falhas), thome, tacesso e tcomemora sem falha. Não entra no `main` sozinho: vai junto com a próxima atualização.
+
 ## α 10.1 (23/12/2026)
 - Publicada a pedido do autor ("Publicar α 10.1"): a comemoração da α 10.0 no `main`. A linha do tempo foi gerada de novo depois do commit da α 10.1 (217 versões).
 
