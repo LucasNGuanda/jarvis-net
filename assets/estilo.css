@@ -292,10 +292,10 @@ table.tb th{color:var(--ink2);font-weight:600;font-size:13.5px}
 .aba.atual{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .aba svg{width:24px;height:24px}
 /* 23/12/2026: matéria com 6 abas (o Japonês, com a aba Números) aperta um pouco as abas, para nenhum nome quebrar em duas linhas a 1280 px */
-.abas-materia:has(> .aba:nth-child(6)) ~ .aba,.abas-materia:has(> .aba:nth-child(6)) .aba,.abas:has(.abas-materia > .aba:nth-child(6)) > .aba{padding:6px 5px;gap:4px;font-size:13.5px;white-space:nowrap}
-.topo:has(.abas-materia > .aba:nth-child(6)) #detalhes > button{white-space:nowrap}
-.topo:has(.abas-materia > .aba:nth-child(6)) nav a{padding-left:6px;padding-right:6px}
-.topo:has(.abas-materia > .aba:nth-child(6)) .aba svg{width:20px;height:20px}
+.abas-materia:has(> .aba:nth-child(5)) ~ .aba,.abas-materia:has(> .aba:nth-child(5)) .aba,.abas:has(.abas-materia > .aba:nth-child(5)) > .aba{padding:6px 5px;gap:4px;font-size:13.5px;white-space:nowrap}
+.topo:has(.abas-materia > .aba:nth-child(5)) #detalhes > button{white-space:nowrap}
+.topo:has(.abas-materia > .aba:nth-child(5)) nav a{padding-left:6px;padding-right:6px}
+.topo:has(.abas-materia > .aba:nth-child(5)) .aba svg{width:20px;height:20px}
 .versao{font:600 12px var(--f-text);color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px;white-space:nowrap}
 .mod.outra-area{display:none!important}
 .hero2{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;padding:4px 0 20px}
