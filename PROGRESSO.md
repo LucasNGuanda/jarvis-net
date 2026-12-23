@@ -4,6 +4,12 @@
 
 
 
+## Capítulo dos números de 1 a 100, russo e japonês (23/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+- Pedido do autor: "adicione 1 capítulo em cada idioma ensinando os números de 1 a 100 ... começa pelo russo e depois o japonês ... deixe animadinho bonitinho".
+- Feito: aba Números no Russo (`#/russo-numeros`) e no Japonês (`#/japones-numeros`), com motor comum (`assets/numeros-motor.js`): seis etapas animadas (tijolos, 11 a 19, dezenas, montador de 21 a 99, tabuleiro de 1 a 100, treino com chefão de 10 seguidas). Tudo vem das tabelas que o site já tinha com fonte (RG16 e JG14); o que é montagem do site está dito na tela.
+- Testes: `tnumeros` 41 ok, FALHAS (0); prova `--estraga` com 4 falhas; `tsim`, `tmaterias`, `tbusca`, `tacesso`, `thome`, `ttutorialja`, `tconversaja`, `tconversa` e `tcreditos` sem falha; fonte japonesa recortada sem caractere faltando; índice gerado (502 temas).
+- Não feito: alemão e sânscrito (o motor já serve); a voz de verdade (só voz falsa no teste); regressão completa do site.
+
 ## α 9.8 (22/12/2026): lições do Ábaco no `main`
 - Pedido do autor: "Publicar α 9.8". A branch entrou no `main` com as 12 lições do capítulo 1 do Ábaco (U01 a U12) e foi publicada.
 

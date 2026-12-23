@@ -23,12 +23,13 @@
   const calmo = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* passos: t = título, rota = para onde ir (sem rota, fica onde está), sel = o que acender, h = texto */
   const PASSOS = [
-    { t: "As abas do Japonês", rota: "#/japones-kana", sel: ".topo .abas", h: `No topo ficam as cinco abas: <b>Kana</b>, <b>Kanji</b>, <b>Gramática</b>, <b>Leitura e tradução</b> e <b>Conversação</b>. A casinha à esquerda volta para a tela inicial. Vou passear com você por elas: é só ir apertando <b>Próximo</b> (ou a seta →).` },
+    { t: "As abas do Japonês", rota: "#/japones-kana", sel: ".topo .abas", h: `No topo ficam as seis abas: <b>Kana</b>, <b>Kanji</b>, <b>Números</b>, <b>Gramática</b>, <b>Leitura e tradução</b> e <b>Conversação</b>. A casinha à esquerda volta para a tela inicial. Vou passear com você por elas: é só ir apertando <b>Próximo</b> (ou a seta →).` },
     { t: "Kana: a tabela", rota: "#/japones-kana", sel: ".kjx > div:first-child", h: `A tabela do hiragana e do katakana: a linha dá a consoante e a coluna dá a vogal. O botão em cima troca entre hiragana e katakana. <b>Clique numa letra</b> para abrir a ficha dela.` },
     { t: "Kana: a ficha da letra", rota: "#/japones-kana", sel: ".kj-fi", h: `Aqui aparece a ficha da letra escolhida: a leitura, a pronúncia, a mesma letra na outra escrita e as observações. O botão de ouvir usa a voz japonesa do navegador, se o computador tiver uma.` },
     { t: "Kana: o treino", rota: "#/japones-kana", sel: ".kj-tre", h: `O treino pergunta letra → leitura, leitura → letra ou hiragana ↔ katakana. Dá para escolher só algumas linhas. O placar vale só para a sessão.` },
     { t: "Kanji", rota: "#/japones-kanji", sel: ".kz-cx", h: `Os 80 kanji do primeiro ano: clique num kanji para ver o sentido, as leituras on e kun e o número de traços.` },
     { t: "Kanji: o treino", rota: "#/japones-kanji", sel: ".kz-tre", h: `E aqui o treino dos kanji, do mesmo jeito do treino do kana.` },
+    { t: "Números", rota: "#/japones-numeros", sel: ".nm-passos", h: `A aba <b>Números</b> ensina de 1 a 100 em seis etapas: os dez kanji, de 11 a 19, as dezenas, o montador (四 × 十 + 七 = 四十七), o tabuleiro de 1 a 100 e o treino, com um chefão de 10 acertos seguidos. Clique em qualquer número para ouvir.` },
     { t: "Gramática", rota: "#/japones", sel: ".modc", h: `A aba Gramática tem 20 lições (JG01 a JG20), das letras até os níveis de polidez. Agora vou abrir a primeira lição para mostrar como ela funciona.` },
     { t: "Uma lição: a pergunta", rota: "#/japones/JG01", sel: "#abertura", h: `Toda lição começa com uma <b>pergunta</b> para você pensar antes de estudar.` },
     { t: "Chuta antes de ver", rota: "#/japones/JG01", sel: ".chute", h: `O <b>“chuta antes de ver”</b>: escolha um palpite antes de ler a explicação. Errar aqui não conta nada; é só para você ver o que já sabia.` },
