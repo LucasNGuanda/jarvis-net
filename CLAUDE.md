@@ -697,3 +697,8 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - **Japonês** (`assets/sims/japones/numeros-cap.js`): 1 a 10, dezenas e 100 = escrita e leitura preferida da tabela "Japanese numerals" (`SIM.JA.NUMS.tab`), com as outras leituras da tabela na ficha (4 shi, 7 shichi, 9 ku…); 11 a 99 = o leitor do JG14 (`SIM.ja.nmLe`, medido 48 de 48); os blocos "四 × 十 + 七" são o jeito do site de mostrar a regra da fonte (dito na tela); o 17 aceita também jū shichi (a fonte escreve as duas). Resposta escrita: kanji, hiragana, katakana ou rōmaji. **Os textos que citam notas da fonte são `get` (calculados quando a página abre): calculados ao carregar o arquivo, quebravam a página, porque os dados ainda não existiam.**
 - **Topo com seis abas** (o Japonês agora): `estilo.css` aperta as abas só quando a matéria tem seis (`.abas-materia:has(> .aba:nth-child(6))`), para nada quebrar em duas linhas a 1280 px. O tutorial do Japonês fala de seis abas e ganhou um passo da aba Números.
 - Teste: `node tests/tnumeros.js` (41 verificações; os 100 números de cada idioma conferidos contra uma montagem feita no próprio teste, direto das tabelas; voz falsa; acesso). Prova: com `--estraga` (montagem dos números trocada de propósito) dá 4 falhas. **A voz de verdade nunca foi ouvida por mim.**
+
+## α 9.9 (23/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("Publica"): a aba Números (1 a 100) no russo e no japonês. **O que a seção "Capítulo dos números" diz estar na branch já está no `main` e publicado.**
+- **Próxima atualização = α 10.0, a centésima versão da alfa** (de α 0.1 a α 10.0, de 0,1 em 0,1). O autor pediu para comemorar nela.
+

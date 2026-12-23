@@ -4,6 +4,9 @@
 
 
 
+## α 9.9 (23/12/2026): aba Números do russo e do japonês no `main`
+- Publicada a pedido do autor ("Publica"). A próxima (α 10.0) é a centésima versão da alfa.
+
 ## Capítulo dos números de 1 a 100, russo e japonês (23/12/2026; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
 - Pedido do autor: "adicione 1 capítulo em cada idioma ensinando os números de 1 a 100 ... começa pelo russo e depois o japonês ... deixe animadinho bonitinho".
 - Feito: aba Números no Russo (`#/russo-numeros`) e no Japonês (`#/japones-numeros`), com motor comum (`assets/numeros-motor.js`): seis etapas animadas (tijolos, 11 a 19, dezenas, montador de 21 a 99, tabuleiro de 1 a 100, treino com chefão de 10 seguidas). Tudo vem das tabelas que o site já tinha com fonte (RG16 e JG14); o que é montagem do site está dito na tela.
