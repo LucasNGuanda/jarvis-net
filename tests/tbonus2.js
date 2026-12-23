@@ -56,7 +56,7 @@ const estadoBarra = (p) => p.evaluate(() => {
   ];
   for (const C of CASOS) {
     const p = await abre(ctx, C.ch), e = await estadoBarra(p);
-    ok(e.secoes.join() === 'cal,cont,erros,foco,notas,ferr', `${C.nome}: seções ${e.secoes.join()}`);
+    ok(e.secoes.join() === 'cal,proj,cont,erros,foco,notas,ferr', `${C.nome}: seções ${e.secoes.join()}`); /* α 10.0: "Números do projeto" (as matérias dela são conferidas no tests/tcomemora.js) */
     const vistos = [...new Set(e.mats)].sort(), esperados = C.mats.map((m) => NOMES[m]).sort();
     ok(JSON.stringify(vistos) === JSON.stringify(esperados), `${C.nome}: matérias nas listas ${vistos.join()} (esperado ${esperados.join()})`);
     for (const m of Object.keys(NOMES)) {
@@ -79,8 +79,8 @@ const estadoBarra = (p) => p.evaluate(() => {
   }
   /* visitante: só o calendário */
   { const p = await abre(ctx, []), e = await estadoBarra(p);
-    ok(e.secoes.join() === 'cal', 'visitante: seções ' + e.secoes.join());
-    ok(!e.links.length, 'visitante: sem links'); await p.close(); }
+    ok(e.secoes.join() === 'cal,proj', 'visitante: seções ' + e.secoes.join()); /* α 10.0: o visitante vê as versões, sem matéria nenhuma */
+    ok(!e.links.filter((h) => !/#\/versoes$/.test(h)).length, 'visitante: sem links (só o da linha do tempo, aberta a todos: ' + e.links.join(' ') + ')'); await p.close(); }
   /* um tema trancado nunca passa: com só química, J.podeTema da física e da matemática é falso */
   { const p = await abre(ctx, ['quimica']);
     const r = await p.evaluate(() => [JARVIS.podeTema('A01', 'quimica'), JARVIS.podeTema('A01', 'fisica'), JARVIS.podeTema('MB01', 'matematica'), JARVIS.podeTema('JG01', 'japones'), JARVIS.podeTema('ZZ99', 'quimica')]);

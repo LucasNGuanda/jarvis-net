@@ -188,6 +188,28 @@
       sv.querySelector(".jv-to-reflexo").setAttribute("d", d);
     },
   };
-  const FIGURAS = (window.FIGURAS = [planeta, galaxia, buraco, dna, pendulo, torii]);
+  /* Bolo da α 10.0 (centésima versão da alfa): bolo de dois andares em arame luminoso, dez velas com chamas que tremulam e faíscas subindo. */
+  let semB = 7; const aleB = () => ((semB = (semB * 16807) % 2147483647) / 2147483647);
+  const VELAS = Array.from({ length: 10 }, (_, i) => ({ x: -72 + i * 16, f: aleB() * 6.28, v: 5 + aleB() * 3 }));
+  const FAISCAS = Array.from({ length: 14 }, () => ({ x: -90 + aleB() * 180, v: 14 + aleB() * 16, f: aleB() * 100, r: 1 + aleB() * 1.6 }));
+  const bolo = {
+    id: "bolo", nome: "Bolo com dez velas",
+    svg() {
+      return `<svg class="jv-fig jv-bolo" viewBox="-160 -130 320 260" role="img" aria-label="Bolo de dois andares com dez velas acesas">
+        <ellipse cx="0" cy="104" rx="140" ry="12" class="jv-bo-prato"/>
+        <path d="M-120 34V96Q0 116 120 96V34" class="jv-bo-andar"/><ellipse cx="0" cy="34" rx="120" ry="16" class="jv-bo-topo"/>
+        <path d="M-120 52Q-100 66 -80 52T-40 52T0 52T40 52T80 52T120 52" class="jv-bo-cobertura"/>
+        <path d="M-86 -14V30Q0 46 86 30V-14" class="jv-bo-andar"/><ellipse cx="0" cy="-14" rx="86" ry="12" class="jv-bo-topo"/>
+        <path d="M-86 2Q-71 13 -57 2T-29 2T0 2T29 2T57 2T86 2" class="jv-bo-cobertura"/>
+        ${VELAS.map((v) => `<path d="M${v.x} -16V-44" class="jv-bo-vela"/><path class="jv-bo-chama" d=""/>`).join("")}
+        ${FAISCAS.map(() => `<circle class="jv-bo-faisca" r="1.4"/>`).join("")}</svg>`;
+    },
+    quadro(sv, t) {
+      sv.querySelectorAll(".jv-bo-chama").forEach((e, i) => { const v = VELAS[i], a = 1 + 0.18 * Math.sin(v.v * t + v.f), b = 2.2 * Math.sin(1.7 * v.v * t + v.f), x = v.x, y = -46;
+        e.setAttribute("d", `M${f1(x)} ${y}C${f1(x - 5)} ${f1(y - 6 * a)} ${f1(x + b - 1)} ${f1(y - 12 * a)} ${f1(x + b)} ${f1(y - 17 * a)}C${f1(x + b + 1)} ${f1(y - 12 * a)} ${f1(x + 5)} ${f1(y - 6 * a)} ${f1(x)} ${y}Z`); });
+      sv.querySelectorAll(".jv-bo-faisca").forEach((e, i) => { const p = FAISCAS[i], k = ((p.v * t + p.f) % 110) / 110, y = -60 - k * 66; e.setAttribute("cx", f1(p.x + 6 * Math.sin(3 * t + i))); e.setAttribute("cy", f1(y)); e.setAttribute("r", f1(p.r * (1 - k) + 0.3)); e.style.opacity = f1(1 - k); });
+    },
+  };
+  const FIGURAS = (window.FIGURAS = [planeta, galaxia, buraco, dna, pendulo, torii, bolo]);
   FIGURAS.porId = (id) => FIGURAS.find((f) => f.id === id) || FIGURAS.find((f) => f.padrao);
 })();

@@ -158,7 +158,7 @@ const COD = { adm: '55_admfreee_will', tester: 'beta8976_@freewill_choise', fisi
   await zera(); await digita('adm', COD.adm); await p.waitForTimeout(1500); await p.keyboard.press('Escape'); await p.waitForTimeout(600);
   conf(await p.evaluate(() => !document.querySelector('.anim-acesso') && location.hash === '#/home' && /\.ADM$/.test(document.querySelector('.jv-ver').textContent) && JARVIS.figuraCfg().id === 'buraconegro' && document.querySelector('.jv-ilu').style.visibility !== 'hidden'), 'ADM: Esc pula o buraco negro e já aplica o .ADM e a figura');
   await p.click('.jv-engrenagem'); await p.waitForTimeout(300);
-  conf((await p.evaluate(() => [...document.querySelectorAll('.jv-painel-figbt')].map((b) => b.dataset.fig).join(','))) === 'planeta,galaxia,buraconegro,dna,pendulo,torii', 'ADM: as 6 figuras no painel, com o buraco negro (α 8.5: DNA, pêndulo e torii)');
+  conf((await p.evaluate(() => [...document.querySelectorAll('.jv-painel-figbt')].map((b) => b.dataset.fig).join(','))) === 'planeta,galaxia,buraconegro,dna,pendulo,torii,bolo', 'ADM: as 7 figuras no painel, com o buraco negro (α 8.5: DNA, pêndulo e torii; α 10.0: bolo)');
   await p.click('.jv-painel-figbt[data-fig=buraconegro]'); await p.waitForTimeout(200); await p.keyboard.press('Escape');
   await p.evaluate(() => { const b = document.querySelector('.jv-ouro-bt'); b && b.click(); }); await p.waitForTimeout(1500);
   conf(await p.evaluate(() => document.querySelector('.jv').classList.contains('dourado') && JSON.parse(localStorage.getItem('jarvis:cor')) === 'dourado' && document.querySelectorAll('.jv-ouro-p').length > 0), 'ADM: título dourado ligado, salvo e soltando símbolos');
