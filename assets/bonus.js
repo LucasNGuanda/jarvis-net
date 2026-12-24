@@ -71,6 +71,7 @@
     { id: "proj", tit: "Números do projeto", req: "todos" }, /* α 10.0: as versões valem para todos; cada matéria só aparece para quem pode abri-la */
     { id: "cont", tit: "Continuar de onde parei", req: "algum" },
     { id: "erros", tit: "Refazer os erros com ●", req: "algum" },
+    { id: "sem", tit: "Revisão da semana", req: "algum" }, /* α 10.3 */
     { id: "foco", tit: "Foco rápido", req: "algum" },
     { id: "notas", tit: "Bloco de notas", req: "algum" },
     { id: "ferr", tit: "Ferramentas especiais", req: "algum" },
