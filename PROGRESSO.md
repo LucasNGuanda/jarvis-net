@@ -7,6 +7,10 @@
 
 
 
+
+## α 10.3 (24/12/2026)
+Juntadas ao `main` e publicadas, a pedido do autor, as seis ideias de 24/12/2026 (ver a seção logo abaixo).
+
 ## Ideias de 24/12/2026 (branch `claude/affectionate-volta-pgsek8`, fora do `main`)
 Pedido do autor: "faz os que você recomenda". Feito, um commit por ideia, sem versão nova (a versão sobe só ao juntar):
 - Enfeites de Natal na tela inicial (neve e gorro na figura central, de 20/12 a 06/01, desligáveis): `tnatal` 16 ok.
