@@ -105,10 +105,11 @@
       <div class="ap-rot">Tamanho do texto dos temas</div><div class="ap-ops" role="group" aria-label="Tamanho do texto">${TAMS.map((t) => `<button type="button" class="bt peq" data-ap="tam" data-v="${t}" aria-pressed="${a.tam === t}">${pct(t)}</button>`).join("")}</div>
       <div class="ap-rot">Cursor</div><div class="ap-ops" role="group" aria-label="Cursor">${CURSORES.map((c) => `<button type="button" class="bt peq" data-ap="cursor" data-v="${c.id}" aria-pressed="${a.cursor === c.id}">${c.nome}</button>`).join("")}</div>
       <p class="ap-nota" data-sem-cursor hidden>Com "reduzir movimento" ou tela de toque, o cursor fica o normal.</p>
-      <label class="jv-painel-linha ap-som"><input type="checkbox" data-ap="som"${a.som ? " checked" : ""}> sons de clique</label>`;
+      <label class="jv-painel-linha ap-som"><input type="checkbox" data-ap="som"${a.som ? " checked" : ""}> sons de clique</label>${J.natal && J.natal.epoca() ? `<label class="jv-painel-linha ap-natal"><input type="checkbox" data-natal${J.natal.desligado() ? "" : " checked"}> enfeites de Natal na tela inicial (até 6 de janeiro)</label>` : ""}`;
     const cab = painel.querySelector(".jv-painel-cab"); cab.after(sec);
     const pinta = () => { const b = ler(); sec.querySelector(".ap-resumo").textContent = "· " + [PALETAS.find((x) => x.id === b.paleta).nome, FONTES.find((x) => x.id === b.fonte).nome.replace(/ \(.*$/, ""), pct(b.tam)].join(", "); sec.querySelectorAll("button[data-ap]").forEach((x) => x.setAttribute("aria-pressed", String(String(b[x.dataset.ap]) === x.dataset.v))); sec.querySelector("[data-claro]").hidden = document.documentElement.dataset.tema !== "claro"; sec.querySelector("[data-sem-cursor]").hidden = !(calmo() || toque()); };
     sec.querySelectorAll("button[data-ap]").forEach((b) => b.addEventListener("click", () => { const c = b.dataset.ap; J.poeAparencia(c, c === "tam" ? +b.dataset.v : b.dataset.v); pinta(); }));
+    { const n = sec.querySelector("input[data-natal]"); if (n) n.addEventListener("change", (e) => J.natal.poe(e.target.checked)); }
     sec.querySelector("input[data-ap=som]").addEventListener("change", (e) => { J.poeAparencia("som", e.target.checked); if (e.target.checked) J.somPlim(); });
     pinta();
   };

@@ -1683,3 +1683,9 @@ body.ult-on{overflow:hidden}
 .bn-proj-tab thead th{color:var(--ink3);font-weight:500}
 .bn-proj-tab tbody th{text-align:left;font-weight:600;border-left:3px solid var(--c,var(--line));padding-left:6px}
 .bn-proj-tab tr.tot th,.bn-proj-tab tr.tot td{border-top:1px solid var(--line);font-weight:700}
+
+/* α 10.3: enfeites de Natal na tela inicial (assets/natal.js), de 20/12 a 06/01 */
+.jv-neve{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.jv-ilu{position:relative}
+.jv-gorro{position:absolute;left:50%;top:0;width:28%;max-width:120px;transform:translate(-12%,-38%) rotate(-14deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.jv-ilu:has(.jv-globo) .jv-gorro{top:8%}

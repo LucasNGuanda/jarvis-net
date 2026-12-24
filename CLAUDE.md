@@ -733,3 +733,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 
 ## α 10.2 (24/12/2026)
 - A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("posta o negócio progresso no Ultimate"): o painel Progresso no modo Ultimate, que leva à linha do tempo das versões, e o comando de voz que o abre.
+
+## Ideias de 24/12/2026 (pedido do autor: "faz os que você recomenda"; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+- **Enfeites de Natal** (`assets/natal.js`, `J.natal`): de 20/12 a 06/01 (data do computador), neve caindo atrás da interface (`.jv-neve`, canvas com pointer-events: none, como o céu; para durante a animação de tela cheia) e um gorro em cima da figura central (`.jv-gorro`; volta quando a figura é trocada, porque o `J.desenhaFigura` é embrulhado). Desligáveis no painel Personalizar, seção Aparência do site (`jarvis:natal = "off"`; a opção só aparece na época). Com "reduzir movimento", neve parada. Teste: `node tests/tnatal.js` (a data é forçada com `window.__natalData`, porque o `home.js` recria o `window.JARVIS`); prova `--estraga`: 8 falhas.
