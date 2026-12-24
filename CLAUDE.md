@@ -730,3 +730,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 - Depois das matérias, o núcleo solta mais um painel, **"Progresso"** (`progressoPn()` em `assets/ultimate.js`, `extra: true`), com o número de versões (`VERSOES.total`), que abre a linha do tempo (`#/versoes`). Só aparece se a página das versões existir. Não é matéria: o canto "matérias abertas" não o conta. Por voz: "abre o progresso", "mostra a linha do tempo", "versões" (mas "qual é o meu progresso" continua sendo a pergunta das contas).
 - **Sem versão nova, a pedido do autor:** entra no `main` junto com a próxima atualização.
 - Teste: `tultimate` (8 painéis, o último é o Progresso, canto com 7 matérias); provado tirando o painel: 6 falhas.
+
+## α 10.2 (24/12/2026)
+- A branch `claude/affectionate-volta-pgsek8` entrou no `main` a pedido do autor ("posta o negócio progresso no Ultimate"): o painel Progresso no modo Ultimate, que leva à linha do tempo das versões, e o comando de voz que o abre.

@@ -5,6 +5,10 @@
 
 
 
+
+## α 10.2 (24/12/2026)
+- No `main` e publicado: o painel "Progresso" no modo Ultimate (abre a linha do tempo das versões) e o comando de voz "abre o progresso" / "mostra a linha do tempo".
+
 ## Painel "Progresso" no modo Ultimate (23/12/2026, branch, sem versão nova)
 - Pedido do autor: um painel a mais saindo do núcleo, com os raios, que leva à linha do tempo das versões. Feito: "Progresso", com o número de versões, depois das matérias; o canto "matérias abertas" continua contando só as matérias.
 - Testes: tultimate 179 ok (prova: sem o painel, 6 falhas), thome, tacesso e tcomemora sem falha. Não entra no `main` sozinho: vai junto com a próxima atualização.
