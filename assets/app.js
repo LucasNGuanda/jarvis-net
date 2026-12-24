@@ -255,6 +255,7 @@
   /* alemão: só as letras que o teclado brasileiro não tem (ä, ö, ü, ß e as maiúsculas); usa a mesma ligação do teclado cirílico */
   F.tecladoDe = () => `<div class="tecl-ru tecl-de" style="display:flex;flex-wrap:wrap;gap:4px;max-width:560px;margin:8px 0">${[..."äöüßÄÖÜ"].map((c) => `<button type="button" class="bt peq" data-tecla="${c}" style="min-width:34px;padding:4px 0;font-size:16px">${c}</button>`).join("")}<button type="button" class="bt peq" data-tecla=" " title="espaço" style="min-width:70px">espaço</button><button type="button" class="bt peq" data-tecla="apaga" title="apagar a última letra">⌫</button></div>`;
   F.ligaTecladoRu = (el, inp) => $$(".tecl-ru [data-tecla]", el).forEach((b) => b.addEventListener("click", () => { inp.value = b.dataset.tecla === "apaga" ? [...inp.value].slice(0, -1).join("") : inp.value + b.dataset.tecla; inp.focus(); inp.dispatchEvent(new Event("input")); }));
+  F.TIPOS_ERRO = [["conteudo", "erro de conteúdo"], ["pressa", "conta na pressa"], ["pegadinha", "interpretação ou pegadinha"]];
   F.exercicio = (e) => {
     const chave = `marca:${temaAtual}-${e.n}`, chaveRes = `resultado:${temaAtual}-${e.n}`;
     const d0 = e.gerar ? Object.assign({}, e, e.gerar(true)) : e;
@@ -284,11 +285,23 @@
         const par = $(".ex-par", el); if (par) par.addEventListener("click", () => { const nd = Object.assign({}, e, e.gerar(false)), c = $(".ex-corpo", el); c.innerHTML = corpo(nd); F.math(c); liga(nd, true); });
         if (!(d.certa || d.num || d.txt)) return;
         const fb = $(".ex-fb", el);
-        const registra = (certo, dada) => { if (treino) return; if (!F.store.get(chaveRes, null)) F.store.set(chaveRes, { r: certo ? "certo" : "errado", dada }); F.evento("resultado"); };
+        const registra = (certo, dada) => { if (treino) return; if (!F.store.get(chaveRes, null)) F.store.set(chaveRes, { r: certo ? "certo" : "errado", dada }); F.evento("resultado"); tipos(); };
+        /* α 10.3: primeira tentativa errada → que tipo de erro foi (o mapa de erros do método do autor: conteúdo, conta na pressa, pegadinha).
+           É a pessoa quem diz, como nas marcas ● X /; fica em tipoerro:COD-n e aparece na página do perfil. */
+        const tipos = () => {
+          const r = F.store.get(chaveRes, null);
+          if (treino || !r || r.r !== "errado" || $(".ex-tipo", el)) return;
+          const ch = "tipoerro:" + temaAtual + "-" + e.n, div = document.createElement("div"); div.className = "ex-tipo";
+          div.innerHTML = `<span>Que tipo de erro foi a primeira tentativa?</span>${F.TIPOS_ERRO.map(([k, rot]) => `<button type="button" class="bt peq" data-te="${k}">${rot}</button>`).join("")}`;
+          const pinta = () => { const v = F.store.get(ch, ""); $$("[data-te]", div).forEach((b) => b.setAttribute("aria-pressed", b.dataset.te === v)); };
+          $$("[data-te]", div).forEach((b) => b.addEventListener("click", () => { const v = F.store.get(ch, ""); F.store.set(ch, v === b.dataset.te ? "" : b.dataset.te); pinta(); F.evento("tipoerro"); }));
+          pinta(); $(".ex-prim", el).after(div);
+        };
         const avisa = (certo, txt) => { fb.className = "ex-fb " + (certo ? "certo" : "errado"); fb.innerHTML = txt; };
         const ant = F.store.get(chaveRes, null);
         if (treino) $(".ex-prim", el).textContent = "Versão sorteada: é treino, não entra no mapa de erros.";
         else if (ant) $(".ex-prim", el).textContent = `Primeira tentativa: ${ant.dada} (${ant.r}).`;
+        tipos();
         if (d.certa) $$(".alt", el).forEach((b) => b.addEventListener("click", () => {
           const certo = b.dataset.l === d.certa;
           $$(".alt", el).forEach((x) => x.classList.remove("certa", "errada"));

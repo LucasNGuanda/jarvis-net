@@ -16,16 +16,17 @@
   J.perfilDados = () => {
     const mats = (window.MATERIAS || []).filter((m) => m.prefixo && (!window.ACESSO || window.ACESSO.materia(m.id))); /* α 8.6: só as matérias que a pessoa pode abrir (o progresso herdado do navegador não mostra matéria trancada) */
     const out = mats.map((m) => {
-      const p = m.prefixo + ":", d = { id: m.id, nome: m.nome, cor: m.cor, feitos: 0, certo: 0, errado: 0, marcas: { "●": 0, X: 0, "/": 0 }, cruz: {}, chefoes: 0, temasErro: {} };
+      const p = m.prefixo + ":", d = { id: m.id, nome: m.nome, cor: m.cor, feitos: 0, certo: 0, errado: 0, marcas: { "●": 0, X: 0, "/": 0 }, cruz: {}, chefoes: 0, temasErro: {}, tipos: { conteudo: 0, pressa: 0, pegadinha: 0, sem: 0 } };
       MARCAS.concat("sem").forEach((k) => { d.cruz[k] = { certo: 0, errado: 0 }; });
       const f = json(p + "feitos", {}); if (f && typeof f === "object") d.feitos = Object.keys(f).length;
       const fv = json(p + "favoritos", {}); d.favs = fv && typeof fv === "object" && !Array.isArray(fv) ? Object.keys(fv).filter((c) => !J.podeTema || J.podeTema(c, m.id)) : []; d.notas = [];
-      const res = {}, mar = {};
+      const res = {}, mar = {}, tip = {};
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i); if (!k || !k.startsWith(p)) continue;
           const r = k.slice(p.length);
           if (r.startsWith("resultado:")) { const v = json(k, null); if (v && (v.r === "certo" || v.r === "errado")) res[r.slice(10)] = v.r; }
+          else if (r.startsWith("tipoerro:")) { const v = json(k, ""); if (v === "conteudo" || v === "pressa" || v === "pegadinha") tip[r.slice(9)] = v; }
           else if (r.startsWith("marca:")) { const v = json(k, ""); if (MARCAS.includes(v)) mar[r.slice(6)] = v; }
           else if (r.startsWith("vencido:")) { if (json(k, false) === true) d.chefoes++; }
           else if (r.startsWith("nota:")) { const v = json(k, ""); if (typeof v === "string" && v.trim() && (!J.podeTema || J.podeTema(r.slice(5), m.id))) d.notas.push(r.slice(5)); }
@@ -34,6 +35,7 @@
       Object.entries(res).forEach(([ex, r]) => {
         d[r]++;
         d.cruz[mar[ex] || "sem"][r]++;
+        if (r === "errado") d.tipos[tip[ex] || "sem"]++;
         if (r === "errado") { const cod = ex.replace(/-\d+$/, ""); if (!J.podeTema || J.podeTema(cod, m.id)) d.temasErro[cod] = (d.temasErro[cod] || 0) + 1; }
       });
       Object.values(mar).forEach((v) => { d.marcas[v]++; });
@@ -96,7 +98,8 @@
       <section class="pp-sec"><h2>Por matéria</h2><div class="pp-mats"></div></section>
       <section class="pp-sec"><h2>Mapa de erros</h2>
         <p class="pp-nota">Cruza a primeira tentativa de cada exercício com a sua marcação. <b>Erro com ●</b> é o mais grave (conceito errado ou conta na pressa); <b>acerto com X ou /</b> é ponto frágil. Só entram os exercícios que você marcou e tentou.</p>
-        <div class="pp-mapa"></div></section>
+        <div class="pp-mapa"></div>
+        <div class="pp-tipos"></div></section>
       <section class="pp-sec"><h2>Onde você mais errou</h2><ol class="pp-erros"></ol></section>
       <section class="pp-sec"><h2>Favoritos e notas</h2><ul class="pp-favs"></ul></section>
       <p class="pp-nota pp-fim">Tudo aqui é contado com o que está salvo neste navegador${nome ? ", no perfil aberto" : ""}. Nada sai do computador.</p>
@@ -126,6 +129,11 @@
     pag.querySelector(".pp-mapa").innerHTML = `<table class="pp-tab"><thead><tr><th></th><th>acertou</th><th>errou</th></tr></thead><tbody>${MARCAS.concat("sem").map((k) => `<tr><th>${rot[k]}</th>${["certo", "errado"].map((r) => `<td class="pp-cel ${tipo(k, r)}" style="--a:${(0.12 + 0.6 * cz[k][r] / maxC).toFixed(2)}" data-k="${k}" data-r="${r}"><b>${cz[k][r]}</b>${tipo(k, r) === "grave" ? "<small>mais grave</small>" : tipo(k, r) === "fragil" ? "<small>ponto frágil</small>" : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
     J.perfilAno(pag.querySelector(".pp-ano"));
+
+    /* α 10.3: tipo de cada erro da primeira tentativa (quem diz é a pessoa, no próprio exercício) */
+    const tp = D.mats.reduce((a, m) => { Object.keys(a).forEach((k) => { a[k] += m.tipos[k]; }); return a; }, { conteudo: 0, pressa: 0, pegadinha: 0, sem: 0 });
+    const totE = tp.conteudo + tp.pressa + tp.pegadinha + tp.sem, ROT = { conteudo: "erro de conteúdo", pressa: "conta na pressa", pegadinha: "interpretação ou pegadinha", sem: "sem tipo escolhido" };
+    pag.querySelector(".pp-tipos").innerHTML = totE ? `<h3 class="pp-h3">Que tipo de erro</h3><div class="pp-tbarras">${["conteudo", "pressa", "pegadinha", "sem"].map((k) => `<div class="pp-tb pp-tb-${k}" data-tipo="${k}" data-n="${tp[k]}"><span>${ROT[k]}</span><i style="width:${(100 * tp[k]) / totE}%"></i><b>${tp[k]}</b></div>`).join("")}</div><p class="pp-nota">Depois de errar a primeira tentativa, o próprio exercício pergunta que tipo de erro foi. Conta só o que você escolheu.</p>` : "";
 
     /* temas com mais erros */
     const lista = [];

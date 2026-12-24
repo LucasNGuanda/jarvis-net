@@ -1709,3 +1709,16 @@ body.ult-on{overflow:hidden}
 .anki-l{display:flex;align-items:center;gap:8px;font-size:14px}
 .anki-n{color:var(--ink3);font-size:12px}
 .anki-aviso{color:var(--ink2);font-size:13px;margin-left:10px}
+
+/* α 10.3: tipo de erro da primeira tentativa (F.exercicio) */
+.ex-tipo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.ex-tipo span{margin-right:4px}
+.ex-tipo [aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+
+.pp-h3{font-size:15px;margin:14px 0 6px}
+.pp-tbarras{display:flex;flex-direction:column;gap:5px;max-width:560px}
+.pp-tb{display:grid;grid-template-columns:210px 1fr 40px;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.pp-tb i{display:block;height:10px;border-radius:5px;background:var(--acc);min-width:2px}
+.pp-tb-sem i{background:var(--line)}
+.pp-tb b{color:var(--ink);text-align:right}
+.pp-tb[data-n="0"] i{min-width:0}
