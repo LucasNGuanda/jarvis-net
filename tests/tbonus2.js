@@ -56,7 +56,7 @@ const estadoBarra = (p) => p.evaluate(() => {
   ];
   for (const C of CASOS) {
     const p = await abre(ctx, C.ch), e = await estadoBarra(p);
-    ok(e.secoes.join() === 'cal,proj,cont,erros,foco,notas,ferr', `${C.nome}: seções ${e.secoes.join()}`); /* α 10.0: "Números do projeto" (as matérias dela são conferidas no tests/tcomemora.js) */
+    ok(e.secoes.join() === 'cal,proj,cont,erros,sem,foco,notas,ferr', `${C.nome}: seções ${e.secoes.join()}`); /* α 10.0: "Números do projeto" (as matérias dela são conferidas no tests/tcomemora.js) */
     const vistos = [...new Set(e.mats)].sort(), esperados = C.mats.map((m) => NOMES[m]).sort();
     ok(JSON.stringify(vistos) === JSON.stringify(esperados), `${C.nome}: matérias nas listas ${vistos.join()} (esperado ${esperados.join()})`);
     for (const m of Object.keys(NOMES)) {

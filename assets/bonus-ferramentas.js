@@ -61,6 +61,38 @@
     return out.sort((a, b) => b.t - a.t || (a.cod < b.cod ? -1 : a.cod > b.cod ? 1 : a.n - b.n));
   };
 
+  /* ---------- α 10.3: revisão da semana (os últimos 7 dias, contando hoje; data do computador) ----------
+     Lê o que já está salvo: jarvis:dias (dias estudados e foco), <prefixo>:feitos (quando o tema foi marcado como feito),
+     <prefixo>:resultado:COD-n (primeira tentativa; a data "t" só existe desde a α 10.3), marca:, tipoerro:. Só conta e lista; não dá ponto. */
+  J.bonusSemana = (hoje) => {
+    hoje = hoje ? new Date(hoje) : new Date();
+    const ini = new Date(hoje); ini.setHours(0, 0, 0, 0); ini.setDate(ini.getDate() - 6);
+    const fim = new Date(hoje); fim.setHours(23, 59, 59, 999);
+    const dentro = (t) => t >= ini.getTime() && t <= fim.getTime();
+    const chave = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const D = json("jarvis:dias", {}) || {}, out = { ini, fim, dias: 0, foco: 0, aberturas: 0, feitos: [], certo: 0, errado: 0, graves: 0, tipos: { conteudo: 0, pressa: 0, pegadinha: 0, sem: 0 }, revisar: [], semData: 0 };
+    for (let i = 0; i < 7; i++) { const d = new Date(ini); d.setDate(ini.getDate() + i); const o = D[chave(d)]; if (o && typeof o === "object" && (+o.a > 0 || +o.f > 0 || o.m)) { out.dias++; out.foco += +o.f > 0 ? +o.f : 0; out.aberturas += +o.a > 0 ? +o.a : 0; } }
+    out.foco = Math.round(out.foco / 60);
+    const rev = {};
+    mats().forEach((m) => {
+      const p = m.prefixo + ":", f = json(p + "feitos", {}) || {};
+      Object.entries(f).forEach(([cod, t]) => { if (typeof t === "number" && dentro(t) && J.podeTema(cod, m.id)) { const T = F().achar(cod, m.id); out.feitos.push({ cod: T.cod, nome: T.nome, mat: m.id, matNome: m.nome, cor: m.cor, t }); } });
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k || !k.startsWith(p + "resultado:")) continue;
+        const r = json(k, null), ex = k.slice((p + "resultado:").length), mm = ex.match(/^(.*)-(\d+)$/); if (!r || !mm || !J.podeTema(mm[1], m.id)) continue;
+        if (typeof r.t !== "number") { out.semData++; continue; }
+        if (!dentro(r.t)) continue;
+        if (r.r === "certo") out.certo++; else if (r.r === "errado") {
+          out.errado++;
+          if (json(p + "marca:" + ex, "") === "●") out.graves++;
+          const tp = json(p + "tipoerro:" + ex, ""); out.tipos[tp === "conteudo" || tp === "pressa" || tp === "pegadinha" ? tp : "sem"]++;
+          const T = F().achar(mm[1], m.id), id = m.id + "/" + T.cod; (rev[id] = rev[id] || { cod: T.cod, nome: T.nome, mat: m.id, matNome: m.nome, cor: m.cor, n: 0 }).n++;
+        } } } catch (e) {}
+    });
+    out.feitos.sort((a, b) => b.t - a.t);
+    out.revisar = Object.values(rev).sort((a, b) => b.n - a.n || (a.cod < b.cod ? -1 : 1));
+    return out;
+  };
+
   const linkTema = (x, anc, extra) => `<a class="bn-item" href="${esc(F().href(x.cod, x.mat, anc))}" style="--c:var(${esc(x.cor)})"><span class="bn-item-m">${esc(x.matNome)}</span><span class="bn-item-t">${esc(x.cod)} · ${esc(x.nome)}</span>${extra ? `<span class="bn-item-e">${esc(extra)}</span>` : ""}</a>`;
 
   const T = (J.bonusFerr = {});
@@ -84,6 +116,18 @@
     const l = J.bonusErros(), MAX = 8;
     c.innerHTML = l.length ? `<p class="bn-mini">${l.length === 1 ? "1 exercício" : l.length + " exercícios"} errado${l.length === 1 ? "" : "s"} na primeira tentativa com a marca ● (certeza): o erro mais grave do mapa de erros.</p><div class="bn-lista">${l.slice(0, MAX).map((x) => linkTema(x, "exercicios", "exercício " + x.n)).join("")}</div>${l.length > MAX ? `<p class="bn-mini">E mais ${l.length - MAX}. A lista inteira por tema está na <a href="#/perfil">página do perfil</a>.</p>` : ""}`
       : `<p class="bn-mini">Nenhum erro com ● por enquanto. Quando você errar um exercício que marcou com ●, ele aparece aqui.</p>`;
+  } };
+  T.sem = { monta(c) {
+    const S = J.bonusSemana(), dm = (d) => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"), pl = (n, um, v) => n + " " + (n === 1 ? um : v);
+    const tent = S.certo + S.errado;
+    const tipos = S.errado ? ["conteudo", "pressa", "pegadinha", "sem"].filter((k) => S.tipos[k]).map((k) => ({ conteudo: "conteúdo", pressa: "conta na pressa", pegadinha: "pegadinha", sem: "sem tipo" })[k] + " " + S.tipos[k]).join(" · ") : "";
+    c.innerHTML = `<p class="bn-mini">De ${dm(S.ini)} a ${dm(S.fim)} (os últimos 7 dias).</p>
+      <div class="bn-proj bn-sem"><div><b data-sem="dias">${S.dias}</b><span>dias com estudo</span></div><div><b data-sem="foco">${S.foco}</b><span>min de foco</span></div><div><b data-sem="feitos">${S.feitos.length}</b><span>temas feitos</span></div><div><b data-sem="tent">${tent}</b><span>exercícios</span></div></div>
+      ${tent ? `<p class="bn-mini" data-sem="acerto">Primeira tentativa: ${pl(S.certo, "acerto", "acertos")} e ${pl(S.errado, "erro", "erros")}${S.graves ? `, ${S.graves} com ● (o mais grave)` : ""}.${tipos ? " Tipos: " + tipos + "." : ""}</p>` : ""}
+      ${S.revisar.length ? `<p class="bn-mini"><b>Para revisar</b> (temas com erro nesta semana):</p><div class="bn-lista">${S.revisar.slice(0, 5).map((x) => linkTema(x, "exercicios", pl(x.n, "erro", "erros"))).join("")}</div>` : ""}
+      ${S.feitos.length ? `<p class="bn-mini"><b>Feitos nesta semana:</b></p><div class="bn-lista">${S.feitos.slice(0, 5).map((x) => linkTema(x)).join("")}</div>` : ""}
+      ${!S.dias && !tent && !S.feitos.length ? `<p class="bn-mini">Nada estudado nos últimos 7 dias ainda.</p>` : ""}
+      <p class="bn-mini">Conta só o que está salvo neste navegador, no seu perfil. ${S.semData ? `As tentativas só ganharam data na α 10.3: ${pl(S.semData, "tentativa antiga fica", "tentativas antigas ficam")} fora daqui.` : "As tentativas só ganharam data na α 10.3."}</p>`;
   } };
   T.foco = { vale: () => !!J.foco, monta(c) {
     c.innerHTML = `<div class="bts bn-bts"><button type="button" class="bt peq" data-m="25">25 min</button><button type="button" class="bt peq" data-m="50">50 min</button></div><p class="bn-mini" aria-live="polite">O relógio aparece no canto da tela e continua quando você abre um tema. O tempo entra no calendário.</p>`;

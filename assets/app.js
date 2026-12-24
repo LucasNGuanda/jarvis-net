@@ -285,7 +285,7 @@
         const par = $(".ex-par", el); if (par) par.addEventListener("click", () => { const nd = Object.assign({}, e, e.gerar(false)), c = $(".ex-corpo", el); c.innerHTML = corpo(nd); F.math(c); liga(nd, true); });
         if (!(d.certa || d.num || d.txt)) return;
         const fb = $(".ex-fb", el);
-        const registra = (certo, dada) => { if (treino) return; if (!F.store.get(chaveRes, null)) F.store.set(chaveRes, { r: certo ? "certo" : "errado", dada }); F.evento("resultado"); tipos(); };
+        const registra = (certo, dada) => { if (treino) return; if (!F.store.get(chaveRes, null)) F.store.set(chaveRes, { r: certo ? "certo" : "errado", dada, t: Date.now() }); /* α 10.3: t = quando (revisão da semana) */ F.evento("resultado"); tipos(); };
         /* α 10.3: primeira tentativa errada → que tipo de erro foi (o mapa de erros do método do autor: conteúdo, conta na pressa, pegadinha).
            É a pessoa quem diz, como nas marcas ● X /; fica em tipoerro:COD-n e aparece na página do perfil. */
         const tipos = () => {

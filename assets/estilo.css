@@ -1722,3 +1722,6 @@ body.ult-on{overflow:hidden}
 .pp-tb-sem i{background:var(--line)}
 .pp-tb b{color:var(--ink);text-align:right}
 .pp-tb[data-n="0"] i{min-width:0}
+
+/* α 10.3: revisão da semana na barra Bônus */
+.bn-sem div{min-width:0}
