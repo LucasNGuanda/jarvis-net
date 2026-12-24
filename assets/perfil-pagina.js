@@ -49,6 +49,33 @@
   const nomeTema = (cod, mid) => { const F = window.F, t = F && F.achar ? F.achar(cod, mid) : null; return t ? t.nome : cod; };
   const hrefTema = (cod, mid) => { const F = window.F, t = F && F.achar ? F.achar(cod, mid) : null; return t && F.href ? F.href(t.cod, t.mat) : "#/home"; };
 
+  /* α 10.3: mapa de calor do ano (o mesmo jarvis:dias do calendário da barra Bônus) */
+  const chaveDia = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  J.perfilPontos = (o) => (o && typeof o === "object" ? (+o.a > 0 ? +o.a : 0) + (+o.f > 0 ? +o.f / 600 : 0) + (o.m ? 1 : 0) : 0);
+  J.perfilNivel = (pts) => (pts <= 0 ? 0 : pts < 2 ? 1 : pts < 4 ? 2 : pts < 7 ? 3 : 4);
+  const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  J.perfilAno = (caixa, hoje) => {
+    if (!caixa) return;
+    const dias = json("jarvis:dias", {}), D = dias && typeof dias === "object" ? dias : {};
+    hoje = hoje ? new Date(hoje) : new Date(); hoje.setHours(12, 0, 0, 0);
+    const ini = new Date(hoje); ini.setDate(ini.getDate() - 52 * 7 - hoje.getDay()); /* começa num domingo, 53 colunas */
+    const Q = 11, G = 2, X0 = 26, Y0 = 16; let svg = "", meses = "", mesAnt = -1, colMes = -9, n = 0, ativos = 0;
+    for (let i = 0; ; i++) {
+      const d = new Date(ini); d.setDate(ini.getDate() + i); if (d > hoje) break;
+      const col = Math.floor(i / 7), lin = d.getDay(), k = chaveDia(d), o = D[k], pts = J.perfilPontos(o), nv = J.perfilNivel(pts); n++; if (nv) ativos++;
+      if (lin === 0 && d.getMonth() !== mesAnt) { mesAnt = d.getMonth(); if (col < 52 && col - colMes >= 3) { colMes = col; meses += `<text x="${X0 + col * (Q + G)}" y="10" class="pp-ano-mes">${MESES[d.getMonth()]}</text>`; } }
+      const partes = []; if (o && +o.a > 0) partes.push(+o.a === 1 ? "1 tema aberto" : `${+o.a} temas abertos`); if (o && +o.f > 0) partes.push(`${Math.round(+o.f / 60)} min de foco`); if (o && o.m) partes.push("marcado à mão");
+      const tit = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}: ${partes.length ? partes.join(", ") : "sem estudo"}`;
+      svg += `<rect class="pp-dia n${nv}" data-dia="${k}" data-n="${nv}" x="${X0 + col * (Q + G)}" y="${Y0 + lin * (Q + G)}" width="${Q}" height="${Q}" rx="2"><title>${tit}</title></rect>`;
+    }
+    const W = X0 + 53 * (Q + G), H = Y0 + 7 * (Q + G);
+    const rot = ["", "seg", "", "qua", "", "sex", ""].map((t, i) => (t ? `<text x="0" y="${Y0 + i * (Q + G) + 9}" class="pp-ano-mes">${t}</text>` : "")).join("");
+    const leg = [0, 1, 2, 3, 4].map((v) => `<span class="pp-leg n${v}"></span>`).join("");
+    caixa.innerHTML = `<svg class="pp-ano-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Dias estudados nas últimas 53 semanas: ${ativos} de ${n}">${meses}${rot}${svg}</svg>
+      <div class="pp-ano-rod"><span>${ativos} ${ativos === 1 ? "dia" : "dias"} com estudo nas últimas 53 semanas</span><span class="pp-ano-leg">menos ${leg} mais</span></div>`;
+    return { dias: n, ativos };
+  };
+
   J.paginaPerfil = (pag) => {
     const P = J.perfil, nome = P && P.atual ? P.atual() : null, v = nome && P.visual ? P.visual(nome) : { av: "letra", cor: "--acc" };
     const D = J.perfilDados(), ativos = D.mats.filter((m) => m.feitos || m.certo || m.errado || m.chefoes || m.marcas["●"] + m.marcas.X + m.marcas["/"]);
@@ -64,6 +91,8 @@
         <div class="pp-num"><b data-conta="${D.dias}">0</b><span>dias estudados</span></div>
         <div class="pp-num"><b data-conta="${D.focoMin}">0</b><span>minutos no modo foco</span></div>
       </div>
+      <section class="pp-sec pp-ano-sec"><h2>O seu ano</h2><div class="pp-ano"></div>
+        <p class="pp-nota">Cada quadradinho é um dia das últimas 53 semanas. A cor fica mais forte com mais temas abertos e mais tempo no modo foco (regra do site para a cor: um tema aberto conta 1, 10 minutos de foco contam 1 e a marca feita à mão no calendário conta 1). Não é placar nem sequência.</p></section>
       <section class="pp-sec"><h2>Por matéria</h2><div class="pp-mats"></div></section>
       <section class="pp-sec"><h2>Mapa de erros</h2>
         <p class="pp-nota">Cruza a primeira tentativa de cada exercício com a sua marcação. <b>Erro com ●</b> é o mais grave (conceito errado ou conta na pressa); <b>acerto com X ou /</b> é ponto frágil. Só entram os exercícios que você marcou e tentou.</p>
@@ -95,6 +124,8 @@
     const tipo = (k, r) => (k === "●" && r === "errado" ? "grave" : (k === "X" || k === "/") && r === "certo" ? "fragil" : r === "certo" ? "bom" : "erro");
     const maxC = Math.max(1, ...Object.values(cz).map((o) => Math.max(o.certo, o.errado)));
     pag.querySelector(".pp-mapa").innerHTML = `<table class="pp-tab"><thead><tr><th></th><th>acertou</th><th>errou</th></tr></thead><tbody>${MARCAS.concat("sem").map((k) => `<tr><th>${rot[k]}</th>${["certo", "errado"].map((r) => `<td class="pp-cel ${tipo(k, r)}" style="--a:${(0.12 + 0.6 * cz[k][r] / maxC).toFixed(2)}" data-k="${k}" data-r="${r}"><b>${cz[k][r]}</b>${tipo(k, r) === "grave" ? "<small>mais grave</small>" : tipo(k, r) === "fragil" ? "<small>ponto frágil</small>" : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+    J.perfilAno(pag.querySelector(".pp-ano"));
 
     /* temas com mais erros */
     const lista = [];

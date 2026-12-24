@@ -1689,3 +1689,16 @@ body.ult-on{overflow:hidden}
 .jv-ilu{position:relative}
 .jv-gorro{position:absolute;left:50%;top:0;width:28%;max-width:120px;transform:translate(-12%,-38%) rotate(-14deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .jv-ilu:has(.jv-globo) .jv-gorro{top:8%}
+
+/* α 10.3: mapa de calor do ano na página do perfil */
+.pp-ano{overflow-x:auto}
+.pp-ano-svg{display:block;max-width:100%;height:auto}
+.pp-ano-mes{font-size:9px;fill:var(--ink3)}
+.pp-dia,.pp-leg{fill:var(--line);background:var(--line)}
+.pp-dia.n1,.pp-leg.n1{fill:color-mix(in srgb,var(--acc) 30%,var(--line));background:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.pp-dia.n2,.pp-leg.n2{fill:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.pp-dia.n3,.pp-leg.n3{fill:color-mix(in srgb,var(--acc) 78%,var(--line));background:color-mix(in srgb,var(--acc) 78%,var(--line))}
+.pp-dia.n4,.pp-leg.n4{fill:var(--acc);background:var(--acc)}
+.pp-ano-rod{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink3);margin-top:6px;flex-wrap:wrap}
+.pp-ano-leg{display:inline-flex;align-items:center;gap:3px}
+.pp-leg{display:inline-block;width:11px;height:11px;border-radius:2px}
