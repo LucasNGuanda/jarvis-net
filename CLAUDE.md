@@ -727,6 +727,6 @@ Leia este arquivo e o `PROGRESSO.md` antes de qualquer coisa. Não pergunte de n
 
 
 ## Painel "Progresso" no modo Ultimate (pedido do autor, 23/12/2026: "coloca mais uma coisa saindo em raiozinho chamada progresso ... que dá na telinha das versões; não atualize uma versão só para isso"; branch `claude/affectionate-volta-pgsek8`, fora do `main`)
-- Depois das matérias, o núcleo solta mais um painel, **"Progresso"** (`progressoPn()` em `assets/ultimate.js`, `extra: true`), com o número de versões (`VERSOES.total`), que abre a linha do tempo (`#/versoes`). Só aparece se a página das versões existir. Não é matéria: o canto "matérias abertas" não o conta, e o comando de voz não o abre.
+- Depois das matérias, o núcleo solta mais um painel, **"Progresso"** (`progressoPn()` em `assets/ultimate.js`, `extra: true`), com o número de versões (`VERSOES.total`), que abre a linha do tempo (`#/versoes`). Só aparece se a página das versões existir. Não é matéria: o canto "matérias abertas" não o conta. Por voz: "abre o progresso", "mostra a linha do tempo", "versões" (mas "qual é o meu progresso" continua sendo a pergunta das contas).
 - **Sem versão nova, a pedido do autor:** entra no `main` junto com a próxima atualização.
 - Teste: `tultimate` (8 painéis, o último é o Progresso, canto com 7 matérias); provado tirando o painel: 6 falhas.

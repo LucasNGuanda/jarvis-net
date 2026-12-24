@@ -267,6 +267,10 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
       r = await C('ajuda'); conf(r.acao === 'ajuda' && /abrir física/.test(r.r), 'comando: ajuda lista os comandos');
       r = await C('banana voadora'); conf(r.acao === null && r.r.startsWith('Não entendi "banana voadora"'), 'comando que não existe: diz que não entendeu, sem fazer nada', r.r);
       r = await C('obrigado'); conf(r.r === 'Às ordens, chefe.', 'comando: obrigado');
+      r = await C('qual é o meu progresso'); conf(r.acao !== 'abrir:progresso', 'comando: "qual é o meu progresso" continua sendo a pergunta, não abre a linha do tempo', r.acao);
+      r = await C('mostra a linha do tempo'); conf(r.acao === 'abrir:progresso', 'comando: "mostra a linha do tempo" abre o Progresso', r.acao);
+      r = await C('Jarvis, abre o progresso'); await p.waitForTimeout(1300); conf(r.acao === 'abrir:progresso' && (await p.evaluate(() => location.hash)) === '#/versoes', 'comando: "abre o progresso" leva à linha do tempo das versões', r.acao);
+      await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForTimeout(1600); conf(await p.evaluate(() => !!document.querySelector('.ult')), 'voltando à tela inicial, o modo Ultimate volta');
       /* voz: frase por frase, tom e velocidade naturais, escolha no painel */
       const vz = await p.evaluate(() => { const f = window.__falas[0]; return { rate: f.rate, pitch: f.pitch, parte: f.n, t: f.t }; }); conf(vz.rate === 1 && vz.pitch === 1 && vz.parte === vz.t, 'voz com tom e velocidade naturais; texto curto vai numa frase só', JSON.stringify(vz));
       await p.click('.ult-cfg-bt'); const ops = await p.evaluate(() => [...document.querySelectorAll('.ult-c-vozes option')].map((o) => o.value)); conf(ops.length === 2 && ops[0] === '' && ops[1] === 'Voz pt falsa', 'o painel lista as vozes em português do aparelho', JSON.stringify(ops));
