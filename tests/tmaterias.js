@@ -64,7 +64,7 @@ const BASE = 'file://' + require('path').resolve(__dirname, '..', 'index.html') 
   const cont = await p.evaluate(() => { const c = {}; CATALOGO.forEach((m) => { const mat = AREAS.find((a) => a.id === (m.area || 'fisica')).materia; c[mat] = (c[mat] || 0) + m.temas.filter((t) => t[0] !== 'QTESTE').length; }); return c; });
   ok(cont.fisica === 125 && cont.matematica === 155 && cont.quimica === 106 && cont.russo === 26, 'temas: física 125 (152 − 27 do Cálculo), matemática 155 (114 + 27 + 13 do Cálculo 3 e 4 + TG12), química 106 (97 + EQ19 a EQ25 + MV01 e MV02), russo 26 → ' + JSON.stringify(cont));
   await p.goto(BASE + 'russo-leitura'); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => { const b = [...document.querySelectorAll('#pagina button')].find((x) => /Anki/.test(x.textContent)); return !!b && b.disabled; }), 'botão "Exportar para o Anki" previsto e desativado (em breve)');
+  ok(await p.evaluate(() => { const b = [...document.querySelectorAll('#pagina button')].find((x) => /Anki/.test(x.textContent)); return !!b && !b.disabled; }), 'botão "Exportar para o Anki" ativo (α 10.3; o teste dele é o tanki)');
   await p.evaluate(() => { localStorage.removeItem('fisica:ultimo:qui'); });
   ok(!errs.length, 'sem erros de JavaScript ' + errs.join(' | '));
   console.log(falhas.length ? falhas.length + ' FALHA(S)' : 'tudo ok'); await b.close(); process.exit(falhas.length ? 1 : 0);

@@ -1702,3 +1702,10 @@ body.ult-on{overflow:hidden}
 .pp-ano-rod{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink3);margin-top:6px;flex-wrap:wrap}
 .pp-ano-leg{display:inline-flex;align-items:center;gap:3px}
 .pp-leg{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* α 10.3: exportar para o Anki (assets/anki.js) */
+.anki-txt{color:var(--ink2);font-size:14px;margin:4px 0 8px}
+.anki-ls{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.anki-l{display:flex;align-items:center;gap:8px;font-size:14px}
+.anki-n{color:var(--ink3);font-size:12px}
+.anki-aviso{color:var(--ink2);font-size:13px;margin-left:10px}
