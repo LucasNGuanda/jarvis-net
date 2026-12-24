@@ -46,14 +46,16 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
     /* núcleo abre os painéis */
     await p.click('.ult-nucleo'); await p.waitForTimeout(1600);
     const L = await p.evaluate(() => { const r = (e) => { const q = e.getBoundingClientRect(); return { left: q.left, top: q.top, right: q.right, bottom: q.bottom }; };
-      return { pn: [...document.querySelectorAll('.ult-pn')].map((a) => ({ r: r(a), op: +getComputedStyle(a).opacity, txt: a.textContent, href: a.getAttribute('href') })), busca: r(document.querySelector('.ult-busca')), tit: r(document.querySelector('.ult-nome')), sair: r(document.querySelector('.ult-sair')), hud: [...document.querySelectorAll('.ult-hud')].map(r), W: innerWidth, H: innerHeight, est: window.JARVIS.ultimate.estado(), feitos: window.JARVIS.perfilDados().mats }; });
-    conf(L.est.aberto && L.pn.length === 7 && L.pn.every((x) => x.op > 0.95), `${tam}: o núcleo abre os 7 painéis (as matérias que o ADM abre)`, L.pn.length);
+      return { pn: [...document.querySelectorAll('.ult-pn')].map((a) => ({ r: r(a), op: +getComputedStyle(a).opacity, txt: a.textContent, href: a.getAttribute('href') })), busca: r(document.querySelector('.ult-busca')), tit: r(document.querySelector('.ult-nome')), sair: r(document.querySelector('.ult-sair')), hud: [...document.querySelectorAll('.ult-hud')].map(r), mats: (document.querySelector('.ult-hud-e').textContent.match(/matérias abertas\s*(\d+)/) || [])[1], W: innerWidth, H: innerHeight, est: window.JARVIS.ultimate.estado(), feitos: window.JARVIS.perfilDados().mats, vers: window.VERSOES.total }; });
+    conf(L.est.aberto && L.pn.length === 8 && L.pn.every((x) => x.op > 0.95), `${tam}: o núcleo abre os 8 painéis (as 7 matérias que o ADM abre e o Progresso)`, L.pn.length);
     conf(L.pn.every((x) => x.r.left >= 0 && x.r.top >= 0 && x.r.right <= L.W && x.r.bottom <= L.H), `${tam}: painéis dentro da tela`);
     let enc = []; L.pn.forEach((a, i) => L.pn.forEach((c, j) => { if (i < j && sobre(a.r, c.r)) enc.push(i + '-' + j); }));
     conf(!enc.length, `${tam}: painéis não se encostam`, enc.join(' '));
     conf(L.pn.every((x) => !sobre(x.r, L.busca) && !sobre(x.r, L.tit) && !sobre(x.r, L.sair) && L.hud.every((h) => !sobre(x.r, h))), `${tam}: painéis não cobrem a busca, o título, o botão de sair nem os cantos`);
     conf(!sobre(L.busca, L.tit) && L.busca.bottom <= L.H, `${tam}: título e busca não se encostam e a busca cabe na tela`);
-    conf(L.pn.every((x) => { const id = x.href.replace('#/', '').split('-')[0]; const m = L.feitos.find((f) => '#/' + f.id === x.href || (f.id === 'fisica' && x.href === '#/inicio')); return /temas feitos/.test(x.txt) && (!m || x.txt.includes(m.feitos + ' temas feitos')); }), `${tam}: cada painel mostra o número real de temas feitos`);
+    conf(L.mats === '7', `${tam}: o canto conta 7 matérias abertas (o Progresso não é matéria)`, L.mats);
+    const pr = L.pn.filter((x) => x.href === '#/versoes'); conf(pr.length === 1 && pr[0] === L.pn[L.pn.length - 1] && /Progresso/.test(pr[0].txt) && pr[0].txt.includes(L.vers + ' versões'), `${tam}: o último painel é o Progresso, leva à linha do tempo e mostra o número de versões`, pr.map((x) => x.txt).join('|'));
+    conf(L.pn.filter((x) => x.href !== '#/versoes').every((x) => { const id = x.href.replace('#/', '').split('-')[0]; const m = L.feitos.find((f) => '#/' + f.id === x.href || (f.id === 'fisica' && x.href === '#/inicio')); return /temas feitos/.test(x.txt) && (!m || x.txt.includes(m.feitos + ' temas feitos')); }), `${tam}: cada painel mostra o número real de temas feitos`);
     if (W === 1440) {
       await p.keyboard.press('Escape'); await p.waitForTimeout(900); conf(!(await p.evaluate(() => window.JARVIS.ultimate.estado().aberto)), 'Esc recolhe os painéis');
       await p.focus('.ult-nucleo'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200); conf(await p.evaluate(() => window.JARVIS.ultimate.estado().aberto), 'pelo teclado: Enter no núcleo abre os painéis');
@@ -265,6 +267,10 @@ const SPFALSO = `window.__sp = window.__sp || { play: 0, criados: [], bloq: !!wi
       r = await C('ajuda'); conf(r.acao === 'ajuda' && /abrir física/.test(r.r), 'comando: ajuda lista os comandos');
       r = await C('banana voadora'); conf(r.acao === null && r.r.startsWith('Não entendi "banana voadora"'), 'comando que não existe: diz que não entendeu, sem fazer nada', r.r);
       r = await C('obrigado'); conf(r.r === 'Às ordens, chefe.', 'comando: obrigado');
+      r = await C('qual é o meu progresso'); conf(r.acao !== 'abrir:progresso', 'comando: "qual é o meu progresso" continua sendo a pergunta, não abre a linha do tempo', r.acao);
+      r = await C('mostra a linha do tempo'); conf(r.acao === 'abrir:progresso', 'comando: "mostra a linha do tempo" abre o Progresso', r.acao);
+      r = await C('Jarvis, abre o progresso'); await p.waitForTimeout(1300); conf(r.acao === 'abrir:progresso' && (await p.evaluate(() => location.hash)) === '#/versoes', 'comando: "abre o progresso" leva à linha do tempo das versões', r.acao);
+      await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForTimeout(1600); conf(await p.evaluate(() => !!document.querySelector('.ult')), 'voltando à tela inicial, o modo Ultimate volta');
       /* voz: frase por frase, tom e velocidade naturais, escolha no painel */
       const vz = await p.evaluate(() => { const f = window.__falas[0]; return { rate: f.rate, pitch: f.pitch, parte: f.n, t: f.t }; }); conf(vz.rate === 1 && vz.pitch === 1 && vz.parte === vz.t, 'voz com tom e velocidade naturais; texto curto vai numa frase só', JSON.stringify(vz));
       await p.click('.ult-cfg-bt'); const ops = await p.evaluate(() => [...document.querySelectorAll('.ult-c-vozes option')].map((o) => o.value)); conf(ops.length === 2 && ops[0] === '' && ops[1] === 'Voz pt falsa', 'o painel lista as vozes em português do aparelho', JSON.stringify(ops));

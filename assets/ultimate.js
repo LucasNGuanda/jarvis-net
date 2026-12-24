@@ -127,12 +127,14 @@
     (window.MATERIAS || []).forEach((m) => { if (m.id === "abaco") { if (J.abacoLigado && J.abacoLigado()) L.push(m); return; } if (!A || A.materia(m.id)) L.push(m); });
     return L.map((m) => ({ id: m.id, nome: m.nome, rota: m.rota, cor: m.cor, letra: m.letra || { fisica: "Φ", quimica: "⚗", matematica: "∫", abaco: "珠" }[m.id] || m.nome[0] }));
   }
+  /* painel a mais, depois das matérias: o "Progresso" abre a linha do tempo das versões (página aberta a todos) */
+  function progressoPn() { return J.versoes ? [{ id: "progresso", nome: "Progresso", rota: "#/versoes", cor: "--acc", letra: "✦", extra: true }] : []; }
   function entra(rapido, opt) {
     if (!pode() || aberto()) return;
     if (!(opt && opt.protetor)) grava(true); semente = 7; document.querySelectorAll(".ult-tchau").forEach((x) => x.remove());
     const ref = document.querySelector(".jv-ult-bt"), rr = ref ? ref.getBoundingClientRect() : { left: 18, top: 16 };
     const ov = document.createElement("div"); ov.className = "ult"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Modo Ultimate");
-    const nome = (J.perfil && J.perfil.atual && J.perfil.atual()) || "ADM", P = paineis(), D = dadosReais(), C0 = cfg(), chama = C0.nome || NOME_PADRAO, prot = !!(opt && opt.protetor);
+    const nome = (J.perfil && J.perfil.atual && J.perfil.atual()) || "ADM", P = paineis().concat(progressoPn()), D = dadosReais(), C0 = cfg(), chama = C0.nome || NOME_PADRAO, prot = !!(opt && opt.protetor);
     aplicaTema(C0.tema, null); const ent = typeof J._ultEntrada === "number" ? J._ultEntrada : new Date().getDay();
     ov.innerHTML = `<canvas class="ult-cv" aria-hidden="true"></canvas>
       <button type="button" class="ult-sair" style="left:${Math.round(rr.left)}px;top:${Math.round(rr.top)}px">${ICO}<span>Sair do modo Ultimate</span></button>
@@ -141,7 +143,7 @@
       <button type="button" class="ult-nucleo" aria-label="Núcleo: abrir os painéis" aria-expanded="false"></button>
       <div class="ult-dica">clique no núcleo · arraste para girar</div>
       <div class="ult-pns">${P.map((p, i) => `<a class="ult-pn" href="${esc(p.rota)}" data-i="${i}" style="--c:var(${esc(p.cor)})"><b class="ult-pn-l"><canvas width="88" height="88" aria-hidden="true"></canvas><span></span></b><span class="ult-pn-n"></span><small class="ult-pn-d"></small><i class="ult-pn-scan"></i></a>`).join("")}</div>
-      <div class="ult-hud ult-hud-e"><div class="ult-rot">SISTEMA</div><div class="ult-lin"><span>versão</span><b class="ult-ver"></b></div><div class="ult-lin"><span>usuário</span><b class="ult-usu"></b></div><div class="ult-lin"><span>matérias abertas</span><b>${P.length}</b></div><div class="ult-lin"><span>entrada de hoje</span><b class="ult-ent"></b></div><div class="ult-lin"><span>tema</span><b class="ult-tema-n"></b></div></div>
+      <div class="ult-hud ult-hud-e"><div class="ult-rot">SISTEMA</div><div class="ult-lin"><span>versão</span><b class="ult-ver"></b></div><div class="ult-lin"><span>usuário</span><b class="ult-usu"></b></div><div class="ult-lin"><span>matérias abertas</span><b>${P.filter((p) => !p.extra).length}</b></div><div class="ult-lin"><span>entrada de hoje</span><b class="ult-ent"></b></div><div class="ult-lin"><span>tema</span><b class="ult-tema-n"></b></div></div>
       <div class="ult-ondas" aria-hidden="true"></div><div class="ult-prot" aria-hidden="true"><div class="ult-prot-h"></div><div class="ult-prot-d"></div><div class="ult-prot-m">mexa o mouse ou aperte uma tecla para voltar</div></div>
       <div class="ult-hud ult-hud-d"><div class="ult-rot">AGORA</div><div class="ult-relogio">--:--:--</div><div class="ult-data"></div><div class="ult-lin"><span>temas feitos</span><b>${D.feitos}</b></div><div class="ult-lin"><span>dias estudados</span><b>${D.dias}</b></div><div class="ult-clima" hidden><b></b><span></span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></div></div>
       <form class="jv-pergunta jv-busca-ativa ult-busca" role="search" aria-label="Perguntar ao Jarvis"><input type="text" placeholder="Pergunte ao Jarvis: o que estudar, onde parei, vai chover…" aria-label="Perguntar algo ao Jarvis" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
@@ -167,7 +169,7 @@
       <div class="ult-mus"><div class="ult-mus-cx"></div><p class="ult-mus-msg" hidden></p></div>
       <div class="ult-cantos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
     ov.querySelector(".ult-ver").textContent = window.VERSAO || ""; ov.querySelector(".ult-usu").textContent = nome; ov.querySelector(".ult-ent").textContent = ENTRADAS[ent];
-    ov.querySelectorAll(".ult-pn").forEach((a) => { const p = P[+a.dataset.i]; a.querySelector(".ult-pn-l span").textContent = p.letra; a.querySelector(".ult-pn-n").textContent = p.nome; a.querySelector(".ult-pn-d").textContent = (D.mats[p.id] || 0) + " temas feitos"; });
+    ov.querySelectorAll(".ult-pn").forEach((a) => { const p = P[+a.dataset.i]; a.querySelector(".ult-pn-l span").textContent = p.letra; a.querySelector(".ult-pn-n").textContent = p.nome; a.querySelector(".ult-pn-d").textContent = p.id === "progresso" ? ((window.VERSOES && window.VERSOES.total) || 0) + " versões" : (D.mats[p.id] || 0) + " temas feitos"; });
     document.body.appendChild(ov); document.body.classList.add("ult-on"); aplicaTema(C0.tema, ov); if (prot) ov.classList.add("ult-protetor");
     if (window.ACESSO && window.ACESSO.jarvis && window.ACESSO.jarvis() && J.busca) J.busca.monta(ov.querySelector(".ult-busca"), "home");
     ov.addEventListener("submit", (e) => { const f = e.target; if (!f.classList || !f.classList.contains("ult-busca") || !U) return; const i = f.querySelector("input"), q = i.value.trim(); if (!q) return;
@@ -457,7 +459,7 @@
   /* ---------- comandos de voz (Web Speech: no Chrome o áudio vai para o reconhecimento do Google; o site recebe só o texto) ---------- */
   const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\b(jarvis|por favor|pfv|pf|ai|ae)\b/g, " ").replace(/\s+/g, " ").trim();
   const SIN = { matematica: ["matematica", "mat"], fisica: ["fisica"], quimica: ["quimica"], russo: ["russo"], alemao: ["alemao"], sanscrito: ["sanscrito"], japones: ["japones"], abaco: ["abaco"] };
-  const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: modo conversação (e o idioma), abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
+  const AJUDA = "Perguntas: o que eu estudo agora, onde parei, onde mais errei, quantos erros, meu acerto, quantos temas faltam, meu progresso, quanto estudei hoje, vai chover amanhã, quantos graus no sábado, que dia é amanhã. Comandos: modo conversação (e o idioma), abrir progresso (a linha do tempo das versões), abrir física (ou outra matéria), abrir os painéis, fechar os painéis, que horas são, que dia é hoje, como está o clima, procurar e o que buscar, tema azul, vermelho, verde ou dourado, música, protetor de tela e sair.";
   /* ---------- modo conversação: "modo conversação" → "de qual idioma?"; russo, japonês, alemão e sânscrito têm conversação
      (abas Conversação). Idioma do site que a pessoa não pode abrir → "não está disponível"; idioma que o site não tem → "não entendi". ---------- */
   let convAguarda = 0, convErros = 0;
@@ -486,6 +488,7 @@
     else if (/\b(sai|sair|desliga|desligar|encerra|encerrar|tchau)\b/.test(n) || /fecha(r)? o modo/.test(n)) { acao = "sair"; setTimeout(() => sai(false), 50); return { acao, r: despedida() }; }
     else if (/\b(tema|cor|muda|mudar|troca|trocar|fica|deixa)\b/.test(n) && Object.keys(T).some((k) => T[k].test(n))) { const k = Object.keys(T).find((k) => T[k].test(n)); tema(k); acao = "tema"; r = `Tema ${TEMAS[k].n}.`; }
     else if (/(fecha|fechar|recolhe|recolher|esconde|esconder|guarda|guardar)/.test(n)) { acao = "fecha"; if (U && U.aberto) abrePaineis(false); r = "Painéis recolhidos."; }
+    else if (J.versoes && !/\bmeu progresso\b/.test(n) && (/\b(linha do tempo|versoes)\b/.test(n) || /\b(abr|abre|abrir|mostra|mostrar|ver|vai|leva)\w*\b.*\bprogresso\b/.test(n) || /\bpainel (do |de )?progresso\b/.test(n))) { acao = "abrir:progresso"; r = "Abrindo o progresso: a linha do tempo das versões."; setTimeout(() => { location.hash = "#/versoes"; }, 900); }
     else if (/(paineis|painel|mostra tudo|mostrar tudo|abre tudo|abrir tudo)/.test(n)) { acao = "abre"; if (U && !U.aberto) abrePaineis(true); r = "Painéis abertos."; }
     else if ((est = perguntaEstudo(n))) { acao = est.acao; r = est.r; linkResposta(est.link); }
     else if (/^horas?$|(^| )(que horas?|horas? sao|qual (e )?a hora|hora (e essa|certa|agora)|(me )?(diz|fala|fale) (a|as) horas?|horario agora)( |$)/.test(n)) { const h = d.getHours(), m = d.getMinutes(); acao = "hora"; r = `São ${h} ${h === 1 ? "hora" : "horas"}${m ? ` e ${m} ${m === 1 ? "minuto" : "minutos"}` : ""}.`; }
