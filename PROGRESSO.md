@@ -6,6 +6,19 @@
 
 
 
+
+## Ideias de 24/12/2026 (branch `claude/affectionate-volta-pgsek8`, fora do `main`)
+Pedido do autor: "faz os que você recomenda". Feito, um commit por ideia, sem versão nova (a versão sobe só ao juntar):
+- Enfeites de Natal na tela inicial (neve e gorro na figura central, de 20/12 a 06/01, desligáveis): `tnatal` 16 ok.
+- A publicação confere se a linha do tempo das versões está em dia (`gera-versoes.py --confere`, chamado pelo `publica-site.sh`).
+- Mapa de calor das últimas 53 semanas na página do perfil: `tano` 10 ok.
+- Exportar para o Anki (russo, alemão, japonês), no formato do manual do Anki: `tanki` 31 ok. A importação no Anki de verdade não foi testada (não há Anki aqui).
+- Tipo de erro da primeira tentativa (conteúdo, conta na pressa, pegadinha) e a contagem na página do perfil: `ttipoerro` 10 ok.
+- Revisão da semana na barra Bônus: `tsemana` 11 ok. As tentativas antigas não têm data e ficam fora dela.
+Cada teste novo tem prova com `--estraga`. Rodados um por um, sem falha: thome, tacesso, tmaterias, tbusca, tsim, tcreditos, tanimhome, tultimate, tcomemora, tbonus2, tperfil, tperfil2, testudo, tadesivos, tfiguras, tanimacoes, taparencia, tmec e tchaves em cinco temas, tlabsDE DL04.
+Não feito: o gerador de simulados (espera a explicação do autor sobre simulados); o modo sem internet; o sânscrito no Anki (a Leitura dele não tem lista de vocabulário pronta).
+Teste instável visto em 24/12/2026: o `tultimate` falhou uma vez em "enquanto o Jarvis fala, o núcleo pulsa" (variou 2 vezes, o mínimo é maior) e passou em todas as outras rodadas; não investigado.
+
 ## α 10.2 (24/12/2026)
 - No `main` e publicado: o painel "Progresso" no modo Ultimate (abre a linha do tempo das versões) e o comando de voz "abre o progresso" / "mostra a linha do tempo".
 

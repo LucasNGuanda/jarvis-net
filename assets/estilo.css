@@ -1683,3 +1683,45 @@ body.ult-on{overflow:hidden}
 .bn-proj-tab thead th{color:var(--ink3);font-weight:500}
 .bn-proj-tab tbody th{text-align:left;font-weight:600;border-left:3px solid var(--c,var(--line));padding-left:6px}
 .bn-proj-tab tr.tot th,.bn-proj-tab tr.tot td{border-top:1px solid var(--line);font-weight:700}
+
+/* α 10.3: enfeites de Natal na tela inicial (assets/natal.js), de 20/12 a 06/01 */
+.jv-neve{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.jv-ilu{position:relative}
+.jv-gorro{position:absolute;left:50%;top:0;width:28%;max-width:120px;transform:translate(-12%,-38%) rotate(-14deg);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.jv-ilu:has(.jv-globo) .jv-gorro{top:8%}
+
+/* α 10.3: mapa de calor do ano na página do perfil */
+.pp-ano{overflow-x:auto}
+.pp-ano-svg{display:block;max-width:100%;height:auto}
+.pp-ano-mes{font-size:9px;fill:var(--ink3)}
+.pp-dia,.pp-leg{fill:var(--line);background:var(--line)}
+.pp-dia.n1,.pp-leg.n1{fill:color-mix(in srgb,var(--acc) 30%,var(--line));background:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.pp-dia.n2,.pp-leg.n2{fill:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.pp-dia.n3,.pp-leg.n3{fill:color-mix(in srgb,var(--acc) 78%,var(--line));background:color-mix(in srgb,var(--acc) 78%,var(--line))}
+.pp-dia.n4,.pp-leg.n4{fill:var(--acc);background:var(--acc)}
+.pp-ano-rod{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink3);margin-top:6px;flex-wrap:wrap}
+.pp-ano-leg{display:inline-flex;align-items:center;gap:3px}
+.pp-leg{display:inline-block;width:11px;height:11px;border-radius:2px}
+
+/* α 10.3: exportar para o Anki (assets/anki.js) */
+.anki-txt{color:var(--ink2);font-size:14px;margin:4px 0 8px}
+.anki-ls{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.anki-l{display:flex;align-items:center;gap:8px;font-size:14px}
+.anki-n{color:var(--ink3);font-size:12px}
+.anki-aviso{color:var(--ink2);font-size:13px;margin-left:10px}
+
+/* α 10.3: tipo de erro da primeira tentativa (F.exercicio) */
+.ex-tipo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.ex-tipo span{margin-right:4px}
+.ex-tipo [aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+
+.pp-h3{font-size:15px;margin:14px 0 6px}
+.pp-tbarras{display:flex;flex-direction:column;gap:5px;max-width:560px}
+.pp-tb{display:grid;grid-template-columns:210px 1fr 40px;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.pp-tb i{display:block;height:10px;border-radius:5px;background:var(--acc);min-width:2px}
+.pp-tb-sem i{background:var(--line)}
+.pp-tb b{color:var(--ink);text-align:right}
+.pp-tb[data-n="0"] i{min-width:0}
+
+/* α 10.3: revisão da semana na barra Bônus */
+.bn-sem div{min-width:0}
