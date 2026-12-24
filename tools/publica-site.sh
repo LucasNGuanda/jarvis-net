@@ -6,6 +6,8 @@ set -e
 cd "$(git rev-parse --show-toplevel)"
 ORIGEM=$(git rev-parse --short HEAD)
 if [ -n "$(git status --porcelain)" ]; then echo "Há mudanças sem commit: faça o commit antes de publicar."; exit 1; fi
+# α 10.3: a linha do tempo das versões (#/versoes) tem de estar em dia com o histórico; senão, não publica
+python3 tools/gera-versoes.py --confere || { echo "NÃO PUBLICADO: atualize a linha do tempo antes."; exit 1; }
 TMP=$(mktemp -d); export GIT_INDEX_FILE="$TMP/index"
 git read-tree --empty
 for f in index.html 404.html .nojekyll robots.txt sitemap.xml; do git update-index --add --cacheinfo "$(git ls-tree HEAD "$f" | awk '{print $1","$3}'),$f"; done

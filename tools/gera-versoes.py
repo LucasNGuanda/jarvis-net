@@ -105,7 +105,12 @@ if erros:
     print("NÃO GRAVADO:"); [print(" -", e) for e in erros]; sys.exit(1)
 obj = {"total": len(saida), "beta": sum(1 for x in saida if x["v"].startswith("β")), "alfa": sum(1 for x in saida if x["v"].startswith("α")), "lista": saida}
 dst = os.path.join(RAIZ, "assets/versoes-dados.js")
+texto = "/* GERADO por tools/gera-versoes.py a partir do histórico do Git: não editar à mão. */\n" + "window.VERSOES = " + json.dumps(obj, ensure_ascii=False) + ";\n"
+if "--confere" in sys.argv:  # usado pelo tools/publica-site.sh: não grava, só diz se o arquivo está em dia
+    atual = open(dst, encoding="utf-8").read() if os.path.exists(dst) else ""
+    if atual != texto:
+        print(f"linha do tempo DESATUALIZADA: o histórico tem {obj['total']} versões (a última é {saida[-1]['v']}). Rode python3 tools/gera-versoes.py e faça o commit."); sys.exit(1)
+    print(f"linha do tempo em dia: {obj['total']} versões (a última é {saida[-1]['v']})"); sys.exit(0)
 with open(dst, "w", encoding="utf-8") as f:
-    f.write("/* GERADO por tools/gera-versoes.py a partir do histórico do Git: não editar à mão. */\n")
-    f.write("window.VERSOES = " + json.dumps(obj, ensure_ascii=False) + ";\n")
+    f.write(texto)
 print(f"gravado: {obj['total']} versões ({obj['beta']} beta, {obj['alfa']} alfa) → {dst}")
